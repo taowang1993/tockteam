@@ -1,0 +1,250 @@
+{
+  "report": "TockTutor Workbench core implementation review",
+  "review_date": "2026-10-20",
+  "head_revision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+  "package": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+  "beads_issue": "tockteam-sri5.6",
+  "review_method": {
+    "contract": ".agents/references/tocktutor.md",
+    "contract_context": "Read for the complete TockTutor contract and prior audit context.",
+    "review_skill_references": [
+      "review/references/code-simplification.md",
+      "review/references/security-and-hardening.md",
+      "review/references/performance-optimization.md"
+    ],
+    "coverage": "Read all 12 assigned source and test files in full, then read the authorized palette test file in full before editing it. Traced state, ownership, save, cancellation, navigation, persistence, rendering, and teardown paths across the route controller and session/settings/contracts. Checked the broad route tests for branch and race coverage rather than relying on changed-line review.",
+    "codegraph": {
+      "used": true,
+      "query": "Canvas creation, opening, route mode and specialized view rendering",
+      "status": "The local index reported 68 added and 51 modified files and was stale. Its result was supplemental; current source and call sites were verified by direct reads and literal searches."
+    }
+  },
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+      "purpose": "Workbench route controller and React view: navigation, per-document and per-pane state, editor modes, settings, creation, and specialized Markdown/Canvas/Base rendering.",
+      "inclusion_reason": "Assigned core implementation; owns the new-tab mode selection and Canvas/Base view selection implicated by the finding.",
+      "sha256_before_edit": "fc19375419fda502c1309e2d58d3921b4cbd5fe3a3b96b9b87b3e6328cf02b8b",
+      "sha256_current": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8",
+      "line_count_current": 8213,
+      "reviewed_ranges": ["1-8212 fully read before the authorized fix", "2139-2140 added and inspected after the fix"],
+      "complete": true,
+      "notes": "One narrow behavior change at current lines 2139-2140 normalizes only source mode for non-Markdown documents to reading mode."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+      "purpose": "Pure pane, tab, workspace, session validation, and session transition helpers.",
+      "inclusion_reason": "Assigned core state model used by route mode and tab transitions.",
+      "sha256_current": "7163a6baa813c131186ccb9381b29d6107a50edc75be7fdbc7d634ac3d9ec6b6",
+      "line_count_current": 712,
+      "reviewed_ranges": ["1-712 fully read"],
+      "complete": true
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts",
+      "purpose": "Bounded Workbench settings schema, defaults, persistence, and validation.",
+      "inclusion_reason": "Assigned core settings implementation; accepts Source as the default editing mode used to reproduce the defect.",
+      "sha256_current": "df2c5da78680e3055184d204407d594cfc9818b9ec8bd148922e9a504f69a179",
+      "line_count_current": 312,
+      "reviewed_ranges": ["1-312 fully read"],
+      "complete": true
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts",
+      "purpose": "Shared Host, Remote, vault, document, and result contracts.",
+      "inclusion_reason": "Assigned boundary contract used by route and client APIs.",
+      "sha256_current": "ae258a7c77e5cbac71d749e7be447e7b782b7ce2b4aea3e5f0203b0ed965aa22",
+      "line_count_current": 485,
+      "reviewed_ranges": ["1-485 fully read"],
+      "complete": true
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+      "purpose": "Client-facing public API and re-exports for route, settings, and shared types.",
+      "inclusion_reason": "Assigned package client boundary and route lifecycle surface.",
+      "sha256_current": "fb24b83a2427ed3aa771353b67bd8143d790b98d8b8346bb980d9d8360a48911",
+      "line_count_current": 138,
+      "reviewed_ranges": ["1-138 fully read"],
+      "complete": true
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client.ts",
+      "purpose": "One-line blank source entry; it contains no runtime logic.",
+      "inclusion_reason": "Assigned browser client entry path; package conditional exports and build mapping were checked to understand its role.",
+      "sha256_current": "c5381373826378d2c2699a30f8d253910385710f75308c87796256bdcebd111f",
+      "line_count_current": 1,
+      "reviewed_ranges": ["1-1 fully read"],
+      "complete": true
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+      "purpose": "Broad Node tests for route controller state, navigation, drafts, saving, recovery, mutation, and lifecycle behavior.",
+      "inclusion_reason": "Assigned main route behavior and state-flow test suite.",
+      "sha256_current": "54a2def34e63b32012b038493651da1ca89aaf9404653ab053cd7b06fe977ebb",
+      "line_count_current": 4485,
+      "reviewed_ranges": ["1-4485 fully read"],
+      "complete": true,
+      "notes": "Imports ../dist/route.js and ../dist/types.js; without a permitted rebuild, a rerun verifies the compiled baseline rather than the edited source."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx",
+      "purpose": "Race-oriented React tests for async route dispatch and stale ownership/cancellation behavior.",
+      "inclusion_reason": "Assigned route lifecycle and stale-completion test suite.",
+      "sha256_current": "3cf28b1c5bcd843f5e6db47a76517f8f8a69fb2a2c3e24ca0a1ec8c1fa096861",
+      "line_count_current": 239,
+      "reviewed_ranges": ["1-239 fully read"],
+      "complete": true
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/session.test.ts",
+      "purpose": "Tests for session, tab, pane, and workspace transition helpers.",
+      "inclusion_reason": "Assigned state-model behavior and serialization test suite.",
+      "sha256_current": "302692e9a865858c8e8c7a6b23e102ab5292a7cc187d738b42b6c4c1ec9236bc",
+      "line_count_current": 296,
+      "reviewed_ranges": ["1-296 fully read"],
+      "complete": true
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/settings.test.ts",
+      "purpose": "Tests for bounded settings loading, defaults, validation, and persistence.",
+      "inclusion_reason": "Assigned settings boundary test suite.",
+      "sha256_current": "96ee748f83c98da35551d86d8ae16d19c125ce12a78e599dbc302f4ff68d417f",
+      "line_count_current": 99,
+      "reviewed_ranges": ["1-99 fully read"],
+      "complete": true,
+      "notes": "Imports compiled dist/settings.js and dist/session.js."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/remote-client.test.ts",
+      "purpose": "Tests generated strict Remote client descriptors, codecs, and deterministic generated artifacts.",
+      "inclusion_reason": "Assigned client/API contract test suite.",
+      "sha256_current": "58af055db7e8a4d0b308bc80899c628724f9871260960b447dc3dc028b045b1a",
+      "line_count_current": 222,
+      "reviewed_ranges": ["1-222 fully read"],
+      "complete": true,
+      "notes": "Line 176 imports scripts/generate-typert.mjs, which writes generated dist files; the test was not run under the no-generated-output constraint."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-client.test.ts",
+      "purpose": "Tests client route contribution mounting, lifecycle ownership, and flush/disposal behavior.",
+      "inclusion_reason": "Assigned client-to-route lifecycle test suite.",
+      "sha256_current": "e5d0a22a7bfedbf4fe507f2995b19f1b50da7d87d4711b33e35ebe307af5dba1",
+      "line_count_current": 328,
+      "reviewed_ranges": ["1-328 fully read"],
+      "complete": true,
+      "notes": "Imports compiled ../dist/route.js."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-creation-palette.test.tsx",
+      "purpose": "React interaction tests for Files and palette folder/document creation and opening.",
+      "inclusion_reason": "Parent-authorized focused regression test expansion for Canvas and Base opening.",
+      "sha256_before_edit": "01e35d8f191e13e73cc4ab5935ae65b48c6fb37b765bbaa812eecc4f320faf3a",
+      "sha256_current": "5e9fd810ee065ccaa2b91d256f008c14efd074ef589ca8424bf87df12c6988cb",
+      "line_count_current": 277,
+      "reviewed_ranges": ["1-234 fully read before editing", "new fixture and tests at 12-17, 25, and 112-145 inspected after editing"],
+      "complete": true,
+      "notes": "Source-level regression cases cover a newly created Canvas and existing Canvas/Base opened from the Files context menu with the Markdown editing default set to Source."
+    }
+  ],
+  "dependency_edges_and_provenance": [
+    {
+      "from": "src/route.tsx",
+      "to": ["src/settings.ts", "src/session.ts", "src/types.ts"],
+      "provenance": ["src/route.tsx:150", "src/route.tsx:188", "src/route.tsx:243"]
+    },
+    {
+      "from": "src/settings.ts",
+      "to": "src/session.ts",
+      "provenance": "src/settings.ts:7; package public exports also expose session at src/index.ts:24 and settings at src/index.ts:54"
+    },
+    {
+      "from": "src/client-api.ts",
+      "to": ["src/route.tsx", "src/settings.ts", "src/types.ts"],
+      "provenance": ["src/client-api.ts:17", "src/client-api.ts:123", "src/client-api.ts:136-137"]
+    },
+    {
+      "from": "tests/route-creation-palette.test.tsx",
+      "to": "src/route.tsx",
+      "provenance": "tests/route-creation-palette.test.tsx:6; the regression tests exercise the real WorkbenchRouteController and TockTutorRouteView."
+    },
+    {
+      "from": "tests/route-dispatch-races.test.tsx and tests/route-editor-tools.test.tsx",
+      "to": ["src/route.tsx", "src/settings.ts"],
+      "provenance": ["tests/route-dispatch-races.test.tsx:2", "tests/route-editor-tools.test.tsx:6-7"]
+    },
+    {
+      "from": "tests/route.test.ts and tests/route-client.test.ts",
+      "to": "compiled dist route/types modules",
+      "provenance": ["tests/route.test.ts:17,30", "tests/route-client.test.ts:9"]
+    },
+    {
+      "from": "tests/remote-client.test.ts",
+      "to": "generated Typert artifacts and generator",
+      "provenance": "tests/remote-client.test.ts:31 and :176; line 176 imports scripts/generate-typert.mjs."
+    },
+    {
+      "from": "src/sidebar-note-menu.tsx (partial dependency read)",
+      "to": "src/route.tsx openSidebarNote",
+      "provenance": "src/sidebar-note-menu.tsx:19,26-27 emits the Open in New Tab action; src/route.tsx:6582 dispatches tab/right actions to controller.openSidebarNote."
+    }
+  ],
+  "findings": [
+    {
+      "id": "WB-CORE-001",
+      "severity": "P2",
+      "status": "fixed and regression-tested",
+      "title": "Source default opens Canvas and Base documents in the raw source editor",
+      "impact": "When the user sets the Markdown editing default to Source, opening an existing Canvas or Base from Files or creating a Canvas from the palette selects source mode. The renderer checks source mode before its specialized Canvas/Base branches, so it shows JSON/YAML instead of the board/table. The Canvas attempt to switch to live-preview is rejected for non-Markdown documents.",
+      "evidence": [
+        "src/settings.ts:50,89-93,143-145 permits and defaults the editing mode.",
+        "src/route.tsx:2114-2115 derives a default tab mode from settings.",
+        "src/route.tsx:2118-2147 uses that default for sidebar opens without considering the target document kind.",
+        "src/route.tsx:4258-4267 rejects live-preview for non-Markdown documents.",
+        "src/route.tsx:4378-4408 creates a Canvas, opens it through openSidebarNote, then attempts the rejected live-preview change.",
+        "src/route.tsx:7454-7513 renders SourceEditor before CanvasBoard and ExecutableBaseView.",
+        "tests/route-creation-palette.test.tsx:112-145 adds palette Canvas and Files Canvas/Base regressions."
+      ],
+      "fix": "At src/route.tsx:2139-2140, preserve the requested mode except convert source to reading when the target is not Markdown. This keeps the existing live-preview default behavior intact and sends Canvas/Base rendering through their specialized view branches.",
+      "verification": "A source-level RED run failed all three new cases with expected reading but received source. The final source-level palette/editor-tools/dispatch-race run passed 43/43."
+    }
+  ],
+  "verification": [
+    {
+      "command": "node_modules/.bin/vitest run tests/route-creation-palette.test.tsx --environment jsdom --maxWorkers=2 -t \"when the Markdown default is Source\"",
+      "working_directory": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "result": "Expected RED before source fix: 3 failed, 14 skipped. All three failed on mode source instead of reading."
+    },
+    {
+      "command": "node_modules/.bin/vitest run tests/route-creation-palette.test.tsx tests/route-editor-tools.test.tsx tests/route-dispatch-races.test.tsx --environment jsdom --maxWorkers=2",
+      "working_directory": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "result": "Intermediate behavior-preservation check: 42 passed, 1 failed because the first broad normalization changed an existing default Canvas mode from live-preview to reading. The fix was narrowed to source-only normalization for non-Markdown targets."
+    },
+    {
+      "command": "node_modules/.bin/vitest run tests/route-creation-palette.test.tsx tests/route-editor-tools.test.tsx tests/route-dispatch-races.test.tsx --environment jsdom --maxWorkers=2",
+      "working_directory": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "result": "PASS: 3 test files, 43 tests. Exercises current route source, new Canvas/Files Canvas/Base regressions, source-default Markdown behavior, and dispatch races."
+    },
+    {
+      "command": "node --test --test-concurrency=1 tests/route.test.ts tests/session.test.ts tests/settings.test.ts tests/route-client.test.ts",
+      "working_directory": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "result": "PASS: 214 tests. This suite was rerun after the source fix, but route.test.ts, route-client.test.ts, and settings.test.ts import dist modules; no generated rebuild was permitted, so these results are compiled-output baseline coverage and not verification of the edited route source."
+    },
+    {
+      "command": "git diff --check -- src/route.tsx tests/route-creation-palette.test.tsx",
+      "working_directory": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "result": "PASS: no whitespace errors."
+    }
+  ],
+  "unresolved_scope_questions": [],
+  "gaps": [
+    "tests/remote-client.test.ts was not run because it imports the Typert generator, which rewrites generated dist outputs; the assignment prohibits generated-output mutation.",
+    "No TypeScript build/typecheck, package wrapper, generated rebuild, browser, native, or root build was run during the core review. The parent separately requested a bounded browser verification after this report; its proof is tracked in a separate run report.",
+    "CodeGraph's local semantic index was stale at review time; direct source reads, import searches, and source-level tests provide the primary evidence."
+  ],
+  "reviewer_changes": {
+    "only_source_file": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+    "only_test_file": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-creation-palette.test.tsx",
+    "generated_outputs_modified": false,
+    "committed": false
+  }
+}

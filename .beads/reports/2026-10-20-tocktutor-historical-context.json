@@ -1,0 +1,1454 @@
+{
+  "title": "TockTutor Historical Review Context",
+  "createdAt": "2026-10-20",
+  "purpose": "Historical claims and limitations for the ongoing file-by-file TockTutor implementation review. This document records prior reports; it is not fresh source verification, test output, or acceptance evidence.",
+  "checkout": {
+    "repository": "/Users/taowang/projects/tockteam",
+    "headCommitAtRead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+  },
+  "readReports": [
+    {
+      "path": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "category": "historical report or linked review note",
+      "sha256": "bee96d2fc8221d67d72aac61ee262f194b44ba568bbf3fdc7af70819c42950a9",
+      "lineCount": 92,
+      "reviewedLineRanges": [
+        "1-92"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-tocktutor-graph-review.md",
+      "category": "historical report or linked review note",
+      "sha256": "dba153c7a83c8b1aa745888c3c49d12b689b3029717a7187d8f040056561216f",
+      "lineCount": 61,
+      "reviewedLineRanges": [
+        "1-61"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "category": "historical report or linked review note",
+      "sha256": "26a07ae7d5cdefa7c205ee03bc315af42cb5936a6dc65151159dd85b5f7b12ca",
+      "lineCount": 85,
+      "reviewedLineRanges": [
+        "1-85"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-09-28-tocktutor-reference-review.md",
+      "category": "historical report or linked review note",
+      "sha256": "0c8b73f9c15188169cd3603c18b9a008a2c87955e8e7b93bd417d86aaf6f24b1",
+      "lineCount": 41,
+      "reviewedLineRanges": [
+        "1-41"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "category": "historical report or linked review note",
+      "sha256": "e909b8e5083ad60036ae6b0e53309f7c3fb0379de7ea3726e43a1d78e2266587",
+      "lineCount": 51,
+      "reviewedLineRanges": [
+        "1-51"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md",
+      "category": "historical report or linked review note",
+      "sha256": "380581ce2947cea84fdab1b31dde484a17534e63c6c39c0e7185415ddecc259f",
+      "lineCount": 31,
+      "reviewedLineRanges": [
+        "1-31"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "category": "historical report or linked review note",
+      "sha256": "d385029c7ffdc7f4e7967f721c36afa59c2f23bd15c7108f5f787c6a2cb0eae4",
+      "lineCount": 69,
+      "reviewedLineRanges": [
+        "1-69"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-09-28-base-view-followup/review.md",
+      "category": "historical report or linked review note",
+      "sha256": "6b37ab051c2289e027d9ffb1128be9e7ab8021deb04a4528a04b49000b82ddd0",
+      "lineCount": 56,
+      "reviewedLineRanges": [
+        "1-56"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-09-28-base-parser-review/review.md",
+      "category": "historical report or linked review note",
+      "sha256": "6aca81508203e15f0dd85e6752415fc5a036f2a7f6236863dc7244423433c57b",
+      "lineCount": 19,
+      "reviewedLineRanges": [
+        "1-19"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-09-28-base-view-current-review/review.md",
+      "category": "historical report or linked review note",
+      "sha256": "45095b97e9f001adf1c44b94096e0f928a49e5cba7cbd9192a759ed415b14af3",
+      "lineCount": 20,
+      "reviewedLineRanges": [
+        "1-20"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "category": "historical report or linked review note",
+      "sha256": "bb8d20ff4576bec280ad2a4ba6f832aa6d9f97428c545fc6dbbb8438905f7419",
+      "lineCount": 43,
+      "reviewedLineRanges": [
+        "1-43"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-09-29-tocktutor-mermaid-appearance-proof.md",
+      "category": "historical report or linked review note",
+      "sha256": "745ca284e993839c03bd821ae90229b4a070aefe46a93b34178b6d1a029a5145",
+      "lineCount": 6,
+      "reviewedLineRanges": [
+        "1-6"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "category": "historical report or linked review note",
+      "sha256": "2a636383ad7eb2243d1b2bf808e035ccb70e9ff2072711fefe50028f4ac5898d",
+      "lineCount": 139,
+      "reviewedLineRanges": [
+        "1-139"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".beads/reports/2026-10-07-tocktutor-remaining-comparisons/report.md",
+      "category": "historical report or linked review note",
+      "sha256": "6a48890414b5488f851b1d839e798c941142e408ac02bda69e1dba13e697dd37",
+      "lineCount": 65,
+      "reviewedLineRanges": [
+        "1-65"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    }
+  ],
+  "contextDocuments": [
+    {
+      "path": "AGENTS.md",
+      "category": "instruction, reference, or review-skill document",
+      "sha256": "55f125379ad79111ef44da5e30850829bb4184b36324056b9760c75e377b6e2a",
+      "lineCount": 188,
+      "reviewedLineRanges": [
+        "1-188"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".agents/references/architecture.md",
+      "category": "instruction, reference, or review-skill document",
+      "sha256": "4518d0519d216ad213ae165e699e293ee5c07a80d970ab3fe5d0d8d93985997c",
+      "lineCount": 145,
+      "reviewedLineRanges": [
+        "1-145"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".agents/references/self-evolving.md",
+      "category": "instruction, reference, or review-skill document",
+      "sha256": "ee46285575dbfbe9f7014904e947fafb3f632fcd0f2557ce7121571900656daa",
+      "lineCount": 96,
+      "reviewedLineRanges": [
+        "1-96"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": ".agents/references/tocktutor.md",
+      "category": "instruction, reference, or review-skill document",
+      "sha256": "b30fce8948a63d4a479df152aeb9082bc997ad90f02712197787a2491d2f6508",
+      "lineCount": 455,
+      "reviewedLineRanges": [
+        "1-455"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+      "category": "instruction, reference, or review-skill document",
+      "sha256": "84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130",
+      "lineCount": 371,
+      "reviewedLineRanges": [
+        "1-371"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "category": "instruction, reference, or review-skill document",
+      "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993",
+      "lineCount": 75,
+      "reviewedLineRanges": [
+        "1-75"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "category": "instruction, reference, or review-skill document",
+      "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140",
+      "lineCount": 136,
+      "reviewedLineRanges": [
+        "1-136"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "category": "instruction, reference, or review-skill document",
+      "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9",
+      "lineCount": 130,
+      "reviewedLineRanges": [
+        "1-130"
+      ],
+      "status": "read in full for historical context",
+      "reviewer": "/root/historical_context",
+      "readAgainstHead": "7138e14899d9405a5cb48a8945d852e5d39ad814"
+    }
+  ],
+  "reportLinkTraversal": [
+    {
+      "from": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "to": ".agents/references/tocktutor.md",
+      "readInFull": true
+    },
+    {
+      "from": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "to": ".beads/reports/2026-10-18-tocktutor-graph-review.md",
+      "readInFull": true
+    },
+    {
+      "from": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "to": ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md",
+      "readInFull": true
+    },
+    {
+      "from": ".agents/references/tocktutor.md",
+      "to": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "readInFull": true
+    },
+    {
+      "from": ".agents/references/tocktutor.md",
+      "to": ".beads/reports/2026-09-28-base-view-followup/review.md",
+      "readInFull": true
+    },
+    {
+      "from": ".agents/references/tocktutor.md",
+      "to": ".beads/reports/2026-09-28-base-parser-review/review.md",
+      "readInFull": true
+    },
+    {
+      "from": ".agents/references/tocktutor.md",
+      "to": ".beads/reports/2026-09-28-base-view-current-review/review.md",
+      "readInFull": true
+    },
+    {
+      "from": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "to": ".beads/reports/2026-09-29-tocktutor-mermaid-appearance-proof.md",
+      "readInFull": true
+    },
+    {
+      "from": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "to": ".beads/reports/2026-10-07-tocktutor-remaining-comparisons/report.md",
+      "readInFull": true
+    },
+    {
+      "from": ".agents/references/tocktutor.md:289",
+      "to": ".beads/reports/2026-10-02-tocktutor-code-review.md",
+      "readInFull": false,
+      "reason": "Referenced path is absent from the current checkout."
+    }
+  ],
+  "historicalConfirmedClaims": [
+    {
+      "id": "impl-01",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A superseded inbound request could overwrite or append to an existing note after an awaited read.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx"
+      ]
+    },
+    {
+      "id": "impl-02",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A failed assistant proposal stage could leave an approvable phantom proposal or revive an unpublished stage after restart.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/index.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/settings-context.test.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/proposals.test.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/approval.test.ts"
+      ]
+    },
+    {
+      "id": "impl-03",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Search could return newly read note bytes with the older inventory revision and metadata.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockbot-note-vault/inspection.js"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockbot-note-runtime/tests/inspection-revision.test.ts"
+      ]
+    },
+    {
+      "id": "impl-04",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A reveal authorization could be replayed against another target, and concurrent attempts lacked a reservation.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockbot-note-desktop/src/host-actions.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockbot-note-desktop/tests/host-actions-replay-source.test.ts"
+      ],
+      "reportedLimit": "Report says tests use controlled native seams; no actual Finder transaction was established."
+    },
+    {
+      "id": "impl-05",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A superseded split request could change the newly selected layout after its dirty-note save completed.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx"
+      ]
+    },
+    {
+      "id": "impl-06",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Canvas edge endpoints could resolve to an earlier edge ID instead of a node.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/canvas-edge-endpoints.test.tsx"
+      ]
+    },
+    {
+      "id": "impl-07",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Bear import planning repeatedly scanned all archive entries for each note, causing a synchronous pause at the converter ceiling.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/formats/converters.ts"
+      ],
+      "testPaths": [],
+      "testCoverageReported": "Behavior coverage was reported for sibling notes with identical attachment names, their bytes, and rewritten links; no test filename was stated."
+    },
+    {
+      "id": "impl-08",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Duplicate note titles repeatedly probed collision suffixes and caused a long planning pause.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/formats/converters.ts"
+      ],
+      "testPaths": [],
+      "testCoverageReported": "Report says 20 parent tests passed for explicit suffixes, case-folded names, and compatibility-dot boundaries; no exact test filename was stated."
+    },
+    {
+      "id": "impl-09",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Bear/Evernote tags could be filename-sanitized and YAML type-like tags could stop being strings; Keep labels could also become non-string YAML values.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/formats/converters.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts"
+      ]
+    },
+    {
+      "id": "impl-10",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A Vitest component test was misrouted by the Node *.test.ts selector and omitted from the component selector.",
+      "classification": "test-suite defect",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/button-hints.test.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/button-hints.test.tsx"
+      ]
+    },
+    {
+      "id": "impl-11",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Tests expected obsolete native-owner props, Remote namespaces, palette contributions, tree descriptors, empty-pane state, menu rendering, and gutter contracts.",
+      "classification": "test-suite fixture drift",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockbot-note-desktop/tests/client-actions.test.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/assistant-panel.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/loader-composition.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-actions.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/remote-client.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/review-panel.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-client.test.*"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockbot-note-desktop/tests/client-actions.test.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/assistant-panel.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/loader-composition.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-actions.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/remote-client.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/review-panel.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.*",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-client.test.*"
+      ]
+    },
+    {
+      "id": "graph-01",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-graph-review.md",
+      "summary": "Saving a note or receiving a vault change could leave an open Global or Local Graph showing stale relationships.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-filters.test.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-queries.test.tsx"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md"
+      ]
+    },
+    {
+      "id": "graph-02",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-graph-review.md",
+      "summary": "Distinct links on one source line could share a React key when syntax or fragments differed.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-graph.test.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph.test.ts"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md"
+      ]
+    },
+    {
+      "id": "graph-03",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-graph-review.md",
+      "summary": "Tag/attachment node actions and Local scope from unsupported sources appeared available even though they could not open their targets.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-graph.test.tsx"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md"
+      ]
+    },
+    {
+      "id": "graph-04",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "summary": "Undo Delete could restore an old color-group array and erase a color edit made in another open graph panel.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-color-groups.test.tsx"
+      ]
+    },
+    {
+      "id": "graph-05",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "summary": "Entering Graph View through Workspace or shared palette dispatch could leave the selected Global Graph unloaded.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-entry.test.tsx"
+      ]
+    },
+    {
+      "id": "graph-06",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "summary": "Local Graph could continue to represent the previously active note after navigation, focus change, or blank-tab selection.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx"
+      ]
+    },
+    {
+      "id": "graph-07",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "summary": "A pinned graph could miss a newly connected neighbor after a different note was saved.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx"
+      ]
+    },
+    {
+      "id": "graph-08",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "summary": "Draft typing could invalidate graph data for saved files, causing an empty graph or linked-pane error.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx"
+      ]
+    },
+    {
+      "id": "graph-09",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "summary": "Runtime clipped explicit 180-item graph requests to 50, leaving a Local graph without a cursor for omitted edges.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockbot-note-runtime/tests/loader-composition.test.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts"
+      ]
+    },
+    {
+      "id": "graph-10",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "summary": "Opening a Local Graph node could start two scans because automatic retargeting and the node action requested the same graph.",
+      "classification": "product",
+      "severity": "P3",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx"
+      ]
+    },
+    {
+      "id": "graph-11",
+      "reportPath": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "summary": "Undo could exceed the editor row cap by restoring a saved group while an unsaved draft row existed.",
+      "classification": "product",
+      "severity": "P3",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-color-groups.test.tsx"
+      ]
+    },
+    {
+      "id": "reference-01",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-reference-review.md",
+      "summary": "Changing a mounted Base from invalid to valid source (or back) could change React hook count and crash rendering.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-view.test.tsx"
+      ]
+    },
+    {
+      "id": "reference-02",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-reference-review.md",
+      "summary": "Duplicate bookmark IDs across a group and top level could cause one Remove action to delete both records.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/bookmarks.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/bookmarks.test.ts"
+      ]
+    },
+    {
+      "id": "reference-03",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-reference-review.md",
+      "summary": "Saved Web Viewer links could fail to reopen from Workbench Bookmarks, including a repeated activation of the same URL.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/web-viewer-panel.ts",
+        "plugins/tocktutor/packages/tockbot-web-clip/src/client.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/web-clip-lifecycle.test.tsx"
+      ]
+    },
+    {
+      "id": "reference-04",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-reference-review.md",
+      "summary": "Grouped bookmarks could disappear behind a group row that did not open or expose its children.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx"
+      ]
+    },
+    {
+      "id": "reference-05",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-reference-review.md",
+      "summary": "Page Preview could be toggled and persisted even though no hover-preview consumer was mounted.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx"
+      ]
+    },
+    {
+      "id": "base-01",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "Two revision-checked writes could both pass the last validation and replace the same document, with both callers reporting success.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts"
+      ],
+      "testPaths": [],
+      "testCoverageReported": "Remediation names a regression, “two saves of the same revision serialize before the first write commits”; the exact test file was not stated.",
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "base-02",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "A numeric summary on an ordinary hydrated properties object could throw during Number conversion instead of becoming unsupported.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "base-03",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "concat() could exceed the bounded formula-output length, allowing chained formulas to grow synchronously.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-upstream.test.tsx"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "base-04",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "Changing focus to another pane before blur could discard a pending Base cell edit from the original pane.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-split-panes.test.tsx"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "base-05",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "Changing a note could leave a loaded Base using stale hydrated rows, filters, summaries, exports, or row revisions.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "base-06",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "A failed or oversized note read in one Promise.all batch could make valid Base rows look like a successful empty result.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx",
+        "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts"
+      ],
+      "testPaths": [],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ],
+      "testCoverageReported": "Remediation says route and component tests covered failure/recovery; exact filenames were not stated."
+    },
+    {
+      "id": "base-07",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "A Base edit could continue after route disposal because it lacked owned cancellation, post-read disposal checks, and tracked teardown.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts"
+      ],
+      "testPaths": [],
+      "testCoverageReported": "Remediation says held-read and held-save route cases covered disposal; exact filename was not stated.",
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "base-08",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "Clearing a numeric input could leave rejected text visible as if saved while calculations still used the old number.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-edit.ts"
+      ],
+      "testPaths": [],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ],
+      "testCoverageReported": "Remediation says a component regression and guarded Desktop proof covered rollback/feedback; exact test filename was not stated."
+    },
+    {
+      "id": "base-09",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "The aggregate Base hydration byte ceiling was checked after fetching and retaining the note contents.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts"
+      ],
+      "testPaths": [],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ],
+      "testCoverageReported": "Remediation says route tests covered advertised and actual byte bounds; exact filename was not stated."
+    },
+    {
+      "id": "base-10",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "if() with a string-literal comparison could treat the whole condition as a truthy string and select the wrong branch.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-upstream.test.tsx"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "base-11",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "Bare scalar constants could be unsupported or treated as property names while parenthesized equivalents worked.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-upstream.test.tsx"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "base-12",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "Quoted filter-list expressions could be unquoted twice and become unsupported.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFilterTree.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "base-13",
+      "reportPath": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "summary": "Searching could hide a referenced file from a formula summary context and make a valid cross-file summary unsupported.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-view-model.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ],
+      "alsoReportedIn": [
+        ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md"
+      ]
+    },
+    {
+      "id": "baseview-01",
+      "reportPath": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "summary": "View-name blur after split-pane focus or navigation could write to an identically sourced sibling Base.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-split-panes.test.tsx"
+      ]
+    },
+    {
+      "id": "baseview-02",
+      "reportPath": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "summary": "A global “- name:” scan during Base authoring could match unrelated metadata and overwrite unrelated YAML.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-authoring.test.ts"
+      ]
+    },
+    {
+      "id": "baseview-03",
+      "reportPath": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "summary": "Adjacent admitted regex repetitions could bypass the work budget and trigger native backtracking stalls.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaRegex.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-port.test.ts"
+      ]
+    },
+    {
+      "id": "baseview-04",
+      "reportPath": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "summary": "Malformed or duplicate restrictions could be ignored and leave a Base query broader than its source declared.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ]
+    },
+    {
+      "id": "baseview-05",
+      "reportPath": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "summary": "Text formulas converting null-prototype property objects could throw and crash a Base.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ]
+    },
+    {
+      "id": "baseview-06",
+      "reportPath": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "summary": "The mounted Base view omitted its own path/folder context, so this.file formulas behaved differently through the route.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx"
+      ]
+    },
+    {
+      "id": "baseview-07",
+      "reportPath": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "summary": "Source-authoring controls failed on valid files without a final newline or could mix LF/CRLF.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-authoring.test.ts"
+      ]
+    },
+    {
+      "id": "baseview-08",
+      "reportPath": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "summary": "Averages could overflow to infinity for finite values whose mean remained representable.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-port.test.ts"
+      ]
+    },
+    {
+      "id": "parser-01",
+      "reportPath": ".beads/reports/2026-09-28-base-parser-review/review.md",
+      "summary": "Duplicate formula declarations could widen filters or let empty/unsupported first declarations disappear.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ]
+    },
+    {
+      "id": "parser-02",
+      "reportPath": ".beads/reports/2026-09-28-base-parser-review/review.md",
+      "summary": "Empty inline entries in order/sort/summaries lists could be silently discarded and alter the configured view.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ]
+    },
+    {
+      "id": "basecurrent-01",
+      "reportPath": ".beads/reports/2026-09-28-base-view-current-review/review.md",
+      "summary": "A failed or wrong-generation tree refresh could leave stale Base rows available as if current.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts"
+      ]
+    },
+    {
+      "id": "basecurrent-02",
+      "reportPath": ".beads/reports/2026-09-28-base-view-current-review/review.md",
+      "summary": "Opening the same Base path in another vault could retain the previous vault’s view and search state.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx"
+      ]
+    },
+    {
+      "id": "basecurrent-03",
+      "reportPath": ".beads/reports/2026-09-28-base-view-current-review/review.md",
+      "summary": "A valid inline comment on the views: header allowed reading but caused Add View and Rename View to do nothing.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-authoring.test.ts"
+      ]
+    },
+    {
+      "id": "basefollow-01",
+      "reportPath": ".beads/reports/2026-09-28-base-view-followup/review.md",
+      "summary": "An unindented comment inside a global filter block could stop parsing and silently remove later restrictions.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ]
+    },
+    {
+      "id": "basefollow-02",
+      "reportPath": ".beads/reports/2026-09-28-base-view-followup/review.md",
+      "summary": "Unsupported inline sections or nested content under a scalar global filter could be discarded, showing a broader/incomplete view.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ]
+    },
+    {
+      "id": "basefollow-03",
+      "reportPath": ".beads/reports/2026-09-28-base-view-followup/review.md",
+      "summary": "Summary overflow from hidden rows could prevent a valid one-note search result from appearing.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts"
+      ]
+    },
+    {
+      "id": "migration-01",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Editing an uppercase or variant Mermaid fence among duplicates could change the wrong fence.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-browser.test.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-renderer.test.tsx"
+      ]
+    },
+    {
+      "id": "migration-02",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Pasted closing fence text could escape a Mermaid code block and reinterpret following note text after reopen.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-browser.test.tsx"
+      ]
+    },
+    {
+      "id": "migration-03",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Quick consecutive image resizes could join one history group so a single Undo reversed multiple commits.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx"
+      ]
+    },
+    {
+      "id": "migration-04",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Imported null property values could lose their declared controls and be inferred as mixed.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx"
+      ]
+    },
+    {
+      "id": "migration-05",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Finite exponent-form numeric properties accepted and written by the editor could stop parsing as numbers after save.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+      ],
+      "testPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts"
+      ]
+    },
+    {
+      "id": "recovery-harness-01",
+      "reportPath": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "summary": "Private capture entry compared a selected /tmp path with import.meta.url evidence under its canonical /private/tmp alias.",
+      "classification": "harness/tooling; not a product bug",
+      "severity": "P2",
+      "historicalStatus": "Report states P1d fixed and offline RED/GREEN tested; actual app admission remained unverified.",
+      "sourcePaths": [
+        "/tmp/tocktutor-recovery-f51-20261006.noindex-a34e81be/p1/input-witness.mjs",
+        "/tmp/tocktutor-recovery-f51-20261006.noindex-a34e81be/p1d/input-witness.mjs"
+      ],
+      "testPaths": [
+        "/tmp/tocktutor-recovery-f51-20261006.noindex-a34e81be/p1d/regression.test.mjs"
+      ]
+    },
+    {
+      "id": "recovery-harness-02",
+      "reportPath": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "summary": "Private capture driver expected cdpEndpoint/entry/ready fields absent from the supported extended_display receipt.",
+      "classification": "harness/tooling; not a product bug",
+      "severity": [
+        "/tmp/tocktutor-recovery-f51-20261006.noindex-a34e81be/capture.mjs"
+      ],
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "/tmp/tocktutor-recovery-f51-20261006.noindex-a34e81be/p1/regression.test.mjs"
+      ],
+      "testPaths": {
+        "historicalStatus": "Report states the shape check passed after the driver consumed cdp and separately checked entry/status; actual app admission remained held."
+      }
+    },
+    {
+      "id": "recovery-harness-03",
+      "reportPath": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "summary": "Private harness raw-byte equality did not model the pinned DSH loader’s removal of terminal debug directives and framing changes.",
+      "classification": "harness/tooling; not a product bug",
+      "severity": [
+        "/tmp/tocktutor-recovery-f51-20261006.noindex-a34e81be/capture.mjs",
+        "pinned @deepseek-ai/dsh-client-modules/lib/index.js"
+      ],
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [
+        "/tmp/tocktutor-recovery-f51-20261006.noindex-a34e81be/p1/regression.test.mjs"
+      ],
+      "testPaths": {
+        "historicalStatus": "Report states offline normalization/framing tests passed; observation of actual loaded resources remained unverified."
+      }
+    },
+    {
+      "id": "recovery-harness-04",
+      "reportPath": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "summary": "Private witness metadata could retain credentials, query, or fragment from a complete resource URL.",
+      "classification": "harness/tooling; not a product bug",
+      "severity": [
+        "/tmp/tocktutor-recovery-f51-20261006.noindex-a34e/capture.mjs"
+      ],
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "sourcePaths": [],
+      "testPaths": {
+        "historicalStatus": "Report states private witness scrubbing and a privacy regression passed; no actual URL leak was claimed."
+      }
+    },
+    {
+      "id": "mermaid-appearance-01",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-mermaid-appearance-proof.md",
+      "summary": "Changing Appearance while Settings hid the note reportedly collapsed the nested Mermaid iframe to 0×0 and caused SVG geometry errors.",
+      "classification": "historical product correction described in a proof note",
+      "severity": "not assigned",
+      "historicalStatus": "Proof note says fixed and RED→GREEN component regressions passed; it does not name the source/test paths, which remain to be resolved during source review.",
+      "sourcePaths": [],
+      "testPaths": []
+    },
+    {
+      "id": "missing-code-review-01",
+      "reportPath": ".agents/references/tocktutor.md:289 (points to an unavailable report)",
+      "summary": "The reference claims an October 2 Desktop proof of reviewed import/backup, exact committed/archive bytes, and expiry after awaited preflight; the cited Markdown report is missing in this checkout.",
+      "classification": "historical report claim; unavailable for inspection",
+      "severity": "not assigned",
+      "historicalStatus": "Cannot inspect cited report or verify its evidence here; source paths are listed from the reference’s described responsibility and need independent current review.",
+      "sourcePaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/engine.ts",
+        "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/backup-engine.ts"
+      ],
+      "testPaths": [],
+      "testCoverageReported": "The reference does not name test files."
+    }
+  ],
+  "historicalReportCounts": [
+    {
+      "report": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "reportedConfirmedCount": 11,
+      "reportBreakdown": "9 product defects and 2 test-suite defects; report says fixed."
+    },
+    {
+      "report": ".beads/reports/2026-10-18-tocktutor-graph-review.md",
+      "reportedConfirmedCount": 3,
+      "reportBreakdown": "3 product defects; later expanded review repeats these."
+    },
+    {
+      "report": ".beads/reports/2026-10-18-tocktutor-entire-graph-review.md",
+      "reportedConfirmedCount": 11,
+      "reportBreakdown": "11 graph defects total, including the prior 3 and 8 additional; report says all fixed."
+    },
+    {
+      "report": ".beads/reports/2026-09-28-tocktutor-reference-review.md",
+      "reportedConfirmedCount": 5,
+      "reportBreakdown": "5 product defects; report says fixed."
+    },
+    {
+      "report": ".beads/reports/2026-09-28-tocktutor-base-view-audit.md",
+      "reportedConfirmedCount": 13,
+      "reportBreakdown": "13 pre-fix Base findings; remediation report repeats them and says fixed."
+    },
+    {
+      "report": ".beads/reports/2026-09-28-tocktutor-base-view-remediation.md",
+      "reportedConfirmedCount": 13,
+      "reportBreakdown": "Same 13 baseline findings, not 13 new findings."
+    },
+    {
+      "report": ".beads/reports/2026-09-28-base-view-review/review.md",
+      "reportedConfirmedCount": 8,
+      "reportBreakdown": "8 Base findings; report says fixed."
+    },
+    {
+      "report": ".beads/reports/2026-09-28-base-parser-review/review.md",
+      "reportedConfirmedCount": 2,
+      "reportBreakdown": "2 parser findings; report says fixed."
+    },
+    {
+      "report": ".beads/reports/2026-09-28-base-view-current-review/review.md",
+      "reportedConfirmedCount": 3,
+      "reportBreakdown": "3 Base findings; report says fixed."
+    },
+    {
+      "report": ".beads/reports/2026-09-28-base-view-followup/review.md",
+      "reportedConfirmedCount": 3,
+      "reportBreakdown": "3 Base findings; report says fixed."
+    },
+    {
+      "report": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "reportedConfirmedCount": 5,
+      "reportBreakdown": "5 migration findings; report says fixed."
+    },
+    {
+      "report": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "reportedConfirmedCount": 4,
+      "reportBreakdown": "4 private harness findings; explicitly not product bugs."
+    },
+    {
+      "report": ".beads/reports/2026-09-29-tocktutor-mermaid-appearance-proof.md",
+      "reportedConfirmedCount": 0,
+      "reportBreakdown": "Proof note describes a fixed Mermaid iframe appearance issue but states no formal finding count."
+    },
+    {
+      "report": ".beads/reports/2026-10-07-tocktutor-remaining-comparisons/report.md",
+      "reportedConfirmedCount": 0,
+      "reportBreakdown": "Report states no new product findings from the comparison refresh."
+    }
+  ],
+  "openHistoricalGapsAndLimitations": [
+    "No product implementation source or test was read or executed in this subtask. All statuses in historicalConfirmedClaims are attributed to old reports and require fresh independent revalidation.",
+    "The cited .beads/reports/2026-10-02-tocktutor-code-review.md does not exist in the current checkout. The current reference at .agents/references/tocktutor.md:289 gives a short historical description only; its exact evidence and test files cannot be inspected.",
+    "The October 19 implementation audit explicitly says its coverage does not mean every branch was manually read. It also records root pnpm test as 137 failed / 4,052 passed / 45 skipped; this is a historical failure report, not a current result.",
+    "The October 19 audit leaves the createCanvasFileNode drive-style/dot-segment label concern unresolved but unconfirmed; its source path and regression test are not named in that report. Resolve the symbol’s current path before deciding whether it is a defect.",
+    "The October 19 audit reports no dedicated failed bound-agent proposal-save/follow-up-mapping regression. It calls this a coverage limit rather than a confirmed bug.",
+    "The October 19 audit did not establish real Electron/native-window, installed-app, print/PDF, picker/microphone, or full release acceptance. Its required isolated extended-display launcher was unavailable in that session.",
+    "The graph reports list an existing editor gutter assertion failure, two route.test failures, and two Runtime watcher timeouts; the graph report treats these as separate existing failures, not graph defects. The expanded audit also leaves full Electron/installed/display acceptance pending.",
+    "Base reports describe an in-process per-vault save queue but explicitly do not cover an uncooperative external process racing the same file at the final commit boundary.",
+    "Migration review says general Live Preview serialization is not lossless outside supported single-fence edits, static export has narrower Mermaid support, all-skin revalidation and installed acceptance were not repeated, and React Doctor maintainability analysis was incomplete.",
+    "Recovery preparation reports describe narrow offline harness checks and selected comparison captures. Actual loaded-runtime byte witnessing, native-window geometry, exhaustive unknown-descendant cleanup, full SDK/installed/release acceptance, and human visual acceptance remain unproven or pending there.",
+    "The proof attachments referenced from audit reports (including gates.json, staged-payloads.json, proof.json, publication.json, screenshots, and private receipts) were not independently inspected in this subtask, except the linked Markdown appearance and comparison reports. No historical attachment is treated as fresh evidence.",
+    "Historical report finding counts overlap across reports and releases; the JSON does not claim a unique defect count or current finding count."
+  ],
+  "unavailableReferencedReports": [
+    {
+      "path": ".beads/reports/2026-10-02-tocktutor-code-review.md",
+      "referencedBy": ".agents/references/tocktutor.md:289",
+      "currentCheckoutStatus": "not found",
+      "reportedScope": "import/backup transaction, exact committed/archive bytes, and expiry after awaited preflight",
+      "effect": "Cannot inspect the cited report or its test/evidence details; independently review current import/export source and tests."
+    }
+  ],
+  "scopeStatement": {
+    "read": "Historical audit/review Markdown listed in readReports; linked Base, Mermaid appearance, and remaining-comparisons Markdown; root AGENTS.md; architecture.md, self-evolving.md, and tocktutor.md; review skill and its three mandatory references.",
+    "notRead": "TockTutor product source, test source, generated payloads, proof JSON files, screenshot pixels, package logs, and private temporary recovery artifacts.",
+    "freshVerification": "None. All old commands, test counts, screenshots, hashes, and acceptance statements remain historical claims."
+  }
+}

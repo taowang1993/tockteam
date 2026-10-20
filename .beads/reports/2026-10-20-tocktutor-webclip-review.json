@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "report": "2026-10-20-tocktutor-webclip-review",
+  "generatedAt": "2026-10-20T00:15:02.102Z",
+  "reviewer": "/root/webclip_review",
+  "objective": "File-by-file correctness and implementation review of the first-party source, tests, configuration, and docs in the TockTutor Web Clip package.",
+  "revisionContext": {
+    "reviewStartedAtHead": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+    "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+    "packageFilesChangedByConcurrentCommitsDuringReview": false,
+    "note": "HEAD advanced during the review through Raycast commits. The package had no committed diff from the starting HEAD to the reviewed HEAD; the only package worktree changes are the two files identified below.",
+    "packageSourceChangesByThisReview": [
+      "plugins/tocktutor/packages/tockbot-web-clip/src/client-api.ts",
+      "plugins/tocktutor/packages/tockbot-web-clip/tests/client-api.test.ts"
+    ]
+  },
+  "scope": {
+    "package": "plugins/tocktutor/packages/tockbot-web-clip",
+    "trackedPackageFiles": 49,
+    "firstPartyTextFilesAssigned": 32,
+    "firstPartyTextFilesFullyReviewed": 32,
+    "firstPartyTextFilesPartiallyReviewed": 0,
+    "firstPartyTextFilesUnread": 0,
+    "initialTextLineCountFromInventory": 6061,
+    "generatedTrackedFilesExcludedFromSourceReview": 17,
+    "generatedDirectory": "plugins/tocktutor/packages/tockbot-web-clip/lib/",
+    "thirdPartyNodeModules": "Excluded from first-party file review; package manifest and dependency declarations were reviewed."
+  },
+  "contextRead": [
+    {
+      "path": "AGENTS.md",
+      "reviewedRanges": "1-188",
+      "status": "fully-read"
+    },
+    {
+      "path": ".agents/references/tocktutor.md",
+      "reviewedRanges": "1-455",
+      "status": "fully-read"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/tdd/SKILL.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/tdd/references/tests.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/tdd/references/interface-design.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    }
+  ],
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/cordis.patch.yml",
+      "purpose": "Cordis bundle patch that composes this Host and browser-client package into the TockTutor profile.",
+      "sha256": "084d8b9dbe28a659772bcb89d73036c1665aae19179bdb23f2d46db30c7393fe",
+      "lineCount": 3,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 3,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/package.json",
+      "purpose": "Package identity, exports, runtime and development dependencies, and package scripts.",
+      "sha256": "6d7a12cfeaafc09d8fd272020f22d30b4fd32d315cdde1cd7174aecfaa22bc02",
+      "lineCount": 75,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 75,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/scripts/build-client.mjs",
+      "purpose": "esbuild entry point and browser-client bundle configuration.",
+      "sha256": "ed70f0a9a1d100a072f200b260a74931e7b1aaf28343db7dded86b45922ca1b7",
+      "lineCount": 22,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 22,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/src/client-api.ts",
+      "purpose": "Browser-to-Host API result validation, viewer URL input normalization, and client-side response bounds.",
+      "sha256": "f6cdad498797b0cf35d0407fff2613bb714683a67df7985245c85ea2bc95b870",
+      "lineCount": 242,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": true,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 242,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "Finding WCL-01 fixed locally by treating a dotted bare hostname plus numeric port as an HTTPS hostname input.",
+      "findingIds": [
+        "WCL-01"
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/src/client.tsx",
+      "purpose": "React Web Clip browser UI, navigation and request lifetimes, local viewer state, Reader and clip approval flows.",
+      "sha256": "2c2db524d5dec9bc0f48fbd4c2ca6fc8f7f6eabe772297b4345351263c44d431",
+      "lineCount": 637,
+      "lastCommittedRevision": "4b354e56ce72dc211b9a33495c6d527a51509f8b",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 637,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/src/fetch.ts",
+      "purpose": "Bounded outbound HTTP fetching, public-address validation and pinning, redirects, content decoding, and image/attachment handling.",
+      "sha256": "fba1e019dd4bc917505f994b6486e17f0345fc69f75b32c55bce4cbfae600f9a",
+      "lineCount": 592,
+      "lastCommittedRevision": "5cbb8980dfde4d1f164608a9f878a8a0db136957",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 592,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/src/index.ts",
+      "purpose": "Host Cordis plugin registration, service composition, route lifecycle, operation cancellation, and clip apply orchestration.",
+      "sha256": "64376460a007157d290aecf07160f4e740412c2ce61007bbd82f24fc14939585",
+      "lineCount": 502,
+      "lastCommittedRevision": "5cbb8980dfde4d1f164608a9f878a8a0db136957",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 502,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/src/reader.ts",
+      "purpose": "Bounded extraction and projection of safe readable text and related metadata from fetched HTML.",
+      "sha256": "9e9f747b008322678442808fe1f7bdac8b9fcf891bd068b0cbe9ab13d47fa39a",
+      "lineCount": 289,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 289,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/src/review.ts",
+      "purpose": "Clip destination normalization, preview construction, pending approval state, and one-use approval consumption.",
+      "sha256": "2399ecd1483140975471785d795163af53fcd7100bdd73e1d0ca4a33863ed2e1",
+      "lineCount": 313,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 313,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/src/server.ts",
+      "purpose": "Loopback HTTP server, request validation, bounded request bodies, API routing, and response headers.",
+      "sha256": "a78e76df86fc49973a118ba5c63c3e9423d0f33c3db722f49a04d9cc00c5879a",
+      "lineCount": 266,
+      "lastCommittedRevision": "5cbb8980dfde4d1f164608a9f878a8a0db136957",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 266,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/src/viewer.ts",
+      "purpose": "Viewer URL validation and normalization plus bounded tab, bookmark, and Reader preference state helpers.",
+      "sha256": "067d0e1b2ee8b2fa713df88cd87b3134d22319616bd4b0d4023a6a1178188ff6",
+      "lineCount": 324,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 324,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/attachment-fetch.test.ts",
+      "purpose": "Attachment fetch behavior, response limits, MIME checks, and cancellation cases.",
+      "sha256": "659e56faf60cd20802807cf52b77d1bad9541bb54774e5018b43647073f18e1d",
+      "lineCount": 127,
+      "lastCommittedRevision": "5cbb8980dfde4d1f164608a9f878a8a0db136957",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 127,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/attachment-host.test.ts",
+      "purpose": "Host attachment service behavior and bounded result handling.",
+      "sha256": "43d5fce9213012b40f33a07dc165024a394292fb2e474616c9f914b80792d632",
+      "lineCount": 148,
+      "lastCommittedRevision": "5cbb8980dfde4d1f164608a9f878a8a0db136957",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 148,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/attachment-server.test.ts",
+      "purpose": "Attachment API route behavior, response validation, and failure handling.",
+      "sha256": "873138ccce242bc250d6c5c344e9196952f8b8cc64fa05893727536f3da15cd9",
+      "lineCount": 111,
+      "lastCommittedRevision": "5cbb8980dfde4d1f164608a9f878a8a0db136957",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 111,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/client-api.test.ts",
+      "purpose": "Public client API parsers and viewer URL input normalization, including the regression added for the hostname-port input.",
+      "sha256": "a9dab17cc8db8f5b77144326ad670b642fc7c77a1fd880911c77cbbcff9bd7b6",
+      "lineCount": 159,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": true,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 159,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "Regression assertion added for WCL-01; existing unsafe-scheme rejection assertions remain in place.",
+      "findingIds": [
+        "WCL-01"
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/client-lifecycle.test.ts",
+      "purpose": "Browser client request and component lifecycle cancellation behavior.",
+      "sha256": "44a3039f6f359220338ab344af4ec141d5dbff267f3da884c110a387983b198d",
+      "lineCount": 14,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 14,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/clip-approval-deadline.test.ts",
+      "purpose": "Clip approval deadline, cancellation, and cleanup behavior.",
+      "sha256": "d9cdaab9ea96de5161200b77ed18a1fd730bde66722f7469477251cc56a8abe7",
+      "lineCount": 139,
+      "lastCommittedRevision": "a17244f08da6958e0481453f24660163e8cb0ab0",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 139,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/fetch.test.ts",
+      "purpose": "Public-address checks, pinned network requests, redirects, response limits, decoding, timeout, and cancellation behavior.",
+      "sha256": "8ca10ae14a083fa9d258a7122ac3b390306995518d8af4afadc1b5073ca552b3",
+      "lineCount": 284,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 284,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/fixtures/native-response.mjs",
+      "purpose": "Child-process fixture for controlled native HTTP response behavior in fetch tests.",
+      "sha256": "789defb25a7bb6aafabc6daaa19c1925da341c3ade620162b34d23d9239a3ba4",
+      "lineCount": 47,
+      "lastCommittedRevision": "5ef0d017428b5d49e96335f2c0bbb55c9ba920c4",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 47,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/image-fetch.test.ts",
+      "purpose": "Image response MIME, signature, size, and decode-bound behavior.",
+      "sha256": "28ca53111c468d7edd0225bba06b2f9f23bdec7a1143f4f6f8a828d1bbc82ed0",
+      "lineCount": 67,
+      "lastCommittedRevision": "ca27a799bfb31bc883ad1b05bba9a0191717979d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 67,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/loader-composition.test.ts",
+      "purpose": "Loader composition and surface-specific bundle wiring.",
+      "sha256": "3631ec77b208e1df3964d44d1abfa30b5d869c21114ccd5dcb0d050cbcf69442",
+      "lineCount": 122,
+      "lastCommittedRevision": "006f2ccd3d1cb8d2c6be6c728f99817b35e22445",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 122,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/native-response.test.ts",
+      "purpose": "Focused tests invoking the native response fixture and verifying streamed response completion.",
+      "sha256": "cf89228d9bd74b00b7e2a0190a764b3e16b4602e2cc22f95dc09668305f2bd1f",
+      "lineCount": 16,
+      "lastCommittedRevision": "5ef0d017428b5d49e96335f2c0bbb55c9ba920c4",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 16,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/packaged-consumer.test.ts",
+      "purpose": "Packed-package consumer/install integration and package export behavior.",
+      "sha256": "6a7f05d7470c5b67885966a047c02fc6388fc0eaa1c1cee9e44684d197448342",
+      "lineCount": 204,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 204,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/reader.test.ts",
+      "purpose": "Reader extraction, sanitization boundaries, and output/warning limits.",
+      "sha256": "a3d75722a3b6ed29ca210773e8a71e9ea2c72b39a5481667ecaad80d90040210",
+      "lineCount": 82,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 82,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/review.test.ts",
+      "purpose": "Clip preview validation, approval binding, one-use consumption, and pending review limits.",
+      "sha256": "663995c0d80aeabf3c67fd4f19fd513470a5d75d5328b97d390923c5a663169a",
+      "lineCount": 170,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 170,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/runtime-adapter.test.ts",
+      "purpose": "Runtime document creation adapter, destination safety, and exclusive-create behavior.",
+      "sha256": "2a70de31552e1b59873a67c1417e241cce2516d073bf957b214029a7c4ac2f4a",
+      "lineCount": 532,
+      "lastCommittedRevision": "5cbb8980dfde4d1f164608a9f878a8a0db136957",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 532,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/runtime-loader-integration.test.ts",
+      "purpose": "Host plugin lifecycle and composition through the real Loader and Runtime test seams.",
+      "sha256": "abc3e9207554f6e06fa6273051b64e3c3d0d01c0f7d1c38c48dd896bac5f9341",
+      "lineCount": 145,
+      "lastCommittedRevision": "a17244f08da6958e0481453f24660163e8cb0ab0",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 145,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/server.test.ts",
+      "purpose": "Loopback API request origin, method, body, timeout, abort, and response behavior.",
+      "sha256": "72c1c9d72895a5c487fa88e55f71b1865f827d88735462847ede82d6126c72d8",
+      "lineCount": 222,
+      "lastCommittedRevision": "427317e6d9e113098a78ff2484bb726c320fe6e5",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 222,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/viewer-state.test.ts",
+      "purpose": "Viewer state transitions, persistence parsing, bookmark behavior, tab limits, and ordering.",
+      "sha256": "acb3d2af59fdaa0aec331f4d40c3e1fc87cf09c159a95ae437e5689b3dfde271",
+      "lineCount": 100,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 100,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/viewer.test.ts",
+      "purpose": "Viewer URL and page projection helper behavior.",
+      "sha256": "8e3963eb9a3098e9efc6fbebc217146f31233a39e53d3810203fbcd3d8e8790c",
+      "lineCount": 81,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 81,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tsconfig.build.json",
+      "purpose": "TypeScript build output and declarations configuration.",
+      "sha256": "ed2dd921c2f1ab2e6e123e2bbb23af312df79a27904ab285f029a3a13a438ed6",
+      "lineCount": 11,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 11,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/tsconfig.json",
+      "purpose": "TypeScript project-wide compiler options and source inclusion.",
+      "sha256": "28b372b5a27b831fe8dfbfeeeb2cc51ef00a40bd4dc564ba0017e6fe2a216184",
+      "lineCount": 18,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 18,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "WCL-01",
+      "number": 1,
+      "severity": "Low",
+      "title": "Bare Web Clip hostnames with ports are rejected",
+      "impact": "Users entering a valid dotted hostname with a port, such as example.com:8080/article, receive an error even though the no-port bare hostname and explicit HTTPS URL work. This blocks navigation for that valid input form.",
+      "affectedPaths": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-web-clip/src/client-api.ts",
+          "lines": "20-34"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockbot-web-clip/tests/client-api.test.ts",
+          "lines": "24-40"
+        }
+      ],
+      "reproduction": {
+        "command": "node --input-type=module -e 'import { viewerInputUrl } from \"./src/client-api.ts\"; console.log(viewerInputUrl(\"example.com:8080/article\"))'",
+        "observedBeforeFix": "Rejected with: Enter a credential-free public HTTP(S) hostname.",
+        "adjacentCases": {
+          "example.com/article": "Accepted as https://example.com/article",
+          "https://example.com:8080/article": "Accepted as https://example.com:8080/article"
+        }
+      },
+      "fix": "viewerInputUrl now recognizes a dotted hostname followed by a numeric port as a scheme-less hostname input and prepends HTTPS. The regression assertion exercises the public helper.",
+      "verificationStatus": "Fixed locally; parent review and generated package verification remain.",
+      "beadsIssue": "tockteam-sri5.4"
+    }
+  ],
+  "unverifiedConcerns": [
+    {
+      "concern": "The browser UI registers WebViewer in both a root-scoped Workbench slot and a Desktop sidebar tab, and both instances use the same localStorage key.",
+      "whyUnverified": "This package review did not establish that both registrations can be mounted concurrently in the same storage context. No confirmed persistence race is claimed."
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --input-type=module -e 'import { viewerInputUrl } from \"./src/client-api.ts\"; for (const value of [\"example.com/article\", \"example.com:8080/article\", \"https://example.com:8080/article\"]) { try { console.log(JSON.stringify({ value, result: viewerInputUrl(value) })); } catch (error) { console.log(JSON.stringify({ value, rejected: error.message })); } }'",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-web-clip/",
+      "result": "Before fix: example.com/article and explicit HTTPS host:port accepted; bare example.com:8080/article rejected."
+    },
+    {
+      "phase": "RED",
+      "command": "node --test tests/client-api.test.ts",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-web-clip/",
+      "exitCode": 1,
+      "result": "Expected failure at the new example.com:8080/article assertion; 6 passed, 1 failed."
+    },
+    {
+      "phase": "GREEN",
+      "command": "node --test tests/client-api.test.ts",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-web-clip/",
+      "exitCode": 0,
+      "result": "7 passed, 0 failed."
+    },
+    {
+      "command": "pnpm run typecheck",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-web-clip/",
+      "exitCode": 0,
+      "result": "TypeScript no-emit check passed."
+    },
+    {
+      "command": "node --test --test-reporter=dot tests/attachment-fetch.test.ts tests/attachment-host.test.ts tests/attachment-server.test.ts tests/client-api.test.ts tests/client-lifecycle.test.ts tests/clip-approval-deadline.test.ts tests/fetch.test.ts tests/image-fetch.test.ts tests/loader-composition.test.ts tests/native-response.test.ts tests/reader.test.ts tests/review.test.ts tests/runtime-adapter.test.ts tests/runtime-loader-integration.test.ts tests/server.test.ts tests/viewer-state.test.ts tests/viewer.test.ts",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-web-clip/",
+      "exitCode": 0,
+      "result": "All 17 selected direct package test files passed (98 reported passing test dots)."
+    },
+    {
+      "command": "git diff --check",
+      "workingDirectory": ".",
+      "exitCode": 0,
+      "result": "No whitespace errors."
+    }
+  ],
+  "gaps": [
+    {
+      "item": "plugins/tocktutor/packages/tockbot-web-clip/tests/packaged-consumer.test.ts",
+      "status": "File fully read; test not run.",
+      "reason": "It packs and installs the package and contacts an external HTTP endpoint; the assignment explicitly forbids package install/build operations and permits focused direct tests only."
+    },
+    {
+      "item": "plugins/tocktutor/packages/tockbot-web-clip/lib/",
+      "status": "17 tracked generated files excluded and not rebuilt.",
+      "reason": "The assignment reserves generated payload build verification to the parent reviewer."
+    },
+    {
+      "item": "Browser, native launcher, and full-wrapper verification",
+      "status": "Not run.",
+      "reason": "Explicitly outside this review assignment; the input normalization bug is isolated to a pure helper and verified with direct unit tests."
+    }
+  ]
+}

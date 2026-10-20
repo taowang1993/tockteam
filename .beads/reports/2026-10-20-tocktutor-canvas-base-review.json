@@ -1,0 +1,682 @@
+{
+  "report": "2026-10-20 TockTutor Workbench Base and Canvas file-by-file implementation review",
+  "reviewer": "/root/webclip_review",
+  "reviewRevision": "312659e49ae865d875365471b901b46c92bbbbb3",
+  "scope": {
+    "package": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+    "includedPatterns": [
+      "src/base-*",
+      "src/canvas*",
+      "tests/base-*",
+      "tests/canvas*"
+    ],
+    "assignedFirstPartyFiles": 34,
+    "completeFiles": 34,
+    "totalLines": 12228,
+    "generatedFilesIncluded": 0,
+    "sourceFilesAndTestsOnly": true
+  },
+  "reviewMethod": {
+    "coverage": "All 34 assigned tracked text files were read in bounded chunks through their final line. Every file has one continuous full-range record below; all current hashes and line counts match the initial coverage ledger.",
+    "areas": [
+      "correctness and data preservation",
+      "security and untrusted formula handling",
+      "revision-bound writes and stale results",
+      "pointer and component lifetime cleanup",
+      "bounded inputs and performance",
+      "architecture boundaries and test quality"
+    ],
+    "disposition": "Read-only review; no assigned source or test file was changed."
+  },
+  "provenance": {
+    "disposition": "Derived source and test material remains first-party scoped content: no assigned file was excluded as vendored. Provenance is recorded explicitly and all derived adaptations were read in full.",
+    "baseEvaluator": {
+      "repository": "https://github.com/taowang1993/tockbot",
+      "revision": "af214b2d1a5df8ca23bf99fad9f0408a07c2e4ba",
+      "sourceFiles": [
+        "NotesBaseFilterTree.ts",
+        "NotesBaseFormula.ts",
+        "NotesBaseFormulaArithmetic.ts",
+        "NotesBaseFormulaHtml.ts",
+        "NotesBaseFormulaIcon.ts",
+        "NotesBaseFormulaImage.ts",
+        "NotesBaseFormulaLink.ts",
+        "NotesBaseFormulaObject.ts",
+        "NotesBaseFormulaPath.ts",
+        "NotesBaseFormulaRegex.ts",
+        "NotesBaseFormulaSyntax.ts",
+        "NotesBaseFormulaTags.ts",
+        "NotesBaseFormulaValue.ts",
+        "NotesBaseSummaryUnique.ts",
+        "NotesMediaEmbeds.ts",
+        "NotesTemplates.ts",
+        "notes-tags.ts"
+      ],
+      "sourcePathsRecordedIn": "src/base-evaluator-provenance.ts",
+      "adaptations": "NodeNext imports, narrowed unknown contracts, pure helper extraction, fail-closed conjunction evaluation, bounded regexp work, and explicit unsupported results for invalid/oversized conversions and nonfinite summaries."
+    },
+    "baseView": {
+      "repository": "https://github.com/taowang1993/tockbot",
+      "revision": "af214b2d1a5df8ca23bf99fad9f0408a07c2e4ba",
+      "sourceFiles": [
+        "NotesBaseClipboard.ts",
+        "NotesBaseFilterTree.ts",
+        "NotesBaseView.tsx"
+      ],
+      "sourcePathsRecordedIn": "src/base-view-provenance.ts",
+      "adaptations": "Caller-hydrated bounded snapshots, inert map-label output, exact revision/property/rollback inputs, and caller-controlled selection/search/copy/export/persistence."
+    },
+    "canvas": {
+      "repository": "https://github.com/taowang1993/tockbot",
+      "revision": "af214b2d1a5df8ca23bf99fad9f0408a07c2e4ba",
+      "sourceFiles": [
+        "NotesCanvasDuplication.ts",
+        "NotesCanvasEdges.ts",
+        "NotesCanvasGeometry.ts",
+        "NotesCanvasIdentity.ts",
+        "NotesCanvasLinks.ts",
+        "NotesCanvasNodes.ts",
+        "NotesCanvasView.tsx"
+      ],
+      "sourcePathsRecordedIn": "src/canvas-provenance.ts",
+      "adaptations": "Bounded JSON parsing/output checks, retained cross-kind identity uniqueness, extracted pure mutations, and controlled exact-source/revision change requests without upstream React/native authority."
+    },
+    "derivedTestVectors": {
+      "repository": "https://github.com/taowang1993/tockbot",
+      "revision": "af214b2d1a5df8ca23bf99fad9f0408a07c2e4ba",
+      "evidence": "Tests/base-formula-manifest.test.tsx and tests/base-formula-oracle.test.tsx identify their Tockbot vector origins; tests/base-formula-upstream.test.tsx identifies Tockbot NotesBaseFormula.test.ts vectors. All three assigned first-party test files were read fully; the latter is 6,590 lines."
+    }
+  },
+  "summary": {
+    "confirmedFindingCount": 0,
+    "disposition": "No confirmed defects.",
+    "unverifiedConcerns": []
+  },
+  "findings": [],
+  "tests": [
+    {
+      "command": "node --test tests/base-executable-port.test.ts tests/canvas-base.test.ts tests/canvas-mutations-port.test.ts",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Passed: 39 tests; failed: 0; skipped: 0.",
+      "resourceReview": "Direct Node test runner only; formula-port includes a synchronous child-process regex timeout case. Other tests use in-memory inputs and one source-file read; no application server, browser, native process, or persistent fixture writes."
+    },
+    {
+      "command": "node_modules/.bin/vitest run --environment jsdom tests/base-executable-view.test.tsx tests/base-formula-manifest.test.tsx tests/base-formula-oracle.test.tsx tests/base-formula-upstream.test.tsx tests/base-new-note-dialog.test.tsx tests/canvas-board.test.tsx tests/canvas-edge-endpoints.test.tsx tests/canvas-invalid.test.tsx",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Passed: 8 test files; 346 tests; failed: 0.",
+      "resourceReview": "Component tests run in jsdom, use Testing Library cleanup, and do not launch a browser/application/server. Canvas board tests exercise pointer listener cleanup on cancel and unmount; formula tests restore fake timers in finally blocks."
+    },
+    {
+      "command": "node --test tests/base-authoring.test.ts tests/base-note.test.ts",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Not run: both tests import ../dist/*.js generated package output, which is outside this review and no build was authorized."
+    },
+    {
+      "command": "pnpm test",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Not run: package script begins with pnpm run build and writes generated dist output."
+    },
+    {
+      "command": "pnpm run typecheck",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Not run: package script begins with pnpm run generate:typert and writes generated output."
+    }
+  ],
+  "gaps": [
+    "The two tests importing generated dist output were not run; no generated output was built or inspected.",
+    "The package-level test and typecheck scripts were not run because they generate dist/typert output. Parent owns later build and generated-payload verification.",
+    "Browser, native, wrapper, and full package verification were outside this assignment."
+  ],
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts",
+      "purpose": "Makes source-preserving additions and edits to executable Base view definitions.",
+      "sha256": "f08a9cb6dae15007b8c01d3ab72ce013726455da52acb728da4f53e670253423",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 74,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 74
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-edit.ts",
+      "purpose": "Stages exact-revision frontmatter edits for Base table cells with rollback data.",
+      "sha256": "bd8c3aa6c8d21a10dd593c4455ebf53967a3fcf9a7b24102a8350916a21d1562",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 64,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 64
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-evaluator-provenance.ts",
+      "purpose": "Records pinned Tockbot formula-evaluator provenance and TockTeam adaptations.",
+      "sha256": "a9963056e0bcacdcd68bdd6cb8aa329cc0f4de387242417b6f762aa84facd4c6",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 31,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 31
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": [],
+      "provenanceRef": "baseEvaluator"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx",
+      "purpose": "Renders controlled executable Base views, authoring controls, edits, search, and exports.",
+      "sha256": "84686047ceb50bf203e649ee5ae846408200084f87be1b296a4201fca32caef9",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 596,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 596
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-new-note-dialog.tsx",
+      "purpose": "Collects a Base note name and destination and presents the resolved path before creation.",
+      "sha256": "a6845abf9dd8cf862909acb0b67b2c68f563cc6c225ca54ec96dbfb4dd27e3a5",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 59,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 59
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-note.ts",
+      "purpose": "Validates and resolves vault-relative paths for new notes from a Base.",
+      "sha256": "f5dc6598aa2e9d4c7682cbd72aa68fe706c00cce4ad1496965be9eaffff002e3",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 22,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 22
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts",
+      "purpose": "Parses the bounded, fail-closed subset of Obsidian Bases used by the workbench.",
+      "sha256": "f58b774d58256edf3f912ebe3c4c8c9181efa893e82058b6e4a390965ea39f72",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 346,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 346
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+      "purpose": "Hydrates bounded files and evaluates one Base view’s filters, formulas, ordering, search, and summaries.",
+      "sha256": "37ae1aca2a168e537de02eeb72ad4b9d8adc278cc1bb1a0cccc163b993f49c91",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 326,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 326
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-spreadsheet.ts",
+      "purpose": "Serializes visible Base rows and selected cells to bounded spreadsheet-safe TSV/CSV.",
+      "sha256": "f5bf9527be749f4ed7d876e0f7b3a768690db4256d87f610d6a0b8ea15886fb7",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 86,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 86
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-view-model.ts",
+      "purpose": "Builds layout-neutral Base rows, columns, cell edit metadata, and coordinates.",
+      "sha256": "dc781e046e531ab458189cf9ac2c31e50e3021ce7881bf985b76cd6d1a12373d",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 137,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 137
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-view-provenance.ts",
+      "purpose": "Records pinned Tockbot Base-view provenance and TockTeam adaptations.",
+      "sha256": "1168f48dfad47251162224b29699ffff94ff942dbb84f58e82482214423f808f",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 16,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 16
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": [],
+      "provenanceRef": "baseView"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-board.tsx",
+      "purpose": "Renders a controlled browser Canvas board with revision-bound edit requests and pointer cleanup.",
+      "sha256": "df68a8aad7053ee81d3e71e6e20017f6a93fede93a88c8ec17f3cca07b610662",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 631,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 631
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-change.ts",
+      "purpose": "Packages a bounded Canvas mutation with the prior source and expected revision.",
+      "sha256": "b66868dcadc0b4739056bf9005198310e7a18c5253b6a5d70ee998f47300d0aa",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 39,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 39
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-edges.ts",
+      "purpose": "Creates, reconnects, labels, colors, and deletes validated Canvas connections.",
+      "sha256": "41523261576a7b8da52f34687a6df552dd7390dacfc2260fce985eebaf3e6db2",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 150,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 150
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-geometry.ts",
+      "purpose": "Defines bounded Canvas geometry, sides, snapping, and resize calculations.",
+      "sha256": "aa1687dfb35b2323a53b007b8a1d172aa97466c8b9d31ac2d152482baa885149",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 59,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 59
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-identity.ts",
+      "purpose": "Rejects duplicate node and edge identities before Canvas mutation.",
+      "sha256": "57a3d03d621d3df18250811d6e387e0aa18326f98f2cddecca1202767205dfa3",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 18,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 18
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-links.ts",
+      "purpose": "Normalizes and validates credential-free HTTP(S) Canvas links.",
+      "sha256": "e05fc5a5d54a85e1c833bf4ad2eef0bb167ef74936fc1750fb16c87b633e96eb",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 40,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 40
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-nodes.ts",
+      "purpose": "Creates, edits, moves, groups, duplicates, and deletes Canvas cards and groups.",
+      "sha256": "c567436116c718b9d2691968ffb97d796a816300e533422fb3615a024db07d5a",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 347,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 347
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-provenance.ts",
+      "purpose": "Records pinned Tockbot Canvas provenance and TockTeam adaptations.",
+      "sha256": "7644c8e5f072819d77ed36b2e14d4d148c658592c934e97fac0a6d0bf24a348c",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 21,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 21
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": [],
+      "provenanceRef": "canvas"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas.ts",
+      "purpose": "Parses, projects, bounds, and serializes JSON Canvas documents while retaining unknown fields.",
+      "sha256": "4e2326d2d4a7c277bbf7f9e5ff5384cde82fc4ca1da16ba03f1a71f2a0f525e9",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 231,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 231
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-authoring.test.ts",
+      "purpose": "Checks source-preserving Base view authoring and parser round trips; imports generated dist output.",
+      "sha256": "c14a3ea85051b5f839d3d0ac447417d940335daf7ffb131ee78d97de5b193efd",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 109,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 109
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+      "purpose": "Checks Base parse/query/model/edit/export behavior and bounded formula-evaluator integration.",
+      "sha256": "c4c48b2ef743c951b555c96d7e74cc8175fcf31d4f08c230e488432715d15e8a",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 417,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 417
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-view.test.tsx",
+      "purpose": "Checks Base view rendering, search, authoring, export, cell editing, and stale-write behavior.",
+      "sha256": "0126ecab75d4af260d7c282fb23be3d117dcdf5c86e977705e632072db1f8be6",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 527,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 527
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-manifest.test.tsx",
+      "purpose": "Locks documented formula-function support and explicit bounded divergences.",
+      "sha256": "0238d42bf43ee0aa3eae7b714607f14a108cebdb9d34b61281cd8753e43d6272",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 116,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 116
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": [],
+      "provenanceRef": "derivedTestVectors"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-oracle.test.tsx",
+      "purpose": "Checks linked Tockbot formula and function examples against the adapted evaluator.",
+      "sha256": "11822937f32565f1ba77e11234509263a68b6bc09a993d8f82c8f6903d6cdb6e",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 214,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 214
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": [],
+      "provenanceRef": "derivedTestVectors"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-port.test.ts",
+      "purpose": "Checks evaluator contracts, filter bounds, regex isolation, and absence of unsafe execution imports.",
+      "sha256": "a7f202cf845d3bba5c6fe4b058be003b5923373a6203bc96fd5f11003f3e4321",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 178,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 178
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-upstream.test.tsx",
+      "purpose": "Exercises the full first-party adaptation of pinned Tockbot NotesBaseFormula regression vectors.",
+      "sha256": "1ccb0e3b732f320be0ed62e15aa11a3e734f90d5dbd61d721773438772535a1b",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 6590,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 6590
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": [],
+      "provenanceRef": "derivedTestVectors"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-new-note-dialog.test.tsx",
+      "purpose": "Checks new-note path preview, confirmation, and uncertain-write recovery.",
+      "sha256": "1145f6f1013c291f350aeb0a21443fa012133ffc0023d33fa1febcde75b3bd91",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 30,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 30
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-note.test.ts",
+      "purpose": "Checks vault, current-folder, and chosen-folder note path resolution; imports generated dist output.",
+      "sha256": "614c061eb24a1677662730c80310359c6ccedebc617f75ffed171b73a68f8536",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 14,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 14
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/canvas-base.test.ts",
+      "purpose": "Checks Canvas field preservation and Base projection fails closed without formula execution.",
+      "sha256": "44b2ee94f44b1ce2537f445e855eac17d727872dd045ab6ef877ffcec89fd9a8",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 92,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 92
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/canvas-board.test.tsx",
+      "purpose": "Checks Canvas board interactions, controlled changes, pointer lifecycle, and supported operations.",
+      "sha256": "c2a83b11479559207d669f4fe060b631253ee0f35abd5778edf2733b5b97713f",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 286,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 286
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/canvas-edge-endpoints.test.tsx",
+      "purpose": "Checks Canvas edge endpoint identity and dangling/cross-kind ID rejection.",
+      "sha256": "0a093b4a220b80763fbdbd20fd3827906fa7fee63ba58df02f5feefbcf6320dc",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 43,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 43
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/canvas-invalid.test.tsx",
+      "purpose": "Checks invalid Canvas display, state reset, and React render-loop safety.",
+      "sha256": "46893312d035425b7793f695c06086c77cf1953f1fd956f5ce7e321f8efd5e8f",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 34,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 34
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/canvas-mutations-port.test.ts",
+      "purpose": "Checks lossless bounded Canvas mutations, identity, geometry, and rollback inputs.",
+      "sha256": "2d01397a020b49e26bf155422e1bae1d0fd33cb6a04bc66cfca9655018c972c4",
+      "revision": "312659e49ae865d875365471b901b46c92bbbbb3",
+      "lineCount": 285,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 285
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    }
+  ]
+}

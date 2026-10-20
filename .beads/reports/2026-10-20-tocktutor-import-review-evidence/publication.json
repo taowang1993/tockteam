@@ -1,0 +1,24 @@
+{
+  "createdAt": "2026-10-20T00:33:37.374Z",
+  "scope": "Isolated real Workbench route and ImportExportReviewPanel with controlled Host and Desktop adapters; no native Electron or parity acceptance claim",
+  "rootPid": 43426,
+  "cleanupRechecked": true,
+  "allowlist": [
+    {
+      "name": "tocktutor-web-viewer-proof.png",
+      "source": "/private/tmp/tocktutor-import-browser-parent-20261020/tocktutor-web-viewer-proof.png",
+      "sha256": "09531939b69485270ef9d5e7edfafbc45912f5f2ced1872776ad33196757d248"
+    },
+    {
+      "name": "tocktutor-import-review-proof.png",
+      "source": "/private/tmp/tocktutor-import-browser-parent-20261020/tocktutor-import-review-proof.png",
+      "sha256": "c00e371c02ad4877211227d2d9f1c2cb8ff3a2bd69aea986c3963f8cfabde9e1"
+    },
+    {
+      "name": "proof.json",
+      "source": "/private/tmp/tocktutor-import-browser-parent-20261020/proof.json",
+      "sha256": "6e593d3e9bce28c464ad67df8de5a61aa46d3accb0c55e335915e2e2c8b2483c"
+    }
+  ],
+  "destination": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-20-tocktutor-import-review-evidence"
+}

@@ -1,0 +1,19 @@
+{
+  "createdAt": "2026-10-20T00:30:39.449Z",
+  "scope": "Isolated real Web Viewer form and Workbench route with controlled Host and Desktop adapters; no native Electron or parity acceptance claim",
+  "rootPid": 38718,
+  "cleanupRechecked": true,
+  "allowlist": [
+    {
+      "name": "tocktutor-web-viewer-proof.png",
+      "source": "/private/tmp/tocktutor-web-viewer-parent-20261020/tocktutor-web-viewer-proof.png",
+      "sha256": "09531939b69485270ef9d5e7edfafbc45912f5f2ced1872776ad33196757d248"
+    },
+    {
+      "name": "proof.json",
+      "source": "/private/tmp/tocktutor-web-viewer-parent-20261020/proof.json",
+      "sha256": "dbdfcfdfe13b5bad96f3a387d495ba840434ff0018a255561eb3471f13417b72"
+    }
+  ],
+  "destination": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-20-tocktutor-web-viewer-evidence"
+}

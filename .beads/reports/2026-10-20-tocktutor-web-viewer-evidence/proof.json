@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-20T00:26:03.089Z",
+  "rootPid": 38718,
+  "session": "tocktutor-web-viewer-38718",
+  "evidenceRoot": "/private/tmp/tocktutor-web-viewer-parent-20261020",
+  "geometry": [
+    1512,
+    949,
+    2
+  ],
+  "theme": {
+    "requested": "dark",
+    "inlineColorScheme": "dark",
+    "computedColorScheme": "dark",
+    "rootSkin": null,
+    "bodySkin": null
+  },
+  "route": "/tocktutor/One.md",
+  "activePanel": "web",
+  "editorMode": "live-preview",
+  "scenarios": [
+    {
+      "name": "host-port-prefix",
+      "input": "example.com:8080/article",
+      "expectedRequestUrl": "https://example.com:8080/article",
+      "renderedTitle": "Approved Inert Page",
+      "renderedText": "Approved Inert Page\n\nReturned by the controlled Host fixture.",
+      "passed": true
+    },
+    {
+      "name": "default-https-prefix",
+      "input": "example.com/article",
+      "expectedRequestUrl": "https://example.com/article",
+      "passed": true
+    },
+    {
+      "name": "explicit-https-normalization",
+      "input": "HTTPS://Example.COM:443/secure",
+      "expectedRequestUrl": "https://example.com/secure",
+      "passed": true
+    },
+    {
+      "name": "rejected-private IP host",
+      "input": "http://127.0.0.1/",
+      "label": "private IP host",
+      "alert": "Enter a credential-free public HTTP(S) hostname.",
+      "hostCallsBefore": 3,
+      "hostCallsAfter": 3,
+      "passed": true
+    },
+    {
+      "name": "rejected-local hostname",
+      "input": "http://localhost/",
+      "label": "local hostname",
+      "alert": "Enter a credential-free public HTTP(S) hostname.",
+      "hostCallsBefore": 3,
+      "hostCallsAfter": 3,
+      "passed": true
+    },
+    {
+      "name": "rejected-embedded credentials",
+      "input": "https://user:secret@example.com/",
+      "label": "embedded credentials",
+      "alert": "Enter a credential-free public HTTP(S) hostname.",
+      "hostCallsBefore": 3,
+      "hostCallsAfter": 3,
+      "passed": true
+    },
+    {
+      "name": "rejected-javascript scheme",
+      "input": "javascript:alert(1)",
+      "label": "javascript scheme",
+      "alert": "Enter a credential-free public HTTP(S) hostname.",
+      "hostCallsBefore": 3,
+      "hostCallsAfter": 3,
+      "passed": true
+    },
+    {
+      "name": "rejected-file scheme",
+      "input": "file:///etc/passwd",
+      "label": "file scheme",
+      "alert": "Enter a credential-free public HTTP(S) hostname.",
+      "hostCallsBefore": 3,
+      "hostCallsAfter": 3,
+      "passed": true
+    }
+  ],
+  "hostApiCalls": [
+    {
+      "method": "POST",
+      "path": "/web-clip/api/viewer",
+      "body": {
+        "url": "https://example.com:8080/article"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/web-clip/api/viewer",
+      "body": {
+        "url": "https://example.com/article"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/web-clip/api/viewer",
+      "body": {
+        "url": "https://example.com/secure"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/web-clip/api/viewer",
+      "body": {
+        "url": "https://example.com:8080/article"
+      }
+    }
+  ],
+  "browserErrors": [],
+  "externalRequests": [],
+  "screenshot": {
+    "path": "/private/tmp/tocktutor-web-viewer-parent-20261020/tocktutor-web-viewer-proof.png",
+    "sha256": "09531939b69485270ef9d5e7edfafbc45912f5f2ced1872776ad33196757d248",
+    "bytes": 109818,
+    "identity": {
+      "dev": "16777234",
+      "ino": "479828224",
+      "uid": "501",
+      "gid": "0",
+      "mode": "33188",
+      "nlink": "1",
+      "size": "109818",
+      "mtimeNs": "1792455966124645088",
+      "ctimeNs": "1792455966124645088"
+    },
+    "pixels": [
+      3024,
+      1898
+    ],
+    "localOnly": true
+  },
+  "cleanup": {
+    "verified": true,
+    "remaining": [],
+    "processGroups": [
+      38745,
+      38754,
+      38755,
+      38797,
+      38837
+    ],
+    "observed": [
+      {
+        "pid": 38745,
+        "ppid": 38718,
+        "pgid": 38745,
+        "startedAt": "Tue Oct 20 08:26:03 2026",
+        "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-38718 open http://127.0.0.1:54055/tocktutor/One.md --config=/private/tmp/tocktutor-web-viewer-parent-20261020/playwright.json"
+      },
+      {
+        "pid": 38754,
+        "ppid": 1,
+        "pgid": 38754,
+        "startedAt": "Tue Oct 20 08:26:03 2026",
+        "command": "/opt/homebrew/Cellar/node@24/24.22.0/bin/node /Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/entry/cliDaemon.js tocktutor-web-viewer-38718 --config=/private/tmp/tocktutor-web-viewer-parent-20261020/playwright.json"
+      },
+      {
+        "pid": 38755,
+        "ppid": 38754,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:03 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --use-mock-keychain --disable-blink-features=AutomationControlled --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --remote-debugging-pipe --no-startup-window"
+      },
+      {
+        "pid": 38763,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:03 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (GPU).app/Contents/MacOS/Google Chrome for Testing Helper (GPU) --type=gpu-process --gpu-recent-crash-count=0 --disable-breakpad --headless --enable-unsafe-swiftshader --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --start-stack-profiler --gpu-preferences=WAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAADAAAAAEAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=28"
+      },
+      {
+        "pid": 38764,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:03 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --mute-audio --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --start-stack-profiler --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=27"
+      },
+      {
+        "pid": 38765,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:03 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --mute-audio --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=48"
+      },
+      {
+        "pid": 38767,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:04 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --top-chrome-webui --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --start-stack-profiler --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=2677651858771 --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708991934122588 --seatbelt-client=81"
+      },
+      {
+        "pid": 38768,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:04 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=2677651883440 --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708993808206286 --seatbelt-client=81"
+      },
+      {
+        "pid": 38769,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:04 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=2677651883745 --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708992871164437 --seatbelt-client=81"
+      },
+      {
+        "pid": 38797,
+        "ppid": 38718,
+        "pgid": 38797,
+        "startedAt": "Tue Oct 20 08:26:04 2026",
+        "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-38718 run-code async page => {\\012      const pageErrors = []\\012      const consoleErrors = []\\012      const requests = []\\012      const failedRequests = []\\012      page.on('pageerror', error => pageErrors.push(error.message))\\012      page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })\\012      page.on('request', request => requests.push(request.url()))\\012      page.on('requestfailed', request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText ?? null }))\\012      await page.addInitScript(() => {\\012        const errors = []\\012        Object.defineProperty(window, '__harnessRuntimeErrors', { configurable: false, value: errors })\\012        addEventListener('error', event => errors.push({ type: 'error', message: event.message, source: event.filename, line: event.lineno }))\\012        addEventListener('unhandledrejection', event => errors.push({ type: 'unhandledrejection', message: String(event.reason) }))\\012        const original = console.error.bind(console)\\012        console.error = (...args) => { errors.push({ type: 'console.error', message: args.map(String).join(' ') }); original(...args) }\\012      })\\012      await page.reload({ waitUntil: 'domcontentloaded' })\\012      await page.locator('.tocktutor-workbench[data-phase=\"ready\"]').waitFor()\\012      const geometry = await page.evaluate(() => [innerWidth, innerHeight, devicePixelRatio])\\012      if (JSON.stringify(geometry) !== '[1512,949,2]') throw new Error('Browser viewport or device scale mismatch: ' + JSON.stringify(geometry))\\012      const workspaceButton = page.getByRole('button', { name: 'Workspace', exact: true })\\012      await workspaceButton.click()\\012      await page.getByRole('menuitem', { name: 'Web Viewer', exact: true }).click()\\012      const form = page.getByRole('form', { name: 'Web Viewer Address' })\\012      await form.waitFor({ state: 'visible' })\\012      const input = form.getByRole('textbox', { name: 'URL', exact: true })\\012      const go = form.getByRole('button', { name: 'Go', exact: true })\\012      const frame = page.frameLocator('webview iframe[title=\"Approved Viewer Document\"]')\\012      const heading = frame.getByRole('heading', { name: 'Approved Inert Page', exact: true })\\012      const readViewState = async () => page.evaluate(() => {\\012        const root = document.querySelector('.tocktutor-workbench')\\012        const utility = document.querySelector('[aria-label=\"Workbench Utilities\"][data-view=\"web\"]')\\012        const editor = root?.querySelector('.tocktutor-crepe-editor .ProseMirror, .cm-content, section[aria-label=\"Reading View\"]')\\012        const editorMode = editor?.matches('.cm-content') ? 'source' : editor?.matches('.ProseMirror') ? 'live-preview' : editor ? 'reading' : null\\012        const form = utility?.querySelector('form[aria-label=\"Web Viewer Address\"]')\\012        const frame = utility?.querySelector('webview iframe[title=\"Approved Viewer Document\"]')\\012        const errors = utility?.querySelectorAll('[role=\"alert\"]') ?? []\\012        return {\\012          geometry: [innerWidth, innerHeight, devicePixelRatio],\\012          route: decodeURIComponent(location.pathname),\\012          phase: root?.getAttribute('data-phase') ?? null,\\012          activePanel: utility?.getAttribute('data-view') ?? null,\\012          panelVisible: utility !== null && !utility.hidden && utility.getBoundingClientRect().width > 0,\\012          formVisible: form !== null && form.getBoundingClientRect().width > 0,\\012          urlInput: form?.querySelector('input[aria-label=\"URL\"]')?.value ?? null,\\012          webViewerMode: form ? 'web-viewer' : null,\\012          editorMode,\\012          inlineColorScheme: document.documentElement.style.colorScheme,\\012          computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\\012          rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\\012          bodySkin: document.body.dataset.tockteamSkin ?? null,\\012          frameSandbox: frame?.getAttribute('sandbox') ?? null,\\012          frameAllowsScripts: frame?.hasAttribute('allow-scripts') ?? false,\\012          viewerAlerts: Array.from(errors).map(node => node.innerText.trim()),\\012          apiCalls: window.__proof.apiCalls,\\012          approvedDocuments: window.__proof.approvedDocuments.map(({ frameId, html, url }) => ({ frameId, htmlLength: html.length, url })),\\012          loadUrls: window.__proof.loadUrls,\\012          unexpectedFetches: window.__proof.unexpectedFetches,\\012          runtimeErrors: window.__proof.runtimeErrors,\\012          sidebarRegistered: window.__proof.sidebarRegistered,\\012        }\\012      })\\012      const calls = async () => page.evaluate(() => window.__proof.apiCalls)\\012      const submitAccepted = async (value, expectedUrl) => {\\012        await input.fill(value)\\012        await go.click()\\012        await heading.waitFor()\\012        await page.waitForFunction(expected => document.querySelector('form[aria-label=\"Web Viewer Address\"] input[aria-label=\"URL\"]')?.value === expected, expectedUrl)\\012        const state = await readViewState()\\012        const last = state.apiCalls.at(-1)\\012        if (last?.path !== '/web-clip/api/viewer' || last.method !== 'POST' || last.body?.url !== expectedUrl) throw new Error('Normalized Host request mismatch for ' + value + ': ' + JSON.stringify(last))\\012        if (state.activePanel !== 'web' || state.webViewerMode !== 'web-viewer' || state.frameSandbox !== '' || state.frameAllowsScripts) throw new Error('The Web Viewer did not render the approved page in an inert frame: ' + JSON.stringify(state))\\012        if (state.viewerAlerts.length !== 0) throw new Error('Unexpected Web Viewer alert after accepted URL: ' + JSON.stringify(state.viewerAlerts))\\012        return state\\012      }\\012      const submitRejected = async (value, label) => {\\012        const beforeCalls = (await calls()).length\\012        await input.fill(value)\\012        await go.click()\\012        const alert = page.locator('[aria-label=\"Workbench Utilities\"][data-view=\"web\"] [role=\"alert\"]').first()\\012        await alert.waitFor({ state: 'visible' })\\012        const after = await calls()\\012        if (after.length !== beforeCalls) throw new Error('Rejected URL reached the Host API: ' + label)\\012        const text = await alert.innerText()\\012        if (!text.trim()) throw new Error('Rejected URL did not explain the validation error: ' + label)\\012        const state = await readViewState()\\012        if (state.frameSandbox !== '' || state.apiCalls.length !== beforeCalls) throw new Error('Rejected URL replaced the approved page: ' + label)\\012        return { input: value, label, alert: text.trim(), hostCallsBefore: beforeCalls, hostCallsAfter: after.length }\\012      }\\012\\012      const hostPortState = await submitAccepted('example.com:8080/article', 'https://example.com:8080/article')\\012      const pageText = await frame.locator('body').innerText()\\012      if (!pageText.includes('Approved Inert Page') || !pageText.includes('Returned by the controlled Host fixture.')) throw new Error('Approved inert Host page content was not visible: ' + pageText)\\012      const sandbox = await page.locator('webview iframe[title=\"Approved Viewer Document\"]').getAttribute('sandbox')\\012      if (sandbox !== '') throw new Error('Approved Host HTML must run without sandbox permissions.')\\012      const defaultHostnameState = await submitAccepted('example.com/article', 'https://example.com/article')\\012      const explicitHttpsState = await submitAccepted('HTTPS://Example.COM:443/secure', 'https://example.com/secure')\\012      const rejections = []\\012      for (const [value, label] of [\\012        ['http://127.0.0.1/', 'private IP host'],\\012        ['http://localhost/', 'local hostname'],\\012        ['https://user:secret@example.com/', 'embedded credentials'],\\012        ['javascript:alert(1)', 'javascript scheme'],\\012        ['file:///etc/passwd', 'file scheme'],\\012      ]) rejections.push(await submitRejected(value, label))\\012      const finalState = await submitAccepted('example.com:8080/article', 'https://example.com:8080/article')\\012      const finalPageText = await frame.locator('body').innerText()\\012      const errors = await page.evaluate(() => window.__proof.runtimeErrors)\\012      const requestUrls = requests.filter(url => /^https?:/u.test(url))\\012      const externalRequests = requestUrls.filter(url => new URL(url).origin !== new URL(\"http://127.0.0.1:54055/tocktutor/One.md\").origin)\\012      const networkEvidence = { requests, failedRequests, externalRequests }\\012      if (externalRequests.length || failedRequests.length || (await page.evaluate(() => window.__proof.unexpectedFetches.length)) !== 0) throw new Error('Unexpected or failed browser network request: ' + JSON.stringify(networkEvidence))\\012      if (errors.length || pageErrors.length || consoleErrors.length) throw new Error('Browser runtime errors: ' + JSON.stringify({ errors, pageErrors, consoleErrors }))\\012      const theme = await page.evaluate(() => ({ inline: document.documentElement.style.colorScheme, computed: getComputedStyle(document.documentElement).colorScheme, rootSkin: document.documentElement.dataset.tockteamSkin ?? null, bodySkin: document.body.dataset.tockteamSkin ?? null }))\\012      if (theme.inline !== 'dark' || theme.computed !== 'dark' || theme.rootSkin !== null || theme.bodySkin !== null) throw new Error('Canonical dark theme or skin state mismatch: ' + JSON.stringify(theme))\\012      if (finalState.route !== '/tocktutor/One.md' || finalState.phase !== 'ready' || finalState.activePanel !== 'web' || !finalState.panelVisible || !finalState.formVisible || finalState.editorMode !== 'live-preview') throw new Error('Unexpected visible route, content mode, or panel state: ' + JSON.stringify(finalState))\\012      if (!finalPageText.includes('Approved Inert Page')) throw new Error('Final approved page content was not visible.')\\012      const screenshot = \"/private/tmp/tocktutor-web-viewer-parent-20261020/tocktutor-web-viewer-proof.png\"\\012      await page.screenshot({ path: screenshot, scale: 'device' })\\012      return JSON.stringify({ geometry, theme, route: finalState.route, phase: finalState.phase, activePanel: finalState.activePanel, visibleState: finalState, hostPortState, defaultHostnameState, explicitHttpsState, rejections, pageText: finalPageText, networkEvidence, pageErrors, consoleErrors, screenshot })\\012    }"
+      },
+      {
+        "pid": 38807,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:05 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=9 --launch-time-ticks=2677653512184 --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708994745248135 --seatbelt-client=84"
+      },
+      {
+        "pid": 38808,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:05 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=10 --launch-time-ticks=2677653573615 --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708995682289984 --seatbelt-client=84"
+      },
+      {
+        "pid": 38809,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:05 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=11 --launch-time-ticks=2677653623683 --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708996619331833 --seatbelt-client=84"
+      },
+      {
+        "pid": 38810,
+        "ppid": 38755,
+        "pgid": 38755,
+        "startedAt": "Tue Oct 20 08:26:06 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-8Se9wf --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=12 --launch-time-ticks=2677653840673 --shared-files --field-trial-handle=1718379636,r,11838888974813799796,9483300471402306805,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,2003291219373727745,6134508709305281336,4 --trace-process-track-uuid=3190708997556373682 --seatbelt-client=84"
+      },
+      {
+        "pid": 38837,
+        "ppid": 38718,
+        "pgid": 38837,
+        "startedAt": "Tue Oct 20 08:26:06 2026",
+        "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-38718 close"
+      }
+    ],
+    "cliRoots": [
+      {
+        "pid": 38745,
+        "pgid": 38745
+      },
+      {
+        "pid": 38797,
+        "pgid": 38797
+      },
+      {
+        "pid": 38837,
+        "pgid": 38837
+      }
+    ],
+    "baselineSessionRows": 0,
+    "remainingSessionRows": [],
+    "serverStopped": true,
+    "esbuildStopped": true
+  },
+  "passed": true,
+  "phase": "ready",
+  "webViewerMode": "web-viewer",
+  "visibleState": {
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "route": "/tocktutor/One.md",
+    "phase": "ready",
+    "activePanel": "web",
+    "panelVisible": true,
+    "formVisible": true,
+    "urlInput": "https://example.com:8080/article",
+    "webViewerMode": "web-viewer",
+    "editorMode": "live-preview",
+    "inlineColorScheme": "dark",
+    "computedColorScheme": "dark",
+    "rootSkin": null,
+    "bodySkin": null,
+    "frameSandbox": "",
+    "frameAllowsScripts": false,
+    "viewerAlerts": [],
+    "apiCalls": [
+      {
+        "method": "POST",
+        "path": "/web-clip/api/viewer",
+        "body": {
+          "url": "https://example.com:8080/article"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/web-clip/api/viewer",
+        "body": {
+          "url": "https://example.com/article"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/web-clip/api/viewer",
+        "body": {
+          "url": "https://example.com/secure"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/web-clip/api/viewer",
+        "body": {
+          "url": "https://example.com:8080/article"
+        }
+      }
+    ],
+    "approvedDocuments": [
+      {
+        "frameId": 1842,
+        "htmlLength": 201,
+        "url": "tockteam-authorized://browser-proof/approved-document"
+      },
+      {
+        "frameId": 1842,
+        "htmlLength": 201,
+        "url": "tockteam-authorized://browser-proof/approved-document"
+      },
+      {
+        "frameId": 1842,
+        "htmlLength": 201,
+        "url": "tockteam-authorized://browser-proof/approved-document"
+      },
+      {
+        "frameId": 1842,
+        "htmlLength": 201,
+        "url": "tockteam-authorized://browser-proof/approved-document"
+      }
+    ],
+    "loadUrls": [
+      "tockteam-authorized://browser-proof/approved-document",
+      "tockteam-authorized://browser-proof/approved-document",
+      "tockteam-authorized://browser-proof/approved-document",
+      "tockteam-authorized://browser-proof/approved-document"
+    ],
+    "unexpectedFetches": [],
+    "runtimeErrors": [],
+    "sidebarRegistered": true
+  },
+  "networkEvidence": {
+    "requests": [
+      "http://127.0.0.1:54055/tocktutor/One.md",
+      "http://127.0.0.1:54055/fixture.js"
+    ],
+    "failedRequests": [],
+    "externalRequests": []
+  },
+  "commands": {
+    "invocation": [
+      "/opt/homebrew/Cellar/node@24/24.22.0/bin/node",
+      "/Users/taowang/projects/tockteam/scripts/tocktutor-web-viewer-proof.mjs",
+      "--evidence",
+      "/private/tmp/tocktutor-web-viewer-parent-20261020",
+      "--report",
+      ".beads/reports/2026-10-20-tocktutor-web-viewer-parent-proof.json",
+      "--timeout",
+      "60000"
+    ],
+    "playwrightCli": [
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-38718",
+        "open",
+        "http://127.0.0.1:54055/tocktutor/One.md",
+        "--config=/private/tmp/tocktutor-web-viewer-parent-20261020/playwright.json"
+      ],
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-38718",
+        "run-code",
+        "async page => {\n      const pageErrors = []\n      const consoleErrors = []\n      const requests = []\n      const failedRequests = []\n      page.on('pageerror', error => pageErrors.push(error.message))\n      page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })\n      page.on('request', request => requests.push(request.url()))\n      page.on('requestfailed', request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText ?? null }))\n      await page.addInitScript(() => {\n        const errors = []\n        Object.defineProperty(window, '__harnessRuntimeErrors', { configurable: false, value: errors })\n        addEventListener('error', event => errors.push({ type: 'error', message: event.message, source: event.filename, line: event.lineno }))\n        addEventListener('unhandledrejection', event => errors.push({ type: 'unhandledrejection', message: String(event.reason) }))\n        const original = console.error.bind(console)\n        console.error = (...args) => { errors.push({ type: 'console.error', message: args.map(String).join(' ') }); original(...args) }\n      })\n      await page.reload({ waitUntil: 'domcontentloaded' })\n      await page.locator('.tocktutor-workbench[data-phase=\"ready\"]').waitFor()\n      const geometry = await page.evaluate(() => [innerWidth, innerHeight, devicePixelRatio])\n      if (JSON.stringify(geometry) !== '[1512,949,2]') throw new Error('Browser viewport or device scale mismatch: ' + JSON.stringify(geometry))\n      const workspaceButton = page.getByRole('button', { name: 'Workspace', exact: true })\n      await workspaceButton.click()\n      await page.getByRole('menuitem', { name: 'Web Viewer', exact: true }).click()\n      const form = page.getByRole('form', { name: 'Web Viewer Address' })\n      await form.waitFor({ state: 'visible' })\n      const input = form.getByRole('textbox', { name: 'URL', exact: true })\n      const go = form.getByRole('button', { name: 'Go', exact: true })\n      const frame = page.frameLocator('webview iframe[title=\"Approved Viewer Document\"]')\n      const heading = frame.getByRole('heading', { name: 'Approved Inert Page', exact: true })\n      const readViewState = async () => page.evaluate(() => {\n        const root = document.querySelector('.tocktutor-workbench')\n        const utility = document.querySelector('[aria-label=\"Workbench Utilities\"][data-view=\"web\"]')\n        const editor = root?.querySelector('.tocktutor-crepe-editor .ProseMirror, .cm-content, section[aria-label=\"Reading View\"]')\n        const editorMode = editor?.matches('.cm-content') ? 'source' : editor?.matches('.ProseMirror') ? 'live-preview' : editor ? 'reading' : null\n        const form = utility?.querySelector('form[aria-label=\"Web Viewer Address\"]')\n        const frame = utility?.querySelector('webview iframe[title=\"Approved Viewer Document\"]')\n        const errors = utility?.querySelectorAll('[role=\"alert\"]') ?? []\n        return {\n          geometry: [innerWidth, innerHeight, devicePixelRatio],\n          route: decodeURIComponent(location.pathname),\n          phase: root?.getAttribute('data-phase') ?? null,\n          activePanel: utility?.getAttribute('data-view') ?? null,\n          panelVisible: utility !== null && !utility.hidden && utility.getBoundingClientRect().width > 0,\n          formVisible: form !== null && form.getBoundingClientRect().width > 0,\n          urlInput: form?.querySelector('input[aria-label=\"URL\"]')?.value ?? null,\n          webViewerMode: form ? 'web-viewer' : null,\n          editorMode,\n          inlineColorScheme: document.documentElement.style.colorScheme,\n          computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\n          rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\n          bodySkin: document.body.dataset.tockteamSkin ?? null,\n          frameSandbox: frame?.getAttribute('sandbox') ?? null,\n          frameAllowsScripts: frame?.hasAttribute('allow-scripts') ?? false,\n          viewerAlerts: Array.from(errors).map(node => node.innerText.trim()),\n          apiCalls: window.__proof.apiCalls,\n          approvedDocuments: window.__proof.approvedDocuments.map(({ frameId, html, url }) => ({ frameId, htmlLength: html.length, url })),\n          loadUrls: window.__proof.loadUrls,\n          unexpectedFetches: window.__proof.unexpectedFetches,\n          runtimeErrors: window.__proof.runtimeErrors,\n          sidebarRegistered: window.__proof.sidebarRegistered,\n        }\n      })\n      const calls = async () => page.evaluate(() => window.__proof.apiCalls)\n      const submitAccepted = async (value, expectedUrl) => {\n        await input.fill(value)\n        await go.click()\n        await heading.waitFor()\n        await page.waitForFunction(expected => document.querySelector('form[aria-label=\"Web Viewer Address\"] input[aria-label=\"URL\"]')?.value === expected, expectedUrl)\n        const state = await readViewState()\n        const last = state.apiCalls.at(-1)\n        if (last?.path !== '/web-clip/api/viewer' || last.method !== 'POST' || last.body?.url !== expectedUrl) throw new Error('Normalized Host request mismatch for ' + value + ': ' + JSON.stringify(last))\n        if (state.activePanel !== 'web' || state.webViewerMode !== 'web-viewer' || state.frameSandbox !== '' || state.frameAllowsScripts) throw new Error('The Web Viewer did not render the approved page in an inert frame: ' + JSON.stringify(state))\n        if (state.viewerAlerts.length !== 0) throw new Error('Unexpected Web Viewer alert after accepted URL: ' + JSON.stringify(state.viewerAlerts))\n        return state\n      }\n      const submitRejected = async (value, label) => {\n        const beforeCalls = (await calls()).length\n        await input.fill(value)\n        await go.click()\n        const alert = page.locator('[aria-label=\"Workbench Utilities\"][data-view=\"web\"] [role=\"alert\"]').first()\n        await alert.waitFor({ state: 'visible' })\n        const after = await calls()\n        if (after.length !== beforeCalls) throw new Error('Rejected URL reached the Host API: ' + label)\n        const text = await alert.innerText()\n        if (!text.trim()) throw new Error('Rejected URL did not explain the validation error: ' + label)\n        const state = await readViewState()\n        if (state.frameSandbox !== '' || state.apiCalls.length !== beforeCalls) throw new Error('Rejected URL replaced the approved page: ' + label)\n        return { input: value, label, alert: text.trim(), hostCallsBefore: beforeCalls, hostCallsAfter: after.length }\n      }\n\n      const hostPortState = await submitAccepted('example.com:8080/article', 'https://example.com:8080/article')\n      const pageText = await frame.locator('body').innerText()\n      if (!pageText.includes('Approved Inert Page') || !pageText.includes('Returned by the controlled Host fixture.')) throw new Error('Approved inert Host page content was not visible: ' + pageText)\n      const sandbox = await page.locator('webview iframe[title=\"Approved Viewer Document\"]').getAttribute('sandbox')\n      if (sandbox !== '') throw new Error('Approved Host HTML must run without sandbox permissions.')\n      const defaultHostnameState = await submitAccepted('example.com/article', 'https://example.com/article')\n      const explicitHttpsState = await submitAccepted('HTTPS://Example.COM:443/secure', 'https://example.com/secure')\n      const rejections = []\n      for (const [value, label] of [\n        ['http://127.0.0.1/', 'private IP host'],\n        ['http://localhost/', 'local hostname'],\n        ['https://user:secret@example.com/', 'embedded credentials'],\n        ['javascript:alert(1)', 'javascript scheme'],\n        ['file:///etc/passwd', 'file scheme'],\n      ]) rejections.push(await submitRejected(value, label))\n      const finalState = await submitAccepted('example.com:8080/article', 'https://example.com:8080/article')\n      const finalPageText = await frame.locator('body').innerText()\n      const errors = await page.evaluate(() => window.__proof.runtimeErrors)\n      const requestUrls = requests.filter(url => /^https?:/u.test(url))\n      const externalRequests = requestUrls.filter(url => new URL(url).origin !== new URL(\"http://127.0.0.1:54055/tocktutor/One.md\").origin)\n      const networkEvidence = { requests, failedRequests, externalRequests }\n      if (externalRequests.length || failedRequests.length || (await page.evaluate(() => window.__proof.unexpectedFetches.length)) !== 0) throw new Error('Unexpected or failed browser network request: ' + JSON.stringify(networkEvidence))\n      if (errors.length || pageErrors.length || consoleErrors.length) throw new Error('Browser runtime errors: ' + JSON.stringify({ errors, pageErrors, consoleErrors }))\n      const theme = await page.evaluate(() => ({ inline: document.documentElement.style.colorScheme, computed: getComputedStyle(document.documentElement).colorScheme, rootSkin: document.documentElement.dataset.tockteamSkin ?? null, bodySkin: document.body.dataset.tockteamSkin ?? null }))\n      if (theme.inline !== 'dark' || theme.computed !== 'dark' || theme.rootSkin !== null || theme.bodySkin !== null) throw new Error('Canonical dark theme or skin state mismatch: ' + JSON.stringify(theme))\n      if (finalState.route !== '/tocktutor/One.md' || finalState.phase !== 'ready' || finalState.activePanel !== 'web' || !finalState.panelVisible || !finalState.formVisible || finalState.editorMode !== 'live-preview') throw new Error('Unexpected visible route, content mode, or panel state: ' + JSON.stringify(finalState))\n      if (!finalPageText.includes('Approved Inert Page')) throw new Error('Final approved page content was not visible.')\n      const screenshot = \"/private/tmp/tocktutor-web-viewer-parent-20261020/tocktutor-web-viewer-proof.png\"\n      await page.screenshot({ path: screenshot, scale: 'device' })\n      return JSON.stringify({ geometry, theme, route: finalState.route, phase: finalState.phase, activePanel: finalState.activePanel, visibleState: finalState, hostPortState, defaultHostnameState, explicitHttpsState, rejections, pageText: finalPageText, networkEvidence, pageErrors, consoleErrors, screenshot })\n    }"
+      ],
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-38718",
+        "close"
+      ]
+    ],
+    "browser": "Chromium headless; --use-mock-keychain; HOME preserved",
+    "fixtureBuild": "in-memory esbuild bundle; Tailwind CSS built in memory"
+  },
+  "endedAt": "2026-10-20T00:26:07.623Z",
+  "gaps": [
+    "The form, route, client API normalization, Host response parsing, and document-approval call use current source. Electron WebView methods and the Desktop authorization bridge use a local adapter; this proof does not start Electron.",
+    "The Host fetch is controlled and local to the page. The returned inert HTML is rendered through a sandboxed srcdoc iframe; no actual internet request is made.",
+    "The screenshot remains in the isolated temporary evidence directory and has not been published to the TockTutor gallery."
+  ]
+}

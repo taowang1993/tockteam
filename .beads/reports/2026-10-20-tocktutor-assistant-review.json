@@ -1,0 +1,1472 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Assistant Package Full-File Implementation Review",
+  "createdAt": "2026-10-20T00:36:50.000Z",
+  "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+  "issue": "tockteam-sri5.7",
+  "package": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+  "scope": {
+    "firstPartyFileCount": 53,
+    "initialAssignedLineCount": 17227,
+    "reviewedWorkingTreeLineCount": 17291,
+    "generatedArtifactCount": 83,
+    "generatedStatus": "Generated lib files were not individually opened or independently verified by this source review; parent owns generated build and payload verification.",
+    "packageGeneratedFilesModifiedByReviewer": false,
+    "sourceChangesMadeByReviewer": [
+      "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/assistant-panel.tsx",
+      "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/assistant-panel.test.tsx"
+    ]
+  },
+  "reviewBasis": {
+    "repositoryInstructions": "User-provided root AGENTS.md and project AGENTS.md were applied.",
+    "productContract": {
+      "path": ".agents/references/tocktutor.md",
+      "status": "Read fully through line 455; route epoch cancellation at line 381 is retained."
+    },
+    "reviewSkill": {
+      "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+      "status": "Read and applied, including all three mandatory review perspectives.",
+      "mandatoryReferences": [
+        "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+      ]
+    },
+    "tddSkill": {
+      "path": "/Users/taowang/.agents/skills/tdd/SKILL.md",
+      "status": "Applied to the confirmed lifecycle regression: focused RED, minimal source fix, then GREEN."
+    },
+    "pennivoContract": {
+      "path": "/Users/taowang/projects/tockteam/.agents/skills/pennivo-update/SKILL.md",
+      "status": "Read and applied for pinned dependency provenance, subprocess boundary, and Pennivo-derived contract constraints; no dependency update was performed."
+    },
+    "historicalContext": {
+      "path": ".beads/reports/2026-10-20-tocktutor-historical-context.json",
+      "status": "Read as historical context only; its claims were not treated as fresh verification."
+    }
+  },
+  "coverage": {
+    "status": "All 53 first-party source, test, configuration, script, provenance, and notice files read completely in bounded chunks; edited files were diff-reviewed after changes.",
+    "reviewedAreas": [
+      "Pinned Pennivo child protocol, environment, request limits, cancellation, timeout, restart, and disposal",
+      "Selected turn, tool-call, provider/model/permission, vault-generation, and child-instance identity bindings",
+      "Runtime-backed read tools, input and output bounds, redaction, freshness checks, and search/citation validation",
+      "Staged writes, proposal queue durability, approval authorization, deadlines, cancellation, exclusive create, expected revision, and recovery snapshots",
+      "Host remote gateway and browser client DTO boundaries, generated Typert contracts, package exports, and Cordis composition",
+      "Assistant panel status, session/chat subscriptions, review queue refresh, route-scoped decision lifetime, and unmount cleanup",
+      "Test coverage, subprocess and packed-loader side effects, package build metadata, provenance, and notices"
+    ],
+    "parentOwnedBoundaries": [
+      "Generated lib payloads were not individually reviewed in this source pass.",
+      "Desktop main/preload and the owning Runtime/Workbench implementations remain parent-owned and were not re-reviewed here.",
+      "No package-wide test command was run because it invokes generation/build and loader-composition or packed-loader can pack/install and start child processes; the direct focused tests below were used."
+    ]
+  },
+  "confirmedFindingCount": 1,
+  "findings": [
+    {
+      "number": 1,
+      "id": "TTA-01",
+      "severity": "P2",
+      "title": "[P2] Keep proposal decisions alive across same-route activity refreshes",
+      "impact": "A user can approve a staged note while the selected agent is running. When running status or the number of in-flight tool calls changes, the panel refreshes the audit/proposal queue. Before the fix, that refresh cleanup also aborted the accepted approval request; approval cancellation is terminal after proposal consumption, so the note mutation could be canceled and the proposal lost, requiring the user to stage it again.",
+      "affectedPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/assistant-panel.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/assistant-panel.test.tsx"
+      ],
+      "sourceRanges": [
+        [
+          335,
+          347
+        ],
+        [
+          365,
+          368
+        ]
+      ],
+      "regressionTest": {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/assistant-panel.test.tsx",
+        "ranges": [
+          [
+            707,
+            764
+          ]
+        ]
+      },
+      "fixStatus": "Fixed in source: refresh-load controllers are separate from decision controllers; decision controllers are canceled on reviewKey change or unmount. The existing A→B→A cancellation test remains covered. Parent is independently verifying generated output and browser behavior."
+    }
+  ],
+  "verification": [
+    {
+      "command": "pnpm exec vitest run tests/assistant-panel.test.tsx --environment jsdom -t 'keeps an in-flight approval alive when the same-route transcript refreshes'",
+      "workingDirectory": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+      "outcome": "Expected RED before the source change: exit 1, 1 failed and 13 skipped. With vault and active path unchanged, publishing running=false and an empty runningCalls list caused the approval signal to be aborted (assertion at test line 752)."
+    },
+    {
+      "command": "pnpm --dir plugins/tocktutor/packages/tockteam-tocktutor-assistant exec vitest run tests/assistant-panel.test.tsx --environment jsdom -t 'keeps an in-flight approval alive when the same-route transcript refreshes|does not revive an aborted decision after navigating A to B to A'",
+      "workingDirectory": ".",
+      "outcome": "Exit 0; 2 passed, 12 skipped after the fix."
+    },
+    {
+      "command": "pnpm --dir plugins/tocktutor/packages/tockteam-tocktutor-assistant exec vitest run tests/assistant-panel.test.tsx --environment jsdom",
+      "workingDirectory": ".",
+      "outcome": "Exit 0; all 14 assistant-panel component tests passed."
+    },
+    {
+      "command": "pnpm --dir plugins/tocktutor/packages/tockteam-tocktutor-assistant exec node --test --test-concurrency=1 tests/approval.test.ts",
+      "workingDirectory": ".",
+      "outcome": "Exit 0; all 17 approval unit tests passed."
+    },
+    {
+      "command": "pnpm --dir plugins/tocktutor/packages/tockteam-tocktutor-assistant exec tsc --noEmit",
+      "workingDirectory": ".",
+      "outcome": "Exit 0; strict package TypeScript noEmit check passed without running code generation or build wrappers."
+    },
+    {
+      "command": "git diff --check -- plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+      "workingDirectory": ".",
+      "outcome": "Whitespace validation passed for the scoped source and test changes."
+    },
+    {
+      "command": "Parent-reported nested package build",
+      "workingDirectory": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+      "outcome": "Parent reported the nested build passed after the source fix; generated lib output remains outside this reviewer’s file-by-file verification."
+    }
+  ],
+  "gapsAndLimitations": [
+    "83 tracked generated lib files were not individually reviewed; parent owns generated rebuild and persisted package verification.",
+    "The complete package test suite was not run. loader-composition.test.ts performs real subprocess composition, and packed-loader.test.ts invokes package packing/prepack, installation in a temporary consumer, a local server, and a Pennivo child.",
+    "The remaining node:test suites were read but not run in this focused implementation pass.",
+    "Browser proof for same-route activity refresh and route-change cancellation is pending the parent-requested bounded headless run; no Electron/native app was launched.",
+    "No historical report claim is presented as fresh verification."
+  ],
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/PENNIVO_PROVENANCE.md",
+      "purpose": "Document Pennivo package provenance, pinned version, and update boundary",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "93c69e7eddbe79ebd03482f0e0d251fb73f6692509893da37aab0f735a32550a",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 11,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES/Pennivo.txt",
+      "purpose": "Provide the third-party notice for the bundled Pennivo-derived dependency",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "da931a6b18e0b80dbd9f1b952074f030b90a8d05ab3baccf12db9d76d3c7ce45",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 25,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          25
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/cordis.patch.yml",
+      "purpose": "Register the assistant Host and client bundle composition",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "a85490d83e32afaf4131583b3b5d48715b1ebd4b2fe050ad64865efcaa52d126",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 4,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/package.json",
+      "purpose": "Define package exports, pinned dependencies, build/test scripts, and DSH client injection metadata",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "96d7c9fb3cdd33e3c592276abd11cf8f7414cb9bb739c2f90195cea764b965e3",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 139,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          139
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/scripts/build-client.mjs",
+      "purpose": "Bundle the browser-facing assistant client entry for web injection",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "ee575f0563edce3c2bf8ef29e4ddac8e72e2e6ca9c080e152aa1c58cfe5b9ada",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 27,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/scripts/generate-typert.mjs",
+      "purpose": "Generate Host and browser protocol contracts from the assistant remote schema",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "7066ca460ab44a57988a0242c970a2ded9e8203ff22d90ed6265091940bc3174",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 133,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          133
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/agent-continuation.ts",
+      "purpose": "Route follow-up turns through an existing selected DSH agent scope",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "cfd7b29411d8bf4ab49708fcc15c10851dca5601dc1cc3666fc0f1f921a11853",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 213,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          213
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/approval.ts",
+      "purpose": "Validate and execute one-shot staged proposal approval and rejection against Runtime authority",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "92add2f18ad66b7203dcbeb13f713688e6563fdfa833b06aed246ab757b493dd",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 365,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          365
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/assistant-panel.tsx",
+      "purpose": "Render the assistant transcript, settings, staged proposals, audit history, and review actions",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "b887fff57ece8c05bfda51146f3736e05f4652be7b902a3bad2b6e64d6d3eedc",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 807,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          807
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [
+        "TTA-01"
+      ],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed at review base; the changed hunks were re-read after the source/test update, and the remaining content was confirmed unchanged by the scoped diff."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/client.ts",
+      "purpose": "Register the browser-side assistant panel and bind it to current sessions, route, and vault",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "694495026f3c0e90f0b98499edd21acd78418f6c54442b24bdc555df53c6188f",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 64,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          64
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/context.ts",
+      "purpose": "Resolve the selected note/vault runtime context and its current generation",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "bcb7341e31be461e06789a43c629180ebc2268f6fe9f6121a491049c1f1763a4",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 142,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          142
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/index.ts",
+      "purpose": "Compose the Host assistant plugin, Runtime-backed reads/writes, settings, remote service, and lifecycle cleanup",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "516dd3402e01b7dbb6896e15bf7e66f7d51c2f51184878cc811cb289cf35955b",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 1102,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          1102
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/pennivo-child.ts",
+      "purpose": "Manage the pinned Pennivo subprocess protocol, limits, cancellation, and disposal",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "03effdd5642013dcb87fff9022a68ade5d2b8fed9e510b7700d925c5e455cae5",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 535,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          535
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/production-turns.ts",
+      "purpose": "Bind assistant continuation and tool calls to production turn lifecycle events",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "071feb7a9d93d1f802f9fd70cf1503aa1abc9eab1eaf1017f2ccd820373e4568",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 275,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          275
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/proposal-state.ts",
+      "purpose": "Persist, restore, bound, and expire the staged proposal queue",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "81baa8a0d63d809c1b38ab777847d27b144381a525158b9fbfd055ebf08f3be4",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 88,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/proposals.ts",
+      "purpose": "Stage proposals and enforce bounded, revalidated, recovery-backed mutation",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "2c1e3255a5c87a2a7f8d8958f0bab49373af0992410976d84262db04f6d5748b",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 849,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          849
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/read-tool-registration.ts",
+      "purpose": "Register the assistant read-only tools with the DSH tool service",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "c3574ffecd7b2c61505583913e39e309fc9267eae9fa04f0597f3c5dfed90a8a",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 166,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          166
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/read-tools.ts",
+      "purpose": "Validate, bound, redact, and execute assistant note-vault read operations",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "c0a31f08ad8682e1b2905468c6ab64798f4189f57971bf72a060d7c3ad23eb99",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 1437,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          1437
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/remote-model.ts",
+      "purpose": "Define browser-safe assistant request/response model constraints",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "4e983af38a032cd1bd13f0601f2f6e68f13ddbdd5498c73bfca087e863746537",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 94,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/remote-types.ts",
+      "purpose": "Declare the assistant remote request and response contracts",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "43c31a71de9f18e2cf3d605b1abf679a20f0be1b4473f0f76db228be2eb2cc61",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 158,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          158
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/remote.ts",
+      "purpose": "Implement the Host gateway, validate remote input, and expose safe assistant operations",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "4e0e2fec3d034ff67ef026f5df2d9489bf51330e12bd61dc8d125c3934e020ee",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 646,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          646
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/search-intelligence.ts",
+      "purpose": "Rank and verify vault search candidates and generate bounded cited answers",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "5b74dda77323410eab2f46499fcb2e65472f0fb39c926dfe882cc168c20a8638",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 297,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          297
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/text-turn.ts",
+      "purpose": "Run bounded assistant text turns and manage streamed provider output",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "5794f88300fc410375b5622d21c6b742b17185cb323ecbeb03c99b678001c533",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 315,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          315
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/turn-bindings.ts",
+      "purpose": "Track active turn, provider, tool call, child, vault generation, and cancellation ownership",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "07ae97a004c24e34a6cd861fceba1aa2312e70d778ba44ede505fd1131cf45ab",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 411,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          411
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/write-tool-registration.ts",
+      "purpose": "Register staged write tools and map current turn authority into proposal requests",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "022c66124b37a5706b74fc3c01039069ddc422244dcaa7bb539353cf39fe91eb",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 598,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          598
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/agent-continuation.test.ts",
+      "purpose": "Verify follow-up routing requires and preserves the selected existing agent scope",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "e6ef8a97cc6d581dec551cc71eceb6406c82eb1e4c72637199a1770a34a207cf",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 200,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          200
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/approval.test.ts",
+      "purpose": "Verify approval authorization, freshness, expiry, cancellation, commit, recovery, and concurrency semantics",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "7215c17cac47488d28b25afe3d5801b6849d16419f22ba443223ed51eb8665b0",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 683,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          683
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/assistant-panel.test.tsx",
+      "purpose": "Verify panel subscriptions, user-visible status, review actions, cancellation, and route/session behavior",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "d544e2a7a6d0e6bb4922564e1925753d28b26f4255ba05f78d2cbaa387fcd35a",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 887,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          887
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed at review base; the changed hunks were re-read after the source/test update, and the remaining content was confirmed unchanged by the scoped diff."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/client-boundary.test.ts",
+      "purpose": "Assert browser bundle boundaries exclude Host-only dependencies and authorities",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "769c9866ac877168746d42e626ed56770bafc44fd302f2dfa7a1f2271624a407",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 20,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/find-backlinks.test.ts",
+      "purpose": "Verify backlink reads are bounded, vault-scoped, and redacted",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "222bd9e7fc8eb9ee56d17db02332f61222015764191cdfc31d76e937fa03c71e",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 242,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          242
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/get-outline.test.ts",
+      "purpose": "Verify outline reads validate current note and bound returned headings",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "8994b497013b5d7123ffe257de404bafc89b3a0cd68fafb7e5f74cf7bba6d78a",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 204,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          204
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/list-files.test.ts",
+      "purpose": "Verify file listing is path-safe, paginated, bounded, and redacted",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "32eee30d037adb37748e1e013c4e5cc1491ad3716590caef37c76ed21a17a70d",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 284,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          284
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/list-snapshots.test.ts",
+      "purpose": "Verify snapshot listing is vault-bound, bounded, and safe to expose",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "63c995dc7867af0e37c6f50bf197a41b5cab66e20a6e275b20da547759955692",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 205,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          205
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/list-trash.test.ts",
+      "purpose": "Verify trash listing is scoped, bounded, and excludes unsafe metadata",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "d23dca7c59ea7e149a9827208e21057b97cb8ecdf1cab63abf2ebce4fcf27581",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 174,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          174
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/loader-composition.test.ts",
+      "purpose": "Exercise plugin Loader composition, runtime startup, service wiring, and teardown",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "e2a6875ea6112f0ffd34f083c31bacc5904c99af4b4d5fe17bddb92bfc59d430",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 790,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          790
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/packed-loader.test.ts",
+      "purpose": "Exercise the packed package in an installed Loader consumer with cleanup",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "b06c202a0dc4fbaaaf4275d88312961c04e785a7d15eac22c9be15ad46f7661e",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 386,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          386
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/pennivo-child.test.ts",
+      "purpose": "Verify Pennivo child protocol validation, limits, timeout, abort, restart, and full disposal",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "5ee820149638fb675736ea0259b2c5b7967f21ea83d0f3c68468ea909b77079f",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 472,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          472
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/production-turns.test.ts",
+      "purpose": "Verify production turn binding and event sequencing for assistant requests and tool calls",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "9a4acc017b7d016d06dbbcc7e9283cbcf50bc0790a8f5466e9d64388cda55c67",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 230,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          230
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/proposal-state.test.ts",
+      "purpose": "Verify durable proposal queue recovery, expiry, bounds, and persistence failures",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "375f632e31dbdeaad703b7da4a31d38090fe5993c80fd121cbb31c34e27cb193",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 109,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/proposals.test.ts",
+      "purpose": "Verify proposal staging, one-shot approval, source freshness, recovery, and cancellation",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "6639f1d80a3e3470c0ab146f56581d3bdcc00aad962a77d4a01397fbd04a5948",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 356,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          356
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/read-tool-registration.test.ts",
+      "purpose": "Verify read-tool registration, schemas, handler wiring, and unregister behavior",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "2c0d941699507d3744922fd2cfeb01ce47c97651ada5885c98f00ccc7742d85b",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 203,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          203
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/read-tools.test.ts",
+      "purpose": "Verify note read tools enforce authority, input bounds, redaction, and current Runtime state",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "310e948bb19d3d8827ebce284d36eb12aa579ff47a4e91e95fa6e4b1f5381835",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 293,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          293
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/remote-client.test.ts",
+      "purpose": "Verify generated browser remote methods and protocol boundary behavior",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "db14c5bd56edc7fd0d900f9e8909ffe597abc3c79da314e4b796f1c1747cecf5",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 300,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          300
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/remote-host.test.ts",
+      "purpose": "Verify Host gateway validation, cancellation, serialization, and service disposal",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "220da28679529e0fc890a206899730cb4f0184c84cef440e7feb2cdaa123e239",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 345,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          345
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/search-intelligence.test.ts",
+      "purpose": "Verify search candidate validation, bounded excerpts, provider output, and citations",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "11178b5c2c4b23a04b3727ed61bba78d06ed5fb88059787bb59ac863869c2c5b",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 221,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          221
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/search.test.ts",
+      "purpose": "Verify search tool constraints, freshness, cancellation, and redacted output",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "b5601407a6381247dd27a47bb1a51d62b6c0d3867c38749838e303bd4fffc86c",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 277,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          277
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/settings-context.test.ts",
+      "purpose": "Verify provider/model/permission settings and selected vault context behavior",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "36fca6a468ca08bd018e951eb2ab83e61495e96fb4fcfa505ef31b9369c567a9",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 562,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          562
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/text-turn.test.ts",
+      "purpose": "Verify streaming turn output, prompt bounds, provider failure, and abort cleanup",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "7810d9c5989a08eedb7e77381267c1c3739fef0b6bb5ff1948d25e784e8336ee",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 384,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          384
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/turn-bindings.test.ts",
+      "purpose": "Verify turn/tool binding ownership, stale identity rejection, and cancellation cleanup",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "ed89bd1faec8fc3f010f83bc9219f17f914707658e626c036c710272b3de0f4a",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 219,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          219
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/write-tool-registration.test.ts",
+      "purpose": "Verify staged write-tool schemas, current turn authorization, and registration lifecycle",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "c1f666e729eaebb3da4997a0673768271ca7423e230a342b7834f351bbe2016e",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 303,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          303
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tsconfig.build.json",
+      "purpose": "Configure emitted package declarations and JavaScript for production source",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "fa6d8e74e4cbffad073e5c4fcc4df9d86b2b232b952928fb5f25fc2b0ddb9b40",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 14,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tsconfig.json",
+      "purpose": "Configure strict TypeScript checks for package source and tests",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "899e6cda3a025120515294914a645fbe26716beb744e1d8dc5c65bf72b656f02",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 21,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/vitest.config.ts",
+      "purpose": "Configure Vitest discovery and component-test environment",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "1747067d5160ff22942fbd9442771629a8bd30b45ba969942a67417f846bfe4d",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 6,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "Assigned assistant package source/test/config review",
+        "TockTutor and Pennivo-derived product contract"
+      ],
+      "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "reviewedAt": "2026-10-20T00:36:50.000Z",
+      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-sri5.2",
+  "reviewer": "/root",
+  "reviewedAt": "2026-10-20T00:08:00.598Z",
+  "sourceRevision": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+  "scope": "All eight first-party tockteam-note-vault-tools files (2414 lines); two generated lib payloads remain unverified",
+  "references": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "confirmedFindingCount": 0,
+  "findings": [],
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/cordis.patch.yml",
+      "purpose": "Register the single Host tool adapter row in Cordis bundle composition",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "09ac21adf1fd34e817b5555efefecf05b3e6d17e3b30cd95029c15c62cabdc10",
+      "sourceRevision": "44a425435e097896f352941d2a235c90c0115cc0",
+      "lineCount": 3,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "reviewRevision": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+      "reviewedAt": "2026-10-20T00:08:00.598Z",
+      "reviewNotes": "Full contiguous source/test/config reading. Applied simplification, security and performance references. Runtime authority/cancellation traced through runInspection/captureExpectedVault; DSH registration lifecycle checked in installed pinned implementation. No confirmed adapter defect."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/package.json",
+      "purpose": "Published exports, pinned peers, package allowlist and focused build/test commands",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "2f914cff930db68eca26d616812ea0a608b4f8b3c9a5b7f18793c46cf6426283",
+      "sourceRevision": "44a425435e097896f352941d2a235c90c0115cc0",
+      "lineCount": 53,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "reviewRevision": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+      "reviewedAt": "2026-10-20T00:08:00.598Z",
+      "reviewNotes": "Full contiguous source/test/config reading. Applied simplification, security and performance references. Runtime authority/cancellation traced through runInspection/captureExpectedVault; DSH registration lifecycle checked in installed pinned implementation. No confirmed adapter defect."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/src/index.ts",
+      "purpose": "Register eight runtime-backed vault read tools and two bounded/redacted Markdown compatibility aliases",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "202a80b9b2513575c2099b99852c93c66abab5a903f3735cd39980748ef52f81",
+      "sourceRevision": "44a425435e097896f352941d2a235c90c0115cc0",
+      "lineCount": 1062,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          1062
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "reviewRevision": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+      "reviewedAt": "2026-10-20T00:08:00.598Z",
+      "reviewNotes": "Full contiguous source/test/config reading. Applied simplification, security and performance references. Runtime authority/cancellation traced through runInspection/captureExpectedVault; DSH registration lifecycle checked in installed pinned implementation. No confirmed adapter defect."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/tests/note-vault-tools.test.ts",
+      "purpose": "Verify all ten schemas, delegation, Host generation and abort ownership, aliases, redaction and unload registration",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "6fd63a640f9ed1ffa205bbbbab75ac21198a9e75b9c44ee99a9383700e9646b5",
+      "sourceRevision": "44a425435e097896f352941d2a235c90c0115cc0",
+      "lineCount": 1056,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          1056
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "reviewRevision": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+      "reviewedAt": "2026-10-20T00:08:00.598Z",
+      "reviewNotes": "Full contiguous source/test/config reading. Applied simplification, security and performance references. Runtime authority/cancellation traced through runInspection/captureExpectedVault; DSH registration lifecycle checked in installed pinned implementation. No confirmed adapter defect."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/tests/standalone-contract.test.ts",
+      "purpose": "Ensure all eight public vault tool contracts match the standalone scanner exactly",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "93b59cf71c14f3fe34749fc7de922343cec2a4ba2ff44200999ec82a907135b5",
+      "sourceRevision": "44a425435e097896f352941d2a235c90c0115cc0",
+      "lineCount": 66,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "reviewRevision": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+      "reviewedAt": "2026-10-20T00:08:00.598Z",
+      "reviewNotes": "Full contiguous source/test/config reading. Applied simplification, security and performance references. Runtime authority/cancellation traced through runInspection/captureExpectedVault; DSH registration lifecycle checked in installed pinned implementation. No confirmed adapter defect."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/tests/standalone-search-output.test.ts",
+      "purpose": "Validate real-filesystem scanner outputs and execute searches through the pinned DSH tool registry",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "c7abcc9cc8cdc43083b1db0bc720d274f8cde6901e91bdd1b391b2921a019a2e",
+      "sourceRevision": "44a425435e097896f352941d2a235c90c0115cc0",
+      "lineCount": 143,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          143
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "reviewRevision": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+      "reviewedAt": "2026-10-20T00:08:00.598Z",
+      "reviewNotes": "Full contiguous source/test/config reading. Applied simplification, security and performance references. Runtime authority/cancellation traced through runInspection/captureExpectedVault; DSH registration lifecycle checked in installed pinned implementation. No confirmed adapter defect."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/tsconfig.build.json",
+      "purpose": "Limit emitted declarations/JavaScript to package source in lib",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "fb92b093f12d8966a898b05c6ec8c959579acd139ae5faf6351e2f95112828fc",
+      "sourceRevision": "44a425435e097896f352941d2a235c90c0115cc0",
+      "lineCount": 13,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "reviewRevision": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+      "reviewedAt": "2026-10-20T00:08:00.598Z",
+      "reviewNotes": "Full contiguous source/test/config reading. Applied simplification, security and performance references. Runtime authority/cancellation traced through runInspection/captureExpectedVault; DSH registration lifecycle checked in installed pinned implementation. No confirmed adapter defect."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/tsconfig.json",
+      "purpose": "Strict NodeNext source and test typing with no unchecked index/optional property coercion",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "765023910223e4e3e770b8e9462415f09e8831dce966611b1e0329af2232e908",
+      "sourceRevision": "44a425435e097896f352941d2a235c90c0115cc0",
+      "lineCount": 18,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "reviewRevision": "7138e14899d9405a5cb48a8945d852e5d39ad814",
+      "reviewedAt": "2026-10-20T00:08:00.598Z",
+      "reviewNotes": "Full contiguous source/test/config reading. Applied simplification, security and performance references. Runtime authority/cancellation traced through runInspection/captureExpectedVault; DSH registration lifecycle checked in installed pinned implementation. No confirmed adapter defect."
+    }
+  ],
+  "relatedPartialReading": [
+    [
+      ".agents/references/tocktutor.md",
+      [
+        [
+          1,
+          455
+        ]
+      ],
+      "Full contract read; all historical evidence/pins and every implementation claim remain to be independently reconciled."
+    ],
+    [
+      "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts",
+      [
+        [
+          3785,
+          3855
+        ],
+        [
+          4835,
+          5005
+        ],
+        [
+          5215,
+          5290
+        ]
+      ],
+      "Tool-adapter call-chain trace: root/generation/lifetime capture, final operation revalidation and all eight inspection entry points. Rest of monolithic Runtime unread."
+    ],
+    [
+      "plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+      [
+        [
+          1,
+          95
+        ],
+        [
+          1460,
+          1560
+        ]
+      ],
+      "Tool-adapter limit trace: shared Markdown-only symbol, preview and warning budgets, bounded canonical match projection. Remaining scanner code unread."
+    ]
+  ],
+  "checks": [
+    {
+      "command": "PATH=\"/Users/taowang/projects/tockteam/.stage/node-runtime/bin:$PATH\" node --test tests/note-vault-tools.test.ts tests/standalone-contract.test.ts tests/standalone-search-output.test.ts",
+      "cwd": "plugins/tocktutor/packages/tockteam-note-vault-tools",
+      "exitCode": 0,
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "command": "PATH=\"/Users/taowang/projects/tockteam/.stage/node-runtime/bin:$PATH\" node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "cwd": "plugins/tocktutor/packages/tockteam-note-vault-tools",
+      "exitCode": 0
+    },
+    {
+      "command": "SHA256 comparison of all ten package tracked paths against initial inventory",
+      "outcome": "All ten unchanged; no source or generated edit"
+    }
+  ],
+  "threatModel": {
+    "boundary": "Agent-supplied arguments -> DSH tool registry -> Host-owned current Runtime vault; aliases also validate returned bounded data",
+    "assets": "Vault note bytes, exact generation identity, secret/path redaction in compatibility output",
+    "abuseCases": [
+      "Attempt another vault id or traversal path",
+      "Cancel or replace vault while inspection is pending",
+      "Return mismatched generation, oversized matches, or malformed compatibility output"
+    ],
+    "ownership": "All filesystem access stays in NoteVaultRuntime; no new writer, remote or native authority"
+  },
+  "limitations": [
+    "No new product change or new test required for this no-finding package pass",
+    "Most adapter unit tests use a controlled runtime service; real-filesystem tests exercise standalone scanner and actual DSH registry",
+    "Complete Runtime and scanner reviews still outstanding",
+    "Generated reproducible builds, packed profile/native/browser and broad gates remain outstanding for the full goal"
+  ],
+  "overallVerdict": "No confirmed defect in this reviewed adapter package; overall goal remains incomplete"
+}

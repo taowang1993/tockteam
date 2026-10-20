@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-sri5.5",
+  "reviewer": "/root",
+  "sourceFixCommit": "59c3a563",
+  "confirmedFindingCount": 1,
+  "findings": [
+    {
+      "id": "BLD-01",
+      "severity": "P2",
+      "path": "scripts/tocktutor-build-manifest.mjs",
+      "sourceFixCommit": "59c3a563",
+      "status": "fixed; RED then GREEN6/full nested build twice680 identical; root types pass; wider staging/native gates pending"
+    }
+  ],
+  "sourceReview": [
+    {
+      "path": "scripts/tocktutor-build-manifest.mjs",
+      "purpose": "Hash nested TockTutor and shared UI build inputs/outputs; reject stale release proof before staging",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "064389b3b71c0eef6d84dbb14d90f93841a74b0789a8e5942fd7b1fa085dbcd6",
+      "sourceRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "lineCount": 56,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          56
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [
+        "BLD-01"
+      ],
+      "reasons": [
+        "TockTutor name/service/configuration reference"
+      ],
+      "scopeFocusRanges": [],
+      "reviewRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "reviewedAt": "2026-10-20T00:22:17.189Z",
+      "reviewNotes": "Full file reading; all3 review references applied. Shared UI build proof gap reproduced RED then GREEN using isolated fixture. Root six manifest tests and root no-emit typecheck passed. Wider packaging/staging/native gates pending."
+    },
+    {
+      "path": "tests/tocktutor-build-manifest.test.ts",
+      "purpose": "Verify manifest drift, shared UI input/output fences, private installer invocation, and AppleDouble isolation",
+      "kind": "test-or-fixture",
+      "scope": "in-scope",
+      "sha256": "e2200487b8b7910c256de5d0abbbae67a401695dcb4ee3a709a6ffbc890e0c03",
+      "sourceRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "lineCount": 114,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          114
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [
+        "BLD-01"
+      ],
+      "reasons": [
+        "TockTutor name/service/configuration reference"
+      ],
+      "scopeFocusRanges": [],
+      "reviewRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "reviewedAt": "2026-10-20T00:22:17.189Z",
+      "reviewNotes": "Full file reading; all3 review references applied. Shared UI build proof gap reproduced RED then GREEN using isolated fixture. Root six manifest tests and root no-emit typecheck passed. Wider packaging/staging/native gates pending."
+    },
+    {
+      "path": "scripts/install-tocktutor.mjs",
+      "purpose": "Run repository-local pnpm frozen nested install using current Node, independent of ambient DSH checkout",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "c8caec3be287ad399e8901e38e6519ac3d1ca50236842964b67b1b878219cf03",
+      "sourceRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "lineCount": 13,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor name/service/configuration reference"
+      ],
+      "scopeFocusRanges": [],
+      "reviewRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "reviewedAt": "2026-10-20T00:22:17.189Z",
+      "reviewNotes": "Full file reading; all3 review references applied. Shared UI build proof gap reproduced RED then GREEN using isolated fixture. Root six manifest tests and root no-emit typecheck passed. Wider packaging/staging/native gates pending."
+    },
+    {
+      "path": "scripts/desktop-pack-environment.mjs",
+      "purpose": "Isolate macOS AppleDouble packaging configuration and reject metadata archive entries",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "55c3782a49106c9e03bb62884431b678cf3722220b6b46ec1b2bf0bd0938155c",
+      "sourceRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "lineCount": 10,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "import dependency: scripts/prepare-tocktutor-desktop-artifact.mjs"
+      ],
+      "reviewRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "reviewedAt": "2026-10-20T00:22:17.189Z",
+      "reviewNotes": "Full file reading; all3 review references applied. Shared UI build proof gap reproduced RED then GREEN using isolated fixture. Root six manifest tests and root no-emit typecheck passed. Wider packaging/staging/native gates pending."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/scripts/build-client.mjs",
+      "purpose": "Compile browser client and isolated Mermaid frame; copy font; bundle shared UI while keeping React/Desktop singleton imports external",
+      "kind": "first-party-source",
+      "scope": "in-scope",
+      "sha256": "e98e8f848e970415937383d92fc5fb076ab4cbb572ae9d5d4996ae6cc4d28054",
+      "sourceRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "lineCount": 47,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "reviewRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "reviewedAt": "2026-10-20T00:22:17.189Z",
+      "reviewNotes": "Full file reading; all3 review references applied. Shared UI build proof gap reproduced RED then GREEN using isolated fixture. Root six manifest tests and root no-emit typecheck passed. Wider packaging/staging/native gates pending."
+    },
+    {
+      "path": "plugins/ui/package.json",
+      "purpose": "Shared control package export conditions, pinned component dependencies and source/browser versus compiled Node entry contracts",
+      "kind": "configuration-or-asset",
+      "scope": "in-scope",
+      "sha256": "a42c636e619d5d66896f3a3215137c9b38d783d80692f549b9122412529503a9",
+      "sourceRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "lineCount": 76,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reasons": [
+        "shared surface, UI, or distribution boundary"
+      ],
+      "scopeFocusRanges": [
+        "12-37"
+      ],
+      "reviewRevision": "1b21dace7fce7f4904774ff09ea3887a6368d95c",
+      "reviewedAt": "2026-10-20T00:22:17.189Z",
+      "reviewNotes": "Full file reading; all3 review references applied. Shared UI build proof gap reproduced RED then GREEN using isolated fixture. Root six manifest tests and root no-emit typecheck passed. Wider packaging/staging/native gates pending."
+    }
+  ],
+  "proof": {
+    "before": "Shared UI fixture package.json mutation incorrectly accepted by verifyTockTutorBuildManifest; test RED exit1",
+    "after": "Five shared UI input/output mutations rejected and exact restoration accepted; focused4 and full6 checks pass",
+    "compiledDependency": "Current Workbench source map includes19 shared UI source files; build-client.mjs bundles these modules",
+    "buildReproducibility": ".beads/reports/2026-10-20-tocktutor-build-checkpoint.json"
+  },
+  "checks": [
+    {
+      "command": ".stage/node-runtime/bin/node --test --test-name-pattern='staging rejects changed shared UI' tests/tocktutor-build-manifest.test.ts",
+      "phase": "RED",
+      "exitCode": 1
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test tests/tocktutor-build-manifest.test.ts",
+      "phase": "GREEN",
+      "exitCode": 0,
+      "pass": 6
+    },
+    {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exitCode": 0
+    }
+  ],
+  "reviewReferences": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "limitations": [
+    "Fresh stage/packed/native acceptance still required by full goal",
+    "Reproducible build checkpoint predates upcoming Canvas source fix"
+  ],
+  "sourceOrGeneratedUserDataTouched": false
+}

@@ -1,0 +1,790 @@
+{
+  "report": "2026-10-20 TockTutor note-runtime file-by-file implementation review",
+  "reviewer": "/root/webclip_review",
+  "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+  "scope": {
+    "package": "plugins/tocktutor/packages/tockbot-note-runtime",
+    "assignedFirstPartyFiles": 45,
+    "completeFiles": 45,
+    "totalLines": 19373,
+    "excludedGeneratedFiles": [
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/index.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/index.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/owned-process-windows.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/owned-process-windows.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/owned-process.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/owned-process.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-auth.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-auth.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-channel.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-channel.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-child.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-child.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-native.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-native.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-ownership.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-ownership.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-process.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-process.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-progress.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-progress.js",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-protocol.d.ts",
+      "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-protocol.js"
+    ],
+    "excludedGeneratedFileCount": 22
+  },
+  "reviewMethod": {
+    "requiredContextRead": [
+      ".agents/references/tocktutor.md",
+      "applicable AGENTS.md files",
+      "review skill and all three referenced review resources",
+      ".beads/reports/2026-10-19-tocktutor-implementation-audit.md"
+    ],
+    "coverage": "Every assigned first-party tracked text file was read in bounded chunks through its final line; all ranges below are full and continuous.",
+    "disposition": "Read-only review; no source or test changes by this reviewer."
+  },
+  "summary": {
+    "confirmedFindingCount": 0,
+    "disposition": "No confirmed defects.",
+    "unverifiedConcerns": []
+  },
+  "findings": [],
+  "tests": [
+    {
+      "command": "node --import tsx --test tests/search-index-auth.test.ts tests/search-index-channel.test.ts tests/search-index-protocol.test.ts tests/search-index-progress.test.ts tests/search-index-runtime.test.ts tests/property-types.test.ts",
+      "cwd": "plugins/tocktutor/packages/tockbot-note-runtime",
+      "outcome": "Runner failed before test execution because this package does not provide the tsx package."
+    },
+    {
+      "command": "node --test tests/search-index-auth.test.ts tests/search-index-channel.test.ts tests/search-index-protocol.test.ts tests/search-index-progress.test.ts tests/search-index-runtime.test.ts tests/property-types.test.ts",
+      "cwd": "plugins/tocktutor/packages/tockbot-note-runtime",
+      "outcome": "Passed: 54 tests; failed: 0; skipped: 0."
+    }
+  ],
+  "gaps": [
+    "The full package test suite and spawned/native search-index process tests were not run.",
+    "Builds, generated lib verification, wrappers, browser/native app verification, and commits were outside this assignment."
+  ],
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/cordis.patch.yml",
+      "purpose": "Declares the package's Cordis bundle contribution.",
+      "sha256": "e997821e614abf89668546a911df38d53e8d6067a11679cfed2ee47e3ed57978",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 5,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 5
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/package.json",
+      "purpose": "Defines package exports, dependencies, engine compatibility, and package scripts.",
+      "sha256": "c4ea765d84607330fd847babf983eef8b24974ae52f776b5b323db9aa540364a",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 64,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 64
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/scripts/test-search-index.mjs",
+      "purpose": "Provides the package's focused search-index test runner and cleanup behavior.",
+      "sha256": "55fa0136a8bc7b3bc4545e73124fa1e35e97b9333f70185dbd97adf33ad2040e",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 66,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 66
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts",
+      "purpose": "Implements the Host vault runtime, vault identity/lifecycle, confined file operations, inspection, recovery, and persistence.",
+      "sha256": "dd2237183855a86092ee77aadbcf16dd5766a1be394dfbf0ed4021239bb03fc1",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 6933,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 6933
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/owned-process-windows.ts",
+      "purpose": "Implements Windows process-tree ownership and verified cleanup using Job Objects and native bindings.",
+      "sha256": "53ee0fc7b0862a8622212ca27ff49c3a4e267411ed16298202e27cf5721f7e19",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 288,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 288
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/owned-process.ts",
+      "purpose": "Dispatches owned-process creation and settlement across supported platforms.",
+      "sha256": "12913a93795bb72408d2ed8c2789a911128913fbe908c2d24fa6121e17b47a28",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 144,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 144
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-auth.ts",
+      "purpose": "Implements authenticated loopback peer establishment for the search-index process.",
+      "sha256": "e7b6ab623c9878078f7de8e3fa4f44291e59f4e30ebd921c2363010969179ee7",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 136,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 136
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-channel.ts",
+      "purpose": "Implements bounded framed socket transport for Host/child communication.",
+      "sha256": "7dc80c65349f8f3c265dabe070156589e033270ce87c099294f09512a4eca0c8",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 91,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 91
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-child.ts",
+      "purpose": "Runs the isolated child-side search-index service and protocol handlers.",
+      "sha256": "158dc65e4b353218bb8f5bfe6adbdc3b454387ae38188c40f2308cfa8c646b72",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 106,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 106
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-native.ts",
+      "purpose": "Implements the persistent SQLite/FlexSearch index, reconciliation, and bounded candidate queries.",
+      "sha256": "e000568df6ff4899d562fd0acb3988bcb1df410e1d014d930fd2d2fa32161d7d",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 529,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 529
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-ownership.ts",
+      "purpose": "Coordinates search-index generation ownership, retirement, and failure quarantine.",
+      "sha256": "abda4eaeb164b122752a9ca02d7dbd9fcba93d41b9e8f903265f090b93aed856",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 52,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 52
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-process.ts",
+      "purpose": "Supervises the isolated search-index child and exposes its Host-side API.",
+      "sha256": "f5b7ed8c9c318de9e18b277e6a6c84d2cae6bcbf08ad1dc7f5343553d9588330",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 219,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 219
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-progress.ts",
+      "purpose": "Tracks native-operation callbacks and the progress/stall clock.",
+      "sha256": "93ccbae62ea9c8bd25de3f814822950b26e235ed1b671bd9750f3d647d0cf202",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 99,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 99
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-protocol.ts",
+      "purpose": "Validates bounded requests, pages, acknowledgements, cancellation, and identities.",
+      "sha256": "d7a210b9ddd41fc848f68ec6ea514727794ae25fb018efd8018022b3860e50af",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 190,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 190
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/create-folder.test.ts",
+      "purpose": "Covers folder creation validation, confinement, exclusivity, and cancellation.",
+      "sha256": "313aa349b48dc9e075abb8684f0180cab7f21e11434186b7b381d2aee20a5d2b",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 94,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 94
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/disposal-cancellation.test.ts",
+      "purpose": "Covers Host unload cancellation and prevention of late filesystem publication.",
+      "sha256": "304b357d14b2375446b1495490ab8cc20347d9d0d00fce0323c669f84f14959c",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 104,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 104
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/draft-ordering.test.ts",
+      "purpose": "Covers per-note draft operation ordering, cancellation, and vault replacement.",
+      "sha256": "60034439acdc66681e9dc52edd098a45f623878ea12fc019aa4813349ba3cdb0",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 156,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 156
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/fixtures/index-clock-child.mjs",
+      "purpose": "Provides the isolated child fixture for native index progress-clock tests.",
+      "sha256": "ba05a759a33e493c6ad8bf4a3268787bbd6ea10d2b71f35594e8f0a7e1e4c356",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 124,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 124
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/folder-cancellation.test.ts",
+      "purpose": "Covers folder move/copy rollback under cancellation and vault replacement.",
+      "sha256": "717e92abbac6f1a791bf582a93f0718938886f307cc2998df99744da344eacdc",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 92,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 92
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/inspection-revision.test.ts",
+      "purpose": "Covers inspection search behavior when a document changes after inventory.",
+      "sha256": "48080a4598d4aed4bcf829b29dd6ebb247d70a70638d6423c3ca61fd8304b697",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 52,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 52
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/loader-composition.test.ts",
+      "purpose": "Exercises the public Host service through Cordis Loader across filesystem, merge, inspection, recovery, and search-index flows.",
+      "sha256": "c455aca89e317c9e449b01f6e132c8366d83baf03346b0b87eed9bd59aa249d2",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 6612,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 6612
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/merge-expiry.test.ts",
+      "purpose": "Covers merge expiration and cancellation at publication/write boundaries.",
+      "sha256": "531e1e601836c3c468773fa547e89c518e8b5bdc9513f5f4a5c6c930d07e0699",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 171,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 171
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/merge-recovery-cancellation.test.ts",
+      "purpose": "Covers merge-recovery journal publication, cancellation, and retry.",
+      "sha256": "35e0647fb89bbe3390b8c50388d340e72e480d086412a3ca846ea9177af8cb52",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 108,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 108
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/move-cancellation.test.ts",
+      "purpose": "Covers staged file/attachment move rollback under cancellation and vault replacement.",
+      "sha256": "d5c8454d92b3a834c9e75387835b9f32888031bbc8f16b533c3238dc8a688b76",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 68,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 68
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/native-stack.ts",
+      "purpose": "Provides bounded read-only native stack sampling for test diagnostics.",
+      "sha256": "f8e80f570f1b0b6bd5d241cf611e191ca6e228c4dadc9b3ae141e40da23fa2cb",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 56,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 56
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/native-trace.ts",
+      "purpose": "Provides test-only native timing trace instrumentation.",
+      "sha256": "67c5b4d35330b5a68486724bb433abac91eba6b634368425c9479fe937f6f932",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 28,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 28
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/owned-process-windows.test.ts",
+      "purpose": "Covers Windows process argument encoding, Job accounting, cancellation, output, and cleanup failure.",
+      "sha256": "660ccba493afdd6fffe8dee3e1ea3a4e27205bc23c29095d3f12444fcdfd1b25",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 291,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 291
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/owned-process.test.ts",
+      "purpose": "Covers cross-platform owned-process launch, output, cancellation, descendant cleanup, and failure behavior.",
+      "sha256": "84a88c7411397fad6fa588df2de99c949ce3fa0832c782badc403a764326e00f",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 239,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 239
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/property-types.test.ts",
+      "purpose": "Covers the fixed Obsidian property-type registry and safe atomic updates.",
+      "sha256": "77ef3875ccc2203207c4bfb12295e72461c260f384da3cff1884a1b844cd0540",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 172,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 172
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-auth.test.ts",
+      "purpose": "Covers loopback authentication, peer timeouts, and socket cleanup.",
+      "sha256": "70a429760dd84920366f73ac456ac0bc34894c50802281713e35f82376e49723",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 134,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 134
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-channel.test.ts",
+      "purpose": "Covers frame parsing, byte/queue bounds, backpressure, and socket cleanup.",
+      "sha256": "69ec42df1b621ad738aa776445381b170372f03e188d41c1bc3f96b5526aaea2",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 112,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 112
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-host-death.test.ts",
+      "purpose": "Covers persistent index lease behavior when the Host dies and recovery after child exit.",
+      "sha256": "1fce578dfb5e2a767845acf4b46214c07edb8ff0ec3cf5eaf19c0f0682117618",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 139,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 139
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-native-clock-harness.mjs",
+      "purpose": "Shares the native progress-clock fixture assertions across source and installed JavaScript.",
+      "sha256": "8931cf33cb26138648a3afaf676655f62187fbf3b98bda2256dcf136bee44bca",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 218,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 218
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-native-clocks.test.ts",
+      "purpose": "Drives real child-process native progress-clock scenarios.",
+      "sha256": "68317a95b019160464db71f03a1d0e55b63830e0633d87d11ac8e9c6b11db10a",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 31,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 31
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-ownership.test.ts",
+      "purpose": "Covers cross-generation retirement barriers and quarantine after uncertain cleanup.",
+      "sha256": "925d3550fd20488d98770220fce0f8710a296a8d4ed668aec3448bf036054f76",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 32,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 32
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-process.test.ts",
+      "purpose": "Covers child index startup, reconciliation, request cancellation, leases, and retirement.",
+      "sha256": "607fb0d494d6bc22c178b571ad1f01a66183d5e0cfdab926f4e727da6e19c261",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 349,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 349
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-progress.test.ts",
+      "purpose": "Covers native callback identity, progress, and stall semantics.",
+      "sha256": "b6bef010ec795ffba44907ebdd3ef9477ca7cf70bfeb3f551656805e50d6e47c",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 198,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 198
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-protocol.test.ts",
+      "purpose": "Covers protocol validation, request-slot bounds, acknowledgements, and cancellation.",
+      "sha256": "fafc5927c1c0961f27534ac369b9384bd1d6187feb190532d7e18a04d35e9760",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 94,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 94
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/search-index-runtime.test.ts",
+      "purpose": "Covers Host runtime index replacement, fallback, inventory progress, and quarantine.",
+      "sha256": "d8d84d8da72498a49366e5aff6d8c228aaa34c31e5d36eb09f1dab2a347e7a43",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 185,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 185
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/snapshot-collision.test.ts",
+      "purpose": "Covers recovery snapshot naming collisions, publication failures, and note-save preservation.",
+      "sha256": "c576f77f4fecc0298febaa91d9b586898d74dd03ee1fe81a68415380d9d92384",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 142,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 142
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/snapshot-retention.test.ts",
+      "purpose": "Covers snapshot retention ordering, concurrency, expiration, and recovery reads.",
+      "sha256": "fcca85e0935672a9366077cee3311c003d0438bbb96d13148a1468362913dc4a",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 197,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 197
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/vault-selection-persistence.test.ts",
+      "purpose": "Covers recent/active vault selection persistence, failure recovery, and malformed state.",
+      "sha256": "204e2110e5e90f9c374339faf40af100f4f41fe642d1fdfff9e7a40388bb26c8",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 153,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 153
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/write-cancellation.test.ts",
+      "purpose": "Covers final-write cancellation and vault replacement for notes, attachments, and passive config.",
+      "sha256": "6c796751fc1b37c9c3fca33cc824d2acc77b8f05851b2324ccf7b3d8e8eb8a60",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 68,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 68
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tsconfig.build.json",
+      "purpose": "Controls emitted TypeScript build output.",
+      "sha256": "8e20ff058ee5bf7dd631cd4d50dbfee1df6fe0e0deb8b6cc1cc7fa7dcf6cf77a",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 14,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 14
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tsconfig.json",
+      "purpose": "Controls package TypeScript checking.",
+      "sha256": "765023910223e4e3e770b8e9462415f09e8831dce966611b1e0329af2232e908",
+      "revision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 18,
+      "readRanges": [
+        {
+          "start": 1,
+          "end": 18
+        }
+      ],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "command": "Parent in-memory TypeScript-transpiled original7138e148/current client API comparison; no repository source replacement",
+  "before": {
+    "input": "example.com:8080/article",
+    "outcome": "throws as reproduced"
+  },
+  "after": {
+    "admitted": [
+      "example.com:8080/article",
+      "example.com:8080",
+      "example.com:8443/article?needle=yes#anchor",
+      "example.com/article",
+      "HTTPS://Example.COM:443/a#part"
+    ],
+    "denied": [
+      "javascript:8080",
+      "file:///etc/passwd",
+      "data:text/html,x",
+      "user:secret@example.com:8080/article",
+      "https://user:secret@example.com:8080/article",
+      "localhost:8080/article",
+      "printer.local:8080/article",
+      "127.0.0.1:8080/article",
+      "10.0.0.1:8080/article",
+      "[::1]:8080/article",
+      "example.com:65536/article",
+      "example.com:abc/article"
+    ],
+    "outcome": "all assertions passed"
+  },
+  "coverage": "public viewerInputUrl only; browser/form and Host fetch boundary pending"
+}

@@ -1,0 +1,1004 @@
+{
+  "schemaVersion": 1,
+  "objective": "Full-file implementation review of the TockTutor Desktop native adapter package only",
+  "package": "plugins/tocktutor/packages/tockbot-note-desktop",
+  "issue": "tockteam-sri5",
+  "reviewedAt": "2026-10-20T00:16:51Z",
+  "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+  "scope": {
+    "firstPartyFileCount": 23,
+    "firstPartyLineCount": 5123,
+    "generatedArtifactCount": 33,
+    "generatedStatus": "generated-unverified",
+    "ignoredNodeModulesExcluded": true,
+    "packageWorkingTreeCleanAtReviewStart": true,
+    "sourceOrGeneratedFilesModified": false
+  },
+  "reviewBasis": {
+    "instructions": [
+      {
+        "path": "AGENTS.md",
+        "status": "read completely during setup"
+      }
+    ],
+    "reviewSkill": {
+      "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+      "status": "read completely during setup; all three perspectives applied",
+      "mandatoryReferences": [
+        "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+      ]
+    },
+    "productContract": {
+      "path": ".agents/references/tocktutor.md",
+      "reviewedRanges": [
+        [
+          1,
+          455
+        ]
+      ],
+      "status": "read completely during setup; relevant current dispatch and vault identity clauses cross-checked"
+    }
+  },
+  "coverage": {
+    "firstPartyStatus": "All 23 tracked source/test/config/doc files read completely with contiguous line coverage.",
+    "traceAreas": [
+      "caller authorization and replay fences",
+      "vault ID and generation handling",
+      "dispatch delivery and Workbench callbacks",
+      "cancellation, deadlines, and lifecycle disposal",
+      "microphone permission, recording, byte handoff, and track cleanup",
+      "pop-out ownership and recovery",
+      "bounded print/export inventory, embed reads, and destination authorization",
+      "package exports, bundle generation, and test quality"
+    ],
+    "parentOwnedBoundaries": [
+      "Desktop preload/main owner internals were not inspected; the parent review owns those paths.",
+      "Runtime and Workbench dependency implementations were not inspected beyond package contracts; this review was restricted to the assigned adapter package."
+    ]
+  },
+  "confirmedFindingCount": 0,
+  "findings": [],
+  "contractDependentConcerns": [
+    {
+      "id": "TTD-C1",
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/client-actions.tsx",
+      "sourceRanges": [
+        [
+          217,
+          232
+        ]
+      ],
+      "observedBehavior": "For a protocol dispatch with a vaultId already matching the current owner, the code does not compare a supplied vaultGeneration with owner.vault.generation; it replaces the supplied generation with the current generation before calling the Workbench. An in-memory source probe delivered generation 7 as generation 8 and completed the request as handled when ID matched and current generation was 8.",
+      "unresolvedQuestion": "Parent-owned producer tracing found src/main.ts:1140-1195 passes resolveTockTutorProtocolRequest through the owner, while src/desktop-native-policy.ts:352-384 creates requests with opaque vaultId only and never publishes vaultGeneration. The adapter test at tests/client-actions.test.ts:633-699 expects fresh post-activation generation. This review did not establish a reachable producer that supplies an expected generation, and parent requested the concern remain uncounted pending review of the remaining owner/provider chain.",
+      "status": "Observed package behavior; no current producer path or user-impact was proven. Unverified and uncounted."
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test tests/host-actions-replay-source.test.ts",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-note-desktop",
+      "outcome": "exit 0; 6 passed, 0 failed, 0 skipped",
+      "scope": "Source-only Host reveal replay test; transforms src/host-actions.ts in memory."
+    }
+  ],
+  "gapsAndLimitations": [
+    "All 33 tracked dist artifacts remain generated-unverified; they were not opened for implementation review or compared with source.",
+    "The complete package test suite, typecheck, build, pack, and packed Loader test were not run. The prescribed package test script rebuilds dist, and packed-loader.test.ts packs and installs temporary packages; both exceed this assignment’s no-build/no-install boundary.",
+    "Most package tests import existing dist output, so the single source-only replay test and focused in-memory probes are the only fresh execution evidence recorded here.",
+    "No native Desktop, browser, Electron, or live microphone session was launched.",
+    "No behavior requirement was found that active recording must stop on note/vault navigation; a current source-level probe showed that it continues with Stop Recording visibly available, and stale bytes are discarded by the owner check. This remains an uncounted lifecycle-design question rather than a confirmed bug.",
+    "Exploratory in-memory source probes for recording and dispatch behavior were not persisted as tests. Their observations are not counted as confirmed findings; no browser, Electron, or live microphone run was performed."
+  ],
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/README.md",
+      "purpose": "Package trust, lifecycle, composition, and verification contract",
+      "sha256": "53ba7e4954fff47bd076063581335a7e37992c5a4e062022c350a0c108e29e1a",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 59,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/cordis.patch.yml",
+      "purpose": "Host bundle row registration",
+      "sha256": "a492dbd5559e475d3d1e2970ba60a66016dbd07d1d058295b795f2f40392231c",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 3,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/package.json",
+      "purpose": "Package exports, dependencies, client injection, and build scripts",
+      "sha256": "8b3fe66655cb73bdbb60f8a567c58e2022b8bbb6f5493dc84f7395e103a3253f",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 96,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/scripts/build-client.mjs",
+      "purpose": "Browser client bundle build and loader wrapper",
+      "sha256": "0126b8821ad819c51c29e05413cbcffd98c46d9ff2d071c5cb089c76f382adeb",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 27,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/scripts/generate-typert.mjs",
+      "purpose": "Host and Remote protocol type generation",
+      "sha256": "0cacb6c12769d0159e64c0c89edb72db7e46585b7d69545d0acc885b1cc4a2a8",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 111,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/client-actions.tsx",
+      "purpose": "Desktop client actions, dispatch, recording, callbacks, and UI contributions",
+      "sha256": "474325988855d824369caa899d57e379d182261b10ceaee51be36b224257f68a",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1053,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          1053
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [
+        "TTD-U1",
+        "TTD-C1"
+      ],
+      "reviewNotes": "Read the complete source file in contiguous bounded ranges; traced assigned adapter behavior and relevant tests."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/client-api.ts",
+      "purpose": "Desktop client Remote and slot lifecycle mounting/disposal",
+      "sha256": "8898fe3c84a29ecd631b614043c9054bf72e3e27535749f6f8fa2a141de99cce",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 130,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          130
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete source file in contiguous bounded ranges; traced assigned adapter behavior and relevant tests."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/client.ts",
+      "purpose": "Browser client entrypoint",
+      "sha256": "c5381373826378d2c2699a30f8d253910385710f75308c87796256bdcebd111f",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete source file in contiguous bounded ranges; traced assigned adapter behavior and relevant tests."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/guard.ts",
+      "purpose": "Desktop surface identity gate",
+      "sha256": "235be0c4b4f3c9a8a35f698490039f1be67178ba617c2164da0126a47ec3acf3",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 13,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete source file in contiguous bounded ranges; traced assigned adapter behavior and relevant tests."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/host-actions.ts",
+      "purpose": "Caller-bound Host gateway, native action dispatch, recovery, and exports",
+      "sha256": "2fc11ce9b988b92ee808111488d32058188623a747479e150120d7537944062e",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 859,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          859
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete source file in contiguous bounded ranges; traced assigned adapter behavior and relevant tests."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/index.ts",
+      "purpose": "Host plugin dependency and gateway registration",
+      "sha256": "522cfa0e76d081eee454c4d651d4307deff1d2f084d71d4d6deb4b8d3b161b2a",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 37,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete source file in contiguous bounded ranges; traced assigned adapter behavior and relevant tests."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/types.ts",
+      "purpose": "Public vault reference and native result types",
+      "sha256": "0ba1f36f403808392442ff5fea7b9f373c5824fd06a88408c16c20e3eac139a5",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 10,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete source file in contiguous bounded ranges; traced assigned adapter behavior and relevant tests."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/client-actions-view.test.ts",
+      "purpose": "Test coverage: client-actions-view.test.ts",
+      "sha256": "5ac0bb491700ce05701ef6d78e7f5f34f889b48bace93a026ce3051b75032ac6",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 96,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/client-actions.test.ts",
+      "purpose": "Test coverage: client-actions.test.ts",
+      "sha256": "81f431cd7eb1b36bb36af7bd7c9c3d80ef2aabf37132187915a943a43ef250f8",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 821,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          821
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [
+        "No test specifies the desired capture behavior after note or vault navigation; the product contract leaves it undefined."
+      ],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/client-lifecycle.test.ts",
+      "purpose": "Test coverage: client-lifecycle.test.ts",
+      "sha256": "12db053be1140f0e6b24e12a12ed3c7fefa0412652a6673331877b12e034c53c",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 220,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          220
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/export-inventory.test.ts",
+      "purpose": "Test coverage: export-inventory.test.ts",
+      "sha256": "57f849d7cb53f7ec1e8ca472910450b4252dacbe90c926a22c204c9e5d7a0fdd",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 134,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          134
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/host-actions-replay-source.test.ts",
+      "purpose": "Test coverage: host-actions-replay-source.test.ts",
+      "sha256": "ddb8866440545a7679c203791e8380db008308346ff4812c86b0a78216c652a2",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 208,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          208
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/host-actions.test.ts",
+      "purpose": "Test coverage: host-actions.test.ts",
+      "sha256": "3e7d60adaccff913691ac8aa3ebfbe91bde9eb7e2957ae6149d9d8e9e7ba22b1",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 863,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          863
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/package-boundary.test.ts",
+      "purpose": "Test coverage: package-boundary.test.ts",
+      "sha256": "259764e733a8d5cc2fcbe5959c4f2de4ceae6cc94c2be39b9fe573c2c312d6f4",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 60,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          60
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/packed-loader.test.ts",
+      "purpose": "Test coverage: packed-loader.test.ts",
+      "sha256": "7f515fd9306fb57e8fffdc1875cee5d4134eaa99d2551b9901b017f9888288e3",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 246,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          246
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/surface-gate.test.ts",
+      "purpose": "Test coverage: surface-gate.test.ts",
+      "sha256": "ca83611d5d82eda68af454ca02bf6f05bb2f71ed4c305f8ec949aa9f4e48286f",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 44,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tsconfig.build.json",
+      "purpose": "Strict TypeScript build and declaration emit configuration",
+      "sha256": "a2a79dd94804db94425717630f8efbf61224816c09e397f24ae811d633ae35ac",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 14,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tsconfig.json",
+      "purpose": "Strict TypeScript source/test typecheck configuration",
+      "sha256": "0e96b75ee13478abf66028eb6e56eb306f980c6f6012774be36f36a0f60ddf80",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 18,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "openConcerns": [],
+      "reviewNotes": "Read the complete first-party file in contiguous bounded ranges."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-actions.d.ts",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "b49f8dddd0d6f273397db03e3058156aa77d619c4c338e7bab44922fc2adc86c",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 101,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-actions.d.ts.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "2f684b3ea9621b77b6264f9f182b6556ee3a726483825f759caa439ea4db1e34",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-actions.js",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "3d086c6ba1a36a6c5427b53c2c70e97c21ff192e4b831473c2a0d067743e68fd",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 754,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-actions.js.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "78a9d833610da22f72b8e39dc146958bf63d04a9f274196d8e9352e9c172f2e4",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-api.d.ts",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "8f71e6a36d48938b1fbcb5674cc978158b50ecdade78abaa5fad81084ce849e6",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 12,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-api.d.ts.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "61033c06aace4ce9838a986c9b248a3e9ff553319d48952a57c33eb836fe40cb",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-api.js",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "5e8c5972e02c39551192ae1e730e5986c6dcc26a3289e7f44db536337ea04488",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 108,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-api.js.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "28dabdaae85c9b70f73ac0b668bf979511530b4a054e5cc89e83b7be1aebd332",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client.d.ts",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "c92ded328a59abf4b6566e1ba7192fb93caafda6e0a3611a6354302a7a0fdf38",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 2,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client.d.ts.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "a185cb88a1cc25ad28523297cb682917a75dd3d10450b6fec9d2beeb4cd50d90",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client.js",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "44527f3822c7e9d6322da70a75150798c9667f0680a2de6d9f6f14f6793032e0",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 16314,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client.js.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "d7bcaa0e40c0f777d0478d8e0e19ca2bc83d34bab57eaa9eb1f0a3fe9197f51c",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 7,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/guard.d.ts",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "fbcdbc5fc5b9db3db36f56336c06afc49b672360c9694ac93b1563346d833ed4",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 9,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/guard.d.ts.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "59ca1cf8b027926de9fba8b5ac0ccd1eeb7ed046bcb8aabc7f7e76cd84162fb8",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/guard.js",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "e7aa5fde82768befe0e93eaa03f7512fec0efb16228f1c1a5ef7b1d587978ebc",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 9,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/guard.js.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "c7b3f72f796aef766535c4eade87252ea9df6ce79ee1a39b3bb65f631b10c065",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/host-actions.d.ts",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "6db8425c0a6dc34c1a60fc2c5c132628edf10a1c1df06a588687ffd042b449c7",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 52,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/host-actions.d.ts.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "1ff0f94d6c9d83d1cd599f0663a1834a910b41e90503c054674c9e2e33fe5b58",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/host-actions.js",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "b5d33a4aceceab870efee4fe91b6f8bc44d8c1e2bfd6db78dc17282989f259ef",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 779,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/host-actions.js.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "7b5dcb6e97ee4178f68753037d3ea423c020cf9db939390d4b5b6e3c27ee2175",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/index.d.ts",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "ec88467d32d8de5ad76aa82a78923417d19304ae63a57b7f23b4d00784e9e4b0",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 11,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/index.d.ts.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "b19247548425a7cdf077915e985434d1013a7921ca27832b28fdbda5b04b900a",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/index.js",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "e94e1611073ba1c22a3eeabf3feb1671d272f7fd212a4526bd9ba6baec5be23a",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 26,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/index.js.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "dd2d75da292ba23e0310afc44ce115c1fcfa3294630523aa842fa8dd3be8a207",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.host.d.ts",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "5e2d26ee86d0fe170dac8cd3f5854e67bdea334c57f40a5766ace57b8304c17d",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 3,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.host.js",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "a340b9c619be56911a97537f7a09184bbd75fb8bf54dc214726ce6bde9e83e07",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 761,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.remote-client.d.ts",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "bb462158ac59b4ddc89f08a98b6cd0157cc881001cbd33e29eaffe28759c837a",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 50,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.remote-client.d.ts.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "2614145433d821b7461e8edd70d8d5ad67943dd2c76cea6162399798749cda79",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.remote-client.js",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "b5b6ab127ed96c08cabd623f7bdeae27c45b0e0bf73ea7401a07401e596472d4",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 755,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/types.d.ts",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "04919ee0a8078033ed2cbab181f6bfad33506a9d8359b7a31f786bc43fcb2145",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 9,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/types.d.ts.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "37e7cd424de6c343cf7c2b7b8df105e1f8bde827d4ae8fcead67e3393cdb53cf",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/types.js",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 2,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/types.js.map",
+      "purpose": "Generated build artifact; source correspondence and freshness not verified",
+      "sha256": "a7de897b48fe57bf54d6f84169135ff2e89e2fc95ea0a0a815761cc29a41efee",
+      "sourceRevision": "401396b97425ad05d9fb5a598ae3a47bb1aba3f5",
+      "lineCount": 1,
+      "reviewer": null,
+      "reviewedRanges": [],
+      "status": "generated-unverified",
+      "findings": [],
+      "reasons": [
+        "Explicitly excluded from implementation review; no build or source comparison performed."
+      ]
+    }
+  ],
+  "designUncertainties": [
+    {
+      "id": "TTD-U1",
+      "topic": "Recording continues after note or vault navigation",
+      "affectedPaths": [
+        "plugins/tocktutor/packages/tockbot-note-desktop/src/client-actions.tsx",
+        "plugins/tocktutor/packages/tockbot-note-desktop/tests/client-actions.test.ts"
+      ],
+      "sourceRanges": [
+        [
+          775,
+          794
+        ],
+        [
+          923,
+          993
+        ],
+        [
+          1037,
+          1042
+        ]
+      ],
+      "observation": "An active recording is not stopped when activePath or vault identity changes. The adapter keeps the Recording Audio status and leaves Stop Recording enabled; stopping after an owner change discards the bytes as stale and releases the track.",
+      "contractEvidence": "The product reference says recorded bytes return to the active Workbench owner, which rechecks note and vault after byte conversion before storing; it names unload as the pending-work/recording cleanup boundary. The existing README likewise documents unload cleanup. Neither document defines whether capture must stop on navigation. The Workbench noteLifetime also changes on noteSource and noteOwnerKey edits, so binding capture to that existing signal would cancel same-note editing.",
+      "disposition": "Uncounted design/lifecycle uncertainty. A focused source probe observed continued capture after navigation, but the visible Stop control remains available and no contract or concrete inaccessible-resource/privacy failure was established. No source or test change was made."
+    }
+  ]
+}

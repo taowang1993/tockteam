@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-sri5.9",
+  "date": "2026-10-20T00:36:18.981Z",
+  "reviewer": "/root",
+  "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+  "scope": {
+    "files": 33,
+    "lines": 1521,
+    "generated": "plugins/ui/lib/index.js separately traced to scripts/build.mjs; existing680-output reproducibility checkpoint predates newest pending UI fixes"
+  },
+  "confirmedFindingCount": 0,
+  "findings": [],
+  "files": [
+    {
+      "path": "plugins/ui/components.json",
+      "purpose": "Shared UI package configuration or build/export contract",
+      "sha256": "be426b25da9c6dc7f9bd51690f7e551a5241d442c1435228dcf636b244493b44",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 25,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          25
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/package.json",
+      "purpose": "Shared UI package configuration or build/export contract",
+      "sha256": "a42c636e619d5d66896f3a3215137c9b38d783d80692f549b9122412529503a9",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 76,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/scripts/build.mjs",
+      "purpose": "Shared UI package configuration or build/export contract",
+      "sha256": "06b629a8a902ea0b16c46c99355e7cf37d2e250f675062ebf0b22a05ad7c66d2",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 18,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/accordion.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "c22d9df7201145e4192ad17f43b1079b91d075b0eaf6e76280f907b33e9ed943",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 45,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          45
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/alert-dialog.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "be01ee055bbd693f7490e5c19211c1245832a6f63633a2a454755a3f22e744ca",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 73,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/alert.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "743557702c94292cdee1fa68483f1e1b2ca42d3875ff2b65c114e865cca0fbc6",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 46,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          46
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/badge.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "a74402c1d50b01f6b0f0935ee56ce4837a39a1f847e5851d5b69a0c688e7c36e",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 38,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/button.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "28122e50cf2a76232a3bc5ad6db2dbbef32c8dcbb3e3c99fd3037327349eaa53",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 59,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/card.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "584f00c06f723e24edfa4d1f8aa359c0ce26d67eef1e85c61c43e3d9526f01d4",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 34,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/checkbox.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "abc04366a1a33c9f03dfb31f148843d8eed03f929691fa6b21aaad96d2bd0b6c",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 20,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/command.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "9d31646d207db7c5d3c725fb88b10b3528aae7254f8e4721f3f78a7317673d44",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 76,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/dialog.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "93acb991486a196c1fdbacc24497955727bbbf4fb42f763c9605f3fab3a80950",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 101,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/dropdown-menu.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "157d941aa4d321d5afa8b9d3cd5cd834427f54e887e0bd9e77b5b234f93fd0af",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 171,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          171
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/empty.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "ef0414cbc6e91d562253a9dcd12853130363d6faa28ccfb2df5174c91a507189",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 43,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/field.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "896b4783c3f9ed71b56cd7a6469562f4cb2d66916186168429896f158319dc4a",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 75,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/index.ts",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "022aeb00d3d3edc84d40053864f45b1a50247cf752947d17c5bdaa9b976fbf7e",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 37,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/input.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "97619424449560be204602d68e684d634d1f432e908e2727d10a477437eaac8b",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 26,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          26
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/label.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "c2f4c236f6a6a22c77396110931a75ee64b54fd2b6615c30b95d9e8248763c1e",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 19,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/native-select.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "30eef634739ce198f03a3a0966039264371c69e0814c376cf0122770eccf5e43",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 40,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/popover.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "0a6b2229d4632dfba87e5e4d1cd36785fb214a3337d06e3cafcf4554750c4a60",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 66,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/skeleton.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "a85067e4ae00b539a1eb7a31edeb4bf4693eb72e345fd020ff6b343bc70e6162",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 11,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/slider.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "5cb1b9591c19fab6db5683b63b7e4cb0abe21d4b8f086138242ffb0c801334de",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 41,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          41
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/spinner.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "689ae2480629e96c673a2fab300f1b01376d316e3d5a45b9a92f9ef436856c1c",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 12,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/switch.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "624e19f4ac2507e7bdf74f9368366ddbfb6bb6e14298296032fc93250d1812c8",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 29,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/textarea.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "cbc25fd4e3ef51476ae276487aaf7acb9157c2c23f85c535a6980b7ce7942577",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 24,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          24
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/toggle-group.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "4fcefe133b22d2dd8b10f59b08f19e1629f45f70aa2f3b385082ba30c7b86633",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 41,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          41
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/toggle.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "382ded4f2c2f6fd3270da5f2194a54a88d71c5c506f70d4deff4e7d176ca06c0",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 31,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/tooltip.tsx",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "7bebac3bdb72b19bf7835c0c7214e85ba870f4125f4525044e9b9952de375f9d",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 43,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/src/utils.ts",
+      "purpose": "Shared browser UI primitive, composition wrapper or exports",
+      "sha256": "381e07bd2b664d4a5814a08af76eb0879b09913f226832104578fbe53ee98dd5",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 5,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          5
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/ui/tsconfig.json",
+      "purpose": "Shared UI package configuration or build/export contract",
+      "sha256": "afc92d2284a10dba9621c847cbe56921cb1092c876e30d5bab174ed7b1842e61",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 12,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "tests/ui-ref-contract.test.ts",
+      "purpose": "Shared UI adoption or real React ref regression",
+      "sha256": "c2e13085b34a2d3540d9296f1bfa1141c8742a76e35eb9195fef5ffd209fce4f",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 16,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          16
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "tests/shadcn-migration.test.ts",
+      "purpose": "Shared UI adoption or real React ref regression",
+      "sha256": "c9d26a666e9b907844dc63b7a6bad02a00a4322408af641bd2792adf8b9ceb20",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 137,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/shared-ui-ref-forwarding.test.tsx",
+      "purpose": "Shared UI adoption or real React ref regression",
+      "sha256": "1e27a979110740393165a683ebe340079fac4a82d8cc406fc295604db648ad3a",
+      "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
+      "lineCount": 31,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+    }
+  ],
+  "checks": [
+    {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit -p plugins/ui/tsconfig.json --pretty false",
+      "outcome": "exit0"
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test tests/ui-ref-contract.test.ts tests/shadcn-migration.test.ts",
+      "outcome": "7 passed,0 failed"
+    },
+    {
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node node_modules/vitest/vitest.mjs run tests/shared-ui-ref-forwarding.test.tsx --environment jsdom",
+      "outcome": "1 passed,0 failed; initial command without --environment jsdom failed in setup before tests, corrected to package script environment"
+    },
+    {
+      "command": "pnpm dlx shadcn@latest info --json",
+      "cwd": "plugins/ui",
+      "outcome": "radix-nova,React18-compatible local wrappers,Tailwind4,24 installed component entries; no files added or replaced"
+    },
+    {
+      "command": "pnpm dlx shadcn@latest docs accordion slider switch button dialog popover",
+      "cwd": "plugins/ui",
+      "outcome": "Official documentation URLs returned and fetched for convention/API review"
+    }
+  ],
+  "referenceUrls": [
+    "https://ui.shadcn.com/docs/components/radix/accordion",
+    "https://ui.shadcn.com/docs/components/radix/slider",
+    "https://ui.shadcn.com/docs/components/radix/switch",
+    "https://ui.shadcn.com/docs/components/radix/button",
+    "https://ui.shadcn.com/docs/components/radix/dialog",
+    "https://ui.shadcn.com/docs/components/radix/popover"
+  ],
+  "verificationLimits": [
+    "Source/regex adoption tests prove only their narrow assertions. Actual DOM ref test covers Input/DialogOverlay; no blanket dynamic claim for every component/ref combination.",
+    "The two real browser flow proofs exercise currently used TockTutor controls and menus, not every shared component interaction.",
+    "Third-party Radix/React/cmdk internals not exhaustively read; pinned dependencies and adapters recorded separately.",
+    "No native Electron or installed-package claim from these checks."
+  ]
+}
