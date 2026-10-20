@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Read-only active-arcs design at 6aae3fe3ebde1da7645f5f35919d7b1ed1e518d0 rejects the bevel-base plus positive-supplement route by independently checked curved-miter clipping counterexample. No source changed.668 current pins/37requirements/180earlier verification entries retained, both incomplete flags false. Complete analytic join/base/clip implementation and native/full acceptance remain open.",
+  "checkpoint": "Source 5116855c2bbc8ed63415b51967d8c8cec8f9a3c7 adds the pure SVG endpoint curvature prerequisite only; final47 supplied vectors and noEmit pass, including two RED-to-GREEN collinearity regressions.670 source pins/37 requirements/181 earlier verification entries retained; both incomplete flags false. Active arcs renderer and native/full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2688,6 +2688,14 @@
     {
       "path": "tests/user-raycast-svg-stroke-join-native.test.ts",
       "sha256": "048ed387c210b3e63a1f591109d410aaedda859cced724f6e9075d5f6ef31313"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-stroke-endpoint.h",
+      "sha256": "b36525d8f8d1798221dad3dc60721b0c98a84f4de63a8b5a892b75d31e5dc1c8"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+      "sha256": "4b516ada4a5e476380a8ec7d2bdb07a0021451b7f7eff7c260c434e2dc3c5388"
     }
   ],
   "verification": {
@@ -10766,6 +10774,23 @@
       "confirmedDesignCounterexamples": 1,
       "ledgerPins": 668,
       "allSourcePinsCurrent": true,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGEndpointCurvature": {
+      "sourceCheckpoint": "5116855c2bbc8ed63415b51967d8c8cec8f9a3c7",
+      "issue": "tockteam-qwzg.8.14.13.6.20.1",
+      "report": ".beads/reports/2026-10-20-raycast-svg-endpoint-curvature.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-endpoint-curvature.json",
+      "proofSha256": "d4e1e418ad879d5b6b9be59c91c5a4228edba3754ec4792862ca73c57f38c847",
+      "finalSuppliedVectors": 47,
+      "typecheckExit": 0,
+      "independentFreshCheck": true,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-stroke-endpoint.h",
+        "tests/user-raycast-svg-stroke-endpoint-native.test.ts"
+      ],
+      "activeArcsAdmissionChanged": false,
+      "runtimeConsumerChanged": false,
       "fullAcceptance": false
     }
   },
