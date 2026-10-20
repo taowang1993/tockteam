@@ -13,6 +13,7 @@ struct Region {
   double width=0,height=0;
   NSDictionary *style=nil;
   UserRaycastMenuSVGGradient::Scope *scope=nullptr;
+  std::optional<double> ex={};
 };
 struct Reference { id value; bool object; };
 inline std::optional<Region> resolve(UserRaycastMenuSVGGradient::Resources& resources, id value, const Box& box, double width, double height,
@@ -36,11 +37,12 @@ inline std::optional<Region> resolve(UserRaycastMenuSVGGradient::Resources& reso
   if (!matrix) return {};
   if ((*matrix)[0]*(*matrix)[3]-(*matrix)[1]*(*matrix)[2]==0) { Region empty; empty.kind=Kind::Empty; return empty; }
   scope=resources.scopeAt(index,scope);
-  NSDictionary *style=resources.styleAt(index,scope,0,UserRaycastMenuSVGPrimitives::Purpose::Geometry); if (!style) return {};
+  auto context=resources.contextAt(index,scope,0,UserRaycastMenuSVGPrimitives::Purpose::Geometry); if (!context) return {};
+  NSDictionary *style=context->style;
   Region result; result.kind=Kind::Resource; result.index=index; result.matrix=*matrix;
   // clipPath changes coordinates but creates no viewport. Child percentages
   // retain the nearest SVG viewport even in object-bounding-box units.
-  result.width=width; result.height=height; result.style=style; result.scope=scope;
+  result.width=width; result.height=height; result.style=style; result.scope=scope; result.ex=context->ex;
   return result;
 }
 inline bool shapeKind(NSString *kind) {
@@ -109,36 +111,34 @@ template<class Budget> struct Traversal {
         UserRaycastMenuSVGContainer::Collector<Budget> collector{resources.nodes,budget,resources,images,{}};
         UserRaycastMenuSVGBounds::detail::Accumulator unionBox;
         if (nested->object) for (NSNumber *child in resources.nodes[region->index][@"children"])
-          if (!collector.visit(child.unsignedIntegerValue,region->style,Matrix{1,0,0,1,0,0},width,height,depth+1,unionBox,true)) return false;
+          if (!collector.visit(child.unsignedIntegerValue,region->style,Matrix{1,0,0,1,0,0},width,height,depth+1,unionBox,true,false,{},region->ex)) return false;
         auto measured=unionBox.finish(); if (!measured) return false;
         if (!apply(*nested,measured->box,*mapped,width,height,refs->clip,coverage,depth+1)) return false;
       }
       for (NSNumber *child in resources.nodes[region->index][@"children"])
-        if (!visit(child.unsignedIntegerValue,region->style,*mapped,width,height,region->scope,*refs,coverage,depth+1)) return false;
+        if (!visit(child.unsignedIntegerValue,region->style,*mapped,width,height,region->scope,*refs,coverage,depth+1,false,region->ex)) return false;
       return true;
     });
   }
   template<class Sink> bool visit(NSUInteger index, NSDictionary *parent, const Matrix& matrix, double width, double height,
                                   UserRaycastMenuSVGGradient::Scope *tree, UserRaycastMenuSVGGradient::References inherited,
-                                  Sink& sink, size_t depth, bool instanced=false) {
+                                  Sink& sink, size_t depth, bool instanced=false, std::optional<double> parentEx={}) {
     NSDictionary *node=resources.nodes[index]; NSString *kind=node[@"kind"];
     if (UserRaycastMenuSVG::one(kind,@[@"title",@"desc"])) return true;
     if (depth>64 || active[index] || !charge()) return false;
     active[index]=true; UserRaycastMenuSVGContainer::Active visiting{active,index};
-    NSDictionary *cascaded=UserRaycastMenuSVGStyle::geometryContext(UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent));
-    if (UserRaycastMenuSVGStyle::needsFontQuery(node,cascaded)) return false;
-    auto computed=UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
-    if (!computed) return false;
-    NSDictionary *style=*computed;
-    UserRaycastMenuSVGGradient::Scope clone{index,style,tree}; if (instanced) tree=&clone;
+    auto context=resources.fonts.resolve(node,{parent,parentEx},UserRaycastMenuSVGPrimitives::Purpose::Geometry);
+    if (!context) return false;
+    NSDictionary *style=context->style;
+    UserRaycastMenuSVGGradient::Scope clone{index,style,tree}; clone.ex=context->ex; if (instanced) tree=&clone;
     auto refs=UserRaycastMenuSVGGradient::references(node[@"style"] ?: @{},inherited,tree); clone.refs=refs;
-    double em=[style[@"font-size"][0] doubleValue];
-    auto frame=UserRaycastMenuSVGLayout::resolve(resources.nodes,index,matrix,width,height,em,instanced);
+    double em=[style[@"font-size"][0] doubleValue],ex=context->ex.value_or(0);
+    auto frame=UserRaycastMenuSVGLayout::resolve(resources.nodes,index,matrix,width,height,em,instanced,{},UserRaycastMenuSVGPrimitives::Purpose::Paint,ex);
     if (!frame) return false;
     if (frame->empty) return true;
     std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive;
     if (!frame->instance) {
-      primitive=UserRaycastMenuSVGPrimitives::resolve(node,width,height,em,0); if (!primitive) return false;
+      primitive=UserRaycastMenuSVGPrimitives::resolve(node,width,height,em,ex); if (!primitive) return false;
       using UserRaycastMenuSVGPrimitives::Kind;
       if (primitive->kind==Kind::Empty) return true;
       size_t commands=primitive->kind==Kind::Path ? primitive->path.count : primitive->kind==Kind::Rectangle ? 10 : primitive->kind==Kind::Ellipse ? 6 : 2;
@@ -151,11 +151,11 @@ template<class Budget> struct Traversal {
       std::optional<UserRaycastMenuSVGBounds::Bounds> measured=UserRaycastMenuSVGBounds::Bounds{};
       if (nested->object && frame->instance) {
         UserRaycastMenuSVGContainer::Collector<Budget> collector{resources.nodes,budget,resources,images,{}};
-        measured=collector.content(index,style,*frame,depth);
+        measured=collector.content(index,style,*frame,depth,context->ex);
       } else if (nested->object) measured=UserRaycastMenuSVGBounds::resolve(*primitive);
       if (!measured || !apply(*nested,measured->box,frame->matrix,width,height,refs.clip,sink,depth+1)) return false;
     }
-    if (frame->instance) return visit(NSUInteger(frame->target),style,frame->matrix,width,height,tree,refs,sink,depth+1,true);
+    if (frame->instance) return visit(NSUInteger(frame->target),style,frame->matrix,width,height,tree,refs,sink,depth+1,true,context->ex);
     return sink.silhouette(*primitive,frame->matrix,[style[@"clip-rule"] isEqual:@"evenodd"]);
   }
 };

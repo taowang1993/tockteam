@@ -1,6 +1,7 @@
 #pragma once
 #include "user-raycast-menu-svg.h"
 #include "user-raycast-menu-svg-style.h"
+#include "user-raycast-menu-svg-primitives.h"
 #include <functional>
 
 namespace UserRaycastMenuSVGFont {
@@ -12,6 +13,7 @@ struct Request {
   NSArray *family;
   double size,weight;
 };
+using Query=std::function<std::optional<double>(const Request&)>;
 inline std::optional<Request> request(NSDictionary *style) {
   id size=style[@"font-size"],weight=style[@"font-weight"],family=style[@"font-family"];
   if (!UserRaycastMenuSVG::length(size,true) || ![size[1] isEqual:@"px"]
@@ -36,7 +38,7 @@ struct Resolver {
   // The caller supplies a metric for its first available font, including any
   // required fallback when no reliable x-height exists. This helper performs
   // no font lookup, shaping, platform-default substitution or global caching.
-  std::function<std::optional<double>(const Request&)> query;
+  Query query;
   size_t work=0;
 private:
   std::optional<double> measure(const Request& font) {
@@ -48,7 +50,8 @@ private:
     return result;
   }
 public:
-  std::optional<Context> resolve(NSDictionary *node, const Context& parent) {
+  std::optional<Context> resolve(NSDictionary *node, const Context& parent,
+      UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint) {
     using namespace UserRaycastMenuSVGStyle;
     if (work>8192 || ![node isKindOfClass:NSDictionary.class] || ![parent.style isKindOfClass:NSDictionary.class]) return {};
     auto previous=request(parent.style); if (!previous) return {};
@@ -56,6 +59,7 @@ public:
     if (parentEx && (!UserRaycastMenuSVGGeometry::bounded(*parentEx) || *parentEx<0 || (!previous->size && *parentEx!=0))) return {};
     if (!previous->size) parentEx=0;
     NSDictionary *cascaded=cascade(node[@"style"] ?: @{},parent.style);
+    if (purpose==UserRaycastMenuSVGPrimitives::Purpose::Geometry) cascaded=geometryContext(cascaded);
     // font-* relative lengths use parent metrics. Other ex lengths use the
     // newly computed family/size/weight; neither path shapes or draws text.
     if (needsExMetric(cascaded[@"font-size"]) && !parentEx) {

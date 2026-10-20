@@ -33,7 +33,7 @@ inline bool boundary(const Clip& clip) {
 
 inline std::optional<Frame> resolve(NSArray *nodes, NSUInteger index, Matrix matrix, double width, double height, double em,
                                     bool instanced=false, InstanceSize overrideSize={},
-                                    UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint) {
+                                    UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint, double ex=0) {
   using namespace UserRaycastMenuSVGGeometry;
   NSDictionary *node = nodes[index]; NSString *kind = node[@"kind"];
   Matrix local{1,0,0,1,0,0};
@@ -48,9 +48,9 @@ inline std::optional<Frame> resolve(NSArray *nodes, NSUInteger index, Matrix mat
     // absent dimensions use the viewBox ratio or this fixed image viewport.
     if (index==0 && box) { w=box->width; h=box->height; }
     if (overrideSize.width) { w=*overrideSize.width; hasWidth=true; }
-    else if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,0,w,w,hasWidth,true)) return std::nullopt;
+    else if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,ex,w,w,hasWidth,true)) return std::nullopt;
     if (overrideSize.height) { h=*overrideSize.height; hasHeight=true; }
-    else if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,0,h,h,hasHeight,true)) return std::nullopt;
+    else if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,ex,h,h,hasHeight,true)) return std::nullopt;
     if (index==0 && box) {
       if (hasWidth && !hasHeight) h=w*box->height/box->width;
       else if (hasHeight && !hasWidth) w=h*box->width/box->height;
@@ -61,8 +61,8 @@ inline std::optional<Frame> resolve(NSArray *nodes, NSUInteger index, Matrix mat
       double scale=std::min(32/w,32/h);
       auto fit=multiply(matrix,Matrix{scale,0,0,scale,(32-w*scale)/2,(32-h*scale)/2}); if (!fit) return std::nullopt; matrix=*fit;
     } else {
-      if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"x",width,em,0,0,x,unused)
-        || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"y",height,em,0,0,y,unused)) return std::nullopt;
+      if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"x",width,em,ex,0,x,unused)
+        || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"y",height,em,ex,0,y,unused)) return std::nullopt;
     }
     auto transformed=multiply(matrix,local); if (!transformed) return std::nullopt;
     auto positioned=multiply(*transformed,Matrix{1,0,0,1,x,y}); if (!positioned) return std::nullopt;
@@ -84,13 +84,13 @@ inline std::optional<Frame> resolve(NSArray *nodes, NSUInteger index, Matrix mat
     if (target<0 && purpose==UserRaycastMenuSVGPrimitives::Purpose::Paint)
       return Frame{matrix,clip,width,height,viewportNode,true,true,target,{}};
     double x=0,y=0; bool unused=false;
-    if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"x",width,em,0,0,x,unused)
-      || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"y",height,em,0,0,y,unused)) return std::nullopt;
+    if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"x",width,em,ex,0,x,unused)
+      || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"y",height,em,ex,0,y,unused)) return std::nullopt;
     auto positioned=multiply(matrix,Matrix{1,0,0,1,x,y}); if (!positioned) return std::nullopt; matrix=*positioned;
     if (target>=0 && UserRaycastMenuSVG::one(nodes[NSUInteger(target)][@"kind"],@[@"svg",@"symbol"])) {
       double w=0,h=0; bool hasWidth=false,hasHeight=false;
-      if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,0,0,w,hasWidth,true)
-        || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,0,0,h,hasHeight,true)) return std::nullopt;
+      if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,ex,0,w,hasWidth,true)
+        || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,ex,0,h,hasHeight,true)) return std::nullopt;
       if (hasWidth) instanceSize.width=w;
       if (hasHeight) instanceSize.height=h;
     }

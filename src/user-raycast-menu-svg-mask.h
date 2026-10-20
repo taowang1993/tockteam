@@ -15,6 +15,7 @@ struct Region {
   double width=0,height=0;
   NSDictionary *style=nil;
   UserRaycastMenuSVGGradient::Scope *scope=nullptr;
+  std::optional<double> ex={};
 };
 inline std::optional<Region> resolve(UserRaycastMenuSVGGradient::Resources& resources, id value, const Box& box, double width, double height,
                                      UserRaycastMenuSVGGradient::Scope *scope=nullptr) {
@@ -31,9 +32,10 @@ inline std::optional<Region> resolve(UserRaycastMenuSVGGradient::Resources& reso
   bool object=[node[@"units"] isEqual:@"objectBoundingBox"], contentObject=[node[@"contentUnits"] isEqual:@"objectBoundingBox"];
   if ((object || contentObject) && (!box.width || !box.height)) return Region{};
   scope=resources.scopeAt(index,scope);
-  NSDictionary *style=resources.styleAt(index,scope); if (!style) return {};
+  auto context=resources.contextAt(index,scope); if (!context) return {};
+  NSDictionary *style=context->style;
   Region result; result.kind=Kind::Resource; result.index=index; result.width=width; result.height=height;
-  result.style=style; result.scope=scope;
+  result.style=style; result.scope=scope; result.ex=context->ex;
   const Matrix objectMatrix{box.width,0,0,box.height,box.x,box.y};
   result.content=contentObject ? objectMatrix : Matrix{1,0,0,1,0,0};
   // A mask creates no SVG viewport. Region percentages use its units, while
@@ -43,7 +45,7 @@ inline std::optional<Region> resolve(UserRaycastMenuSVGGradient::Resources& reso
     double w=object ? 1 : width,h=object ? 1 : height,em=[style[@"font-size"][0] doubleValue];
     Box area{}; bool present=false;
     auto metric=[&](NSString *key,double basis,double fallback,double& output,bool nonnegative=false) {
-      return UserRaycastMenuSVGPrimitives::detail::axisLength(node,key,basis,em,0,fallback,output,present,nonnegative);
+      return UserRaycastMenuSVGPrimitives::detail::axisLength(node,key,basis,em,context->ex.value_or(0),fallback,output,present,nonnegative);
     };
     if (!metric(@"x",w,-w*.1,area.x) || !metric(@"y",h,-h*.1,area.y)
       || !metric(@"width",w,w*1.2,area.width,true) || !metric(@"height",h,h*1.2,area.height,true)) return {};

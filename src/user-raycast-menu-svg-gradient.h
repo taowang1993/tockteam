@@ -2,6 +2,7 @@
 #include "user-raycast-menu-svg-paint.h"
 #include "user-raycast-menu-svg-style.h"
 #include "user-raycast-menu-svg-primitives.h"
+#include "user-raycast-menu-svg-font.h"
 
 namespace UserRaycastMenuSVGGradient {
 using UserRaycastMenuSVGGeometry::Matrix;
@@ -26,6 +27,7 @@ struct Scope {
   NSMutableDictionary *computed=nil;
   NSMutableDictionary *geometryComputed=nil;
   References refs{};
+  std::optional<double> ex={};
 };
 inline References references(NSDictionary *specified, References inherited, Scope *scope) {
   for (NSString *key in @[@"fill",@"stroke"]) {
@@ -46,7 +48,13 @@ struct Resources {
   NSMutableArray *computed;
   NSMutableArray *geometryComputed;
   size_t work=0, styles=0;
-  explicit Resources(const UserRaycastMenuSVG::Model& model) : nodes(model.value[@"nodes"]), computed([NSMutableArray arrayWithCapacity:nodes.count]), geometryComputed([NSMutableArray arrayWithCapacity:nodes.count]) {
+  UserRaycastMenuSVGFont::Resolver fonts;
+  std::function<size_t()> workLimit;
+  explicit Resources(const UserRaycastMenuSVG::Model& model, UserRaycastMenuSVGFont::Query provider={}) : nodes(model.value[@"nodes"]), computed([NSMutableArray arrayWithCapacity:nodes.count]), geometryComputed([NSMutableArray arrayWithCapacity:nodes.count]) {
+    if (provider) fonts.query=[this,provider](const UserRaycastMenuSVGFont::Request& font) -> std::optional<double> {
+      if (!charge(1)) return {};
+      return provider(font);
+    };
     parents.fill(-1);
     for (NSUInteger i=0;i<nodes.count;++i) {
       [computed addObject:NSNull.null];
@@ -56,7 +64,15 @@ struct Resources {
     }
     for (NSUInteger i=nodes.count;i>0;--i) if (parents[i-1]>=0) ends[NSUInteger(parents[i-1])]=std::max(ends[NSUInteger(parents[i-1])],ends[i-1]);
   }
-  bool charge(size_t count) { if (count>8192-work) return false; work+=count; return true; }
+  Resources(const Resources&)=delete;
+  Resources& operator=(const Resources&)=delete;
+  Resources(Resources&&)=delete;
+  Resources& operator=(Resources&&)=delete;
+  bool charge(size_t count) {
+    size_t limit=std::min(size_t(8192),workLimit ? workLimit() : size_t(8192));
+    if (work>limit || count>limit-work) return false;
+    work+=count; return true;
+  }
   Scope *scopeAt(NSUInteger index, Scope *scope) {
     while (scope && !(scope->root<=index && index<ends[scope->root])) scope=scope->parent;
     return scope;
@@ -72,33 +88,37 @@ struct Resources {
     }
     return references(nodes[index][@"style"] ?: @{},parent,scope);
   }
-  NSDictionary *styleAt(NSUInteger index, Scope *scope=nullptr, size_t depth=0,
+  std::optional<UserRaycastMenuSVGFont::Context> contextAt(NSUInteger index, Scope *scope=nullptr, size_t depth=0,
                         UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint) {
-    if (index>=nodes.count || depth>32) return nil;
+    if (index>=nodes.count || depth>32) return {};
     scope=scopeAt(index,scope);
-    if (scope && index==scope->root) return scope->style;
+    if (scope && index==scope->root) return UserRaycastMenuSVGFont::Context{scope->style,scope->ex};
     bool geometry=purpose==UserRaycastMenuSVGPrimitives::Purpose::Geometry;
     NSMutableArray *cache=geometry ? geometryComputed : computed;
     NSMutableDictionary *scopeCache=scope ? (geometry ? scope->geometryComputed : scope->computed) : nil;
     id cached=scope ? scopeCache[@(index)] : cache[index];
-    if (cached && cached!=NSNull.null) return cached;
-    if (++styles>8192) return nil;
-    NSDictionary *parent=parents[index]<0 ? UserRaycastMenuSVGStyle::initial() : styleAt(NSUInteger(parents[index]),scope,depth+1,purpose);
-    if (!parent) return nil;
-    NSDictionary *node=nodes[index], *cascaded=UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent);
-    if (geometry) cascaded=UserRaycastMenuSVGStyle::geometryContext(cascaded);
-    if (UserRaycastMenuSVGStyle::needsFontQuery(node,cascaded)) return nil;
-    auto style=UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
-    if (!style) return nil;
+    if (cached && cached!=NSNull.null)
+      return UserRaycastMenuSVGFont::Context{cached[@"style"],cached[@"ex"]==NSNull.null ? std::nullopt : std::optional<double>([cached[@"ex"] doubleValue])};
+    if (++styles>8192) return {};
+    auto parent=parents[index]<0 ? std::optional<UserRaycastMenuSVGFont::Context>(UserRaycastMenuSVGFont::Context{UserRaycastMenuSVGStyle::initial(),{}}) : contextAt(NSUInteger(parents[index]),scope,depth+1,purpose);
+    if (!parent) return {};
+    auto context=fonts.resolve(nodes[index],*parent,purpose);
+    if (!context) return {};
+    NSDictionary *entry=@{@"style":context->style,@"ex":context->ex ? @(*context->ex) : NSNull.null};
     if (scope) {
       if (!scopeCache) {
         scopeCache=[NSMutableDictionary dictionary];
         if (geometry) scope->geometryComputed=scopeCache;
         else scope->computed=scopeCache;
       }
-      scopeCache[@(index)]=*style;
-    } else cache[index]=*style;
-    return *style;
+      scopeCache[@(index)]=entry;
+    } else cache[index]=entry;
+    return context;
+  }
+  NSDictionary *styleAt(NSUInteger index, Scope *scope=nullptr, size_t depth=0,
+                        UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint) {
+    auto context=contextAt(index,scope,depth,purpose);
+    return context ? context->style : nil;
   }
 };
 inline Paint flat(const UserRaycastMenuSVGPaint::Solid& color) {
@@ -142,7 +162,8 @@ inline std::optional<Paint> resolve(Resources& resources, id value, NSString *cu
   if (object && (!box.width || !box.height)) return Paint{};
   Paint result; result.kind=radial ? Kind::Radial : Kind::Linear;
   scope=resources.scopeAt(reference,scope);
-  NSDictionary *style=resources.styleAt(reference,scope); if (!style) return {};
+  auto context=resources.contextAt(reference,scope); if (!context) return {};
+  NSDictionary *style=context->style;
   double previous=0;
   for (NSNumber *child in node[@"children"]) {
     NSDictionary *stop=resources.nodes[child.unsignedIntegerValue]; if (![stop[@"kind"] isEqual:@"stop"]) continue;
@@ -156,7 +177,7 @@ inline std::optional<Paint> resolve(Resources& resources, id value, NSString *cu
   double w=object ? 1 : width, h=object ? 1 : height, em=[style[@"font-size"][0] doubleValue];
   bool present=false;
   auto metric=[&](NSString *key,double basis,double fallback,double& target,bool nonnegative=false) {
-    return UserRaycastMenuSVGPrimitives::detail::axisLength(node,key,basis,em,0,fallback,target,present,nonnegative);
+    return UserRaycastMenuSVGPrimitives::detail::axisLength(node,key,basis,em,context->ex.value_or(0),fallback,target,present,nonnegative);
   };
   auto& v=result.geometry;
   if (radial) {

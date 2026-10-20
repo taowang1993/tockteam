@@ -85,6 +85,8 @@ struct ClipObserver {
 };
 struct Observer {
   NSInteger failPush = -1; bool failPaint = false, failImage = false, failMaskPaint=false, failTargetPaint=false, failComposite=false; NSUInteger attempts = 0;
+  bool metricEnabled=false, failMetric=false; double metricFactor=.25; std::optional<double> metricValue;
+  NSMutableArray *fontRequests=[NSMutableArray array];
   NSMutableArray *pushes = [NSMutableArray array];
   NSMutableArray *pops = [NSMutableArray array];
   NSMutableArray *paints = [NSMutableArray array];
@@ -95,6 +97,16 @@ struct Observer {
   NSMutableArray *events=[NSMutableArray array];
   NSMutableArray *timeline=[NSMutableArray array];
   NSString *role=@"root";
+  UserRaycastMenuSVGFont::Query metricProvider() {
+    if (!metricEnabled) return {};
+    return [this](const UserRaycastMenuSVGFont::Request& request) -> std::optional<double> {
+      NSMutableArray *family=[NSMutableArray arrayWithCapacity:request.family.count];
+      for (id name in request.family) [family addObject:name];
+      [fontRequests addObject:@{@"family":family,@"size":@(request.size),@"weight":@(request.weight)}];
+      if (failMetric) return {};
+      return metricValue.value_or(request.size*metricFactor);
+    };
+  }
   template<class Mask, class Target> bool masked(Mask mask, Target target) {
     [events addObject:@{@"op":@"mask-begin",@"role":role}];
     NSString *parentRole=role; role=[parentRole stringByAppendingString:@"/mask"];
@@ -167,6 +179,12 @@ int main() {
     observer.failMaskPaint=[row[@"failMaskPaint"] boolValue];
     observer.failTargetPaint=[row[@"failTargetPaint"] boolValue];
     observer.failComposite=[row[@"failComposite"] boolValue];
+    if (row[@"metric"]) {
+      NSDictionary *metric=row[@"metric"]; observer.metricEnabled=true;
+      if (metric[@"factor"]) observer.metricFactor=[metric[@"factor"] doubleValue];
+      if (metric[@"value"]) observer.metricValue=[metric[@"value"] doubleValue];
+      observer.failMetric=[metric[@"fail"] boolValue];
+    }
     for (NSString *key in @[@"failClip",@"failMaskPush",@"failMaskShape"]) if (row[key]) {
       NSInteger failure=[row[key] integerValue];
       if ([key isEqual:@"failClip"]) observer.control.failIntersect=failure;
@@ -176,25 +194,31 @@ int main() {
     bool walked; id budgetData=NSNull.null;
     if (row[@"budget"]) {
       NSDictionary *seed=row[@"budget"];
-      UserRaycastMenuSVGGradient::Resources resources(*model);
+      UserRaycastMenuSVGGradient::Resources resources(*model,observer.metricProvider());
       UserRaycastMenuSVGImage::Resources images(*model);
       if (seed[@"resourceWork"]) resources.work=[seed[@"resourceWork"] unsignedIntegerValue];
       if (seed[@"styles"]) resources.styles=[seed[@"styles"] unsignedIntegerValue];
-      Budget budget; std::array<bool,512> active{};
+      Budget budget;
+      resources.workLimit=[&budget] { return budget.nodes<=8192 ? 8192-budget.nodes : 0; };
+      std::array<bool,512> active{};
       Walker<Observer> walker{model->value[@"nodes"],observer,resources,images,budget,active};
       if (seed[@"nodes"]) walker.budget.nodes=[seed[@"nodes"] unsignedIntegerValue];
       if (seed[@"commands"]) walker.budget.commands=[seed[@"commands"] unsignedIntegerValue];
       if (seed[@"offscreen"]) walker.budget.offscreen=[seed[@"offscreen"] unsignedIntegerValue];
       if (seed[@"pixels"]) walker.budget.pixels=[seed[@"pixels"] unsignedIntegerValue];
+      if (seed[@"fontWork"]) resources.fonts.work=[seed[@"fontWork"] unsignedIntegerValue];
       walked=walker.visit(0,UserRaycastMenuSVGStyle::initial(),Matrix{1,0,0,-1,0,32},32,32,[seed[@"depth"] unsignedIntegerValue]);
-      budgetData=@{@"nodes":@(walker.budget.nodes),@"commands":@(walker.budget.commands),@"offscreen":@(walker.budget.offscreen),
-        @"pixels":@(walker.budget.pixels),@"resourceWork":@(resources.work)};
-    } else walked=walk(*model,observer);
-    NSDictionary *result = @{
+      NSMutableDictionary *budgetResult=[@{@"nodes":@(walker.budget.nodes),@"commands":@(walker.budget.commands),@"offscreen":@(walker.budget.offscreen),
+        @"pixels":@(walker.budget.pixels),@"resourceWork":@(resources.work)} mutableCopy];
+      if (observer.metricEnabled || seed[@"fontWork"]) budgetResult[@"fontWork"]=@(resources.fonts.work);
+      budgetData=budgetResult;
+    } else walked=walk(*model,observer,observer.metricProvider());
+    NSMutableDictionary *result = [@{
       @"read": @YES, @"walked": @(walked), @"pushes": observer.pushes,
       @"events":observer.events, @"timeline":observer.timeline, @"pops": observer.pops, @"paints": observer.paints, @"images": observer.images, @"clips":observer.clips, @"sourceCount":@(observer.sources.count),
       @"balanced": @(observer.pushes.count == observer.pops.count),@"budget":budgetData
-    };
+    } mutableCopy];
+    if (observer.metricEnabled) result[@"fontRequests"]=observer.fontRequests;
     NSData *output = [NSJSONSerialization dataWithJSONObject:result options:0 error:nil];
     if (!output) { std::cout << "null\n"; continue; }
     std::cout.write(static_cast<const char *>(output.bytes), output.length); std::cout << '\n';
@@ -205,9 +229,9 @@ int main() {
 type Color = { none?: boolean; rgba?: number[]; kind?: string; matrix?: number[]; geometry?: number[]; stops?: { offset: number; rgba: number[] }[] }
 type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean }
 type ClipEvent = { op: string; level: number; kind?: string; values?: number[]; matrix?: number[]; evenodd?: boolean }
-type Seed = { nodes?: number; commands?: number; offscreen?: number; pixels?: number; resourceWork?: number; styles?: number; depth?: number }
-type Observation = { events: { op: string; role: string; index?: number }[]; timeline: { op: string; role: string; index?: number; ok?: boolean; layer?: boolean }[]; read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; clips: ClipEvent[]; budget: Seed | null; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[] }
-type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean; failImage?: boolean; failMaskPaint?: boolean; failTargetPaint?: boolean; failComposite?: boolean; failClip?: number; failMaskPush?: number; failMaskShape?: number; budget?: Seed }
+type Seed = { nodes?: number; commands?: number; offscreen?: number; pixels?: number; resourceWork?: number; fontWork?: number; styles?: number; depth?: number }
+type Observation = { events: { op: string; role: string; index?: number }[]; timeline: { op: string; role: string; index?: number; ok?: boolean; layer?: boolean }[]; read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; clips: ClipEvent[]; budget: (Seed & { fontWork?: number }) | null; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[]; fontRequests?: { family: { kind: string; name: string }[]; size: number; weight: number }[] }
+type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean; failImage?: boolean; failMaskPaint?: boolean; failTargetPaint?: boolean; failComposite?: boolean; failClip?: number; failMaskPush?: number; failMaskShape?: number; budget?: Seed; metric?: { factor?: number; value?: number; fail?: boolean } }
 function dataClose(actual: unknown, expected: unknown): void {
   if (typeof expected === 'number') { assert.ok(typeof actual === 'number' && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`); return }
   if (Array.isArray(expected)) { assert.ok(Array.isArray(actual)); assert.equal(actual.length, expected.length); expected.forEach((value, index) => dataClose(actual[index], value)); return }
@@ -222,6 +246,10 @@ const vectors: Vector[] = [{ name: 'red rectangle in its output viewport', svg: 
   dataClose(actual.paints[0], { kind: 'Rectangle', values: [2, 3, 8, 4, 0, 0], matrix: [2, 0, 0, -2, 0, 32], fill: { none: false, rgba: [1, 0, 0, 1] }, stroke: { none: true, rgba: [0, 0, 0, 0] }, strokeWidth: 1, dashes: [], evenodd: false })
 } }]
 const add = (name: string, svg: string, check?: Vector['check'], options: Partial<Vector> = {}): void => { vectors.push({ name, svg, ...(check ? { check } : {}), ...options }) }
+const requestedFont = (actual: Observation, size: number, weight = 400, family = { kind: 'generic', name: 'serif' }): void => {
+  assert.ok(actual.fontRequests?.some(request => request.size === size && request.weight === weight && request.family.some(entry => entry.kind === family.kind && entry.name === family.name)), `missing ${family.name} ${size}px/${weight} request: ${JSON.stringify(actual.fontRequests)}`)
+}
+const noFontRequests = (actual: Observation): void => assert.deepEqual(actual.fontRequests ?? [], [])
 const matrix = (expected: number[]) => (actual: Observation): void => {
   const values = actual.paints[0]!.matrix
   assert.equal(values.length, expected.length)
@@ -245,6 +273,136 @@ add('group transforms compose in SVG order', '<svg viewBox="0 0 32 32"><g transf
 add('computed inherited lengths retain their parent font size', '<svg><g font-size="20" stroke-width="2em" color="red" fill="currentColor"><rect font-size="10" color="blue" width="1em" height="2em"/></g></svg>', actual => {
   dataClose(actual.paints[0]!.values, [0, 0, 10, 20, 0, 0]); assert.equal(actual.paints[0]!.strokeWidth, 40); dataClose(actual.paints[0]!.fill.rgba, [0, 0, 1, 1])
 })
+add('x-height resolves primitive position and dimensions', '<svg viewBox="0 0 100 100"><rect x="1ex" y="2ex" width="3ex" height="4ex"/></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [4, 8, 12, 16, 0, 0]); requestedFont(actual, 16)
+}, { metric: {} })
+add('x-height resolves ellipse centers and radii', '<svg><ellipse cx="2ex" cy="3ex" rx="4ex" ry="5ex"/></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [8, 12, 16, 20, 0, 0]); requestedFont(actual, 16)
+}, { metric: {} })
+add('x-height supplies stroke width and dash metrics', '<svg><line x2="10" stroke="red" stroke-width="2ex" stroke-dasharray="1ex 2ex" stroke-dashoffset="3ex"/></svg>', actual => {
+  assert.equal(actual.paints[0]!.strokeWidth, 8); dataClose(actual.paints[0]!.dashes, [4, 8]); requestedFont(actual, 16)
+}, { metric: {} })
+add('x-height letter spacing shares the current font request', '<svg><g font-size="20" letter-spacing="2ex"><rect width="1ex" height="2"/></g></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [0, 0, 5, 2, 0, 0]); requestedFont(actual, 20)
+}, { metric: {} })
+add('parent font size x-height and child current font x-height are distinct', '<svg><g font-size="2ex"><rect width="1ex" height="2"/></g></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [0, 0, 2, 2, 0, 0]); requestedFont(actual, 16); requestedFont(actual, 8)
+}, { metric: {} })
+add('inherited computed ex stroke stays fixed across child font changes', '<svg><g font-size="20" stroke-width="2ex"><rect font-size="10" width="1ex" height="2" stroke="red"/></g></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [0, 0, 2.5, 2, 0, 0]); assert.equal(actual.paints[0]!.strokeWidth, 10); requestedFont(actual, 20); requestedFont(actual, 10)
+}, { metric: {} })
+add('explicit font family and weight reach the synthetic query', '<svg><g font-family="Example Sans" font-size="24" font-weight="700"><rect width="1ex" height="1"/></g></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [0, 0, 6, 1, 0, 0]); requestedFont(actual, 24, 700, { kind: 'family', name: 'Example Sans' })
+}, { metric: {} })
+add('nested SVG ex offsets preserve percentage child lengths', '<svg viewBox="0 0 100 100"><svg x="2ex" y="1ex" width="80" height="40" viewBox="0 0 10 10"><rect x="50%" y="25%" width="50%" height="50%"/></svg></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [5, 2.5, 5, 5, 0, 0]); requestedFont(actual, 16)
+}, { metric: {} })
+add('use x y and dimensions resolve ex before target geometry', '<svg><defs><symbol id="r"><rect width="50%" height="50%"/></symbol></defs><use href="#r" x="2ex" y="3ex" width="8ex" height="4ex"/></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [0, 0, 16, 8, 0, 0]); dataClose(actual.paints[0]!.matrix.slice(4), [8, 20]); requestedFont(actual, 16)
+}, { metric: {} })
+add('symbol percentage basis follows its ex-sized instance viewport', '<svg><symbol id="s" viewBox="0 0 10 10"><rect x="50%" y="25%" width="50%" height="50%"/></symbol><use href="#s" width="8ex" height="4ex"/></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [5, 2.5, 5, 5, 0, 0]); requestedFont(actual, 16)
+}, { metric: {} })
+add('zero ex primitive length succeeds without a query provider', '<svg><rect x="0ex" y="0ex" width="2" height="4"/></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [0, 0, 2, 4, 0, 0]); noFontRequests(actual)
+})
+add('zero ex stroke and dash lengths stay determinate without a provider', '<svg><line x2="10" stroke="red" stroke-width="0ex" stroke-dasharray="0ex 1"/></svg>', actual => {
+  assert.equal(actual.paints[0]!.strokeWidth, 0); dataClose(actual.paints[0]!.dashes, [0, 1]); noFontRequests(actual)
+})
+add('zero ex geometry succeeds even when font query work is exhausted', '<svg><rect x="0ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [0, 0, 2, 2, 0, 0]); noFontRequests(actual); assert.equal(actual.budget!.fontWork, 8192)
+}, { budget: { fontWork: 8192 } })
+add('user-space gradient coordinates use the definition font metric', '<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="1ex" y1="2ex" x2="5ex" y2="6ex"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><rect width="10" height="10" fill="url(#g)"/></svg>', actual => {
+  dataClose(actual.paints[0]!.fill.geometry, [4, 8, 20, 24, 0]); requestedFont(actual, 16)
+}, { metric: {} })
+add('copied gradient coordinates inherit the instance font identity', '<svg><defs><g id="icon"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="1ex" x2="3ex"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><rect width="4" height="4" fill="url(#g)"/></g></defs><use href="#icon" font-family="Example Sans" font-size="20" font-weight="700"/></svg>', actual => {
+  dataClose(actual.paints[0]!.fill.geometry, [5, 0, 15, 0, 0]); requestedFont(actual, 20, 700, { kind: 'family', name: 'Example Sans' })
+}, { metric: {} })
+add('explicit mask region and content resolve x-height lengths', '<svg><defs><mask id="m" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-1ex" y="-2ex" width="10ex" height="8ex"><rect x="1ex" y="2ex" width="2ex" height="1ex"/></mask></defs><rect width="10" height="10" mask="url(#m)"/></svg>', actual => {
+  const maskPush = actual.timeline.find(e => e.op === 'push' && e.role === 'root/mask')!
+  dataClose(actual.pushes[maskPush.index!]!.clip, { x: -4, y: -8, width: 40, height: 32 })
+  const maskPaint = actual.timeline.find(e => e.op === 'paint' && e.role === 'root/mask')!
+  dataClose(actual.paints[maskPaint.index!]!.values, [4, 8, 8, 4, 0, 0]); requestedFont(actual, 16)
+}, { paintCount: 2, metric: {} })
+add('mask object-box content resolves ex geometry through the target box', '<svg viewBox="0 0 32 32"><defs><mask id="m" maskContentUnits="objectBoundingBox"><rect x="1ex" y="1ex" width="2ex" height="2ex"/></mask></defs><rect x="4" y="6" width="8" height="4" mask="url(#m)"/></svg>', actual => {
+  const maskPaint = actual.paints[0]!
+  dataClose(maskPaint.values, [4, 4, 8, 8, 0, 0]); dataClose(maskPaint.matrix, [8, 0, 0, -4, 4, 26]); requestedFont(actual, 16)
+}, { paintCount: 2, metric: {} })
+add('copied mask explicit crop uses the instance font context', '<svg><defs><g id="icon"><defs><mask id="m" maskUnits="userSpaceOnUse" x="1ex" y="2ex" width="4ex" height="3ex"><rect width="1" height="1"/></mask></defs><rect width="4" height="4" mask="url(#m)"/></g></defs><use href="#icon" font-size="20"/></svg>', actual => {
+  const maskPush = actual.timeline.find(e => e.op === 'push' && e.role === 'root/mask')!
+  dataClose(actual.pushes[maskPush.index!]!.clip, { x: 5, y: 10, width: 20, height: 15 }); requestedFont(actual, 20)
+}, { paintCount: 2, metric: {} })
+add('copied mask coverage inherits its copied font family and weight', '<svg><defs><g id="icon"><defs><mask id="m"><rect x="1ex" width="2ex" height="2"/></mask></defs><rect width="4" height="4" mask="url(#m)"/></g></defs><use href="#icon" font-family="Example Sans" font-size="20" font-weight="700"/></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [5, 0, 10, 2, 0, 0]); requestedFont(actual, 20, 700, { kind: 'family', name: 'Example Sans' })
+}, { paintCount: 2, metric: {} })
+add('clip-path root silhouette resolves ex coordinates', '<svg><defs><clipPath id="c"><rect x="1ex" y="2ex" width="3ex" height="4ex"/></clipPath></defs><rect width="20" height="20" clip-path="url(#c)"/></svg>', actual => {
+  const silhouette = actual.clips.find(event => event.op === 'shape')!
+  dataClose(silhouette.values, [4, 8, 12, 16, 0, 0]); requestedFont(actual, 16)
+}, { paintCount: 1, metric: {} })
+add('clip child x-height uses its current font', '<svg><defs><clipPath id="c"><rect font-size="20" x="1ex" width="2ex" height="2"/></clipPath></defs><rect width="20" height="20" clip-path="url(#c)"/></svg>', actual => {
+  const silhouette = actual.clips.find(event => event.op === 'shape')!
+  dataClose(silhouette.values, [5, 0, 10, 2, 0, 0]); requestedFont(actual, 20)
+}, { paintCount: 1, metric: {} })
+add('clip definition copied with a group keeps the copy font identity', '<svg><defs><g id="icon"><defs><clipPath id="c"><rect x="1ex" width="2ex" height="2"/></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></g></defs><use href="#icon" font-family="Example Sans" font-size="20" font-weight="700"/></svg>', actual => {
+  const silhouette = actual.clips.find(event => event.op === 'shape')!
+  dataClose(silhouette.values, [5, 0, 10, 2, 0, 0]); requestedFont(actual, 20, 700, { kind: 'family', name: 'Example Sans' })
+}, { paintCount: 1, metric: {} })
+add('object-box clip bounds include x-height descendants and images', `<svg viewBox="0 0 32 32"><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><rect x="1ex" y="1ex" width="2ex" height="2ex"/><image x="5ex" width="2ex" height="2ex" href="${menuJPEG}"/></g></svg>`, actual => {
+  const silhouette = actual.clips.find(event => event.op === 'shape')!
+  dataClose(silhouette.matrix, [24, 0, 0, -12, 4, 32]); dataClose(actual.images[0]!.box, [20, 0, 8, 8]); requestedFont(actual, 16)
+}, { paintCount: 1, metric: {} })
+add('image placement resolves x-height position and dimensions', `<svg><image x="1ex" y="2ex" width="3ex" height="4ex" href="${menuJPEG}"/></svg>`, actual => {
+  dataClose(actual.images[0]!.box, [4, 8, 12, 16]); requestedFont(actual, 16)
+}, { paintCount: 0, metric: {} })
+add('reused image placement uses each copy font size', `<svg><defs><image id="p" width="1ex" height="2ex" href="${menuJPEG}"/></defs><use href="#p" font-size="20"/><use href="#p" font-size="40" x="8"/></svg>`, actual => {
+  dataClose(actual.images.map(image => image.box), [[0, 0, 5, 10], [0, 0, 10, 20]]); requestedFont(actual, 20); requestedFont(actual, 40)
+}, { paintCount: 0, metric: {} })
+add('failed metric callback rejects nonzero ex geometry', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  assert.ok((actual.fontRequests?.length ?? 0) > 0); requestedFont(actual, 16)
+}, { walked: false, metric: { fail: true } })
+add('depth cap rejects ex work before invoking the metric callback', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  noFontRequests(actual); assert.equal(actual.budget!.nodes, 0)
+}, { walked: false, metric: {}, budget: { depth: 65 } })
+add('node cap rejects ex work before invoking the metric callback', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  noFontRequests(actual); assert.ok(actual.budget!.nodes! <= 8192)
+}, { walked: false, metric: {}, budget: { nodes: 8192 } })
+add('resource work allowance rejects before an ex query', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  noFontRequests(actual); assert.ok(actual.budget!.resourceWork! <= 8192)
+}, { walked: false, metric: {}, budget: { resourceWork: 8192 } })
+add('font query allowance rejects before invoking another callback', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  noFontRequests(actual); assert.equal(actual.budget!.fontWork, 8192)
+}, { walked: false, metric: {}, budget: { fontWork: 8192 } })
+add('shared resource and node budget rejects before the font callback', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  noFontRequests(actual); assert.ok(actual.budget!.resourceWork! + actual.budget!.nodes! <= 8192)
+}, { walked: false, metric: {}, budget: { resourceWork: 8190 } })
+add('clip geometry ignores ex stroke and spacing without querying fonts', '<svg><defs><clipPath id="c" stroke-width="1ex" letter-spacing="1ex"><rect width="1" height="1" stroke-width="2ex" stroke-dashoffset="1ex" stroke-dasharray="1ex 2ex" letter-spacing="3ex"/></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => {
+  assert.equal(actual.clips.filter(event => event.op === 'shape').length, 1); noFontRequests(actual)
+}, { paintCount: 1, metric: {} })
+add('gradient font context belongs to its definition and its cached metric is reused', '<svg><defs font-size="20"><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="1ex" x2="3ex"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><rect font-size="48" width="4" height="4" fill="url(#g)" stroke="url(#g)"/></svg>', actual => {
+  dataClose(actual.paints[0]!.fill.geometry, [5, 0, 15, 0, 0]); dataClose(actual.paints[0]!.stroke.geometry, [5, 0, 15, 0, 0]); requestedFont(actual, 20); assert.equal(actual.fontRequests!.length, 1)
+}, { metric: {} })
+add('mask crop and child metrics belong to the definition font', '<svg><defs font-size="12"><mask id="m" maskUnits="userSpaceOnUse" x="1ex" width="4ex"><rect width="2ex" height="1"/></mask></defs><rect font-size="40" width="4" height="4" mask="url(#m)"/></svg>', actual => {
+  const pushed = actual.timeline.find(event => event.op === 'push' && event.role === 'root/mask')!
+  dataClose(actual.pushes[pushed.index!]!.clip, { x: 3, y: -3.2, width: 12, height: 38.4 }); dataClose(actual.paints[0]!.values, [0, 0, 6, 1, 0, 0]); requestedFont(actual, 12); assert.equal(actual.fontRequests!.length, 1)
+}, { paintCount: 2, metric: {} })
+add('clip child font-size ex uses the definition parent before current geometry ex', '<svg><defs font-size="12"><clipPath id="c"><rect font-size="2ex" width="2ex" height="1"/></clipPath></defs><rect font-size="40" width="4" height="4" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips.find(event => event.op === 'shape')!.values, [0, 0, 3, 1, 0, 0]); requestedFont(actual, 12); requestedFont(actual, 6); assert.equal(actual.fontRequests!.length, 2)
+}, { metric: {} })
+add('known parent measurement reaches a child with the same requested font', '<svg><g font-size="20" letter-spacing="1ex"><rect width="1ex" height="1"/></g></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [0, 0, 5, 1, 0, 0]); assert.equal(actual.fontRequests!.length, 1)
+}, { metric: {} })
+add('last shared work unit can supply one font measurement', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [4, 0, 2, 2, 0, 0]); assert.equal(actual.fontRequests!.length, 1); assert.equal(actual.budget!.nodes! + actual.budget!.resourceWork!, 8192)
+}, { metric: {}, budget: { resourceWork: 8189 } })
+add('last query unit succeeds and the next request is rejected before callback', '<svg><rect x="1ex" width="2" height="2"/><rect x="2ex" width="2" height="2"/></svg>', actual => {
+  assert.equal(actual.fontRequests!.length, 1); assert.equal(actual.budget!.fontWork, 8192); assert.equal(actual.paints.length, 1)
+}, { walked: false, metric: {}, budget: { fontWork: 8191 } })
+add('negative provider measurement rejects the optional artwork', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  assert.equal(actual.fontRequests!.length, 1); assert.equal(actual.paints.length, 0)
+}, { walked: false, metric: { value: -1 } })
+add('oversized provider measurement rejects the optional artwork', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  assert.equal(actual.fontRequests!.length, 1); assert.equal(actual.paints.length, 0)
+}, { walked: false, metric: { value: 1e10 } })
 add('group opacity wraps both children and explicit opacity inheritance', '<svg><g opacity=".5"><rect width="2" height="2" fill="red" fill-opacity=".25"/><rect width="3" height="3" opacity="inherit"/></g></svg>', actual => {
   dataClose(actual.pushes.map(v => v.opacity), [1, .5, 1, .5]); dataClose(actual.pops, [false, true, true, false]); dataClose(actual.paints[0]!.fill.rgba, [1, 0, 0, .25])
 }, { paintCount: 2 })
@@ -678,7 +836,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 test('native SVG walker maps validated artwork and restores scopes on omission', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
   const input = vectors.map(vector => {
-    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint, failImage: vector.failImage, failMaskPaint: vector.failMaskPaint, failTargetPaint: vector.failTargetPaint, failComposite: vector.failComposite, failClip: vector.failClip, failMaskPush: vector.failMaskPush, failMaskShape: vector.failMaskShape, budget: vector.budget }) }
+    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint, failImage: vector.failImage, failMaskPaint: vector.failMaskPaint, failTargetPaint: vector.failTargetPaint, failComposite: vector.failComposite, failClip: vector.failClip, failMaskPush: vector.failMaskPush, failMaskShape: vector.failMaskShape, budget: vector.budget, metric: vector.metric }) }
     catch (error) { throw new Error(`Host-model setup failed for ${vector.name}`, { cause: error }) }
   }).join('\n') + '\n'
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-walk-'))

@@ -149,7 +149,7 @@ template<class Sink> struct Walker {
         UserRaycastMenuSVGContainer::Collector<Budget> collector{nodes,budget,resources,images,{}};
         UserRaycastMenuSVGBounds::detail::Accumulator unionBox;
         for (NSNumber *item in nodes[region->index][@"children"])
-          if (!collector.visit(item.unsignedIntegerValue,region->style,Matrix{1,0,0,1,0,0},width,height,depth+2,unionBox,true)) return {};
+          if (!collector.visit(item.unsignedIntegerValue,region->style,Matrix{1,0,0,1,0,0},width,height,depth+2,unionBox,true,false,{},region->ex)) return {};
         return unionBox.finish();
       };
       // A mask root's own opacity does not apply. Keep its computed value as
@@ -157,7 +157,7 @@ template<class Sink> struct Walker {
       Draw content=[&](Sink& target) {
         Walker<Sink> painted{nodes,target,resources,images,budget,active};
         for (NSNumber *item in nodes[region->index][@"children"])
-          if (!painted.visit(item.unsignedIntegerValue,region->style,*mapped,width,height,depth+2,false,{},region->scope,*inherited)) return false;
+          if (!painted.visit(item.unsignedIntegerValue,region->style,*mapped,width,height,depth+2,false,{},region->scope,*inherited,region->ex)) return false;
         return true;
       };
       return child.effects(region->style,*mapped,width,height,*inherited,depth+1,contentBox,content);
@@ -165,25 +165,22 @@ template<class Sink> struct Walker {
   }
   bool visit(NSUInteger index, NSDictionary *parent, Matrix matrix, double width, double height, size_t depth,
              bool instanced=false, InstanceSize overrideSize={}, UserRaycastMenuSVGGradient::Scope *tree=nullptr,
-             UserRaycastMenuSVGGradient::References inheritedRefs={}) {
+             UserRaycastMenuSVGGradient::References inheritedRefs={}, std::optional<double> parentEx={}) {
     using namespace UserRaycastMenuSVGGeometry;
     NSDictionary *node = nodes[index]; NSString *kind = node[@"kind"];
     if (([kind isEqual:@"symbol"] && !instanced) || UserRaycastMenuSVG::one(kind,@[@"defs",@"title",@"desc",@"linearGradient",@"radialGradient",@"stop",@"clipPath",@"mask"])) return true;
     if (depth>64 || active[index] || !charge()) return false;
     active[index]=true; Active visiting{active,index};
-    NSDictionary *cascaded = UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent);
-    // Actual x-height queries belong to the later font renderer slice.
-    if (UserRaycastMenuSVGStyle::needsFontQuery(node,cascaded)) return false;
-    auto computed = UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
-    if (!computed) return false;
-    NSDictionary *style = *computed;
-    UserRaycastMenuSVGGradient::Scope clone{index,style,tree};
+    auto context=resources.fonts.resolve(node,{parent,parentEx});
+    if (!context) return false;
+    NSDictionary *style=context->style;
+    UserRaycastMenuSVGGradient::Scope clone{index,style,tree}; clone.ex=context->ex;
     if (instanced) tree=&clone;
     auto refs=UserRaycastMenuSVGGradient::references(node[@"style"] ?: @{},inheritedRefs,tree);
     clone.refs=refs;
-    double em = [style[@"font-size"][0] doubleValue], opacity = [style[@"opacity"] doubleValue];
+    double em = [style[@"font-size"][0] doubleValue], ex=context->ex.value_or(0), opacity = [style[@"opacity"] doubleValue];
     if (opacity==0) return true;
-    auto layout=UserRaycastMenuSVGLayout::resolve(nodes,index,matrix,width,height,em,instanced,overrideSize);
+    auto layout=UserRaycastMenuSVGLayout::resolve(nodes,index,matrix,width,height,em,instanced,overrideSize,UserRaycastMenuSVGPrimitives::Purpose::Paint,ex);
     if (!layout) return false;
     matrix=layout->matrix; auto clip=layout->clip; width=layout->width; height=layout->height;
     bool viewportNode=layout->viewportNode, instance=layout->instance;
@@ -196,19 +193,19 @@ template<class Sink> struct Walker {
     std::optional<UserRaycastMenuSVGGradient::Paint> fill,stroke;
     std::optional<UserRaycastMenuSVGPaint::Stroke> metrics;
     if (image) {
-      picture=images.resolve(index,width,height,em,0); if (!picture) return false;
+      picture=images.resolve(index,width,height,em,ex); if (!picture) return false;
       if (picture->empty) return true;
       auto mapped=multiply(matrix,picture->matrix);
       if (!mapped || !boundary(Clip{picture->box,matrix})) return false;
       for (double x:{0.0,double(picture->raster->width)}) for (double y:{0.0,double(picture->raster->height)}) if (!point(*mapped,x,y)) return false;
       if (!budget.image(picture->raster->width*picture->raster->height*picture->raster->frames) || !budget.shape(6)) return false;
     } else if (!container) {
-      primitive=UserRaycastMenuSVGPrimitives::resolve(node,width,height,em,0); if (!primitive) return false;
+      primitive=UserRaycastMenuSVGPrimitives::resolve(node,width,height,em,ex); if (!primitive) return false;
       if (primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Empty) return true;
       auto bounds=UserRaycastMenuSVGBounds::resolve(*primitive); if (!bounds) return false;
       fill=UserRaycastMenuSVGGradient::resolve(resources,style[@"fill"],style[@"color"],[style[@"fill-opacity"] doubleValue],bounds->box,width,height,refs.fill);
       stroke=UserRaycastMenuSVGGradient::resolve(resources,style[@"stroke"],style[@"color"],[style[@"stroke-opacity"] doubleValue],bounds->box,width,height,refs.stroke);
-      metrics=UserRaycastMenuSVGPaint::stroke(style,width,height,em,0);
+      metrics=UserRaycastMenuSVGPaint::stroke(style,width,height,em,ex);
       if (!fill||!stroke||!metrics || budget.nodes>8192-resources.work
         || !shapeBounds(*primitive,matrix,stroke->kind!=UserRaycastMenuSVGGradient::Kind::None,*metrics)
         || !paintBounds(*fill,matrix) || !paintBounds(*stroke,matrix)) return false;
@@ -226,16 +223,16 @@ template<class Sink> struct Walker {
     Measure measure=[&]() -> std::optional<Bounds> {
       if (container) {
         UserRaycastMenuSVGContainer::Collector<Budget> collector{nodes,budget,resources,images,{}};
-        return collector.content(index,style,*layout,depth);
+        return collector.content(index,style,*layout,depth,context->ex);
       }
       if (image) return Bounds{false,picture->box};
       return UserRaycastMenuSVGBounds::resolve(*primitive);
     };
     Draw content=[&](Sink& destination) {
       Walker<Sink> child{nodes,destination,resources,images,budget,active};
-      if (instance) return child.visit(NSUInteger(target),style,matrix,width,height,depth+1,true,instanceSize,tree,refs);
+      if (instance) return child.visit(NSUInteger(target),style,matrix,width,height,depth+1,true,instanceSize,tree,refs,context->ex);
       if (container) {
-        for (NSNumber *item in node[@"children"]) if (!child.visit(item.unsignedIntegerValue,style,matrix,width,height,depth+1,false,{},tree,refs)) return false;
+        for (NSNumber *item in node[@"children"]) if (!child.visit(item.unsignedIntegerValue,style,matrix,width,height,depth+1,false,{},tree,refs,context->ex)) return false;
         return true;
       }
       if (image) return destination.image(*picture,matrix,node[@"image"][@"encoded"]);
@@ -244,12 +241,13 @@ template<class Sink> struct Walker {
     return effects(style,matrix,width,height,refs,depth,measure,content);
   }
 };
-template<class Sink> bool walk(const UserRaycastMenuSVG::Model& model, Sink& sink) {
+template<class Sink> bool walk(const UserRaycastMenuSVG::Model& model, Sink& sink, UserRaycastMenuSVGFont::Query provider={}) {
   // Only models returned by the strict reader may enter this function. Both
   // production and the data-only test fixture use that same admission gate.
-  UserRaycastMenuSVGGradient::Resources resources(model);
+  UserRaycastMenuSVGGradient::Resources resources(model,provider);
   UserRaycastMenuSVGImage::Resources images(model);
   Budget budget; std::array<bool,512> active{};
+  resources.workLimit=[&budget] { return budget.nodes<=8192 ? 8192-budget.nodes : 0; };
   Walker<Sink> walker{model.value[@"nodes"],sink,resources,images,budget,active};
   return walker.visit(0,UserRaycastMenuSVGStyle::initial(),Matrix{1,0,0,-1,0,32},32,32,0);
 }
