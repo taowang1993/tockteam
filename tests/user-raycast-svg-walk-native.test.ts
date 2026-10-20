@@ -18,7 +18,7 @@ import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
 
 
 type Color = { none?: boolean; rgba?: number[]; kind?: string; matrix?: number[]; geometry?: number[]; stops?: { offset: number; rgba: number[] }[] }
-type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean; nonScaling?: boolean; strokePath?: number[]; strokeOutput?: number[]; dashPhase?: number }
+type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean; nonScaling?: boolean; strokePath?: number[]; strokeOutput?: number[]; join?: number; dashPhase?: number }
 type ClipEvent = { op: string; level: number; kind?: string; values?: number[]; matrix?: number[]; evenodd?: boolean }
 type Seed = { nodes?: number; commands?: number; offscreen?: number; pixels?: number; resourceWork?: number; fontWork?: number; styles?: number; depth?: number }
 type Observation = { events: { op: string; role: string; index?: number }[]; timeline: { op: string; role: string; index?: number; ok?: boolean; layer?: boolean }[]; read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; clips: ClipEvent[]; budget: (Seed & { fontWork?: number }) | null; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[]; fontRequests?: { family: { kind: string; name: string }[]; size: number; weight: number }[]; reservationResults?: boolean[]; reservationAfter?: boolean[]; reservationPrevious?: boolean[] }
@@ -41,6 +41,39 @@ const requestedFont = (actual: Observation, size: number, weight = 400, family =
   assert.ok(actual.fontRequests?.some(request => request.size === size && request.weight === weight && request.family.some(entry => entry.kind === family.kind && entry.name === family.name)), `missing ${family.name} ${size}px/${weight} request: ${JSON.stringify(actual.fontRequests)}`)
 }
 const noFontRequests = (actual: Observation): void => assert.deepEqual(actual.fontRequests ?? [], [])
+
+const arcJoin = (actual: Observation): void => {
+  assert.equal(actual.walked, true)
+  assert.ok(actual.paints.some(p => p.join === 4), 'expected an arcs-joined paint')
+  noFontRequests(actual)
+}
+add('arcs rectangle reaches the paint sink', '<svg><rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/></svg>', actual => arcJoin(actual), { walked: true, paintCount: 1 })
+add('arcs simple line corner reaches the paint sink', '<svg><path d="M2 4 L14 4 L14 16" fill="none" stroke="red" stroke-width="2" stroke-linejoin="arcs"/></svg>', actual => arcJoin(actual), { walked: true, paintCount: 1 })
+add('arcs quadratic corner in normalized path reaches the paint sink', '<svg><path d="M2 12 Q6 2 10 12 L18 12" fill="none" stroke="red" stroke-width="2" stroke-linejoin="arcs"/></svg>', actual => arcJoin(actual), { walked: true, paintCount: 1 })
+add('arcs cubic corner in normalized path reaches the paint sink', '<svg><path d="M2 12 C6 2 10 2 12 12 L20 12" fill="none" stroke="red" stroke-width="2" stroke-linejoin="arcs"/></svg>', actual => arcJoin(actual), { walked: true, paintCount: 1 })
+add('arcs closed path keeps its corner join metadata', '<svg><path d="M2 2 L18 2 L10 18 Z" fill="none" stroke="red" stroke-width="2" stroke-linejoin="arcs"/></svg>', actual => arcJoin(actual), { walked: true, paintCount: 1 })
+add('arcs dashed stroke keeps authored dash values', '<svg><path d="M2 4 L14 4 L14 16" fill="none" stroke="red" stroke-width="2" stroke-dasharray="3 2" stroke-dashoffset="1" stroke-linejoin="arcs"/></svg>', actual => {
+  arcJoin(actual); dataClose(actual.paints[0]!.dashes, [3,2])
+}, { walked: true, paintCount: 1 })
+add('arcs fixed-width stroke retains host-space mapping and phase', '<svg><path d="M2 4 L14 4 L14 16" transform="scale(2)" fill="none" stroke="red" stroke-width="3" stroke-dasharray="3 2" stroke-dashoffset="1" stroke-linejoin="arcs" vector-effect="non-scaling-stroke"/></svg>', actual => {
+  arcJoin(actual); const p=actual.paints[0]!
+  assert.equal(p.strokeWidth, 3); dataClose(p.dashes, [3,2]); assert.equal(p.dashPhase, 1)
+  dataClose(p.matrix, [2,0,0,-2,0,32]); dataClose(p.strokePath, [2,0,0,2,0,0]); dataClose(p.strokeOutput, [1,0,0,-1,0,32])
+}, { walked: true, paintCount: 1 })
+add('arcs inherited from a group reach a child path', '<svg><g stroke="red" stroke-width="2" stroke-linejoin="arcs"><path d="M2 4 L14 4 L14 16" fill="none"/></g></svg>', actual => arcJoin(actual), { walked: true, paintCount: 1 })
+add('arcs inherited through use reach a referenced path', '<svg><defs><path id="p" d="M2 4 L14 4 L14 16" fill="none"/></defs><g stroke="red" stroke-width="2" stroke-linejoin="arcs"><use href="#p"/></g></svg>', actual => arcJoin(actual), { walked: true, paintCount: 1 })
+add('arcs stroke keeps user-space gradient geometry unchanged', '<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="7" y2="8"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><path d="M2 4 L14 4 L14 16" fill="none" stroke="url(#g)" stroke-width="2" stroke-linejoin="arcs"/></svg>', actual => {
+  arcJoin(actual); dataClose(actual.paints[0]!.stroke.geometry, [3,4,7,8,0])
+}, { walked: true, paintCount: 1 })
+add('arcs with zero-width stroke remains inert beside visible fill', '<svg><path d="M2 4 L14 4 L14 16" fill="red" stroke="blue" stroke-width="0" stroke-linejoin="arcs"/></svg>', actual => {
+  assert.equal(actual.walked, true); assert.equal(actual.paints.length, 1); assert.equal(actual.paints[0]!.strokeWidth, 0)
+  assert.equal(actual.paints[0]!.join, undefined); noFontRequests(actual)
+}, { walked: true, paintCount: 1 })
+add('arcs with no stroke remains inert beside visible fill', '<svg><path d="M2 4 L14 4 L14 16" fill="red" stroke="none" stroke-width="2" stroke-linejoin="arcs"/></svg>', actual => {
+  assert.equal(actual.walked, true); assert.equal(actual.paints.length, 1); assert.equal(actual.paints[0]!.stroke.none, true)
+  assert.equal(actual.paints[0]!.join, undefined); noFontRequests(actual)
+}, { walked: true, paintCount: 1 })
+
 const matrix = (expected: number[]) => (actual: Observation): void => {
   const values = actual.paints[0]!.matrix
   assert.equal(values.length, expected.length)
@@ -528,7 +561,7 @@ for (const [name, budget] of [
 }, { walked: false, paintCount: 0, budget })
 for (const [name, content] of [
   ['visible text', '<text>pending</text>'],
-  ['font metric query', '<rect width="1ex" height="2"/>'], ['special join', '<rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/>'],
+  ['font metric query', '<rect width="1ex" height="2"/>'],
   ['transformed endpoint overflow', '<rect width="2" height="2" transform="scale(1000000000)"/>'],
   ['stroke outline overflow', '<rect width="2" height="2" stroke="red" stroke-width="1000000000"/>'],
 ] as const) add(`${name} omits the entire optional image`, `<svg>${content}</svg>`, undefined, { walked: false, paintCount: 0 })

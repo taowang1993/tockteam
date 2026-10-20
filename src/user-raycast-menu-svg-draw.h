@@ -152,7 +152,6 @@ template<class Draw> inline CGImageRef copyStrokeCoverage(
     return CGBitmapContextCreateImage(reduced.value);
   } catch (...) { return nullptr; }
 }
-// Native preparation only; Paint and Walker do not admit this helper yet.
 // These two private paths never escape a failed stream or outline check.
 struct ArcsBuilder {
   UserRaycastMenuSVGStrokeStream::Stream stream;
@@ -192,6 +191,17 @@ struct ArcsBuilder {
     }
     return true;
   }
+  bool finish(const UserRaycastMenuSVGPaint::Stroke& metrics) {
+    if (!stream.valid || stream.finished) return false;
+    auto reserve=[&](size_t amount) { return budget.shape(amount); };
+    auto extra=[&](const auto& plan) { return supplement(plan); };
+    if (!stream.finish(reserve,extra)) return false;
+    for (auto center:metrics.capDots) {
+      auto plan=UserRaycastMenuSVGStrokeStream::cap(center,{0,0},metrics.width,int(metrics.cap),true,reserve);
+      if (!plan || !supplement(*plan)) return stream.valid=false;
+    }
+    return true;
+  }
 };
 inline void collectArcs(void *info,const CGPathElement *element) {
   auto& builder=*static_cast<ArcsBuilder *>(info);
@@ -217,21 +227,16 @@ inline void collectArcs(void *info,const CGPathElement *element) {
     builder.stream.accept(kind,points,count,reserve,strip,supplement);
   } catch (...) { builder.stream.valid=false; }
 }
-// Input is already projected and dashed in outline coordinates. A retained
-// empty path is success; nullptr is failure. No context state or fill changes.
+// Historical geometry-fixture adapter only; Sink uses copyArcsCoverage below.
+// This B+1 combination is not a general curved-contour winding certificate.
+// Input is projected/dashed. Empty path is success; nullptr is failure.
 inline CGPathRef copyArcsOutline(CGPathRef input,const UserRaycastMenuSVGPaint::Stroke& metrics,UserRaycastMenuSVGWalk::Budget& budget) {
   try {
     if (!input || metrics.join!=4) return nullptr;
     ArcsBuilder builder{metrics,budget}; if (!builder.stream.valid) return nullptr;
     CGPathApply(input,&builder,collectArcs);
-    if (!builder.stream.valid) return nullptr;
+    if (!builder.finish(metrics)) return nullptr;
     auto reserve=[&](size_t amount) { return budget.shape(amount); };
-    auto supplement=[&](const auto& plan) { return builder.supplement(plan); };
-    if (!builder.stream.finish(reserve,supplement)) return nullptr;
-    for (auto center:metrics.capDots) {
-      auto plan=UserRaycastMenuSVGStrokeStream::cap(center,{0,0},metrics.width,int(metrics.cap),true,reserve);
-      if (!plan || !builder.supplement(*plan)) return nullptr;
-    }
     Owned<CGPathRef> base(builder.hasStrips
       ? CGPathCreateCopyByStrokingPath(builder.strips.value,nullptr,metrics.width,kCGLineCapButt,kCGLineJoinBevel,metrics.miter)
       : CGPathCreateMutable());
@@ -256,6 +261,71 @@ inline CGPathRef copyArcsOutline(CGPathRef input,const UserRaycastMenuSVGPaint::
     if (!finalCount.outline.valid || finalCount.outline.elements>plan->commands) return nullptr;
     return std::exchange(combined.value,nullptr);
   } catch (...) { return nullptr; }
+}
+// Only Emit plans have the one-Move/one-Close operand contract. Never use
+// this splitter on a native stroked outline: its contours can encode holes.
+template<class Add> inline bool addArcsSupplements(CGPathRef input,
+    UserRaycastMenuSVGWalk::Budget& budget, Add& add) {
+  struct Collector {
+    UserRaycastMenuSVGWalk::Budget& budget;
+    Add& add;
+    Owned<CGMutablePathRef> part{nullptr};
+    bool valid=true;
+  } collector{budget,add};
+  CGPathApply(input,&collector,[](void *info,const CGPathElement *element) {
+    auto& c=*static_cast<Collector *>(info);
+    if (!c.valid) return;
+    try {
+      // Charge both inspection and scratch copying before allocation/growth.
+      if (!element || !c.budget.shape(2)) { c.valid=false; return; }
+      size_t count=0;
+      switch (element->type) {
+        case kCGPathElementMoveToPoint: case kCGPathElementAddLineToPoint: count=1; break;
+        case kCGPathElementAddCurveToPoint: count=3; break;
+        case kCGPathElementCloseSubpath: break;
+        default: c.valid=false; return;
+      }
+      if (count && !element->points) { c.valid=false; return; }
+      const auto *p=element->points;
+      for (size_t i=0;i<count;++i) if (!UserRaycastMenuSVGGeometry::bounded(p[i].x)
+        || !UserRaycastMenuSVGGeometry::bounded(p[i].y)) { c.valid=false; return; }
+      if (element->type==kCGPathElementMoveToPoint) {
+        if (c.part.value) { c.valid=false; return; }
+        c.part.value=CGPathCreateMutable();
+        if (!c.part.value) { c.valid=false; return; }
+        CGPathMoveToPoint(c.part.value,nullptr,p[0].x,p[0].y);
+      } else {
+        if (!c.part.value) { c.valid=false; return; }
+        switch (element->type) {
+          case kCGPathElementAddLineToPoint: CGPathAddLineToPoint(c.part.value,nullptr,p[0].x,p[0].y); break;
+          case kCGPathElementAddCurveToPoint: CGPathAddCurveToPoint(c.part.value,nullptr,p[0].x,p[0].y,p[1].x,p[1].y,p[2].x,p[2].y); break;
+          case kCGPathElementCloseSubpath:
+            CGPathCloseSubpath(c.part.value);
+            c.valid=c.add(c.part.value);
+            CFRelease(std::exchange(c.part.value,nullptr));
+            break;
+          default: c.valid=false; break;
+        }
+      }
+    } catch (...) { c.valid=false; }
+  });
+  return collector.valid && !collector.part.value;
+}
+// Input is projected/dashed in outline coordinates. Reserve fixed raster
+// surfaces first; all intermediate paths and any partial coverage stay private.
+inline CGImageRef copyArcsCoverage(CGPathRef input,const UserRaycastMenuSVGPaint::Stroke& metrics,
+    UserRaycastMenuSVGWalk::Budget& budget) {
+  if (!input || metrics.join!=4) return nullptr;
+  return copyStrokeCoverage(metrics.space.output,budget,[&](auto add) {
+    ArcsBuilder builder{metrics,budget}; if (!builder.stream.valid) return false;
+    CGPathApply(input,&builder,collectArcs);
+    if (!builder.finish(metrics)) return false;
+    Owned<CGPathRef> base(builder.hasStrips
+      ? CGPathCreateCopyByStrokingPath(builder.strips.value,nullptr,metrics.width,kCGLineCapButt,kCGLineJoinBevel,metrics.miter)
+      : CGPathCreateMutable());
+    if (!base.value || !add(base.value)) return false;
+    return addArcsSupplements(builder.supplements.value,budget,add);
+  });
 }
 struct JoinBuilder {
   UserRaycastMenuSVGStrokeJoin::Stream stream;
@@ -489,6 +559,23 @@ struct Sink {
     Owned<CGPathRef> projected(metrics.nonScaling ? CGPathCreateCopyByTransformingPath(input,&host) : nullptr);
     if (metrics.nonScaling && !projected.value) return false;
     CGPathRef stroked=metrics.nonScaling ? projected.value : input;
+    if (metrics.join==4) {
+      Owned<CGPathRef> dashed(metrics.dashes.empty() ? nullptr : CGPathCreateCopyByDashingPath(stroked,nullptr,metrics.phase,metrics.dashes.data(),metrics.dashes.size()));
+      if (!metrics.dashes.empty() && !dashed.value) return false;
+      Owned<CGImageRef> coverage(copyArcsCoverage(dashed.value ?: stroked,metrics,budget));
+      if (!coverage.value) return false;
+      State state(context);
+      // Coverage is already mapped to the32px device basis. Clip before any
+      // stroke/paint transform, then apply stroke opacity once to the union.
+      CGContextClipToMask(context,CGRectMake(0,0,32,32),coverage.value);
+      if (stroke.kind==Kind::Solid) {
+        const auto& s=stroke.color.rgba; CGContextSetRGBFillColor(context,s[0],s[1],s[2],s[3]);
+        CGContextFillRect(context,CGRectMake(0,0,32,32)); return true;
+      }
+      CGContextConcatCTM(context,transform(metrics.space.output));
+      if (metrics.nonScaling) CGContextConcatCTM(context,transform(metrics.space.path));
+      return shade(stroke);
+    }
     State state(context); CGContextConcatCTM(context,transform(metrics.space.output));
     CGContextSetLineWidth(context, metrics.width);
     const CGLineCap caps[] = {kCGLineCapButt, kCGLineCapRound, kCGLineCapSquare};

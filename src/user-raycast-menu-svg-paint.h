@@ -30,7 +30,7 @@ inline std::optional<Solid> solid(id value, NSString *currentColor, double opaci
   return result;
 }
 // Standard cap/join numbers map explicitly to public CG constants in the
-// consumer. Clipped miters use adapter supplements; curvature arcs are pending.
+// consumer. Clipped miters and curvature arcs use adapter supplements.
 // Metrics stay in the nearest viewport's units; the consumer chooses the space.
 inline std::optional<Stroke> stroke(NSDictionary *style, double width, double height, double em, double ex, bool hasJoins=true) {
   using namespace UserRaycastMenuSVGGeometry;
@@ -49,6 +49,7 @@ inline std::optional<Stroke> stroke(NSDictionary *style, double width, double he
   // the admitted special values inert; all other metrics still validate.
   if (join==NSNotFound && (!hasJoins || !*size) && UserRaycastMenuSVG::one(style[@"stroke-linejoin"],@[@"miter-clip",@"arcs"])) join=0;
   if (join==NSNotFound && [style[@"stroke-linejoin"] isEqual:@"miter-clip"]) join=3;
+  if (join==NSNotFound && [style[@"stroke-linejoin"] isEqual:@"arcs"]) join=4;
   if (cap==NSNotFound||join==NSNotFound||!UserRaycastMenuSVG::array(style[@"stroke-dasharray"],512)||[style[@"stroke-dasharray"] count]%2) return {};
   Stroke result{*size,*phase,[style[@"stroke-miterlimit"] doubleValue],unsigned(cap),unsigned(join),{}};
   result.nonScaling=[style[@"vector-effect"] isEqual:@"non-scaling-stroke"];

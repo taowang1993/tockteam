@@ -61,7 +61,13 @@ function vectors() {
   for (const [cap, index] of [['butt', 0], ['round', 1], ['square', 2]] as const) add(`cap ${cap}`, `stroke-linecap="${cap}"`, { cap: index })
   for (const [join, index] of [['miter', 0], ['round', 1], ['bevel', 2]] as const) add(`join ${join}`, `stroke-linejoin="${join}"`, { join: index })
   add('clipped miter retains its distinct join policy', 'stroke-linejoin="miter-clip"', { join: 3 })
-  add('curvature arcs join remains pending', 'stroke-linejoin="arcs"', null)
+  add('curvature arcs retain their distinct join policy', 'stroke-linejoin="arcs"', { join: 4 })
+
+  add('arcs retains a round cap and resolved dash phase', 'stroke="black" stroke-linejoin="arcs" stroke-linecap="round" stroke-width="4" stroke-dasharray="2 1" stroke-dashoffset="1"', { join: 4, cap: 1, width: 4, dashes: [2,1], phase: 1 }, { paint: 'stroke' })
+  add('arcs retains a square cap with dash metrics', 'stroke="black" stroke-linejoin="arcs" stroke-linecap="square" stroke-width="3" stroke-dasharray="3 2"', { join: 4, cap: 2, width: 3, dashes: [3,2] }, { paint: 'stroke' })
+  add('arcs retains the one-width miter limit', 'stroke-linejoin="arcs" stroke-miterlimit="1"', { join: 4, miter: 1 })
+  add('arcs retains non-scaling stroke style', 'stroke-linejoin="arcs" vector-effect="non-scaling-stroke"', { join: 4, nonScaling: true })
+
   add('clipped miter retains a one-width limit', 'stroke-linejoin="miter-clip" stroke-miterlimit="1"', { join: 3, miter: 1 })
   add('clipped fixed-width dashes retain their stroke metrics', 'stroke-linejoin="miter-clip" stroke-linecap="round" stroke-width="4" stroke-dasharray="2 1" vector-effect="non-scaling-stroke"', { join: 3, cap: 1, width: 4, dashes: [2,1], nonScaling: true })
   for(const join of ['arcs','miter-clip']) {

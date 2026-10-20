@@ -46,14 +46,14 @@ export function userRaycastSVGJoinVectors(dataClose: (actual: unknown, expected:
     dataClose(Reflect.get(actual.paints[0]!, 'pointStroke') ?? false, false)
   })
   add('miter-clip stroke remains present through mask content and target', '<svg><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path d="M2 4 L14 4 L14 16" fill="none" stroke="white" stroke-width="2" stroke-linejoin="miter-clip"/></mask></defs><rect x="1" y="1" width="20" height="20" fill="red" mask="url(#m)"/></svg>', actual => joined(actual), { paintCount: 2 })
-  add('unsupported arcs join stays fail-closed on a real corner', '<svg><path d="M2 2 L12 2 L12 12" fill="none" stroke="red" stroke-width="2" stroke-linejoin="arcs"/></svg>', undefined, { walked: false, paintCount: 0 })
+  add('arcs join reaches the paint sink on a real corner', '<svg><path d="M2 2 L12 2 L12 12" fill="none" stroke="red" stroke-width="2" stroke-linejoin="arcs"/></svg>', actual => joined(actual,[4]))
 
   add('miter-clip admits an ellipse with smooth native segments', '<svg><ellipse cx="10" cy="10" rx="6" ry="4" fill="none" stroke="red" stroke-width="2" stroke-linejoin="miter-clip"/></svg>', actual => joined(actual))
   add('unused miter-clip does not discard fill-only artwork', '<svg><path d="M2 2L12 2L12 12Z" fill="blue" stroke="none" stroke-linejoin="miter-clip"/></svg>', actual => {
     joined(actual,[]); dataClose(Reflect.get(actual.paints[0]!, 'fill'), {none:false,rgba:[0,0,1,1]})
   })
 
-  // The observer emits only the distinct clipped join; inert standard joins are omitted.
+  // The observer emits special joins; inert standard joins are omitted.
   const blueFill=(actual: Observation): void => {
     joined(actual,[]); dataClose(Reflect.get(actual.paints[0]!, 'fill'), {none:false,rgba:[0,0,1,1]})
   }
@@ -74,7 +74,7 @@ export function userRaycastSVGJoinVectors(dataClose: (actual: unknown, expected:
     })
   }
   add('an unused arcs join in mask content preserves the target fill', '<svg><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path d="M2 2L12 2L12 12Z" fill="white" stroke="none" stroke-linejoin="arcs"/></mask></defs><rect x="1" y="1" width="20" height="20" fill="blue" mask="url(#m)"/></svg>', actual => joined(actual,[]),{paintCount:2})
-  add('an unresolved stroke paint with a solid fallback keeps active arcs unavailable', '<svg><path d="M2 2L12 2L12 12Z" fill="blue" stroke="url(#missing) red" stroke-linejoin="arcs"/></svg>',undefined,{walked:false,paintCount:0})
+  add('an unresolved stroke paint with a solid fallback retains arcs', '<svg><path d="M2 2L12 2L12 12Z" fill="blue" stroke="url(#missing) red" stroke-linejoin="arcs"/></svg>',actual => joined(actual,[4]))
 
   return vectors
 }

@@ -735,10 +735,10 @@ for (const join of ['miter-clip', 'arcs'] as const) {
     }, { paintCount: 1 })
 }
 
-// Actual multi-segment junctions distinguish clipped miters from pending arcs.
+// Actual multi-segment junctions retain both special join policies.
 for (const join of ['miter-clip', 'arcs'] as const) {
-  add(`${join} join on a cornered path ${join==='arcs' ? 'remains unhandled' : 'keeps its policy'}`,
-    `<svg><path d="M0 0L10 0L10 10" stroke="red" stroke-width="2" stroke-linejoin="${join}"/></svg>`, undefined, { walked: join==='miter-clip', paintCount: join==='miter-clip' ? 1 : 0 })
+  add(`${join} join on a cornered path keeps its policy`,
+    `<svg><path d="M0 0L10 0L10 10" stroke="red" stroke-width="2" stroke-linejoin="${join}"/></svg>`, undefined, { walked: true, paintCount: 1 })
 }
 
 // These mix supported point subpaths with ordinary drawn geometry. A default

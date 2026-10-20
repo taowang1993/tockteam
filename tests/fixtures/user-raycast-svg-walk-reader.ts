@@ -173,7 +173,7 @@ struct Observer {
     for (const auto& center:metrics.capDots)
       [capDots addObject:@[@(center[0]-metrics.width/2),@(center[1]-metrics.width/2),@(metrics.width),@(metrics.width)]];
     if (capDots.count) painted[@"capDots"]=capDots;
-    if (metrics.join==3) painted[@"join"]=@(metrics.join);
+    if (metrics.join>=3) painted[@"join"]=@(metrics.join);
     if (metrics.centerPath) { painted[@"strokeInput"]=metrics.centerPath; painted[@"sourcePath"]=primitive.path; }
     if (metrics.nonScaling || metrics.pointStroke || metrics.centerPath) {
       [painted addEntriesFromDictionary:@{@"nonScaling":@(metrics.nonScaling),@"strokePath":matrixArray(metrics.space.path),
