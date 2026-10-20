@@ -292,6 +292,17 @@ const adjustmentVectors: readonly Vector[] = [
 ]
 
 const vectors: readonly Vector[] = [
+  { name: 'round corner touching the positive x bound remains valid', at: [5e8, 0], incoming: ep([1, 0], 1), outgoing: ep([-1, 0]), width: 1e9, limit: 4, expected: expected([0, 5e8, 0, 0], { sources: [2, 1, 0], curves: [false, true, false], vertices: [[5e8, 0], [5e8, 5e8], [5e8, -5e8]] }) },
+  { name: 'round corner touching the negative x bound remains valid', at: [-5e8, 0], incoming: ep([-1, 0], 1), outgoing: ep([1, 0]), width: 1e9, limit: 4, expected: expected([0, 5e8, 0, 0], { sources: [2, 1, 0], curves: [false, true, false], vertices: [[-5e8, 0], [-5e8, -5e8], [-5e8, 5e8]] }) },
+  { name: 'round corner touching the positive y bound remains valid', at: [0, 5e8], incoming: ep([0, 1], 1), outgoing: ep([0, -1]), width: 1e9, limit: 4, expected: expected([0, 5e8, 0, 0], { sources: [2, 1, 0], curves: [false, true, false], vertices: [[0, 5e8], [-5e8, 5e8], [5e8, 5e8]] }) },
+  { name: 'round corner touching the negative y bound remains valid', at: [0, -5e8], incoming: ep([0, -1], 1), outgoing: ep([0, 1]), width: 1e9, limit: 4, expected: expected([0, 5e8, 0, 0], { sources: [2, 1, 0], curves: [false, true, false], vertices: [[0, -5e8], [5e8, -5e8], [-5e8, -5e8]] }) },
+  { name: 'rotated round corner exceeds the bounds away from its parameter midpoint', at: [6e8, 6e8], incoming: ep([3, 4], 1), outgoing: ep([-3, -4]), width: 1e9, limit: 4, expected: null },
+  { name: 'rotated round corner can touch two bounds away from its parameter midpoint', at: [5e8, 5e8], incoming: ep([3, 4], 1), outgoing: ep([-3, -4]), width: 1e9, limit: 4, expected: expected([0, 5e8, 0, 0], { sources: [2, 1, 0], curves: [false, true, false], vertices: [[5e8, 5e8], [1e8, 8e8], [9e8, 2e8]] }) },
+  { name: 'round corner exceeding the positive x bound by one unit rejects', at: [5e8 + 1, 0], incoming: ep([1, 0], 1), outgoing: ep([-1, 0]), width: 1e9, limit: 4, expected: null },
+  { name: 'round corner exceeding the positive x curve bound rejects despite bounded homogeneous controls', at: [7.5e8, 0], incoming: ep([1, 0], 1), outgoing: ep([-1, 0]), width: 1e9, limit: 4, expected: null },
+  { name: 'round corner exceeding the negative x curve bound rejects despite bounded homogeneous controls', at: [-7.5e8, 0], incoming: ep([-1, 0], 1), outgoing: ep([1, 0]), width: 1e9, limit: 4, expected: null },
+  { name: 'round corner exceeding the positive y curve bound rejects despite bounded homogeneous controls', at: [0, 7.5e8], incoming: ep([0, 1], 1), outgoing: ep([0, -1]), width: 1e9, limit: 4, expected: null },
+  { name: 'round corner exceeding the negative y curve bound rejects despite bounded homogeneous controls', at: [0, -7.5e8], incoming: ep([0, -1], 1), outgoing: ep([0, 1]), width: 1e9, limit: 4, expected: null },
   {
     name: 'shared reserve budget rejects the second corner without replenishing unused credit', at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([-1, 0], -0.5), width: 2, limit: 100,
     batch: { capacity: 55, attempts: 2, outcomes: [true, false], remaining: 27 }, expected: null,
@@ -477,7 +488,10 @@ test('supplied SVG stroke arc joins construct complete corners and preserve refe
         const vertices = row.shape.edges.map(item => [item.points[0]![0], item.points[0]![1]] as const)
         if (want.vertices) {
           assert.equal(vertices.length, want.vertices.length)
-          for (const expectedVertex of want.vertices) assert.ok(vertices.some(vertex => Math.hypot(vertex[0] - expectedVertex[0], vertex[1] - expectedVertex[1]) <= 1e-10), `${vector.name}: polygon contains (${expectedVertex[0]}, ${expectedVertex[1]})`)
+          for (const expectedVertex of want.vertices) {
+            const tolerance = Math.max(1e-10, 16 * Number.EPSILON * Math.max(Math.abs(expectedVertex[0]), Math.abs(expectedVertex[1]), Number(vector.width)))
+            assert.ok(vertices.some(vertex => Math.hypot(vertex[0] - expectedVertex[0], vertex[1] - expectedVertex[1]) <= tolerance), `${vector.name}: polygon contains (${expectedVertex[0]}, ${expectedVertex[1]})`)
+          }
         }
         if (vertices.length >= 3) {
           const halfWidth = Number(vector.width) / 2

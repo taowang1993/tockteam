@@ -10,7 +10,8 @@ namespace UserRaycastMenuSVGGeometry {
 using Matrix = std::array<double, 6>;
 struct Box { double x, y, width, height; };
 
-inline bool bounded(double value) { return std::isfinite(value) && std::abs(value) <= 1e9; }
+inline constexpr double coordinateLimit=1e9;
+inline bool bounded(double value) { return std::isfinite(value) && std::abs(value) <= coordinateLimit; }
 
 inline std::optional<Matrix> multiply(const Matrix& a, const Matrix& b) {
   for (double value : a) if (!bounded(value)) return std::nullopt;
