@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "objective": "Read-only review of Web/TUI/root runtime integration sources, bounded smoke scripts, and matching focused root tests.",
+  "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+  "sourceRevisionNote": "SHA256 values are for the current working-tree files at report creation. All listed paths were clean relative to this revision when hashes were collected. Parent and other agents own unrelated concurrent changes.",
+  "reviewer": "root/historical_context",
+  "review": {
+    "fileCount": 40,
+    "sourceAndScriptFileCount": 20,
+    "testFileCount": 20,
+    "lineCount": 6371,
+    "executedTests": false,
+    "sourceModifications": false
+  },
+  "files": [
+    {
+      "path": "src/client.ts",
+      "purpose": "Desktop-side client route activation and workbench destination synchronization; main/preload behavior remains outside this slice.",
+      "sha256": "7fa93ec6a9e4b8561401842563101f62b279788b9a01dab116a6288938933c99",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 500,
+      "reviewedRanges": [
+        "1-500"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/client-contract.ts",
+      "purpose": "Client-facing route and navigation contract types.",
+      "sha256": "028e2e1643b0f83ab6cf8d11c27776ff7f3831e694e621870e5f9a360fdf36c3",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 24,
+      "reviewedRanges": [
+        "1-24"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/contracts.ts",
+      "purpose": "Host/preload bridge and app contract types; provider/channel wiring remains parent-owned.",
+      "sha256": "b1039410e1d68c23e67805593df8966647470e0fffea2e428a4fd1b99f9714f5",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 164,
+      "reviewedRanges": [
+        "1-164"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/data-root.ts",
+      "purpose": "Legacy data-root migration, copy and symlink safety, and completion-marker logic.",
+      "sha256": "2a6b4827bdfbffbc955e27d9ceb76b8c73f0ed40bd14c932edb79d6700220433",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 328,
+      "reviewedRanges": [
+        "1-328"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/node-platform.ts",
+      "purpose": "Bundled Node platform and architecture normalization.",
+      "sha256": "a2c610668715ece1f4064861b161ea7364b42d1f2d6bdb607ff491cf61525134",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 45,
+      "reviewedRanges": [
+        "1-45"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/permissions.ts",
+      "purpose": "Runtime-origin clipboard/microphone predicates and trusted-main IPC predicate.",
+      "sha256": "b9a01418b49c2e5df041fad08e2e0fb76a55e52683f1a2c8c339f1385f99194e",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 50,
+      "reviewedRanges": [
+        "1-50"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/plugin.ts",
+      "purpose": "Desktop Host plugin composition and TockTeam service registration; channel/provider owner-specific review remains excluded.",
+      "sha256": "8b87f91c6f3ba31460b337a1ccf3a1a00a4593f75ad82e171d9186b145288381",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 177,
+      "reviewedRanges": [
+        "1-177"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/runtime.ts",
+      "purpose": "DSH child command launch, readiness, logging, timeout, and supervisor shutdown.",
+      "sha256": "c42114b855692863ce05d70a9b088210ee59a84389f8aed8998cae1c7c9a7665",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 201,
+      "reviewedRanges": [
+        "1-201"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/runtime-browser-cookies.ts",
+      "purpose": "Pruning of stale loopback DSH runtime authentication cookies.",
+      "sha256": "a5f53a5209091715b435da42432de666f9b5af4854d5c46e02ce48ce5bdfaf85",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 17,
+      "reviewedRanges": [
+        "1-17"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/runtime-lifecycle.ts",
+      "purpose": "Shared live-runtime stop and unexpected-exit cleanup helpers.",
+      "sha256": "b91ec8e9b94066e443a0c6faa4825e9c4689536e75baacd06f148dfce6fb8f2d",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 51,
+      "reviewedRanges": [
+        "1-51"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/runtime-paths.ts",
+      "purpose": "Bundled runtime path layout and PATH construction.",
+      "sha256": "6cb25158121a2401670014d61a6018e804289df21d415ccc3f5c7d6ae5df25f0",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 72,
+      "reviewedRanges": [
+        "1-72"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/runtime-start-gate.ts",
+      "purpose": "Single-flight start ownership, invalidation, and close fencing.",
+      "sha256": "3ba1007c808c46327f43038171db29b25df6f8e8d739b68f0164b1f3b0b96c92",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 55,
+      "reviewedRanges": [
+        "1-55"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/tui.ts",
+      "purpose": "TUI argument parsing, isolated profile/config setup, legacy migration, and bundled renderer launch.",
+      "sha256": "04e8cad947c19642744570635ff7e5cca3a6d23b64f63011e92f92062e561a21",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 276,
+      "reviewedRanges": [
+        "1-276"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/version.ts",
+      "purpose": "Release manifest and version-tag fallback resolution.",
+      "sha256": "21228097f10a42c8ba0ed81d458569df9352ee1fc224ddc456c96cf0df4ad788",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 69,
+      "reviewedRanges": [
+        "1-69"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/web-entry.ts",
+      "purpose": "Web launcher entry point.",
+      "sha256": "5e6c596c1b4be43e65b27ccb7e5a02ad6073752cbe8bb02526b5d2a24076ec7d",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 16,
+      "reviewedRanges": [
+        "1-16"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "src/web.ts",
+      "purpose": "Web argument parsing, bind/trusted-host policy, profile/data setup, runtime start, and signal teardown.",
+      "sha256": "ac5bded8050e1bd91babfb36d777e33de0ce722a6eab9f19fd6e9cbfe405505b",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 306,
+      "reviewedRanges": [
+        "1-306"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "scripts/smoke-web.mjs",
+      "purpose": "Bounded DSH Web runtime HTTP/WebSocket smoke and cleanup script; not executed.",
+      "sha256": "6f06f5dc24cce74ca7f2116d2b3cf5acf706a1d20ed65cb7739f923f46241102",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 418,
+      "reviewedRanges": [
+        "1-418"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "scripts/smoke-runtime.mjs",
+      "purpose": "Bounded DSH plus Electron runtime smoke and cleanup script; not executed.",
+      "sha256": "9e3493c991fd854ea1dc8687fcaf7175d92d48fcfbb222ba8341c952df6fd4ad",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 534,
+      "reviewedRanges": [
+        "1-534"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "scripts/tui-upstream-adapter.mjs",
+      "purpose": "Exact-anchor adaptation of copied upstream TUI renderer outputs.",
+      "sha256": "3ceff63a6f7bae3e16d3909f6d472654ee4f571630d13633899e728b818f0881",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 171,
+      "reviewedRanges": [
+        "1-171"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "scripts/settings-boundary.mjs",
+      "purpose": "Exact-anchor settings-controller namespace/write boundary patch for staged runtime.",
+      "sha256": "8d48d2a616b79c4f8a1080d071062d8336050d3d6596aca0ca1a2dcf2ae2b0d2",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 125,
+      "reviewedRanges": [
+        "1-125"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/cli.test.ts",
+      "purpose": "Surface dispatch and packaged launcher argument tests.",
+      "sha256": "036eb8e708028790bdff10aea7b3160edf8b90e82813738889be38f74204a77a",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 137,
+      "reviewedRanges": [
+        "1-137"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/legacy-launcher-recovery.test.ts",
+      "purpose": "Web/TUI launch-variable precedence and migration recovery tests using temporary fixtures.",
+      "sha256": "f1c4ef480024230b201e7c8414099d73c985b9f6dc7a49be392d9f31d1b4314f",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 87,
+      "reviewedRanges": [
+        "1-87"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/permissions.test.ts",
+      "purpose": "Runtime permission predicates and static trusted-main wiring assertions.",
+      "sha256": "f2657162bb4163a320f9cf54fdad880914220c837de5db27d498bf970a44b7b9",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 83,
+      "reviewedRanges": [
+        "1-83"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/runtime-browser-cookies.test.ts",
+      "purpose": "Cookie selection, active-runtime preservation, and storage-failure behavior.",
+      "sha256": "69933728c7686a1d1be14d8563ca7ef9d5c5c075e550a7889ee55f1ba322bc46",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 71,
+      "reviewedRanges": [
+        "1-71"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/runtime-lifecycle.test.ts",
+      "purpose": "Runtime transition cleanup and unexpected-exit behavior.",
+      "sha256": "9aaddf304dc609d0b4496ac294b79870390baacd2fa68b3cbc6fb34713bbbb5f",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 50,
+      "reviewedRanges": [
+        "1-50"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/runtime-paths.test.ts",
+      "purpose": "macOS/Linux/Windows resource path and environment override tests.",
+      "sha256": "45ce2a97fc7eaf58974c4bfe90936d1eb52f9253692bfce0ff3c05abe5639c39",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 81,
+      "reviewedRanges": [
+        "1-81"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/runtime-start-gate.test.ts",
+      "purpose": "Single-flight start and invalidation/close tests.",
+      "sha256": "ae58b89281b42ab6c0996794bbe57c5bf64ec3ed0f44efcdb1a68f05e5dc97ea",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 39,
+      "reviewedRanges": [
+        "1-39"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/runtime.test.ts",
+      "purpose": "Launch-spec and fake-child readiness/shutdown tests.",
+      "sha256": "8e01ff9a8b0ef7b7dd7f0fa5d1c11acc4d9b2887810f042e19cb61b2192cf9d0",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 70,
+      "reviewedRanges": [
+        "1-70"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/settings-boundary.test.ts",
+      "purpose": "Synthetic settings-controller fixture, idempotence, anchor failure, and assembly references.",
+      "sha256": "1560acbe3d213c7f9bc5b0e46b6049559a222286f3f60d9f12f9cfcd3f8f1f4a",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 89,
+      "reviewedRanges": [
+        "1-89"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/surface.test.ts",
+      "purpose": "Three-surface service contracts and explicit plugin adaptation assertions.",
+      "sha256": "21c557b01417898ee0b0adffbf612eefb656a711a9d92bcd91bf50e27a459aa2",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 77,
+      "reviewedRanges": [
+        "1-77"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/tui.test.ts",
+      "purpose": "TUI pin, launch env, profile composition, upstream adapter fixtures, and non-TTY checks.",
+      "sha256": "5a9fe385d28552a1b6c567325eec76c5f8d7938cac2a3d1eee3b7b232d20b55e",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 375,
+      "reviewedRanges": [
+        "1-375"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/web-profile.test.ts",
+      "purpose": "Web profile isolation, host/port parsing, trusted-host requirement, and fake-runtime launch setup.",
+      "sha256": "c74592923ed6ec5ed87e1cff196f99666ec1200e189ebaeca717e63568c4c771",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 258,
+      "reviewedRanges": [
+        "1-258"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/version.test.ts",
+      "purpose": "Version manifest, release tag normalization, and fallback tests.",
+      "sha256": "e9e384c61b35898dff9d4521c979b3e1666bc99f50b0ea2deee3405f3ea1b7c0",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 75,
+      "reviewedRanges": [
+        "1-75"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/plugin.test.ts",
+      "purpose": "Desktop Host plugin and channel-adjacent assertions; provider implementation is separately owned.",
+      "sha256": "107072ab4f55e005888267134a97c4f4dfe6010a85bd0ed62418e85c903f63f6",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 316,
+      "reviewedRanges": [
+        "1-316"
+      ],
+      "status": "partially-reviewed"
+    },
+    {
+      "path": "tests/node-platform.test.ts",
+      "purpose": "Allowed Node platform/architecture values and path-like rejection.",
+      "sha256": "836fdacdfd27823757bae7d4d7e5ed9196392a1bd1392277688c03993b8d9c5d",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 43,
+      "reviewedRanges": [
+        "1-43"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/data-root.test.ts",
+      "purpose": "Desktop migration safety tests for shared copy logic; Web/TUI migration exercised in legacy recovery tests.",
+      "sha256": "d98e36156f0fefd2cb1f90f6e6890a1f0afb0f48d88bcbc7e43c33f37684dbdf",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 327,
+      "reviewedRanges": [
+        "1-327"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "tests/smoke-client.test.ts",
+      "purpose": "Desktop smoke fixture/preload bridge source checks; no Electron is launched by this test.",
+      "sha256": "4901e6c7ef8eaf47a82e610bde18272873a01e90334ab21359efd10c01ea7504",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 181,
+      "reviewedRanges": [
+        "1-181"
+      ],
+      "status": "partially-reviewed"
+    },
+    {
+      "path": "tests/profile.test.ts",
+      "purpose": "TockTutor package and Desktop profile composition context; Web/TUI profile coverage is in dedicated tests.",
+      "sha256": "a1757fdf605ea2c9b32d26e5b882bf1a26a116208817e12fc9058d250d8b8a96",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 174,
+      "reviewedRanges": [
+        "1-174"
+      ],
+      "status": "partially-reviewed"
+    },
+    {
+      "path": "tests/tockcoder-navigation.test.ts",
+      "purpose": "Private Desktop navigation callback source test; read as adjacent client context.",
+      "sha256": "8d5d876dc9a31c6e108f486a4a979cda3bae0717c20741b34e60f6e9b4c308bc",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 27,
+      "reviewedRanges": [
+        "1-27"
+      ],
+      "status": "partially-reviewed"
+    },
+    {
+      "path": "tests/launcher-integration.test.ts",
+      "purpose": "Broad static integration assertions; Web/TUI authority assertions and smoke references reviewed, Desktop main/preload assertions outside this scope.",
+      "sha256": "82fd3056dfeb387717ac10b148923e47c9f1e21f8ed77ce9e66d032ebf0f1f55",
+      "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+      "reviewer": "root/historical_context",
+      "lineCount": 212,
+      "reviewedRanges": [
+        "1-212"
+      ],
+      "status": "partially-reviewed"
+    }
+  ],
+  "historicalClaims": [
+    {
+      "claim": "The Web launcher defaults to loopback and requires an explicit trusted-host list before a non-loopback bind; exposed deployments still need a separate trusted authentication/TLS boundary.",
+      "evidence": [
+        "src/web.ts",
+        "tests/web-profile.test.ts",
+        "AGENTS.md product/security contract"
+      ],
+      "status": "read-only source/test contract; no runtime launch performed"
+    },
+    {
+      "claim": "The TUI launcher uses an isolated TockTeam profile/config home, requires an interactive terminal before runtime launch, and starts the packaged Node plus pinned DSH TUI entry.",
+      "evidence": [
+        "src/tui.ts",
+        "tests/tui.test.ts",
+        "tests/legacy-launcher-recovery.test.ts"
+      ],
+      "status": "read-only source/test contract; tests not executed"
+    },
+    {
+      "claim": "Runtime startup uses a single-flight start gate, readiness parsing, and owned child shutdown; the focused runtime tests use fake child programs.",
+      "evidence": [
+        "src/runtime-start-gate.ts",
+        "src/runtime.ts",
+        "tests/runtime-start-gate.test.ts",
+        "tests/runtime.test.ts"
+      ],
+      "status": "read-only source/test contract; tests not executed"
+    },
+    {
+      "claim": "The Web and TUI bundle layers explicitly compose their surface-specific plugins, and the surface tests assert Desktop-only plugins are omitted from Web/TUI composition.",
+      "evidence": [
+        "tests/surface.test.ts",
+        "tests/web-profile.test.ts",
+        "tests/tui.test.ts"
+      ],
+      "status": "static contract assertion only; no bundle was built"
+    },
+    {
+      "claim": "The TUI adapter and staged settings boundary are exact-anchor transformations tested with temporary fixtures; those tests do not validate a fresh staged DSH runtime.",
+      "evidence": [
+        "scripts/tui-upstream-adapter.mjs",
+        "scripts/settings-boundary.mjs",
+        "tests/tui.test.ts",
+        "tests/settings-boundary.test.ts"
+      ],
+      "status": "source/test reading only; no staging or transformation run"
+    }
+  ],
+  "confirmedFindingCount": 0,
+  "findings": [],
+  "openGaps": [
+    "No focused tests or runtime smoke scripts were executed; this report records code reads and static test assertions only.",
+    "smoke-web.mjs launches the actual DSH Web runtime and exercises HTTP/WebSocket paths; smoke-runtime.mjs launches DSH plus Electron. Both were left unrun under the read-only/no-launch scope.",
+    "No built Web/TUI distribution, generated bundle, browser runtime, or installed package was independently validated in this slice.",
+    "src/main.ts and src/preload.ts remain parent-owned, so this report does not validate end-to-end Desktop bridge/channel/provider wiring; Desktop-only portions of adjacent tests are marked partially-reviewed.",
+    "Upstream DSH runtime and dsh-TUI source are not reviewed here; TUI assertions against the pinned upstream content are test contracts, not independent verification.",
+    "The settings-boundary tests use synthetic controller fixtures and static assembly references; they do not prove the transformation against the current staged controller."
+  ],
+  "verification": {
+    "performed": [
+      "Read all 20 assigned source/script files completely in bounded ranges.",
+      "Read 20 focused or adjacent root test files completely in bounded ranges; five broad Desktop-adjacent tests are marked partially-reviewed by scope.",
+      "Captured line counts and SHA256 hashes for every listed file and confirmed listed paths were clean relative to the recorded source revision."
+    ],
+    "notPerformed": [
+      "No tests, builds, staging, installation, Electron/native launch, or DSH runtime launch.",
+      "No fresh product behavior verification is claimed."
+    ],
+    "suggestedSafeFocusedCommand": "node --test --test-concurrency=1 tests/cli.test.ts tests/legacy-launcher-recovery.test.ts tests/permissions.test.ts tests/runtime-browser-cookies.test.ts tests/runtime-lifecycle.test.ts tests/runtime-paths.test.ts tests/runtime-start-gate.test.ts tests/runtime.test.ts tests/settings-boundary.test.ts tests/surface.test.ts tests/tui.test.ts tests/web-profile.test.ts tests/version.test.ts tests/node-platform.test.ts tests/data-root.test.ts"
+  }
+}

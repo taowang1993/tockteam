@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "c213fd0440a7a100b6653886d434bfca2be0ca1c",
+  "confirmedFindingCount": 0,
+  "findings": [],
+  "files": [
+    {
+      "path": "src/preload.ts",
+      "purpose": "Frozen renderer bridge, typed IPC arguments and events, subscriptions, bounded command queue, no raw Electron exposure",
+      "sha256": "4e0dd1eac345bbf562a9cc28744c925c812b68d90008ab42edfcd26a49816577",
+      "lineCount": 348,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          348
+        ]
+      ],
+      "reviewer": "/root"
+    }
+  ],
+  "partialFiles": [
+    {
+      "path": "src/main.ts",
+      "purpose": "Main process vault capability ownership, dispatch lease cancellation, isolated print/popout windows, preview environment scrubbing, Web Clip hardening and renderer permission/IPC guards",
+      "sha256": "e9299d5d31ff7886c3ae7630687c1ea1f3fa595c954bff3d4b708b3556a8a291",
+      "lineCount": 5225,
+      "status": "partially-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          270
+        ],
+        [
+          608,
+          1590
+        ],
+        [
+          3850,
+          5225
+        ]
+      ],
+      "reviewer": "/root"
+    }
+  ],
+  "scope": "Parent direct Desktop preload and main integration reading; in-progress shared code coverage.",
+  "gaps": [
+    "Main remaining surrounding lifecycle/menu/readiness code has not yet all been read.",
+    "No native launch attempted; focused integration tests and root gate still pending."
+  ],
+  "unverifiedConcerns": [
+    {
+      "path": "src/main.ts:1557",
+      "detail": "TockTutor activation forces nativeTheme to light. Need compare current client theme contracts and actual Desktop appearance before classifying; no confirmed bug."
+    }
+  ],
+  "verification": {
+    "focusedRuntimeTests": {
+      "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/cli.test.ts tests/legacy-launcher-recovery.test.ts tests/permissions.test.ts tests/runtime-browser-cookies.test.ts tests/runtime-lifecycle.test.ts tests/runtime-paths.test.ts tests/runtime-start-gate.test.ts tests/runtime.test.ts tests/settings-boundary.test.ts tests/surface.test.ts tests/tui.test.ts tests/web-profile.test.ts tests/version.test.ts tests/node-platform.test.ts tests/data-root.test.ts",
+      "passed": 91,
+      "failed": 0,
+      "rootPid": 69812,
+      "log": "/tmp/tocktutor-root-surface-runtime-parent-20261020.log",
+      "rootAndGroupStopped": true
+    },
+    "rootNoEmit": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "passed": true,
+      "log": "/tmp/tocktutor-root-current-types-20261020.log"
+    }
+  }
+}

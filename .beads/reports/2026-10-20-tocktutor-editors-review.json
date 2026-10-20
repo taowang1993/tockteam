@@ -1,0 +1,4853 @@
+{
+  "schema_version": 1,
+  "report": "TockTutor Workbench editor, Markdown, Mermaid, embed, and image review",
+  "created_at": "2026-10-20T00:54:27.128Z",
+  "repository": {
+    "head": "b5f53db9330e938473edc548caa236740f64c670",
+    "package_root": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+    "scoped_files": 58,
+    "source_files": 32,
+    "test_files": 26
+  },
+  "review": {
+    "scope": "Non-overlapping Workbench source/test slice. src/route.tsx excluded; route-core files are owned by the parent slice.",
+    "references": [
+      ".agents/references/tocktutor.md (read fully earlier in this task chain)",
+      "project AGENTS.md supplied by user",
+      "review skill references read earlier in this task chain"
+    ],
+    "codegraph": {
+      "used": true,
+      "status_at_query": "stale/pending changes (75 added, 63 modified)",
+      "trust": "Advisory only; current import edges below were independently derived from source import declarations."
+    },
+    "review_method": "Every listed file read in contiguous, numbered chunks; current line counts and SHA-256 recorded after reads. Static/dynamic relative imports and reverse importers were scanned across package src/ and tests/. No source files changed.",
+    "findings": {
+      "confirmed_total": 0,
+      "items": []
+    },
+    "unresolved_concerns": [
+      {
+        "id": "UC-01",
+        "status": "unverified resource-boundary concern; not counted as a finding",
+        "detail": "A temporary controlled-fetch Vitest probe through LivePreviewEditorRuntime observed 101 distinct external image URLs produce 101 Host image requests, while 101 references to the same URL produce one request. Exact-target requests coalesce through pendingImages and InlineImageLoader; distinct requests are globally concurrency-limited to four, but the queue can extend. Existing 100-image coverage applies to speculative InlineImageLoader.sync prefetch. TockTutor reference documents a per-image bounded proxy response but no total per-note external-image count. Direct loading appears to occur for editor image nodes; intended whole-document policy and practical impact remain for parent to decide.",
+        "evidence": [
+          "src/live-preview-editor-runtime.tsx:171-183",
+          "src/inline-images.ts:8-16",
+          "src/inline-images.ts:82-117",
+          "src/live-preview-decorations.ts:321-330",
+          "tests/inline-images.test.tsx:146-155",
+          ".agents/references/tocktutor.md:322"
+        ]
+      },
+      {
+        "id": "UC-02",
+        "status": "scope clarification",
+        "detail": "src/source-task-widgets.ts is in the assigned filename scope, but a current package src/tests import/call search found no importer, invocation, or direct test for buildSourceTaskWidgetExtension. Its active product role is therefore unverified."
+      },
+      {
+        "id": "UC-03",
+        "status": "explicit parent-ledger pending coverage",
+        "detail": "tests/route-editor-readiness.test.tsx and tests/route-editor-tools.test.tsx were explicitly left outside this slice. Additional out-of-slice importers of reviewed modules include tests/block-bookmark.test.tsx, tests/merged-editor.test.tsx, tests/properties-*.test.tsx, tests/route-final-palette.test.tsx, tests/route-gallery-palette.test.tsx, tests/route-linked-panes.test.tsx, tests/route-panel-controls.test.tsx, and src/route.tsx; these require ledger ownership confirmation. tests/live-preview-source.test.tsx also directly imports src/route.tsx as a partial dependency."
+      }
+    ],
+    "verification": {
+      "full_suite_run": false,
+      "reason": "Review-only slice; no source changes. Package test wrapper invokes generation/build, which is outside authorized scope. No package build or generated output was run.",
+      "probe": {
+        "command": "Direct Vitest run with --environment jsdom --maxWorkers=2 using a temporary tests/.review-image-runtime-probe.test.tsx, removed in finally.",
+        "outcome": "1 test passed; measured 101 distinct URLs -> 101 Host image requests and 101 repeated identical URLs -> 1 request. Probe file was removed and is not part of the report inventory."
+      }
+    },
+    "import_edges": {
+      "provenance": "Static/dynamic relative import declarations with line numbers, resolved against current package files.",
+      "scoped_file_edges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "line": 1,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 10,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 11,
+          "specifier": "./live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 12,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 13,
+          "specifier": "./properties.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 14,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 15,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 16,
+          "specifier": "./inline-images.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 17,
+          "specifier": "./mermaid-renderer.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 18,
+          "specifier": "./image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "line": 1,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "line": 1,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "line": 2,
+          "specifier": "./base64.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base64.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-resize.ts",
+          "line": 1,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "line": 1,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "line": 2,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-chrome.ts",
+          "line": 4,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "line": 6,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "line": 7,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "line": 8,
+          "specifier": "./inline-images.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "line": 9,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 18,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 19,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 20,
+          "specifier": "./live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 21,
+          "specifier": "./live-preview-authored-history.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-authored-history.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 22,
+          "specifier": "./milkdown-content.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-content.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 23,
+          "specifier": "./inline-images.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 24,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 25,
+          "specifier": "./mermaid-renderer.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 26,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 27,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 28,
+          "specifier": "./markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 29,
+          "specifier": "./live-preview-slash-menu.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-slash-menu.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 30,
+          "specifier": "./slash-link-dialog.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/slash-link-dialog.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 31,
+          "specifier": "./image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 32,
+          "specifier": "./image-resize.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-resize.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 34,
+          "specifier": "./editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 35,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 36,
+          "specifier": "./markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 37,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 38,
+          "specifier": "./milkdown-editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-editor-commands.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 39,
+          "specifier": "./source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 40,
+          "specifier": "./properties.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 41,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 42,
+          "specifier": "./property-suggestions.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/property-suggestions.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 68,
+          "specifier": "./markdown-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 82,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 95,
+          "specifier": "./live-preview-editor-runtime.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-embed-widgets.ts",
+          "line": 4,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-embed-widgets.ts",
+          "line": 5,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "line": 1,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "line": 2,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "line": 2,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "line": 3,
+          "specifier": "./live-preview.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown.ts",
+          "line": 1,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-asset.ts",
+          "line": 3,
+          "specifier": "./mermaid-contract.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-browser.ts",
+          "line": 1,
+          "specifier": "./mermaid-contract.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "line": 1,
+          "specifier": "./mermaid-browser.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-browser.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "line": 2,
+          "specifier": "./mermaid-contract.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-content.ts",
+          "line": 7,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "line": 5,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "line": 6,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "line": 7,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "line": 8,
+          "specifier": "./base64.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base64.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 19,
+          "specifier": "./editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 33,
+          "specifier": "./source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 34,
+          "specifier": "./source-embed-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 35,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 36,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 37,
+          "specifier": "./fonts/FiraCode-VF.woff2",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/fonts/FiraCode-VF.woff2",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 38,
+          "specifier": "./live-preview-decorations.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 12,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 30,
+          "specifier": "./markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 47,
+          "specifier": "./editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 49,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 93,
+          "specifier": "./source-editor-runtime.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+          "line": 8,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+          "line": 9,
+          "specifier": "./image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+          "line": 10,
+          "specifier": "./editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 11,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 12,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 13,
+          "specifier": "../src/editor-surface.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 14,
+          "specifier": "../src/editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 15,
+          "specifier": "../src/editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-commands.test.ts",
+          "line": 11,
+          "specifier": "../dist/editor-commands.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-commands.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-search.test.tsx",
+          "line": 8,
+          "specifier": "../src/editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-tools.test.tsx",
+          "line": 6,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-writing-preferences.test.tsx",
+          "line": 5,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-writing-preferences.test.tsx",
+          "line": 8,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/embed-inventory.test.ts",
+          "line": 8,
+          "specifier": "../dist/host-read.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/embed-inventory.test.ts",
+          "line": 9,
+          "specifier": "../dist/route.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/embed-inventory.test.ts",
+          "line": 10,
+          "specifier": "../dist/rich-markdown.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/rich-markdown.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/embed-inventory.test.ts",
+          "line": 11,
+          "specifier": "../dist/types.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/types.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/embeds-resolver.test.ts",
+          "line": 3,
+          "specifier": "../dist/embeds.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/embeds.test.ts",
+          "line": 8,
+          "specifier": "../dist/embeds.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/external-embed-hostnames.test.ts",
+          "line": 6,
+          "specifier": "../src/external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/external-embed-hostnames.test.ts",
+          "line": 9,
+          "specifier": "../src/rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/external-embeds.test.ts",
+          "line": 3,
+          "specifier": "../dist/external-embeds.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/external-embeds.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx",
+          "line": 4,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx",
+          "line": 5,
+          "specifier": "../src/rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx",
+          "line": 6,
+          "specifier": "../src/embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-viewer.test.tsx",
+          "line": 3,
+          "specifier": "../src/editor-surface.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-viewer.test.tsx",
+          "line": 4,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-viewer.test.tsx",
+          "line": 5,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-viewer.test.tsx",
+          "line": 6,
+          "specifier": "../src/image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/inline-images.test.tsx",
+          "line": 3,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/inline-images.test.tsx",
+          "line": 4,
+          "specifier": "../src/inline-images.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/inline-images.test.tsx",
+          "line": 5,
+          "specifier": "../src/live-preview-decorations.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-note-cleanup.test.tsx",
+          "line": 7,
+          "specifier": "../src/source-editor-runtime.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-note-cleanup.test.tsx",
+          "line": 9,
+          "specifier": "../src/live-preview-editor-runtime.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-note-cleanup.test.tsx",
+          "line": 10,
+          "specifier": "../src/properties.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-note-cleanup.test.tsx",
+          "line": 11,
+          "specifier": "../src/markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-slash-menu.test.tsx",
+          "line": 5,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-slash-menu.test.tsx",
+          "line": 6,
+          "specifier": "../src/markdown-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-source.test.tsx",
+          "line": 5,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview.test.ts",
+          "line": 6,
+          "specifier": "../dist/live-preview.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown-links.test.ts",
+          "line": 3,
+          "specifier": "../src/markdown-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown-links.test.ts",
+          "line": 4,
+          "specifier": "../src/rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown-palette.test.ts",
+          "line": 3,
+          "specifier": "../src/markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown.test.ts",
+          "line": 11,
+          "specifier": "../src/markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-asset.test.ts",
+          "line": 3,
+          "specifier": "../dist/mermaid-asset.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-asset.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-browser.test.tsx",
+          "line": 2,
+          "specifier": "../src/mermaid-browser.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-browser.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-renderer.test.tsx",
+          "line": 2,
+          "specifier": "../src/mermaid-renderer.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/milkdown-crepe.test.tsx",
+          "line": 3,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/rich-markdown.test.ts",
+          "line": 7,
+          "specifier": "../dist/rich-markdown.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/rich-markdown.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/rich-markdown.test.ts",
+          "line": 128,
+          "specifier": "../dist/embeds.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.js",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/source-appearance.test.tsx",
+          "line": 5,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        }
+      ],
+      "incoming_to_scoped_sources": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachment-preview.tsx",
+          "line": 4,
+          "specifier": "./image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 120,
+          "specifier": "./live-preview.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 121,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 122,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 131,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 132,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 10,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 11,
+          "specifier": "./live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 12,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 15,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 16,
+          "specifier": "./inline-images.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 17,
+          "specifier": "./mermaid-renderer.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 18,
+          "specifier": "./image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "line": 1,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-resize.ts",
+          "line": 1,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 4,
+          "specifier": "./mermaid-asset.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-asset.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 50,
+          "specifier": "./markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 51,
+          "specifier": "./live-preview.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 52,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 53,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 62,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 63,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "line": 1,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "line": 2,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx",
+          "line": 5,
+          "specifier": "./live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-chrome.ts",
+          "line": 4,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "line": 6,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "line": 7,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "line": 8,
+          "specifier": "./inline-images.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "line": 9,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 18,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 19,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 20,
+          "specifier": "./live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 21,
+          "specifier": "./live-preview-authored-history.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-authored-history.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 22,
+          "specifier": "./milkdown-content.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-content.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 23,
+          "specifier": "./inline-images.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 24,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 25,
+          "specifier": "./mermaid-renderer.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 26,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 27,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 28,
+          "specifier": "./markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 29,
+          "specifier": "./live-preview-slash-menu.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-slash-menu.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 31,
+          "specifier": "./image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 32,
+          "specifier": "./image-resize.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-resize.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 34,
+          "specifier": "./editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 35,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 36,
+          "specifier": "./markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 37,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 38,
+          "specifier": "./milkdown-editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-editor-commands.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 39,
+          "specifier": "./source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 68,
+          "specifier": "./markdown-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 82,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 95,
+          "specifier": "./live-preview-editor-runtime.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-embed-widgets.ts",
+          "line": 4,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-embed-widgets.ts",
+          "line": 5,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "line": 2,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "line": 3,
+          "specifier": "./live-preview.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-asset.ts",
+          "line": 3,
+          "specifier": "./mermaid-contract.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-browser.ts",
+          "line": 1,
+          "specifier": "./mermaid-contract.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "line": 1,
+          "specifier": "./mermaid-browser.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-browser.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "line": 2,
+          "specifier": "./mermaid-contract.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-content.ts",
+          "line": 7,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-outline.tsx",
+          "line": 4,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-outline.tsx",
+          "line": 5,
+          "specifier": "./live-preview.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/remote-attachments.ts",
+          "line": 5,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/remote-attachments.ts",
+          "line": 6,
+          "specifier": "./live-preview.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "line": 5,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "line": 7,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 102,
+          "specifier": "./editor-surface.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 103,
+          "specifier": "./live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 104,
+          "specifier": "./markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 105,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 106,
+          "specifier": "./source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 126,
+          "specifier": "./live-preview.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 127,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 138,
+          "specifier": "./markdown-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 139,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 155,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 161,
+          "specifier": "./markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/slash-link-dialog.tsx",
+          "line": 7,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/slash-link-dialog.tsx",
+          "line": 11,
+          "specifier": "./markdown-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 19,
+          "specifier": "./editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 33,
+          "specifier": "./source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 34,
+          "specifier": "./source-embed-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 35,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 36,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "line": 38,
+          "specifier": "./live-preview-decorations.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 12,
+          "specifier": "./editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 30,
+          "specifier": "./markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 47,
+          "specifier": "./editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 49,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "line": 93,
+          "specifier": "./source-editor-runtime.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+          "line": 8,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+          "line": 9,
+          "specifier": "./image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+          "line": 10,
+          "specifier": "./editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 14,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/block-bookmark.test.tsx",
+          "line": 2,
+          "specifier": "../src/markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 11,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 12,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 13,
+          "specifier": "../src/editor-surface.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 14,
+          "specifier": "../src/editor-widgets.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "line": 15,
+          "specifier": "../src/editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-search.test.tsx",
+          "line": 8,
+          "specifier": "../src/editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-tools.test.tsx",
+          "line": 6,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-writing-preferences.test.tsx",
+          "line": 5,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-writing-preferences.test.tsx",
+          "line": 8,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/external-embed-hostnames.test.ts",
+          "line": 6,
+          "specifier": "../src/external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/external-embed-hostnames.test.ts",
+          "line": 9,
+          "specifier": "../src/rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx",
+          "line": 4,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx",
+          "line": 5,
+          "specifier": "../src/rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx",
+          "line": 6,
+          "specifier": "../src/embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-viewer.test.tsx",
+          "line": 3,
+          "specifier": "../src/editor-surface.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-viewer.test.tsx",
+          "line": 4,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-viewer.test.tsx",
+          "line": 5,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-viewer.test.tsx",
+          "line": 6,
+          "specifier": "../src/image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/inline-images.test.tsx",
+          "line": 3,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/inline-images.test.tsx",
+          "line": 4,
+          "specifier": "../src/inline-images.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/inline-images.test.tsx",
+          "line": 5,
+          "specifier": "../src/live-preview-decorations.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-note-cleanup.test.tsx",
+          "line": 7,
+          "specifier": "../src/source-editor-runtime.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-note-cleanup.test.tsx",
+          "line": 9,
+          "specifier": "../src/live-preview-editor-runtime.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-note-cleanup.test.tsx",
+          "line": 11,
+          "specifier": "../src/markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-slash-menu.test.tsx",
+          "line": 5,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-slash-menu.test.tsx",
+          "line": 6,
+          "specifier": "../src/markdown-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown-links.test.ts",
+          "line": 3,
+          "specifier": "../src/markdown-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown-links.test.ts",
+          "line": 4,
+          "specifier": "../src/rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown-palette.test.ts",
+          "line": 3,
+          "specifier": "../src/markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown.test.ts",
+          "line": 11,
+          "specifier": "../src/markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/merged-editor.test.tsx",
+          "line": 5,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-browser.test.tsx",
+          "line": 2,
+          "specifier": "../src/mermaid-browser.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-browser.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-renderer.test.tsx",
+          "line": 2,
+          "specifier": "../src/mermaid-renderer.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/milkdown-crepe.test.tsx",
+          "line": 3,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": true
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-sidebar.test.tsx",
+          "line": 5,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-suggestions.test.tsx",
+          "line": 3,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-ui.test.tsx",
+          "line": 3,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/property-type-ui.test.tsx",
+          "line": 3,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-editor-readiness.test.tsx",
+          "line": 9,
+          "specifier": "../src/editor-surface.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-final-palette.test.tsx",
+          "line": 5,
+          "specifier": "../src/markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-gallery-palette.test.tsx",
+          "line": 5,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-gallery-palette.test.tsx",
+          "line": 6,
+          "specifier": "../src/markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+          "line": 7,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+          "line": 268,
+          "specifier": "../src/live-preview-editor-runtime.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+          "line": 9,
+          "specifier": "../src/editor-surface.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+          "line": 12,
+          "specifier": "../src/editor-search.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "importer_in_slice": false
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/source-appearance.test.tsx",
+          "line": 5,
+          "specifier": "../src/source-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "importer_in_slice": true
+        }
+      ]
+    },
+    "scope_gaps": [
+      "No product source/test edits were made.",
+      "No build, generated output mutation, package test wrapper, browser, or native verification was run.",
+      "CodeGraph was stale; textual import provenance reflects current filesystem state.",
+      "No unread ranges in the 58 approved files."
+    ]
+  },
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+      "role": "source",
+      "purpose": "Pure Markdown editing commands, table actions, slash mappings, safe link-drop text, and preview-target lookup.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "ff7cf0570f6638c87ad079e8219e052a186bcac257f9a42bccf25a2489ef581f",
+      "line_count": 292,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            292
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "./session.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+      "role": "source",
+      "purpose": "Bounded note-local search matching, navigation, and replacement indexes.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "d6bc890a2fecff9753eae7bd3b146166118935f4ab8a9348161a0e2055b6af2d",
+      "line_count": 71,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            71
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+      "role": "source",
+      "purpose": "Reading and Slides renderers with task, link, property, image, and sanitized Markdown UI.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "53e4e0cd543a79f27e81f5653174b4e063b5736c3351291303934fd98eb02a7f",
+      "line_count": 406,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            406
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 9,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 10,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "./live-preview-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 12,
+          "specifier": "./editor-search.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 13,
+          "specifier": "./properties.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 14,
+          "specifier": "./types.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 15,
+          "specifier": "./rich-markdown.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 16,
+          "specifier": "./inline-images.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 17,
+          "specifier": "./mermaid-renderer.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 18,
+          "specifier": "./image-viewer.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+      "role": "source",
+      "purpose": "Projects authored embed/static syntax into selection-aware editor widget ranges.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "035ecd2194c4b6266c6af9fecabab4f315693dba74407ba31728b19ebd751293",
+      "line_count": 121,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            121
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+      "role": "source",
+      "purpose": "Parses local embed targets and resolves nested note/media/Canvas/Base content with path, ambiguity, cycle, and byte limits.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "7817b417e0df3bc5d4bdf09d2bae20e6f678ab888bc98f1cddd15716665c07b5",
+      "line_count": 487,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            487
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "./session.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "./base64.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base64.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+      "role": "source",
+      "purpose": "Normalizes and classifies public external links, image, YouTube, and Twitter targets.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "a7d10875f41bc9ed02179082e62f13a5724e8237b72538cc6a0a1e735770455b",
+      "line_count": 86,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            86
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-resize.ts",
+      "role": "source",
+      "purpose": "Parses and updates bounded authored image-width syntax.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "3b4c9e94b2134e47704cac128b73ee5c6f3f0439802ded2eb65e6ab3f72bb7b2",
+      "line_count": 105,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            105
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "./rich-markdown.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+      "role": "source",
+      "purpose": "Validates raster data URLs and renders the accessible zoom/pan image viewer and actions.",
+      "inclusion_reason": "Explicitly added by parent because the in-scope image-viewer test exercises it.",
+      "sha256": "5a92b70fbf5f952fb338b90900bee634a53e31144ae2d77e4298732f28dda916",
+      "line_count": 181,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            181
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "react-dom/client",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "@tockteam/ui/button",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@tockteam/ui/dialog",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "lucide-react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+      "role": "source",
+      "purpose": "Fetches public image bytes through the Host proxy, validates/decode-limits them, and owns bounded concurrency/cache/prefetch lifecycles.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "b1e3f1d03ee726365b0f46b0419dedfa8d64a3adf966a5b3bf04db857248787a",
+      "line_count": 152,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            152
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "./external-embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-authored-history.ts",
+      "role": "source",
+      "purpose": "Tracks authored Markdown source and line-ending metadata through editor history.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "c07ae066b3af69ae8261c3ecafef3e915384ac867d737636e21528ba7346e49b",
+      "line_count": 76,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            76
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "@milkdown/prose/model",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@milkdown/prose/history",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@milkdown/prose/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "@milkdown/prose/transform",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-chrome.ts",
+      "role": "source",
+      "purpose": "Owns Live Preview chrome and editor-side interaction decorations.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "5de58385d911c3c356b88b6b0c32321ebec707f21ac38b2c23564d939320dc25",
+      "line_count": 317,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            317
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "@milkdown/prose/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@milkdown/prose/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "./external-embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+      "role": "source",
+      "purpose": "Builds CodeMirror Live Preview projections, task/link handlers, and whole-note image prefetch.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "735e06543cd0316c16e3bf301f9fd2adec2de893b7be7f2c2ec9c18a9d1b5e3b",
+      "line_count": 340,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            340
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "@codemirror/lang-markdown",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/language",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@codemirror/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "@codemirror/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "./rich-markdown.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "./inline-images.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 9,
+          "specifier": "./external-embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+      "role": "source",
+      "purpose": "Owns the Milkdown/Crepe editor lifecycle, source mapping, command/search/history, embedded content, image handling, and Mermaid coordination.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "9d0dd82a5ab51fb810e71cc40a4a8cd1a99cb6bfec8ff001271779b6fcb029c9",
+      "line_count": 750,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            750
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "@milkdown/crepe",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/lang-javascript",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@codemirror/language",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "@codemirror/language-data",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "@lezer/highlight",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "@milkdown/core",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "@milkdown/preset-commonmark",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 9,
+          "specifier": "@milkdown/prose/inputrules",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 10,
+          "specifier": "@milkdown/prose/commands",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "@milkdown/preset-gfm",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 12,
+          "specifier": "@milkdown/prose/history",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 13,
+          "specifier": "@milkdown/prose/model",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 14,
+          "specifier": "@milkdown/prose/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 15,
+          "specifier": "@milkdown/prose/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 16,
+          "specifier": "@milkdown/utils",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 17,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 18,
+          "specifier": "./editor-commands.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 19,
+          "specifier": "./editor-search.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 20,
+          "specifier": "./live-preview-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 21,
+          "specifier": "./live-preview-authored-history.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-authored-history.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 22,
+          "specifier": "./milkdown-content.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-content.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 23,
+          "specifier": "./inline-images.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 24,
+          "specifier": "./rich-markdown.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 25,
+          "specifier": "./mermaid-renderer.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 26,
+          "specifier": "./external-embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 27,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 28,
+          "specifier": "./markdown-palette.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 29,
+          "specifier": "./live-preview-slash-menu.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-slash-menu.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 30,
+          "specifier": "./slash-link-dialog.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/slash-link-dialog.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 31,
+          "specifier": "./image-viewer.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 32,
+          "specifier": "./image-resize.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-resize.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+      "role": "source",
+      "purpose": "React Live Preview surface and lazy runtime boundary, including title/property controls.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "b8e3371f252c6b8cfac4a63c2c5cef8bf2783e14cb955120b4c917a097753098",
+      "line_count": 616,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            616
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@tockteam/ui",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 10,
+          "specifier": "@tockteam/ui/alert-dialog",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "@tockteam/ui/button",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 12,
+          "specifier": "@tockteam/ui/checkbox",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 21,
+          "specifier": "@tockteam/ui/dropdown-menu",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 22,
+          "specifier": "@tockteam/ui/input",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 23,
+          "specifier": "lucide-react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 33,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 34,
+          "specifier": "./editor-widgets.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 35,
+          "specifier": "./editor-commands.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 36,
+          "specifier": "./markdown-palette.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 37,
+          "specifier": "./editor-search.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 38,
+          "specifier": "./milkdown-editor-commands.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-editor-commands.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 39,
+          "specifier": "./source-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 40,
+          "specifier": "./properties.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 41,
+          "specifier": "./types.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 42,
+          "specifier": "./property-suggestions.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/property-suggestions.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 68,
+          "specifier": "./markdown-links.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 82,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 95,
+          "specifier": "./live-preview-editor-runtime.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-embed-widgets.ts",
+      "role": "source",
+      "purpose": "Projects Host-resolved local embed content into Live Preview widgets.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "79ec096a1804c4e9602c85baf57a63a6ff0a56114c5e90ace9498d069f739587",
+      "line_count": 176,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            176
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "@milkdown/prose/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@milkdown/prose/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "./rich-markdown.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-slash-menu.tsx",
+      "role": "source",
+      "purpose": "Accessible slash command menu and link/upload creation dialogs with stale-operation handling.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "7159d9aa6e50fd68f511d0a80f8140abb21092372a6fa9c05a92c4d28195762c",
+      "line_count": 245,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            245
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "@milkdown/plugin-slash",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@floating-ui/dom",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@milkdown/prose/history",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "@milkdown/prose/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "@milkdown/prose/transform",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "@milkdown/preset-gfm",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "@milkdown/utils",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 9,
+          "specifier": "@tockteam/ui/command",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 10,
+          "specifier": "lucide-react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "react-dom",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 12,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts",
+      "role": "source",
+      "purpose": "Projects bounded Markdown constructs and replaces projected lines while preserving source.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "4147512150bfbed2ef557523fce152999eae2cb85363113351315bb3c8766a59",
+      "line_count": 187,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            187
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+      "role": "source",
+      "purpose": "Encodes and resolves safe vault-relative Markdown links and uncertain-write errors.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "c0d28577b88758329ef7e9b4e6aa14bca9f7f13ee7b088644cde77dc92511710",
+      "line_count": 50,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            50
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "./session.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "./types.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+      "role": "source",
+      "purpose": "Maps editor positions to Markdown blocks/headings and builds safe embed/block-id text.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "0e469a44c97356a9db7d4969ef47a80126c5a1813d4d78e2459e2318c3892ef9",
+      "line_count": 148,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            148
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@codemirror/lang-markdown",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "./live-preview.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown.ts",
+      "role": "source",
+      "purpose": "Reading projections, task toggles, shortcut/mode/status helpers, and reduced-motion decisions.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "2c38ca016b8d463e1933d4ff956dcfc5f22aee9eba9ae539c31c767e9d40f883",
+      "line_count": 292,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            292
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "./session.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-asset.ts",
+      "role": "source",
+      "purpose": "Serves the fixed package-owned Mermaid iframe script endpoint.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "a4ac89f851c9ec4da8c85e452f3c74473eb583c40b144e11c1b1dc2a1883b27c",
+      "line_count": 25,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            25
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:fs/promises",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:http",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "./mermaid-contract.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-browser.ts",
+      "role": "source",
+      "purpose": "Builds the opaque-origin Mermaid frame document and reduces renderer output to passive SVG.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "36a831016b0719c3efb637ee8c0cfc3a9c5da6f4b77a913e76d8a249c43bc529",
+      "line_count": 99,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            99
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "./mermaid-contract.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+      "role": "source",
+      "purpose": "Shared Mermaid frame message channel contract.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "c1983d725e68043d0925151b9684635411265cf09524c0e9ba3d5873bf724d95",
+      "line_count": 3,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            3
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+      "role": "source",
+      "purpose": "Owns Mermaid sandbox iframe lifecycle, response validation, and passive image projection.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "144ccf5a2586e48214704df292afe7ad1751fccb62325290f31d76003774e3a9",
+      "line_count": 97,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            97
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "./mermaid-browser.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-browser.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "./mermaid-contract.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-contract.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-content.ts",
+      "role": "source",
+      "purpose": "Milkdown parser/serializer extensions for TockTutor-authored Markdown constructs.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "ae9962f0bf4e9faf4bfa99170b57c655e5caa09819bf719c1eb0404f3c534d5c",
+      "line_count": 99,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            99
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "@milkdown/core",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@milkdown/utils",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@milkdown/preset-commonmark",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "@milkdown/components/image-block",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "@milkdown/preset-gfm",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "./external-embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-editor-commands.ts",
+      "role": "source",
+      "purpose": "Editor commands adapted to Milkdown/ProseMirror state and selections.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "aebc70a86e57c52d1afa77d388de87e4ed6538a3a2444303fdab715bf0520b60",
+      "line_count": 140,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            140
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 13,
+          "specifier": "@milkdown/prose/tables",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 14,
+          "specifier": "@milkdown/prose/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 15,
+          "specifier": "@milkdown/prose/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/milkdown-node-next.d.ts",
+      "role": "source",
+      "purpose": "Ambient NodeNext declarations for Milkdown extensionless package declarations.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "c7a51a9d6554c11372f5a23be5c5d53bf7bdd1954f2d2e5fefa5dcee04b7821d",
+      "line_count": 36,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            36
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+      "role": "source",
+      "purpose": "Bounded Markdown parse, HTML sanitization/rendering, embed projection, slides, and export document generation.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "3a7d632c2d822ea04fb44ee1d2b73ea41a18ca0dcf11f9059b6bce7b56c18a7f",
+      "line_count": 758,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            758
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 5,
+          "specifier": "./external-embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "./session.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "./base64.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base64.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+      "role": "source",
+      "purpose": "Owns CodeMirror Source editor state, history, selection, search, keyboard commands, and embed extensions.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "81fd1c5a559594b67ecf4d35d406ca02fa92de6bde0e525d92ff61ac08c385b4",
+      "line_count": 683,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            683
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "codemirror",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/commands",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@codemirror/lang-markdown",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "@codemirror/lang-yaml",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "@lezer/highlight",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "@codemirror/language",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "@codemirror/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 18,
+          "specifier": "@codemirror/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 19,
+          "specifier": "./editor-widgets.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 25,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 33,
+          "specifier": "./source-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 34,
+          "specifier": "./source-embed-widgets.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 35,
+          "specifier": "./editor-commands.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 36,
+          "specifier": "./editor-search.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 37,
+          "specifier": "./fonts/FiraCode-VF.woff2",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/fonts/FiraCode-VF.woff2",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 38,
+          "specifier": "./live-preview-decorations.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+      "role": "source",
+      "purpose": "Source editor React wrapper, title edit control, and lazy runtime loading.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "978edbf8056366bbdf5b4712f0edd4be7eab7c2451ff0a6d1b8552d9216d668d",
+      "line_count": 226,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            226
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 10,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "@tockteam/ui/input",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 12,
+          "specifier": "./editor-search.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 30,
+          "specifier": "./markdown-palette.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 47,
+          "specifier": "./editor-widgets.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 49,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 93,
+          "specifier": "./source-editor-runtime.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
+      "role": "source",
+      "purpose": "Renders resolved Source embed/static widgets and restores their authored ranges on activation.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "9a5d4eecf92de3497a14a73498f6428bf012283ed44949fe5e1e04496272d4d9",
+      "line_count": 185,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            185
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "@codemirror/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "@codemirror/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "./embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 9,
+          "specifier": "./image-viewer.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 10,
+          "specifier": "./editor-widgets.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-task-widgets.ts",
+      "role": "source",
+      "purpose": "Defines Source task checkbox projection and edit handlers; repository source/test search found no importer or call site.",
+      "inclusion_reason": "Matches the parent-approved Workbench editor/embed filename scope.",
+      "sha256": "e10f6b852eefcdb3d34fc422d5ce992a93254d1773dabe6d7c124362063fc71f",
+      "line_count": 95,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            95
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 2,
+          "specifier": "@codemirror/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+      "role": "test",
+      "purpose": "Cross-surface Source/Live Preview/Reading/Slides integration, editor state, history, and content fidelity.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "10c329384d145b5427dafee8520c765a8ec314449e99c53591d0c7a9b5f34204",
+      "line_count": 1182,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            1182
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "@codemirror/commands",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@milkdown/prose/history",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "../src/source-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 12,
+          "specifier": "../src/live-preview-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 13,
+          "specifier": "../src/editor-surface.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 14,
+          "specifier": "../src/editor-widgets.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 15,
+          "specifier": "../src/editor-search.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-commands.test.ts",
+      "role": "test",
+      "purpose": "Built output behavior for formatting, table commands, slash mappings, safe link drops, and preview targets.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "514c97340cbc1aec3d6ae5a24f7afb9a073ee655fe38b78e33134ccc1abf2336",
+      "line_count": 62,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            62
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "../dist/editor-commands.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-commands.js",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-search.test.tsx",
+      "role": "test",
+      "purpose": "Search bounds, Unicode offsets, match caps, and index wrap behavior.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "ef61a1449e869e51a9146a50097d7fefe950e0f97d3f487061f58dda0c962048",
+      "line_count": 39,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            39
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "../src/editor-search.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-tools.test.tsx",
+      "role": "test",
+      "purpose": "Source line-number reconfiguration and multi-cursor transaction behavior.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "d65666503b20e3df18a8ecf91bb355974cedff1ef5124d2e205aae7fe677c1ae",
+      "line_count": 97,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            97
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "@codemirror/commands",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@codemirror/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "../src/source-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-writing-preferences.test.tsx",
+      "role": "test",
+      "purpose": "Spellcheck changes preserve Source and Live Preview editor identity, selection, and history.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "b4edbc26449a0a8fcf5f6a38e7a79d3ba6f6f5d608bb801f5f796a4d48ff048e",
+      "line_count": 49,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            49
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "@codemirror/commands",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@milkdown/prose/history",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@milkdown/prose/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "../src/live-preview-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "@codemirror/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "../src/source-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/embed-inventory.test.ts",
+      "role": "test",
+      "purpose": "Incomplete/complete inventory ambiguity, refreshed inventory, and stale embed-read race behavior.",
+      "inclusion_reason": "Explicitly included by parent for embed inventory and hostname boundary coverage.",
+      "sha256": "75f2e7046feced47ad63b3c3e2fe571e56dff54275b355cb7f57f8573252cb6d",
+      "line_count": 156,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            156
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:fs/promises",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "node:os",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "node:path",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "@deepseek-ai/cordis",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "tockbot-note-runtime",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "../dist/host-read.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 9,
+          "specifier": "../dist/route.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 10,
+          "specifier": "../dist/rich-markdown.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/rich-markdown.js",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "../dist/types.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/types.js",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/embeds-resolver.test.ts",
+      "role": "test",
+      "purpose": "Nested graph, cycle, depth/byte budgets, stale/cancelled results, and malformed media handling.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "39b6718690077827d2c4b89fa6bfc463c8c08818a06b6aa95165d56d45bccfe8",
+      "line_count": 134,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            134
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "../dist/embeds.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.js",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/embeds.test.ts",
+      "role": "test",
+      "purpose": "Local embed parsing, path resolution, media payload validation, aliases, fragments, and target limits.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "eb2e559faca127739a5f633bdea90378a5bdf9aa4a533878f9f65bdf40888db4",
+      "line_count": 102,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            102
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "../dist/embeds.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.js",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/external-embed-hostnames.test.ts",
+      "role": "test",
+      "purpose": "Public fc/fd DNS names versus private IP/local DNS/credential targets through classifier and renderer.",
+      "inclusion_reason": "Explicitly included by parent for embed inventory and hostname boundary coverage.",
+      "sha256": "9b7363e15abbd417e519b89ee458f47f2f04f73eed4b0a358448215025677a71",
+      "line_count": 60,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            60
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "../src/external-embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 9,
+          "specifier": "../src/rich-markdown.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/external-embeds.test.ts",
+      "role": "test",
+      "purpose": "Public external embed classification and rejection of unsafe/private URLs.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "6977ca07cf9cddfc2ca47d0d9fa6daf22cab28ef1c7e5a2d74f5673551e35b6a",
+      "line_count": 29,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            29
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "../dist/external-embeds.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/external-embeds.js",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx",
+      "role": "test",
+      "purpose": "Explicit image resize preserves source intent, neighbors, cancellation, and undo history.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "c293a8c15fcfea1ddd7ff804d9b24986bfaa71093702eecd4adb9318bf785580",
+      "line_count": 124,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            124
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "@milkdown/prose/history",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "../src/live-preview-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "../src/rich-markdown.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "../src/embeds.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-viewer.test.tsx",
+      "role": "test",
+      "purpose": "Image viewer accessibility, zoom/pan, focus restore, local/proxied actions, and unsafe image rejection.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "5eb5729108dbda8c52f661dbf6ed93158fd2a6d61672dcd6ca11278991af515f",
+      "line_count": 190,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            190
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "../src/editor-surface.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "../src/live-preview-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "../src/source-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "../src/image-viewer.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/inline-images.test.tsx",
+      "role": "test",
+      "purpose": "Host-proxy image loading, decoding, cancellation, concurrency/cache, and 100-image speculative prefetch cap.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "27e091dd3c3443744ac54275e55fb47e7bff032842d51230ac7930b52056da4a",
+      "line_count": 172,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            172
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "../src/live-preview-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "../src/inline-images.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/inline-images.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "../src/live-preview-decorations.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-decorations.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-note-cleanup.test.tsx",
+      "role": "test",
+      "purpose": "Captured editor replacement guards, native history, source mapping, and stale/unmount cleanup.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "c8483bdce549f959bc8dfcc4156a304cb2bdf619fe233075318ec26298f2557d",
+      "line_count": 149,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            149
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@milkdown/prose/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@milkdown/prose/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "@codemirror/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "@codemirror/commands",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "../src/source-editor-runtime.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 8,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 9,
+          "specifier": "../src/live-preview-editor-runtime.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 10,
+          "specifier": "../src/properties.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "../src/markdown-palette.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-slash-menu.test.tsx",
+      "role": "test",
+      "purpose": "Slash commands, link/upload dialogs, stale writes, cancellation, selection, and document-preserving undo.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "fce1ecb30084e084f69e03343f00b0d4d26d066b01078d4c55101ad9458d96fe",
+      "line_count": 367,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            367
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "@milkdown/prose/history",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@milkdown/prose/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "../src/live-preview-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "../src/markdown-links.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-source.test.tsx",
+      "role": "test",
+      "purpose": "Route Source mode edit/command/property/date undo behavior; route.tsx is a partial dependency outside this slice.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "864ea61ea29ceec7b52ee3596cd39c44782dc8445d41378c158e7f652aeb0b9f",
+      "line_count": 50,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            50
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "@codemirror/commands",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@codemirror/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "../src/route.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview.test.ts",
+      "role": "test",
+      "purpose": "Built output projection and source-preserving line replacement.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "1006b1a7d1837407544d541fe991575dca0b697ac432fbc5fb113a0a1737a851",
+      "line_count": 57,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            57
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 6,
+          "specifier": "../dist/live-preview.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview.js",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown-links.test.ts",
+      "role": "test",
+      "purpose": "Vault-relative link encoding/resolution and safe external-link rendering.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "5a794e771785441905cd30c0d7c10fd600e1c704a2ac9633375f694d50f223e8",
+      "line_count": 25,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            25
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "../src/markdown-links.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "../src/rich-markdown.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown-palette.test.ts",
+      "role": "test",
+      "purpose": "Heading/block cursor mapping, frontmatter offsets, and safe embed token generation.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "4d3f2f90962e0da4cd6d739e05c90b2aacb01fca1127d9406f0b4889b8bce8a0",
+      "line_count": 51,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            51
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "../src/markdown-palette.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown.test.ts",
+      "role": "test",
+      "purpose": "Reading projection/task toggles, mode/shortcut utilities, and browser-safe module boundary.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "868a4502c6c0c758bb35ca9fa2008d10d6fc04bb759394cc9c8b25b3d768e956",
+      "line_count": 45,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            45
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:fs/promises",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 11,
+          "specifier": "../src/markdown.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-asset.test.ts",
+      "role": "test",
+      "purpose": "Built output fixed Mermaid script endpoint and HTTP method/header behavior.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "60d01d40fa86a7cc08a2aec16566ac3bcbce13d4253f1e3a148a3b4afa838257",
+      "line_count": 33,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            33
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "../dist/mermaid-asset.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-asset.js",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-browser.test.tsx",
+      "role": "test",
+      "purpose": "Mermaid passive SVG allowlist, hostile markup rejection, and sandbox CSP content.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "ee2a6a7ea55a6afd01d092258c640aded66370dad73866c9ee6592d29e1035c0",
+      "line_count": 55,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            55
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "../src/mermaid-browser.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-browser.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-renderer.test.tsx",
+      "role": "test",
+      "purpose": "Mermaid iframe lifecycle, opaque-origin response validation, theme refresh, and teardown.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "76044bef0f76698365e31a8f955202bcf7717b2fd54925fb396d2b9e9a2f1f2a",
+      "line_count": 97,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            97
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "../src/mermaid-renderer.ts",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/milkdown-crepe.test.tsx",
+      "role": "test",
+      "purpose": "Live Preview Crepe integration for editing, serialization, embed boundaries, commands, images, tables, tasks, and Mermaid.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "fd31c49ebaca9c2a87c5a3b3bb85230b3a4911d2b6130abeca1956761231faa4",
+      "line_count": 147,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            147
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "../src/live-preview-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@milkdown/prose/history",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "@milkdown/prose/state",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/rich-markdown.test.ts",
+      "role": "test",
+      "purpose": "Built output sanitizer, Markdown features, local/external embed boundaries, slides, and export behavior.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "42b90c5060ea725f1e796949ea9b134a667a0120212e3f95eb444f5d55792515",
+      "line_count": 270,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            270
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 7,
+          "specifier": "../dist/rich-markdown.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/rich-markdown.js",
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 128,
+          "specifier": "../dist/embeds.js",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.js",
+          "kind": "static-or-reexport"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/source-appearance.test.tsx",
+      "role": "test",
+      "purpose": "CodeMirror syntax highlighting and frontmatter/code/comment appearance boundaries.",
+      "inclusion_reason": "Directly corresponds to or integrates the parent-approved editor/embed modules.",
+      "sha256": "6f87b468e399c5c509c2304d8b1f33b9ce1d41c0608644018bb2dba92642c832",
+      "line_count": 77,
+      "read_coverage": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            77
+          ]
+        ],
+        "unread_ranges": []
+      },
+      "imports": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 2,
+          "specifier": "vitest",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/view",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 4,
+          "specifier": "@codemirror/language",
+          "resolved_path": null,
+          "kind": "static-or-reexport"
+        },
+        {
+          "line": 5,
+          "specifier": "../src/source-editor.tsx",
+          "resolved_path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
+          "kind": "static-or-reexport"
+        }
+      ]
+    }
+  ]
+}

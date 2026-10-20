@@ -18,26 +18,42 @@ const reports = [
   'tools-review', 'aggregate-review', 'native-adapter-review', 'build-input-review',
   'webclip-review', 'inspection-review', 'import-export-review', 'runtime-review',
   'workbench-core-review', 'assistant-review', 'shared-ui-review', 'canvas-base-review',
+  'base-formula-review', 'surface-composition-review', 'browser-tools-review',
+  'editors-review', 'desktop-capabilities-review', 'packaging-review',
+  'workbench-navigation-review',
+  'surface-runtime-review', 'parent-desktop-review',
 ]
 const accepted = []
+const staleAttestations = []
+const rangePairs = ranges => (ranges ?? []).map(range => typeof range === 'string' ? range.split('-').map(Number) : Array.isArray(range) ? range : [range.startLine ?? range.start, range.endLine ?? range.end])
+// Fail closed if this is invoked without a fresh inventory after source changes.
+for (const entry of files.values()) {
+  if (entry.status === 'fully-reviewed' || entry.status === 'partially-reviewed' || entry.status === 'partial') {
+    assert.equal(hash(readFileSync(entry.path)), entry.sha256, `Refresh inventory before consolidating changed bytes: ${entry.path}`)
+  }
+}
 const findings = new Map((ledger.findings ?? []).map(finding => [finding.id, finding]))
 for (const suffix of reports) {
   const path = `.beads/reports/2026-10-20-tocktutor-${suffix}.json`
   if (!existsSync(path)) continue
   const report = JSON.parse(readFileSync(path, 'utf8'))
   let fullFiles = 0
-  for (const entry of report.files ?? report.sourceReview ?? []) {
+  for (const rawEntry of [...(report.files ?? report.sourceReview ?? report.readScope ?? []), ...(report.supportingChanges ?? [])]) {
+    const entry = { ...rawEntry, status: rawEntry.status === 'fully_read' ? 'fully-reviewed' : rawEntry.status ?? rawEntry.read_coverage?.status, lineCount: rawEntry.lineCount ?? rawEntry.line_count, reviewedRanges: rawEntry.reviewedRanges ?? rawEntry.read_coverage?.ranges, unreadRanges: rawEntry.unreadRanges ?? rawEntry.read_coverage?.unread_ranges }
     if (!(entry.status === 'fully-reviewed' || entry.status === 'full' || entry.complete === true)) continue
     const current = files.get(entry.path)
     assert.ok(current, `Review file missing from inventory: ${entry.path}`)
     const bytes = readFileSync(entry.path)
     const sha256 = hash(bytes)
-    assert.equal(sha256, entry.sha256 ?? entry.sha256_current, `Review hash drift: ${entry.path}`)
+    if (sha256 !== (entry.sha256 ?? entry.sha256_current)) {
+      staleAttestations.push({ report: path, path: entry.path, attestedSha256: entry.sha256 ?? entry.sha256_current, currentSha256: sha256, disposition: 'Historical attestation retained; grants no current reading credit.' })
+      continue
+    }
     const text = bytes.toString('utf8')
     const lineCount = text.length ? text.split('\n').length - (text.endsWith('\n') ? 1 : 0) : 0
     assert.equal(lineCount, entry.lineCount ?? entry.line_count_current, `Review line-count drift: ${entry.path}`)
     const supplied = entry.reviewedRanges ?? entry.readRanges ?? []
-    const ranges = supplied.map(range => Array.isArray(range) ? range : [range.startLine ?? range.start, range.endLine ?? range.end])
+    const ranges = rangePairs(supplied)
     if (entry.complete !== true && lineCount > 0) {
       let next = 1
       for (const [start, end] of ranges.sort((a, b) => a[0] - b[0])) {
@@ -50,9 +66,9 @@ for (const suffix of reports) {
     Object.assign(current, {
       purpose: entry.purpose ?? current.purpose,
       sha256, lineCount, status: 'fully-reviewed',
-      reviewer: entry.reviewer ?? report.reviewer ?? (suffix === 'workbench-core-review' ? '/root/outside_inventory' : '/root'),
+      reviewer: entry.reviewer ?? report.reviewer ?? (['workbench-core-review', 'editors-review'].includes(suffix) ? '/root/outside_inventory' : '/root'),
       reviewedRanges: lineCount === 0 ? [] : [[1, lineCount]],
-      reviewRevision: entry.reviewRevision ?? entry.reviewedHead ?? entry.revision ?? report.sourceRevision ?? report.reviewRevision ?? report.head_revision,
+      reviewRevision: entry.reviewRevision ?? entry.reviewedHead ?? entry.revision ?? entry.sourceRevision ?? report.sourceRevision ?? report.reviewRevision ?? report.head_revision ?? report.repository?.head,
       readingEvidence: { report: path, reportSha256: hash(readFileSync(path)), originalRanges: entry.reviewedRanges ?? entry.readRanges ?? entry.reviewed_ranges, completeAttestation: entry.complete ?? null },
       findings: entry.findingIds ?? entry.findings ?? current.findings,
       reviewNotes: entry.reviewNotes ?? entry.notes ?? entry.disposition ?? 'Complete file reading attested in the linked report; current bytes independently checked by the coordinator.',
@@ -60,7 +76,22 @@ for (const suffix of reports) {
     delete current.invalidatedCoverage
     fullFiles++
   }
-  for (const finding of report.findings ?? []) {
+  for (const entry of [...(report.partialFiles ?? []), ...(report.files ?? []).filter(entry => ['partially-reviewed', 'partial'].includes(entry.status)), ...(report.readScope ?? []).filter(entry => entry.status === 'partially_read').map(entry => ({ ...entry, reviewedRanges: rangePairs(entry.readRanges) }))]) {
+    const current = files.get(entry.path)
+    assert.ok(current, `Partial review file missing from inventory: ${entry.path}`)
+    const bytes = readFileSync(entry.path)
+    assert.equal(hash(bytes), entry.sha256, `Partial review hash drift: ${entry.path}`)
+    const lineCount = bytes.toString('utf8').split('\n').length - (bytes.at(-1) === 10 ? 1 : 0)
+    const ranges = rangePairs(entry.reviewedRanges)
+    for (const [start, end] of ranges) assert.ok(Number.isSafeInteger(start) && Number.isSafeInteger(end) && start >= 1 && end >= start && end <= lineCount, `Invalid partial range: ${entry.path}`)
+    if (current.status !== 'fully-reviewed') Object.assign(current, { scope: 'in-scope', status: 'partially-reviewed', purpose: entry.purpose, reviewer: report.reviewer, reviewedRanges: ranges, readingEvidence: { report: path, reportSha256: hash(readFileSync(path)) }, reviewNotes: 'Only the explicitly attested shared code paths have reading credit.' })
+  }
+  const reportFindings = Array.isArray(report.findings) ? report.findings : report.findings?.items ?? []
+  for (const rawFinding of reportFindings) {
+    const finding = suffix === 'base-formula-review' && rawFinding.id === 1
+      ? { ...rawFinding, id: 'BSE-01', severity: 'P2', originalReportId: 1 }
+      : rawFinding
+    assert.equal(typeof finding.id, 'string', `Finding needs a stable string id: ${path}`)
     const previous = findings.get(finding.id) ?? {}
     findings.set(finding.id, { ...previous, ...finding, report: path })
   }
@@ -68,7 +99,7 @@ for (const suffix of reports) {
 }
 
 verifyTockTutorBuildManifest()
-const buildReportPath = '.beads/reports/2026-10-20-tocktutor-ui-build-checkpoint.json'
+const buildReportPath = process.argv[2] ?? '.beads/reports/2026-10-20-tocktutor-final-current-build-checkpoint.json'
 const buildReport = JSON.parse(readFileSync(buildReportPath, 'utf8'))
 assert.equal(buildReport.reproducible.byteIdentical, true)
 for (const output of buildReport.reproducible.files) {
@@ -89,7 +120,7 @@ for (const path of untracked) {
 const ranks = { P1: 1, High: 1, P2: 2, Medium: 2, P3: 3, Low: 3 }
 ledger.files = [...files.values()].sort((a, b) => a.path.localeCompare(b.path))
 ledger.findings = [...findings.values()].sort((a, b) => (ranks[a.severity] ?? 9) - (ranks[b.severity] ?? 9) || a.id.localeCompare(b.id)).map((finding, index) => ({ ...finding, number: index + 1 }))
-ledger.reviewConsolidation = { at: new Date().toISOString(), revision, accepted, method: 'Current SHA and exact line counts checked; complete range union or explicit full-read plus diff attestation required; original evidence retained. Generated outputs receive no reading credit.', confirmedFindingCount: ledger.findings.length, overallStatus: 'incomplete; parent goal remains active' }
+ledger.reviewConsolidation = { at: new Date().toISOString(), revision, accepted, staleAttestations, method: 'Run inventory refresh first to invalidate changed bytes. Current SHA and exact line counts checked; complete range union or explicit full-read plus diff attestation required; original evidence retained. Stale report entries grant no current reading credit. Generated outputs receive no reading credit.', confirmedFindingCount: ledger.findings.length, overallStatus: 'incomplete; parent goal remains active' }
 ledger.counts = Object.fromEntries([...new Set(ledger.files.map(file => file.status))].map(status => [status, ledger.files.filter(file => file.status === status).length]))
 writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + '\n')
 console.log(JSON.stringify({ ledger: ledgerPath, files: ledger.files.length, counts: ledger.counts, findings: ledger.findings.length, acceptedReports: accepted.length }))

@@ -14,7 +14,9 @@ const previous = existsSync(output) ? JSON.parse(readFileSync(output, 'utf8')) :
 const prior = new Map(previous?.files.map(file => [file.path, file]) ?? [])
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
 const revision = git('rev-parse', 'HEAD')
-const paths = git('ls-files', '-z').split('\0').filter(Boolean)
+const trackedPaths = git('ls-files', '-z').split('\0').filter(Boolean)
+const ownedUntrackedPaths = git('ls-files', '--others', '--exclude-standard', '-z', 'scripts').split('\0').filter(path => /^scripts\/tocktutor-(?:web-viewer|import-review|assistant-approval)-proof\.mjs$/u.test(path))
+const paths = [...new Set([...trackedPaths, ...ownedUntrackedPaths])]
 const pathSet = new Set(paths)
 const entries = new Map()
 const packageRoots = new Map()
@@ -130,4 +132,4 @@ for (const entry of entries.values()) delete entry._content
 const files = [...entries.values()].sort((a,b) => a.path.localeCompare(b.path))
 const ledger = { ...previous, schemaVersion: 1, objective: 'Complete TockTutor file-by-file implementation review; inventory does not imply review', issue: 'tockteam-sri5', createdAt: previous?.createdAt ?? new Date().toISOString(), refreshedAt: new Date().toISOString(), inventoryRevision: revision, inventoryMethod: ['all tracked paths', 'workspace/name/service/configuration seeds', 'TypeScript AST static import/export/dynamic-literal edges and reverse callers', 'conservative shared UI/surface/distribution inclusion', 'CodeGraph exploration (index stale; on-disk source authoritative)'], limitations: ['Tracked superset reconciled with independent outside-package inventory; newly discovered dynamic scope must still be added explicitly', 'Dynamic/computed paths, manifest exports and build copy lists require manual reconciliation', 'Generated-to-source mapping is preliminary until reproducible builds verify it', 'No inventory or search output grants source-reading credit', 'Untracked externally owned files are not modified; untracked scope additions require explicit inventory entry'], counts: Object.fromEntries([...new Set(files.map(file => file.status))].map(status => [status, files.filter(file=>file.status===status).length])), files, importEdges, generatedProvenance, thirdPartyImports: [...external].map(([name, references]) => ({ name, references: references.filter(ref=>entries.get(ref.path).scope==='in-scope'), coverage: 'dependency internals unreviewed; review package pins, adapters, trust and resource boundaries' })).filter(pkg=>pkg.references.length) }
 writeFileSync(output, JSON.stringify(ledger, null, 2) + '\n')
-process.stdout.write(JSON.stringify({ output, revision, trackedFiles: files.length, counts: ledger.counts, imports: importEdges.length, generated: generatedProvenance.length, externalPackages: ledger.thirdPartyImports.length }) + '\n')
+process.stdout.write(JSON.stringify({ output, revision, trackedFiles: trackedPaths.length, ownedUntrackedPaths, inventoryFiles: files.length, counts: ledger.counts, imports: importEdges.length, generated: generatedProvenance.length, externalPackages: ledger.thirdPartyImports.length }) + '\n')

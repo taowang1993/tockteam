@@ -1,0 +1,3667 @@
+{
+  "schemaVersion": 1,
+  "report": "2026-10-20-tocktutor-workbench-navigation-review",
+  "reviewType": "implementation-review",
+  "scope": {
+    "package": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+    "sourceFiles": 23,
+    "testAndSupportFiles": 40,
+    "totalFiles": 63,
+    "totalLines": 11327,
+    "sourceBoundaries": [
+      "The 23 assigned navigation, graph, bookmark, metadata, pane, merge, and utility UI source files listed below.",
+      "The 40 relevant currently-unread direct tests/helpers, including the parent-requested route-linked-panes, property, graph, block-bookmark, and merged-editor coverage."
+    ],
+    "excludedBoundaries": [
+      "Previously reviewed 58-file editors/source slice; not reread.",
+      "Parent-owned Workbench route/core files and their exact core test slice; not reread.",
+      "Desktop native services and native action implementation owned by the Desktop reviewer.",
+      "Other unrelated Workbench tests for attachments, Base/Canvas, editor internals, and packaging."
+    ]
+  },
+  "method": {
+    "fullRead": true,
+    "fullReadCriterion": "Every listed file was read completely in consecutive bounded line ranges; each reviewedRanges entry covers 1 through the recorded lineCount.",
+    "inventoryCommands": [
+      "rg --files plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests | sort",
+      "rg -n <assigned source import expressions> plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests tests"
+    ],
+    "dependencyProvenance": "Outgoing imports/exports/dynamic imports were extracted from TypeScript ASTs for every listed file. Incoming direct references to assigned source files were extracted from Workbench src/tests and root tests. Relative imports resolve to repository paths when present; package aliases remain unresolved by design.",
+    "codeGraph": "The checkout CodeGraph index was up to date. A structural query returned 22 symbols across 8 files; returned excerpts were treated as partial evidence only. Full source and test reads are recorded independently per file.",
+    "hashMethod": "SHA-256 and line counts recomputed from current working-tree bytes after reads."
+  },
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/bookmarks.ts",
+      "role": "source",
+      "purpose": "Vault-scoped bookmark persistence, validation, and tree operations.",
+      "inclusionReason": "Assigned implementation source; bookmark behavior is exercised by its unit and route palette tests.",
+      "sha256": "b0149a21a65a06053638f2c3d659588901f16e99ac3666a87c6d06c0430cb12c",
+      "lineCount": 250,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          250
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "./settings.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 125,
+          "kind": "export",
+          "specifier": "./bookmarks.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 56,
+          "kind": "export",
+          "specifier": "./bookmarks.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 129,
+          "kind": "import",
+          "specifier": "./bookmarks.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 13,
+          "kind": "import",
+          "specifier": "./bookmarks.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/capture.ts",
+      "role": "source",
+      "purpose": "Capture record normalization and bounded capture construction.",
+      "inclusionReason": "Assigned implementation source; directly paired with capture tests and capture-related route controls.",
+      "sha256": "9408ccea85711176c5fe17d7f47d6c7a3cf6410efb29b75dd07594f56b30e107",
+      "lineCount": 137,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 127,
+          "kind": "export",
+          "specifier": "./capture.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/composer.ts",
+          "line": 2,
+          "kind": "import",
+          "specifier": "./capture.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 58,
+          "kind": "export",
+          "specifier": "./capture.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 131,
+          "kind": "import",
+          "specifier": "./capture.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 12,
+          "kind": "import",
+          "specifier": "./capture.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/composer.ts",
+      "role": "source",
+      "purpose": "TockTutor command composition and note creation workflows.",
+      "inclusionReason": "Assigned implementation source; directly paired with composer and blank-tab/route integration tests.",
+      "sha256": "3c59f971b46cf85df87e620e8f7b95b561e07f4a5fbeccf3a0a8b3c6422457d6",
+      "lineCount": 200,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          200
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "yaml",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "./capture.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/capture.ts"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 129,
+          "kind": "export",
+          "specifier": "./composer.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 60,
+          "kind": "export",
+          "specifier": "./composer.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-preview.ts",
+          "line": 1,
+          "kind": "import",
+          "specifier": "./composer.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-review.tsx",
+          "line": 7,
+          "kind": "import",
+          "specifier": "./composer.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 133,
+          "kind": "import",
+          "specifier": "./composer.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx",
+      "role": "source",
+      "purpose": "Graph settings controls for depth, filters, grouping, and color.",
+      "inclusionReason": "Assigned graph UI source; exercised by graph panel and route graph tests.",
+      "sha256": "197b220bf33238fe4d604672ef925f5e36f6ce032d682c3f7558b68c504fe2e0",
+      "lineCount": 125,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@tockteam/ui/field",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/input",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "./graph.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "./settings.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx",
+          "line": 8,
+          "kind": "import",
+          "specifier": "./graph-settings.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts",
+      "role": "source",
+      "purpose": "Graph query compilation, projection, and bounded graph helpers.",
+      "inclusionReason": "Assigned graph implementation; directly paired with graph and route graph tests.",
+      "sha256": "64b5453aed371b29ecd8020986c8fd326f99d4cb6199e761882dd3dcad870510",
+      "lineCount": 224,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          224
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 126,
+          "kind": "export",
+          "specifier": "./graph.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx",
+          "line": 5,
+          "kind": "import",
+          "specifier": "./graph.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 57,
+          "kind": "export",
+          "specifier": "./graph.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx",
+          "line": 7,
+          "kind": "import",
+          "specifier": "./graph.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 130,
+          "kind": "import",
+          "specifier": "./graph.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts",
+          "line": 1,
+          "kind": "import",
+          "specifier": "./graph.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-filters.test.tsx",
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/graph.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-queries.test.tsx",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/graph.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx",
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/graph.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx",
+      "role": "source",
+      "purpose": "Linked-pane rendering and per-pane linked view controls.",
+      "inclusionReason": "Assigned navigation UI source; exercised by linked-pane, graph, and properties integration tests.",
+      "sha256": "20ef83d428ca419b8081d728f381dc80985d82a57e9398eb6a32d9feed0805b8",
+      "lineCount": 62,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          62
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@tockteam/ui/alert",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "./live-preview-editor.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "./note-backlinks.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-backlinks.tsx"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "./note-outline.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-outline.tsx"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "./note-graph.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "./route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 112,
+          "kind": "import",
+          "specifier": "./linked-note-pane.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph-preferences-fixture.tsx",
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/linked-note-pane.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-sidebar.test.tsx",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/linked-note-pane.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-filters.test.tsx",
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/linked-note-pane.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+          "line": 35,
+          "kind": "dynamic-import",
+          "specifier": "../src/linked-note-pane.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+          "line": 72,
+          "kind": "dynamic-import",
+          "specifier": "../src/linked-note-pane.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-preview.ts",
+      "role": "source",
+      "purpose": "Note merge preview computation and conflict decisions.",
+      "inclusionReason": "Assigned merge implementation; directly paired with merge preview/review tests.",
+      "sha256": "1df9157e944b9c9f2c91747cb43169bb8bfc979923b9008dece99e7c84f8b1e7",
+      "lineCount": 102,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./composer.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/composer.ts"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "./types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-review.tsx",
+          "line": 8,
+          "kind": "import",
+          "specifier": "./merge-preview.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 134,
+          "kind": "import",
+          "specifier": "./merge-preview.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/merge-preview.test.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/merge-preview.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/merge-review.test.tsx",
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/merge-preview.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-review.tsx",
+      "role": "source",
+      "purpose": "Merge review and recovery dialog UI.",
+      "inclusionReason": "Assigned merge UI source; directly paired with merge review and merged-editor tests.",
+      "sha256": "fe6e714dc6386c13fdbbe89311b824690b41a600a0c8ab95e2b4669fd9e30699",
+      "lineCount": 247,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          247
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/command",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "@tockteam/ui/dialog",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "@tockteam/ui/field",
+          "target": null
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "@tockteam/ui/native-select",
+          "target": null
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "./composer.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/composer.ts"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "./merge-preview.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-preview.ts"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 136,
+          "kind": "import",
+          "specifier": "./merge-review.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/merge-review.test.tsx",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/merge-review.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-backlinks.tsx",
+      "role": "source",
+      "purpose": "Backlink, outgoing-link, and mention views.",
+      "inclusionReason": "Assigned navigation UI source; directly paired with backlinks and linked-pane tests.",
+      "sha256": "eaf37cbd522b08e3f7af9d787ed8d0a3428a8ab66651108b2e019ba49ccc1671",
+      "lineCount": 117,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          117
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui/alert",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/input",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "lucide-react",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "./types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx",
+          "line": 6,
+          "kind": "import",
+          "specifier": "./note-backlinks.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 115,
+          "kind": "import",
+          "specifier": "./note-backlinks.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 19,
+          "kind": "import",
+          "specifier": "./note-backlinks.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-backlinks-ui.test.tsx",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/note-backlinks.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/note-backlinks.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx",
+      "role": "source",
+      "purpose": "Graph canvas, node controls, and graph view presentation.",
+      "inclusionReason": "Assigned graph UI source; directly paired with graph component and route graph tests.",
+      "sha256": "03fa0f264f16476aaa07e794e6f945bd73de59fc35ba9109b89b021a41a17482",
+      "lineCount": 149,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          149
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui/alert",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/checkbox",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "@tockteam/ui/label",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "@tockteam/ui/native-select",
+          "target": null
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "./graph.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "./graph-settings.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "./settings.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "./route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx",
+          "line": 8,
+          "kind": "import",
+          "specifier": "./note-graph.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 17,
+          "kind": "import",
+          "specifier": "./note-graph.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph-preferences-fixture.tsx",
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/note-graph.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-graph.test.tsx",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/note-graph.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-filters.test.tsx",
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/note-graph.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx",
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/note-graph.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts",
+      "role": "source",
+      "purpose": "Safe TockTutor protocol-link construction for notes.",
+      "inclusionReason": "Assigned link helper; root protocol round-trip tests import this source directly.",
+      "sha256": "819a0b52c3cfcf039eba9c524bedb1dd9e0fff1749950de5ff0a49a12a27ab9c",
+      "lineCount": 12,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 99,
+          "kind": "import",
+          "specifier": "./note-link.ts"
+        },
+        {
+          "from": "tests/tocktutor-note-link.test.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-outline.tsx",
+      "role": "source",
+      "purpose": "Hierarchical note outline and heading navigation.",
+      "inclusionReason": "Assigned outline UI source; directly paired with outline and route panel tests.",
+      "sha256": "ba783dd6718ed607c6e15b3e6d391a1b0859d1e1c657b759bbf6ab9fcf4a6baa",
+      "lineCount": 98,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "lucide-react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "./rich-markdown.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "./live-preview.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "./route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "./types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx",
+          "line": 7,
+          "kind": "import",
+          "specifier": "./note-outline.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 18,
+          "kind": "import",
+          "specifier": "./note-outline.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-outline.test.tsx",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/note-outline.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/organize.ts",
+      "role": "source",
+      "purpose": "Deterministic capture organization proposal generation.",
+      "inclusionReason": "Assigned organization source; directly paired with organize tests.",
+      "sha256": "365d7509eb7bb09c955b36efad3aa4cb1de961339bacca5054d86bc78c461ac4",
+      "lineCount": 95,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 128,
+          "kind": "export",
+          "specifier": "./organize.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 59,
+          "kind": "export",
+          "specifier": "./organize.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 132,
+          "kind": "import",
+          "specifier": "./organize.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/pane-layout.tsx",
+      "role": "source",
+      "purpose": "Recursive split-pane layout and resize controls.",
+      "inclusionReason": "Assigned pane UI source; exercised by split and linked-pane integration tests.",
+      "sha256": "c4ab47cd09f461a1687dee2677fedf7c791a902a8ee3e44929d2921cef4f48cb",
+      "lineCount": 67,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 113,
+          "kind": "import",
+          "specifier": "./pane-layout.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/pane-tabs.tsx",
+      "role": "source",
+      "purpose": "Pane tab list, ordering, activation, and close controls.",
+      "inclusionReason": "Assigned pane UI source; exercised by blank-tab, split-pane, and linked-pane integration tests.",
+      "sha256": "d2c4f335806630cede015bad4e27e8a493ee8fc4c9e48aacd2f6cd70dca32167",
+      "lineCount": 44,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "lucide-react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "./route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 114,
+          "kind": "import",
+          "specifier": "./pane-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts",
+      "role": "source",
+      "purpose": "Frontmatter property parsing, validation, editing, and limits.",
+      "inclusionReason": "Assigned property implementation; directly paired with the full property test family and route integration tests.",
+      "sha256": "9760e3c48053bb9acbfac54377acc444c303c951bec18f42e4a6d7e1cd2ce7ef",
+      "lineCount": 382,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          382
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-edit.ts",
+          "line": 2,
+          "kind": "import",
+          "specifier": "./properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx",
+          "line": 21,
+          "kind": "import",
+          "specifier": "./properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+          "line": 13,
+          "kind": "import",
+          "specifier": "./properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 124,
+          "kind": "export",
+          "specifier": "./properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+          "line": 13,
+          "kind": "import",
+          "specifier": "./properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 55,
+          "kind": "export",
+          "specifier": "./properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 40,
+          "kind": "import",
+          "specifier": "./properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 128,
+          "kind": "import",
+          "specifier": "./properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/live-preview-note-cleanup.test.tsx",
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-parity.test.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-parity.test.ts",
+          "line": 19,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-parity.test.ts",
+          "line": 30,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "line": 42,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "line": 58,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "line": 76,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "line": 147,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "line": 156,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "line": 174,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "line": 182,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/property-clear.test.tsx",
+          "line": 2,
+          "kind": "import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/property-conversion.test.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-final-palette.test.tsx",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/properties.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/properties.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/property-suggestions.tsx",
+      "role": "source",
+      "purpose": "Property name suggestion controls.",
+      "inclusionReason": "Assigned property UI source; directly paired with property suggestion tests.",
+      "sha256": "202e2d1a8a3714481d32e4d9db545f168a7dba16098946146b9f45c27384dc42",
+      "lineCount": 42,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "lucide-react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "@tockteam/ui/command",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "@tockteam/ui/popover",
+          "target": null
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
+          "line": 42,
+          "kind": "import",
+          "specifier": "./property-suggestions.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/search-intelligence.ts",
+      "role": "source",
+      "purpose": "Search query operator and interpretation helpers.",
+      "inclusionReason": "Assigned search helper; its behavior is connected to route/search UI coverage in panel tests.",
+      "sha256": "13fc6ef639df601a9647fb933301c21f890304259fdeace5a0ffadd7c5cda035",
+      "lineCount": 69,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@deepseek-ai/dsh-typert-protocol",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "./types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 64,
+          "kind": "export",
+          "specifier": "./search-intelligence.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 80,
+          "kind": "import",
+          "specifier": "./search-intelligence.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/sidebar-note-menu.tsx",
+      "role": "source",
+      "purpose": "Context and keyboard menu for note actions.",
+      "inclusionReason": "Assigned sidebar menu source; directly paired with route context-menu and panel tests.",
+      "sha256": "3533921f3e884726d718e29b02cca58dfd5ec22f25d73ec016772ded1e40ae5c",
+      "lineCount": 61,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          61
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "lucide-react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/dropdown-menu",
+          "target": null
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 135,
+          "kind": "import",
+          "specifier": "./sidebar-note-menu.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-note-context-menu.test.tsx",
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/sidebar-note-menu.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+      "role": "source",
+      "purpose": "Workbench sidebar and utility panel view routing.",
+      "inclusionReason": "Assigned utility UI source; directly paired with sidebar and route panel integration tests.",
+      "sha256": "560f311de4481adafc4efa4bce5afd0f686d29a8f5d730f602aab08b697f965a",
+      "lineCount": 255,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          255
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui/alert",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/checkbox",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "@tockteam/ui/input",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "@tockteam/ui/label",
+          "target": null
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "@tockteam/ui/native-select",
+          "target": null
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "@tockteam/ui/tooltip",
+          "target": null
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "./attachment-preview.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachment-preview.tsx"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "./base-executable-view.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx"
+        },
+        {
+          "line": 11,
+          "kind": "import",
+          "specifier": "./canvas-board.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-board.tsx"
+        },
+        {
+          "line": 12,
+          "kind": "import",
+          "specifier": "./capture.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/capture.ts"
+        },
+        {
+          "line": 13,
+          "kind": "import",
+          "specifier": "./bookmarks.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/bookmarks.ts"
+        },
+        {
+          "line": 14,
+          "kind": "import",
+          "specifier": "./rich-markdown.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts"
+        },
+        {
+          "line": 15,
+          "kind": "import",
+          "specifier": "./route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 16,
+          "kind": "import",
+          "specifier": "./session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        },
+        {
+          "line": 17,
+          "kind": "import",
+          "specifier": "./note-graph.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx"
+        },
+        {
+          "line": 18,
+          "kind": "import",
+          "specifier": "./note-outline.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-outline.tsx"
+        },
+        {
+          "line": 19,
+          "kind": "import",
+          "specifier": "./note-backlinks.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-backlinks.tsx"
+        },
+        {
+          "line": 20,
+          "kind": "import",
+          "specifier": "./vault-properties.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-properties.tsx"
+        },
+        {
+          "line": 21,
+          "kind": "import",
+          "specifier": "./vault-tags.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-tags.tsx"
+        },
+        {
+          "line": 22,
+          "kind": "import",
+          "specifier": "./workbench-glyph.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/workbench-glyph.tsx"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 110,
+          "kind": "import",
+          "specifier": "./utility-panel.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+          "line": 1842,
+          "kind": "dynamic-import",
+          "specifier": "../src/utility-panel.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+          "line": 1871,
+          "kind": "dynamic-import",
+          "specifier": "../src/utility-panel.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-properties.tsx",
+      "role": "source",
+      "purpose": "Vault-wide property list and filtering UI.",
+      "inclusionReason": "Assigned metadata UI source; directly paired with vault properties and route panel tests.",
+      "sha256": "5916c0b27b11aaf7e2e7f8fc99178269898ab44c61a9d5af55741f72bdb59d83",
+      "lineCount": 80,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@tockteam/ui/empty",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/field",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "@tockteam/ui/input",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "@tockteam/ui/native-select",
+          "target": null
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "lucide-react",
+          "target": null
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "./types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 20,
+          "kind": "import",
+          "specifier": "./vault-properties.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-properties.test.tsx",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/vault-properties.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-tags.tsx",
+      "role": "source",
+      "purpose": "Vault-wide tag list and search actions.",
+      "inclusionReason": "Assigned metadata UI source; directly paired with vault tags and route panel tests.",
+      "sha256": "be8824d937eb971dba540046891a61a8829fff5233aa0ff6898c9688f4da1a24",
+      "lineCount": 103,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@tockteam/ui/button",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@tockteam/ui/empty",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/field",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "@tockteam/ui/input",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "@tockteam/ui/native-select",
+          "target": null
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "lucide-react",
+          "target": null
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "./types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 21,
+          "kind": "import",
+          "specifier": "./vault-tags.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-tags.test.tsx",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/vault-tags.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/workbench-glyph.tsx",
+      "role": "source",
+      "purpose": "Workbench-specific glyph rendering.",
+      "inclusionReason": "Assigned UI source; reviewed as part of the navigation and metadata surface.",
+      "sha256": "71d2d010f659314651676e3d8af5fe3f3b0fc1cf2cddd2e241dd5f0aa78b43dc",
+      "lineCount": 52,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 15,
+          "kind": "import",
+          "specifier": "lucide-react",
+          "target": null
+        },
+        {
+          "line": 16,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 117,
+          "kind": "import",
+          "specifier": "./workbench-glyph.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 22,
+          "kind": "import",
+          "specifier": "./workbench-glyph.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-dialog.tsx",
+          "line": 24,
+          "kind": "import",
+          "specifier": "./workbench-glyph.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/blank-tabs.test.ts",
+      "role": "test",
+      "purpose": "Blank-tab lifecycle, persistence, and restoration.",
+      "inclusionReason": "Direct controller integration coverage for pane tabs and note composition.",
+      "sha256": "ad39e752a489fed3edf0acb90a9826895c56d9abdfe4ead0c10f4e2f2812a785",
+      "lineCount": 34,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/block-bookmark.test.tsx",
+      "role": "test",
+      "purpose": "Block bookmark parsing and identity behavior.",
+      "inclusionReason": "Direct bookmark regression coverage.",
+      "sha256": "420229750e3f5224f77422859817516c5a5fa162d003003327635f53f411a39e",
+      "lineCount": 59,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "../src/markdown-palette.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/bookmarks.test.ts",
+      "role": "test",
+      "purpose": "Bookmark storage, validation, and tree behavior.",
+      "inclusionReason": "Direct unit coverage for bookmarks.ts.",
+      "sha256": "56b215e4f966905c78cd41752bd84e06a2a468928c8a6faa51f9c31f24767b51",
+      "lineCount": 108,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          108
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 11,
+          "kind": "import",
+          "specifier": "../dist/bookmarks.js",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/bookmarks.js"
+        },
+        {
+          "line": 12,
+          "kind": "import",
+          "specifier": "../dist/settings.js",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/settings.js"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/capture.test.ts",
+      "role": "test",
+      "purpose": "Capture record construction and validation.",
+      "inclusionReason": "Direct unit coverage for capture.ts.",
+      "sha256": "6737251c3aabb2cf737c37f2ae73f07c1f8ec86b1c57de7f36821192efc10444",
+      "lineCount": 33,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../dist/capture.js",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/capture.js"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/composer.test.ts",
+      "role": "test",
+      "purpose": "Command composition and note creation contracts.",
+      "inclusionReason": "Direct unit coverage for composer.ts.",
+      "sha256": "ab5652eab8d67fef2447bd70154062105c3e912d2282fe2e714e55e208255a68",
+      "lineCount": 198,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          198
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../dist/composer.js",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/composer.js"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph-preferences-fixture.tsx",
+      "role": "test",
+      "purpose": "Shared graph preference and pane test fixture.",
+      "inclusionReason": "Direct support file used by graph UI tests.",
+      "sha256": "393bbf918ef0755e7d7ad44f438c3e19c708427672f1eba7c1d5890065bead44",
+      "lineCount": 54,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../../tockbot-note-vault/inspection.js",
+          "target": "plugins/tocktutor/packages/tockbot-note-vault/inspection.js"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/linked-note-pane.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/note-graph.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph.test.ts",
+      "role": "test",
+      "purpose": "Graph projection and query helper behavior.",
+      "inclusionReason": "Direct graph unit coverage.",
+      "sha256": "54add11d837d262784298c63e11b133f135ee4d5dde3b6e56e85003fe5e31239",
+      "lineCount": 48,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../dist/graph.js",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph.js"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/merge-preview.test.ts",
+      "role": "test",
+      "purpose": "Merge preview and conflict-resolution cases.",
+      "inclusionReason": "Direct unit coverage for merge-preview.ts.",
+      "sha256": "083efa17884a85a0bfb0adc2f870abe6fd0d22b3483af969e99438174d2b645d",
+      "lineCount": 129,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          129
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "tockbot-note-vault/inspection",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/merge-preview.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-preview.ts"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/merge-review.test.tsx",
+      "role": "test",
+      "purpose": "Merge review and recovery interaction cases.",
+      "inclusionReason": "Direct UI coverage for merge-review.tsx and merge-preview.ts.",
+      "sha256": "411e8d3e9a40e08ec41028cf0343105f84fb70ebb35e9f5abb9d48605d327147",
+      "lineCount": 160,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          160
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "tockbot-note-vault/inspection",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/merge-review.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-review.tsx"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/merge-preview.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-preview.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/merged-editor.test.tsx",
+      "role": "test",
+      "purpose": "Merged editor handoff and edit behavior.",
+      "inclusionReason": "Direct merge editor integration coverage.",
+      "sha256": "57419f8a66407cccfacb32cf8e59ee0ab0f1751ad32a6242b37a381632cce4af",
+      "lineCount": 49,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@codemirror/commands",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@codemirror/view",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/source-editor.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-backlinks-ui.test.tsx",
+      "role": "test",
+      "purpose": "Backlinks and outgoing links UI states.",
+      "inclusionReason": "Direct UI coverage for note-backlinks.tsx.",
+      "sha256": "ece93520ce86e27b9fe7056ed950a40a2ba4c42e11b43c9a4a22963e21d457b1",
+      "lineCount": 146,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/note-backlinks.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-backlinks.tsx"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-graph.test.tsx",
+      "role": "test",
+      "purpose": "Graph canvas rendering and interactions.",
+      "inclusionReason": "Direct UI coverage for note-graph.tsx.",
+      "sha256": "b7d243804c615e7f7862c10bc55715c83c1cae374298d47e71a8a0cc8524092f",
+      "lineCount": 117,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          117
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/note-graph.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-outline.test.tsx",
+      "role": "test",
+      "purpose": "Outline rendering and heading navigation.",
+      "inclusionReason": "Direct UI coverage for note-outline.tsx.",
+      "sha256": "8055b165991bb85201fa3a209b09c0be0c7c475f9ef1e47f078f48b862f4d7c8",
+      "lineCount": 48,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/note-outline.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-outline.tsx"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/organize.test.ts",
+      "role": "test",
+      "purpose": "Highlight and organization proposal generation.",
+      "inclusionReason": "Direct unit coverage for organize.ts.",
+      "sha256": "5f6630e480e4829d9ddc55b39f201dbd9514f39eca4d6079d637fffacf4e5742",
+      "lineCount": 47,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../dist/organize.js",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/organize.js"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-controller.test.tsx",
+      "role": "test",
+      "purpose": "Property controller edit and persistence behavior.",
+      "inclusionReason": "Direct property editing integration coverage.",
+      "sha256": "290343995d010fd43999f66b45698fd30913197b472bf8796a7471bb4acbc7a9",
+      "lineCount": 149,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          149
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-parity.test.ts",
+      "role": "test",
+      "purpose": "Frontmatter parsing and writing parity cases.",
+      "inclusionReason": "Direct property parser/writer coverage.",
+      "sha256": "4b06a340a0f313e1df5988be238579d46fe0d567724341d3b89d8fecd0712c97",
+      "lineCount": 65,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 19,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 30,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-sidebar.test.tsx",
+      "role": "test",
+      "purpose": "Linked property sidebar behavior.",
+      "inclusionReason": "Direct linked pane and property UI coverage.",
+      "sha256": "7bb117bf9f2d1c35edeabff784dc12480a06d6cf35dac1515922e21da15a8f41",
+      "lineCount": 141,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/linked-note-pane.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/live-preview-editor.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-suggestions.test.tsx",
+      "role": "test",
+      "purpose": "Property suggestion interaction behavior.",
+      "inclusionReason": "Direct UI coverage for property-suggestions.tsx.",
+      "sha256": "6f68ef36e9d9180a2f39d954435259fd4e7ab4d372a5b2e1564494bd65224289",
+      "lineCount": 70,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/live-preview-editor.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-ui.test.tsx",
+      "role": "test",
+      "purpose": "Property controls, validation, and display states.",
+      "inclusionReason": "Direct property UI coverage.",
+      "sha256": "ace9d05b9ff863fe6226388673e777d1a603957f71756ba0750344fa7c3f6960",
+      "lineCount": 398,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          398
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/live-preview-editor.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+      "role": "test",
+      "purpose": "Frontmatter parser, writer, and safety boundaries.",
+      "inclusionReason": "Direct unit coverage for properties.ts.",
+      "sha256": "d7f7832ff3fdcc06779a40a44eb84f0ebc20227242d662d76a8ade91472857c5",
+      "lineCount": 187,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          187
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:child_process",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "../dist/properties.js",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/properties.js"
+        },
+        {
+          "line": 42,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 58,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 76,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 147,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 156,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 174,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 182,
+          "kind": "dynamic-import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/property-clear.test.tsx",
+      "role": "test",
+      "purpose": "Property clearing and byte/count limits.",
+      "inclusionReason": "Direct property mutation coverage.",
+      "sha256": "dc9ecbd361b98cea6063263afa8d17cde334e0fd7e001fe5218dc0d1cfa81a0d",
+      "lineCount": 31,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/property-conversion.test.ts",
+      "role": "test",
+      "purpose": "Typed property conversion behavior.",
+      "inclusionReason": "Direct property conversion coverage.",
+      "sha256": "e64b76f9e2dc252d6af3041545b726e60f48b025130cfbbb5d915e6d433b8bfe",
+      "lineCount": 41,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          41
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/property-overlay-ownership.test.tsx",
+      "role": "test",
+      "purpose": "Property overlay ownership and modal behavior.",
+      "inclusionReason": "Direct property UI ownership coverage.",
+      "sha256": "e13fcb274d887bfb907a5fb61112a3e7552124e49e5d3558e0d92c564f895b71",
+      "lineCount": 33,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@tockteam/ui/alert-dialog",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "@tockteam/ui/popover",
+          "target": null
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/property-type-ui.test.tsx",
+      "role": "test",
+      "purpose": "Property type display and editing controls.",
+      "inclusionReason": "Direct property type UI coverage.",
+      "sha256": "7e73401d9f0cbc45c2c8f145b2441554e67f79d6b02536561ec6c716c96feaea",
+      "lineCount": 83,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/live-preview-editor.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-blank-tabs.test.tsx",
+      "role": "test",
+      "purpose": "Mounted route blank-tab and tab restore flows.",
+      "inclusionReason": "Route integration coverage for pane tabs and composer.",
+      "sha256": "082f53b201b009848e4a4588fbd09bbbeac5dab6aae3365d7b0a79c479d4bfab",
+      "lineCount": 168,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          168
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "@tockteam/desktop/client",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/native-actions.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-final-palette.test.tsx",
+      "role": "test",
+      "purpose": "Palette-driven bookmark, property, and cleanup flows.",
+      "inclusionReason": "Route integration coverage for bookmark and metadata actions.",
+      "sha256": "c3c43fc50522f201c9e041e24ed7444bafc4a7acf291347f77001ae510cfccb0",
+      "lineCount": 233,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          233
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@codemirror/view",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@codemirror/commands",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/markdown-palette.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "../src/native-actions.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-color-groups.test.tsx",
+      "role": "test",
+      "purpose": "Graph grouping and color settings through the route.",
+      "inclusionReason": "Route integration coverage for graph settings and graph rendering.",
+      "sha256": "06740ee600a9a61f912d6ffeb0818d05929437c3f0a1196739af13de0caaaf86",
+      "lineCount": 181,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          181
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "./graph-preferences-fixture.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph-preferences-fixture.tsx"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/settings.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-entry.test.tsx",
+      "role": "test",
+      "purpose": "Graph command entry and navigation.",
+      "inclusionReason": "Route integration coverage for utility panel graph entry.",
+      "sha256": "c8b9ddf357b38a5263d82f439391feab86059dc60762af9ec9101892888d5800",
+      "lineCount": 39,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          39
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "./graph-preferences-fixture.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph-preferences-fixture.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-filters.test.tsx",
+      "role": "test",
+      "purpose": "Graph filters, linked graph views, and settings.",
+      "inclusionReason": "Route integration coverage for graph and linked-note panes.",
+      "sha256": "0a8ba62133525e4c15270bc5b8bf7c4b3cb951ba3d9d295c8dca52c67bc8d906",
+      "lineCount": 383,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          383
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../../tockbot-note-vault/inspection.js",
+          "target": "plugins/tocktutor/packages/tockbot-note-vault/inspection.js"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/graph.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/linked-note-pane.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/note-graph.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "../src/settings.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx",
+      "role": "test",
+      "purpose": "Graph open/close and lifecycle behavior.",
+      "inclusionReason": "Route integration coverage for graph and utility panel lifecycle.",
+      "sha256": "3979dfc06bc7f1fae3a727df10a08bd853717a797a6d5b9778ecf16b379651a2",
+      "lineCount": 123,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          123
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "./graph-preferences-fixture.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph-preferences-fixture.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-queries.test.tsx",
+      "role": "test",
+      "purpose": "Graph query filtering and projection through the route.",
+      "inclusionReason": "Route integration coverage for graph query helpers and UI.",
+      "sha256": "8b0ae505a46c335246357f0139d3148b8eef6a9f7bc4440759eacfe309a8da75",
+      "lineCount": 132,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          132
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/graph.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "./graph-preferences-fixture.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph-preferences-fixture.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx",
+      "role": "test",
+      "purpose": "Graph limits, cancellation, retries, and late results.",
+      "inclusionReason": "Route regression coverage for graph controller/UI boundaries.",
+      "sha256": "d517c73822bf9b64dfb1a4ee36f0f1f313d0f429e92aece66b7ff52e0c1a111a",
+      "lineCount": 395,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          395
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../../tockbot-note-vault/inspection.js",
+          "target": "plugins/tocktutor/packages/tockbot-note-vault/inspection.js"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/graph.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/note-graph.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+      "role": "test",
+      "purpose": "Linked pane binding, navigation, lifetime, and metadata workflows.",
+      "inclusionReason": "Primary linked-pane integration suite; explicitly requested by parent.",
+      "sha256": "0a48035c59f055423408a64c1c81f3ad35f8b108b77283f1b2b8409687f602a7",
+      "lineCount": 1004,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          1004
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../../tockbot-note-desktop/src/client-actions.tsx",
+          "target": "plugins/tocktutor/packages/tockbot-note-desktop/src/client-actions.tsx"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/native-actions.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/properties.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/live-preview-editor.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/note-backlinks.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-backlinks.tsx"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 35,
+          "kind": "dynamic-import",
+          "specifier": "../src/linked-note-pane.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx"
+        },
+        {
+          "line": 72,
+          "kind": "dynamic-import",
+          "specifier": "../src/linked-note-pane.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx"
+        },
+        {
+          "line": 268,
+          "kind": "dynamic-import",
+          "specifier": "../src/live-preview-editor-runtime.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-note-context-menu.test.tsx",
+      "role": "test",
+      "purpose": "Note context and keyboard menu behavior.",
+      "inclusionReason": "Direct route coverage for sidebar-note-menu.tsx.",
+      "sha256": "e84a0dfb5369e1c5083191a14f1a41b0d873caa2968ba188813dd1eb9f29b35e",
+      "lineCount": 93,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/sidebar-note-menu.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/sidebar-note-menu.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+      "role": "test",
+      "purpose": "Workbench utility panels, property/search controls, graph UI, and note actions.",
+      "inclusionReason": "Broad route UI integration coverage for assigned navigation and metadata modules.",
+      "sha256": "4c4ac52788a8a2afeb5fa0a1887ad908b8c20efce2f97cefefa470ece78e0b43",
+      "lineCount": 2565,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          2565
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "../src/editor-surface.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/session.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        },
+        {
+          "line": 11,
+          "kind": "import",
+          "specifier": "../src/settings.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+        },
+        {
+          "line": 12,
+          "kind": "import",
+          "specifier": "../src/editor-search.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-search.ts"
+        },
+        {
+          "line": 13,
+          "kind": "import",
+          "specifier": "../src/web-viewer-panel.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/web-viewer-panel.ts"
+        },
+        {
+          "line": 1842,
+          "kind": "dynamic-import",
+          "specifier": "../src/utility-panel.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx"
+        },
+        {
+          "line": 1871,
+          "kind": "dynamic-import",
+          "specifier": "../src/utility-panel.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-source-navigation.test.tsx",
+      "role": "test",
+      "purpose": "Mounted source editor navigation and selection.",
+      "inclusionReason": "Pane and note navigation integration coverage.",
+      "sha256": "61bccc60cd4731aef9fe5ed81143cfad529547d1f696725ec068cb1350c1d3ad",
+      "lineCount": 47,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          47
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "@codemirror/state",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@codemirror/view",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-split-panes.test.tsx",
+      "role": "test",
+      "purpose": "Split pane state, editor ownership, and navigation.",
+      "inclusionReason": "Direct pane layout/tab integration coverage.",
+      "sha256": "608e61cf3beff6745a7de9e317fb86466559d83acf4a02471e3eb1fff3865190",
+      "lineCount": 336,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          336
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "react",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "@codemirror/view",
+          "target": null
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "@codemirror/commands",
+          "target": null
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/route.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-properties.test.tsx",
+      "role": "test",
+      "purpose": "Vault property list display and interaction.",
+      "inclusionReason": "Direct UI coverage for vault-properties.tsx.",
+      "sha256": "bbb45e7bc2dc1a4d0d7c0b17fa7f699a606303611a548194e7f3a46a3e37fa46",
+      "lineCount": 107,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          107
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/vault-properties.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-properties.tsx"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/types.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-tags.test.tsx",
+      "role": "test",
+      "purpose": "Vault tag list display and interaction.",
+      "inclusionReason": "Direct UI coverage for vault-tags.tsx.",
+      "sha256": "caa4ef0f853024afeaf2541d5159fabfd23e3b302a105db1123e07c1efa75557",
+      "lineCount": 69,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "@testing-library/react",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "vitest",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/vault-tags.tsx",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-tags.tsx"
+        }
+      ]
+    },
+    {
+      "path": "tests/tocktutor-note-link.test.ts",
+      "role": "test",
+      "purpose": "Generated note protocol-link round trips and unsafe-target rejection.",
+      "inclusionReason": "Root integration test imports note-link.ts and validates desktop protocol resolution.",
+      "sha256": "7578693f1bca1320829a5a79e5a85fb42d06ab81f78b4a889c0499ba26df92b7",
+      "lineCount": 51,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict",
+          "target": null
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test",
+          "target": null
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/desktop-native-policy.ts",
+          "target": "src/desktop-native-policy.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts",
+          "target": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts"
+        }
+      ]
+    }
+  ],
+  "findings": {
+    "confirmedTotal": 0,
+    "items": []
+  },
+  "unresolvedQuestions": [
+    "No dedicated search-intelligence test file exists in the Workbench test inventory; search UI behavior is covered by route-panel-controls and the parent-owned route/core tests."
+  ],
+  "verification": {
+    "testsRun": [],
+    "buildsRun": [],
+    "browserOrNativeRuns": [],
+    "sourceOrGeneratedEdits": [],
+    "scopedSourceAndTestGitDiff": [],
+    "limitations": [
+      "Review only: no test command, build, browser, or native runtime was launched.",
+      "No dedicated search-intelligence test file was found; behavior is indirectly represented in route/search UI coverage."
+    ]
+  },
+  "exactReadCoverage": {
+    "sourceFiles": 23,
+    "testAndSupportFiles": 40,
+    "fullyReviewedFiles": 63,
+    "partialFiles": 0,
+    "unreadRanges": []
+  }
+}

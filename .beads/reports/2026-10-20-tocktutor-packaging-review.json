@@ -1,0 +1,793 @@
+{
+  "schemaVersion": 1,
+  "review": "TockTutor build, staging, installer, and packaging source review",
+  "reviewer": "/root/historical_context",
+  "date": "2026-10-20",
+  "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+  "sourceRevisionNote": "SHA256 values anchor current workspace bytes; the shared working tree contains concurrent out-of-scope changes, which were left untouched.",
+  "confirmedFindingCount": 0,
+  "findings": [],
+  "staticClaims": [
+    {
+      "claim": "The root build:tocktutor script recursively builds the nested workspace and writes the source/output manifest; stage-dsh verifies that manifest before staging.",
+      "evidence": [
+        {
+          "path": "package.json",
+          "lines": "104"
+        },
+        {
+          "path": "plugins/tocktutor/package.json",
+          "lines": "10"
+        },
+        {
+          "path": "scripts/stage-dsh.mjs",
+          "lines": "42-45, 1017, 1083"
+        },
+        {
+          "path": "scripts/tocktutor-build-manifest.mjs",
+          "lines": "27-45"
+        }
+      ],
+      "basis": "current source text only; no build or staging command was run by this reviewer"
+    },
+    {
+      "claim": "The root Desktop npm artifact pack runs the root build and pnpm pack, checks required Desktop declarations, and strips app dependency declarations; it is distinct from the staged release flow.",
+      "evidence": [
+        {
+          "path": "scripts/pack-desktop.mjs",
+          "lines": "14-46"
+        },
+        {
+          "path": "package.json",
+          "lines": "58-72, 166-216"
+        },
+        {
+          "path": "scripts/stage-dsh.mjs",
+          "lines": "737-809"
+        }
+      ],
+      "basis": "current source text and manifests only; no package artifact was created"
+    },
+    {
+      "claim": "The full Nix surface verifies the committed TockTutor manifest and installs the compiled TockTutor package outputs and dependency closures; TockTutor packages are not selected for the Web/TUI-only Nix surfaces.",
+      "evidence": [
+        {
+          "path": "nix/tockteam.nix",
+          "lines": "11-17, 117-120, 159-166, 226-245"
+        },
+        {
+          "path": "nix/register-plugins.py",
+          "lines": "38-56, 59-76"
+        },
+        {
+          "path": "tests/nix-collect-deps.test.ts",
+          "lines": "1-266"
+        }
+      ],
+      "basis": "current source text and focused tests only; no Nix evaluation or build was run"
+    },
+    {
+      "claim": "CI runs TockTutor typecheck and tests before build:tocktutor; release Desktop packaging uses the staged flow, whose manifest guard rejects stale tracked TockTutor outputs.",
+      "evidence": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "lines": "192-200"
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "lines": "101-144"
+        },
+        {
+          "path": "package.json",
+          "lines": "104-106, 127-136"
+        },
+        {
+          "path": "scripts/stage-dsh.mjs",
+          "lines": "42-45"
+        }
+      ],
+      "basis": "current workflow and source text only; no CI or release workflow was run"
+    },
+    {
+      "claim": "The focused packed tests create/package artifacts and some install a temporary consumer; they were read but not run, because workspace pretest/pack paths rebuild root dist and package prepack scripts can mutate compiled outputs.",
+      "evidence": [
+        {
+          "path": "plugins/tocktutor/package.json",
+          "lines": "10-14"
+        },
+        {
+          "path": "scripts/prepare-tocktutor-desktop-artifact.mjs",
+          "lines": "1-17"
+        },
+        {
+          "path": "scripts/pack-desktop.mjs",
+          "lines": "14-26, 50-58"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/packed-loader.test.ts",
+          "lines": "20-61, 225-246"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor/tests/packed-clients.test.ts",
+          "lines": "140-267"
+        }
+      ],
+      "basis": "current test and script text only; no test command was run"
+    }
+  ],
+  "openGaps": [
+    {
+      "id": "tocktutor-test-desktop-artifact-freshness",
+      "status": "unverified concern; not counted as a confirmed finding",
+      "observation": "The TockTutor workspace pretest prepares the Desktop tarball before recursive package tests. The preparation script calls pack-desktop, which runs the root build and packs the root package; the root package files include nested TockTutor lib/dist outputs. The reviewed CI order performs TockTutor typecheck and test before build:tocktutor. This raises a possible stale-output test-fixture concern if source/output files changed, but the immediate consumers and intended test artifact semantics were not fully established by this packaging-only read, and no package test was run.",
+      "evidence": [
+        {
+          "path": "plugins/tocktutor/package.json",
+          "lines": "10-14"
+        },
+        {
+          "path": "scripts/prepare-tocktutor-desktop-artifact.mjs",
+          "lines": "1-17"
+        },
+        {
+          "path": "scripts/pack-desktop.mjs",
+          "lines": "14-26"
+        },
+        {
+          "path": "package.json",
+          "lines": "58-69"
+        },
+        {
+          "path": "plugins/tocktutor/test-utils.ts",
+          "lines": "14-25"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "lines": "192-200"
+        }
+      ],
+      "followUp": "Confirm whether pack:desktop is intended to package current nested TockTutor outputs or only the Desktop contract fixture, and whether any packed test consumes those embedded outputs before classifying this concern."
+    }
+  ],
+  "verification": {
+    "testsRun": [],
+    "buildsRun": [],
+    "stagingOrInstallRuns": [],
+    "nativeOrBrowserLaunches": [],
+    "reason": "The assigned task was read-only and explicitly prohibited root builds, staging, installers, native/Desktop launches, and concurrent package/install tests while parent build verification was active.",
+    "testExecutionSafety": "Direct TockTutor workspace tests run pretest packaging; pack-desktop rebuilds and rewrites root dist, and package pnpm pack hooks can rebuild lib/dist. The inspected packed-loader tests also create temporary package artifacts/install fixtures with cleanup in finally, but their package-build side effects make them unsafe during the active serial build."
+  },
+  "readScope": [
+    {
+      "path": "scripts/build.mjs",
+      "sha256": "e6c5bff66f3f31842dfeaea0b7d7c79e6731c2783dd3c0b3debaefa972cc8f5c",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 441,
+      "readRanges": [
+        "1-441"
+      ],
+      "status": "fully_read",
+      "purpose": "root frontend, host/client bundle build and generated dist ownership"
+    },
+    {
+      "path": "scripts/build-dsh.mjs",
+      "sha256": "74918c37216615de66797de2e2dd5d2b3f5881227771bfe0c2af67be704c3da0",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 48,
+      "readRanges": [
+        "1-48"
+      ],
+      "status": "fully_read",
+      "purpose": "pinned DSH build entrypoint"
+    },
+    {
+      "path": "scripts/build-linux.mjs",
+      "sha256": "d800fb3b6bcdc201cebc4ba054237aa1d6fd415581e1a49d3e058b19aec74eee",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 45,
+      "readRanges": [
+        "1-45"
+      ],
+      "status": "fully_read",
+      "purpose": "Linux Desktop distribution packaging entrypoint"
+    },
+    {
+      "path": "scripts/build-mac.mjs",
+      "sha256": "931787e4f5744860fb31f9d23d3ed9ab649c583632a68e11580327b03c7e821d",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 42,
+      "readRanges": [
+        "1-42"
+      ],
+      "status": "fully_read",
+      "purpose": "macOS Desktop distribution packaging entrypoint"
+    },
+    {
+      "path": "scripts/build-tui.mjs",
+      "sha256": "1a2d5c08869c79a65d695e3bcec9b6cceff0b38a60c3d725728d1f88823933a8",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 152,
+      "readRanges": [
+        "1-152"
+      ],
+      "status": "fully_read",
+      "purpose": "TUI distribution packaging entrypoint"
+    },
+    {
+      "path": "scripts/build-web.mjs",
+      "sha256": "b8ffa4c9ad55c4b24a6e389e524e1de4240a9119f11a7890e43fd2a53a707829",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 176,
+      "readRanges": [
+        "1-176"
+      ],
+      "status": "fully_read",
+      "purpose": "Web distribution packaging entrypoint"
+    },
+    {
+      "path": "scripts/build-windows.mjs",
+      "sha256": "a100230617341340395208cece5805296224988c84544338782d2d2d8dd3f8e5",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 71,
+      "readRanges": [
+        "1-71"
+      ],
+      "status": "fully_read",
+      "purpose": "Windows portable archive packaging entrypoint"
+    },
+    {
+      "path": "scripts/stage-dsh.mjs",
+      "sha256": "bb3d4036679f68653acfe05964ff62c8cfb512dfcc7eec052cc274cea385ce1c",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 1116,
+      "readRanges": [
+        "1-1116"
+      ],
+      "status": "fully_read",
+      "purpose": "DSH runtime staging and TockTutor package installation"
+    },
+    {
+      "path": "scripts/stage-package-dependencies.mjs",
+      "sha256": "0be82687f1b56fe32499c3b83b2a26e6f3c786d834aa37cbd44e9fe57565084c",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 117,
+      "readRanges": [
+        "1-117"
+      ],
+      "status": "fully_read",
+      "purpose": "compiled package dependency closure staging"
+    },
+    {
+      "path": "scripts/install-lock.mjs",
+      "sha256": "fcaf977acd16a972b7d029f4f90cf9a953127d4292667784d718e1bb40d782ca",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 78,
+      "readRanges": [
+        "1-78"
+      ],
+      "status": "fully_read",
+      "purpose": "serialized installer ownership and stale lock recovery"
+    },
+    {
+      "path": "scripts/install-mac.mjs",
+      "sha256": "a178629e0da316fd2ecc3afcee223f8d20812dd876868326ee0bb6a3a09c29f3",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 177,
+      "readRanges": [
+        "1-177"
+      ],
+      "status": "fully_read",
+      "purpose": "atomic macOS app installation and rollback"
+    },
+    {
+      "path": "scripts/install-windows.mjs",
+      "sha256": "9a8cc61843196bffd11e9e98592cea800f300040288f3dd25f2b531a8fb77a45",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 341,
+      "readRanges": [
+        "1-341"
+      ],
+      "status": "fully_read",
+      "purpose": "Windows portable archive validation, promotion and rollback"
+    },
+    {
+      "path": "scripts/pack-desktop.mjs",
+      "sha256": "b5255e6707e8a8c445067ccc29f46c9590e5f68405cc05f050a5996eb873426a",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 58,
+      "readRanges": [
+        "1-58"
+      ],
+      "status": "fully_read",
+      "purpose": "root Desktop npm artifact pack flow"
+    },
+    {
+      "path": "scripts/prepare-tocktutor-desktop-artifact.mjs",
+      "sha256": "99f5e656e10e8af07285afab8f7adf8de1bee876e90fddefe9cdc6ce3f5eff4e",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 17,
+      "readRanges": [
+        "1-17"
+      ],
+      "status": "fully_read",
+      "purpose": "TockTutor test pretest Desktop artifact preparation"
+    },
+    {
+      "path": "scripts/tocktutor-build-manifest.mjs",
+      "sha256": "064389b3b71c0eef6d84dbb14d90f93841a74b0789a8e5942fd7b1fa085dbcd6",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 56,
+      "readRanges": [
+        "1-56"
+      ],
+      "status": "fully_read",
+      "purpose": "tracked TockTutor/shared UI source-output freshness manifest"
+    },
+    {
+      "path": "scripts/desktop-pack-environment.mjs",
+      "sha256": "55c3782a49106c9e03bb62884431b678cf3722220b6b46ec1b2bf0bd0938155c",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 10,
+      "readRanges": [
+        "1-10"
+      ],
+      "status": "fully_read",
+      "purpose": "pack environment and AppleDouble archive guard"
+    },
+    {
+      "path": "nix/collect-deps.py",
+      "sha256": "b7bed4f1184941035923b9d8766a1a3ab2f6a00184e3181d6339b36c2e7e12ee",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 141,
+      "readRanges": [
+        "1-141"
+      ],
+      "status": "fully_read",
+      "purpose": "Nix runtime dependency closure extraction"
+    },
+    {
+      "path": "nix/dsh-runtime-pinned.nix",
+      "sha256": "87a7e7a262ff286ad502d0c0b39a638188ad0ab1483f31da0c9f5a8ea9b29f4c",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 137,
+      "readRanges": [
+        "1-137"
+      ],
+      "status": "fully_read",
+      "purpose": "pinned DSH runtime derivation"
+    },
+    {
+      "path": "nix/pnpm-pinned.nix",
+      "sha256": "1f167f638832e9d12b876a3e403e9a61ac211b31cf54f3b9417fa71e24c623be",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 35,
+      "readRanges": [
+        "1-35"
+      ],
+      "status": "fully_read",
+      "purpose": "pinned pnpm derivation"
+    },
+    {
+      "path": "nix/register-plugins.py",
+      "sha256": "1c89fabd48d456bc7a2b86f85ddbb88d27c0c907adf033ff8135833eeacc4b90",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 162,
+      "readRanges": [
+        "1-162"
+      ],
+      "status": "fully_read",
+      "purpose": "Nix staged plugin manifest/output registration"
+    },
+    {
+      "path": "nix/smoke-native.cjs",
+      "sha256": "e8a5b10c9dfb5cb04ea27fd9182e11af7b23f4faf86eaed74cfaf9c1afa5ebbf",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 76,
+      "readRanges": [
+        "1-76"
+      ],
+      "status": "fully_read",
+      "purpose": "Nix native runtime smoke helper"
+    },
+    {
+      "path": "nix/tockteam.nix",
+      "sha256": "190c590b7711529a0bb4ebab0d4cfd899e9859b8293fafb8e641569551e175b8",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 368,
+      "readRanges": [
+        "1-368"
+      ],
+      "status": "fully_read",
+      "purpose": "surface-specific Nix package composition and TockTutor outputs"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "fe402b9d4e21173614d61c5aef56c1fb6009efc3304aaef2a690cd2310be7860",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 212,
+      "readRanges": [
+        "1-212"
+      ],
+      "status": "fully_read",
+      "purpose": "cross-platform core, runtime, and Nix CI integration"
+    },
+    {
+      "path": ".github/workflows/owned-process-windows-proof.yml",
+      "sha256": "c884fdf73778361d18c76428de932550ada9e05536c2956674e3495ca032d301",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 127,
+      "readRanges": [
+        "1-127"
+      ],
+      "status": "fully_read",
+      "purpose": "Windows owned-process and TockTutor packaged proof workflow"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "667f77452395f633667002354287ca4925510d003a2c4f7a85f37f430e24c313",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 188,
+      "readRanges": [
+        "1-188"
+      ],
+      "status": "fully_read",
+      "purpose": "release validation, Desktop/Web/TUI packaging and publication gates"
+    },
+    {
+      "path": ".github/workflows/search-native-debugger-probe.yml",
+      "sha256": "f09926913808a584bfc3c3dd0da60856af695d11942083833112fed86c2f5310",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 54,
+      "readRanges": [
+        "1-54"
+      ],
+      "status": "fully_read",
+      "purpose": "native debugger probe workflow"
+    },
+    {
+      "path": ".github/workflows/search-recovery-diagnostic.yml",
+      "sha256": "118d4a44544a98c980339c3431e171b8b91711da23cdc9544bb0fec60bb2716c",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 166,
+      "readRanges": [
+        "1-166"
+      ],
+      "status": "fully_read",
+      "purpose": "search recovery diagnostic workflow"
+    },
+    {
+      "path": ".github/workflows/tocklauncher-installed.yml",
+      "sha256": "b3a05bbd399ed64489e1ceb04d7ed00cd64cff0f82ed84f93c49cae90475c540",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 339,
+      "readRanges": [
+        "1-339"
+      ],
+      "status": "fully_read",
+      "purpose": "installed launcher workflow and Windows portable artifact lane"
+    },
+    {
+      "path": "flake.nix",
+      "sha256": "0493308b26f11400216aa562f3859ec50d164c7fdbd6d4767b25fd64d420e10a",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 65,
+      "readRanges": [
+        "1-65"
+      ],
+      "status": "fully_read",
+      "purpose": "Nix flake outputs and aliases"
+    },
+    {
+      "path": "flake.lock",
+      "sha256": "58e2c5c8f874a179b87acbf6444b7518757064bae31acbdbb83bbb84a1bec22f",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 27,
+      "readRanges": [
+        "1-27"
+      ],
+      "status": "fully_read",
+      "purpose": "Nix input lock graph"
+    },
+    {
+      "path": "package.json",
+      "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 314,
+      "readRanges": [
+        "1-314"
+      ],
+      "status": "fully_read",
+      "purpose": "root scripts, npm files, and electron-builder configuration"
+    },
+    {
+      "path": "plugins/tocktutor/package.json",
+      "sha256": "27e9104eb38eb8da5545db4762c7ec1c0d9bc17821abdf8432c358fbad867265",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 16,
+      "readRanges": [
+        "1-16"
+      ],
+      "status": "fully_read",
+      "purpose": "nested workspace scripts and test pretest lifecycle"
+    },
+    {
+      "path": "plugins/tocktutor/pnpm-workspace.yaml",
+      "sha256": "f53bda11ab5afb4bc34dc3b3305c30951d87aae6e240e3f5c468499be26248a1",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 25,
+      "readRanges": [
+        "1-25"
+      ],
+      "status": "fully_read",
+      "purpose": "nested workspace package and dependency-resolution configuration"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/package.json",
+      "sha256": "8b3fe66655cb73bdbb60f8a567c58e2022b8bbb6f5493dc84f7395e103a3253f",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 96,
+      "readRanges": [
+        "1-96"
+      ],
+      "status": "fully_read",
+      "purpose": "native adapter package exports, files, peers and scripts"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/package.json",
+      "sha256": "c4ea765d84607330fd847babf983eef8b24974ae52f776b5b323db9aa540364a",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 64,
+      "readRanges": [
+        "1-64"
+      ],
+      "status": "fully_read",
+      "purpose": "runtime package outputs, dependencies and scripts"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/package.json",
+      "sha256": "2f0b9da55bc0ca94ee07e46288168d8da61d18f5e1e9c11e363f9ec8fe6bcc3b",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 37,
+      "readRanges": [
+        "1-37"
+      ],
+      "status": "fully_read",
+      "purpose": "vault package exports, files and dependencies"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/package.json",
+      "sha256": "6d7a12cfeaafc09d8fd272020f22d30b4fd32d315cdde1cd7174aecfaa22bc02",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 75,
+      "readRanges": [
+        "1-75"
+      ],
+      "status": "fully_read",
+      "purpose": "Web clip package outputs, peers and scripts"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/package.json",
+      "sha256": "2f914cff930db68eca26d616812ea0a608b4f8b3c9a5b7f18793c46cf6426283",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 53,
+      "readRanges": [
+        "1-53"
+      ],
+      "status": "fully_read",
+      "purpose": "vault tools package outputs and peers"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/package.json",
+      "sha256": "96d7c9fb3cdd33e3c592276abd11cf8f7414cb9bb739c2f90195cea764b965e3",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 139,
+      "readRanges": [
+        "1-139"
+      ],
+      "status": "fully_read",
+      "purpose": "assistant package outputs, provenance/notices, peers and scripts"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/package.json",
+      "sha256": "1895efad471127cea3acc2d3f6e7074e3fc0b4208463e143bebc27a6a7daa588",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 98,
+      "readRanges": [
+        "1-98"
+      ],
+      "status": "fully_read",
+      "purpose": "import/export package outputs, peers and scripts"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json",
+      "sha256": "f2441fb20e9dc993a37d91718b997c3cca1cddbdc463fcfd05b460a3be9a1dc3",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 128,
+      "readRanges": [
+        "1-128"
+      ],
+      "status": "fully_read",
+      "purpose": "Workbench package outputs, dependencies and scripts"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor/package.json",
+      "sha256": "f0ce81a129cfb8473af05b8a7ece4bd496fdfba35d3562a296f14fd00f552239",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 42,
+      "readRanges": [
+        "1-42"
+      ],
+      "status": "fully_read",
+      "purpose": "aggregate package dependency and patch contract"
+    },
+    {
+      "path": "plugins/tocktutor/test-utils.ts",
+      "sha256": "1df3611e3206a4298f4113b0e202a3c0205fb9016ae29b36b2f8c4cbe9e9ccdf",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 128,
+      "readRanges": [
+        "1-128"
+      ],
+      "status": "fully_read",
+      "purpose": "shared packed-artifact test utilities and Desktop artifact path"
+    },
+    {
+      "path": "tests/tocktutor-build-manifest.test.ts",
+      "sha256": "e2200487b8b7910c256de5d0abbbae67a401695dcb4ee3a709a6ffbc890e0c03",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 114,
+      "readRanges": [
+        "1-114"
+      ],
+      "status": "fully_read",
+      "purpose": "manifest freshness and packaging environment tests"
+    },
+    {
+      "path": "tests/stage-dsh.test.ts",
+      "sha256": "0b34b171143c986371f2de3796cbeaec2a825ca6de7dc2d751662979bba79527",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 147,
+      "readRanges": [
+        "1-147"
+      ],
+      "status": "fully_read",
+      "purpose": "focused compiled dependency staging tests"
+    },
+    {
+      "path": "tests/install-lock.test.ts",
+      "sha256": "e415997327f782af145186011569ec92ab2f76918d3fbc49c187f76e302142ab",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 22,
+      "readRanges": [
+        "1-22"
+      ],
+      "status": "fully_read",
+      "purpose": "installer lock recovery tests"
+    },
+    {
+      "path": "tests/install-mac.test.ts",
+      "sha256": "2fc4380dec74bcb182cec09dfeada50f3dabd708930cd4a2ee9937376a2ee869",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 273,
+      "readRanges": [
+        "1-273"
+      ],
+      "status": "fully_read",
+      "purpose": "macOS install promotion and rollback tests"
+    },
+    {
+      "path": "tests/nix-collect-deps.test.ts",
+      "sha256": "c1be28f6ad5d6fd3306181d0dfc3125a452f3c6b427d11dede4bdeb61b8670b3",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 266,
+      "readRanges": [
+        "1-266"
+      ],
+      "status": "fully_read",
+      "purpose": "Nix source, dependency closure, and plugin registration tests"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/packed-loader.test.ts",
+      "sha256": "7f515fd9306fb57e8fffdc1875cee5d4134eaa99d2551b9901b017f9888288e3",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 246,
+      "readRanges": [
+        "1-246"
+      ],
+      "status": "fully_read",
+      "purpose": "fresh packed Desktop adapter Host/client Loader test"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/package-boundary.test.ts",
+      "sha256": "259764e733a8d5cc2fcbe5959c4f2de4ceae6cc94c2be39b9fe573c2c312d6f4",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 60,
+      "readRanges": [
+        "1-60"
+      ],
+      "status": "fully_read",
+      "purpose": "Desktop adapter package boundary contract tests"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor/tests/bundle-contract.test.ts",
+      "sha256": "285433354c6af0d0b543a2404cb58661a7ee4b2a101fa85858d77dcf65ec2936",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 96,
+      "readRanges": [
+        "1-96"
+      ],
+      "status": "fully_read",
+      "purpose": "aggregate TockTutor package/patch packing contract tests"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor/tests/loader-lifecycle.test.ts",
+      "sha256": "fe0ba364f33ac779ecc53710df6744fe06adf7c3ff94c56ead2e25238a4db74a",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 165,
+      "readRanges": [
+        "1-165"
+      ],
+      "status": "fully_read",
+      "purpose": "aggregate Loader activation/reload and Desktop patch tests"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor/tests/packed-clients.test.ts",
+      "sha256": "34ab8dc099c7c1c2051e9f2ba649e1d2b1503c93df67b96870fb3d222d1f4591",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 267,
+      "readRanges": [
+        "1-267"
+      ],
+      "status": "fully_read",
+      "purpose": "all-package tarball and packed ClientModule activation tests"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/packed-loader.test.ts",
+      "sha256": "b06c202a0dc4fbaaaf4275d88312961c04e785a7d15eac22c9be15ad46f7661e",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 386,
+      "readRanges": [
+        "1-386"
+      ],
+      "status": "fully_read",
+      "purpose": "packed assistant Host/client Loader and proposal smoke test"
+    },
+    {
+      "path": "tests/launcher-packaged.test.ts",
+      "sha256": "de6463cf4a6456c0a5ca3a2b00a551436d9e17401c8d3e2d44707ea2bea6b992",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 159,
+      "readRanges": [
+        "1-159"
+      ],
+      "status": "fully_read",
+      "purpose": "root Electron Builder resource inventory and packaged smoke contract tests"
+    },
+    {
+      "path": "tests/release-workflow.test.ts",
+      "sha256": "52e549a4767cb8094d784150ac9c71ce9b28f40d3c3d8059f3e3b30658a142a2",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 136,
+      "readRanges": [
+        "1-136"
+      ],
+      "status": "fully_read",
+      "purpose": "TockTutor CI/release and Nix workflow contract tests"
+    },
+    {
+      "path": "tests/launcher-installed.test.ts",
+      "sha256": "3b9967d3e34c90fffe688545fa6caa40b6a614cb8b9dd6249321297be4e36ecf",
+      "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "lineCount": 989,
+      "readRanges": [
+        "1-230",
+        "340-485",
+        "540-635",
+        "740-790",
+        "950-989"
+      ],
+      "status": "partially_read",
+      "purpose": "Windows portable installer/archive fixture tests and associated workflow evidence; unrelated suite sections unread"
+    }
+  ]
+}
