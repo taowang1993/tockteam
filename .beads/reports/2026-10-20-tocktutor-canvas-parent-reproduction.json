@@ -1,0 +1,57 @@
+{
+  "command": "Parent in-memory exact git1b21dace/current inspection modules; public createVaultInspection.canvas and .links provider fixtures",
+  "createdAt": "2026-10-20T00:31:32.497Z",
+  "sourceBefore": "e0d46ebd5f2d0e0563a78ed54e5c9ae442bb8b3201f0c08f9f301792ef7ec865",
+  "sourceAfter": "8960d5d074996cb4e9287fba726ab70f1b911d8d555e31f8e60123965f17fddb",
+  "before": {
+    "items": [
+      {
+        "id": "node-a",
+        "line": 4
+      },
+      {
+        "id": "edge-a",
+        "line": 7
+      }
+    ],
+    "links": [
+      {
+        "authoredTarget": "Target.md",
+        "line": 3
+      },
+      {
+        "authoredTarget": "Target.md",
+        "line": 4
+      }
+    ]
+  },
+  "after": {
+    "items": [
+      {
+        "id": "node-a",
+        "line": 11
+      },
+      {
+        "id": "edge-a",
+        "line": 14
+      }
+    ],
+    "links": [
+      {
+        "authoredTarget": "Target.md",
+        "line": 10
+      },
+      {
+        "authoredTarget": "Target.md",
+        "line": 16
+      }
+    ]
+  },
+  "directPackageCheck": {
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test",
+    "cwd": "plugins/tocktutor/packages/tockbot-note-vault",
+    "outcome": "101/101 passed",
+    "log": "/tmp/tocktutor-inspection-parent-tests-20261020.log"
+  },
+  "remaining": "Native/Desktop staged payload integration remains open in parent goal"
+}

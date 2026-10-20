@@ -197,6 +197,150 @@ test('provider-input inspection reuses all eight read-only operations without a 
   assert.equal(provider.readPaths.includes('unsupported.txt'), false)
 })
 
+test('Canvas item line numbers follow root arrays across key and nesting cases', async () => {
+  const inspect = async content => {
+    const entry = {
+      path: 'board.canvas',
+      kind: 'document',
+      createdMs: 1,
+      modifiedMs: 1,
+      size: Buffer.byteLength(content),
+      revision: 'revision:board.canvas',
+    }
+    const inspection = createVaultInspection({
+      async list() { return { entries: [entry], cursor: null, complete: true, truncated: false, truncationReason: null, warnings: [] } },
+      async read(path) { return { path, content, revision: entry.revision } },
+    }, limits)
+    const result = await inspection.canvas({ path: entry.path })
+    return result.items.map(({ id, line }) => ({ id, line }))
+  }
+  const cases = [
+    {
+      name: 'nested metadata arrays before root arrays',
+      content: [
+        '{',
+        '  "metadata": {',
+        '    "nodes": [',
+        '      {"id":"metadata-node"}',
+        '    ],',
+        '    "edges": [',
+        '      {"id":"metadata-edge"}',
+        '    ]',
+        '  },',
+        '  "nodes": [',
+        '    {"id":"node-a","type":"text"}',
+        '  ],',
+        '  "edges": [',
+        '    {"id":"edge-a","fromNode":"node-a","toNode":"node-a"}',
+        '  ]',
+        '}',
+      ].join('\n'),
+      expected: [{ id: 'node-a', line: 11 }, { id: 'edge-a', line: 14 }],
+    },
+    {
+      name: 'escaped root array keys',
+      content: [
+        '{',
+        '  "\\u006eodes": [',
+        '    {"id":"escaped-node"}',
+        '  ],',
+        '  "\\u0065dges": [',
+        '    {"id":"escaped-edge","fromNode":"escaped-node","toNode":"escaped-node"}',
+        '  ]',
+        '}',
+      ].join('\n'),
+      expected: [{ id: 'escaped-node', line: 3 }, { id: 'escaped-edge', line: 6 }],
+    },
+    {
+      name: 'metadata arrays after root arrays',
+      content: [
+        '{',
+        '  "nodes": [',
+        '    {"id":"root-node"}',
+        '  ],',
+        '  "edges": [',
+        '    {"id":"root-edge","fromNode":"root-node","toNode":"root-node"}',
+        '  ],',
+        '  "metadata": {',
+        '    "nodes": [{"id":"metadata-node"}],',
+        '    "edges": [{"id":"metadata-edge"}]',
+        '  }',
+        '}',
+      ].join('\n'),
+      expected: [{ id: 'root-node', line: 3 }, { id: 'root-edge', line: 6 }],
+    },
+    {
+      name: 'last duplicate root arrays used by JSON.parse',
+      content: [
+        '{',
+        '  "nodes": [{"id":"old-node"}],',
+        '  "nodes": [',
+        '    {"id":"final-node"}',
+        '  ],',
+        '  "edges": [{"id":"old-edge","fromNode":"final-node","toNode":"final-node"}],',
+        '  "edges": [',
+        '    {"id":"final-edge","fromNode":"final-node","toNode":"final-node"}',
+        '  ]',
+        '}',
+      ].join('\n'),
+      expected: [{ id: 'final-node', line: 4 }, { id: 'final-edge', line: 8 }],
+    },
+    {
+      name: 'string values containing key-like and bracket text',
+      content: [
+        '{',
+        '  "note": "literal \\\"nodes\\\": [{}, \\\"edges\\\": []]",',
+        '  "nodes": [',
+        '    {"id":"string-node"}',
+        '  ],',
+        '  "edges": [',
+        '    {"id":"string-edge","fromNode":"string-node","toNode":"string-node"}',
+        '  ]',
+        '}',
+      ].join('\n'),
+      expected: [{ id: 'string-node', line: 4 }, { id: 'string-edge', line: 7 }],
+    },
+  ]
+
+  for (const { name, content, expected } of cases) {
+    assert.deepEqual(await inspect(content), expected, name)
+  }
+})
+
+test('Canvas link records use each root file node field line, not matching metadata', async () => {
+  const contents = new Map([
+    ['board.canvas', [
+      '{',
+      '  "metadata": {',
+      '    "file": "Target.md",',
+      '    "nodes": [{"id":"metadata","type":"file","file":"Target.md"}]',
+      '  },',
+      '  "nodes": [',
+      '    {',
+      '      "id": "first",',
+      '      "type": "file",',
+      '      "file":',
+      '        "Target.md"',
+      '    },',
+      '    {',
+      '      "id": "second",',
+      '      "type": "file",',
+      '      "file": "Target.md"',
+      '    }',
+      '  ],',
+      '  "edges": []',
+      '}',
+    ].join('\n')],
+    ['Target.md', '# Target\n'],
+  ])
+  const result = await rewriteInspection(contents).links({ path: 'board.canvas' })
+
+  assert.deepEqual(result.outgoingDetails.map(({ authoredTarget, line }) => ({ authoredTarget, line })), [
+    { authoredTarget: 'Target.md', line: 10 },
+    { authoredTarget: 'Target.md', line: 16 },
+  ])
+})
+
 test('keeps runtime icon and WebM audio attachments in inspection lists and graphs', async () => {
   const entries = [
     { path: 'Icon.ICO', mediaKind: 'image' },

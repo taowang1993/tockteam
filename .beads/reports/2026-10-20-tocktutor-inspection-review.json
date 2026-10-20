@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "report": "2026-10-20-tocktutor-inspection-review",
+  "generatedAt": "2026-10-20T00:27:45Z",
+  "reviewer": "/root/webclip_review",
+  "objective": "File-by-file correctness, data-preservation, security, performance, architecture, and test-quality review of the first-party TockTutor Note Vault package.",
+  "revisionContext": {
+    "reviewStartedAtHead": "4ff2b3151ea0caa1d8f343f8c6aa341d8f3b57e3",
+    "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+    "packageFilesChangedByConcurrentCommitsDuringReview": false,
+    "note": "HEAD advanced through parent-owned work in other paths. No committed change during this review altered an assigned package file. The two package worktree edits listed below are this review's source and regression-test changes.",
+    "packageSourceChangesByThisReview": [
+      "plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+      "plugins/tocktutor/packages/tockbot-note-vault/test/inspection.test.js"
+    ]
+  },
+  "scope": {
+    "package": "plugins/tocktutor/packages/tockbot-note-vault",
+    "trackedPackageFiles": 9,
+    "firstPartyTextFilesAssigned": 9,
+    "firstPartyTextFilesFullyReviewed": 9,
+    "firstPartyTextFilesPartiallyReviewed": 0,
+    "firstPartyTextFilesUnread": 0,
+    "initialTextLineCountFromInventory": 10387,
+    "currentReviewedTextLineCount": 10645,
+    "generatedDirectory": "plugins/tocktutor/packages/tockbot-note-vault/lib/",
+    "generatedOutputStatus": "Excluded from this source review and not built; parent owns generated payload verification.",
+    "thirdPartySource": "No assigned package file was excluded as vendored. Ported and adapted first-party parser and inspection code was reviewed in full."
+  },
+  "contextRead": [
+    {
+      "path": "AGENTS.md",
+      "reviewedRanges": "1-188",
+      "status": "fully-read"
+    },
+    {
+      "path": ".agents/references/tocktutor.md",
+      "reviewedRanges": "1-455",
+      "status": "fully-read"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "reviewedRanges": "entire file (1-92)",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/tdd/SKILL.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/tdd/references/tests.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/tdd/references/interface-design.md",
+      "reviewedRanges": "entire file",
+      "status": "fully-read"
+    }
+  ],
+  "portingProvenance": {
+    "status": "Reviewed as first-party implementation; provenance is recorded separately and does not remove any file from coverage.",
+    "upstreamTockbotCommit": "a1f11e92236df639c3f5b004feee62bb9c2e0a57",
+    "productionCode": [
+      "Attachment extension policy in index.js and inspection.js derives from apps/web/src/components/notes/NotesMediaEmbeds.ts.",
+      "Inline footnote behavior in inspection.js derives from NotesFootnotes.ts; the ported inline form and Pennivo adaptation were reviewed.",
+      "documentStats in inspection.js derives from NotesEditorTools.ts::getNoteStats.",
+      "Path rewriting in inspection.js adapts apps/web/src/lib/notes-compat/link-rewriter.ts and link-syntax.ts.",
+      "Unlinked mention scanning in inspection.js adapts NotesMentions.ts::buildUnlinkedMentions."
+    ],
+    "testContracts": "test/vault.test.js documents pinned Tockbot contract sources for search-files.ts, outline.ts, link-scan.ts, notes-tags.ts, NotesSmartViews.ts, NotesGraph.ts, NotesCanvasNodes.ts, and NotesMentions.ts; Pennivo v1.4.0 adaptations are identified in the tests."
+  },
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/LICENSE",
+      "purpose": "Package license text.",
+      "sha256": "b80844dd6f75c798641bf21731f905aefd4fb18b9ef8c293253c18cfc866dfe0",
+      "lineCount": 11,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 11,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/README.md",
+      "purpose": "Package overview and usage documentation.",
+      "sha256": "8a9465ad83eac89b693d9fb43dc320d2d88cb2aeba4b2218056984baebd89874",
+      "lineCount": 84,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 84,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/cordis.patch.yml",
+      "purpose": "Cordis composition patch for the Note Vault package.",
+      "sha256": "f66044b792835ed6fa5a04b992079b24ee5adeacd3dac66801731a0af2b4c2a7",
+      "lineCount": 5,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 5,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/index.js",
+      "purpose": "Host plugin implementation and public Note Vault operation wiring.",
+      "sha256": "9b3c2c347ef4e7eb73a5ce123ac444e8630cbf553a785edc2da95ddc0c96329a",
+      "lineCount": 928,
+      "lastCommittedRevision": "a97abf412b559653bc6a297a65e287f95c33b9ad",
+      "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 928,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/inspection.d.ts",
+      "purpose": "Public TypeScript contracts for Note Vault inspection requests and results.",
+      "sha256": "a426daa2aca254c95c14d6dcb5f2678f41676bd263c0ad4173b8eabd2aa5cafd",
+      "lineCount": 481,
+      "lastCommittedRevision": "746f58e4c227a1b2b690d00d0f73f438d6def4d4",
+      "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 481,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+      "purpose": "Read-only vault inspection, parsing, search, link, graph, Canvas, and Base behavior.",
+      "sha256": "8960d5d074996cb4e9287fba726ab70f1b911d8d555e31f8e60123965f17fddb",
+      "lineCount": 4866,
+      "lastCommittedRevision": "118c1802fb83d714be5dfe41f65759d24951bd20",
+      "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "workingTreeChangeByThisReview": true,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 4866,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "Two confirmed Canvas citation defects were fixed with public-API regression coverage; no additional confirmed finding.",
+      "findingIds": [
+        "NV-01",
+        "NV-02"
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/package.json",
+      "purpose": "Package metadata, export map, scripts, and dependency declarations.",
+      "sha256": "2f0b9da55bc0ca94ee07e46288168d8da61d18f5e1e9c11e363f9ec8fe6bcc3b",
+      "lineCount": 37,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 37,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/test/inspection.test.js",
+      "purpose": "Direct tests for inspection APIs, parsing, query limits, and returned metadata.",
+      "sha256": "319701736bbbbcdd515ec8e6068dc26ffda45280fe6b812612ba3ee658d59e68",
+      "lineCount": 2441,
+      "lastCommittedRevision": "0bf233766a043ab6d95efa8c7459f4f094e82844",
+      "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "workingTreeChangeByThisReview": true,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 2441,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "Added public Canvas API regression cases for root arrays, duplicate keys, escaped names, string values, and per-node field lines.",
+      "findingIds": [
+        "NV-01",
+        "NV-02"
+      ]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/test/vault.test.js",
+      "purpose": "Vault provider and pinned behavior-contract tests, including cleanup-sensitive fixtures.",
+      "sha256": "a15aeb69d2b3bc42e28eab1cb856de9d9b9b6dcf7e2973bd50de650024972c3e",
+      "lineCount": 1792,
+      "lastCommittedRevision": "10379259ed57c0150ff8c550c5945e81e449902d",
+      "reviewedHead": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "workingTreeChangeByThisReview": false,
+      "reviewedRanges": [
+        {
+          "startLine": 1,
+          "endLine": 1792,
+          "completeness": "full"
+        }
+      ],
+      "status": "fully-reviewed",
+      "disposition": "No confirmed finding in the reviewed file.",
+      "findingIds": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "NV-01",
+      "number": 1,
+      "severity": "Low",
+      "title": "Canvas item citations can point into nested metadata instead of root items",
+      "impact": "Valid Canvas documents with nested metadata.nodes or metadata.edges can return incorrect line numbers from the public canvas inspection API. Users following those citations land on metadata or unrelated content rather than the displayed node or edge.",
+      "affectedPaths": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+          "lines": "3712-3764, 3858-3864, 3887-3950"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-vault/test/inspection.test.js",
+          "lines": "200-308"
+        }
+      ],
+      "reproduction": {
+        "workingDirectory": "plugins/tocktutor/packages/tockbot-note-vault/",
+        "command": "node --test --test-name-pattern='Canvas item line numbers come from root arrays' test/inspection.test.js",
+        "observedBeforeFix": "A valid JSON fixture with metadata.nodes and metadata.edges before the root arrays returned line 4/7 for root items authored on lines 11/14.",
+        "coverageAdded": "The public inspection.canvas API now checks nested metadata before and after root arrays, escaped root property names, duplicate root keys using JSON.parse final-key semantics, and string values containing key-like or bracket-like text."
+      },
+      "fix": "Replaced textual key search with a JSON-aware root-array scanner that respects nesting and quoted strings, decodes escaped property names, and selects the last matching top-level array like JSON.parse. Item scanning is bounded to the configured Canvas node and edge limits.",
+      "verificationStatus": "Fixed in the working tree; focused and full direct package tests pass. Parent independent review and generated payload verification remain.",
+      "beadsIssue": "tockteam-e7yh"
+    },
+    {
+      "id": "NV-02",
+      "number": 2,
+      "severity": "Low",
+      "title": "Canvas file links can cite a metadata or different node field",
+      "impact": "Canvas link results can report the line of a matching file value elsewhere in the document instead of the file property belonging to the root file node. This gives users an incorrect source location in outgoing-link details and Canvas graph links, especially when nodes share a target.",
+      "affectedPaths": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+          "lines": "3063-3081, 3712-3856"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-vault/test/inspection.test.js",
+          "lines": "310-342"
+        }
+      ],
+      "reproduction": {
+        "workingDirectory": "plugins/tocktutor/packages/tockbot-note-vault/",
+        "command": "node --test --test-name-pattern='Canvas item line numbers|Canvas link records use each root file node' test/inspection.test.js",
+        "observedBeforeFix": "For two root file nodes targeting Target.md, with earlier matching metadata fields, outgoing link locations were lines 3/4 instead of the authored root file-property lines 10/16.",
+        "coverageAdded": "A public inspection.links test uses nested metadata, duplicate targets in two root file nodes, and a multiline file value; each result must cite its own root node's file property line."
+      },
+      "fix": "Canvas link records now pair parsed root nodes with their individual root array-item ranges and scan only each item's own top-level object fields for the file property. The line remains the authored property-key line when the value is on a later line.",
+      "verificationStatus": "Fixed in the working tree; focused and full direct package tests pass. Parent independent review and generated payload verification remain.",
+      "beadsIssue": "tockteam-e7yh"
+    }
+  ],
+  "unverifiedConcerns": [
+    {
+      "concern": "A synthetic merge request whose mergedContent omits a source heading/anchor may yield a rewrite plan that cannot preserve that anchor.",
+      "whyUnverified": "The current Workbench producer appends the complete source body, re-composes after rebasing, and the merge confirmation path blocks incompatible dispositions when requiresKeepSource is true. No reachable product producer omitting the source anchor was established, so this is not counted as a finding and no fail-closed behavior was added. Parent reviewed this contract and directed that the synthetic edge remain uncounted."
+    }
+  ],
+  "verification": [
+    {
+      "phase": "RED",
+      "command": "node --test --test-name-pattern='Canvas item line numbers come from root arrays' test/inspection.test.js",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-note-vault/",
+      "exitCode": 1,
+      "result": "Before the root-array fix, the public API regression failed: nested metadata caused root Canvas item citations to be lines 4/7 instead of 11/14."
+    },
+    {
+      "phase": "RED",
+      "command": "node --test --test-name-pattern='Canvas item line numbers|Canvas link records use each root file node' test/inspection.test.js",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-note-vault/",
+      "exitCode": 1,
+      "result": "Before the link-location fix, the item case passed and the link case failed: metadata lines 3/4 were returned instead of root node file-property lines 10/16."
+    },
+    {
+      "phase": "GREEN",
+      "command": "node --test --test-name-pattern='Canvas item line numbers|Canvas link records use each root file node' test/inspection.test.js",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-note-vault/",
+      "exitCode": 0,
+      "result": "Both focused Canvas public-API tests passed, including nested and escaped root keys, duplicate root arrays, string contents with key-like text, duplicate link targets, and multiline file values."
+    },
+    {
+      "command": "node --check index.js && node --check inspection.js",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-note-vault/",
+      "exitCode": 0,
+      "result": "Both JavaScript syntax checks passed."
+    },
+    {
+      "command": "node --test",
+      "workingDirectory": "plugins/tocktutor/packages/tockbot-note-vault/",
+      "exitCode": 0,
+      "result": "All 101 direct package tests passed. Test cleanup behavior was inspected first; temporary test roots are removed in finally blocks and the suite starts no child processes."
+    },
+    {
+      "command": "git diff --check -- plugins/tocktutor/packages/tockbot-note-vault/inspection.js plugins/tocktutor/packages/tockbot-note-vault/test/inspection.test.js",
+      "workingDirectory": ".",
+      "exitCode": 0,
+      "result": "No whitespace errors in the two reviewed worktree edits."
+    }
+  ],
+  "gaps": [
+    {
+      "item": "Generated package payload verification",
+      "status": "Not run by this review; parent owns the nested build checkpoint and generated outputs."
+    },
+    {
+      "item": "Full wrappers, native launcher, browser UI, and installation checks",
+      "status": "Not run; the assignment prohibited these, and the confirmed behavior was exercised through direct public API tests."
+    }
+  ],
+  "parentVerification": {
+    "date": "2026-10-20T00:31:44.311Z",
+    "independentReproduction": ".beads/reports/2026-10-20-tocktutor-canvas-parent-reproduction.json",
+    "directTests": {
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test",
+      "cwd": "plugins/tocktutor/packages/tockbot-note-vault",
+      "passed": 101,
+      "failed": 0
+    },
+    "changedSourceAndTestDiffReviewed": true,
+    "generatedBoundary": "This package directly ships index.js and inspection.js; nested build manifest refreshed, Desktop staged copy still pending."
+  }
+}

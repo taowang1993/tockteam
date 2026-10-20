@@ -3064,21 +3064,20 @@ function canvasLinkRecords(content, relativePath, signal, budget = null) {
   try {
     const canvas = JSON.parse(content)
     if (!Array.isArray(canvas.nodes)) return []
-    let searchOffset = 0
     const records = []
-    for (const node of canvas.nodes) {
+    let index = 0
+    for (const range of jsonArrayItemRanges(content, 'nodes')) {
+      const node = canvas.nodes[index]
+      index += 1
       signal.throwIfAborted()
       if (node?.type !== 'file' || typeof node.file !== 'string' || !node.file.trim()) continue
       if (!consumeLinkWork(budget)) break
-      const pattern = new RegExp(`"file"\\s*:\\s*${escapeRegex(JSON.stringify(node.file))}`, 'u')
-      const match = pattern.exec(content.slice(searchOffset))
-      const offset = match ? searchOffset + match.index : -1
-      if (match) searchOffset = offset + match[0].length
+      const line = range ? jsonObjectStringPropertyLine(content, range, 'file') : null
       records.push({
         authoredTarget: node.file.trim(),
         displayText: typeof node.label === 'string' ? node.label : node.file.trim(),
         kind: 'canvas-file',
-        line: offset < 0 ? 1 : content.slice(0, offset).split('\n').length,
+        line: line ?? range?.line ?? 1,
       })
     }
     return records
@@ -3710,42 +3709,157 @@ async function vaultFacets(input, directory, limit, config, signal, cursor) {
   }
 }
 
-function jsonArrayItemLines(content, key) {
-  const keyMatch = new RegExp(`${escapeRegex(JSON.stringify(key))}\\s*:\\s*\\[`, 'u').exec(content)
-  if (!keyMatch) return []
-  const lines = []
-  let squareDepth = 1
-  let curlyDepth = 0
+function jsonRootArrayStart(content, key) {
+  let arrayStart = -1
+  let rootCurlyDepth = 0
+  let rootSquareDepth = 0
+  let previousSignificant = ''
+  let stringStart = -1
+  let propertyKey = false
   let string = false
   let escaped = false
-  let expectingItem = true
-  for (let index = keyMatch.index + keyMatch[0].length; index < content.length; index += 1) {
+  for (let index = 0; index < content.length; index += 1) {
     const character = content[index]
     if (string) {
       if (escaped) escaped = false
       else if (character === '\\') escaped = true
-      else if (character === '"') string = false
-      continue
-    }
-    if (character === '"') {
-      string = true
-      if (squareDepth === 1 && curlyDepth === 0 && expectingItem) {
-        lines.push(content.slice(0, index).split('\n').length)
-        expectingItem = false
+      else if (character === '"') {
+        if (propertyKey && JSON.parse(content.slice(stringStart, index + 1)) === key) {
+          let valueStart = index + 1
+          while (/\s/u.test(content[valueStart] ?? '')) valueStart += 1
+          if (content[valueStart] === ':') {
+            valueStart += 1
+            while (/\s/u.test(content[valueStart] ?? '')) valueStart += 1
+            if (content[valueStart] === '[') arrayStart = valueStart
+          }
+        }
+        string = false
+        previousSignificant = '"'
       }
       continue
     }
-    if (squareDepth === 1 && curlyDepth === 0 && expectingItem && !/[\s,\]]/u.test(character)) {
-      lines.push(content.slice(0, index).split('\n').length)
-      expectingItem = false
+    if (character === '"') {
+      stringStart = index
+      propertyKey = rootCurlyDepth === 1 && rootSquareDepth === 0
+        && (previousSignificant === '{' || previousSignificant === ',')
+      string = true
+      continue
     }
-    if (character === '[') squareDepth += 1
-    else if (character === ']') {
-      if (squareDepth === 1 && curlyDepth === 0) break
-      squareDepth -= 1
-    } else if (character === '{') curlyDepth += 1
+    if (/\s/u.test(character)) continue
+    if (character === '{') rootCurlyDepth += 1
+    else if (character === '}') rootCurlyDepth -= 1
+    else if (character === '[') rootSquareDepth += 1
+    else if (character === ']') rootSquareDepth -= 1
+    previousSignificant = character
+  }
+  return arrayStart
+}
+
+function *jsonArrayItemRanges(content, key) {
+  const arrayStart = jsonRootArrayStart(content, key)
+  if (arrayStart < 0) return
+  let index = arrayStart + 1
+  let line = content.slice(0, arrayStart + 1).split('\n').length
+  let squareDepth = 1
+  let curlyDepth = 0
+  while (index < content.length) {
+    while (/\s/u.test(content[index] ?? '')) {
+      if (content[index] === '\n') line += 1
+      index += 1
+    }
+    if (content[index] === ']') return
+    const start = index
+    const startLine = line
+    let string = false
+    let escaped = false
+    for (; index < content.length; index += 1) {
+      const character = content[index]
+      if (string) {
+        if (escaped) escaped = false
+        else if (character === '\\') escaped = true
+        else if (character === '"') string = false
+        if (character === '\n') line += 1
+        continue
+      }
+      if (character === '"') {
+        string = true
+        continue
+      }
+      if (character === '[') squareDepth += 1
+      else if (character === ']') {
+        if (squareDepth === 1 && curlyDepth === 0) {
+          yield { end: index, line: startLine, start }
+          return
+        }
+        squareDepth -= 1
+      } else if (character === '{') curlyDepth += 1
+      else if (character === '}') curlyDepth -= 1
+      else if (character === ',' && squareDepth === 1 && curlyDepth === 0) {
+        yield { end: index, line: startLine, start }
+        index += 1
+        break
+      }
+      if (character === '\n') line += 1
+    }
+  }
+}
+
+function jsonObjectStringPropertyLine(content, item, key) {
+  let line = item.line
+  let curlyDepth = 0
+  let squareDepth = 0
+  let previousSignificant = ''
+  let stringStart = -1
+  let propertyKey = false
+  let string = false
+  let escaped = false
+  let propertyLine = null
+  for (let index = item.start; index < item.end; index += 1) {
+    const character = content[index]
+    if (string) {
+      if (escaped) escaped = false
+      else if (character === '\\') escaped = true
+      else if (character === '"') {
+        if (propertyKey && JSON.parse(content.slice(stringStart, index + 1)) === key) {
+          let valueStart = index + 1
+          while (/\s/u.test(content[valueStart] ?? '')) valueStart += 1
+          if (content[valueStart] === ':') {
+            valueStart += 1
+            while (/\s/u.test(content[valueStart] ?? '')) valueStart += 1
+            if (content[valueStart] === '"') propertyLine = line
+          }
+        }
+        string = false
+        previousSignificant = '"'
+      }
+      if (character === '\n') line += 1
+      continue
+    }
+    if (character === '"') {
+      stringStart = index
+      propertyKey = curlyDepth === 1 && squareDepth === 0
+        && (previousSignificant === '{' || previousSignificant === ',')
+      string = true
+      continue
+    }
+    if (/\s/u.test(character)) {
+      if (character === '\n') line += 1
+      continue
+    }
+    if (character === '{') curlyDepth += 1
     else if (character === '}') curlyDepth -= 1
-    else if (character === ',' && squareDepth === 1 && curlyDepth === 0) expectingItem = true
+    else if (character === '[') squareDepth += 1
+    else if (character === ']') squareDepth -= 1
+    previousSignificant = character
+  }
+  return propertyLine
+}
+
+function jsonArrayItemLines(content, key, limit) {
+  const lines = []
+  for (const item of jsonArrayItemRanges(content, key)) {
+    lines.push(item.line)
+    if (lines.length >= limit) break
   }
   return lines
 }
@@ -3804,7 +3918,7 @@ function parseCanvasItems(content, warnings) {
     return value.slice(0, MAX_CANVAS_STRING_CHARS)
   }
   const number = (value, fallback) => typeof value === 'number' && Number.isFinite(value) ? value : fallback
-  const nodeLines = jsonArrayItemLines(content, 'nodes')
+  const nodeLines = jsonArrayItemLines(content, 'nodes', MAX_CANVAS_NODES)
   const nodes = rawNodes.slice(0, MAX_CANVAS_NODES).flatMap((entry, index) => {
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return []
     const id = itemId(entry.id)
@@ -3832,7 +3946,7 @@ function parseCanvasItems(content, warnings) {
     }]
   })
   const nodeIds = new Set(nodes.map(node => node.id))
-  const edgeLines = jsonArrayItemLines(content, 'edges')
+  const edgeLines = jsonArrayItemLines(content, 'edges', MAX_CANVAS_EDGES)
   const edges = rawEdges.slice(0, MAX_CANVAS_EDGES).flatMap((entry, index) => {
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return []
     const id = itemId(entry.id)
