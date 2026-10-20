@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 76b0365561a12bd67d9820cedbdc512f68734bf4 adds bounded non-scaling shape-stroke source and preserves intrinsic root-host fit. Compiled behavioral RED→GREEN,10Foundation fixtures/549data,noEmit0,universal bridge compile-only0,independent source/data review/all3refs. All658pins/37IDschecked; use-level/native/installed/full acceptanceOPEN.",
+  "checkpoint": "Source a67d17c2867353ccfecefba6d0e73b4592a2ab39 adds bounded undashed zero-length line cap source. Compiled behavioral RED2->GREEN251/expanded275,final6Foundationfixtures448data,noEmit0,universalcompile-only0,independentall3review/data. All658pins/37IDschecked; actualnative/installed/fullacceptanceOPEN.",
   "goal": {
     "active": true,
     "id": null,
@@ -2459,7 +2459,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-paint.h",
-      "sha256": "0f168926bd587fa60787f349f134971209fd8f4c6ecde63906ff11ac282304f7"
+      "sha256": "af9987da7e3dd8050efb7d7cf3ad51bd1c17dffcf859a0fe94ca61527594c168"
     },
     {
       "path": "tests/user-raycast-svg-primitives-native.test.ts",
@@ -2471,15 +2471,15 @@
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "583a48424b93953a347a55027f22c564b717a09c27a7df0ccd94780d0682a688"
+      "sha256": "8f41035a95687a9650b3c56851342244522ea41d2d3aaad275d7942512fff2db"
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "9d425954b59883c0444f9037181ca2d9affbc0239e72cdbcde95258f1b116ce9"
+      "sha256": "301be5afe33feb85ee1db45ee4422b2cb70932c5a0b0875928ed923c611633d2"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
-      "sha256": "47a0373f56fa7242fbe25f91af98341227fcdf9a129269971ff7084bfd51f958"
+      "sha256": "31fd7fe3f45709471335e1b1c45eb7095cabf39c199128e920111767df7e6f29"
     },
     {
       "path": "src/user-raycast-menu-svg-bounds.h",
@@ -2643,11 +2643,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-space.h",
-      "sha256": "cfca549fd2afcf72b0b5750068122084e73969f9726040bf5d7d0ed163f22e7f"
+      "sha256": "342f71214494ba4b7f60ad16d9738dc42652d3cb0c9db2378263fe7c96e4ca3e"
     },
     {
       "path": "tests/fixtures/user-raycast-svg-stroke-vectors.ts",
-      "sha256": "691e1118c7b8a06109994c915bcecb90feaea8dc581a57df806408bc07cf3b3b"
+      "sha256": "b7aae05d94175debf95490eb585dc28156e8c1bb9c029b44b264b0b54dedc4af"
     }
   ],
   "verification": {
@@ -10393,6 +10393,27 @@
       "currentConfirmedFindings": 0,
       "intrinsicRootViewportHost": true,
       "useLevelVectorEffectSupported": false,
+      "nativeModuleLoaded": false,
+      "actualDrawingExecuted": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 658
+    },
+    "nativeMenuSVGCapDot": {
+      "sourceCommit": "a67d17c2867353ccfecefba6d0e73b4592a2ab39",
+      "report": ".beads/reports/2026-10-20-raycast-svg-cap-dot.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-cap-dot.json",
+      "proofSha256": "5850dc357e6939a710bebb88b89beb58bc9d7462b2497b11c558aef79c02d907",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.12"
+      ],
+      "parentTests": 6,
+      "parentDataCases": 448,
+      "independentTests": 3,
+      "independentDataCases": 332,
+      "countsOverlap": true,
+      "currentConfirmedFindings": 0,
+      "squareHostDirectionIsExplicitInterpretation": true,
       "nativeModuleLoaded": false,
       "actualDrawingExecuted": false,
       "installedChanged": false,
