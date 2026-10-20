@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source c2c587aa5a6ec3958117b58f5002b34034d458b8 prepares opt-in9shape coverage diagnostic; universalcompile/noEmit0/defaultskip, binaryunexecuted/contextpixelpermissionpending;682pins37requirements196entries, allpriorhistoryandfalsecompletionpreserved.",
+  "checkpoint": "Approved fixed9shape nativecoverage check passes parent+independent; binaryunion9/9 and9216reducedbytes, observedordinaryAAoverlap/seamdifferences.682pins/37requirements/196priorentries preserved;197current entries; arcsintegration/fullgoalopen.",
   "goal": {
     "active": true,
     "id": null,
@@ -11159,6 +11159,27 @@
       "sourcePaths": [
         "tests/user-raycast-svg-stroke-coverage-native.test.ts"
       ]
+    },
+    "nativeMenuSVGStrokeCoverageNative": {
+      "sourceCheckpoint": "e8ea2b1df7f4926aec9ddb489dac979a073188e1",
+      "issue": "tockteam-qwzg.8.14.13.6.20.5.6.2",
+      "report": ".beads/reports/2026-10-21-raycast-svg-stroke-coverage-native.md",
+      "proof": ".beads/reports/2026-10-21-raycast-svg-stroke-coverage-native.json",
+      "proofSha256": "36881b2fac86ca2d924446b4a15fd4f491791c3ff20f53fcc1da3624fee58f42",
+      "parentNativeExit": 0,
+      "independentNativeExit": 0,
+      "fixedShapes": 9,
+      "binaryUnionComparisons": 9,
+      "reducedByteComparisons": 9216,
+      "compiledArchitectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "executedArchitecture": "arm64",
+      "nativeBitmapContextAndPixelChecks": true,
+      "productBehaviorChanged": false,
+      "activeArcsAdmissionChanged": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
