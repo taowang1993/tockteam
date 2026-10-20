@@ -1,0 +1,122 @@
+{
+  "schema": "tockteam.readonly-ledger-review.v1",
+  "review": {
+    "baseline": {
+      "head": "65d92355064c6e32ccb5e027701ad270e350a0c5",
+      "ledger": {
+        "path": "HEAD:.beads/reports/2026-10-17-raycast-compatibility-ledger.json",
+        "bytes": 605152,
+        "sha256": "c66d97950fa6dffa0e103a796a2419afee2e4b331c00624d9db9f163e7e4a44c"
+      }
+    },
+    "currentLedger": {
+      "path": ".beads/reports/2026-10-17-raycast-compatibility-ledger.json",
+      "bytes": 606310,
+      "sha256": "abece515244c2d86c8b46da04636d1aa81d1f0b2391f91aaeac160b0b0cfbaca"
+    },
+    "changedRequirementIds": [
+      "grid-artwork",
+      "menu-api",
+      "menu-lifecycle",
+      "images-enums"
+    ],
+    "preserved": {
+      "requirementCount": 37,
+      "unchangedRequirementRows": 33,
+      "unchangedNonLimitationsFields": true,
+      "verificationEntries": 176,
+      "verificationUnchanged": true,
+      "topLevelValuesUnchangedOutsideFourLimitations": true,
+      "sourcePins": {
+        "count": 663,
+        "uniquePaths": 663,
+        "actualMatches": 663,
+        "mismatches": 0
+      },
+      "goalFlags": {
+        "complete": false,
+        "requirementAuditComplete": false
+      }
+    },
+    "allThreeReviewReferencesApplied": true,
+    "reviewSkill": {
+      "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+      "bytes": 25105,
+      "sha256": "84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130"
+    },
+    "references": [
+      {
+        "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "bytes": 4631,
+        "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"
+      },
+      {
+        "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "bytes": 7685,
+        "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"
+      },
+      {
+        "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+        "bytes": 6484,
+        "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"
+      }
+    ],
+    "linkedReports": [
+      {
+        "path": ".beads/reports/2026-10-20-raycast-svg-native-images.md",
+        "bytes": 5160,
+        "sha256": "a8e04b298e8c8dd6eafebb1782a1f95abc75fd513b2e742b3bd2521e986d717e"
+      },
+      {
+        "path": ".beads/reports/2026-10-20-raycast-svg-clip-consumer.md",
+        "bytes": 6613,
+        "sha256": "425449005ca9f2efec233858df9de56fae8789879f83516ca98b494dc776e123"
+      },
+      {
+        "path": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md",
+        "bytes": 4079,
+        "sha256": "b5f459f472a4dd75dc421e5058397abeade174d01e182ecf2bb0eb9fe6fca7de"
+      },
+      {
+        "path": ".beads/reports/2026-10-20-raycast-svg-stroke-space.md",
+        "bytes": 3436,
+        "sha256": "4ae075f1586140b6bd9b75502f1ceceec7d59cc235e5cff3ed6e92f8cd0b367a"
+      },
+      {
+        "path": ".beads/reports/2026-10-20-raycast-svg-point-subpaths.md",
+        "bytes": 4347,
+        "sha256": "3a46aceb1bdd3056adf8ce41a79bcde2fb7eaeaacfee31fd026c7cecdd7cca97"
+      },
+      {
+        "path": ".beads/reports/2026-10-20-raycast-svg-cold-menu.md",
+        "bytes": 3091,
+        "sha256": "547bf1fedab30521e67c19a9924f7be4d96e40bd0a0cdf95f52b261807b306c0"
+      }
+    ],
+    "findingCount": 0,
+    "findings": [],
+    "unverifiedConcerns": [
+      "The shared paragraph describes source/data/compile-only evidence and keeps native font queries, decoding, drawing, pixels, AppKit behavior, guarded GUI, installed behavior, and human acceptance explicitly unverified.",
+      "Production text layout/shaping and ex metrics remain unavailable pending the explicit font-fallback policy decision and complete integration; unsupported USE-level non-scaling-stroke, mixed zero/nonzero capped paths, and special joins remain fail-closed."
+    ]
+  },
+  "validation": {
+    "mode": "Read-only filesystem, Git, and structured JSON checks; no tests, compiler, native APIs, font/image/draw/module/GUI, process probes, wrapper launches, or previous process/root probes.",
+    "commands": [
+      "git rev-parse HEAD",
+      "git diff -- .beads/reports/2026-10-17-raycast-compatibility-ledger.json",
+      "git show HEAD:.beads/reports/2026-10-17-raycast-compatibility-ledger.json",
+      "Pinned Node.js --input-type=module: compare baseline/current JSON, verify requirement and verification counts/flags, validate all 663 source pin hashes, and confirm six report targets exist."
+    ],
+    "checks": {
+      "changedRowsExactlyExpected": true,
+      "all37RequirementIdsPreserved": true,
+      "twoGoalFalseFlagsPreserved": true,
+      "allFourSourceInventoryFreshTestsRunFlagsFalse": true,
+      "allSixLinksPresentInAllFourSharedParagraphs": true,
+      "allSixLinkedReportsExist": true
+    },
+    "priorVerificationEntriesChanged": 0,
+    "otherTopLevelValuesChanged": 0
+  }
+}
