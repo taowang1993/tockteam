@@ -14,6 +14,7 @@ const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #include "user-raycast-menu-svg-font-face.h"
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <string>
 #include <vector>
 using namespace UserRaycastMenuSVGFontFace;
@@ -22,6 +23,25 @@ int main() {
   while (std::getline(std::cin,line)) { @autoreleasepool {
     NSData *data=[NSData dataWithBytes:line.data() length:line.size()];
     NSDictionary *row=[NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+    if ([row[@"operation"] isEqual:@"weight"]) {
+      id sourceValue=row[@"value"];
+      double value=sourceValue ? [sourceValue doubleValue] : 0.0;
+      if ([sourceValue isKindOfClass:NSString.class]) {
+        if ([sourceValue isEqual:@"NaN"]) value=std::numeric_limits<double>::quiet_NaN();
+        else if ([sourceValue isEqual:@"Infinity"]) value=std::numeric_limits<double>::infinity();
+        else if ([sourceValue isEqual:@"-Infinity"]) value=-std::numeric_limits<double>::infinity();
+      }
+      WeightConvention convention;
+      if ([row[@"convention"] isEqual:@"OpenType"]) convention=WeightConvention::OpenType;
+      else if ([row[@"convention"] isEqual:@"AppleLegacy"]) convention=WeightConvention::AppleLegacy;
+      else convention=static_cast<WeightConvention>(99);
+      auto result=UserRaycastMenuSVGFontFace::declaredWeight(value,convention);
+      NSDictionary *output=@{@"name":row[@"name"] ?: NSNull.null,@"operation":@"weight",@"matched":@(result.has_value()),@"weight":result ? @(*result) : (id)NSNull.null};
+      NSData *encoded=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
+      if (!encoded) { std::cout << "null\n"; continue; }
+      std::cout.write(static_cast<const char *>(encoded.bytes),encoded.length); std::cout << '\n';
+      continue;
+    }
     NSArray *source=row[@"bytes"];
     std::vector<uint8_t> bytes; bytes.reserve(source.count);
     for (NSNumber *value in source) bytes.push_back(uint8_t(value.unsignedCharValue));
@@ -46,6 +66,8 @@ type Traits = Readonly<{ weight: number; width: number; italic: boolean; oblique
 type Expected = Readonly<{ traits: Traits | null }>
 type Vector = Readonly<{ name: string; bytes: readonly number[]; forceNull?: boolean; expected: Expected }>
 type Observation = Readonly<{ name: string; matched: boolean; weight: number | null; width: number | null; italic: boolean | null; oblique: boolean | null }>
+type ScalarVector = Readonly<{ name: string; value: number | 'NaN' | 'Infinity' | '-Infinity'; convention: 'OpenType' | 'AppleLegacy' | 'Invalid'; expected: number | null }>
+type ScalarObservation = Readonly<{ name: string; operation: 'weight'; matched: boolean; weight: number | null }>
 
 const minimumLength = [68, 86, 96, 96, 96, 100] as const
 const widthPercent = [50, 62.5, 75, 87.5, 100, 112.5, 125, 150, 200] as const
@@ -63,6 +85,31 @@ const fakeOS2 = (version: number, size: number = minimumLength[version] ?? 100, 
 const good = (name: string, bytes: readonly number[], traits: Traits): Vector => ({ name, bytes, expected: { traits } })
 const bad = (name: string, bytes: readonly number[], forceNull = false): Vector => ({ name, bytes, ...(forceNull ? { forceNull: true } : {}), expected: { traits: null } })
 const traits = (weight: number, widthClass = 5, selection = 0): Traits => ({ weight, width: widthPercent[widthClass - 1]!, italic: (selection & 1) !== 0, oblique: false })
+
+const appleLegacyWeights = [100, 200, 300, 350, 400, 600, 700, 800, 900] as const
+const scalarVectors: readonly ScalarVector[] = [
+  ...Array.from({ length: 9 }, (_, index) => ({ name: `OpenType weight ${index + 1} stays unchanged`, value: index + 1, convention: 'OpenType' as const, expected: index + 1 })),
+  ...[10, 400, 999, 1000].map(value => ({ name: `OpenType weight ${value} stays unchanged`, value, convention: 'OpenType' as const, expected: value })),
+  ...appleLegacyWeights.map((expected, index) => ({ name: `Apple legacy weight ${index + 1} maps to ${expected}`, value: index + 1, convention: 'AppleLegacy' as const, expected })),
+  { name: 'OpenType zero is rejected', value: 0, convention: 'OpenType', expected: null },
+  { name: 'OpenType negative weight is rejected', value: -1, convention: 'OpenType', expected: null },
+  { name: 'OpenType weight above one thousand is rejected', value: 1001, convention: 'OpenType', expected: null },
+  { name: 'OpenType fractional weight is rejected', value: 400.5, convention: 'OpenType', expected: null },
+  { name: 'OpenType NaN is rejected', value: 'NaN', convention: 'OpenType', expected: null },
+  { name: 'OpenType positive infinity is rejected', value: 'Infinity', convention: 'OpenType', expected: null },
+  { name: 'OpenType negative infinity is rejected', value: '-Infinity', convention: 'OpenType', expected: null },
+  { name: 'Apple legacy zero is rejected', value: 0, convention: 'AppleLegacy', expected: null },
+  { name: 'Apple legacy weight above nine is rejected', value: 10, convention: 'AppleLegacy', expected: null },
+  { name: 'Apple legacy fractional weight is rejected', value: 5.5, convention: 'AppleLegacy', expected: null },
+  { name: 'Apple legacy NaN is rejected', value: 'NaN', convention: 'AppleLegacy', expected: null },
+  { name: 'Apple legacy positive infinity is rejected', value: 'Infinity', convention: 'AppleLegacy', expected: null },
+  { name: 'Apple legacy negative infinity is rejected', value: '-Infinity', convention: 'AppleLegacy', expected: null },
+  { name: 'Apple legacy negative weight is rejected', value: -1, convention: 'AppleLegacy', expected: null },
+  { name: 'A fractional endpoint immediately above one stays invalid', value: 1.0000000000000002, convention: 'OpenType', expected: null },
+  { name: 'A fractional endpoint immediately below one thousand stays invalid', value: 999.9999999999999, convention: 'OpenType', expected: null },
+  { name: 'Invalid convention is rejected for a legacy-looking value', value: 5, convention: 'Invalid', expected: null },
+  { name: 'Invalid convention is rejected for an OpenType-looking value', value: 400, convention: 'Invalid', expected: null },
+]
 
 const vectors: readonly Vector[] = [
   ...minimumLength.map((length, version) => good(`version ${version} accepts its documented minimum layout`, fakeOS2(version, length, 400 + version, 5), traits(400 + version))),
@@ -113,7 +160,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 }
 
 test('native SVG font table metadata accepts supported OS/2 layouts without font APIs', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
-  const input = `${vectors.map(vector => JSON.stringify({ name: vector.name, bytes: vector.bytes, forceNull: vector.forceNull ?? false })).join('\n')}\n`
+  const input = `${[...vectors.map(vector => JSON.stringify({ name: vector.name, bytes: vector.bytes, forceNull: vector.forceNull ?? false })), ...scalarVectors.map(vector => JSON.stringify({ name: vector.name, operation: 'weight', value: vector.value, convention: vector.convention }))].join('\n')}\n`
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-font-table-')), root = `${temporary}.noindex`
   renameSync(temporary, root); chmodSync(root, 0o700)
   const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
@@ -130,12 +177,13 @@ test('native SVG font table metadata accepts supported OS/2 layouts without font
     const result = await runOwned(reader, input, 30_000, 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `Foundation font-table reader failed (${result.signal ?? result.code}): ${result.stderr}`)
     assert.equal(result.stderr, '')
-    const actual = result.stdout.trimEnd().split('\n').map(line => JSON.parse(line) as Observation)
-    assert.equal(actual.length, vectors.length)
+    const actual = result.stdout.trimEnd().split('\n').map(line => JSON.parse(line) as Observation | ScalarObservation)
+    assert.equal(actual.length, vectors.length + scalarVectors.length)
     const failures: unknown[] = []
     vectors.forEach((vector, index) => {
       try {
-        const row = actual[index]!
+        const row = actual[index]
+        assert.ok(row && 'width' in row, `${vector.name}: byte-table observation`)
         const expected = vector.expected.traits
         assert.equal(row.name, vector.name)
         assert.equal(row.matched, expected !== null, `${vector.name}: parse result`)
@@ -145,8 +193,19 @@ test('native SVG font table metadata accepts supported OS/2 layouts without font
         assert.equal(row.oblique, expected?.oblique ?? null, `${vector.name}: oblique bit`)
       } catch (cause) { failures.push(new Error(vector.name, { cause })) }
     })
+    scalarVectors.forEach((vector, offset) => {
+      const index = vectors.length + offset
+      try {
+        const row = actual[index]
+        assert.ok(row && 'operation' in row, `${vector.name}: scalar observation`)
+        assert.equal(row.name, vector.name)
+        assert.equal(row.operation, 'weight')
+        assert.equal(row.matched, vector.expected !== null, `${vector.name}: scalar result`)
+        assert.equal(row.weight, vector.expected, `${vector.name}: declared weight`)
+      } catch (cause) { failures.push(new Error(vector.name, { cause })) }
+    })
     if (failures.length) throw new AggregateError(failures, `${failures.length} OS/2 metadata vectors failed`)
-    t.diagnostic(`${vectors.length} synthetic byte-table vectors through the Foundation-only metadata helper; no native font lookup, shaping, or drawing APIs`)
+    t.diagnostic(`${vectors.length} synthetic byte-table vectors and ${scalarVectors.length} scalar weight-convention vectors through the Foundation-only helper; no native font lookup, shaping, or drawing APIs`)
   } finally {
     const after = lstatSync(root)
     assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')

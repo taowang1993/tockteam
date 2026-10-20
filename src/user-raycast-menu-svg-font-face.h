@@ -21,6 +21,16 @@ struct Selected { size_t index; double weight,width,angle; bool italic; };
 struct StyledFace { Range weight,width; std::optional<Range> angle,italic; };
 struct StyledSelected { size_t index; double weight,width; std::optional<double> angle,italic; };
 struct TableTraits { double weight,width; bool italic,oblique; };
+enum class WeightConvention { OpenType, AppleLegacy };
+inline std::optional<double> declaredWeight(double value, WeightConvention convention) {
+  if (!std::isfinite(value) || value<1 || value>1000 || std::floor(value)!=value) return {};
+  if (convention==WeightConvention::OpenType) return value;
+  if (convention!=WeightConvention::AppleLegacy || value>9) return {};
+  // Only the caller can identify the legacy convention. Its label 5 means
+  // normal, unlike modern weight 5. Semi-light uses the 300–400 midpoint.
+  constexpr double weights[]={100,200,300,350,400,600,700,800,900};
+  return weights[size_t(value)-1];
+}
 struct Axis { uint32_t tag; Range values; double defaultValue; };
 struct Variation { Range values; double defaultValue; };
 // Supplied numeric axis metadata only; angle uses CSS's clockwise scale.
