@@ -1,0 +1,15 @@
+# SVG Saved Menu Transport Audit
+
+Test commit: fdee3e7d110fe61b39a79801883c03a23d4772e3. The new integration test uses the actual first-party installation store to save and reopen a digest-bound SVG menu button, then compares hot and cold Desktop projections through fake native adapters. It covers all four appearances, palette-dependent v1 data, leading-FEFF UTF-16 v2 data with nested text and emoji, template flags, tint and mask. Saved bytes remain unchanged, no command starts, and retired tracking/click callbacks stay inactive.
+
+**Total confirmed findings: 0.** Parent and independent review applied all three review references. No product source changed. This closes a test coverage gap; the first executed check passed and no product RED is claimed.
+
+Parent verification passed 59 tests across five files, including one Foundation admission test containing 120 supplied-data vectors. TypeScript noEmit exited 0. Independent verification passed 38 overlapping tests across two files. The parent and independent runs retained 97 and 100 unchanged selected explicit inputs respectively; these are not a complete transitive dependency snapshot. The Foundation fixture alone retired its compiler/readers and removed its private directory after an identity check. Bounded runners retired their new wrapper/root/group once. Archived identifiers must never be re-probed.
+
+The first attempted runner label was rejected before any verifier wrapper, artifact or test execution. The outer result reader then reported ENOENT. Correcting the label and missing-result handling allowed the first actual run to pass 17/17; this setup error is preserved separately from product behavior.
+
+Exact final command arguments, passed to the pinned Node 24.20.0 bounded runner: `--test --test-concurrency=2 --test-timeout=180000 tests/user-raycast-menu-state.test.ts tests/user-raycast-menu-artwork.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-desktop-menus.test.ts tests/user-raycast-menu-artwork-native.test.ts`. Type check: `node_modules/typescript/bin/tsc --noEmit --pretty false`. Independent arguments selected only the menu-state and desktop-menu files. Full commands, input/output hashes and terminal custody receipts are embedded in the JSON proof.
+
+The Host/resource/native-consumer source audit found no confirmed defect. The new SVG combination directly joins menuRecords to restore; it does not execute a real command child or the production catalog-wide restoration loop. Fake adapters verify descriptors only. Actual AppKit rendering, native fallback/pixels/performance, font queries/shaping, GUI, Electron and installed behavior remain unverified. An unmeasured concern that native artwork preparation visits all four appearances is kept separate from findings. No new native bridge compilation was needed for this test-only change.
+
+The ledger retains 663 checked source pins, all 37 requirement rows, previous verification entries and both incomplete flags. SVG text policy, unsupported drawing semantics and final native/installed/human/full acceptance remain open.

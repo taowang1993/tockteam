@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source cc6c7fdff10e5f5392c402d07c1a7f3c55a9558f extends explicit SVG cap handling to entirely zero-length compound paths and admits Move-only pieces without caps. BehavioralRED2 plus reviewed P2 RED3, corrected fixture setup, GREEN367/409/411; final6fixtures584data/noEmit0, independent3fixtures468/current0/all3; universal951552 neverloaded.663pins/37IDs and both incomplete flags preserved; native/full acceptance open.",
+  "checkpoint": "Test fdee3e7d110fe61b39a79801883c03a23d4772e3 verifies actual saved SVG button cold reopening and four-slot v1/v2 projection with byte-preserved state and retired callbacks. Parent59 tests including120 Foundation admission vectors/noEmit0; independent38/current0/all3; 97/100 selected explicit inputs unchanged. No product/native source changed.663 pins/37IDs/prior requirements and verification/both incomplete flags preserved; native and full acceptance open.",
   "goal": {
     "active": true,
     "id": null,
@@ -287,7 +287,7 @@
     },
     {
       "path": "tests/user-raycast-menu-state.test.ts",
-      "sha256": "9ce52b039b14ae674d7b9801a0c38c76511584dcbbfa2fcef4a956c077eb763b"
+      "sha256": "9a056d3f98d3ae7217edffcef437ea783203ec5f12042d270a9f22be15cae033"
     },
     {
       "path": "src/user-raycast-desktop-menus.ts",
@@ -10578,6 +10578,28 @@
         "sha256": "b799ccf96749896570ac35fc8d8f35d7d7b358a157e3b5de20bd3733035e4111",
         "loaded": false
       },
+      "nativeModuleLoaded": false,
+      "actualDrawingExecuted": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 663
+    },
+    "nativeMenuSVGColdTransport": {
+      "sourceCommit": "fdee3e7d110fe61b39a79801883c03a23d4772e3",
+      "report": ".beads/reports/2026-10-20-raycast-svg-cold-menu.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-cold-menu.json",
+      "proofSha256": "45dac90b27871cbe59c0e365c959241628a1428cf1cf8fca0e391bb73aac2169",
+      "beads": [
+        "tockteam-qwzg.8.14.13.7"
+      ],
+      "currentConfirmedFindings": 0,
+      "parentTests": 59,
+      "foundationAdmissionVectorsContainedInOneTest": 120,
+      "independentTests": 38,
+      "countsOverlap": true,
+      "parentSelectedInputs": 97,
+      "independentSelectedInputs": 100,
+      "productSourceChanged": false,
       "nativeModuleLoaded": false,
       "actualDrawingExecuted": false,
       "installedChanged": false,
