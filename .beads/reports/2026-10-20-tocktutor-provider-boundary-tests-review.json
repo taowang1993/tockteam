@@ -1,0 +1,208 @@
+{
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+  "scope": "Read-only full-file review of eleven Launcher local, network, OS, terminal, and workflow provider-boundary tests. One confirmed test-fixture cleanup defect was fixed in tests/launcher-os-trash.test.ts and verified only with the private injected-failure reproduction recorded in the companion artifacts. No actual trash helper, repository test suite, apps, browsers, native helpers, builds, or installs were run.",
+  "files": [
+    {
+      "path": "tests/launcher-local-extensions.test.ts",
+      "purpose": "Local extension inventory/defaults, local tool golden vectors, calculator resource bounds, Unicode handling, provider isolation, action ownership/invalidation, and copy effects.",
+      "sha256": "6e675f4c2e0d583fecd8f08dc7d5676691273a63a3cc45f57a33fc9364896424",
+      "lineCount": 343,
+      "reviewedRanges": [
+        [
+          1,
+          343
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-local-tools.test.ts",
+      "purpose": "Local Base64, Rowland, UUID helper behavior and finite input/output bounds; includes source-text assertions for styling/layout/accessibility class presence.",
+      "sha256": "55b3d69d7b590d0f95d69936a57213a5037cfa9101dc4c09c745e7294694fefe",
+      "lineCount": 67,
+      "reviewedRanges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-network-extensions.test.ts",
+      "purpose": "Network provider settings, translation/search/direct-navigation results, URL validation, action revalidation, locale handling, error scope, and invalidation behavior using injected fetch/resolver/effect adapters.",
+      "sha256": "d49831474c5474c44f9f36472a95ae72b7887cff5663942ce43a27e196f19283",
+      "lineCount": 429,
+      "reviewedRanges": [
+        [
+          1,
+          429
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-network-transport.test.ts",
+      "purpose": "Network transport behavior for pinned URL shapes, redirect rejection, body limits/cancellation, DNS filtering, custom navigation revalidation, malformed responses, and request lifecycle cancellation.",
+      "sha256": "df70411c5ab358e5b7ade1f5a6c704b7e93ac19a04c53529afdfc363d5ec612d",
+      "lineCount": 380,
+      "reviewedRanges": [
+        [
+          1,
+          380
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-os-catalog.test.ts",
+      "purpose": "Finite OS extension/catalog/platform inventory and stable SHA-256 golden vectors for catalog records and fixed invocation mappings.",
+      "sha256": "20389536edbd6d249eff4a056767c26d7a765e250e9a7d8b41b366d5dc440da4",
+      "lineCount": 75,
+      "reviewedRanges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-os-extensions.test.ts",
+      "purpose": "OS provider catalog projection, privileged confirmations, stale/tampered action handling, capability gating, cancellation, native effect lifecycle, and safe error projection using injected effects/scanners.",
+      "sha256": "9b8cea0a54f530c2017d41b26653e1389b9d9aaab49ce1e3603e63a977a8d9ac",
+      "lineCount": 298,
+      "reviewedRanges": [
+        [
+          1,
+          298
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-os-process.test.ts",
+      "purpose": "Pure OS process-adapter invocation records and bounded Windows Control Panel scalar/array parsing; no process execution.",
+      "sha256": "55cd20d79b8b84ad683d6f85b26a8ce515eb1108296efa254be2ddc59f46d228",
+      "lineCount": 34,
+      "reviewedRanges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-os-trash.test.ts",
+      "purpose": "Linux trash deletion tests for regular entries, symlink/hardlink handling, cancellation/descriptors, symlinked fixed roots, and moved-root races, with t.after cleanup for every temporary home and outside sentinel.",
+      "sha256": "5aed146fd62c971a2fb626b85e1a9b4b227369106dac5979793e95b76b79b540",
+      "lineCount": 106,
+      "reviewedRanges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+      "findingIds": [
+        "TST-TRASH-01"
+      ]
+    },
+    {
+      "path": "tests/launcher-terminal-process.test.ts",
+      "purpose": "Terminal invocation records, fixed argument shapes, malformed-bound rejection, trusted Windows terminal path identity, and detached startup using an injected fake child process.",
+      "sha256": "7f0ea053bc0620cd571a29b203c627fb5303b4c61f5e65715be6caea2e471789",
+      "lineCount": 87,
+      "reviewedRanges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-terminal.test.ts",
+      "purpose": "Terminal provider platform catalog, command parsing/bounds, current-result action ownership, confirmation/audit/effect sequencing, home identity and enablement revalidation, and cancellation.",
+      "sha256": "19d661d48a39da58fee487026e2f63888fc35ffbfeabacaa44dafb567c223f9e",
+      "lineCount": 328,
+      "reviewedRanges": [
+        [
+          1,
+          328
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-workflow-contract.test.ts",
+      "purpose": "Workflow contract parsing, graph freezing, cross-platform settings parsing, canonical digest/token serialization, and rejection of extra authority fields.",
+      "sha256": "ed6bd6412d8b5cd7a4a18562021c9a78c431854132390a414c0c175995504b44",
+      "lineCount": 74,
+      "reviewedRanges": [
+        [
+          1,
+          74
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    }
+  ],
+  "findings": [
+    {
+      "id": "TST-TRASH-01",
+      "number": 1,
+      "severity": "P3",
+      "impact": "A failure during setup or assertion previously skipped trailing rm calls, leaving one or more test-created temporary homes/outside sentinels in the system temp directory. This was isolated to test hygiene and did not indicate product deletion outside fixtures.",
+      "path": "tests/launcher-os-trash.test.ts:8",
+      "defect": "All six tests previously registered no cleanup hook and executed their rm calls only after assertions. If any preceding operation failed, those rm calls were bypassed.",
+      "reproduction": "A private copy redirected tmpdir to a per-run private root, unskipped only the first test, and replaced the imported emptyLauncherLinuxTrash with a function that threw. Command: node .beads/reports/2026-10-20-tocktutor-trash-fixture-repro.mjs before-fix. It ran exactly one test (0 pass, 1 fail, 0 skipped), exited 1, and left one private fixture. The post-fix comparison used the same injected failure and exact first-test name filter: node .beads/reports/2026-10-20-tocktutor-trash-fixture-repro.mjs after-fix. The original snapshot still left one fixture; the current file failed as injected but left zero. Companion original snapshot, runner script, and full JSON/PID/cleanup evidence are .beads/reports/2026-10-20-tocktutor-trash-fixture-original.test.ts, .beads/reports/2026-10-20-tocktutor-trash-fixture-repro.mjs, and .beads/reports/2026-10-20-tocktutor-trash-fixture-repro.json.",
+      "fix": "Each test now registers t.after(() => rm(tempRoot, { recursive: true, force: true })) immediately after every mkdtemp acquisition, including each paired outside root; success-path-only rm calls were removed. No Linux trash implementation behavior changed.",
+      "fixStatus": "Fixed and independently verified by /root in the working tree. Parent copied original a7212e34 and current first test, injected the same failure, and observed one fixture before versus zero after; both expected exit 1. No native Linux trash behavior or full platform suite acceptance claimed."
+    }
+  ],
+  "confirmedFindingCount": 1,
+  "unverifiedConcerns": [],
+  "coverageAssessment": "The reviewed tests primarily call imported pure helpers/providers and exercise behavior with injected fetch, process, scanner, and effect adapters. The local-tools test (lines 19-42) uses source-text checks for CSS/DOM marker presence; those checks establish string presence only, while separate helper behavior tests exercise Base64/Rowland/UUID vectors and bounds. OS catalog digest assertions are golden-value checks, not source-pattern-only acceptance. No confirmed product defect was inferred from source-pattern checks.",
+  "sideEffectInventory": {
+    "temporaryFilesystem": "The six Linux trash tests operate only on mkdtemp roots under tmpdir and paired temp outside sentinels. Each acquired root now has an immediate t.after recursive cleanup hook. The controlled regression proof uses separate disposable private temp roots and an injected throw instead of importing or invoking emptyLauncherLinuxTrash; the proof script records that the roots were removed.",
+    "network": "Network tests inject fetch and DNS resolution callbacks; no network request was executed during this review.",
+    "processesAndNativeHelpers": "Terminal process tests inject spawnProcess with an EventEmitter child; OS process tests only assert returned executable/argv records. Provider tests inject native-effect callbacks. No process/native helper was invoked during this review.",
+    "execution": "Only the controlled private injected-failure reproduction was executed. It ran the first copied test alone with the real trash helper replaced by a throwing stub. No actual Linux trash helper or repository test suite was executed."
+  },
+  "limitations": "The cleanup proof establishes test cleanup under an injected failure only. It makes no claim about Linux trash runtime behavior. The actual platform-specific suite was not run.",
+  "parentVerification": {
+    "command": ".stage/node-runtime/bin/node .beads/reports/2026-10-20-tocktutor-trash-fixture-parent-reproduce.mjs",
+    "report": ".beads/reports/2026-10-20-tocktutor-trash-fixture-parent-reproduction.json",
+    "rootProcessGroups": [
+      4707,
+      4710
+    ],
+    "processGroupAfterCleanup": [],
+    "privateRootRemoved": true
+  }
+}

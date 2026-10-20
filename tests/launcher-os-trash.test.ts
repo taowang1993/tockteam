@@ -5,8 +5,10 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { emptyLauncherLinuxTrash } from '../src/launcher-os-process.ts'
 
-test('Linux trash deletion is bounded, home-derived, and no-follow', { skip: process.platform !== 'linux' }, async () => {
-  const home = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-')))
+test('Linux trash deletion is bounded, home-derived, and no-follow', { skip: process.platform !== 'linux' }, async t => {
+  const temporaryHome = await mkdtemp(join(tmpdir(), 'tockteam-trash-'))
+  t.after(() => rm(temporaryHome, { recursive: true, force: true }))
+  const home = await realpath(temporaryHome)
   const trash = join(home, '.local', 'share', 'Trash')
   await mkdir(join(trash, 'files'), { recursive: true })
   await mkdir(join(trash, 'info'), { recursive: true })
@@ -15,12 +17,15 @@ test('Linux trash deletion is bounded, home-derived, and no-follow', { skip: pro
   await emptyLauncherLinuxTrash(home)
   await assert.rejects(readFile(join(trash, 'files', 'remove-me')))
   await assert.rejects(readFile(join(trash, 'info', 'remove-me.trashinfo')))
-  await rm(home, { recursive: true, force: true })
 })
 
-test('Linux trash deletion skips symlinked queued directories and preserves outside entries', { skip: process.platform !== 'linux' }, async () => {
-  const home = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-queued-link-')))
-  const outside = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-queued-outside-')))
+test('Linux trash deletion skips symlinked queued directories and preserves outside entries', { skip: process.platform !== 'linux' }, async t => {
+  const temporaryHome = await mkdtemp(join(tmpdir(), 'tockteam-trash-queued-link-'))
+  t.after(() => rm(temporaryHome, { recursive: true, force: true }))
+  const home = await realpath(temporaryHome)
+  const temporaryOutside = await mkdtemp(join(tmpdir(), 'tockteam-trash-queued-outside-'))
+  t.after(() => rm(temporaryOutside, { recursive: true, force: true }))
+  const outside = await realpath(temporaryOutside)
   const trash = join(home, '.local', 'share', 'Trash')
   await mkdir(join(trash, 'files'), { recursive: true })
   await mkdir(join(trash, 'info'), { recursive: true })
@@ -29,13 +34,15 @@ test('Linux trash deletion skips symlinked queued directories and preserves outs
   await emptyLauncherLinuxTrash(home)
   assert.equal(await readFile(join(outside, 'kept'), 'utf8'), 'x')
   assert.deepEqual(await readdir(join(trash, 'files')), ['queued'])
-  await rm(home, { recursive: true, force: true })
-  await rm(outside, { recursive: true, force: true })
 })
 
-test('Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links', { skip: process.platform !== 'linux' }, async () => {
-  const home = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-hardlink-')))
-  const outside = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-hardlink-outside-')))
+test('Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links', { skip: process.platform !== 'linux' }, async t => {
+  const temporaryHome = await mkdtemp(join(tmpdir(), 'tockteam-trash-hardlink-'))
+  t.after(() => rm(temporaryHome, { recursive: true, force: true }))
+  const home = await realpath(temporaryHome)
+  const temporaryOutside = await mkdtemp(join(tmpdir(), 'tockteam-trash-hardlink-outside-'))
+  t.after(() => rm(temporaryOutside, { recursive: true, force: true }))
+  const outside = await realpath(temporaryOutside)
   const trash = join(home, '.local', 'share', 'Trash')
   await mkdir(join(trash, 'files'), { recursive: true })
   await mkdir(join(trash, 'info'), { recursive: true })
@@ -46,12 +53,12 @@ test('Linux trash deletion unlinks only the in-trash hardlink and skips special-
   assert.equal(await readFile(join(outside, 'kept'), 'utf8'), 'x')
   await assert.rejects(readFile(join(trash, 'files', 'hardlink')))
   assert.deepEqual(await readdir(join(trash, 'files')), ['symlink'])
-  await rm(home, { recursive: true, force: true })
-  await rm(outside, { recursive: true, force: true })
 })
 
-test('Linux trash deletion observes cancellation and does not leak descriptors', { skip: process.platform !== 'linux' }, async () => {
-  const home = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-cancel-')))
+test('Linux trash deletion observes cancellation and does not leak descriptors', { skip: process.platform !== 'linux' }, async t => {
+  const temporaryHome = await mkdtemp(join(tmpdir(), 'tockteam-trash-cancel-'))
+  t.after(() => rm(temporaryHome, { recursive: true, force: true }))
+  const home = await realpath(temporaryHome)
   const trash = join(home, '.local', 'share', 'Trash')
   await mkdir(join(trash, 'files'), { recursive: true })
   await mkdir(join(trash, 'info'), { recursive: true })
@@ -63,24 +70,29 @@ test('Linux trash deletion observes cancellation and does not leak descriptors',
   const after = (await readdir('/proc/self/fd')).length
   assert.equal(after, before)
   assert.equal(await readFile(join(trash, 'files', 'kept'), 'utf8'), 'x')
-  await rm(home, { recursive: true, force: true })
 })
 
-test('Linux trash deletion rejects a symlinked fixed directory', { skip: process.platform !== 'linux' }, async () => {
-  const home = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-link-')))
-  const outside = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-outside-')))
+test('Linux trash deletion rejects a symlinked fixed directory', { skip: process.platform !== 'linux' }, async t => {
+  const temporaryHome = await mkdtemp(join(tmpdir(), 'tockteam-trash-link-'))
+  t.after(() => rm(temporaryHome, { recursive: true, force: true }))
+  const home = await realpath(temporaryHome)
+  const temporaryOutside = await mkdtemp(join(tmpdir(), 'tockteam-trash-outside-'))
+  t.after(() => rm(temporaryOutside, { recursive: true, force: true }))
+  const outside = await realpath(temporaryOutside)
   await mkdir(join(home, '.local', 'share'), { recursive: true })
   await symlink(outside, join(home, '.local', 'share', 'Trash'))
   await emptyLauncherLinuxTrash(home)
   await writeFile(join(outside, 'kept'), 'x')
   assert.equal(await readFile(join(outside, 'kept'), 'utf8'), 'x')
-  await rm(home, { recursive: true, force: true })
-  await rm(outside, { recursive: true, force: true })
 })
 
-test('Linux Trash capability stays fail-closed when an open root is moved outside', { skip: process.platform !== 'linux' }, async () => {
-  const home = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-moved-')))
-  const outside = await realpath(await mkdtemp(join(tmpdir(), 'tockteam-trash-moved-outside-')))
+test('Linux Trash capability stays fail-closed when an open root is moved outside', { skip: process.platform !== 'linux' }, async t => {
+  const temporaryHome = await mkdtemp(join(tmpdir(), 'tockteam-trash-moved-'))
+  t.after(() => rm(temporaryHome, { recursive: true, force: true }))
+  const home = await realpath(temporaryHome)
+  const temporaryOutside = await mkdtemp(join(tmpdir(), 'tockteam-trash-moved-outside-'))
+  t.after(() => rm(temporaryOutside, { recursive: true, force: true }))
+  const outside = await realpath(temporaryOutside)
   const trash = join(home, '.local', 'share', 'Trash')
   const files = join(trash, 'files')
   await mkdir(files, { recursive: true })
@@ -91,6 +103,4 @@ test('Linux Trash capability stays fail-closed when an open root is moved outsid
   await mkdir(files)
   await emptyLauncherLinuxTrash(home)
   assert.equal(await readFile(join(moved, 'kept'), 'utf8'), 'x')
-  await rm(home, { recursive: true, force: true })
-  await rm(outside, { recursive: true, force: true })
 })

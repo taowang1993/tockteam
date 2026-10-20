@@ -1,0 +1,41 @@
+{
+  "reviewer": "/root",
+  "revision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+  "nodeVersion": "v24.20.0",
+  "fixtureRootRemoved": true,
+  "results": [
+    {
+      "label": "original",
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "--test",
+        "--test-timeout=2000",
+        "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-trash-parent-k3Wvv5/original.test.mjs"
+      ],
+      "sourceSha256": "9c01fa767db3b5e315cb1639dee0d8f6f45deab5552dbbe0391c0bb4b0bca20d",
+      "exitCode": 1,
+      "rootPidAndProcessGroup": 4707,
+      "processGroupAfterCleanup": [],
+      "fixtureCount": 1,
+      "stdout": "✖ Linux trash deletion is bounded, home-derived, and no-follow (2.108125ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 31.86175\n\n✖ failing tests:\n\ntest at original.test.mjs:8:1\n✖ Linux trash deletion is bounded, home-derived, and no-follow (2.108125ms)\n  Error: parent injected failure\n      at emptyLauncherLinuxTrash (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-trash-parent-k3Wvv5/original.test.mjs:6:50)\n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-trash-parent-k3Wvv5/original.test.mjs:15:9)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n",
+      "stderr": ""
+    },
+    {
+      "label": "current",
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "--test",
+        "--test-timeout=2000",
+        "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-trash-parent-k3Wvv5/current.test.mjs"
+      ],
+      "sourceSha256": "5aed146fd62c971a2fb626b85e1a9b4b227369106dac5979793e95b76b79b540",
+      "exitCode": 1,
+      "rootPidAndProcessGroup": 4710,
+      "processGroupAfterCleanup": [],
+      "fixtureCount": 0,
+      "stdout": "✖ Linux trash deletion is bounded, home-derived, and no-follow (3.595084ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 33.145583\n\n✖ failing tests:\n\ntest at current.test.mjs:8:1\n✖ Linux trash deletion is bounded, home-derived, and no-follow (3.595084ms)\n  Error: parent injected failure\n      at emptyLauncherLinuxTrash (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-trash-parent-k3Wvv5/current.test.mjs:6:50)\n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-trash-parent-k3Wvv5/current.test.mjs:17:9)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n",
+      "stderr": ""
+    }
+  ],
+  "limitation": "Only the first test is copied and unskipped; trash implementation replaced by injected throw. Both expected failures verify cleanup, not native Linux trash behavior."
+}

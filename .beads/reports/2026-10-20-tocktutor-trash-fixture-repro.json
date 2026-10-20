@@ -1,0 +1,136 @@
+{
+  "nodeVersion": "v24.22.0",
+  "platform": "darwin",
+  "repoRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+  "testPath": "tests/launcher-os-trash.test.ts",
+  "originalSnapshotPath": ".beads/reports/2026-10-20-tocktutor-trash-fixture-original.test.ts",
+  "changedPrivateCopyOnly": [
+    "tmpdir import redirects to TRASH_TEST_TMPDIR",
+    "emptyLauncherLinuxTrash import replaced by injected throw"
+  ],
+  "testNamePattern": "^Linux trash deletion is bounded, home-derived, and no-follow$",
+  "phases": [
+    {
+      "phase": "before-fix",
+      "results": [
+        {
+          "label": "original-before-fix",
+          "command": [
+            "/opt/homebrew/Cellar/node@24/24.22.0/bin/node",
+            "--test",
+            "--test-name-pattern=^Linux trash deletion is bounded, home-derived, and no-follow$",
+            "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-AqMdj6/original-before-fix/trash-fixture.test.mjs"
+          ],
+          "exitCode": 1,
+          "pid": 4432,
+          "detachedProcessGroup": false,
+          "childProcessAliveAfterWait": false,
+          "testsRunSummary": [
+            "\u2139 tests 1",
+            "\u2139 pass 0",
+            "\u2139 fail 1",
+            "\u2139 skipped 0"
+          ],
+          "stdout": "\u2716 Linux trash deletion is bounded, home-derived, and no-follow (2.205042ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.414042\n\n\u2716 failing tests:\n\ntest at ../../../../private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-AqMdj6/original-before-fix/trash-fixture.test.mjs:8:1\n\u2716 Linux trash deletion is bounded, home-derived, and no-follow (2.205042ms)\n  Error: injected cleanup repro failure\n      at emptyLauncherLinuxTrash (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-AqMdj6/original-before-fix/trash-fixture.test.mjs:6:50)\n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-AqMdj6/original-before-fix/trash-fixture.test.mjs:15:9)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n",
+          "stderr": "",
+          "fixtureDirectoryNamesAfterTest": [
+            "tockteam-trash-HXZZA5"
+          ],
+          "fixtureDirectoryCountAfterTest": 1
+        }
+      ]
+    },
+    {
+      "phase": "after-fix",
+      "results": [
+        {
+          "label": "original-after-fix",
+          "command": [
+            "/opt/homebrew/Cellar/node@24/24.22.0/bin/node",
+            "--test",
+            "--test-name-pattern=^Linux trash deletion is bounded, home-derived, and no-follow$",
+            "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-OmVsvv/original-after-fix/trash-fixture.test.mjs"
+          ],
+          "exitCode": 1,
+          "pid": 4434,
+          "detachedProcessGroup": false,
+          "childProcessAliveAfterWait": false,
+          "testsRunSummary": [
+            "\u2139 tests 1",
+            "\u2139 pass 0",
+            "\u2139 fail 1",
+            "\u2139 skipped 0"
+          ],
+          "stdout": "\u2716 Linux trash deletion is bounded, home-derived, and no-follow (2.231834ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 32.966375\n\n\u2716 failing tests:\n\ntest at ../../../../private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-OmVsvv/original-after-fix/trash-fixture.test.mjs:8:1\n\u2716 Linux trash deletion is bounded, home-derived, and no-follow (2.231834ms)\n  Error: injected cleanup repro failure\n      at emptyLauncherLinuxTrash (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-OmVsvv/original-after-fix/trash-fixture.test.mjs:6:50)\n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-OmVsvv/original-after-fix/trash-fixture.test.mjs:15:9)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n",
+          "stderr": "",
+          "fixtureDirectoryNamesAfterTest": [
+            "tockteam-trash-nJl9vL"
+          ],
+          "fixtureDirectoryCountAfterTest": 1
+        },
+        {
+          "label": "current-after-fix",
+          "command": [
+            "/opt/homebrew/Cellar/node@24/24.22.0/bin/node",
+            "--test",
+            "--test-name-pattern=^Linux trash deletion is bounded, home-derived, and no-follow$",
+            "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-OmVsvv/current-after-fix/trash-fixture.test.mjs"
+          ],
+          "exitCode": 1,
+          "pid": 4436,
+          "detachedProcessGroup": false,
+          "childProcessAliveAfterWait": false,
+          "testsRunSummary": [
+            "\u2139 tests 1",
+            "\u2139 pass 0",
+            "\u2139 fail 1",
+            "\u2139 skipped 0"
+          ],
+          "stdout": "\u2716 Linux trash deletion is bounded, home-derived, and no-follow (3.786292ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.95775\n\n\u2716 failing tests:\n\ntest at ../../../../private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-OmVsvv/current-after-fix/trash-fixture.test.mjs:8:1\n\u2716 Linux trash deletion is bounded, home-derived, and no-follow (3.786292ms)\n  Error: injected cleanup repro failure\n      at emptyLauncherLinuxTrash (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-OmVsvv/current-after-fix/trash-fixture.test.mjs:6:50)\n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-OmVsvv/current-after-fix/trash-fixture.test.mjs:17:9)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n",
+          "stderr": "",
+          "fixtureDirectoryNamesAfterTest": [],
+          "fixtureDirectoryCountAfterTest": 0
+        }
+      ],
+      "checks": {
+        "baselineOriginalFailedAndLeftOneFixture": true,
+        "postFixOriginalFailedAndLeftOneFixture": true,
+        "fixedCurrentFailedAndLeftNoFixtures": true
+      },
+      "baselineComparison": "Same injected first-test failure; original snapshot leaves one private fixture and current test cleanup leaves none."
+    }
+  ],
+  "privateRootPath": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-trash-fixture-repro-OmVsvv",
+  "privateRootRemoved": true,
+  "currentTestFile": {
+    "path": "tests/launcher-os-trash.test.ts",
+    "sha256": "5aed146fd62c971a2fb626b85e1a9b4b227369106dac5979793e95b76b79b540",
+    "lineCount": 106,
+    "reviewedRange": [
+      1,
+      106
+    ],
+    "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+  },
+  "originalSnapshot": {
+    "path": ".beads/reports/2026-10-20-tocktutor-trash-fixture-original.test.ts",
+    "sha256": "9c01fa767db3b5e315cb1639dee0d8f6f45deab5552dbbe0391c0bb4b0bca20d",
+    "lineCount": 96
+  },
+  "runnerScript": {
+    "path": ".beads/reports/2026-10-20-tocktutor-trash-fixture-repro.mjs",
+    "lineCount": 135,
+    "sha256": "342bc912ab506cad621fe840be5dd3e319a0b1ae649d308e5bbeec27cfc82dc0"
+  },
+  "commandRunByReviewer": [
+    "node",
+    ".beads/reports/2026-10-20-tocktutor-trash-fixture-repro.mjs",
+    "before-fix",
+    "&&",
+    "node",
+    ".beads/reports/2026-10-20-tocktutor-trash-fixture-repro.mjs",
+    "after-fix"
+  ],
+  "actualTestRunnerInvocations": "Each scenario invokes node --test --test-name-pattern=^Linux trash deletion is bounded, home-derived, and no-follow$ <private copied file>. The private file redirects tmpdir, removes skip only from that first test, and replaces emptyLauncherLinuxTrash with an injected throw. Test summary confirms one test run, zero passed, one failed, zero skipped in each scenario.",
+  "scopeSafety": "No real emptyLauncherLinuxTrash implementation was imported into the private copies. No Linux trash, user home, app, browser, native helper, build, install, or repository test suite was executed."
+}
