@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 1d4ed5ccf10154be593a31a78c3fdd0fa6d31faa adds the unconnected SVG corner clipping prerequisite only; final25 constructor+38 clip cases, independent fresh check and noEmit pass.672 source pins/37 requirements/182 earlier verification entries retained; both incomplete flags false. Active arcs renderer and native/full acceptance remain open.",
+  "checkpoint": "Source 52acc35a07c1cf360e5270642bf1473425591f4a adds unconnected initial complete-corner construction and fixes normalization underflow. Parent/independent144 cases and noEmit0;674 source pins/37 requirements/183 earlier verification entries preserved with two endpoint pin updates. Both completion flags false; full curved joins/native/full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2691,11 +2691,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-endpoint.h",
-      "sha256": "b36525d8f8d1798221dad3dc60721b0c98a84f4de63a8b5a892b75d31e5dc1c8"
+      "sha256": "98608e2bea245935ea23d4be4b74839f476cb7c9a0f997d491c911ac345549c7"
     },
     {
       "path": "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
-      "sha256": "4b516ada4a5e476380a8ec7d2bdb07a0021451b7f7eff7c260c434e2dc3c5388"
+      "sha256": "aa0ad34fa1d8dcc2dc25b92407d22ba08d080a553302263e35b8bf5098d42adc"
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-clip.h",
@@ -2704,6 +2704,14 @@
     {
       "path": "tests/user-raycast-svg-stroke-clip-native.test.ts",
       "sha256": "ca19cb791c660e02303b9d520100c32a432df100b9acc05cd046d57eb17e6ab1"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-stroke-arcs.h",
+      "sha256": "9b9519975e7035b01cdf75bb62866d89abdf59cf6092e2145e224957fc09514d"
+    },
+    {
+      "path": "tests/user-raycast-svg-arcs-native.test.ts",
+      "sha256": "011b5557d589f0e5c4588fa2f88e48970ef05c89165b8d4250914f8621f2222a"
     }
   ],
   "verification": {
@@ -10814,6 +10822,28 @@
       "sourcePaths": [
         "src/user-raycast-menu-svg-stroke-clip.h",
         "tests/user-raycast-svg-stroke-clip-native.test.ts"
+      ],
+      "activeArcsAdmissionChanged": false,
+      "runtimeConsumerChanged": false,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGInitialCorners": {
+      "sourceCheckpoint": "52acc35a07c1cf360e5270642bf1473425591f4a",
+      "issue": "tockteam-qwzg.8.14.13.6.20.3",
+      "report": ".beads/reports/2026-10-20-raycast-svg-initial-corners.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-initial-corners.json",
+      "proofSha256": "bac1686969d0a206835d9003e3d1dd4f960c68bb49af4b38a5a63d91db235154",
+      "totalCases": 144,
+      "arcsCases": 30,
+      "endpointCases": 51,
+      "clippingCases": 63,
+      "typecheckExit": 0,
+      "independentFreshCheck": true,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-stroke-endpoint.h",
+        "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+        "src/user-raycast-menu-svg-stroke-arcs.h",
+        "tests/user-raycast-svg-arcs-native.test.ts"
       ],
       "activeArcsAdmissionChanged": false,
       "runtimeConsumerChanged": false,
