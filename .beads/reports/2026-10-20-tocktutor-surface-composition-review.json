@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-sri5.12",
+  "createdAt": "2026-10-20T00:42:08.389Z",
+  "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+  "scope": {
+    "files": 13,
+    "lines": 1070
+  },
+  "confirmedFindingCount": 1,
+  "findings": [
+    {
+      "number": 1,
+      "id": "SURF-01",
+      "severity": "P3",
+      "title": "Profile regression expects the old root dependency map",
+      "path": "tests/profile.test.ts",
+      "impact": "The root profile check fails on the three legitimate pinned Markdown parser dependencies, blocking an otherwise valid root test run.",
+      "status": "Fixed in source;13/13 focused surface/profile/launcher tests pass.",
+      "verification": "RED12pass/1fail with exact expected-map diff; after adding only the intended three pinned expectations,13/13 pass.",
+      "ownership": "Concurrent Raycast owner confirmed final intended pins and authorized this narrow test-only correction; package.json and pnpm-lock.yaml were not edited."
+    }
+  ],
+  "files": [
+    {
+      "path": "plugins/shared/surface.ts",
+      "purpose": "Shared surface identity, profile migration or CLI dispatch contract",
+      "sha256": "aecef593371b38ec24d73b30dd648498af2124a0c07635429c0881ce50fa18ea",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 43,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "plugins/shared/package.json",
+      "purpose": "Shared surface identity, profile migration or CLI dispatch contract",
+      "sha256": "0075da0e3592017bf0977a7e40db66a4855a4c5d552a8f699c494012f391ac71",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 11,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "src/profile.ts",
+      "purpose": "Shared surface identity, profile migration or CLI dispatch contract",
+      "sha256": "d2e87e868bc7f379b687dd6ae342d1eabdb79d03295bfcffd46d7e1fd92a68be",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 234,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          234
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "src/cli.ts",
+      "purpose": "Shared surface identity, profile migration or CLI dispatch contract",
+      "sha256": "5a323a1e6bb7cde32195779b415d2b6d30437248b92c324e0be56178e05fc6aa",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 187,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          187
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "src/errors.ts",
+      "purpose": "Shared surface identity, profile migration or CLI dispatch contract",
+      "sha256": "ebc9eddb65732c76167e2d44fb3d1403c8a1f3c0bbcffcccb6601c914652befc",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 2,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "bin/tockteam",
+      "purpose": "Platform launcher with literal argv forwarding",
+      "sha256": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 32,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "bin/tockteam.cmd",
+      "purpose": "Platform launcher with literal argv forwarding",
+      "sha256": "c6422edba878b8fe0bea4d55d92ea65b62549a0da7246c67004434ebab4fc961",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 19,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "cordis.patch.yml",
+      "purpose": "Surface-specific Cordis composition",
+      "sha256": "9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 65,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "web/cordis.patch.yml",
+      "purpose": "Surface-specific Cordis composition",
+      "sha256": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 50,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "tests/profile.test.ts",
+      "purpose": "Surface/launcher/profile contract regression",
+      "sha256": "a1757fdf605ea2c9b32d26e5b882bf1a26a116208817e12fc9058d250d8b8a96",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 174,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          174
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [
+        "SURF-01"
+      ],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage. Narrow three-entry expected dependency map correction read after confirmed owner authorization; root package/lock remain unchanged."
+    },
+    {
+      "path": "tests/cli.test.ts",
+      "purpose": "Surface/launcher/profile contract regression",
+      "sha256": "036eb8e708028790bdff10aea7b3160edf8b90e82813738889be38f74204a77a",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 137,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "tests/surface.test.ts",
+      "purpose": "Surface/launcher/profile contract regression",
+      "sha256": "21c557b01417898ee0b0adffbf612eefb656a711a9d92bcd91bf50e27a459aa2",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 77,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    },
+    {
+      "path": "tests/cli-launcher.test.ts",
+      "purpose": "Surface/launcher/profile contract regression",
+      "sha256": "11da8d806342256fbd1d8b0977e23e1894ba7939bde3e5207123244732a74395",
+      "sourceRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 39,
+      "reviewer": "/root",
+      "reviewedRanges": [
+        [
+          1,
+          39
+        ]
+      ],
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Complete current source read. Exact surface allowlist, desktop native authority split, required owned bundles/order, retained third-party entries and user patch preservation reviewed. Dependent Web/TUI runtime internals and other shared modules remain separate unread coverage."
+    }
+  ],
+  "verification": [
+    {
+      "command": ".stage/node-runtime/bin/node --test tests/profile.test.ts tests/cli.test.ts tests/surface.test.ts tests/cli-launcher.test.ts",
+      "passed": 12,
+      "failed": 1,
+      "log": "/tmp/tocktutor-surface-composition-20261020.log",
+      "outcome": "Profile dependency-map assertion differs from3 new root Markdown parser dependency pins introduced by the concurrent owner; all other surface/profile/launcher cases pass. Ownership coordination sent before any edit."
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test tests/profile.test.ts tests/cli.test.ts tests/surface.test.ts tests/cli-launcher.test.ts",
+      "passed": 13,
+      "failed": 0,
+      "log": "/tmp/tocktutor-surface-composition-green-20261020.log"
+    }
+  ],
+  "unresolvedConcerns": [],
+  "gaps": [
+    "Full Web/TUI runtime implementation and root product dependencies/build closure are not reviewed by this13-file slice.",
+    "Static source assertions in surface.test.ts do not prove real Cordis composition.",
+    "No Electron/native launch; CLI tests inject runners and the Unix shell test executes only a private fake Node fixture.",
+    "Windows argument-forwarding shell behavior is inspected statically only; no Windows runner is available."
+  ]
+}

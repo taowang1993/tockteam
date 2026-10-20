@@ -68,6 +68,9 @@ test('desktop profile pins the released TockTutor runtime and peer package', () 
     'fuse.js': '7.1.0',
     fuzzysort: '3.1.0',
     mathjs: '15.2.0',
+    'mdast-util-from-markdown': '2.0.3',
+    'mdast-util-gfm-table': '2.0.0',
+    'micromark-extension-gfm-table': '2.1.1',
     uuid: '14.0.0',
   })
   assert.equal(
