@@ -215,7 +215,7 @@ struct Sink {
       State filled(context); CGContextConcatCTM(context,transform(matrix));
       if (!fillPath(shape.value,fill,evenodd)) return false;
     }
-    if (stroke.kind==Kind::None || !metrics.width || (metrics.pointLine && !metrics.capDot)) return true;
+    if (stroke.kind==Kind::None || !metrics.width || (metrics.pointStroke && !metrics.capDot)) return true;
     if (metrics.capDot) {
       // Use the existing primitive/fill path for this explicit cap instead of
       // relying on Quartz to stroke a path with no length. The walker already

@@ -185,9 +185,9 @@ struct Observer {
       @"dashes": dashes, @"evenodd": @(evenodd)
     } mutableCopy];
     if (metrics.capDot) painted[@"capDot"]=@[@(metrics.capDot->x),@(metrics.capDot->y),@(metrics.capDot->width),@(metrics.capDot->height)];
-    if (metrics.nonScaling || metrics.pointLine) {
+    if (metrics.nonScaling || metrics.pointStroke) {
       [painted addEntriesFromDictionary:@{@"nonScaling":@(metrics.nonScaling),@"strokePath":matrixArray(metrics.space.path),
-        @"strokeOutput":matrixArray(metrics.space.output),@"dashPhase":@(metrics.phase),@"cap":@(metrics.cap),@"pointLine":@(metrics.pointLine)}];
+        @"strokeOutput":matrixArray(metrics.space.output),@"dashPhase":@(metrics.phase),@"cap":@(metrics.cap),@"pointStroke":@(metrics.pointStroke)}];
     }
     [paints addObject:painted];
     return !failPaint && !( [role hasSuffix:@"/mask"] ? failMaskPaint : [role hasSuffix:@"/target"] ? failTargetPaint : NO );
@@ -780,8 +780,8 @@ for (const [name, content] of [
   ['visible text', '<text>pending</text>'],
   ['font metric query', '<rect width="1ex" height="2"/>'], ['special join', '<rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/>'],
   ['transformed endpoint overflow', '<rect width="2" height="2" transform="scale(1000000000)"/>'],
-  ['degenerate capped path', '<path d="M2 2L2 2" stroke="red" stroke-linecap="round"/>'],
-  ['empty capped closed subpath', '<path d="M2 2Z" stroke="red" stroke-linecap="square"/>'],
+  ['multiple capped point subpaths', '<path d="M2 2L2 2M3 3L3 3" stroke="red" stroke-linecap="round"/>'],
+  ['commands after a closed point subpath', '<path d="M2 2ZL2 2" stroke="red" stroke-linecap="square"/>'],
   ['stroke outline overflow', '<rect width="2" height="2" stroke="red" stroke-width="1000000000"/>'],
 ] as const) add(`${name} omits the entire optional image`, `<svg>${content}</svg>`, undefined, { walked: false, paintCount: 0 })
 add('later unsupported content discards previously emitted artwork', '<svg><rect width="2" height="2"/><text>pending</text></svg>', undefined, { walked: false, paintCount: 1 })

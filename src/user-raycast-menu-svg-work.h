@@ -3,6 +3,30 @@
 #include "user-raycast-menu-svg-paint.h"
 
 namespace UserRaycastMenuSVGWork {
+// Already validated canonical commands: one Move plus coincident Line/Cubic
+// segments, optionally one final Close. Move-only paths have no stroke. Keep
+// multi-subpath and mixed/nonconstant paths with the ordinary admission path.
+// The caller reserves path.count before this bounded classification scan.
+inline std::optional<std::array<double,2>> pointSubpath(const UserRaycastMenuSVGPrimitives::Primitive& primitive) {
+  using UserRaycastMenuSVGPrimitives::Kind;
+  const auto& v=primitive.values;
+  if (primitive.kind==Kind::Line) {
+    if (v[0]!=v[2] || v[1]!=v[3]) return {};
+    return std::array<double,2>{v[0],v[1]};
+  }
+  if (primitive.kind!=Kind::Path || primitive.path.count<2) return {};
+  NSArray *start=primitive.path[0];
+  if (start.count!=3 || [start[0] unsignedIntegerValue]!=0) return {};
+  double x=[start[1] doubleValue],y=[start[2] doubleValue];
+  for (NSUInteger index=1;index<primitive.path.count;++index) {
+    NSArray *command=primitive.path[index]; NSUInteger kind=[command[0] unsignedIntegerValue];
+    if (kind==3 && command.count==1 && index+1==primitive.path.count) continue;
+    if (!((kind==1 && command.count==3) || (kind==2 && command.count==7))) return {};
+    for (NSUInteger coordinate=1;coordinate<command.count;coordinate+=2)
+      if ([command[coordinate] doubleValue]!=x || [command[coordinate+1] doubleValue]!=y) return {};
+  }
+  return std::array<double,2>{x,y};
+}
 inline std::optional<double> dashCycle(const UserRaycastMenuSVGPaint::Stroke& stroke) {
   double cycle=0;
   for (double value:stroke.dashes) {

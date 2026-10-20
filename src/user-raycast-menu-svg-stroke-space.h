@@ -7,8 +7,8 @@ struct Space {
   Matrix path{1,0,0,1,0,0};
   Matrix output{1,0,0,1,0,0};
 };
-// An undashed zero-length line has no segment direction. Its round or square
-// cap is centered at this point in outline space (the +X fallback for square).
+// A handled zero-length subpath has no segment direction. After dash coverage
+// selects paint, its cap is centered here (the +X fallback for square).
 inline std::optional<UserRaycastMenuSVGGeometry::Box> capDot(const Space& space, double x, double y, double width) {
   using namespace UserRaycastMenuSVGGeometry;
   if (!bounded(x)||!bounded(y)||!bounded(width)||width<=0) return {};

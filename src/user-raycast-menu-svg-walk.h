@@ -38,12 +38,12 @@ inline bool shapeBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive
   if (primitive.kind == Kind::Ellipse) return bounded(2*v[2]) && bounded(2*v[3]) && check(v[0]-v[2],v[1]-v[3]) && check(v[0]+v[2],v[1]-v[3]) && check(v[0]-v[2],v[1]+v[3]) && check(v[0]+v[2],v[1]+v[3]);
   if (primitive.kind == Kind::Line) {
     // Handled point lines either carry an explicit cap or select a dash gap.
-    if (stroke && metrics.width && metrics.cap && v[0]==v[2] && v[1]==v[3] && !metrics.pointLine) return false;
+    if (stroke && metrics.width && metrics.cap && v[0]==v[2] && v[1]==v[3] && !metrics.pointStroke) return false;
     return check(v[0],v[1]) && check(v[2],v[3]);
   }
   if (primitive.kind == Kind::Path) {
     double x = 0, y = 0, startX = 0, startY = 0; bool started = false, segment = false;
-    bool capped = stroke && metrics.width && metrics.cap;
+    bool capped = stroke && metrics.width && metrics.cap && !metrics.pointStroke;
     for (NSArray *command in primitive.path) {
       NSUInteger kind = [command[0] unsignedIntegerValue];
       if (kind==0) {
@@ -219,24 +219,26 @@ template<class Sink> struct Walker {
         auto space=UserRaycastMenuSVGStrokeSpace::resolve(matrix,rootOutput,metrics->nonScaling);
         if (!space) return false;
         metrics->space=*space;
-        const auto& v=primitive->values;
-        if (stroke && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && metrics->width && metrics->cap
-          && primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Line && v[0]==v[2] && v[1]==v[3]) {
-          if (!metrics->dashes.empty() && !budget.shape(2*metrics->dashes.size()+1)) return false;
-          auto coverage=UserRaycastMenuSVGWork::pointCoverage(*metrics); if (!coverage) return false;
-          metrics->pointLine=true; metrics->phase=coverage->phase;
-          if (coverage->painted) {
-            metrics->capDot=UserRaycastMenuSVGStrokeSpace::capDot(*space,v[0],v[1],metrics->width);
-            if (!metrics->capDot) return false;
+        if (stroke && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && metrics->width && metrics->cap) {
+          if (primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Path && !budget.shape(primitive->path.count)) return false;
+          auto location=UserRaycastMenuSVGWork::pointSubpath(*primitive);
+          if (location) {
+            if (!metrics->dashes.empty() && !budget.shape(2*metrics->dashes.size()+1)) return false;
+            auto coverage=UserRaycastMenuSVGWork::pointCoverage(*metrics); if (!coverage) return false;
+            metrics->pointStroke=true; metrics->phase=coverage->phase;
+            if (coverage->painted) {
+              metrics->capDot=UserRaycastMenuSVGStrokeSpace::capDot(*space,(*location)[0],(*location)[1],metrics->width);
+              if (!metrics->capDot) return false;
+            }
           }
         }
       }
       if (!fill||!stroke||!metrics || budget.nodes>8192-resources.work
-        || !shapeBounds(*primitive,matrix,stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && (!metrics->pointLine || metrics->capDot),*metrics)
+        || !shapeBounds(*primitive,matrix,stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && (!metrics->pointStroke || metrics->capDot),*metrics)
         || !paintBounds(*fill,matrix) || !paintBounds(*stroke,matrix)
         || (metrics->nonScaling && !paintBounds(*stroke,metrics->space.path))) return false;
-      if (!metrics->pointLine) { auto phase=UserRaycastMenuSVGWork::dashPhase(*metrics); if (!phase) return false; metrics->phase=*phase; }
-      if (!metrics->pointLine && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None) {
+      if (!metrics->pointStroke) { auto phase=UserRaycastMenuSVGWork::dashPhase(*metrics); if (!phase) return false; metrics->phase=*phase; }
+      if (!metrics->pointStroke && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None) {
         auto expanded=UserRaycastMenuSVGWork::dashCommands(*primitive,*metrics,metrics->space.path);
         if (!expanded || !budget.shape(*expanded)) return false;
       }
@@ -246,7 +248,7 @@ template<class Sink> struct Walker {
       // or outlining. Reserve its input commands before entering the sink.
       if (metrics->capDot) {
         if (!budget.shape(metrics->cap==1 ? 6 : 10)) return false;
-      } else if (!metrics->pointLine && metrics->nonScaling && metrics->width && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && !budget.shape(commands)) return false;
+      } else if (!metrics->pointStroke && metrics->nonScaling && metrics->width && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && !budget.shape(commands)) return false;
     }
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;
