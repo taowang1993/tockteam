@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source3d84b3de6a44bfe981ab2225daa2be883985e3ef adds bounded pure SVG font-weight matching with43 synthetic range cases. Parent8/8 includes93 data cases and6JavaScript tests within8/noEmit0; independent2/93,1P3precisiongapfixed0current. All636pinsmatch; nativefontselection/text/native/GUI/installed/human/full37-groupacceptance remainsopen.",
+  "checkpoint": "Source 16daedf222b8cb3ca26dda45dc3f2e7a6de94c38 adds default normal SVG font face matching from canonical metadata. Parent9/9 includes146 data cases and6 JavaScript tests within9/noEmit0; independent3/146, zero current findings. All637 pins match; native provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2555,11 +2555,15 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font-face.h",
-      "sha256": "785b0450bf785ecc9337f7cfbb7c41f88751285c03ac34fee77f447005238a59"
+      "sha256": "8524deebb4a6f76c24246cd3adee93ca5d444c6322ac7424e747004976e79bde"
     },
     {
       "path": "tests/user-raycast-svg-font-face-native.test.ts",
       "sha256": "8f4cd7942514ec6ccc2f9bb8bbbeed9b134660a6dcbb8b76b4dc79f7dd16757d"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-match-native.test.ts",
+      "sha256": "19ce5d39d1b57cefdf1e7fec62727c369850f2a57a80ca6ca9cebabe24cf9dbe"
     }
   ],
   "verification": {
@@ -9909,6 +9913,30 @@
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 636
+    },
+    "nativeMenuSVGFontMatch": {
+      "sourceCommit": "16daedf222b8cb3ca26dda45dc3f2e7a6de94c38",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-match.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-match.json",
+      "proofSha256": "95244cc04707decccb2e0b711c1191e29e87b97eb531ec3eb2a7ea333da2fd77",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.4"
+      ],
+      "parentPassed": 9,
+      "syntheticFaceMetadataVectors": 53,
+      "syntheticWeightRangeVectors": 43,
+      "fontHostModelVectors": 50,
+      "totalDataCases": 146,
+      "javascriptTestsWithinPassedCount": 6,
+      "typecheckExit": 0,
+      "independentPassed": 3,
+      "independentDataCases": 146,
+      "currentConfirmedFindings": 0,
+      "productionIntegrated": false,
+      "productionBridgeIncludesHelper": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 637
     }
   },
   "requirements": [
