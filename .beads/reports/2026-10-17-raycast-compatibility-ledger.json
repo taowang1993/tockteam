@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source da607bd63b8287aae060fc2f27c88dd8ab155870 fixes omitted fills under absent/zero-width strokes with unused special joins. RED9 actual omissions; final5parent643 supplied/noEmit0, independent3/553 current0/all3; universal970784 compile-only neverloaded.668pins/37requirements/179prior verification entries/incomplete flags retained. Active arcs/USE/text/font policy/native/full acceptance remain open.",
+  "checkpoint": "Read-only active-arcs design at 6aae3fe3ebde1da7645f5f35919d7b1ed1e518d0 rejects the bevel-base plus positive-supplement route by independently checked curved-miter clipping counterexample. No source changed.668 current pins/37requirements/180earlier verification entries retained, both incomplete flags false. Complete analytic join/base/clip implementation and native/full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -10751,6 +10751,22 @@
       "installedChanged": false,
       "fullAcceptance": false,
       "ledgerPins": 668
+    },
+    "nativeMenuSVGArcsDesign": {
+      "sourceCheckpoint": "6aae3fe3ebde1da7645f5f35919d7b1ed1e518d0",
+      "report": ".beads/reports/2026-10-20-raycast-svg-arcs-base-design.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-arcs-base-design.json",
+      "proofSha256": "936b1da23c5e74c50e44a959641b2bdac4c9104c73f6332b0587c2d9ad0e6944",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.20"
+      ],
+      "sourceChanged": false,
+      "productTestsRun": false,
+      "confirmedCurrentProductFindings": 0,
+      "confirmedDesignCounterexamples": 1,
+      "ledgerPins": 668,
+      "allSourcePinsCurrent": true,
+      "fullAcceptance": false
     }
   },
   "requirements": [

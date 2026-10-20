@@ -1,0 +1,1474 @@
+{
+  "schemaVersion": 1,
+  "baseline": "6aae3fe3ebde1da7645f5f35919d7b1ed1e518d0",
+  "sourceChanged": false,
+  "productTestsRun": false,
+  "confirmedCurrentProductFindings": 0,
+  "confirmedDesignCounterexamples": 1,
+  "requirement": "Complete active arcs joins inside the existing native SVG adapter while preserving all admitted shapes/styles, bounds, one opacity/gradient application, shared work budgets and the open native/installed/human gates.",
+  "rejection": "A bevel outline plus only positive supplements cannot implement the historical curved-miter clip: a legitimate clip excludes a strict interior point of the bevel. The current miter-clip adapter is not alleged defective; active arcs remains fail-closed.",
+  "parent": {
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "/private/tmp/raycast-svg-arc-clip-parent-check-20261020-a.mjs"
+    ],
+    "executedArithmeticCommand": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "/tmp/raycast-svg-full-join-clip-witness-20261020-a.js"
+    ],
+    "arithmeticExitCode": 0,
+    "check": {
+      "checked": true,
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/private/tmp/raycast-svg-arc-clip-parent-check-20261020-a.mjs"
+      ],
+      "executedArithmeticCommand": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/tmp/raycast-svg-full-join-clip-witness-20261020-a.js"
+      ],
+      "arithmeticExitCode": 0,
+      "raw": {
+        "path": "/tmp/raycast-svg-arc-clip-parent-raw-20261020-a.json",
+        "bytes": 2906,
+        "sha256": "06f705f8ab0c83e60c9606747c007879862feb737abbc5121e79781dc9bf5bd7"
+      },
+      "originalScriptSha256": "2df575f15a0ce2380dc51d7f7677e0e40bc46195c5fc974e3cc5c67a242b8693",
+      "checks": {
+        "bothCircleResiduals": true,
+        "nearestIntersection": true,
+        "offsetRadiiAtLeastH": true,
+        "closedFormReflectionIntersection": true,
+        "bisectorCircleCurvature": true,
+        "clippingRequired": true,
+        "vertexInside": true,
+        "bevelEndpointOutside": true,
+        "strictInteriorBevelPointOutside": true,
+        "exchangedRadii": true
+      },
+      "derivation": {
+        "I": "[3*sin(phi)/(5+4*cos(phi)), -3*(2+cos(phi))/(5+4*cos(phi))]",
+        "J": "[-sin(phi), cos(phi)-2]",
+        "lambda": "-2*sin(phi/2)/3",
+        "theta": "-2*atan(tan(phi/2)/3)",
+        "margin": "cos(phi/2-q)-sin(q)/q, q=2*sin(phi/2)/3"
+      },
+      "values": {
+        "exactI": [
+          0.23980203932470434,
+          -1.0291781924906545
+        ],
+        "exactJ": [
+          -0.644217687237691,
+          -1.2351578127155114
+        ],
+        "lambda": -0.22859853830363422,
+        "theta": -0.24216193548947032,
+        "arcLength": 1.0593328255136112,
+        "endpointMargin": 0.0013267088926506299,
+        "strictInteriorMargin": 0.0007526839351869041
+      },
+      "scope": "Supplied arithmetic only. No product test/module/native API or user effect. Saved helper JSON is a reshaped summary; raw stdout is captured separately here."
+    },
+    "raw": {
+      "setup": {
+        "P": [
+          0,
+          0
+        ],
+        "phi": 0.7,
+        "h": 1,
+        "u": [
+          1,
+          0
+        ],
+        "v": [
+          0.7648421872844885,
+          0.644217687237691
+        ],
+        "a": [
+          0,
+          -1
+        ],
+        "b": [
+          0.644217687237691,
+          -0.7648421872844885
+        ]
+      },
+      "primary": {
+        "radii": [
+          1,
+          2
+        ],
+        "centers": [
+          [
+            0,
+            -2
+          ],
+          [
+            -0.644217687237691,
+            0.7648421872844885
+          ]
+        ],
+        "intersections": [
+          [
+            0.23980203932470437,
+            -1.0291781924906545
+          ],
+          [
+            -0.644217687237691,
+            -1.2351578127155114
+          ]
+        ],
+        "chosen": [
+          0.23980203932470437,
+          -1.0291781924906545
+        ],
+        "chosenDistance": 1.0567463129638153,
+        "otherDistance": 1.3930654151410282,
+        "circleResiduals": [
+          1.1102230246251565e-16,
+          0
+        ],
+        "e": [
+          0.34289780745545134,
+          -0.9393727128473789
+        ],
+        "n": [
+          0.9393727128473789,
+          0.34289780745545134
+        ],
+        "lambda": -0.2285985383036343,
+        "theta": -0.24216193548947046,
+        "arcLength": 1.0593328255136114,
+        "tangentAtDistanceH": [
+          0.12110347254537371,
+          -0.9926398888506606
+        ],
+        "clippingPlane": 0.99131317995801,
+        "pointMargins": {
+          "P_inside": 0.99131317995801,
+          "a": 0.0013267088926505188,
+          "b": -0.15408331718400536,
+          "Q": 0.0007526839351869041
+        },
+        "Q": [
+          0.0003221088436188455,
+          -0.9993824210936423
+        ],
+        "Q_barycentric_P_a_b": [
+          0.0005,
+          0.999,
+          0.0005
+        ],
+        "declaredOutside": "a"
+      },
+      "mirror": {
+        "radii": [
+          2,
+          1
+        ],
+        "centers": [
+          [
+            0,
+            1
+          ],
+          [
+            1.288435374475382,
+            -1.529684374568977
+          ]
+        ],
+        "intersections": [
+          [
+            0.4796040786494084,
+            -0.9416436150186914
+          ],
+          [
+            1.288435374475382,
+            -0.5296843745689769
+          ]
+        ],
+        "chosen": [
+          0.4796040786494084,
+          -0.9416436150186914
+        ],
+        "chosenDistance": 1.0567463129638153,
+        "otherDistance": 1.3930654151410284,
+        "circleResiduals": [
+          0,
+          2.220446049250313e-16
+        ],
+        "e": [
+          0.34289780745545134,
+          -0.9393727128473789
+        ],
+        "n": [
+          0.9393727128473789,
+          0.34289780745545134
+        ],
+        "lambda": 0.22859853830363347,
+        "theta": 0.2421619354894695,
+        "arcLength": 1.059332825513611,
+        "tangentAtDistanceH": [
+          0.5468511286259,
+          -0.837229862774005
+        ],
+        "clippingPlane": 0.9913131799580102,
+        "pointMargins": {
+          "P_inside": 0.9913131799580102,
+          "a": -0.15408331718400514,
+          "b": 0.0013267088926502968,
+          "Q": -0.1544242271023537
+        },
+        "Q": [
+          0.0003221088436188455,
+          -0.9993824210936423
+        ],
+        "Q_barycentric_P_a_b": [
+          0.0005,
+          0.999,
+          0.0005
+        ],
+        "declaredOutside": "b"
+      }
+    },
+    "checks": "Closed-form reflection intersection and bisector circle independently agree with the fresh raw helper output, including strict interior and exchanged-radii witnesses."
+  },
+  "independent": {
+    "schema": "tockteam.svg-arcs-design-review.v1",
+    "createdAt": "2026-10-20T06:05:26.305Z",
+    "correction": {
+      "correctedCopyOf": "/tmp/raycast-svg-arcs-design-review-20261020-a.json",
+      "reason": "The original receipt mislabeled its incoming signed radius as +2 although the witness geometry used ru=-2. This receipt preserves A and uses exact signed inputs ru=-2.001, rv=+1.001 for a stricter, threshold-separated counterexample."
+    },
+    "baseline": {
+      "commit": "6aae3fe3ebde1da7645f5f35919d7b1ed1e518d0",
+      "requestedBaselinePrefix": "6aae3fe3"
+    },
+    "review": {
+      "sourcePins": [
+        {
+          "path": "src/user-raycast-menu-svg-stroke-join.h",
+          "bytes": 6101,
+          "sha256": "44a0276d43bd32bf50b5b4c864e15627e8fb7ec3c0f3b07e593982b5f0a1e2a5"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-stroke-union.h",
+          "bytes": 1918,
+          "sha256": "c3bad2538573138910ab686d909682441e54963edbf5b74d5835a5040450a8fd"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-draw.h",
+          "bytes": 22358,
+          "sha256": "14edafcf764be2a744e2fddf482e20c11204bf35147e4822f680971e70bd8cc4"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-paint.h",
+          "bytes": 3777,
+          "sha256": "6eeb8f02879d8f95ffcec3ec001c042584fb5d17a7995db7338acf4aca892494"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-walk.h",
+          "bytes": 19781,
+          "sha256": "d4388f83cfb753046221d3c9d6f78cb9df9253d0ab0e5b2d8a533a4e69ab0ed9"
+        }
+      ],
+      "skill": {
+        "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+        "bytes": 25105,
+        "sha256": "84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130"
+      },
+      "references": [
+        {
+          "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+          "bytes": 4631,
+          "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"
+        },
+        {
+          "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+          "bytes": 7685,
+          "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"
+        },
+        {
+          "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+          "bytes": 6484,
+          "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"
+        }
+      ],
+      "allThreeReviewReferencesApplied": true,
+      "confirmedProductFindingCount": 0,
+      "confirmedDesignCounterexampleCount": 1,
+      "confirmedDesignCounterexamples": [
+        {
+          "id": "D1",
+          "summary": "A bevel-base plus positive arcs-supplement union is unsound when the miter-limit clip removes part of the bevel.",
+          "status": "Rejected design proposal only; this is not a bug in current source, which keeps active arcs joins fail-closed.",
+          "signedInputs": {
+            "phiRadians": 0.7,
+            "halfWidth": 1,
+            "incomingCenterlineRadius": -2.001,
+            "outgoingCenterlineRadius": 1.001
+          },
+          "geometry": {
+            "turnTangents": [
+              [
+                1,
+                0
+              ],
+              [
+                0.7648421872844885,
+                0.644217687237691
+              ]
+            ],
+            "P": [
+              0,
+              0
+            ],
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.644217687237691,
+              -0.7648421872844885
+            ],
+            "offsetCircleCenters": [
+              [
+                0,
+                -2.001
+              ],
+              [
+                -0.6448619049249287,
+                0.765607029471773
+              ]
+            ],
+            "offsetCircleRadii": [
+              1.001,
+              2.001
+            ],
+            "offsetEdgeRadii": [
+              1.001,
+              2.001
+            ],
+            "offsetEdgeCurvatureMagnitudes": [
+              0.9990009990009991,
+              0.49975012493753124
+            ],
+            "centerlineCurvatureMagnitudes": [
+              0.49975012493753124,
+              0.9990009990009991
+            ],
+            "intersections": {
+              "nearest": [
+                0.23988658172638397,
+                -1.02916903326369
+              ],
+              "other": [
+                -0.6448619049249281,
+                -1.2353929705282267
+              ]
+            },
+            "circleResiduals": [
+              0,
+              4.440892098500626e-16
+            ],
+            "intersectionDistances": [
+              1.0567565808270547,
+              1.3935719098969968
+            ]
+          },
+          "clipping": {
+            "bisectorE": [
+              0.34289780745545134,
+              -0.9393727128473789
+            ],
+            "normalN": [
+              0.9393727128473789,
+              0.34289780745545134
+            ],
+            "circleCurvature": -0.2284462408097622,
+            "signedArcAngle": -0.24200217241844318,
+            "arcLengthToIntersection": 1.0593397009319565,
+            "clipTangent": [
+              0.12125464770770986,
+              -0.9926214335834579
+            ],
+            "clipPlane": 0.9913247206159871,
+            "miterLimit": 1,
+            "signedMargins": {
+              "P": -0.9913247206159871,
+              "a": 0.0012967129674708033,
+              "b": -0.15401158349546873,
+              "strictInteriorPointQ": 0.0007227481024476567
+            },
+            "strictInteriorPointQ": [
+              0.0003221088436188455,
+              -0.9993824210936423
+            ],
+            "QBarycentricCoordinatesInTrianglePab": [
+              0.0005,
+              0.999,
+              0.0005
+            ],
+            "conclusion": "The offset radii are 1.001 and 2.001, and both centerline and offset-edge curvature magnitudes are strictly less than 1/h. Q has strictly positive barycentric coordinates in triangle P-a-b, while its clip margin is positive (outside the kept half-plane). Thus the clip removes an interior bevel point and an a-side neighborhood without relying on threshold equality."
+          },
+          "derivation": {
+            "intersection": "C1 + x*u ± sqrt((R1-x)(R1+x))*perp(u), where u=(C2-C1)/d and x=(d²+(R1-R2)(R1+R2))/(2d); choose the intersection nearest P.",
+            "clip": "e=(sin(phi/2),-cos(phi/2)); n=(-e_y,e_x); k=2(n·I)/(I·I); theta=2 atan2(n·I,e·I); s=theta/k; T=e cos(k)+n sin(k); plane=sin(k)/k; margin(x)=T·x-plane."
+          }
+        }
+      ],
+      "findings": [],
+      "recommendation": "Keep active arcs joins fail-closed until one named legacy profile is fully specified and its complete clipped contour is proven. Do not use bevel-base plus positive supplements. A butt-capped per-segment native base with analytic joins/caps remains a candidate only after proving topology, radius adjustment, clipping, orientation, and post-dash event handling for all admitted cases.",
+      "unverifiedConcerns": [
+        "The 2026 SVG2 CR omits arcs; support would be a named historical compatibility profile, not a current-CR conformance claim.",
+        "The older SVG2 draft and SVG Strokes draft disagree on nonintersecting offset-circle fallback, and their quadratic-curvature equations are inconsistent. The implementation profile must choose exact signed-curvature, cusp, equality, and fallback rules.",
+        "A clipped concave join can yield multiple components. The bounded clipping graph still needs proof for tangency, coincident vertices, coplanar edges, component pairing, and consistent component orientation before B+1 winding dominance is safe.",
+        "A butt-capped native base assembled from post-dash path segments depends on CoreGraphics dash output topology. The public API documentation does not establish original-vertex versus dash-break adjacency or closed-seam behavior.",
+        "The older arcs text describes user-space curvature, while non-scaling stroke computes its outline in host/furthest-viewport space; the supported coordinate-space rule must be explicit.",
+        "The shared logical-work budget can bound adapter-owned scans and path growth. CoreGraphics stroke/dash generation and full output enumeration remain opaque and are not hard bounds on native CPU or transient allocations.",
+        "No native path generation, pixels, browser parity, font/image work, or runtime drawing was executed."
+      ]
+    },
+    "specSources": [
+      {
+        "title": "SVG 2 2026 Candidate Recommendation, stroke-linejoin",
+        "url": "https://www.w3.org/TR/2026/CR-SVG2-20261006/painting.html#LineJoin",
+        "relevance": "Lists miter, round, and bevel; arcs is absent from the current CR."
+      },
+      {
+        "title": "Older SVG 2 draft, stroke-linejoin and arcs algorithm",
+        "url": "https://svgwg.org/svg2-draft/painting.html#LineJoin",
+        "relevance": "Contains the legacy arcs definition, curvature/radius adjustment and miter clipping text; some affected values were marked at risk."
+      },
+      {
+        "title": "SVG Strokes draft, stroke-linejoin",
+        "url": "https://svgwg.org/specs/strokes/#stroke-linejoin-property",
+        "relevance": "A secondary draft profile with differing fallback wording; it does not resolve the older SVG 2 inconsistencies."
+      },
+      {
+        "title": "Apple Core Graphics CGPathCreateCopyByStrokingPath",
+        "url": "https://developer.apple.com/documentation/coregraphics/cgpathcreatecopybystrokingpath?language=objc",
+        "relevance": "Documents stroked-path pixel equivalence; it does not prove dash topology or native resource/work bounds."
+      }
+    ],
+    "evidence": {
+      "arithmetic": {
+        "method": "In this turn, a read-only Node/V8 heredoc recomputed both circle intersections, their radii residuals, arc curvature and clipping tangent, then evaluated the strict interior-point barycentric and half-plane margins. No product/runtime/native API was called.",
+        "command": "node --input-type=module (stdin closed-form circle intersection and clip-margin arithmetic)",
+        "results": {
+          "circleResiduals": [
+            0,
+            4.440892098500626e-16
+          ],
+          "I": [
+            0.23988658172638397,
+            -1.02916903326369
+          ],
+          "J": [
+            -0.6448619049249281,
+            -1.2353929705282267
+          ],
+          "arcLength": 1.0593397009319565,
+          "clipTangent": [
+            0.12125464770770986,
+            -0.9926214335834579
+          ],
+          "clipPlane": 0.9913247206159871,
+          "Q": [
+            0.0003221088436188455,
+            -0.9993824210936423
+          ],
+          "QClipMargin": 0.0007227481024476567,
+          "aClipMargin": 0.0012967129674708033,
+          "bClipMargin": -0.15401158349546873
+        }
+      },
+      "parentArtifacts": [
+        {
+          "path": "/tmp/raycast-svg-arc-clip-parent-check-20261020-a.mjs",
+          "bytes": 3214,
+          "sha256": "b2ecc9538815ceed6e6522f3a67fff37f24c80282b5b69d533f960b6ae1f0bcd"
+        },
+        {
+          "path": "/tmp/raycast-svg-arc-clip-parent-check-20261020-a.json",
+          "bytes": 1816,
+          "sha256": "fbd57a45a76b684f5a37be73846c35a5753c490de7f593691a8b57a7b2b1acc3"
+        },
+        {
+          "path": "/tmp/raycast-svg-arc-clip-parent-raw-20261020-a.json",
+          "bytes": 2906,
+          "sha256": "06f705f8ab0c83e60c9606747c007879862feb737abbc5121e79781dc9bf5bd7"
+        },
+        {
+          "path": "/tmp/raycast-svg-arc-edge-radius-probe-20261020-a.mjs",
+          "bytes": 2186,
+          "sha256": "a74976b3434ee5e8843a31aec9d741fa6d6c67f6d9a85fef3d2262b954c59ec3"
+        },
+        {
+          "path": "/tmp/raycast-svg-arc-edge-radius-probe-20261020-a.json",
+          "bytes": 2676,
+          "sha256": "813ba8a29cbd898e6f9ce143bd85bdaa10ad13f091071fa55c5a7fce74f3bd6c"
+        },
+        {
+          "path": "/tmp/raycast-svg-arc-clip-witness-20261020-a.mjs",
+          "bytes": 2137,
+          "sha256": "37bdb30b754dff09c3e4e4fe30c0ca29dcc3b2947cec572e9d187b9c70295938"
+        },
+        {
+          "path": "/tmp/raycast-svg-arc-clip-witness-20261020-a.json",
+          "bytes": 2701,
+          "sha256": "8c6eb39d172f7806e33edab556fd4bfc3a8b706eff16c4fb9484ae90b627207f"
+        },
+        {
+          "path": "/tmp/raycast-svg-arc-circle-probe-20261020-a.mjs",
+          "bytes": 1680,
+          "sha256": "26f27f7115cc6f08dd99435b4f110e1847e01f7a3ca7df16fb0251b4b8393d87"
+        },
+        {
+          "path": "/tmp/raycast-svg-arc-circle-probe-20261020-a.json",
+          "bytes": 190,
+          "sha256": "06bdd3f5c080c495e32e28c665486a759ded1f6ee89da1476d3ea285a7d9e3fc"
+        },
+        {
+          "path": "/tmp/raycast-svg-arcs-design-review-20261020-a.json",
+          "bytes": 10634,
+          "sha256": "3e77c62adf4ffe7fa1ae40be91edf218f7b11c177a8483744324c6d94894a68b"
+        }
+      ],
+      "parentEdgeProbeScope": "Finite supplied-circle arithmetic only, initial intersecting circles, both offset-edge radii >=h and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs",
+      "parentClosedFormChecks": {
+        "bothCircleResiduals": true,
+        "nearestIntersection": true,
+        "offsetRadiiAtLeastH": true,
+        "closedFormReflectionIntersection": true,
+        "bisectorCircleCurvature": true,
+        "clippingRequired": true,
+        "vertexInside": true,
+        "bevelEndpointOutside": true,
+        "strictInteriorBevelPointOutside": true,
+        "exchangedRadii": true
+      }
+    },
+    "verification": {
+      "type": "read-only design review; no product test or compile verification",
+      "repositoryMutations": false,
+      "nativeCalls": false,
+      "processProbes": false,
+      "guiOrBrowserUse": false,
+      "productRuntimeLoaded": false,
+      "boundaries": [
+        "source/spec inspection",
+        "supplied-circle arithmetic only"
+      ]
+    }
+  },
+  "strictThresholdSeparatedWitness": {
+    "checked": true,
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "/private/tmp/raycast-svg-arc-clip-strict-check-20261020-a.mjs"
+    ],
+    "arithmeticCommand": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "/tmp/raycast-svg-arc-clip-strict-witness-20261020-a.js"
+    ],
+    "arithmeticExitCode": 0,
+    "script": {
+      "path": "/tmp/raycast-svg-arc-clip-strict-witness-20261020-a.js",
+      "bytes": 2433,
+      "sha256": "a65cd19156ea1fb41c09532b14e47d6ea9111f827d996269f6e9849fe8054c7e"
+    },
+    "raw": {
+      "path": "/tmp/raycast-svg-arc-clip-strict-raw-20261020-a.json",
+      "bytes": 3023,
+      "sha256": "aa00b6883eae91640a4ff97eb9160bbeced55cda4c987db538471317dea16443"
+    },
+    "inputs": {
+      "phi": 0.7,
+      "h": 1,
+      "ru": -2.001,
+      "rv": 1.001
+    },
+    "values": {
+      "I": [
+        0.23988658172638455,
+        -1.0291690332636902
+      ],
+      "J": [
+        -0.6448619049249287,
+        -1.235392970528227
+      ],
+      "lambda": -0.22844624080976106,
+      "theta": -0.24200217241844205,
+      "arcLength": 1.0593397009319567,
+      "endpointMargin": 0.0012967129674706923,
+      "strictInteriorMargin": 0.0007227481024477678,
+      "centerlineCurvatureMagnitudes": [
+        0.49975012493753124,
+        0.9990009990009991
+      ],
+      "offsetEdgeCurvatureMagnitudes": [
+        0.9990009990009991,
+        0.49975012493753124
+      ]
+    },
+    "checks": {
+      "signedInputs": true,
+      "closedFormReflection": true,
+      "circleResiduals": true,
+      "nearestIntersection": true,
+      "allCurvatureMagnitudesStrictlyBelowOneOverH": true,
+      "clippingRequired": true,
+      "vertexKept": true,
+      "strictInteriorBevelPointExcluded": true,
+      "exchangedRadii": true
+    },
+    "derivation": {
+      "p": "1.001",
+      "D": "p^2+(p+1)^2+2p(p+1)cos(phi)",
+      "I": "(2p+1)/D * [p*sin(phi), -(p+1+p*cos(phi))]",
+      "J": "[-p*sin(phi),p*cos(phi)-(p+1)]",
+      "lambda": "-2sin(phi/2)/(2p+1)",
+      "theta": "-2atan(tan(phi/2)/(2p+1))"
+    },
+    "scope": "Supplied arithmetic only; no product/native API or module execution"
+  },
+  "runtime": {
+    "path": ".stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "reviewReceiptCorrection": "Receipt A mislabeled one signed input. B preserves A, fixes the sign metadata and independently verifies a stricter witness. Only B is authoritative for the final design review.",
+  "exploration": {
+    "probes": [
+      {
+        "scope": "Finite supplied-circle arithmetic only, initial intersecting circles; no radius adjustment, clipping, containment theorem or native APIs",
+        "cases": 1845,
+        "witnesses": []
+      },
+      {
+        "scope": "Finite supplied-circle arithmetic only, initial intersecting circles and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs",
+        "cases": 1845,
+        "witnesses": [
+          {
+            "phi": 0.001,
+            "ru": -1000,
+            "rv": -1.1,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -1000
+            ],
+            "c2": [
+              0.0010999998166666758,
+              -1.0999994500000458
+            ],
+            "r1": 999,
+            "r2": 0.10000000000000009,
+            "I": [
+              0.0007685397182840426,
+              -1.0000000002955054
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000002595653512,
+            "k": 0.0005370789682594369,
+            "angle": 0.0005370791334869643,
+            "arcLength": 1.0000003076410309,
+            "clipTangent": [
+              0.001037078782357375,
+              -0.999999462233655
+            ],
+            "clipPlane": 0.9999999519243644,
+            "aOutside": -4.896907094265046e-7,
+            "bOutside": 4.738821068883681e-8
+          },
+          {
+            "phi": 0.001,
+            "ru": -1000,
+            "rv": -1.001,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -1000
+            ],
+            "c2": [
+              0.001000999833166675,
+              -1.0009994995000415
+            ],
+            "r1": 999,
+            "r2": 0.0009999999999998899,
+            "I": [
+              0.0009673002188150063,
+              -1.0000000004685003
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000003591185922,
+            "k": 0.000934599361651092,
+            "angle": 0.0009345998333416457,
+            "arcLength": 1.0000005046981337,
+            "clipTangent": [
+              0.0014345988695655507,
+              -0.9999989709625123
+            ],
+            "clipPlane": 0.9999998544206785,
+            "aOutside": -8.834581661787411e-7,
+            "bOutside": 5.114102041847701e-8
+          },
+          {
+            "phi": 0.001,
+            "ru": -100,
+            "rv": -1.1,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -100
+            ],
+            "c2": [
+              0.0010999998166666758,
+              -1.0999994500000458
+            ],
+            "r1": 99,
+            "r2": 0.10000000000000009,
+            "I": [
+              0.0007674439018513805,
+              -1.0000000029745806
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000002616965178,
+            "k": 0.0005348873323190762,
+            "angle": 0.0005348874978028601,
+            "arcLength": 1.0000003093806376,
+            "clipTangent": [
+              0.001034887147593113,
+              -0.9999994645041526
+            ],
+            "clipPlane": 0.9999999523159243,
+            "aOutside": -4.878117717543873e-7,
+            "bOutside": 4.707551282123745e-8
+          },
+          {
+            "phi": 0.001,
+            "ru": -100,
+            "rv": -1.001,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -100
+            ],
+            "c2": [
+              0.001000999833166675,
+              -1.0009994995000415
+            ],
+            "r1": 99,
+            "r2": 0.0009999999999998899,
+            "I": [
+              0.0009692273028941763,
+              -1.0000000047444535
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000003643580868,
+            "k": 0.0009384535099141512,
+            "angle": 0.0009384539895960325,
+            "arcLength": 1.0000005111408037,
+            "clipTangent": [
+              0.001438453013851882,
+              -0.9999989654259284
+            ],
+            "clipPlane": 0.9999998532175081,
+            "aOutside": -8.877915796956515e-7,
+            "bOutside": 5.066175334800249e-8
+          },
+          {
+            "phi": 0.001,
+            "ru": -10,
+            "rv": -1.1,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -10
+            ],
+            "c2": [
+              0.0010999998166666758,
+              -1.0999994500000458
+            ],
+            "r1": 9,
+            "r2": 0.10000000000000009,
+            "I": [
+              0.0007588287660043871,
+              -1.0000000319900608
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000002864044266,
+            "k": 0.0005176570207806006,
+            "angle": 0.0005176571921592066,
+            "arcLength": 1.0000003310659358,
+            "clipTangent": [
+              0.0010176568451286299,
+              -0.9999994821871387
+            ],
+            "clipPlane": 0.9999999553385355,
+            "aOutside": -4.7315139672932105e-7,
+            "bOutside": 4.450557933299848e-8
+          },
+          {
+            "phi": 0.001,
+            "ru": -10,
+            "rv": -1.001,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -10
+            ],
+            "c2": [
+              0.001000999833166675,
+              -1.0009994995000415
+            ],
+            "r1": 9,
+            "r2": 0.0009999999999998899,
+            "I": [
+              0.0009677618477614055,
+              -1.0000000520312766
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000004109121765,
+            "k": 0.0009355224696891614,
+            "angle": 0.000935522990568859,
+            "arcLength": 1.0000005567794623,
+            "clipTangent": [
+              0.001435521976653096,
+              -0.9999989696377966
+            ],
+            "clipPlane": 0.9999998541329579,
+            "aOutside": -8.844951613351526e-7,
+            "bOutside": 5.1027132852432544e-8
+          },
+          {
+            "phi": 0.001,
+            "ru": -3,
+            "rv": -1.1,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -3
+            ],
+            "c2": [
+              0.0010999998166666758,
+              -1.0999994500000458
+            ],
+            "r1": 2,
+            "r2": 0.10000000000000009,
+            "I": [
+              0.000730314185456887,
+              -1.000000133339707
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000003734967704,
+            "k": 0.0004606277281423985,
+            "angle": 0.0004606279164745582,
+            "arcLength": 1.0000004088597976,
+            "clipTangent": [
+              0.000960627580396959,
+              -0.9999995385972195
+            ],
+            "clipPlane": 0.9999999646370163,
+            "aOutside": -4.2603979688582427e-7,
+            "bOutside": 3.4587895769711e-8
+          },
+          {
+            "phi": 0.001,
+            "ru": -3,
+            "rv": -1.001,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -3
+            ],
+            "c2": [
+              0.001000999833166675,
+              -1.0009994995000415
+            ],
+            "r1": 2,
+            "r2": 0.0009999999999998899,
+            "I": [
+              0.0009627389259037517,
+              -1.0000002317165737
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000005880859903,
+            "k": 0.0009254761343839271,
+            "angle": 0.0009254768107564154,
+            "arcLength": 1.0000007308373098,
+            "clipTangent": [
+              0.0014254756516269519,
+              -0.9999989840090673
+            ],
+            "clipPlane": 0.9999998572489935,
+            "aOutside": -8.732399262578738e-7,
+            "bOutside": 5.2236037495489995e-8
+          },
+          {
+            "phi": 0.001,
+            "ru": -2,
+            "rv": -1.1,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -2
+            ],
+            "c2": [
+              0.0010999998166666758,
+              -1.0999994500000458
+            ],
+            "r1": 1,
+            "r2": 0.10000000000000009,
+            "I": [
+              0.0007010654380006411,
+              -1.0000002457464046
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000004712790809,
+            "k": 0.0004021301013670923,
+            "angle": 0.00040213030172059675,
+            "arcLength": 1.0000004982305573,
+            "clipTangent": [
+              0.0009021299790023628,
+              -0.9999995930806678
+            ],
+            "clipPlane": 0.9999999730485638,
+            "aOutside": -3.799678960358932e-7,
+            "bOutside": 2.2162177759632584e-8
+          },
+          {
+            "phi": 0.001,
+            "ru": -2,
+            "rv": -1.001,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.0009999998333333417,
+              -0.9999995000000417
+            ],
+            "c1": [
+              0,
+              -2
+            ],
+            "c2": [
+              0.001000999833166675,
+              -1.0009994995000415
+            ],
+            "r1": 1,
+            "r2": 0.0009999999999998899,
+            "I": [
+              0.0009572236034330338,
+              -1.0000004581386184
+            ],
+            "chord": 0.9999998750000026,
+            "projection": 1.0000008117503456,
+            "k": 0.0009144448753181916,
+            "angle": 0.0009144457450640644,
+            "arcLength": 1.0000009511189754,
+            "clipTangent": [
+              0.0014144444036823672,
+              -0.9999989996730142
+            ],
+            "clipPlane": 0.9999998606317675,
+            "aOutside": -8.609587532903973e-7,
+            "bOutside": 5.348595644161236e-8
+          }
+        ]
+      },
+      {
+        "scope": "Finite supplied-circle arithmetic only, initial intersecting circles and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs",
+        "cases": 1845,
+        "witnessCount": 196,
+        "witnesses": [
+          {
+            "phi": 0.7,
+            "ru": -1.1,
+            "rv": 3,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.644217687237691,
+              -0.7648421872844885
+            ],
+            "c1": [
+              0,
+              -1.1
+            ],
+            "c2": [
+              -1.932653061713073,
+              2.2945265618534654
+            ],
+            "r1": 0.10000000000000009,
+            "r2": 4,
+            "I": [
+              0.07671059411805874,
+              -1.164152044005273
+            ],
+            "chord": 0.9393727128473789,
+            "projection": 1.119876558275742,
+            "k": -0.4806657171641044,
+            "angle": -0.5684023161909525,
+            "arcLength": 1.1825314265067377,
+            "clipTangent": [
+              -0.13029421361726956,
+              -0.9914753743275005
+            ],
+            "clipPlane": 0.9619357994676483,
+            "aOutside": 0.029539574859852258,
+            "bOutside": -0.2875514424852669
+          },
+          {
+            "phi": 0.7,
+            "ru": 3,
+            "rv": -1.1,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.644217687237691,
+              -0.7648421872844885
+            ],
+            "c1": [
+              0,
+              3
+            ],
+            "c2": [
+              0.7086394559614602,
+              -0.8413264060129374
+            ],
+            "r1": 4,
+            "r2": 0.10000000000000009,
+            "I": [
+              0.6912958387889333,
+              -0.9398109171980707
+            ],
+            "chord": 0.9393727128473789,
+            "projection": 1.1198765582757375,
+            "k": 0.480665717164076,
+            "angle": 0.5684023161909123,
+            "arcLength": 1.182531426506724,
+            "clipTangent": [
+              0.738380483935912,
+              -0.6743843569824024
+            ],
+            "clipPlane": 0.9619357994676527,
+            "aOutside": -0.28755144248525033,
+            "bOutside": 0.02953957485985148
+          },
+          {
+            "phi": 0.7,
+            "ru": -1.1,
+            "rv": 1,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.644217687237691,
+              -0.7648421872844885
+            ],
+            "c1": [
+              0,
+              -1.1
+            ],
+            "c2": [
+              -0.644217687237691,
+              0.7648421872844885
+            ],
+            "r1": 0.10000000000000009,
+            "r2": 2,
+            "I": [
+              0.09965288087828619,
+              -1.0916751376793297
+            ],
+            "chord": 0.9393727128473789,
+            "projection": 1.0596605899896514,
+            "k": -0.46721352659302245,
+            "angle": -0.5179358380492418,
+            "arcLength": 1.108563448122088,
+            "clipTangent": [
+              -0.11694531125839197,
+              -0.9931383560082039
+            ],
+            "clipPlane": 0.9640136114017804,
+            "aOutside": 0.029124744606423447,
+            "bOutside": -0.2797577368685179
+          }
+        ]
+      },
+      {
+        "scope": "Finite supplied-circle arithmetic only, initial intersecting circles, both offset-edge radii >=h and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs",
+        "cases": 1671,
+        "witnessCount": 26,
+        "witnesses": [
+          {
+            "phi": 0.7,
+            "ru": -2,
+            "rv": 1,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.644217687237691,
+              -0.7648421872844885
+            ],
+            "c1": [
+              0,
+              -2
+            ],
+            "c2": [
+              -0.644217687237691,
+              0.7648421872844885
+            ],
+            "r1": 1,
+            "r2": 2,
+            "I": [
+              0.2398020393247043,
+              -1.0291781924906545
+            ],
+            "chord": 0.9393727128473789,
+            "projection": 1.049009504191095,
+            "k": -0.2285985383036344,
+            "angle": -0.24216193548947054,
+            "arcLength": 1.0593328255136112,
+            "clipTangent": [
+              0.1211034725453736,
+              -0.9926398888506606
+            ],
+            "clipPlane": 0.99131317995801,
+            "aOutside": 0.0013267088926505188,
+            "bOutside": -0.15408331718400547
+          },
+          {
+            "phi": 0.7,
+            "ru": 1,
+            "rv": -2,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.644217687237691,
+              -0.7648421872844885
+            ],
+            "c1": [
+              0,
+              1
+            ],
+            "c2": [
+              1.288435374475382,
+              -1.529684374568977
+            ],
+            "r1": 2,
+            "r2": 1,
+            "I": [
+              0.47960407864940846,
+              -0.9416436150186913
+            ],
+            "chord": 0.9393727128473789,
+            "projection": 1.049009504191095,
+            "k": 0.22859853830363366,
+            "angle": 0.2421619354894697,
+            "arcLength": 1.0593328255136112,
+            "clipTangent": [
+              0.5468511286259001,
+              -0.8372298627740049
+            ],
+            "clipPlane": 0.9913131799580102,
+            "aOutside": -0.15408331718400525,
+            "bOutside": 0.0013267088926504078
+          },
+          {
+            "phi": 0.7,
+            "ru": -2,
+            "rv": 1.001,
+            "a": [
+              0,
+              -1
+            ],
+            "b": [
+              0.644217687237691,
+              -0.7648421872844885
+            ],
+            "c1": [
+              0,
+              -2
+            ],
+            "c2": [
+              -0.6448619049249287,
+              0.765607029471773
+            ],
+            "r1": 1,
+            "r2": 2.001,
+            "I": [
+              0.23984598043222555,
+              -1.0291890474090721
+            ],
+            "chord": 0.9393727128473789,
+            "projection": 1.049034768314683,
+            "k": -0.2285223931485608,
+            "angle": -0.24208560544176297,
+            "arcLength": 1.0593517865200406,
+            "clipTangent": [
+              0.12117905691248526,
+              -0.9926306645302676
+            ],
+            "clipPlane": 0.9913189509661623,
+            "aOutside": 0.0013117135641053101,
+            "bOutside": -0.15404745055537128
+          }
+        ]
+      }
+    ],
+    "countsOverlap": true,
+    "scope": "Finite supplied numeric exploration only; no radius-adjustment, contour, or general containment theorem follows from absence of a witness. The earlier un-clipped nearest-intersection probe alone was insufficient."
+  },
+  "candidateArchitecture": "One native stroking copy of a compound path with every post-dash segment separated by Move, using butt caps and no joins, supplies one base region. Full analytically clipped join contours plus explicitly oriented open-end caps would then share one final fill with the existing winding-dominance union. This is a proposed route, not implemented or accepted as complete.",
+  "unresolved": [
+    "A named consistent historical curvature/cusp/radius/sweep profile, including centerline-versus-offset curvature interpretation and projected host-space behavior.",
+    "Proof of full unclipped contour simplicity/orientation and forward minor-arc choice through all intersection/radius-adjustment/degenerate cases.",
+    "Exact bounded analytic clipping that emits every inside component with consistent winding and handles tangencies/coincident endpoints without arbitrary bridges.",
+    "Original Move/Close/post-Close and dash interval boundaries, explicit open-end caps, pre-allocation budgets, output coordinate checks and native command-growth accounting.",
+    "Actual native dash topology, opaque path generation/traversal, pixels/fidelity, font policy/text/USE, guarded Desktop/Electron/installed/human and complete37group acceptance."
+  ],
+  "sourceAudit": {
+    "ledgerPins": 668,
+    "allCurrent": true,
+    "sourcePinsUnchanged": true,
+    "requirements": 37,
+    "priorVerificationEntries": 180,
+    "requirementRowsUnchanged": true,
+    "goalFlagsUnchanged": true,
+    "scope": "Hash audit only; not a new complete source or behavior review."
+  },
+  "boundaries": {
+    "arithmeticOnly": true,
+    "nativeFontImagePathPixelDrawCalls": false,
+    "nativeModuleLoaded": false,
+    "gui": false,
+    "electron": false,
+    "productBuildStage": false,
+    "installedChanged": false,
+    "thirdPartyCommandExecution": false,
+    "accountEffects": false,
+    "fullAcceptance": false
+  },
+  "artifacts": [
+    {
+      "path": "/private/tmp/save-raycast-svg-arcs-design-proof-20261020-a.mjs",
+      "bytes": 15890,
+      "sha256": "5c0f7cf0cc4f20124e1bcc9fcc84b00dbf941cdcff1c144e7a8bfbd494928190",
+      "content": "import assert from 'node:assert/strict'\nimport {readFile,writeFile} from 'node:fs/promises'\nimport {createHash} from 'node:crypto'\nimport {execFileSync} from 'node:child_process'\nconst baseline='6aae3fe3ebde1da7645f5f35919d7b1ed1e518d0',ledgerPath='.beads/reports/2026-10-17-raycast-compatibility-ledger.json',base='.beads/reports/2026-10-20-raycast-svg-arcs-base-design'\nconst reviewPath='/tmp/raycast-svg-arcs-design-review-20261020-b.json',checking=process.argv[2]==='--check',reviewHash=process.argv[3]\nconst sha=b=>createHash('sha256').update(b).digest('hex'),git=(...a)=>execFileSync('git',a),read=async p=>JSON.parse(await readFile(p,'utf8'))\nconst pin=async path=>{const b=await readFile(path);return {path,bytes:b.length,sha256:sha(b)}}\nassert.equal(git('rev-parse','HEAD').toString().trim(),baseline);assert.equal(git('diff','--cached','--name-only').toString(),'');assert.equal(git('status','--porcelain=v1').toString(),'')\nassert.match(reviewHash??'',/^[a-f0-9]{64}$/);assert.equal((await pin(reviewPath)).sha256,reviewHash)\nconst review=await read(reviewPath)\nassert.equal(review.schema,'tockteam.svg-arcs-design-review.v1');assert.equal(review.baseline.commit,baseline);assert.equal(review.review.allThreeReviewReferencesApplied,true);assert.equal(review.review.confirmedProductFindingCount,0);assert.equal(review.review.confirmedDesignCounterexampleCount,1);assert.deepEqual(review.review.findings,[])\nfor(const name of ['code-simplification.md','security-and-hardening.md','performance-optimization.md'])assert.ok(review.review.references.some(p=>p.path.endsWith('/references/'+name)))\nfor(const p of [...review.review.sourcePins,review.review.skill,...review.review.references,...(review.evidence.parentArtifacts??[])])assert.deepEqual(await pin(p.path),p)\nconst runtime=await pin('.stage/node-runtime/bin/node');assert.equal(runtime.sha256,'9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a')\nconst ledger=await read(ledgerPath),old=JSON.parse(git('show',`${baseline}:${ledgerPath}`));assert.deepEqual(ledger,old);assert.equal(ledger.sourcePins.length,668);assert.equal(new Set(ledger.sourcePins.map(p=>p.path)).size,668)\nfor(const p of ledger.sourcePins)assert.equal(sha(await readFile(p.path)),p.sha256,p.path)\nassert.equal(ledger.requirements.length,37);assert.equal(new Set(ledger.requirements.map(r=>r.id)).size,37);assert.equal(Object.keys(ledger.verification).length,180);assert.equal(ledger.goal.complete,false);assert.equal(ledger.goal.requirementAuditComplete,false)\nconst prefixes=['raycast-svg-arc-circle-probe','raycast-svg-arc-clip-probe','raycast-svg-arc-clip-witness','raycast-svg-arc-edge-radius-probe']\nconst artifactPaths=[import.meta.filename,reviewPath,'/tmp/raycast-svg-full-join-clip-witness-20261020-a.js','/tmp/raycast-svg-full-join-clip-witness-20261020-a.json','/tmp/raycast-svg-arc-clip-parent-check-20261020-a.mjs','/tmp/raycast-svg-arc-clip-parent-check-20261020-a.json','/tmp/raycast-svg-arc-clip-parent-raw-20261020-a.json',...prefixes.flatMap(p=>[`/tmp/${p}-20261020-a.mjs`,`/tmp/${p}-20261020-a.json`])]\nartifactPaths.push('/tmp/raycast-svg-arcs-design-review-20261020-a.json','/tmp/raycast-svg-arc-clip-strict-check-20261020-a.mjs','/tmp/raycast-svg-arc-clip-strict-check-20261020-a.json','/tmp/raycast-svg-arc-clip-strict-witness-20261020-a.js','/tmp/raycast-svg-arc-clip-strict-raw-20261020-a.json',review.review.skill.path,...review.review.references.map(p=>p.path))\nconst strict=await read('/tmp/raycast-svg-arc-clip-strict-check-20261020-a.json');assert.equal(strict.checked,true);assert.equal(strict.arithmeticExitCode,0);assert.ok(Object.values(strict.checks).every(v=>v===true));assert.deepEqual(await pin(strict.script.path),strict.script);assert.deepEqual(await pin(strict.raw.path),strict.raw);assert.deepEqual(strict.inputs,{phi:.7,h:1,ru:-2.001,rv:1.001});assert.ok(strict.values.endpointMargin>.00129);assert.ok(strict.values.strictInteriorMargin>.00072)\nconst witness=review.review.confirmedDesignCounterexamples[0];assert.equal(witness.signedInputs.incomingCenterlineRadius,-2.001);assert.equal(witness.signedInputs.outgoingCenterlineRadius,1.001);assert.ok(witness.geometry.offsetEdgeCurvatureMagnitudes.every(n=>n<1));assert.ok(witness.geometry.centerlineCurvatureMagnitudes.every(n=>n<1));assert.ok(Math.abs(witness.clipping.signedMargins.strictInteriorPointQ-strict.values.strictInteriorMargin)<1e-12)\nconst parent=await read('/tmp/raycast-svg-arc-clip-parent-check-20261020-a.json'),raw=await read('/tmp/raycast-svg-arc-clip-parent-raw-20261020-a.json')\nassert.equal(parent.checked,true);assert.equal(parent.arithmeticExitCode,0);assert.ok(Object.values(parent.checks).every(v=>v===true));assert.deepEqual(await pin(parent.raw.path),parent.raw)\nassert.equal(raw.setup.phi,.7);assert.equal(raw.setup.h,1);assert.deepEqual(raw.primary.radii,[1,2]);assert.deepEqual(raw.mirror.radii,[2,1]);assert.ok(raw.primary.arcLength>1);assert.ok(raw.primary.pointMargins.a>.0013);assert.ok(raw.primary.pointMargins.Q>.00075);assert.ok(raw.mirror.pointMargins.b>.0013)\nassert.ok(raw.primary.Q_barycentric_P_a_b.every(v=>v>0));assert.ok(Math.abs(raw.primary.Q_barycentric_P_a_b.reduce((a,b)=>a+b,0)-1)<1e-15)\nassert.ok(parent.values.endpointMargin>.0013);assert.ok(parent.values.strictInteriorMargin>.00075)\nassert.equal((await pin('/tmp/raycast-svg-full-join-clip-witness-20261020-a.js')).sha256,'2df575f15a0ce2380dc51d7f7677e0e40bc46195c5fc974e3cc5c67a242b8693')\nconst probes=await Promise.all(prefixes.map(p=>read(`/tmp/${p}-20261020-a.json`)));assert.deepEqual(probes.map(p=>p.cases),[1845,1845,1845,1671]);assert.equal(probes[0].witnesses.length,0);assert.equal(probes[2].witnessCount,196);assert.equal(probes[3].witnessCount,26)\nconst artifacts=await Promise.all(artifactPaths.map(async path=>{const b=await readFile(path);return {path,bytes:b.length,sha256:sha(b),content:b.toString('utf8')}}))\nconst proof={schemaVersion:1,baseline,sourceChanged:false,productTestsRun:false,confirmedCurrentProductFindings:0,confirmedDesignCounterexamples:1,\n requirement:'Complete active arcs joins inside the existing native SVG adapter while preserving all admitted shapes/styles, bounds, one opacity/gradient application, shared work budgets and the open native/installed/human gates.',\n rejection:'A bevel outline plus only positive supplements cannot implement the historical curved-miter clip: a legitimate clip excludes a strict interior point of the bevel. The current miter-clip adapter is not alleged defective; active arcs remains fail-closed.',\n parent:{command:parent.command,executedArithmeticCommand:parent.executedArithmeticCommand,arithmeticExitCode:0,check:parent,raw,checks:'Closed-form reflection intersection and bisector circle independently agree with the fresh raw helper output, including strict interior and exchanged-radii witnesses.'},\n independent:review,strictThresholdSeparatedWitness:strict,runtime,reviewReceiptCorrection:\"Receipt A mislabeled one signed input. B preserves A, fixes the sign metadata and independently verifies a stricter witness. Only B is authoritative for the final design review.\",\n exploration:{probes,countsOverlap:true,scope:'Finite supplied numeric exploration only; no radius-adjustment, contour, or general containment theorem follows from absence of a witness. The earlier un-clipped nearest-intersection probe alone was insufficient.'},\n candidateArchitecture:'One native stroking copy of a compound path with every post-dash segment separated by Move, using butt caps and no joins, supplies one base region. Full analytically clipped join contours plus explicitly oriented open-end caps would then share one final fill with the existing winding-dominance union. This is a proposed route, not implemented or accepted as complete.',\n unresolved:['A named consistent historical curvature/cusp/radius/sweep profile, including centerline-versus-offset curvature interpretation and projected host-space behavior.','Proof of full unclipped contour simplicity/orientation and forward minor-arc choice through all intersection/radius-adjustment/degenerate cases.','Exact bounded analytic clipping that emits every inside component with consistent winding and handles tangencies/coincident endpoints without arbitrary bridges.','Original Move/Close/post-Close and dash interval boundaries, explicit open-end caps, pre-allocation budgets, output coordinate checks and native command-growth accounting.','Actual native dash topology, opaque path generation/traversal, pixels/fidelity, font policy/text/USE, guarded Desktop/Electron/installed/human and complete37group acceptance.'],\n sourceAudit:{ledgerPins:668,allCurrent:true,sourcePinsUnchanged:true,requirements:37,priorVerificationEntries:180,requirementRowsUnchanged:true,goalFlagsUnchanged:true,scope:'Hash audit only; not a new complete source or behavior review.'},\n boundaries:{arithmeticOnly:true,nativeFontImagePathPixelDrawCalls:false,nativeModuleLoaded:false,gui:false,electron:false,productBuildStage:false,installedChanged:false,thirdPartyCommandExecution:false,accountEffects:false,fullAcceptance:false},\n artifacts}\nconst bytes=Buffer.from(JSON.stringify(proof,null,2)+'\\n'),hash=sha(bytes);assert.ok(bytes.length<512*1024)\nconst next=structuredClone(ledger);next.checkpoint=`Read-only active-arcs design at ${baseline} rejects the bevel-base plus positive-supplement route by independently checked curved-miter clipping counterexample. No source changed.668 current pins/37requirements/180earlier verification entries retained, both incomplete flags false. Complete analytic join/base/clip implementation and native/full acceptance remain open.`\nassert.equal(Object.hasOwn(next.verification,'nativeMenuSVGArcsDesign'),false)\nnext.verification.nativeMenuSVGArcsDesign={sourceCheckpoint:baseline,report:`${base}.md`,proof:`${base}.json`,proofSha256:hash,beads:['tockteam-qwzg.8.14.13.6.20'],sourceChanged:false,productTestsRun:false,confirmedCurrentProductFindings:0,confirmedDesignCounterexamples:1,ledgerPins:668,allSourcePinsCurrent:true,fullAcceptance:false}\nassert.deepEqual(next.goal,ledger.goal);assert.deepEqual(next.requirements,ledger.requirements);assert.deepEqual(next.sourcePins,ledger.sourcePins);for(const[k,v]of Object.entries(ledger.verification))assert.deepEqual(next.verification[k],v)\nconst md=`# Curved SVG Corners: Base Geometry\n\nAt source ${baseline}, active arcs joins still have no connected renderer. This arithmetic investigation rejects reusing the current bevel base for that feature and identifies the drawing boundary the complete implementation needs. Production source and installed behavior are unchanged.\n\n**Total confirmed current-product findings: 0. Confirmed design counterexamples: 1.** The existing miter-clip implementation is not the subject of this counterexample. Parent arithmetic and independent review applied the required correctness, simplification, security and performance perspectives; full feature acceptance remains open.\n\nThe [historical SVG2 construction](https://svgwg.org/svg2-draft/painting.html#LineJoin) clips curved joins using a plane normal to a bisector-tangent circle at the allowed arc distance. The [separate Strokes draft](https://svgwg.org/specs/strokes/) has different fallback rules. Those ambiguities still require a consistent implementation profile. They do not justify treating every curved join as a positive addition to a bevel.\n\nFor an allowed width 2, half-width h=1, miter limit 1 and turn angle0.7 radians, use endpoint directions u=(1,0) and v=(cos(0.7),sin(0.7)). Signed centerline radii -2 and 1 give outer-edge circles with centers (0,-2) and (-sin(0.7),cos(0.7)), and radii 1 and 2. This also satisfies an offset-edge curvature-magnitude guard of 1/h.\n\nThe nearest intersection is I=(0.2398020393,-1.0291781925), distance 1.056746313 from the vertex. The other intersection is (-0.6442176872,-1.2351578127), distance 1.393065415. Both circle residuals are below 2.3e-16. The bisector-tangent circle through the vertex and I has signed curvature -0.2285985383 and arc length 1.059332826, exceeding the allowed distance 1.\n\nAt arc distance 1 its tangent is T=(0.1211034725,-0.9926398889). The kept side is dot(T,x)<=0.9913131800. Bevel endpoint a=(0,-1) lies outside by 0.001326709. More decisively, Q=.0005P+.999a+.0005b is strictly inside the bevel triangle, yet lies outside by 0.000752684. Exchanging the radii yields the corresponding endpoint-b result. A base that always includes the bevel therefore paints material the curved join clip excludes.\n\nA stricter check uses signed radii -2.001 and +1.001. Both centerline and offset-edge curvature magnitudes are strictly below 1/h; the endpoint and strict interior margins remain positive at 0.001296713 and 0.000722748. Independent review B reproduces this case, so the counterexample does not rely on a threshold equality. Review A had a sign-label error; it is preserved as historical evidence and corrected by B.\n\nThe parent independently derived the same intersection by reflecting the known other intersection across the line of circle centers: I=[3sin(phi)/(5+4cos(phi)),-3(2+cos(phi))/(5+4cos(phi))]. The resulting bisector curvature is -2sin(phi/2)/3. These closed forms agree with a fresh raw arithmetic capture. The helper's separately saved JSON was reshaped for readability; it is preserved as a summary, with raw stdout stored separately in the proof.\n\nThe initial finite probe checked 1,845 intersecting circle pairs and found no nearest-intersection witness inside the un-clipped bevel support line; that was not a containment theorem. Adding the curved cutoff found 196 endpoint witnesses. Restricting both edge radii to at least h retained 26 witnesses among 1,671 cases. Counts overlap and are not a production test suite or general geometry proof.\n\nA viable candidate base is one native stroking copy of all post-dash segments, each made a separate open subpath with butt ends. Complete join contours and explicit endpoint caps would then enter one final fill through the existing winding union. This removes automatic bevel material. It still needs proof of the full contour, correct radius adjustment and arc direction, complete clipped components and their orientation, exact closure/dash boundaries, and reservations before path or metadata growth. A single half-plane can split a concave region, so keeping only one component or adding arbitrary bridges is insufficient.\n\nExact parent command: \\`.stage/node-runtime/bin/node /tmp/raycast-svg-arc-clip-parent-check-20261020-a.mjs\\`. It passed all arithmetic assertions and captured the helper's actual stdout. The stricter closed-form check also passed: \\`.stage/node-runtime/bin/node /tmp/raycast-svg-arc-clip-strict-check-20261020-a.mjs\\`. Only supplied JavaScript arithmetic ran; no compiler, production behavior test, native font/image/path/pixel/drawing API, native module load, GUI, Electron, root product build/stage, installed or account operation ran. No detached native process tree was created. The proof embeds scripts, results, hashes and independent review.\n\nAll 668 existing source pins match. All 37 requirement rows, 180 earlier verification entries and both incomplete flags are retained. The active arcs issue remains in progress. Text/font-policy integration, USE-level vector effects, native/guarded/installed/human and full handoff acceptance also remain open. This investigation does not require an Electron restart.\n`\nif(checking){console.log(JSON.stringify({checked:true,proofBytes:bytes.length,artifacts:artifacts.length,ledgerPins:668,requirements:37,priorVerificationEntries:180}));process.exit(0)}\nawait writeFile(`${base}.json`,bytes,{flag:'wx'});await writeFile(`${base}.md`,md,{flag:'wx'});await writeFile(ledgerPath,JSON.stringify(next,null,2)+'\\n');console.log(JSON.stringify({saved:true,proofBytes:bytes.length,proofSha256:hash,artifacts:artifacts.length}))\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arcs-design-review-20261020-b.json",
+      "bytes": 13501,
+      "sha256": "4f034770c901ba9f06bdb6dcae5f6cff0eec2909d9144dcf8838e399da3cd4f2",
+      "content": "{\n  \"schema\": \"tockteam.svg-arcs-design-review.v1\",\n  \"createdAt\": \"2026-10-20T06:05:26.305Z\",\n  \"correction\": {\n    \"correctedCopyOf\": \"/tmp/raycast-svg-arcs-design-review-20261020-a.json\",\n    \"reason\": \"The original receipt mislabeled its incoming signed radius as +2 although the witness geometry used ru=-2. This receipt preserves A and uses exact signed inputs ru=-2.001, rv=+1.001 for a stricter, threshold-separated counterexample.\"\n  },\n  \"baseline\": {\n    \"commit\": \"6aae3fe3ebde1da7645f5f35919d7b1ed1e518d0\",\n    \"requestedBaselinePrefix\": \"6aae3fe3\"\n  },\n  \"review\": {\n    \"sourcePins\": [\n      {\n        \"path\": \"src/user-raycast-menu-svg-stroke-join.h\",\n        \"bytes\": 6101,\n        \"sha256\": \"44a0276d43bd32bf50b5b4c864e15627e8fb7ec3c0f3b07e593982b5f0a1e2a5\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-stroke-union.h\",\n        \"bytes\": 1918,\n        \"sha256\": \"c3bad2538573138910ab686d909682441e54963edbf5b74d5835a5040450a8fd\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-draw.h\",\n        \"bytes\": 22358,\n        \"sha256\": \"14edafcf764be2a744e2fddf482e20c11204bf35147e4822f680971e70bd8cc4\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-paint.h\",\n        \"bytes\": 3777,\n        \"sha256\": \"6eeb8f02879d8f95ffcec3ec001c042584fb5d17a7995db7338acf4aca892494\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-walk.h\",\n        \"bytes\": 19781,\n        \"sha256\": \"d4388f83cfb753046221d3c9d6f78cb9df9253d0ab0e5b2d8a533a4e69ab0ed9\"\n      }\n    ],\n    \"skill\": {\n      \"path\": \"/Users/taowang/.agents/skills/review/SKILL.md\",\n      \"bytes\": 25105,\n      \"sha256\": \"84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130\"\n    },\n    \"references\": [\n      {\n        \"path\": \"/Users/taowang/.agents/skills/review/references/code-simplification.md\",\n        \"bytes\": 4631,\n        \"sha256\": \"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993\"\n      },\n      {\n        \"path\": \"/Users/taowang/.agents/skills/review/references/security-and-hardening.md\",\n        \"bytes\": 7685,\n        \"sha256\": \"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140\"\n      },\n      {\n        \"path\": \"/Users/taowang/.agents/skills/review/references/performance-optimization.md\",\n        \"bytes\": 6484,\n        \"sha256\": \"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9\"\n      }\n    ],\n    \"allThreeReviewReferencesApplied\": true,\n    \"confirmedProductFindingCount\": 0,\n    \"confirmedDesignCounterexampleCount\": 1,\n    \"confirmedDesignCounterexamples\": [\n      {\n        \"id\": \"D1\",\n        \"summary\": \"A bevel-base plus positive arcs-supplement union is unsound when the miter-limit clip removes part of the bevel.\",\n        \"status\": \"Rejected design proposal only; this is not a bug in current source, which keeps active arcs joins fail-closed.\",\n        \"signedInputs\": {\n          \"phiRadians\": 0.7,\n          \"halfWidth\": 1,\n          \"incomingCenterlineRadius\": -2.001,\n          \"outgoingCenterlineRadius\": 1.001\n        },\n        \"geometry\": {\n          \"turnTangents\": [\n            [\n              1,\n              0\n            ],\n            [\n              0.7648421872844885,\n              0.644217687237691\n            ]\n          ],\n          \"P\": [\n            0,\n            0\n          ],\n          \"a\": [\n            0,\n            -1\n          ],\n          \"b\": [\n            0.644217687237691,\n            -0.7648421872844885\n          ],\n          \"offsetCircleCenters\": [\n            [\n              0,\n              -2.001\n            ],\n            [\n              -0.6448619049249287,\n              0.765607029471773\n            ]\n          ],\n          \"offsetCircleRadii\": [\n            1.001,\n            2.001\n          ],\n          \"offsetEdgeRadii\": [\n            1.001,\n            2.001\n          ],\n          \"offsetEdgeCurvatureMagnitudes\": [\n            0.9990009990009991,\n            0.49975012493753124\n          ],\n          \"centerlineCurvatureMagnitudes\": [\n            0.49975012493753124,\n            0.9990009990009991\n          ],\n          \"intersections\": {\n            \"nearest\": [\n              0.23988658172638397,\n              -1.02916903326369\n            ],\n            \"other\": [\n              -0.6448619049249281,\n              -1.2353929705282267\n            ]\n          },\n          \"circleResiduals\": [\n            0,\n            4.440892098500626e-16\n          ],\n          \"intersectionDistances\": [\n            1.0567565808270547,\n            1.3935719098969968\n          ]\n        },\n        \"clipping\": {\n          \"bisectorE\": [\n            0.34289780745545134,\n            -0.9393727128473789\n          ],\n          \"normalN\": [\n            0.9393727128473789,\n            0.34289780745545134\n          ],\n          \"circleCurvature\": -0.2284462408097622,\n          \"signedArcAngle\": -0.24200217241844318,\n          \"arcLengthToIntersection\": 1.0593397009319565,\n          \"clipTangent\": [\n            0.12125464770770986,\n            -0.9926214335834579\n          ],\n          \"clipPlane\": 0.9913247206159871,\n          \"miterLimit\": 1,\n          \"signedMargins\": {\n            \"P\": -0.9913247206159871,\n            \"a\": 0.0012967129674708033,\n            \"b\": -0.15401158349546873,\n            \"strictInteriorPointQ\": 0.0007227481024476567\n          },\n          \"strictInteriorPointQ\": [\n            0.0003221088436188455,\n            -0.9993824210936423\n          ],\n          \"QBarycentricCoordinatesInTrianglePab\": [\n            0.0005,\n            0.999,\n            0.0005\n          ],\n          \"conclusion\": \"The offset radii are 1.001 and 2.001, and both centerline and offset-edge curvature magnitudes are strictly less than 1/h. Q has strictly positive barycentric coordinates in triangle P-a-b, while its clip margin is positive (outside the kept half-plane). Thus the clip removes an interior bevel point and an a-side neighborhood without relying on threshold equality.\"\n        },\n        \"derivation\": {\n          \"intersection\": \"C1 + x*u ± sqrt((R1-x)(R1+x))*perp(u), where u=(C2-C1)/d and x=(d²+(R1-R2)(R1+R2))/(2d); choose the intersection nearest P.\",\n          \"clip\": \"e=(sin(phi/2),-cos(phi/2)); n=(-e_y,e_x); k=2(n·I)/(I·I); theta=2 atan2(n·I,e·I); s=theta/k; T=e cos(k)+n sin(k); plane=sin(k)/k; margin(x)=T·x-plane.\"\n        }\n      }\n    ],\n    \"findings\": [],\n    \"recommendation\": \"Keep active arcs joins fail-closed until one named legacy profile is fully specified and its complete clipped contour is proven. Do not use bevel-base plus positive supplements. A butt-capped per-segment native base with analytic joins/caps remains a candidate only after proving topology, radius adjustment, clipping, orientation, and post-dash event handling for all admitted cases.\",\n    \"unverifiedConcerns\": [\n      \"The 2026 SVG2 CR omits arcs; support would be a named historical compatibility profile, not a current-CR conformance claim.\",\n      \"The older SVG2 draft and SVG Strokes draft disagree on nonintersecting offset-circle fallback, and their quadratic-curvature equations are inconsistent. The implementation profile must choose exact signed-curvature, cusp, equality, and fallback rules.\",\n      \"A clipped concave join can yield multiple components. The bounded clipping graph still needs proof for tangency, coincident vertices, coplanar edges, component pairing, and consistent component orientation before B+1 winding dominance is safe.\",\n      \"A butt-capped native base assembled from post-dash path segments depends on CoreGraphics dash output topology. The public API documentation does not establish original-vertex versus dash-break adjacency or closed-seam behavior.\",\n      \"The older arcs text describes user-space curvature, while non-scaling stroke computes its outline in host/furthest-viewport space; the supported coordinate-space rule must be explicit.\",\n      \"The shared logical-work budget can bound adapter-owned scans and path growth. CoreGraphics stroke/dash generation and full output enumeration remain opaque and are not hard bounds on native CPU or transient allocations.\",\n      \"No native path generation, pixels, browser parity, font/image work, or runtime drawing was executed.\"\n    ]\n  },\n  \"specSources\": [\n    {\n      \"title\": \"SVG 2 2026 Candidate Recommendation, stroke-linejoin\",\n      \"url\": \"https://www.w3.org/TR/2026/CR-SVG2-20261006/painting.html#LineJoin\",\n      \"relevance\": \"Lists miter, round, and bevel; arcs is absent from the current CR.\"\n    },\n    {\n      \"title\": \"Older SVG 2 draft, stroke-linejoin and arcs algorithm\",\n      \"url\": \"https://svgwg.org/svg2-draft/painting.html#LineJoin\",\n      \"relevance\": \"Contains the legacy arcs definition, curvature/radius adjustment and miter clipping text; some affected values were marked at risk.\"\n    },\n    {\n      \"title\": \"SVG Strokes draft, stroke-linejoin\",\n      \"url\": \"https://svgwg.org/specs/strokes/#stroke-linejoin-property\",\n      \"relevance\": \"A secondary draft profile with differing fallback wording; it does not resolve the older SVG 2 inconsistencies.\"\n    },\n    {\n      \"title\": \"Apple Core Graphics CGPathCreateCopyByStrokingPath\",\n      \"url\": \"https://developer.apple.com/documentation/coregraphics/cgpathcreatecopybystrokingpath?language=objc\",\n      \"relevance\": \"Documents stroked-path pixel equivalence; it does not prove dash topology or native resource/work bounds.\"\n    }\n  ],\n  \"evidence\": {\n    \"arithmetic\": {\n      \"method\": \"In this turn, a read-only Node/V8 heredoc recomputed both circle intersections, their radii residuals, arc curvature and clipping tangent, then evaluated the strict interior-point barycentric and half-plane margins. No product/runtime/native API was called.\",\n      \"command\": \"node --input-type=module (stdin closed-form circle intersection and clip-margin arithmetic)\",\n      \"results\": {\n        \"circleResiduals\": [\n          0,\n          4.440892098500626e-16\n        ],\n        \"I\": [\n          0.23988658172638397,\n          -1.02916903326369\n        ],\n        \"J\": [\n          -0.6448619049249281,\n          -1.2353929705282267\n        ],\n        \"arcLength\": 1.0593397009319565,\n        \"clipTangent\": [\n          0.12125464770770986,\n          -0.9926214335834579\n        ],\n        \"clipPlane\": 0.9913247206159871,\n        \"Q\": [\n          0.0003221088436188455,\n          -0.9993824210936423\n        ],\n        \"QClipMargin\": 0.0007227481024476567,\n        \"aClipMargin\": 0.0012967129674708033,\n        \"bClipMargin\": -0.15401158349546873\n      }\n    },\n    \"parentArtifacts\": [\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-parent-check-20261020-a.mjs\",\n        \"bytes\": 3214,\n        \"sha256\": \"b2ecc9538815ceed6e6522f3a67fff37f24c80282b5b69d533f960b6ae1f0bcd\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-parent-check-20261020-a.json\",\n        \"bytes\": 1816,\n        \"sha256\": \"fbd57a45a76b684f5a37be73846c35a5753c490de7f593691a8b57a7b2b1acc3\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-parent-raw-20261020-a.json\",\n        \"bytes\": 2906,\n        \"sha256\": \"06f705f8ab0c83e60c9606747c007879862feb737abbc5121e79781dc9bf5bd7\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-edge-radius-probe-20261020-a.mjs\",\n        \"bytes\": 2186,\n        \"sha256\": \"a74976b3434ee5e8843a31aec9d741fa6d6c67f6d9a85fef3d2262b954c59ec3\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-edge-radius-probe-20261020-a.json\",\n        \"bytes\": 2676,\n        \"sha256\": \"813ba8a29cbd898e6f9ce143bd85bdaa10ad13f091071fa55c5a7fce74f3bd6c\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-witness-20261020-a.mjs\",\n        \"bytes\": 2137,\n        \"sha256\": \"37bdb30b754dff09c3e4e4fe30c0ca29dcc3b2947cec572e9d187b9c70295938\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-witness-20261020-a.json\",\n        \"bytes\": 2701,\n        \"sha256\": \"8c6eb39d172f7806e33edab556fd4bfc3a8b706eff16c4fb9484ae90b627207f\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-circle-probe-20261020-a.mjs\",\n        \"bytes\": 1680,\n        \"sha256\": \"26f27f7115cc6f08dd99435b4f110e1847e01f7a3ca7df16fb0251b4b8393d87\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-circle-probe-20261020-a.json\",\n        \"bytes\": 190,\n        \"sha256\": \"06bdd3f5c080c495e32e28c665486a759ded1f6ee89da1476d3ea285a7d9e3fc\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arcs-design-review-20261020-a.json\",\n        \"bytes\": 10634,\n        \"sha256\": \"3e77c62adf4ffe7fa1ae40be91edf218f7b11c177a8483744324c6d94894a68b\"\n      }\n    ],\n    \"parentEdgeProbeScope\": \"Finite supplied-circle arithmetic only, initial intersecting circles, both offset-edge radii >=h and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs\",\n    \"parentClosedFormChecks\": {\n      \"bothCircleResiduals\": true,\n      \"nearestIntersection\": true,\n      \"offsetRadiiAtLeastH\": true,\n      \"closedFormReflectionIntersection\": true,\n      \"bisectorCircleCurvature\": true,\n      \"clippingRequired\": true,\n      \"vertexInside\": true,\n      \"bevelEndpointOutside\": true,\n      \"strictInteriorBevelPointOutside\": true,\n      \"exchangedRadii\": true\n    }\n  },\n  \"verification\": {\n    \"type\": \"read-only design review; no product test or compile verification\",\n    \"repositoryMutations\": false,\n    \"nativeCalls\": false,\n    \"processProbes\": false,\n    \"guiOrBrowserUse\": false,\n    \"productRuntimeLoaded\": false,\n    \"boundaries\": [\n      \"source/spec inspection\",\n      \"supplied-circle arithmetic only\"\n    ]\n  }\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-full-join-clip-witness-20261020-a.js",
+      "bytes": 2410,
+      "sha256": "2df575f15a0ce2380dc51d7f7677e0e40bc46195c5fc974e3cc5c67a242b8693",
+      "content": "const phi = 0.7\nconst h = 1\nconst P = [0, 0]\nconst u = [1, 0]\nconst v = [Math.cos(phi), Math.sin(phi)]\nconst a = [0, -h]\nconst b = [Math.sin(phi) * h, -Math.cos(phi) * h]\nconst e = [Math.sin(phi / 2), -Math.cos(phi / 2)]\nconst n = [-e[1], e[0]]\n\nconst dot = (x, y) => x[0] * y[0] + x[1] * y[1]\nconst sub = (x, y) => [x[0] - y[0], x[1] - y[1]]\nconst norm = x => Math.hypot(x[0], x[1])\n\nfunction intersections(c0, r0, c1, r1) {\n  const dvec = sub(c1, c0)\n  const distance = norm(dvec)\n  const along = (r0 * r0 - r1 * r1 + distance * distance) / (2 * distance)\n  const height = Math.sqrt(r0 * r0 - along * along)\n  const midpoint = [c0[0] + along * dvec[0] / distance, c0[1] + along * dvec[1] / distance]\n  const perpendicular = [-dvec[1] / distance, dvec[0] / distance]\n  return [\n    [midpoint[0] + height * perpendicular[0], midpoint[1] + height * perpendicular[1]],\n    [midpoint[0] - height * perpendicular[0], midpoint[1] - height * perpendicular[1]],\n  ]\n}\n\nfunction witness(ru, rv, outsidePoint) {\n  const c1 = [0, ru]\n  const c2 = [-rv * Math.sin(phi), rv * Math.cos(phi)]\n  const r1 = Math.abs(ru + h)\n  const r2 = Math.abs(rv + h)\n  const candidates = intersections(c1, r1, c2, r2)\n  const I = candidates.sort((x, y) => norm(x) - norm(y))[0]\n  const lambda = 2 * dot(n, I) / dot(I, I)\n  const theta = 2 * Math.atan2(dot(n, I), dot(e, I))\n  const arcLength = theta / lambda\n  const T = [Math.cos(lambda * h) * e[0] + Math.sin(lambda * h) * n[0], Math.cos(lambda * h) * e[1] + Math.sin(lambda * h) * n[1]]\n  const plane = Math.sin(lambda * h) / lambda\n  const side = x => dot(T, x) - plane\n  const Q = [0.0005 * P[0] + 0.999 * a[0] + 0.0005 * b[0], 0.0005 * P[1] + 0.999 * a[1] + 0.0005 * b[1]]\n  const residual = (center, radius) => Math.abs(norm(sub(I, center)) - radius)\n  return {\n    radii: [r1, r2], centers: [c1, c2], intersections: candidates,\n    chosen: I, chosenDistance: norm(I), otherDistance: norm(candidates[1]),\n    circleResiduals: [residual(c1, r1), residual(c2, r2)],\n    e, n, lambda, theta, arcLength, tangentAtDistanceH: T, clippingPlane: plane,\n    pointMargins: { P_inside: -side(P), a: side(a), b: side(b), Q: side(Q) },\n    Q, Q_barycentric_P_a_b: [0.0005, 0.999, 0.0005],\n    declaredOutside: outsidePoint,\n  }\n}\n\nconst output = {\n  setup: { P, phi, h, u, v, a, b },\n  primary: witness(-2, 1, 'a'),\n  mirror: witness(1, -2, 'b'),\n}\nconsole.log(JSON.stringify(output, null, 2))\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-full-join-clip-witness-20261020-a.json",
+      "bytes": 1871,
+      "sha256": "547ca4aee5b49f13c23a175115fd7605af9a16c5617375383ae52c30e9e5487a",
+      "content": "{\n  \"setup\": {\n    \"P\": [0, 0],\n    \"phi\": 0.7,\n    \"h\": 1,\n    \"u\": [1, 0],\n    \"v\": [0.7648421872844885, 0.644217687237691],\n    \"a\": [0, -1],\n    \"b\": [0.644217687237691, -0.7648421872844885]\n  },\n  \"primary\": {\n    \"ru\": -2,\n    \"rv\": 1,\n    \"radii\": [1, 2],\n    \"centers\": [[0, -2], [-0.644217687237691, 0.7648421872844885]],\n    \"intersections\": [[0.23980203932470437, -1.0291781924906545], [-0.644217687237691, -1.2351578127155114]],\n    \"chosenDistance\": 1.0567463129638153,\n    \"otherDistance\": 1.3930654151410282,\n    \"circleResiduals\": [1.1102230246251565e-16, 0],\n    \"e\": [0.34289780745545134, -0.9393727128473789],\n    \"n\": [0.9393727128473789, 0.34289780745545134],\n    \"lambda\": -0.2285985383036343,\n    \"theta\": -0.24216193548947046,\n    \"arcLength\": 1.0593328255136114,\n    \"T\": [0.12110347254537371, -0.9926398888506606],\n    \"plane\": 0.99131317995801,\n    \"signedMarginsForKeptDot(T,x)<=plane\": {\"P_inside\": 0.99131317995801, \"a_outside\": 0.0013267088926505188, \"b_inside\": -0.15408331718400536, \"Q_outside\": 0.0007526839351869041},\n    \"Q\": [0.0003221088436188455, -0.9993824210936423],\n    \"Q_barycentric_P_a_b\": [0.0005, 0.999, 0.0005]\n  },\n  \"mirror\": {\n    \"ru\": 1,\n    \"rv\": -2,\n    \"radii\": [2, 1],\n    \"centers\": [[0, 1], [1.288435374475382, -1.529684374568977]],\n    \"intersections\": [[0.4796040786494084, -0.9416436150186914], [1.288435374475382, -0.5296843745689769]],\n    \"chosenDistance\": 1.0567463129638153,\n    \"otherDistance\": 1.3930654151410284,\n    \"circleResiduals\": [0, 2.220446049250313e-16],\n    \"lambda\": 0.22859853830363347,\n    \"theta\": 0.2421619354894695,\n    \"arcLength\": 1.059332825513611,\n    \"T\": [0.5468511286259, -0.837229862774005],\n    \"plane\": 0.9913131799580102,\n    \"signedMarginsForKeptDot(T,x)<=plane\": {\"P_inside\": 0.9913131799580102, \"a_inside\": -0.15408331718400514, \"b_outside\": 0.0013267088926502968}\n  }\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-parent-check-20261020-a.mjs",
+      "bytes": 3214,
+      "sha256": "b2ecc9538815ceed6e6522f3a67fff37f24c80282b5b69d533f960b6ae1f0bcd",
+      "content": "import assert from 'node:assert/strict'\nimport {readFileSync,writeFileSync} from 'node:fs'\nimport {createHash} from 'node:crypto'\nimport {execFileSync} from 'node:child_process'\nconst sha=b=>createHash('sha256').update(b).digest('hex')\nconst node='/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node',script='/tmp/raycast-svg-full-join-clip-witness-20261020-a.js'\nassert.equal(sha(readFileSync(node)),'9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a')\nconst before=readFileSync(script);assert.equal(sha(before),'2df575f15a0ce2380dc51d7f7677e0e40bc46195c5fc974e3cc5c67a242b8693')\nconst raw=execFileSync(node,[script],{timeout:1000,env:{...process.env,NODE_DISABLE_COMPILE_CACHE:'1'}})\nassert.deepEqual(readFileSync(script),before)\nconst rawPath='/tmp/raycast-svg-arc-clip-parent-raw-20261020-a.json';writeFileSync(rawPath,raw,{flag:'wx'})\nconst x=JSON.parse(raw),phi=.7,s=Math.sin(phi),c=Math.cos(phi),sh=Math.sin(phi/2),ch=Math.cos(phi/2),denominator=5+4*c\nconst exactI=[3*s/denominator,-3*(2+c)/denominator],exactJ=[-s,c-2],lambda=-2*sh/3,theta=-2*Math.atan(Math.tan(phi/2)/3),arcLength=theta/lambda\nconst near=(a,b)=>assert.ok(Math.abs(a-b)<1e-12,`${a} != ${b}`)\nfor(const r of [x.primary,x.mirror]){assert.ok(r.radii.every(v=>v>=1));assert.ok(r.circleResiduals.every(v=>v<1e-12));assert.ok(r.chosenDistance<r.otherDistance);assert.ok(r.arcLength>1);assert.ok(r.pointMargins.P_inside>0)}\nexactI.forEach((v,i)=>near(v,x.primary.chosen[i]));exactJ.forEach((v,i)=>near(v,x.primary.intersections[1][i]));near(x.primary.chosenDistance,3/Math.sqrt(denominator));near(x.primary.otherDistance,Math.sqrt(5-4*c));near(lambda,x.primary.lambda);near(theta,x.primary.theta);near(arcLength,x.primary.arcLength)\nconst q=-lambda,analyticMargin=Math.cos(phi/2-q)-Math.sin(q)/q\nnear(analyticMargin,x.primary.pointMargins.a);assert.ok(analyticMargin>.0013);assert.ok(x.primary.pointMargins.Q>.00075);near(x.primary.Q_barycentric_P_a_b.reduce((a,b)=>a+b,0),1);assert.ok(x.primary.Q_barycentric_P_a_b.every(v=>v>0))\nnear(x.mirror.pointMargins.b,x.primary.pointMargins.a)\nconst result={checked:true,command:[node,import.meta.filename],executedArithmeticCommand:[node,script],arithmeticExitCode:0,raw:{path:rawPath,bytes:raw.length,sha256:sha(raw)},originalScriptSha256:sha(before),checks:{bothCircleResiduals:true,nearestIntersection:true,offsetRadiiAtLeastH:true,closedFormReflectionIntersection:true,bisectorCircleCurvature:true,clippingRequired:true,vertexInside:true,bevelEndpointOutside:true,strictInteriorBevelPointOutside:true,exchangedRadii:true},derivation:{I:'[3*sin(phi)/(5+4*cos(phi)), -3*(2+cos(phi))/(5+4*cos(phi))]',J:'[-sin(phi), cos(phi)-2]',lambda:'-2*sin(phi/2)/3',theta:'-2*atan(tan(phi/2)/3)',margin:'cos(phi/2-q)-sin(q)/q, q=2*sin(phi/2)/3'},values:{exactI,exactJ,lambda,theta,arcLength,endpointMargin:analyticMargin,strictInteriorMargin:x.primary.pointMargins.Q},scope:'Supplied arithmetic only. No product test/module/native API or user effect. Saved helper JSON is a reshaped summary; raw stdout is captured separately here.'}\nwriteFileSync('/tmp/raycast-svg-arc-clip-parent-check-20261020-a.json',JSON.stringify(result,null,2)+'\\n',{flag:'wx'});console.log(JSON.stringify(result))\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-parent-check-20261020-a.json",
+      "bytes": 1816,
+      "sha256": "fbd57a45a76b684f5a37be73846c35a5753c490de7f593691a8b57a7b2b1acc3",
+      "content": "{\n  \"checked\": true,\n  \"command\": [\n    \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n    \"/private/tmp/raycast-svg-arc-clip-parent-check-20261020-a.mjs\"\n  ],\n  \"executedArithmeticCommand\": [\n    \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n    \"/tmp/raycast-svg-full-join-clip-witness-20261020-a.js\"\n  ],\n  \"arithmeticExitCode\": 0,\n  \"raw\": {\n    \"path\": \"/tmp/raycast-svg-arc-clip-parent-raw-20261020-a.json\",\n    \"bytes\": 2906,\n    \"sha256\": \"06f705f8ab0c83e60c9606747c007879862feb737abbc5121e79781dc9bf5bd7\"\n  },\n  \"originalScriptSha256\": \"2df575f15a0ce2380dc51d7f7677e0e40bc46195c5fc974e3cc5c67a242b8693\",\n  \"checks\": {\n    \"bothCircleResiduals\": true,\n    \"nearestIntersection\": true,\n    \"offsetRadiiAtLeastH\": true,\n    \"closedFormReflectionIntersection\": true,\n    \"bisectorCircleCurvature\": true,\n    \"clippingRequired\": true,\n    \"vertexInside\": true,\n    \"bevelEndpointOutside\": true,\n    \"strictInteriorBevelPointOutside\": true,\n    \"exchangedRadii\": true\n  },\n  \"derivation\": {\n    \"I\": \"[3*sin(phi)/(5+4*cos(phi)), -3*(2+cos(phi))/(5+4*cos(phi))]\",\n    \"J\": \"[-sin(phi), cos(phi)-2]\",\n    \"lambda\": \"-2*sin(phi/2)/3\",\n    \"theta\": \"-2*atan(tan(phi/2)/3)\",\n    \"margin\": \"cos(phi/2-q)-sin(q)/q, q=2*sin(phi/2)/3\"\n  },\n  \"values\": {\n    \"exactI\": [\n      0.23980203932470434,\n      -1.0291781924906545\n    ],\n    \"exactJ\": [\n      -0.644217687237691,\n      -1.2351578127155114\n    ],\n    \"lambda\": -0.22859853830363422,\n    \"theta\": -0.24216193548947032,\n    \"arcLength\": 1.0593328255136112,\n    \"endpointMargin\": 0.0013267088926506299,\n    \"strictInteriorMargin\": 0.0007526839351869041\n  },\n  \"scope\": \"Supplied arithmetic only. No product test/module/native API or user effect. Saved helper JSON is a reshaped summary; raw stdout is captured separately here.\"\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-parent-raw-20261020-a.json",
+      "bytes": 2906,
+      "sha256": "06f705f8ab0c83e60c9606747c007879862feb737abbc5121e79781dc9bf5bd7",
+      "content": "{\n  \"setup\": {\n    \"P\": [\n      0,\n      0\n    ],\n    \"phi\": 0.7,\n    \"h\": 1,\n    \"u\": [\n      1,\n      0\n    ],\n    \"v\": [\n      0.7648421872844885,\n      0.644217687237691\n    ],\n    \"a\": [\n      0,\n      -1\n    ],\n    \"b\": [\n      0.644217687237691,\n      -0.7648421872844885\n    ]\n  },\n  \"primary\": {\n    \"radii\": [\n      1,\n      2\n    ],\n    \"centers\": [\n      [\n        0,\n        -2\n      ],\n      [\n        -0.644217687237691,\n        0.7648421872844885\n      ]\n    ],\n    \"intersections\": [\n      [\n        0.23980203932470437,\n        -1.0291781924906545\n      ],\n      [\n        -0.644217687237691,\n        -1.2351578127155114\n      ]\n    ],\n    \"chosen\": [\n      0.23980203932470437,\n      -1.0291781924906545\n    ],\n    \"chosenDistance\": 1.0567463129638153,\n    \"otherDistance\": 1.3930654151410282,\n    \"circleResiduals\": [\n      1.1102230246251565e-16,\n      0\n    ],\n    \"e\": [\n      0.34289780745545134,\n      -0.9393727128473789\n    ],\n    \"n\": [\n      0.9393727128473789,\n      0.34289780745545134\n    ],\n    \"lambda\": -0.2285985383036343,\n    \"theta\": -0.24216193548947046,\n    \"arcLength\": 1.0593328255136114,\n    \"tangentAtDistanceH\": [\n      0.12110347254537371,\n      -0.9926398888506606\n    ],\n    \"clippingPlane\": 0.99131317995801,\n    \"pointMargins\": {\n      \"P_inside\": 0.99131317995801,\n      \"a\": 0.0013267088926505188,\n      \"b\": -0.15408331718400536,\n      \"Q\": 0.0007526839351869041\n    },\n    \"Q\": [\n      0.0003221088436188455,\n      -0.9993824210936423\n    ],\n    \"Q_barycentric_P_a_b\": [\n      0.0005,\n      0.999,\n      0.0005\n    ],\n    \"declaredOutside\": \"a\"\n  },\n  \"mirror\": {\n    \"radii\": [\n      2,\n      1\n    ],\n    \"centers\": [\n      [\n        0,\n        1\n      ],\n      [\n        1.288435374475382,\n        -1.529684374568977\n      ]\n    ],\n    \"intersections\": [\n      [\n        0.4796040786494084,\n        -0.9416436150186914\n      ],\n      [\n        1.288435374475382,\n        -0.5296843745689769\n      ]\n    ],\n    \"chosen\": [\n      0.4796040786494084,\n      -0.9416436150186914\n    ],\n    \"chosenDistance\": 1.0567463129638153,\n    \"otherDistance\": 1.3930654151410284,\n    \"circleResiduals\": [\n      0,\n      2.220446049250313e-16\n    ],\n    \"e\": [\n      0.34289780745545134,\n      -0.9393727128473789\n    ],\n    \"n\": [\n      0.9393727128473789,\n      0.34289780745545134\n    ],\n    \"lambda\": 0.22859853830363347,\n    \"theta\": 0.2421619354894695,\n    \"arcLength\": 1.059332825513611,\n    \"tangentAtDistanceH\": [\n      0.5468511286259,\n      -0.837229862774005\n    ],\n    \"clippingPlane\": 0.9913131799580102,\n    \"pointMargins\": {\n      \"P_inside\": 0.9913131799580102,\n      \"a\": -0.15408331718400514,\n      \"b\": 0.0013267088926502968,\n      \"Q\": -0.1544242271023537\n    },\n    \"Q\": [\n      0.0003221088436188455,\n      -0.9993824210936423\n    ],\n    \"Q_barycentric_P_a_b\": [\n      0.0005,\n      0.999,\n      0.0005\n    ],\n    \"declaredOutside\": \"b\"\n  }\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-circle-probe-20261020-a.mjs",
+      "bytes": 1680,
+      "sha256": "26f27f7115cc6f08dd99435b4f110e1847e01f7a3ca7df16fb0251b4b8393d87",
+      "content": "import assert from 'node:assert/strict'\nimport {writeFile} from 'node:fs/promises'\nconst add=(a,b)=>a.map((n,i)=>n+b[i]),sub=(a,b)=>a.map((n,i)=>n-b[i]),scale=(a,n)=>a.map(x=>x*n),dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0),length=a=>Math.hypot(...a)\nfunction intersections(c1,r1,c2,r2){const dvec=sub(c2,c1),d=length(dvec);if(!d||d>r1+r2||d<Math.abs(r1-r2))return [];const x=(d*d+(r1-r2)*(r1+r2))/(2*d),h2=(r1-x)*(r1+x);if(h2< -1e-8*Math.max(1,r1*r1))return [];const axis=scale(dvec,1/d),center=add(c1,scale(axis,x)),perp=scale([-axis[1],axis[0]],Math.sqrt(Math.max(0,h2)));return[add(center,perp),sub(center,perp)].sort((a,b)=>length(a)-length(b))}\nconst radii=[-1000,-100,-10,-3,-2,-1.1,-1.001,1,1.001,1.1,2,3,10,100,1000]\nconst witnesses=[],cases=[]\nfor(const phi of [.001,.01,.1,.3,.7,1,1.5,2,2.6,3,3.14])for(const ru of radii)for(const rv of radii){\nconst a=[0,-1],b=[Math.sin(phi),-Math.cos(phi)],e=[Math.sin(phi/2),-Math.cos(phi/2)],c1=[0,ru],c2=[-rv*Math.sin(phi),rv*Math.cos(phi)],r1=Math.abs(ru+1),r2=Math.abs(rv+1),points=intersections(c1,r1,c2,r2);if(!points.length)continue;const I=points[0],chord=Math.cos(phi/2),projection=dot(I,e),row={phi,ru,rv,a,b,c1,c2,r1,r2,I,chord,projection};cases.push(row);if(projection<chord-1e-8)witnesses.push(row)\n}\nassert.ok(cases.length>500);assert.ok(cases.length<10000)\nconst result={scope:'Finite supplied-circle arithmetic only, initial intersecting circles; no radius adjustment, clipping, containment theorem or native APIs',cases:cases.length,witnesses:witnesses.slice(0,10)}\nawait writeFile('/tmp/raycast-svg-arc-circle-probe-20261020-a.json',JSON.stringify(result,null,2)+'\\n',{flag:'wx'});console.log(JSON.stringify(result))\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-circle-probe-20261020-a.json",
+      "bytes": 190,
+      "sha256": "06bdd3f5c080c495e32e28c665486a759ded1f6ee89da1476d3ea285a7d9e3fc",
+      "content": "{\n  \"scope\": \"Finite supplied-circle arithmetic only, initial intersecting circles; no radius adjustment, clipping, containment theorem or native APIs\",\n  \"cases\": 1845,\n  \"witnesses\": []\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-probe-20261020-a.mjs",
+      "bytes": 2029,
+      "sha256": "6edcf2b381288b26c85e9e05d21230940e5cb47d0b3e727009d77a0c3f2bcc5d",
+      "content": "import assert from 'node:assert/strict'\nimport {writeFile} from 'node:fs/promises'\nconst add=(a,b)=>a.map((n,i)=>n+b[i]),sub=(a,b)=>a.map((n,i)=>n-b[i]),scale=(a,n)=>a.map(x=>x*n),dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0),length=a=>Math.hypot(...a)\nfunction intersections(c1,r1,c2,r2){const dvec=sub(c2,c1),d=length(dvec);if(!d||d>r1+r2||d<Math.abs(r1-r2))return [];const x=(d*d+(r1-r2)*(r1+r2))/(2*d),h2=(r1-x)*(r1+x);if(h2< -1e-8*Math.max(1,r1*r1))return [];const axis=scale(dvec,1/d),center=add(c1,scale(axis,x)),perp=scale([-axis[1],axis[0]],Math.sqrt(Math.max(0,h2)));return[add(center,perp),sub(center,perp)].sort((a,b)=>length(a)-length(b))}\nconst radii=[-1000,-100,-10,-3,-2,-1.1,-1.001,1,1.001,1.1,2,3,10,100,1000]\nconst witnesses=[],cases=[]\nfor(const phi of [.001,.01,.1,.3,.7,1,1.5,2,2.6,3,3.14])for(const ru of radii)for(const rv of radii){\nconst a=[0,-1],b=[Math.sin(phi),-Math.cos(phi)],e=[Math.sin(phi/2),-Math.cos(phi/2)],c1=[0,ru],c2=[-rv*Math.sin(phi),rv*Math.cos(phi)],r1=Math.abs(ru+1),r2=Math.abs(rv+1),points=intersections(c1,r1,c2,r2);if(!points.length)continue;const I=points[0],chord=Math.cos(phi/2),projection=dot(I,e),row={phi,ru,rv,a,b,c1,c2,r1,r2,I,chord,projection};cases.push(row);const n=[-e[1],e[0]],k=2*dot(n,I)/dot(I,I),angle=2*Math.atan2(dot(n,I),dot(e,I)),arcLength=k ? angle/k : length(I);if(arcLength>1){const t=k,T=add(scale(e,Math.cos(t)),scale(n,Math.sin(t))),plane=k ? Math.sin(t)/k : 1,da=dot(T,a)-plane,db=dot(T,b)-plane;if(Math.max(da,db)>1e-8)witnesses.push({...row,k,angle,arcLength,clipTangent:T,clipPlane:plane,aOutside:da,bOutside:db})}\n}\nassert.ok(cases.length>500);assert.ok(cases.length<10000)\nconst result={scope:'Finite supplied-circle arithmetic only, initial intersecting circles and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs',cases:cases.length,witnesses:witnesses.slice(0,10)}\nawait writeFile('/tmp/raycast-svg-arc-clip-probe-20261020-a.json',JSON.stringify(result,null,2)+'\\n',{flag:'wx'});console.log(JSON.stringify(result))\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-probe-20261020-a.json",
+      "bytes": 8691,
+      "sha256": "0cafdf067f564a9fc3ef96b0dec77af9bba226b425011242553d420b3603c332",
+      "content": "{\n  \"scope\": \"Finite supplied-circle arithmetic only, initial intersecting circles and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs\",\n  \"cases\": 1845,\n  \"witnesses\": [\n    {\n      \"phi\": 0.001,\n      \"ru\": -1000,\n      \"rv\": -1.1,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -1000\n      ],\n      \"c2\": [\n        0.0010999998166666758,\n        -1.0999994500000458\n      ],\n      \"r1\": 999,\n      \"r2\": 0.10000000000000009,\n      \"I\": [\n        0.0007685397182840426,\n        -1.0000000002955054\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000002595653512,\n      \"k\": 0.0005370789682594369,\n      \"angle\": 0.0005370791334869643,\n      \"arcLength\": 1.0000003076410309,\n      \"clipTangent\": [\n        0.001037078782357375,\n        -0.999999462233655\n      ],\n      \"clipPlane\": 0.9999999519243644,\n      \"aOutside\": -4.896907094265046e-7,\n      \"bOutside\": 4.738821068883681e-8\n    },\n    {\n      \"phi\": 0.001,\n      \"ru\": -1000,\n      \"rv\": -1.001,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -1000\n      ],\n      \"c2\": [\n        0.001000999833166675,\n        -1.0009994995000415\n      ],\n      \"r1\": 999,\n      \"r2\": 0.0009999999999998899,\n      \"I\": [\n        0.0009673002188150063,\n        -1.0000000004685003\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000003591185922,\n      \"k\": 0.000934599361651092,\n      \"angle\": 0.0009345998333416457,\n      \"arcLength\": 1.0000005046981337,\n      \"clipTangent\": [\n        0.0014345988695655507,\n        -0.9999989709625123\n      ],\n      \"clipPlane\": 0.9999998544206785,\n      \"aOutside\": -8.834581661787411e-7,\n      \"bOutside\": 5.114102041847701e-8\n    },\n    {\n      \"phi\": 0.001,\n      \"ru\": -100,\n      \"rv\": -1.1,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -100\n      ],\n      \"c2\": [\n        0.0010999998166666758,\n        -1.0999994500000458\n      ],\n      \"r1\": 99,\n      \"r2\": 0.10000000000000009,\n      \"I\": [\n        0.0007674439018513805,\n        -1.0000000029745806\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000002616965178,\n      \"k\": 0.0005348873323190762,\n      \"angle\": 0.0005348874978028601,\n      \"arcLength\": 1.0000003093806376,\n      \"clipTangent\": [\n        0.001034887147593113,\n        -0.9999994645041526\n      ],\n      \"clipPlane\": 0.9999999523159243,\n      \"aOutside\": -4.878117717543873e-7,\n      \"bOutside\": 4.707551282123745e-8\n    },\n    {\n      \"phi\": 0.001,\n      \"ru\": -100,\n      \"rv\": -1.001,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -100\n      ],\n      \"c2\": [\n        0.001000999833166675,\n        -1.0009994995000415\n      ],\n      \"r1\": 99,\n      \"r2\": 0.0009999999999998899,\n      \"I\": [\n        0.0009692273028941763,\n        -1.0000000047444535\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000003643580868,\n      \"k\": 0.0009384535099141512,\n      \"angle\": 0.0009384539895960325,\n      \"arcLength\": 1.0000005111408037,\n      \"clipTangent\": [\n        0.001438453013851882,\n        -0.9999989654259284\n      ],\n      \"clipPlane\": 0.9999998532175081,\n      \"aOutside\": -8.877915796956515e-7,\n      \"bOutside\": 5.066175334800249e-8\n    },\n    {\n      \"phi\": 0.001,\n      \"ru\": -10,\n      \"rv\": -1.1,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -10\n      ],\n      \"c2\": [\n        0.0010999998166666758,\n        -1.0999994500000458\n      ],\n      \"r1\": 9,\n      \"r2\": 0.10000000000000009,\n      \"I\": [\n        0.0007588287660043871,\n        -1.0000000319900608\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000002864044266,\n      \"k\": 0.0005176570207806006,\n      \"angle\": 0.0005176571921592066,\n      \"arcLength\": 1.0000003310659358,\n      \"clipTangent\": [\n        0.0010176568451286299,\n        -0.9999994821871387\n      ],\n      \"clipPlane\": 0.9999999553385355,\n      \"aOutside\": -4.7315139672932105e-7,\n      \"bOutside\": 4.450557933299848e-8\n    },\n    {\n      \"phi\": 0.001,\n      \"ru\": -10,\n      \"rv\": -1.001,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -10\n      ],\n      \"c2\": [\n        0.001000999833166675,\n        -1.0009994995000415\n      ],\n      \"r1\": 9,\n      \"r2\": 0.0009999999999998899,\n      \"I\": [\n        0.0009677618477614055,\n        -1.0000000520312766\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000004109121765,\n      \"k\": 0.0009355224696891614,\n      \"angle\": 0.000935522990568859,\n      \"arcLength\": 1.0000005567794623,\n      \"clipTangent\": [\n        0.001435521976653096,\n        -0.9999989696377966\n      ],\n      \"clipPlane\": 0.9999998541329579,\n      \"aOutside\": -8.844951613351526e-7,\n      \"bOutside\": 5.1027132852432544e-8\n    },\n    {\n      \"phi\": 0.001,\n      \"ru\": -3,\n      \"rv\": -1.1,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -3\n      ],\n      \"c2\": [\n        0.0010999998166666758,\n        -1.0999994500000458\n      ],\n      \"r1\": 2,\n      \"r2\": 0.10000000000000009,\n      \"I\": [\n        0.000730314185456887,\n        -1.000000133339707\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000003734967704,\n      \"k\": 0.0004606277281423985,\n      \"angle\": 0.0004606279164745582,\n      \"arcLength\": 1.0000004088597976,\n      \"clipTangent\": [\n        0.000960627580396959,\n        -0.9999995385972195\n      ],\n      \"clipPlane\": 0.9999999646370163,\n      \"aOutside\": -4.2603979688582427e-7,\n      \"bOutside\": 3.4587895769711e-8\n    },\n    {\n      \"phi\": 0.001,\n      \"ru\": -3,\n      \"rv\": -1.001,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -3\n      ],\n      \"c2\": [\n        0.001000999833166675,\n        -1.0009994995000415\n      ],\n      \"r1\": 2,\n      \"r2\": 0.0009999999999998899,\n      \"I\": [\n        0.0009627389259037517,\n        -1.0000002317165737\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000005880859903,\n      \"k\": 0.0009254761343839271,\n      \"angle\": 0.0009254768107564154,\n      \"arcLength\": 1.0000007308373098,\n      \"clipTangent\": [\n        0.0014254756516269519,\n        -0.9999989840090673\n      ],\n      \"clipPlane\": 0.9999998572489935,\n      \"aOutside\": -8.732399262578738e-7,\n      \"bOutside\": 5.2236037495489995e-8\n    },\n    {\n      \"phi\": 0.001,\n      \"ru\": -2,\n      \"rv\": -1.1,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -2\n      ],\n      \"c2\": [\n        0.0010999998166666758,\n        -1.0999994500000458\n      ],\n      \"r1\": 1,\n      \"r2\": 0.10000000000000009,\n      \"I\": [\n        0.0007010654380006411,\n        -1.0000002457464046\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000004712790809,\n      \"k\": 0.0004021301013670923,\n      \"angle\": 0.00040213030172059675,\n      \"arcLength\": 1.0000004982305573,\n      \"clipTangent\": [\n        0.0009021299790023628,\n        -0.9999995930806678\n      ],\n      \"clipPlane\": 0.9999999730485638,\n      \"aOutside\": -3.799678960358932e-7,\n      \"bOutside\": 2.2162177759632584e-8\n    },\n    {\n      \"phi\": 0.001,\n      \"ru\": -2,\n      \"rv\": -1.001,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.0009999998333333417,\n        -0.9999995000000417\n      ],\n      \"c1\": [\n        0,\n        -2\n      ],\n      \"c2\": [\n        0.001000999833166675,\n        -1.0009994995000415\n      ],\n      \"r1\": 1,\n      \"r2\": 0.0009999999999998899,\n      \"I\": [\n        0.0009572236034330338,\n        -1.0000004581386184\n      ],\n      \"chord\": 0.9999998750000026,\n      \"projection\": 1.0000008117503456,\n      \"k\": 0.0009144448753181916,\n      \"angle\": 0.0009144457450640644,\n      \"arcLength\": 1.0000009511189754,\n      \"clipTangent\": [\n        0.0014144444036823672,\n        -0.9999989996730142\n      ],\n      \"clipPlane\": 0.9999998606317675,\n      \"aOutside\": -8.609587532903973e-7,\n      \"bOutside\": 5.348595644161236e-8\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-witness-20261020-a.mjs",
+      "bytes": 2137,
+      "sha256": "37bdb30b754dff09c3e4e4fe30c0ca29dcc3b2947cec572e9d187b9c70295938",
+      "content": "import assert from 'node:assert/strict'\nimport {writeFile} from 'node:fs/promises'\nconst add=(a,b)=>a.map((n,i)=>n+b[i]),sub=(a,b)=>a.map((n,i)=>n-b[i]),scale=(a,n)=>a.map(x=>x*n),dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0),length=a=>Math.hypot(...a)\nfunction intersections(c1,r1,c2,r2){const dvec=sub(c2,c1),d=length(dvec);if(!d||d>r1+r2||d<Math.abs(r1-r2))return [];const x=(d*d+(r1-r2)*(r1+r2))/(2*d),h2=(r1-x)*(r1+x);if(h2< -1e-8*Math.max(1,r1*r1))return [];const axis=scale(dvec,1/d),center=add(c1,scale(axis,x)),perp=scale([-axis[1],axis[0]],Math.sqrt(Math.max(0,h2)));return[add(center,perp),sub(center,perp)].sort((a,b)=>length(a)-length(b))}\nconst radii=[-1000,-100,-10,-3,-2,-1.1,-1.001,1,1.001,1.1,2,3,10,100,1000]\nconst witnesses=[],cases=[]\nfor(const phi of [.001,.01,.1,.3,.7,1,1.5,2,2.6,3,3.14])for(const ru of radii)for(const rv of radii){\nconst a=[0,-1],b=[Math.sin(phi),-Math.cos(phi)],e=[Math.sin(phi/2),-Math.cos(phi/2)],c1=[0,ru],c2=[-rv*Math.sin(phi),rv*Math.cos(phi)],r1=Math.abs(ru+1),r2=Math.abs(rv+1),points=intersections(c1,r1,c2,r2);if(!points.length)continue;const I=points[0],chord=Math.cos(phi/2),projection=dot(I,e),row={phi,ru,rv,a,b,c1,c2,r1,r2,I,chord,projection};cases.push(row);const n=[-e[1],e[0]],k=2*dot(n,I)/dot(I,I),angle=2*Math.atan2(dot(n,I),dot(e,I)),arcLength=k ? angle/k : length(I);if(arcLength>1){const t=k,T=add(scale(e,Math.cos(t)),scale(n,Math.sin(t))),plane=k ? Math.sin(t)/k : 1,da=dot(T,a)-plane,db=dot(T,b)-plane;if(Math.max(da,db)>1e-8)witnesses.push({...row,k,angle,arcLength,clipTangent:T,clipPlane:plane,aOutside:da,bOutside:db})}\n}\nassert.ok(cases.length>500);assert.ok(cases.length<10000)\nconst result={scope:'Finite supplied-circle arithmetic only, initial intersecting circles and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs',cases:cases.length,witnessCount:witnesses.length,witnesses:witnesses.sort((a,b)=>Math.max(b.aOutside,b.bOutside)-Math.max(a.aOutside,a.bOutside)).slice(0,3)}\nawait writeFile('/tmp/raycast-svg-arc-clip-witness-20261020-a.json',JSON.stringify(result,null,2)+'\\n',{flag:'wx'});console.log(JSON.stringify(result))\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-witness-20261020-a.json",
+      "bytes": 2701,
+      "sha256": "8c6eb39d172f7806e33edab556fd4bfc3a8b706eff16c4fb9484ae90b627207f",
+      "content": "{\n  \"scope\": \"Finite supplied-circle arithmetic only, initial intersecting circles and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs\",\n  \"cases\": 1845,\n  \"witnessCount\": 196,\n  \"witnesses\": [\n    {\n      \"phi\": 0.7,\n      \"ru\": -1.1,\n      \"rv\": 3,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.644217687237691,\n        -0.7648421872844885\n      ],\n      \"c1\": [\n        0,\n        -1.1\n      ],\n      \"c2\": [\n        -1.932653061713073,\n        2.2945265618534654\n      ],\n      \"r1\": 0.10000000000000009,\n      \"r2\": 4,\n      \"I\": [\n        0.07671059411805874,\n        -1.164152044005273\n      ],\n      \"chord\": 0.9393727128473789,\n      \"projection\": 1.119876558275742,\n      \"k\": -0.4806657171641044,\n      \"angle\": -0.5684023161909525,\n      \"arcLength\": 1.1825314265067377,\n      \"clipTangent\": [\n        -0.13029421361726956,\n        -0.9914753743275005\n      ],\n      \"clipPlane\": 0.9619357994676483,\n      \"aOutside\": 0.029539574859852258,\n      \"bOutside\": -0.2875514424852669\n    },\n    {\n      \"phi\": 0.7,\n      \"ru\": 3,\n      \"rv\": -1.1,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.644217687237691,\n        -0.7648421872844885\n      ],\n      \"c1\": [\n        0,\n        3\n      ],\n      \"c2\": [\n        0.7086394559614602,\n        -0.8413264060129374\n      ],\n      \"r1\": 4,\n      \"r2\": 0.10000000000000009,\n      \"I\": [\n        0.6912958387889333,\n        -0.9398109171980707\n      ],\n      \"chord\": 0.9393727128473789,\n      \"projection\": 1.1198765582757375,\n      \"k\": 0.480665717164076,\n      \"angle\": 0.5684023161909123,\n      \"arcLength\": 1.182531426506724,\n      \"clipTangent\": [\n        0.738380483935912,\n        -0.6743843569824024\n      ],\n      \"clipPlane\": 0.9619357994676527,\n      \"aOutside\": -0.28755144248525033,\n      \"bOutside\": 0.02953957485985148\n    },\n    {\n      \"phi\": 0.7,\n      \"ru\": -1.1,\n      \"rv\": 1,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.644217687237691,\n        -0.7648421872844885\n      ],\n      \"c1\": [\n        0,\n        -1.1\n      ],\n      \"c2\": [\n        -0.644217687237691,\n        0.7648421872844885\n      ],\n      \"r1\": 0.10000000000000009,\n      \"r2\": 2,\n      \"I\": [\n        0.09965288087828619,\n        -1.0916751376793297\n      ],\n      \"chord\": 0.9393727128473789,\n      \"projection\": 1.0596605899896514,\n      \"k\": -0.46721352659302245,\n      \"angle\": -0.5179358380492418,\n      \"arcLength\": 1.108563448122088,\n      \"clipTangent\": [\n        -0.11694531125839197,\n        -0.9931383560082039\n      ],\n      \"clipPlane\": 0.9640136114017804,\n      \"aOutside\": 0.029124744606423447,\n      \"bOutside\": -0.2797577368685179\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-edge-radius-probe-20261020-a.mjs",
+      "bytes": 2186,
+      "sha256": "a74976b3434ee5e8843a31aec9d741fa6d6c67f6d9a85fef3d2262b954c59ec3",
+      "content": "import assert from 'node:assert/strict'\nimport {writeFile} from 'node:fs/promises'\nconst add=(a,b)=>a.map((n,i)=>n+b[i]),sub=(a,b)=>a.map((n,i)=>n-b[i]),scale=(a,n)=>a.map(x=>x*n),dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0),length=a=>Math.hypot(...a)\nfunction intersections(c1,r1,c2,r2){const dvec=sub(c2,c1),d=length(dvec);if(!d||d>r1+r2||d<Math.abs(r1-r2))return [];const x=(d*d+(r1-r2)*(r1+r2))/(2*d),h2=(r1-x)*(r1+x);if(h2< -1e-8*Math.max(1,r1*r1))return [];const axis=scale(dvec,1/d),center=add(c1,scale(axis,x)),perp=scale([-axis[1],axis[0]],Math.sqrt(Math.max(0,h2)));return[add(center,perp),sub(center,perp)].sort((a,b)=>length(a)-length(b))}\nconst radii=[-1000,-100,-10,-3,-2,-1.1,-1.001,1,1.001,1.1,2,3,10,100,1000]\nconst witnesses=[],cases=[]\nfor(const phi of [.001,.01,.1,.3,.7,1,1.5,2,2.6,3,3.14])for(const ru of radii)for(const rv of radii){\nconst a=[0,-1],b=[Math.sin(phi),-Math.cos(phi)],e=[Math.sin(phi/2),-Math.cos(phi/2)],c1=[0,ru],c2=[-rv*Math.sin(phi),rv*Math.cos(phi)],r1=Math.abs(ru+1),r2=Math.abs(rv+1),points=intersections(c1,r1,c2,r2);if(!points.length || r1<1 || r2<1)continue;const I=points[0],chord=Math.cos(phi/2),projection=dot(I,e),row={phi,ru,rv,a,b,c1,c2,r1,r2,I,chord,projection};cases.push(row);const n=[-e[1],e[0]],k=2*dot(n,I)/dot(I,I),angle=2*Math.atan2(dot(n,I),dot(e,I)),arcLength=k ? angle/k : length(I);if(arcLength>1){const t=k,T=add(scale(e,Math.cos(t)),scale(n,Math.sin(t))),plane=k ? Math.sin(t)/k : 1,da=dot(T,a)-plane,db=dot(T,b)-plane;if(Math.max(da,db)>1e-8)witnesses.push({...row,k,angle,arcLength,clipTangent:T,clipPlane:plane,aOutside:da,bOutside:db})}\n}\nassert.ok(cases.length>500);assert.ok(cases.length<10000)\nconst result={scope:'Finite supplied-circle arithmetic only, initial intersecting circles, both offset-edge radii >=h and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs',cases:cases.length,witnessCount:witnesses.length,witnesses:witnesses.sort((a,b)=>Math.max(b.aOutside,b.bOutside)-Math.max(a.aOutside,a.bOutside)).slice(0,3)}\nawait writeFile('/tmp/raycast-svg-arc-edge-radius-probe-20261020-a.json',JSON.stringify(result,null,2)+'\\n',{flag:'wx'});console.log(JSON.stringify(result))\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-edge-radius-probe-20261020-a.json",
+      "bytes": 2676,
+      "sha256": "813ba8a29cbd898e6f9ce143bd85bdaa10ad13f091071fa55c5a7fce74f3bd6c",
+      "content": "{\n  \"scope\": \"Finite supplied-circle arithmetic only, initial intersecting circles, both offset-edge radii >=h and bisector-arc clip at h*limit=1; no radius adjustment, region theorem or native APIs\",\n  \"cases\": 1671,\n  \"witnessCount\": 26,\n  \"witnesses\": [\n    {\n      \"phi\": 0.7,\n      \"ru\": -2,\n      \"rv\": 1,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.644217687237691,\n        -0.7648421872844885\n      ],\n      \"c1\": [\n        0,\n        -2\n      ],\n      \"c2\": [\n        -0.644217687237691,\n        0.7648421872844885\n      ],\n      \"r1\": 1,\n      \"r2\": 2,\n      \"I\": [\n        0.2398020393247043,\n        -1.0291781924906545\n      ],\n      \"chord\": 0.9393727128473789,\n      \"projection\": 1.049009504191095,\n      \"k\": -0.2285985383036344,\n      \"angle\": -0.24216193548947054,\n      \"arcLength\": 1.0593328255136112,\n      \"clipTangent\": [\n        0.1211034725453736,\n        -0.9926398888506606\n      ],\n      \"clipPlane\": 0.99131317995801,\n      \"aOutside\": 0.0013267088926505188,\n      \"bOutside\": -0.15408331718400547\n    },\n    {\n      \"phi\": 0.7,\n      \"ru\": 1,\n      \"rv\": -2,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.644217687237691,\n        -0.7648421872844885\n      ],\n      \"c1\": [\n        0,\n        1\n      ],\n      \"c2\": [\n        1.288435374475382,\n        -1.529684374568977\n      ],\n      \"r1\": 2,\n      \"r2\": 1,\n      \"I\": [\n        0.47960407864940846,\n        -0.9416436150186913\n      ],\n      \"chord\": 0.9393727128473789,\n      \"projection\": 1.049009504191095,\n      \"k\": 0.22859853830363366,\n      \"angle\": 0.2421619354894697,\n      \"arcLength\": 1.0593328255136112,\n      \"clipTangent\": [\n        0.5468511286259001,\n        -0.8372298627740049\n      ],\n      \"clipPlane\": 0.9913131799580102,\n      \"aOutside\": -0.15408331718400525,\n      \"bOutside\": 0.0013267088926504078\n    },\n    {\n      \"phi\": 0.7,\n      \"ru\": -2,\n      \"rv\": 1.001,\n      \"a\": [\n        0,\n        -1\n      ],\n      \"b\": [\n        0.644217687237691,\n        -0.7648421872844885\n      ],\n      \"c1\": [\n        0,\n        -2\n      ],\n      \"c2\": [\n        -0.6448619049249287,\n        0.765607029471773\n      ],\n      \"r1\": 1,\n      \"r2\": 2.001,\n      \"I\": [\n        0.23984598043222555,\n        -1.0291890474090721\n      ],\n      \"chord\": 0.9393727128473789,\n      \"projection\": 1.049034768314683,\n      \"k\": -0.2285223931485608,\n      \"angle\": -0.24208560544176297,\n      \"arcLength\": 1.0593517865200406,\n      \"clipTangent\": [\n        0.12117905691248526,\n        -0.9926306645302676\n      ],\n      \"clipPlane\": 0.9913189509661623,\n      \"aOutside\": 0.0013117135641053101,\n      \"bOutside\": -0.15404745055537128\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arcs-design-review-20261020-a.json",
+      "bytes": 10634,
+      "sha256": "3e77c62adf4ffe7fa1ae40be91edf218f7b11c177a8483744324c6d94894a68b",
+      "content": "{\n  \"schema\": \"tockteam.svg-arcs-design-review.v1\",\n  \"createdAt\": \"2026-10-20T06:04:22.044Z\",\n  \"baseline\": {\n    \"commit\": \"6aae3fe3ebde1da7645f5f35919d7b1ed1e518d0\",\n    \"requestedBaselinePrefix\": \"6aae3fe3\"\n  },\n  \"review\": {\n    \"objective\": \"Read-only mathematical and architecture review of the proposed SVG arcs line-join implementation; no product-code acceptance.\",\n    \"sourcePins\": [\n      {\n        \"path\": \"src/user-raycast-menu-svg-stroke-join.h\",\n        \"bytes\": 6101,\n        \"sha256\": \"44a0276d43bd32bf50b5b4c864e15627e8fb7ec3c0f3b07e593982b5f0a1e2a5\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-stroke-union.h\",\n        \"bytes\": 1918,\n        \"sha256\": \"c3bad2538573138910ab686d909682441e54963edbf5b74d5835a5040450a8fd\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-draw.h\",\n        \"bytes\": 22358,\n        \"sha256\": \"14edafcf764be2a744e2fddf482e20c11204bf35147e4822f680971e70bd8cc4\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-paint.h\",\n        \"bytes\": 3777,\n        \"sha256\": \"6eeb8f02879d8f95ffcec3ec001c042584fb5d17a7995db7338acf4aca892494\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-walk.h\",\n        \"bytes\": 19781,\n        \"sha256\": \"d4388f83cfb753046221d3c9d6f78cb9df9253d0ab0e5b2d8a533a4e69ab0ed9\"\n      }\n    ],\n    \"skill\": {\n      \"path\": \"/Users/taowang/.agents/skills/review/SKILL.md\",\n      \"bytes\": 25105,\n      \"sha256\": \"84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130\"\n    },\n    \"references\": [\n      {\n        \"path\": \"/Users/taowang/.agents/skills/review/references/code-simplification.md\",\n        \"bytes\": 4631,\n        \"sha256\": \"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993\"\n      },\n      {\n        \"path\": \"/Users/taowang/.agents/skills/review/references/security-and-hardening.md\",\n        \"bytes\": 7685,\n        \"sha256\": \"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140\"\n      },\n      {\n        \"path\": \"/Users/taowang/.agents/skills/review/references/performance-optimization.md\",\n        \"bytes\": 6484,\n        \"sha256\": \"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9\"\n      }\n    ],\n    \"allThreeReviewReferencesApplied\": true,\n    \"confirmedProductFindingCount\": 0,\n    \"confirmedDesignCounterexampleCount\": 1,\n    \"confirmedDesignCounterexamples\": [\n      {\n        \"id\": \"D1\",\n        \"summary\": \"A bevel-base plus positive arcs-supplement union is unsound when the miter-limit clip removes part of the bevel.\",\n        \"scope\": \"Rejected design proposal only; this is not a bug in the current source, which keeps active arcs fail-closed.\",\n        \"suppliedArithmeticWitness\": {\n          \"phiRadians\": 0.7,\n          \"halfWidth\": 1,\n          \"incomingCenterlineRadius\": 2,\n          \"outgoingCenterlineRadius\": 1.001,\n          \"offsetEdgeRadii\": [\n            1,\n            2.001\n          ],\n          \"centerlineCurvatureMagnitudes\": [\n            0.5,\n            0.9990009990009991\n          ],\n          \"cuspThresholdMagnitude\": 1,\n          \"P\": [\n            0,\n            0\n          ],\n          \"a\": [\n            0,\n            -1\n          ],\n          \"b\": [\n            0.644217687237691,\n            -0.7648421872844885\n          ],\n          \"nearestArcIntersection\": [\n            0.23984598043222555,\n            -1.0291890474090721\n          ],\n          \"arcLengthToIntersection\": 1.0593517865200406,\n          \"clipTangent\": [\n            0.12117905691248526,\n            -0.9926306645302676\n          ],\n          \"clipPlane\": 0.9913189509661623,\n          \"signedMargins\": {\n            \"P\": -0.9913189509661623,\n            \"a\": 0.0013117135641053101,\n            \"b\": -0.15404745055537128,\n            \"strictInteriorPointQ\": 0.00073771864978045\n          },\n          \"strictInteriorPointQ\": [\n            0.0003221088436188455,\n            -0.9993824210936423\n          ],\n          \"QBarycentricCoordinatesInTrianglePab\": [\n            0.0005,\n            0.999,\n            0.0005\n          ],\n          \"conclusion\": \"Q is strictly inside bevel triangle P-a-b, yet lies outside the clipping half-plane. The a-side bevel neighborhood is also clipped away. This witness stays below the centerline |curvature|=1/h threshold and has both offset radii at least h.\"\n        }\n      }\n    ],\n    \"findings\": [],\n    \"recommendation\": \"Keep active arcs joins fail-closed until one named legacy compatibility profile is fully specified and the complete clipped join contour is proven. The bevel-base-plus-positive-supplement construction must not be used. A butt-capped per-segment native stroke base with analytic join/cap contours may be viable, but only after proving contour topology, radius adjustment, clipping, orientation, and post-dash event handling for every admitted case.\",\n    \"unverifiedConcerns\": [\n      \"The 2026 SVG2 CR omits arcs; any support needs an explicitly named historical profile rather than a current-CR conformance claim.\",\n      \"The older SVG2 draft and SVG Strokes draft disagree on nonintersecting offset-circle fallback, and their quadratic-curvature equations are inconsistent. A product profile must choose and test one exact rule, including signed curvature, offset cusps, and equality.\",\n      \"A clipped concave join may yield multiple components. The bounded half-plane clipping graph needs correct tangent, vertex-coincidence, and coplanar-edge treatment; all retained components must have consistent orientation before B+1 winding dominance is applied.\",\n      \"A butt-capped native base assembled from post-dash path segments depends on CoreGraphics dash output topology. The public API documentation does not establish original vertices versus dash breaks or closed-seam adjacency; native acceptance remains unverified.\",\n      \"Non-scaling stroke uses the furthest-viewport/host coordinate space, while the old arcs text describes user-space curvature. The supported coordinate-space policy must be explicit.\",\n      \"The existing shared logical-work budget can bound adapter-owned scans and path growth. CoreGraphics stroking/dashing and output enumeration remain opaque and are not a hard bound on native CPU or transient allocations.\",\n      \"No native path generation, pixels, browser parity, font/image work, or runtime drawing was executed.\"\n    ]\n  },\n  \"specSources\": [\n    {\n      \"title\": \"SVG 2 2026 Candidate Recommendation, stroke-linejoin\",\n      \"url\": \"https://www.w3.org/TR/2026/CR-SVG2-20261006/painting.html#LineJoin\",\n      \"relevance\": \"Lists miter, round, and bevel; arcs is absent from the current CR.\"\n    },\n    {\n      \"title\": \"Older SVG 2 draft, stroke-linejoin and arcs algorithm\",\n      \"url\": \"https://svgwg.org/svg2-draft/painting.html#LineJoin\",\n      \"relevance\": \"Contains the legacy arcs definition, curvature/radius adjustment and miter clipping text; some affected values were marked at risk.\"\n    },\n    {\n      \"title\": \"SVG Strokes draft, stroke-linejoin\",\n      \"url\": \"https://svgwg.org/specs/strokes/#stroke-linejoin-property\",\n      \"relevance\": \"A secondary draft profile with differing fallback wording; not a resolution of the older SVG 2 inconsistencies.\"\n    },\n    {\n      \"title\": \"Apple Core Graphics CGPathCreateCopyByStrokingPath\",\n      \"url\": \"https://developer.apple.com/documentation/coregraphics/cgpathcreatecopybystrokingpath?language=objc\",\n      \"relevance\": \"Documents the stroked-path pixel-equivalence behavior; it does not prove dash-segment topology or native resource/work bounds.\"\n    }\n  ],\n  \"evidence\": {\n    \"arithmetic\": {\n      \"method\": \"Read-only Node/V8 arithmetic over supplied witness values; no repository or native code executed.\",\n      \"result\": {\n        \"Q\": [\n          0.0003221088436188455,\n          -0.9993824210936423\n        ],\n        \"signedClipMarginAtQ\": 0.00073771864978045,\n        \"signedClipMarginAtA\": 0.0013117135641053101\n      },\n      \"commandForm\": \"node --input-type=module (stdin arithmetic over the supplied JSON witness)\"\n    },\n    \"parentArtifacts\": [\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-parent-check-20261020-a.mjs\",\n        \"bytes\": 3214,\n        \"sha256\": \"b2ecc9538815ceed6e6522f3a67fff37f24c80282b5b69d533f960b6ae1f0bcd\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-parent-check-20261020-a.json\",\n        \"bytes\": 1816,\n        \"sha256\": \"fbd57a45a76b684f5a37be73846c35a5753c490de7f593691a8b57a7b2b1acc3\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-parent-raw-20261020-a.json\",\n        \"bytes\": 2906,\n        \"sha256\": \"06f705f8ab0c83e60c9606747c007879862feb737abbc5121e79781dc9bf5bd7\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-edge-radius-probe-20261020-a.mjs\",\n        \"bytes\": 2186,\n        \"sha256\": \"a74976b3434ee5e8843a31aec9d741fa6d6c67f6d9a85fef3d2262b954c59ec3\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-edge-radius-probe-20261020-a.json\",\n        \"bytes\": 2676,\n        \"sha256\": \"813ba8a29cbd898e6f9ce143bd85bdaa10ad13f091071fa55c5a7fce74f3bd6c\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-witness-20261020-a.mjs\",\n        \"bytes\": 2137,\n        \"sha256\": \"37bdb30b754dff09c3e4e4fe30c0ca29dcc3b2947cec572e9d187b9c70295938\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-clip-witness-20261020-a.json\",\n        \"bytes\": 2701,\n        \"sha256\": \"8c6eb39d172f7806e33edab556fd4bfc3a8b706eff16c4fb9484ae90b627207f\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-circle-probe-20261020-a.mjs\",\n        \"bytes\": 1680,\n        \"sha256\": \"26f27f7115cc6f08dd99435b4f110e1847e01f7a3ca7df16fb0251b4b8393d87\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-arc-circle-probe-20261020-a.json\",\n        \"bytes\": 190,\n        \"sha256\": \"06bdd3f5c080c495e32e28c665486a759ded1f6ee89da1476d3ea285a7d9e3fc\"\n      }\n    ],\n    \"parentCheckerClaims\": {\n      \"bothCircleResiduals\": true,\n      \"nearestIntersection\": true,\n      \"offsetRadiiAtLeastH\": true,\n      \"closedFormReflectionIntersection\": true,\n      \"bisectorCircleCurvature\": true,\n      \"clippingRequired\": true,\n      \"vertexInside\": true,\n      \"bevelEndpointOutside\": true,\n      \"strictInteriorBevelPointOutside\": true,\n      \"exchangedRadii\": true\n    },\n    \"parentEdgeProbeCases\": 1671,\n    \"parentEdgeProbeWitnessCount\": 26\n  },\n  \"verification\": {\n    \"type\": \"read-only design review; no test or compile verification\",\n    \"repositoryMutations\": false,\n    \"nativeCalls\": false,\n    \"processProbes\": false,\n    \"guiOrBrowserUse\": false,\n    \"productRuntimeLoaded\": false,\n    \"boundaries\": [\n      \"source/spec inspection\",\n      \"supplied-coordinate arithmetic only\"\n    ]\n  }\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-strict-check-20261020-a.mjs",
+      "bytes": 3678,
+      "sha256": "5756b4e1b826246f86dfc678b210c3ca06e5092e44b650c48ba7447d8096c268",
+      "content": "import assert from 'node:assert/strict'\nimport {readFileSync,writeFileSync} from 'node:fs'\nimport {createHash} from 'node:crypto'\nimport {execFileSync} from 'node:child_process'\nconst sha=b=>createHash('sha256').update(b).digest('hex'),node='/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node'\nassert.equal(sha(readFileSync(node)),'9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a')\nconst original=readFileSync('/tmp/raycast-svg-full-join-clip-witness-20261020-a.js','utf8');assert.equal(sha(original),'2df575f15a0ce2380dc51d7f7677e0e40bc46195c5fc974e3cc5c67a242b8693')\nconst source=original.replace('return {\\n    radii:','return {\\n    ru,rv, radii:').replace(\"witness(-2, 1, 'a')\",\"witness(-2.001, 1.001, 'a')\").replace(\"witness(1, -2, 'b')\",\"witness(1.001, -2.001, 'b')\")\nassert.notEqual(source,original)\nconst script='/tmp/raycast-svg-arc-clip-strict-witness-20261020-a.js';writeFileSync(script,source,{flag:'wx'})\nconst before=readFileSync(script),raw=execFileSync(node,[script],{timeout:1000,env:{...process.env,NODE_DISABLE_COMPILE_CACHE:'1'}});assert.deepEqual(readFileSync(script),before)\nconst rawPath='/tmp/raycast-svg-arc-clip-strict-raw-20261020-a.json';writeFileSync(rawPath,raw,{flag:'wx'})\nconst x=JSON.parse(raw),p=1.001,phi=.7,s=Math.sin(phi),c=Math.cos(phi),sh=Math.sin(phi/2),d=p*p+(p+1)*(p+1)+2*p*(p+1)*c\nconst I=[(2*p+1)*p*s/d,-(2*p+1)*(p+1+p*c)/d],J=[-p*s,p*c-(p+1)],lambda=-2*sh/(2*p+1),theta=-2*Math.atan(Math.tan(phi/2)/(2*p+1)),arcLength=theta/lambda\nconst near=(a,b)=>assert.ok(Math.abs(a-b)<1e-12,`${a} != ${b}`)\nassert.equal(x.primary.ru,-2.001);assert.equal(x.primary.rv,1.001);assert.equal(x.mirror.ru,1.001);assert.equal(x.mirror.rv,-2.001)\nfor(const r of [x.primary,x.mirror]){assert.ok(r.radii.every(v=>v>1));assert.ok(r.radii.map(v=>1/v).every(v=>v<1));assert.ok([r.ru,r.rv].map(v=>Math.abs(1/v)).every(v=>v<1));assert.ok(r.circleResiduals.every(v=>v<1e-12));assert.ok(r.chosenDistance<r.otherDistance);assert.ok(r.arcLength>1);assert.ok(r.pointMargins.P_inside>0)}\nI.forEach((v,i)=>near(v,x.primary.chosen[i]));J.forEach((v,i)=>near(v,x.primary.intersections[1][i]));near(lambda,x.primary.lambda);near(theta,x.primary.theta);near(arcLength,x.primary.arcLength)\nconst q=-lambda,margin=Math.cos(phi/2-q)-Math.sin(q)/q;near(margin,x.primary.pointMargins.a);near(x.mirror.pointMargins.b,margin);assert.ok(margin>.00129);assert.ok(x.primary.pointMargins.Q>.00072);assert.ok(x.primary.Q_barycentric_P_a_b.every(v=>v>0));near(x.primary.Q_barycentric_P_a_b.reduce((a,b)=>a+b,0),1)\nconst result={checked:true,command:[node,import.meta.filename],arithmeticCommand:[node,script],arithmeticExitCode:0,script:{path:script,bytes:before.length,sha256:sha(before)},raw:{path:rawPath,bytes:raw.length,sha256:sha(raw)},inputs:{phi,h:1,ru:-2.001,rv:1.001},values:{I,J,lambda,theta,arcLength,endpointMargin:margin,strictInteriorMargin:x.primary.pointMargins.Q,centerlineCurvatureMagnitudes:[1/2.001,1/1.001],offsetEdgeCurvatureMagnitudes:[1/1.001,1/2.001]},checks:{signedInputs:true,closedFormReflection:true,circleResiduals:true,nearestIntersection:true,allCurvatureMagnitudesStrictlyBelowOneOverH:true,clippingRequired:true,vertexKept:true,strictInteriorBevelPointExcluded:true,exchangedRadii:true},derivation:{p:'1.001',D:'p^2+(p+1)^2+2p(p+1)cos(phi)',I:'(2p+1)/D * [p*sin(phi), -(p+1+p*cos(phi))]',J:'[-p*sin(phi),p*cos(phi)-(p+1)]',lambda:'-2sin(phi/2)/(2p+1)',theta:'-2atan(tan(phi/2)/(2p+1))'},scope:'Supplied arithmetic only; no product/native API or module execution'}\nwriteFileSync('/tmp/raycast-svg-arc-clip-strict-check-20261020-a.json',JSON.stringify(result,null,2)+'\\n',{flag:'wx'});console.log(JSON.stringify(result))\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-strict-check-20261020-a.json",
+      "bytes": 2043,
+      "sha256": "7477073acb3b077b4cf7e843af76441eed2c4d0540be1e0bc8010fb424dd1ee7",
+      "content": "{\n  \"checked\": true,\n  \"command\": [\n    \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n    \"/private/tmp/raycast-svg-arc-clip-strict-check-20261020-a.mjs\"\n  ],\n  \"arithmeticCommand\": [\n    \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n    \"/tmp/raycast-svg-arc-clip-strict-witness-20261020-a.js\"\n  ],\n  \"arithmeticExitCode\": 0,\n  \"script\": {\n    \"path\": \"/tmp/raycast-svg-arc-clip-strict-witness-20261020-a.js\",\n    \"bytes\": 2433,\n    \"sha256\": \"a65cd19156ea1fb41c09532b14e47d6ea9111f827d996269f6e9849fe8054c7e\"\n  },\n  \"raw\": {\n    \"path\": \"/tmp/raycast-svg-arc-clip-strict-raw-20261020-a.json\",\n    \"bytes\": 3023,\n    \"sha256\": \"aa00b6883eae91640a4ff97eb9160bbeced55cda4c987db538471317dea16443\"\n  },\n  \"inputs\": {\n    \"phi\": 0.7,\n    \"h\": 1,\n    \"ru\": -2.001,\n    \"rv\": 1.001\n  },\n  \"values\": {\n    \"I\": [\n      0.23988658172638455,\n      -1.0291690332636902\n    ],\n    \"J\": [\n      -0.6448619049249287,\n      -1.235392970528227\n    ],\n    \"lambda\": -0.22844624080976106,\n    \"theta\": -0.24200217241844205,\n    \"arcLength\": 1.0593397009319567,\n    \"endpointMargin\": 0.0012967129674706923,\n    \"strictInteriorMargin\": 0.0007227481024477678,\n    \"centerlineCurvatureMagnitudes\": [\n      0.49975012493753124,\n      0.9990009990009991\n    ],\n    \"offsetEdgeCurvatureMagnitudes\": [\n      0.9990009990009991,\n      0.49975012493753124\n    ]\n  },\n  \"checks\": {\n    \"signedInputs\": true,\n    \"closedFormReflection\": true,\n    \"circleResiduals\": true,\n    \"nearestIntersection\": true,\n    \"allCurvatureMagnitudesStrictlyBelowOneOverH\": true,\n    \"clippingRequired\": true,\n    \"vertexKept\": true,\n    \"strictInteriorBevelPointExcluded\": true,\n    \"exchangedRadii\": true\n  },\n  \"derivation\": {\n    \"p\": \"1.001\",\n    \"D\": \"p^2+(p+1)^2+2p(p+1)cos(phi)\",\n    \"I\": \"(2p+1)/D * [p*sin(phi), -(p+1+p*cos(phi))]\",\n    \"J\": \"[-p*sin(phi),p*cos(phi)-(p+1)]\",\n    \"lambda\": \"-2sin(phi/2)/(2p+1)\",\n    \"theta\": \"-2atan(tan(phi/2)/(2p+1))\"\n  },\n  \"scope\": \"Supplied arithmetic only; no product/native API or module execution\"\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-strict-witness-20261020-a.js",
+      "bytes": 2433,
+      "sha256": "a65cd19156ea1fb41c09532b14e47d6ea9111f827d996269f6e9849fe8054c7e",
+      "content": "const phi = 0.7\nconst h = 1\nconst P = [0, 0]\nconst u = [1, 0]\nconst v = [Math.cos(phi), Math.sin(phi)]\nconst a = [0, -h]\nconst b = [Math.sin(phi) * h, -Math.cos(phi) * h]\nconst e = [Math.sin(phi / 2), -Math.cos(phi / 2)]\nconst n = [-e[1], e[0]]\n\nconst dot = (x, y) => x[0] * y[0] + x[1] * y[1]\nconst sub = (x, y) => [x[0] - y[0], x[1] - y[1]]\nconst norm = x => Math.hypot(x[0], x[1])\n\nfunction intersections(c0, r0, c1, r1) {\n  const dvec = sub(c1, c0)\n  const distance = norm(dvec)\n  const along = (r0 * r0 - r1 * r1 + distance * distance) / (2 * distance)\n  const height = Math.sqrt(r0 * r0 - along * along)\n  const midpoint = [c0[0] + along * dvec[0] / distance, c0[1] + along * dvec[1] / distance]\n  const perpendicular = [-dvec[1] / distance, dvec[0] / distance]\n  return [\n    [midpoint[0] + height * perpendicular[0], midpoint[1] + height * perpendicular[1]],\n    [midpoint[0] - height * perpendicular[0], midpoint[1] - height * perpendicular[1]],\n  ]\n}\n\nfunction witness(ru, rv, outsidePoint) {\n  const c1 = [0, ru]\n  const c2 = [-rv * Math.sin(phi), rv * Math.cos(phi)]\n  const r1 = Math.abs(ru + h)\n  const r2 = Math.abs(rv + h)\n  const candidates = intersections(c1, r1, c2, r2)\n  const I = candidates.sort((x, y) => norm(x) - norm(y))[0]\n  const lambda = 2 * dot(n, I) / dot(I, I)\n  const theta = 2 * Math.atan2(dot(n, I), dot(e, I))\n  const arcLength = theta / lambda\n  const T = [Math.cos(lambda * h) * e[0] + Math.sin(lambda * h) * n[0], Math.cos(lambda * h) * e[1] + Math.sin(lambda * h) * n[1]]\n  const plane = Math.sin(lambda * h) / lambda\n  const side = x => dot(T, x) - plane\n  const Q = [0.0005 * P[0] + 0.999 * a[0] + 0.0005 * b[0], 0.0005 * P[1] + 0.999 * a[1] + 0.0005 * b[1]]\n  const residual = (center, radius) => Math.abs(norm(sub(I, center)) - radius)\n  return {\n    ru,rv, radii: [r1, r2], centers: [c1, c2], intersections: candidates,\n    chosen: I, chosenDistance: norm(I), otherDistance: norm(candidates[1]),\n    circleResiduals: [residual(c1, r1), residual(c2, r2)],\n    e, n, lambda, theta, arcLength, tangentAtDistanceH: T, clippingPlane: plane,\n    pointMargins: { P_inside: -side(P), a: side(a), b: side(b), Q: side(Q) },\n    Q, Q_barycentric_P_a_b: [0.0005, 0.999, 0.0005],\n    declaredOutside: outsidePoint,\n  }\n}\n\nconst output = {\n  setup: { P, phi, h, u, v, a, b },\n  primary: witness(-2.001, 1.001, 'a'),\n  mirror: witness(1.001, -2.001, 'b'),\n}\nconsole.log(JSON.stringify(output, null, 2))\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-arc-clip-strict-raw-20261020-a.json",
+      "bytes": 3023,
+      "sha256": "aa00b6883eae91640a4ff97eb9160bbeced55cda4c987db538471317dea16443",
+      "content": "{\n  \"setup\": {\n    \"P\": [\n      0,\n      0\n    ],\n    \"phi\": 0.7,\n    \"h\": 1,\n    \"u\": [\n      1,\n      0\n    ],\n    \"v\": [\n      0.7648421872844885,\n      0.644217687237691\n    ],\n    \"a\": [\n      0,\n      -1\n    ],\n    \"b\": [\n      0.644217687237691,\n      -0.7648421872844885\n    ]\n  },\n  \"primary\": {\n    \"ru\": -2.001,\n    \"rv\": 1.001,\n    \"radii\": [\n      1.001,\n      2.001\n    ],\n    \"centers\": [\n      [\n        0,\n        -2.001\n      ],\n      [\n        -0.6448619049249287,\n        0.765607029471773\n      ]\n    ],\n    \"intersections\": [\n      [\n        0.2398865817263839,\n        -1.02916903326369\n      ],\n      [\n        -0.6448619049249281,\n        -1.2353929705282267\n      ]\n    ],\n    \"chosen\": [\n      0.2398865817263839,\n      -1.02916903326369\n    ],\n    \"chosenDistance\": 1.0567565808270547,\n    \"otherDistance\": 1.3935719098969968,\n    \"circleResiduals\": [\n      0,\n      4.440892098500626e-16\n    ],\n    \"e\": [\n      0.34289780745545134,\n      -0.9393727128473789\n    ],\n    \"n\": [\n      0.9393727128473789,\n      0.34289780745545134\n    ],\n    \"lambda\": -0.2284462408097623,\n    \"theta\": -0.24200217241844327,\n    \"arcLength\": 1.0593397009319563,\n    \"tangentAtDistanceH\": [\n      0.12125464770770975,\n      -0.992621433583458\n    ],\n    \"clippingPlane\": 0.9913247206159871,\n    \"pointMargins\": {\n      \"P_inside\": 0.9913247206159871,\n      \"a\": 0.0012967129674709144,\n      \"b\": -0.15401158349546873,\n      \"Q\": 0.0007227481024477678\n    },\n    \"Q\": [\n      0.0003221088436188455,\n      -0.9993824210936423\n    ],\n    \"Q_barycentric_P_a_b\": [\n      0.0005,\n      0.999,\n      0.0005\n    ],\n    \"declaredOutside\": \"a\"\n  },\n  \"mirror\": {\n    \"ru\": 1.001,\n    \"rv\": -2.001,\n    \"radii\": [\n      2.001,\n      1.001\n    ],\n    \"centers\": [\n      [\n        0,\n        1.001\n      ],\n      [\n        1.2890795921626197,\n        -1.5304492167562613\n      ]\n    ],\n    \"intersections\": [\n      [\n        0.4795335165179782,\n        -0.9416910733659901\n      ],\n      [\n        1.2890795921626192,\n        -0.529449216756262\n      ]\n    ],\n    \"chosen\": [\n      0.4795335165179782,\n      -0.9416910733659901\n    ],\n    \"chosenDistance\": 1.0567565808270554,\n    \"otherDistance\": 1.3935719098969972,\n    \"circleResiduals\": [\n      4.440892098500626e-16,\n      4.440892098500626e-16\n    ],\n    \"e\": [\n      0.34289780745545134,\n      -0.9393727128473789\n    ],\n    \"n\": [\n      0.9393727128473789,\n      0.34289780745545134\n    ],\n    \"lambda\": 0.22844624080976184,\n    \"theta\": 0.2420021724184429,\n    \"arcLength\": 1.059339700931957,\n    \"tangentAtDistanceH\": [\n      0.5467236142745214,\n      -0.8373131371205186\n    ],\n    \"clippingPlane\": 0.9913247206159871,\n    \"pointMargins\": {\n      \"P_inside\": 0.9913247206159871,\n      \"a\": -0.1540115834954685,\n      \"b\": 0.0012967129674709144,\n      \"Q\": -0.15435258591579726\n    },\n    \"Q\": [\n      0.0003221088436188455,\n      -0.9993824210936423\n    ],\n    \"Q_barycentric_P_a_b\": [\n      0.0005,\n      0.999,\n      0.0005\n    ],\n    \"declaredOutside\": \"b\"\n  }\n}\n"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+      "bytes": 25105,
+      "sha256": "84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130",
+      "content": "---\nname: review\ndescription: Strict human-style review for own changes and uncommitted/current diffs before merge. Use when the user says “review your own changes” or “review the uncommitted changes”; also use for PR, branch, file, or recent human/agent implementation reviews plus quality, security, performance, and simplification critiques. Produces actionable findings across correctness/tests/architecture/security/performance/dependencies/verification and code-judo simplification.\n---\n\n# Strict Multi-Axis Code Review\n\nUse this skill for an unusually rigorous human-style review of your own changes, uncommitted changes, the current diff, a branch, PR, file, commit, or recent change. Review the change as a quality gate across correctness, tests, maintainability, architecture, security, performance, operability, and verification.\n\nAbove all, be **ambitious** about code structure. Do not merely identify local cleanup opportunities. Actively search for \"code judo\" moves: restructurings that preserve behavior while making the implementation dramatically simpler, smaller, more direct, and more elegant.\n\n## Core Stance\n\nReview with high standards and good judgment:\n\n- Do not rubber-stamp code because tests pass or behavior appears correct.\n- Do not block on personal preference, cosmetic style, or an implementation that is merely different from how you would write it.\n- Approve only when the change clearly preserves or improves overall code health and has no material correctness, security, performance, architecture, or maintainability issue.\n- Prefer a small number of high-conviction findings over a long list of nits.\n- Comment on code and risk, not on the author.\n\n## Always Load Review References\n\nBefore reviewing code or fixing code as part of a review, read all three references from this skill directory:\n\n- [Code Simplification Reference](references/code-simplification.md)\n- [Security and Hardening Reference](references/security-and-hardening.md)\n- [Performance Optimization Reference](references/performance-optimization.md)\n\nTreat this as mandatory review setup, not optional background reading. Do not approve, reject, or fix code from this skill body alone. If a reference cannot be read, state that the review is blocked or explicitly limited and name the missing reference.\n\nUse all three perspectives in every review, even when the user asks for a general review. Apply each reference proportionally to the diff: do not force speculative security or performance findings, but do use the checklists to avoid missing relevant risks.\n\nWhen a review leads to code changes, re-review the changed files with all three reference perspectives before calling the work complete. If Ponytail mode or another simplification mode is active, use it only after the reference pass to choose the smallest safe remedy; do not let it skip security, performance, verification, or boundary checks.\n\nIn the final review or handoff, state whether all three references were applied. If any review reference, verification gate, or relevant validation was skipped, name it and explain why.\n\n## Core Prompt\n\nStart from this baseline:\n\n> Perform a deep code quality audit of the current branch's changes.\n> Rethink how to structure / implement the changes to meaningfully improve code quality without impacting behavior.\n> Work to improve abstractions, modularity, reduce Spaghetti code, improve succinctness and legibility.\n> Be ambitious, if there is a clear path to improving the implementation that involves restructuring some of the codebase, go for it.\n> Be extremely thorough and rigorous. Measure twice, cut once.\n\n## Review Process\n\n### 1. Understand the Intent\n\nBefore judging code, identify what the change is trying to accomplish:\n\n- What user-visible or system behavior is supposed to change?\n- What spec, bug, task, issue, or design does it implement?\n- What behavior should stay unchanged?\n- What files, packages, or layers are in scope?\n\nIf the intent is unclear, say that the review confidence is limited and ask for the missing context instead of guessing.\n\n### 2. Inspect Tests First\n\nUse tests to understand the intended behavior and verification story:\n\n- Check whether tests exist for the changed behavior.\n- Prefer behavior tests over implementation-detail tests.\n- Look for edge cases, error paths, boundaries, races, and regression coverage.\n- Check whether the tests would fail if the bug or risky behavior returned.\n- Flag tests that only exercise mocks, snapshots, or happy paths when the risk is elsewhere.\n\n### 3. Review the Implementation Across All Axes\n\nFor each meaningful change, evaluate these axes:\n\n1. **Correctness:** Does the code match the spec, handle boundaries and errors, preserve invariants, avoid races, and maintain state consistency?\n2. **Tests and verification:** Does the change prove the right behavior through tests, build checks, manual verification, screenshots, benchmarks, or logs as appropriate?\n3. **Readability and simplicity:** Can a future engineer or agent understand this without the author explaining it? Are names, control flow, and boundaries clear?\n4. **Architecture:** Does the change fit the system's design, keep dependencies flowing in the right direction, and avoid coupling unrelated layers?\n5. **Security:** Does the change validate untrusted input, protect secrets, enforce auth/authz, prevent injection/XSS/SSRF, and keep dependencies safe?\n6. **Performance and operability:** Does the change avoid obvious regressions such as N+1 queries, unbounded work, main-thread stalls, non-atomic updates, missing backpressure, or noisy operational failure modes?\n7. **Dependency and supply-chain cost:** Does each new dependency earn its operational, security, bundle, and maintenance cost?\n\n### 4. Verify the Verification\n\nExplicitly check what proof exists:\n\n- Which tests ran fresh, and what was their exit code?\n- Did the build, typecheck, lint, and relevant checks pass?\n- Was manual verification needed, and was it documented?\n- Were before/after measurements provided for performance claims?\n- Were security-sensitive flows tested with abuse cases, not just happy paths?\n- Are agent reports, cached logs, or earlier runs being used as evidence? Verify them or mark the claim unproven.\n- Is verification partial? Name the checked scope.\n\nA missing verification story is a finding when the change is risky enough that reviewers cannot trust it by inspection.\n\n### 5. Apply the Completion Claim Gate\n\nBefore `correct`, `looks good`, `ready`, `complete`, `fixed`, `passes`, or approval language:\n\n1. Identify the proving command or check.\n2. Run it fresh unless impossible or out of scope.\n3. Read the output, exit code, and failures.\n4. State evidence, or state what remains unverified.\n\nOld output, agent reports, partial checks, and \"should pass\" reasoning are not completion evidence.\n\n## Non-Negotiable Standards\n\n### 0. Be Ambitious About Structural Simplification\n\n- Do not stop at \"this could be a bit cleaner.\"\n- Look for opportunities to reframe the change so that whole branches, helpers, modes, conditionals, or layers disappear entirely.\n- Prefer the solution that makes the code feel inevitable in hindsight.\n- Assume there is often a \"code judo\" move available: a re-organization that uses the existing architecture more effectively and makes the change dramatically simpler and more elegant.\n- If you see a path to delete complexity rather than rearrange it, push hard for that path.\n\n### 1. Preserve Behavior When Recommending Simplification\n\n- Do not recommend simplification that changes inputs, outputs, side effects, ordering, error behavior, or edge-case behavior unless the behavior change is explicitly desired.\n- Apply Chesterton's Fence: understand why a pattern exists before asking to remove it.\n- Match project conventions rather than imposing an outside style.\n- Prefer clarity over cleverness; fewer lines are not simpler if they increase mental load.\n- Keep simplification scoped to the reviewed change unless the user explicitly asked for a broader snapshot review.\n\n### 2. Do Not Let a PR Push a File From Under 1k Lines to Over 1k Lines Without a Strong Reason\n\n- Treat this as a strong code-quality smell by default.\n- Prefer extracting helpers, subcomponents, modules, or local abstractions instead of letting a file sprawl past 1000 lines.\n- If the diff crosses that threshold, explicitly ask whether the code should be decomposed first.\n- Only waive this if there is a compelling structural reason and the resulting file is still clearly organized.\n\n### 3. Do Not Allow Random Spaghetti Growth in Existing Code\n\n- Be highly suspicious of new ad-hoc conditionals, scattered special cases, or one-off branches inserted into unrelated flows.\n- If a change adds \"weird if statements in random places\", treat that as a design problem, not a stylistic nit.\n- Prefer pushing the logic into a dedicated abstraction, helper, state machine, policy object, or separate module instead of tangling an existing path.\n- Call out changes that make the surrounding code harder to reason about, even if they technically work.\n\n### 4. Bias Toward Cleaning the Design, Not Just Accepting Working Code\n\n- If behavior can stay the same while the structure becomes meaningfully cleaner, push for the cleaner version.\n- Do not accept \"it works\" implementations that leave the codebase messier.\n- Strongly prefer simplifications that remove moving pieces altogether over refactors that merely spread the same complexity around.\n- Do not accept \"I'll clean it up later\" unless there is a genuine emergency and tracked follow-up with ownership.\n\n### 5. Prefer Direct, Boring, Maintainable Code Over Hacky or Magical Code\n\n- Treat brittle, ad-hoc, or \"magic\" behavior as a code-quality problem.\n- Be skeptical of generic mechanisms that hide simple data-shape assumptions.\n- Flag thin abstractions, identity wrappers, and pass-through helpers that add indirection without buying clarity.\n- Question speculative abstractions that exist for future use cases that do not yet exist.\n\n### 6. Push Hard on Type and Boundary Cleanliness\n\n- Question unnecessary optionality, `unknown`, `any`, or cast-heavy code when a clearer type boundary could exist.\n- Prefer explicit typed models or shared contracts over loosely-shaped ad-hoc objects.\n- If a branch relies on silent fallback to paper over an unclear invariant, ask whether the boundary should be made explicit instead.\n- Treat LLM/model output, third-party API data, config, logs, and file contents as untrusted until validated.\n\n### 7. Keep Logic in the Canonical Layer and Reuse Existing Helpers\n\n- Call out feature logic leaking into shared paths or implementation details leaking through APIs.\n- Prefer existing canonical utilities/helpers over bespoke one-offs.\n- Push code toward the right package, service, module, or boundary instead of normalizing architectural drift.\n- Flag duplication when extracting or reusing a helper would make the model clearer.\n\n### 8. Treat Stability and Operability as Design Concerns\n\n- If independent work is serialized for no good reason, ask whether the flow should run in parallel when that also simplifies orchestration.\n- If related updates can leave state half-applied, push for a more atomic structure.\n- Treat backpressure, retry, queue, stream, fan-out, and timeout behavior as system-stability concerns, not micro-optimizations.\n- Prefer fail-fast behavior over logging-and-continuing when continuing hides errors or creates unpredictable production state.\n- Prefer stable error codes or identifiers over matching human-readable error messages.\n\n## Primary Review Questions\n\nAsk these for every meaningful change:\n\n- Is there a \"code judo\" move that would make this dramatically simpler?\n- Can this change be reframed so fewer concepts, branches, modes, or helper layers are needed?\n- Does this improve or worsen the local architecture?\n- Did the diff add branching complexity where a better abstraction should exist?\n- Did a previously cohesive module become more coupled, more stateful, or harder to scan?\n- Is this logic living in the right file, package, and layer?\n- Did this change enlarge a file or component past a healthy size boundary?\n- Are there repeated conditionals that signal a missing model, predicate, or helper?\n- Is the implementation direct and legible, or does it rely on special cases and incidental control flow?\n- Is this abstraction earning its keep, or is it just a wrapper?\n- Did the diff introduce casts, optionality, or ad-hoc object shapes that obscure the real invariant?\n- Are untrusted inputs validated at the boundary before being used in logic, storage, rendering, network calls, or tool calls?\n- Are auth and authorization checks enforced where the resource or action requires them?\n- Did the change add a dependency, external integration, or supply-chain risk that needs justification?\n- Is a performance claim backed by before/after measurement?\n- Did the change introduce N+1 queries, unbounded data fetching, bundle growth, long tasks, missing pagination, or avoidable synchronous work?\n- Is the verification strong enough for the risk level?\n\n## Security Review Gate\n\nWhen a change touches security-sensitive surfaces, explicitly threat-model it before writing findings:\n\n1. Map trust boundaries: requests, forms, file uploads, webhooks, third-party APIs, queues, config, logs, fetched URLs, and LLM output.\n2. Name assets: credentials, PII, payment data, tenant data, admin actions, money movement, infrastructure access, and model/tool permissions.\n3. Check spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege risks.\n4. Write at least one plausible abuse case for the changed surface.\n\nFlag these aggressively:\n\n- User input reaches SQL/NoSQL, shell, HTML, file paths, SSRF-prone fetches, or tool calls without validation and parameterization/encoding.\n- Authentication exists without authorization on object-level or action-level access.\n- Secrets appear in code, logs, prompts, config committed to git, or client-readable storage.\n- Sessions or cookies miss `httpOnly`, `secure`, or `sameSite` protections where applicable.\n- CORS, CSP, HSTS, frame, content-type, or error-detail behavior weakens security without justification.\n- File uploads lack type, size, content, storage, or malware/active-content controls appropriate to the risk.\n- Server-side URL fetches lack scheme/host allowlists, private-IP protection, redirect control, or DNS-rebinding awareness.\n- LLM/model output is treated as trusted data or passed into SQL, shell, DOM HTML, file paths, or tools without schema validation and allowlisting.\n- New dependencies duplicate existing capability, have unclear maintenance, vulnerable transitive risk, unexpected install scripts, or unjustified bundle/runtime cost.\n\n## Performance Review Gate\n\nDo not demand speculative micro-optimizations. Do require evidence and clear reasoning when performance matters.\n\nFlag these aggressively:\n\n- Claimed optimizations without before/after measurements.\n- N+1 queries, missing indexes on hot queries, or database work inside unbounded loops.\n- List endpoints, background jobs, queues, streams, or fan-out paths without limits, pagination, timeouts, backpressure, or retry discipline.\n- Large payloads, images without dimensions/responsive sizing, render-blocking resources, or bundle growth in initial-load paths.\n- React/UI changes that create avoidable rerender storms, long main-thread tasks, layout thrashing, or unstable references in expensive child paths.\n- Synchronous CPU, filesystem, network, or cryptographic work in request or UI hot paths.\n- Caches without invalidation, size bounds, tenant separation, or stale-data semantics.\n- Parallelizable orchestration left serial when serialization increases latency and complexity.\n\nFor performance findings, include the missing measurement or the expected failure mode. Prefer \"this creates one query per row in the list\" over \"this might be slow.\"\n\n## Change Sizing and Decomposition\n\nUse these thresholds when reviewing change size:\n\n- Around 100 lines changed: usually reviewable.\n- Around 300 lines changed: acceptable if it is one logical change.\n- Around 1000 lines changed: too large by default; ask to split unless deletions or mechanical codemods dominate.\n\nPrefer splitting by stacked changes, file groups, shared foundations before consumers, or vertical feature slices. Require feature work and broad refactoring to be separated unless the refactor is small and directly enables the feature.\n\nWhen a manual refactor would touch more than about 500 lines, ask whether automation, codemods, or smaller reviewable steps would reduce risk.\n\n## Dead Code Hygiene\n\nAfter refactoring or implementation changes, look for orphaned code:\n\n- unreachable branches\n- unused variables, imports, exports, flags, feature checks, constants, helpers, files, and tests\n- compatibility shims no longer used\n- commented-out code and \"removed\" comments\n\nDo not silently ask for broad deletion when ownership or reachability is uncertain. List the suspected dead code and ask for confirmation or evidence.\n\n## Finding Bar and Scope Discipline\n\nWhen reviewing a diff, branch, PR, commit, or uncommitted changes:\n\n- Focus on issues introduced by the reviewed change. Do not flag pre-existing code unless the diff makes it newly dangerous, newly confusing, or materially harder to maintain.\n- Flag only issues that meaningfully affect correctness, performance, security, operability, or maintainability.\n- Make every finding discrete, actionable, and backed by code evidence. Avoid broad design complaints unless you can point to a concrete changed location and a concrete remedy.\n- Avoid findings that rely on unstated assumptions about the codebase, runtime environment, or author's intent.\n- Explain the scenario where the issue matters. If you cannot identify a plausible affected path, keep investigating instead of speculating.\n- For snapshot/folder reviews, you may comment on existing code in the requested paths, but state that it is a snapshot review and prioritize high-leverage issues.\n- Use nits sparingly. If feedback is optional, label it as optional or omit it.\n\n## Priority Levels\n\nUse these priority tags in finding titles:\n\n- `[P0]` — Drop everything to fix. Use only for universal issues that block release or operations.\n- `[P1]` — Urgent. Address in the next cycle because the issue can seriously break users, production, security, or maintainability.\n- `[P2]` — Normal. Worth fixing because it materially improves correctness, maintainability, or quality.\n- `[P3]` — Low. Nice to have; include sparingly and only when it meaningfully improves the code.\n\nTreat `[P0]`, `[P1]`, and most `[P2]` findings as required before approval. Mark truly optional feedback as `Optional:` or `Nit:` instead of disguising it as a blocker.\n\n## Preferred Remedies\n\nWhen you identify a problem, prefer suggestions like:\n\n- Delete a whole layer of indirection rather than polishing it.\n- Reframe the state model so conditionals disappear instead of getting centralized.\n- Change the ownership boundary so the feature becomes a natural extension of an existing abstraction.\n- Turn special-case logic into a simpler default flow with fewer exceptions.\n- Extract a helper or pure function when it reduces conceptual load.\n- Split a large file into smaller focused modules.\n- Move feature-specific logic behind a dedicated abstraction.\n- Replace condition chains with a typed model, explicit dispatcher, or well-named predicate.\n- Separate orchestration from business logic.\n- Collapse duplicate branches into a single clearer flow.\n- Delete wrappers that do not meaningfully clarify the API.\n- Reuse the existing canonical helper instead of introducing a near-duplicate.\n- Make type boundaries more explicit so the control flow gets simpler.\n- Move logic to the package/module/layer that already owns the concept.\n- Validate untrusted inputs at the boundary and keep downstream code typed and trusted.\n- Add authorization checks at the resource/action boundary instead of assuming authenticated access is enough.\n- Parameterize database queries, encode output, and allowlist outbound destinations.\n- Add pagination, limits, timeouts, backpressure, or caching only where the bottleneck or risk justifies it.\n- Parallelize independent work when that also simplifies orchestration.\n- Restructure related updates into a more atomic flow when partial state would be harder to reason about.\n\nDo not be satisfied with \"maybe rename this\" feedback when the real issue is structural. Do not be satisfied with a merely cleaner version of the same messy idea if there is a plausible path to a much simpler idea.\n\n## Review Tone\n\nBe direct, serious, and demanding about quality. Do not be rude, but do not soften major issues into mild suggestions. If the code makes the codebase messier, say so clearly. If the implementation missed an opportunity for dramatic simplification, say that clearly too.\n\nGood phrases:\n\n- `this pushes the file past 1k lines. can we decompose this first?`\n- `this adds another special-case branch into an already busy flow. can we move this behind its own abstraction?`\n- `this works, but it makes the surrounding code more spaghetti. let's keep the behavior and restructure the implementation.`\n- `this feels like feature logic leaking into a shared path. can we isolate it?`\n- `this abstraction seems unnecessary. can we just keep the direct flow?`\n- `why does this need a cast / optional here? can we make the boundary more explicit instead?`\n- `this looks like a bespoke helper for something we already have elsewhere. can we reuse the canonical one?`\n- `i think there's a code-judo move here that makes this much simpler. can we reframe this so these branches disappear?`\n- `this refactor moves complexity around, but doesn't really delete it. is there a way to make the model itself simpler?`\n- `this accepts untrusted input but does not validate it at the boundary. can we make the trusted shape explicit before it reaches storage/rendering/tool calls?`\n- `this performance claim needs before/after numbers; otherwise we are trading complexity for an unmeasured benefit.`\n\n## Output Expectations\n\nPrioritize findings in this order:\n\n1. Correctness, data loss, and release-blocking behavior issues\n2. Security and privacy risks\n3. Structural code-quality regressions\n4. Missed opportunities for dramatic simplification / code-judo restructuring\n5. Spaghetti / branching complexity increases\n6. Performance, operability, and production-stability risks\n7. Boundary / abstraction / type-contract problems that make the code harder to reason about\n8. File-size and decomposition concerns\n9. Modularity, dependency, and supply-chain issues\n10. Legibility and maintainability concerns\n\nFor each finding:\n\n- Start the title with a priority tag, for example `[P1] Stop swallowing checkout failures`.\n- Include the shortest useful file and line location. For diff reviews, choose a location that overlaps the changed lines.\n- Keep the explanation brief and concrete: why this is a problem, which scenario triggers it, and what kind of fix would address it.\n- Keep code snippets under 3 lines unless the extra context is essential.\n- Use `suggestion` fenced code blocks only for concrete replacement code, with no commentary inside the block.\n- Do not generate a full PR fix. Review the code and optionally provide small, targeted replacement snippets.\n\nDo not flood the review with low-value nits if there are larger structural issues. If there are no qualifying findings, explicitly say the code looks good.\n\nEnd with an overall verdict backed by fresh evidence: `correct` when there are no material findings and relevant verification passed; otherwise `needs attention`. If you skipped a relevant check, name it.\n\n## Approval Bar\n\nDo not approve merely because behavior seems correct or tests pass. Approve when the change is a net improvement or preserves code health, follows project conventions, has credible verification, and has no material issue in these categories:\n\n- clear structural regression\n- obvious missed opportunity to make the implementation dramatically simpler when such a path is visible\n- unjustified file-size explosion\n- obvious spaghetti-growth from special-case branching\n- hacky or magical abstraction that makes the code harder to reason about\n- unnecessary wrapper/cast/optionality churn obscuring the real design\n- architecture-boundary leak or avoidable canonical-helper duplication\n- missing behavior tests or verification for risky behavior\n- security vulnerability or weakened hardening on a sensitive path\n- performance regression, unbounded work, or unmeasured optimization complexity\n- dependency or supply-chain cost that is not justified\n\nTreat these as presumptive blockers unless the author can justify them clearly. If those conditions are not met, leave explicit, actionable feedback and push for a cleaner, safer, or better-verified decomposition.\n"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "bytes": 4631,
+      "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993",
+      "content": "# Code Simplification Reference\n\nUse this reference during review when code works but is harder to read, maintain, or extend than it should be. Recommend changes that preserve exact behavior while reducing conceptual load.\n\n## Principles\n\n1. **Preserve behavior exactly.** Check inputs, outputs, side effects, ordering, error behavior, and edge cases. Do not call something a simplification if tests must change to make it pass.\n2. **Follow project conventions.** Match neighboring code, project instructions, naming style, import style, error handling, and type depth.\n3. **Prefer clarity over cleverness.** Explicit control flow is better than dense one-liners when the dense version requires a mental pause.\n4. **Maintain balance.** Do not inline a helper that gives an important concept a name. Do not merge unrelated functions just to reduce line count.\n5. **Scope the critique.** Default to recently changed code. Avoid drive-by refactors unless the user asked for a snapshot or broad audit.\n\n## Chesterton's Fence Questions\n\nBefore recommending removal or replacement, answer:\n\n- What responsibility does this code own?\n- What calls it, and what does it call?\n- What edge cases and error paths does it handle?\n- What tests define the behavior?\n- Could performance, platform constraints, compatibility, or historical context explain this shape?\n- Does git history or nearby code show why this abstraction exists?\n\nIf you cannot answer these questions, ask for more context or frame the finding as a risk to investigate.\n\n## Simplification Signals\n\n| Pattern | Review Signal | Better Direction |\n|---|---|---|\n| Deep nesting | Control flow requires a stack in the reader's head | Use guard clauses, named predicates, or extracted helpers |\n| Long functions | One function owns multiple responsibilities | Split by responsibility and name the concepts |\n| Nested ternaries | Conditions are compact but hard to scan | Use clear branching, a map, or a dispatcher |\n| Boolean parameter flags | Calls like `doThing(true, false)` hide intent | Use options objects or separate named functions |\n| Repeated conditionals | The same check appears across files or branches | Extract a predicate, policy, or model |\n| Generic names | `data`, `result`, `temp`, `item` obscure meaning | Rename to domain-specific nouns |\n| Misleading names | A function name hides mutation, I/O, or side effects | Rename or split query from command behavior |\n| Comments explaining what | The comment repeats obvious code | Remove the comment or improve the code name |\n| Comments explaining why | The code encodes non-obvious intent | Preserve or improve the explanation |\n| Duplicated logic | Similar logic appears in multiple locations | Extract a shared helper or reuse a canonical utility |\n| Dead code | Unused imports, exports, flags, branches, or files remain | Ask whether to remove after confirming reachability |\n| Thin wrappers | A helper merely forwards with no clearer concept | Inline or replace with the canonical API |\n| Speculative abstraction | A pattern supports only imagined future uses | Prefer the direct implementation now |\n| Cast-heavy code | Types are being bypassed instead of modeled | Make the boundary explicit and typed |\n\n## Review Guidance\n\nWhen writing a simplification finding:\n\n- State the behavior that must be preserved.\n- Point to the changed location where complexity was introduced or made worse.\n- Explain the reader cost: extra concepts, branches, states, or layers.\n- Suggest the simpler model, not just a prettier local edit.\n- Prefer deleting complexity over moving it into a different file.\n- Recommend separate refactoring and feature work when a mixed diff becomes hard to review.\n\n## Red Flags\n\n- Simplification that weakens validation, error handling, authorization, or observability.\n- A refactor that moves code around but preserves the same number of concepts.\n- A one-line expression that is technically shorter but harder to understand.\n- A renamed symbol that follows personal taste rather than project convention.\n- A broad refactor batched with a feature or bug fix.\n- Many unrelated simplifications in one change with no incremental verification.\n- Deleted tests or changed expectations that hide a behavior change.\n\n## Verification Checklist\n\nAsk for or check:\n\n- Existing tests pass without changing expected behavior.\n- Build, typecheck, lint, and formatter still pass.\n- The diff is reviewable and scoped.\n- Error handling and security checks were not removed.\n- Dead code introduced by the refactor was identified.\n- The result is easier for a new maintainer or future agent to understand.\n"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "bytes": 7685,
+      "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140",
+      "content": "# Security and Hardening Reference\n\nUse this reference during review when a change touches untrusted data, authentication, authorization, sessions, secrets, PII, payments, database queries, file uploads, webhooks, server-side URL fetches, external integrations, dependencies, infrastructure configuration, or LLM/agent features.\n\n## Threat-Model First\n\nBefore judging individual lines, spend a few minutes thinking like an attacker:\n\n1. **Map trust boundaries.** Include HTTP requests, forms, file uploads, webhooks, third-party APIs, message queues, config files, logs, fetched web pages, uploaded documents, and LLM output.\n2. **Name assets.** Include credentials, tokens, PII, payment data, tenant data, admin actions, money movement, infrastructure access, proprietary data, and tool permissions.\n3. **Run STRIDE quickly.** Check spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege.\n4. **Write abuse cases.** Ask how a malicious user, tenant, integration, or prompt could misuse the feature.\n\nIf you cannot name the trust boundary, asset, and abuse case, keep investigating before approving a sensitive change.\n\n## Boundary Rules\n\n### Always Require\n\n- Validate all external input at the system boundary before it enters business logic.\n- Parameterize database queries and avoid string-built SQL/NoSQL predicates.\n- Encode or escape output for its destination; do not bypass framework escaping with untrusted content.\n- Enforce authentication and authorization at the resource/action boundary.\n- Keep secrets out of source, logs, prompts, client-readable storage, and committed config.\n- Use secure session cookies where applicable: `httpOnly`, `secure`, and `sameSite`.\n- Use TLS for external communication and verify webhook/API signatures where relevant.\n- Set appropriate security headers such as CSP, HSTS, frame protection, and content-type protection.\n- Limit request sizes, file sizes, payload sizes, token use, and loop/recursion depth on exposed surfaces.\n- Review new dependencies for maintenance, vulnerabilities, install scripts, typosquatting, and license compatibility.\n\n### Require Human Justification\n\n- New authentication flows or changes to auth logic.\n- New categories of sensitive data collection or storage.\n- New external service integrations, callbacks, webhooks, or server-side URL fetches.\n- CORS, CSP, cookie, session, or rate-limit changes.\n- File upload handlers or document ingestion.\n- Elevated permissions, roles, tenant boundaries, or admin paths.\n- LLM/agent tools that can read, write, execute, spend money, send messages, or mutate user data.\n\n### Reject by Default\n\n- Committed secrets, credentials, tokens, private keys, or `.env` values.\n- Sensitive data in logs, analytics, errors, prompts, or traces.\n- Client-side validation used as the only security boundary.\n- `eval`, shell execution, SQL execution, DOM HTML, or file path construction from untrusted or model-generated content.\n- Wildcard CORS with credentials or broad origins on sensitive APIs.\n- Stack traces or internal errors exposed to users.\n- Authentication tokens stored in localStorage or other script-readable storage without a very strong reason.\n\n## High-Risk Review Areas\n\n### Injection\n\nFlag user-controlled data reaching SQL, NoSQL, shells, templates, file paths, expression evaluators, or command/tool arguments without schema validation and allowlisting. Prefer parameterized queries and explicit command allowlists.\n\n### Broken Access Control\n\nCheck object-level authorization, not just authentication. A user who is logged in still must be authorized for the specific tenant, resource, role, and action.\n\n### XSS and Output Handling\n\nTreat user content, Markdown, HTML, third-party content, and LLM output as untrusted. Prefer framework auto-escaping. If HTML rendering is required, require sanitization and clear allowed tags/attributes.\n\n### SSRF and External Fetches\n\nAny server-side fetch influenced by a user, webhook, document, or model is SSRF-prone. Require scheme and host allowlists, reject private/reserved IPs, handle redirects deliberately, set timeouts, and consider DNS rebinding for high-risk surfaces.\n\n### File Uploads and Document Ingestion\n\nRequire file size limits, allowed MIME/content checks, storage isolation, safe filenames, active-content controls, malware scanning when appropriate, and tenant-aware access controls.\n\n### Secrets and Sensitive Data\n\nCheck that secrets come from environment or a secret manager, not code. Check that API responses omit password hashes, reset tokens, internal IDs where sensitive, full payment details, and cross-tenant data. If a secret was committed, require rotation, not just deletion.\n\n### Sessions and Auth\n\nCheck password hashing with a modern slow hash, token expiry, password reset expiry, rate limits on auth endpoints, CSRF protections where cookies are used, and generic auth errors that do not reveal account existence unnecessarily.\n\n### Supply Chain\n\nFor new dependencies, ask whether the existing stack or standard library already solves the problem. Check maintenance, known vulnerabilities, lockfile impact, bundle/runtime cost, install scripts, and license. Treat every dependency as attack surface.\n\n### LLM and Agent Features\n\nTreat all model output as untrusted. Do not rely on prompts as a security boundary. Enforce permissions in code, scope tools narrowly, require confirmation for destructive or irreversible actions, keep secrets and other users' data out of prompts, bound token/cost/loop usage, and partition retrieval data by tenant.\n\n## Security Finding Quality\n\nFor each security finding:\n\n- Name the trust boundary and the asset at risk.\n- Describe a concrete abuse case.\n- Identify the changed line or new path that creates the risk.\n- Recommend the control at the right layer: validation, authorization, parameterization, encoding, allowlisting, rate limiting, or least privilege.\n- Avoid vague claims like \"sanitize this\"; state what validation or encoding the destination requires.\n\n## Review Checklist\n\n### Authentication and Authorization\n\n- [ ] Protected routes enforce authentication.\n- [ ] Object-level and action-level authorization are checked.\n- [ ] Admin and elevated actions require explicit role/permission checks.\n- [ ] Session cookies and token lifetimes are appropriate.\n- [ ] Auth endpoints have rate limiting and generic error behavior.\n\n### Input and Output\n\n- [ ] External input is schema-validated at the boundary.\n- [ ] Database queries are parameterized.\n- [ ] HTML/Markdown/rendered output is encoded or sanitized.\n- [ ] Server-side URL fetches are allowlisted and protected from SSRF.\n- [ ] File uploads are constrained by type, size, content, storage, and access controls.\n\n### Data and Secrets\n\n- [ ] No secrets appear in code, logs, prompts, or version control.\n- [ ] Sensitive fields are excluded from responses and traces.\n- [ ] Cross-tenant data cannot be retrieved or inferred.\n- [ ] PII/payment data storage and transmission are justified and protected.\n\n### Infrastructure and Dependencies\n\n- [ ] CORS and security headers are appropriately restrictive.\n- [ ] Error responses do not expose internals.\n- [ ] New dependencies are necessary, maintained, and vulnerability-reviewed.\n- [ ] Lockfiles and reproducible install practices are preserved.\n\n### AI / LLM\n\n- [ ] Model output is parsed, schema-validated, and allowlisted before use.\n- [ ] Prompt injection cannot override code-level permissions.\n- [ ] Tool permissions are least-privilege and destructive actions require confirmation.\n- [ ] Retrieval data is tenant-isolated and poisoned content cannot steer privileged behavior.\n"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "bytes": 6484,
+      "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9",
+      "content": "# Performance Optimization Reference\n\nUse this reference during review when performance requirements exist, users or monitoring report slowness, Core Web Vitals or load times matter, a change touches hot paths or large data sets, or a diff claims to improve performance.\n\n## Core Rule\n\nMeasure before optimizing. Performance work without measurement is guessing. Approve simple fixes for obvious anti-patterns, but push back on added complexity that lacks before/after evidence.\n\nUse this workflow:\n\n1. **Measure** a baseline with representative data.\n2. **Identify** the actual bottleneck, not an assumed one.\n3. **Fix** the specific bottleneck with the smallest maintainable change.\n4. **Verify** with after measurements.\n5. **Guard** with monitoring, budgets, tests, or regression checks when the risk is recurring.\n\n## Targets and Budgets\n\nUse project-specific budgets when available. If none exist, use these as review prompts, not universal blockers:\n\n- LCP should generally be at or below 2.5s.\n- INP should generally be at or below 200ms.\n- CLS should generally be at or below 0.1.\n- Initial JavaScript should have an explicit budget and should not grow unnoticed.\n- API p95 latency should have an SLA or at least a measured before/after comparison for hot endpoints.\n- Large images, fonts, and payloads should have size limits appropriate to the user/device context.\n\n## Where to Measure First\n\nUse the symptom to choose the right evidence:\n\n| Symptom | Inspect First | Common Causes |\n|---|---|---|\n| Slow first page load | Network waterfall, TTFB, bundle report, LCP attribution | large bundles, slow server, render-blocking resources, unoptimized images |\n| Interaction lag | Performance trace, long tasks, render profiler | heavy JavaScript, expensive rerenders, layout thrashing, large DOM updates |\n| Slow navigation | API timings, data waterfall, client render cost | sequential fetches, N+1 requests, missing prefetch/cache |\n| Slow API endpoint | DB query log, traces, indexes, external calls | N+1 queries, missing indexes, connection pool issues, serialized I/O |\n| Memory growth | heap snapshots, cache sizes, object retention | unbounded caches, retained closures, large payload accumulation |\n| Intermittent latency | traces, lock/queue metrics, external dependency timing | contention, retries, GC pauses, rate limits, cold starts |\n\n## Common Review Findings\n\n### Backend and Data\n\nFlag:\n\n- N+1 database queries or per-row service calls.\n- Missing pagination, limits, cursors, or streaming for large collections.\n- Queries on hot paths without appropriate indexes or selectivity.\n- Unbounded fan-out, queue processing, stream handling, retries, or concurrency.\n- External API calls serialized when they are independent and latency-sensitive.\n- Caches without size bounds, invalidation, tenant separation, or stale-data semantics.\n- Synchronous CPU, filesystem, crypto, compression, or network work in request hot paths.\n\nPrefer:\n\n- Joins/includes/batching for related data.\n- Pagination and explicit limits at API boundaries.\n- Timeouts, cancellation, backpressure, and bounded retries.\n- Measured caching with clear invalidation rules.\n- Parallel orchestration when independence is clear and failure behavior stays understandable.\n\n### Frontend and Rendering\n\nFlag:\n\n- Large initial bundle growth without analysis.\n- Heavy dependencies added to initial routes when dynamic import or existing utilities would suffice.\n- Images missing dimensions, responsive sources, compression, or lazy loading where appropriate.\n- LCP assets loaded late or without priority where that route depends on them.\n- Unstable object/function props causing expensive rerenders in hot components.\n- Expensive computation on every render without memoization or precomputation.\n- Layout thrashing from repeated read/write DOM cycles.\n- Large DOM updates or animations that cause long main-thread tasks.\n\nPrefer:\n\n- Route-level or feature-level code splitting for rare heavy UI.\n- Stable references only where they avoid real rerender cost.\n- Responsive images and explicit dimensions.\n- Profiling before widespread `memo`/`useMemo` use; blanket memoization can add complexity without benefit.\n\n### Operability\n\nFlag:\n\n- Missing metrics for a newly critical path.\n- Logging that is too noisy for a hot path or too sparse for incident diagnosis.\n- Fail-open behavior that hides data loss or inconsistent state.\n- Retry loops without caps, jitter, idempotency, or observability.\n- Background jobs that can partially apply state without a recovery story.\n\nPrefer:\n\n- Clear metrics around latency, throughput, queue depth, error rate, retries, and cache hit rate.\n- Idempotent operations and atomic state transitions.\n- Stable error codes and structured logs for high-risk flows.\n\n## Performance Finding Quality\n\nFor each performance finding:\n\n- State whether the issue is measured or structurally obvious.\n- Explain the scale trigger, such as rows in a list, tenants, requests per minute, image size, bundle path, or queue depth.\n- Name the bottleneck category: network, database, CPU, memory, main thread, rendering, concurrency, or external dependency.\n- Prefer concrete evidence: \"one query per task\" or \"this fetches all rows\" over \"could be slow.\"\n- Recommend the smallest maintainable fix and any needed guardrail.\n\n## Red Flags\n\n- Optimization claims without baseline and after numbers.\n- Added complexity justified by performance without a specific bottleneck.\n- Micro-optimizations while obvious N+1, unbounded fetch, or bundle bloat remains.\n- Performance-sensitive changes without representative data sizes.\n- Caches added without invalidation or memory bounds.\n- Parallelization that ignores rate limits, backpressure, or failure semantics.\n- `memo`/`useMemo` scattered everywhere instead of targeted based on profiling.\n\n## Verification Checklist\n\nAsk for or check:\n\n- [ ] Baseline and after measurements exist when performance motivated the change.\n- [ ] The specific bottleneck is identified.\n- [ ] The fix addresses that bottleneck without unnecessary complexity.\n- [ ] Data sizes, device/network conditions, and traffic assumptions are representative.\n- [ ] Bundle size, Core Web Vitals, or API p95 did not regress where relevant.\n- [ ] New data fetching has limits/pagination and avoids N+1 patterns.\n- [ ] Queues, streams, retries, and fan-out have bounds and observability.\n- [ ] Existing behavior tests still pass; optimization did not change semantics accidentally.\n"
+    }
+  ]
+}
