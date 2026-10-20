@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 6e31f68b4ea5db44bd440b9b40ac98ac5c49c170 adds pure synthetic SVG font canonicalization and coordinate preparation. Parent 17/712 data cases, including 656 synthetic and 56 Host cases, plus 6 JavaScript tests within17; typecheck0. Independent4/288; zero findings. All649 pins match. Production font adapter and native/text/GUI/installed/full acceptance remain open.",
+  "checkpoint": "Source 81deb1f08eed3da6b317984ff5f6606ee0a56662 adds a bounded lazy native SVG font provider and draw integration. Three compile-only runs compiled arm64/x86_64, loaded:false; no behavioral test or font API/file/glyph/draw execution. Three P2 findings were fixed before save; all650 pins verified; actual native/runtime/full acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -259,7 +259,7 @@
     },
     {
       "path": "scripts/user-raycast-menu-build.mjs",
-      "sha256": "d8c9de4fd5841fd9a4e74dac2a12da0befd7eb0f4e58e693ee8ffdf8777e7e03"
+      "sha256": "2635f89cd57f955f35e59642009eede8beb419612d985a9976aaa0a567c894d6"
     },
     {
       "path": "tests/user-raycast-desktop-menu.test.ts",
@@ -2475,7 +2475,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "8a8ba8e46e3cc041d158c42bf7864b911312bdefd55d69c095f252dfa7e7647f"
+      "sha256": "ac817ce1e0500f789e64a0b06ce4900c65d8fdea4117e114032cd03299d3cd98"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
@@ -2612,6 +2612,10 @@
     {
       "path": "tests/user-raycast-svg-font-canonical-native.test.ts",
       "sha256": "08fffeb63a832341baf9e67b79393113e98bc84f1673a7ba6838522e88ed7e56"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-font-native.h",
+      "sha256": "732aaff9a98f8e8d96caf3f2469b2ac9db70db7495df7540f97c15a5fcb4ce3c"
     }
   ],
   "verification": {
@@ -10236,6 +10240,39 @@
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 649
+    },
+    "nativeMenuSVGFontNative": {
+      "sourceCommit": "81deb1f08eed3da6b317984ff5f6606ee0a56662",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-native.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-native.json",
+      "proofSha256": "03f39092faaee004e826a48123a2e67a20296c50720e7ef8b0804907cb71a5bc",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.13.3"
+      ],
+      "compileRuns": 3,
+      "compiledArchitectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "compiledBytes": 914896,
+      "currentConfirmedFindings": 0,
+      "fixedFindings": 3,
+      "severity": "P2",
+      "nativeIntegrationInSource": true,
+      "behavioralTestsRun": false,
+      "actualFontQueriesExecuted": false,
+      "actualFontFilesRead": false,
+      "actualFontShapingExecuted": false,
+      "actualFontDrawingExecuted": false,
+      "nativeModuleLoaded": false,
+      "parentProductBuildOrStageExecuted": false,
+      "coordinatedPeerRootBuild": {
+        "status": "separate peer-owned work; not included in this proof",
+        "acceptanceImpact": "does not verify native font behavior"
+      },
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 650
     }
   },
   "requirements": [
