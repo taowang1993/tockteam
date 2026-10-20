@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 55374ce1a9241e6eaa43995223cc9dcf1cbe1d51 maps admitted SVG text x/y lists to caller-addressable codepoints with original node/list ownership. Compiled nil RED to GREEN2; final4 fixtures189 data checks and noEmit0; independent all-three-reference review0 findings.662 checked pins/37 IDs; native and full acceptance remain open.",
+  "checkpoint": "Source 3f9f32cf0432dd333d8617f28a742ff2528228ec extends explicit SVG point caps to one all-coincident canonical Path subpath. Behavioral RED2, corrected fixture observation, GREEN315 then365; final6 fixtures538 data/noEmit0; independent3 fixtures422/current0/all3; universal951008 bytes never loaded.662 pins/37 IDs and incomplete flags preserved; native/full acceptance open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2459,7 +2459,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-paint.h",
-      "sha256": "6c16ca393284c87d48df35d4f05f7019b94a39ad7790acade01c81a164d74c0a"
+      "sha256": "7f7ddb51cba85a5f0e2f8d20a09ac53cec7af467058899113d9be3b969279eb2"
     },
     {
       "path": "tests/user-raycast-svg-primitives-native.test.ts",
@@ -2471,15 +2471,15 @@
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "b825450b2a35d604f0879d7a847f7058c54dd20842c644ee4b4b35ad4f13706e"
+      "sha256": "5888fc23e8b9b069f14fb0b938046e73abe089459d6d5536d507e547dead0294"
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "501655c280eb7f3465beddecd593d0f61f3abcb37ad65319b58cf1b07c6a66b9"
+      "sha256": "461392971dbfa977fb53e4e5541ddf268e1f9556a0dd590ed8f40251dabd10e8"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
-      "sha256": "682c5e4515bf2a7413b310eab4ce1ab6bed3480e91ecbe10b5c3165646b061df"
+      "sha256": "2e849ad1125c883db88c63bea4265a5aaaa6955d2281cde452a78df9481be8e5"
     },
     {
       "path": "src/user-raycast-menu-svg-bounds.h",
@@ -2499,7 +2499,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-work.h",
-      "sha256": "9508476222ec112b786cdf763dcb15b98d589c126172e0172a0c118d32afd631"
+      "sha256": "c7c794380516d602160861177b4a0a69b4c623cd597d0adabc91679302c575ec"
     },
     {
       "path": "tests/user-raycast-svg-work-native.test.ts",
@@ -2643,11 +2643,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-space.h",
-      "sha256": "342f71214494ba4b7f60ad16d9738dc42652d3cb0c9db2378263fe7c96e4ca3e"
+      "sha256": "7a35a8304897bffc8b3cd667604ec9222ef7a0c0a0a48bb58adfb0b03e245012"
     },
     {
       "path": "tests/fixtures/user-raycast-svg-stroke-vectors.ts",
-      "sha256": "e49628f78c44d8909646761de604c8d3bfb0443568053ff193cfb5feca6c0a7c"
+      "sha256": "e8e1ba0095c2d520516c312876d1b6a8dbcd38b3cba0dc456e216c6b9ff3e442"
     },
     {
       "path": "src/user-raycast-menu-svg-text-content.h",
@@ -10514,6 +10514,36 @@
       "independentTests": 4,
       "independentDataCases": 189,
       "countsOverlap": true,
+      "nativeModuleLoaded": false,
+      "actualDrawingExecuted": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 662
+    },
+    "nativeMenuSVGPointPath": {
+      "sourceCommit": "3f9f32cf0432dd333d8617f28a742ff2528228ec",
+      "report": ".beads/reports/2026-10-20-raycast-svg-point-path.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-point-path.json",
+      "proofSha256": "aafb338dbc12979f7fe22947b9ae2d5bb90f7ac282780a29f60dab66c16bf170",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.14"
+      ],
+      "currentConfirmedFindings": 0,
+      "parentTests": 6,
+      "parentDataCases": 538,
+      "independentTests": 3,
+      "independentDataCases": 422,
+      "countsOverlap": true,
+      "universal": {
+        "compiled": true,
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "bytes": 951008,
+        "sha256": "6c68191440e9827ad7df887543d9722050f0991f5708edab5e180e4cb15e2ac8",
+        "loaded": false
+      },
       "nativeModuleLoaded": false,
       "actualDrawingExecuted": false,
       "installedChanged": false,
