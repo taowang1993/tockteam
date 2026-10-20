@@ -13,6 +13,7 @@ export function isWebUiPath(value) {
   const file = value.replaceAll('\\', '/')
   return (
     file === 'src/client.ts' ||
+    /^src\/launcher[^/]*\.(?:tsx?|html)$/u.test(file) ||
     file === 'cordis.patch.yml' ||
     file.startsWith('web/') ||
     /^plugins\/.+\/src\/.+\.(?:css|tsx)$/u.test(file) ||
@@ -31,7 +32,7 @@ function findProjectRoot(start) {
 }
 
 function cleanToken(value) {
-  return value.replace(/^[`'"({\[@]+/u, '').replace(/[>`'"),:;!?\]}]+$/u, '')
+  return value.replace(/^[`'"({\[@]+/u, '').replace(/[>`'"),.:;!?\]}]+$/u, '')
 }
 
 function extractPaths(text) {

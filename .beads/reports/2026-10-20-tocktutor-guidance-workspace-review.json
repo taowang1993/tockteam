@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Guidance Loader and Workspace Regression Review",
+  "reviewer": "/root",
+  "sourceRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+  "beadsIssue": "tockteam-sri5.40",
+  "files": [
+    {
+      "path": ".codex/hooks/rules.mjs",
+      "purpose": "Codex browser design guidance path recognition and isolated session-state delivery",
+      "sha256": "ddd7dd8172328e220a2e7a6441f352ef29b078215e17dc281a1d28814dbf912c",
+      "lineCount": 222,
+      "reviewedRanges": [
+        [
+          1,
+          222
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": ".codex/hooks/rules.test.mjs",
+      "purpose": "Public hook CLI regressions with disposable rule/state trees",
+      "sha256": "b6ab8b35bfa3ab9075ba81eb78c71138a7aff4daee4952b049ecd50b65c284b8",
+      "lineCount": 205,
+      "reviewedRanges": [
+        [
+          1,
+          205
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": ".pi/extensions/rules.ts",
+      "purpose": "Pi counterpart for prompt/tool rule delivery and lifecycle cleanup",
+      "sha256": "ad198306a3f870c08017f4e0bbe110293781bb9eb848c69ebf065a0f259852fd",
+      "lineCount": 168,
+      "reviewedRanges": [
+        [
+          1,
+          168
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": ".pi/rules/web.md",
+      "purpose": "Local shared browser design, composition and guarded Electron verification contracts",
+      "sha256": "46c6fe576edddc017bcb92d851782fd5ec25cd05d45c48df1edb9f0d5d2b6d1d",
+      "lineCount": 331,
+      "reviewedRanges": [
+        [
+          1,
+          331
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": "tests/pi-web-rules.test.ts",
+      "purpose": "Pi public hook delivery and compaction regressions",
+      "sha256": "001c7a346683a71923d3fd439c73e1fbe52856140574fa52af084ebd7b543c29",
+      "lineCount": 68,
+      "reviewedRanges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": "tests/workspace-paths.test.ts",
+      "purpose": "Host workspace exact path and local bare-remote Git regressions",
+      "sha256": "123307933a0d38dc42115d5fbd08d739a659410ac28b69c7497183f05b60aeb4",
+      "lineCount": 112,
+      "reviewedRanges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": "tests/workspace-tools.test.ts",
+      "purpose": "Session-bound Git/filesystem mapping regressions",
+      "sha256": "d37d5984dfc0ae91ee14a45523579c72e8c126e3224b600030ead0486e259e18",
+      "lineCount": 163,
+      "reviewedRanges": [
+        [
+          1,
+          163
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": "tests/request-trust.test.ts",
+      "purpose": "Origin/authority request trust regressions",
+      "sha256": "a73bc8ad3f197e607835a6086d02582035a808dc715e7768c88d8bc1f3efc99a",
+      "lineCount": 29,
+      "reviewedRanges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": "tests/chrome-layer.test.ts",
+      "purpose": "Shared DOM layer ownership and cleanup regressions",
+      "sha256": "8e806e365e56b1311eaa630a37d0aec695725e1dd2f72b7801e7a75fbad3a89d",
+      "lineCount": 81,
+      "reviewedRanges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": "tests/plugin-collection.test.ts",
+      "purpose": "Desktop/TockTutor owning bundle/client metadata regressions",
+      "sha256": "6fc780dc2b30851daaecfe76c0c4487eb094308b6d8753fecd580d1135839da6",
+      "lineCount": 65,
+      "reviewedRanges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": "tests/button-hints-error-tooltip.test.ts",
+      "purpose": "Error-image tooltip exception and lifecycle restoration regression",
+      "sha256": "80133cc169d065c7f9370795c18e5d7179cc5bae4f54ed71f7e0d7ab87e3729d",
+      "lineCount": 57,
+      "reviewedRanges": [
+        [
+          1,
+          57
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    }
+  ],
+  "confirmedFindingCount": 2,
+  "findings": [
+    {
+      "id": "RUL-01",
+      "number": 1,
+      "severity": "P3",
+      "title": "Codex guidance loader omitted shared Launcher browser UI paths",
+      "impact": "A prompt or discovered edit naming root Launcher UI did not receive the documented shared browser rules, although the Pi counterpart and design document include those paths.",
+      "affectedPaths": [
+        ".codex/hooks/rules.mjs",
+        ".codex/hooks/rules.test.mjs"
+      ],
+      "status": "fixed in source; public CLI before/after regressions independently verified",
+      "fix": "Reuse the existing root Launcher filename pattern from the Pi classifier without including unrelated main/runtime paths."
+    },
+    {
+      "id": "RUL-02",
+      "number": 2,
+      "severity": "P3",
+      "title": "A sentence-ending period prevented TockTutor UI filename recognition",
+      "impact": "A normal prompt ending in the TockTutor route filename plus a period retained that punctuation as part of the path, so prompt-time browser guidance was omitted.",
+      "affectedPaths": [
+        ".codex/hooks/rules.mjs",
+        ".codex/hooks/rules.test.mjs"
+      ],
+      "status": "fixed in source; public CLI before/after regressions independently verified",
+      "fix": "Strip sentence-ending periods along with existing closing punctuation, matching the Pi token cleanup."
+    }
+  ],
+  "verification": {
+    "originalCurrent": {
+      "command": ".stage/node-runtime/bin/node .beads/reports/2026-10-20-tocktutor-rule-loader-reproduce.mjs",
+      "report": ".beads/reports/2026-10-20-tocktutor-rule-loader-parent-reproduction.json",
+      "before": "4/6 pass, both new regressions fail",
+      "after": "6/6 pass",
+      "pids": [
+        94765,
+        94776
+      ],
+      "cleanupVerified": true
+    },
+    "combined": {
+      "command": ".stage/node-runtime/bin/node --test .codex/hooks/rules.test.mjs tests/pi-web-rules.test.ts",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "workspaceBoundary": {
+      "report": ".beads/reports/2026-10-20-tocktutor-workspace-boundary-parent-tests.json",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "rootPid": 91487,
+      "cleanupVerified": true
+    }
+  },
+  "setupCorrections": [
+    "The initial Launcher regression included a trailing period, exposing the second parser defect. Split plain Launcher membership and period-suffixed TockTutor regressions; the pinned original/current run then demonstrates two independent behavioral failures."
+  ],
+  "verificationContract": "The fully read browser guidance requires guarded extended-display Electron for final rendered verification. Existing headless component diagnostic captures remain explicitly partial evidence. No further standalone browser or native run was started after reading that stricter document; extended_display tools are unavailable.",
+  "gaps": [
+    "Actual Codex host hook installation/enabling was not inspected; only the repository public hook process is proven.",
+    "Missing extended_display/actual Desktop and full distribution gates remain open on the parent goal.",
+    "No credential or real profile mutation; tests use temporary rules/state and local temporary bare Git remotes."
+  ]
+}

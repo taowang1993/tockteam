@@ -1,0 +1,40 @@
+{
+  "createdAt": "2026-10-20T01:49:44.004Z",
+  "reviewer": "/root",
+  "baseRevision": "7654da64",
+  "sourcePath": ".codex/hooks/rules.mjs",
+  "testPath": ".codex/hooks/rules.test.mjs",
+  "command": ".stage/node-runtime/bin/node .beads/reports/2026-10-20-tocktutor-rule-loader-reproduce.mjs",
+  "testSha256": "b6ab8b35bfa3ab9075ba81eb78c71138a7aff4daee4952b049ecd50b65c284b8",
+  "results": [
+    {
+      "name": "before",
+      "pid": 94765,
+      "exitCode": 1,
+      "stdout": "✔ recognizes TockTeam browser UI owners without matching runtime code (0.343458ms)\n✔ UserPromptSubmit injects the Web rule for a matching path (24.81275ms)\n✖ Launcher UI prompts load the shared Web guidance without matching runtime paths (24.207917ms)\n✖ a sentence ending after a TockTutor UI filename still loads Web guidance (24.427875ms)\n✔ PreToolUse denies the first UI edit, injects on retry, then allows it (69.170292ms)\n✔ plugin client CSS loads Web rules while unrelated runtime work does not (45.853417ms)\nℹ tests 6\nℹ suites 0\nℹ pass 4\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 221.474083\n\n✖ failing tests:\n\ntest at ../../../../private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-rule-loader-reproduction-Lk6gqn/rules.test.mjs:94:1\n✖ Launcher UI prompts load the shared Web guidance without matching runtime paths (24.207917ms)\n  AssertionError [ERR_ASSERTION]: src/launcher.ts\n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-rule-loader-reproduction-Lk6gqn/rules.test.mjs:108:14)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '',\n    expected: /Use TockTeam Web rules/u,\n    operator: 'match',\n    diff: 'simple'\n  }\n\ntest at ../../../../private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-rule-loader-reproduction-Lk6gqn/rules.test.mjs:119:1\n✖ a sentence ending after a TockTutor UI filename still loads Web guidance (24.427875ms)\n  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Use TockTeam Web rules/u. Input:\n  \n  ''\n  \n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-rule-loader-reproduction-Lk6gqn/rules.test.mjs:129:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '',\n    expected: /Use TockTeam Web rules/u,\n    operator: 'match',\n    diff: 'simple'\n  }\n",
+      "stderr": "",
+      "sourceSha256": "7ff1f69f3b3d48a608b9bcb903157c7173df9e285e12922e12c165fbf1233473",
+      "cleanup": {
+        "groupRemaining": ""
+      }
+    },
+    {
+      "name": "after",
+      "pid": 94776,
+      "exitCode": 0,
+      "stdout": "✔ recognizes TockTeam browser UI owners without matching runtime code (0.359666ms)\n✔ UserPromptSubmit injects the Web rule for a matching path (24.713792ms)\n✔ Launcher UI prompts load the shared Web guidance without matching runtime paths (92.935292ms)\n✔ a sentence ending after a TockTutor UI filename still loads Web guidance (23.631625ms)\n✔ PreToolUse denies the first UI edit, injects on retry, then allows it (70.057625ms)\n✔ plugin client CSS loads Web rules while unrelated runtime work does not (45.750042ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 289.356292\n",
+      "stderr": "",
+      "sourceSha256": "ddd7dd8172328e220a2e7a6441f352ef29b078215e17dc281a1d28814dbf912c",
+      "cleanup": {
+        "groupRemaining": ""
+      }
+    }
+  ],
+  "cleanup": {
+    "temporaryCopiesRemoved": true,
+    "noLiveHookStateWritten": true
+  },
+  "limitations": [
+    "Verifies the repository hook public process and classifier; does not prove a particular Codex host installed or enabled the hook configuration."
+  ]
+}

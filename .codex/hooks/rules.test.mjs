@@ -91,6 +91,48 @@ function requireStateFile(directory) {
   return files[0]
 }
 
+test('Launcher UI prompts load the shared Web guidance without matching runtime paths', () => {
+  const root = createProject()
+  const state = mkdtempSync(path.join(tmpdir(), 'tockteam-rules-state-'))
+  try {
+    for (const file of [
+      'src/launcher.ts', 'src/launcher-settings-navigation.tsx',
+      'src/launcher.html', 'src/launcher-new-menu.tsx',
+    ]) {
+      const output = runHook({
+        session_id: file,
+        hook_event_name: 'UserPromptSubmit',
+        cwd: root,
+        prompt: `Update @${file}`,
+      }, root, state)
+      assert.match(output?.hookSpecificOutput.additionalContext ?? '', /Use TockTeam Web rules/u, file)
+    }
+    for (const file of ['src/main.ts', 'src/runtime.ts', 'src/launcher/nested.tsx', 'src/launcher.tsx.bak']) {
+      assert.equal(isWebUiPath(file), false, file)
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+    rmSync(state, { recursive: true, force: true })
+  }
+})
+
+test('a sentence ending after a TockTutor UI filename still loads Web guidance', () => {
+  const root = createProject()
+  const state = mkdtempSync(path.join(tmpdir(), 'tockteam-rules-state-'))
+  try {
+    const output = runHook({
+      session_id: 'tocktutor-sentence',
+      hook_event_name: 'UserPromptSubmit',
+      cwd: root,
+      prompt: 'Update plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx.',
+    }, root, state)
+    assert.match(output?.hookSpecificOutput.additionalContext ?? '', /Use TockTeam Web rules/u)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+    rmSync(state, { recursive: true, force: true })
+  }
+})
+
 test('PreToolUse denies the first UI edit, injects on retry, then allows it', () => {
   const root = createProject()
   const state = mkdtempSync(path.join(tmpdir(), 'tockteam-rules-state-'))

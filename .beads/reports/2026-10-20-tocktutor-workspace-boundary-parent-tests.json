@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-10-20T01:42:27.924Z",
+  "reviewer": "/root",
+  "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/workspace-paths.test.ts tests/workspace-tools.test.ts tests/request-trust.test.ts tests/chrome-layer.test.ts tests/plugin-collection.test.ts tests/button-hints-error-tooltip.test.ts",
+  "rootPid": 91487,
+  "pgid": 91487,
+  "result": {
+    "code": 0,
+    "signal": null
+  },
+  "log": "/tmp/tocktutor-workspace-boundary-parent-tests-20261020.log",
+  "cleanup": {
+    "verified": true,
+    "remaining": ""
+  },
+  "limitations": [
+    "Git pushes address only disposable local bare repository fixtures, not external remotes.",
+    "DOM behavior is controlled JSDOM or fake elements; no browser, Electron, real user Profile or generated output mutation."
+  ]
+}
