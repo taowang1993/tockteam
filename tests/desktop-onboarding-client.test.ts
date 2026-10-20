@@ -46,6 +46,43 @@ test('a note pop-out keeps setup in the main window without requesting its autho
   }
 })
 
+test('a folder result arriving after setup disposal cannot start a session', async () => {
+  const dom = new JSDOM('<!doctype html><body></body>')
+  const originalDocument = globalThis.document
+  Object.assign(globalThis, { document: dom.window.document })
+  dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true }
+  dom.window.HTMLDialogElement.prototype.close = function () { this.open = false }
+  let choose!: (paths: string[]) => void
+  const chosen = new Promise<string[]>(resolve => { choose = resolve })
+  const opened: string[] = []
+  let dispose: (() => void) | undefined
+  try {
+    dispose = installDesktopOnboarding({
+      bridge: {
+        onboarding: { status: async () => false, complete: async () => { assert.fail('disposed setup cannot complete') } },
+        chooseWorkspace: async () => await chosen,
+      },
+      credentials: {
+        describe: async () => ({ ok: true as const, value: { OPENROUTER_API_KEY: { configured: true, writable: true } } }),
+        set: async () => { assert.fail('folder selection cannot change credentials') },
+      },
+      openPaths: async paths => { opened.push(...paths) },
+    })
+    await tick()
+    button(dom.window.document, 'Choose Folder').click()
+    dispose()
+    assert.equal(dom.window.document.querySelector('dialog'), null)
+    choose(['/tmp/late-onboarding-workspace'])
+    await tick()
+    assert.deepEqual(opened, [], 'a retired setup must ignore the native chooser result')
+  } finally {
+    choose([])
+    dispose?.()
+    dom.window.close()
+    Object.assign(globalThis, { document: originalDocument })
+  }
+})
+
 test('Desktop shows workspace then recognizes a saved model key without revealing or replacing it', async () => {
   const dom = new JSDOM('<!doctype html><body></body>')
   const originalDocument = globalThis.document

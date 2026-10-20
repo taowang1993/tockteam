@@ -123,6 +123,7 @@ export function installDesktopOnboarding({ bridge, credentials, openPaths }: Set
         setBusy(true)
         try {
           const paths = await bridge.chooseWorkspace()
+          if (disposed) return
           if (paths.length > 0) {
             await openPaths(paths)
             if (disposed) return

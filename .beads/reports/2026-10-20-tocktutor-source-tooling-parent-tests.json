@@ -1,0 +1,17 @@
+{
+  "command": [
+    ".stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/dsh-source.test.ts",
+    "tests/electron-runtime.test.ts"
+  ],
+  "rootPid": 81919,
+  "processGroup": 81919,
+  "log": "/tmp/tocktutor-source-tooling-parent-tests-20261020.log",
+  "exitCode": 0,
+  "cleanupVerified": true,
+  "limitations": [
+    "Only private fake installer and tar fixtures; no real Electron install or app launch."
+  ]
+}

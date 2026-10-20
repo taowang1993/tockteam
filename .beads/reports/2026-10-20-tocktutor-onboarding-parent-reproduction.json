@@ -1,0 +1,31 @@
+{
+  "createdAt": "2026-10-20T01:29:40.607Z",
+  "reviewer": "/root",
+  "rootPid": 82787,
+  "baseRevision": "0d1dfa96",
+  "sourcePath": "src/desktop-onboarding.ts",
+  "beforeSha256": "2433839d25a04837e810e8c29a4f0da96072b3c883f7b7af99a0bc58189e2915",
+  "currentSha256": "99b6858da4a5692fb6e69e1c153367e56fbfe4ce5c96d37d0e8f5a9179aa9218",
+  "before": {
+    "opened": [
+      "/tmp/control-only-late-workspace"
+    ],
+    "completed": [],
+    "dialogRemoved": true
+  },
+  "after": {
+    "opened": [],
+    "completed": [],
+    "dialogRemoved": true
+  },
+  "method": "Public setup API with real JSDOM buttons and a deferred controlled chooser; dispose the contribution before returning the selected folder.",
+  "limitations": [
+    "No native picker, filesystem workspace, credential write or Electron use. Real-browser proof is separate."
+  ],
+  "cleanup": {
+    "privateModuleRootRemoved": true,
+    "bothSetupsDisposed": true,
+    "bothDomWindowsClosed": true,
+    "originalGlobalDocumentRestored": true
+  }
+}
