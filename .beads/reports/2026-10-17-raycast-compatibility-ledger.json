@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 81deb1f08eed3da6b317984ff5f6606ee0a56662 adds a bounded lazy native SVG font provider and draw integration. Three compile-only runs compiled arm64/x86_64, loaded:false; no behavioral test or font API/file/glyph/draw execution. Three P2 findings were fixed before save; all650 pins verified; actual native/runtime/full acceptance remains open.",
+  "checkpoint": "Source 90199e972b2a5e207dd6072553710adfb4b0719f adds supplied-byte SFNT/TTC preflight before CoreText descriptor creation. Nil-stub RED53/58 then GREEN58; parent focused5/356data, noEmit0; independent5/356data and finalsource review0; parent+independent universal compile-only915344bytes, neverloaded. All652pins checked; full37/native/runtime/installed acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2615,7 +2615,15 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font-native.h",
-      "sha256": "732aaff9a98f8e8d96caf3f2469b2ac9db70db7495df7540f97c15a5fcb4ce3c"
+      "sha256": "79c1ce10d16b880848d5e12c10bcd5839fa24b5ae016ed031a9864345c62aa6e"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-font-container.h",
+      "sha256": "b2aee02cc288c788e8271ceb097766ff6f8ac712a76ac9d8183d732514269ae5"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-container-native.test.ts",
+      "sha256": "301c93d627c17aceec183f3e83327a742ee4040cdca196355daeb6448cf4d95a"
     }
   ],
   "verification": {
@@ -10273,6 +10281,35 @@
       "installedChanged": false,
       "fullAcceptance": false,
       "ledgerPins": 650
+    },
+    "nativeMenuSVGFontContainer": {
+      "sourceCommit": "90199e972b2a5e207dd6072553710adfb4b0719f",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-container.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-container.json",
+      "proofSha256": "00daf6b06aeea8ea24675e16cc1eca93199e76c154cd136309038e33c36580a4",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.13.4"
+      ],
+      "parentTests": 5,
+      "parentDataChecks": 356,
+      "independentTests": 5,
+      "independentDataChecks": 356,
+      "countsOverlap": true,
+      "redFailedVectors": 53,
+      "greenVectors": 58,
+      "currentConfirmedFindings": 0,
+      "compiledArchitectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "compiledBytes": 915344,
+      "nativeIntegrationInSource": true,
+      "actualFontQueriesExecuted": false,
+      "actualFontFilesRead": false,
+      "nativeModuleLoaded": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 652
     }
   },
   "requirements": [
