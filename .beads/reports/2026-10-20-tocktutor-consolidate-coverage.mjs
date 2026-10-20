@@ -281,6 +281,17 @@ ledger.finalVerification = {
   unresolvedGates: ['Guarded extended-display Electron/Desktop behavior and screenshots', 'Installed/packaged application smoke under approved display isolation', 'Actual credential IPC and native picker/pop-out/print/export/microphone flows', 'Human visual acceptance'],
   permissionPending: { finding: 'DOC-01', path: 'AGENTS.md', applied: false },
 }
+const supersededPath = '.beads/reports/2026-10-20-tocktutor-superseded-attempt-evidence.json'
+if (existsSync(supersededPath)) {
+  const report = JSON.parse(readFileSync(supersededPath, 'utf8'))
+  for (const record of report.records) {
+    assert.equal(hash(readFileSync(record.path)), record.sha256)
+    assert.equal(record.readingCredit, false)
+    assert.equal(record.freshGraphicalAcceptance, false)
+  }
+  for (const evidence of report.supersedingEvidence) assert.equal(hash(readFileSync(evidence.path)), evidence.sha256)
+  ledger.supersededAttemptEvidence = { report: supersededPath, sha256: hash(readFileSync(supersededPath)), ...report.summary, readingCredit: false, freshGraphicalAcceptance: false, limitations: report.limitations }
+}
 const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard', 'scripts'], { encoding: 'utf8' }).trim().split('\n').filter(path => /(?:tocktutor-(?:web-viewer|import-review|assistant-approval)-proof\.mjs)$/u.test(path))
 for (const path of untracked) {
   if (files.has(path)) continue
