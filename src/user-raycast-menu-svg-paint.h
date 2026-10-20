@@ -10,7 +10,7 @@ struct Stroke {
   double width, phase, miter; unsigned cap, join; std::vector<double> dashes;
   bool nonScaling=false;
   UserRaycastMenuSVGStrokeSpace::Space space{};
-  std::optional<UserRaycastMenuSVGGeometry::Box> capDot{};
+  std::vector<std::array<double,2>> capDots{};
   bool pointStroke=false;
 };
 inline std::optional<Solid> solid(id value, NSString *currentColor, double opacity) {

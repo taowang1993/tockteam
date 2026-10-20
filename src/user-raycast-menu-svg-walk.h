@@ -27,6 +27,12 @@ inline bool shapeBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive
   using UserRaycastMenuSVGGeometry::bounded;
   double reach = !stroke ? 0 : metrics.width*.5*std::max(2.0, metrics.miter);
   if (!bounded(reach)) return false;
+  if (stroke && metrics.pointStroke) {
+    if (!shapeBounds(primitive,matrix,false,metrics)) return false;
+    for (const auto& center:metrics.capDots)
+      if (!point(metrics.space.output,center[0],center[1],reach)) return false;
+    return true;
+  }
   const auto& v = primitive.values;
   auto check = [&](double x, double y) {
     if (!stroke || !metrics.nonScaling) return point(matrix,x,y,reach);
@@ -220,21 +226,34 @@ template<class Sink> struct Walker {
         if (!space) return false;
         metrics->space=*space;
         if (stroke && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && metrics->width && metrics->cap) {
-          if (primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Path && !budget.shape(primitive->path.count)) return false;
-          auto location=UserRaycastMenuSVGWork::pointSubpath(*primitive);
-          if (location) {
+          bool isPath=primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Path;
+          if (isPath && !budget.shape(primitive->path.count)) return false;
+          auto locations=isPath ? UserRaycastMenuSVGWork::pointSubpaths(*primitive) : std::optional<std::vector<std::array<double,2>>>{};
+          const auto& v=primitive->values;
+          bool pointLine=primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Line && v[0]==v[2] && v[1]==v[3];
+          if (locations && locations->empty()) {
+            // Move-only geometry has no stroke to dash or outline.
+            metrics->pointStroke=true; metrics->phase=0;
+          } else if (locations || pointLine) {
             if (!metrics->dashes.empty() && !budget.shape(2*metrics->dashes.size()+1)) return false;
             auto coverage=UserRaycastMenuSVGWork::pointCoverage(*metrics); if (!coverage) return false;
             metrics->pointStroke=true; metrics->phase=coverage->phase;
             if (coverage->painted) {
-              metrics->capDot=UserRaycastMenuSVGStrokeSpace::capDot(*space,(*location)[0],(*location)[1],metrics->width);
-              if (!metrics->capDot) return false;
+              size_t count=pointLine ? 1 : locations->size();
+              if (!budget.shape((metrics->cap==1 ? 6 : 10)*count)) return false;
+              if (pointLine) metrics->capDots.push_back({v[0],v[1]});
+              else metrics->capDots=std::move(*locations);
+              for (auto& center:metrics->capDots) {
+                auto mapped=UserRaycastMenuSVGStrokeSpace::capPoint(*space,center[0],center[1],metrics->width);
+                if (!mapped) return false;
+                center=*mapped;
+              }
             }
           }
         }
       }
       if (!fill||!stroke||!metrics || budget.nodes>8192-resources.work
-        || !shapeBounds(*primitive,matrix,stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && (!metrics->pointStroke || metrics->capDot),*metrics)
+        || !shapeBounds(*primitive,matrix,stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && (!metrics->pointStroke || !metrics->capDots.empty()),*metrics)
         || !paintBounds(*fill,matrix) || !paintBounds(*stroke,matrix)
         || (metrics->nonScaling && !paintBounds(*stroke,metrics->space.path))) return false;
       if (!metrics->pointStroke) { auto phase=UserRaycastMenuSVGWork::dashPhase(*metrics); if (!phase) return false; metrics->phase=*phase; }
@@ -246,9 +265,7 @@ template<class Sink> struct Walker {
       if (!budget.shape(commands)) return false;
       // The fixed-width path is copied into host coordinates before dashing
       // or outlining. Reserve its input commands before entering the sink.
-      if (metrics->capDot) {
-        if (!budget.shape(metrics->cap==1 ? 6 : 10)) return false;
-      } else if (!metrics->pointStroke && metrics->nonScaling && metrics->width && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && !budget.shape(commands)) return false;
+      if (!metrics->pointStroke && metrics->nonScaling && metrics->width && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && !budget.shape(commands)) return false;
     }
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;

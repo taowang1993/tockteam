@@ -3,29 +3,34 @@
 #include "user-raycast-menu-svg-paint.h"
 
 namespace UserRaycastMenuSVGWork {
-// Already validated canonical commands: one Move plus coincident Line/Cubic
-// segments, optionally one final Close. Move-only paths have no stroke. Keep
-// multi-subpath and mixed/nonconstant paths with the ordinary admission path.
-// The caller reserves path.count before this bounded classification scan.
-inline std::optional<std::array<double,2>> pointSubpath(const UserRaycastMenuSVGPrimitives::Primitive& primitive) {
+// Already validated canonical commands. Every drawable subpath must stay at
+// its own Move point; Move-only pieces have no cap. A Close ends its subpath,
+// and a following drawing command begins another at the same point. Any
+// nonconstant segment leaves the whole path on the ordinary admission path.
+// Reserve path.count before this scan and its bounded candidate buffer growth.
+inline std::optional<std::vector<std::array<double,2>>> pointSubpaths(const UserRaycastMenuSVGPrimitives::Primitive& primitive) {
   using UserRaycastMenuSVGPrimitives::Kind;
-  const auto& v=primitive.values;
-  if (primitive.kind==Kind::Line) {
-    if (v[0]!=v[2] || v[1]!=v[3]) return {};
-    return std::array<double,2>{v[0],v[1]};
-  }
-  if (primitive.kind!=Kind::Path || primitive.path.count<2) return {};
-  NSArray *start=primitive.path[0];
-  if (start.count!=3 || [start[0] unsignedIntegerValue]!=0) return {};
-  double x=[start[1] doubleValue],y=[start[2] doubleValue];
-  for (NSUInteger index=1;index<primitive.path.count;++index) {
-    NSArray *command=primitive.path[index]; NSUInteger kind=[command[0] unsignedIntegerValue];
-    if (kind==3 && command.count==1 && index+1==primitive.path.count) continue;
+  if (primitive.kind!=Kind::Path || !primitive.path.count) return {};
+  std::vector<std::array<double,2>> points;
+  double x=0,y=0; bool started=false,drawable=false;
+  for (NSArray *command in primitive.path) {
+    NSUInteger kind=[command[0] unsignedIntegerValue];
+    if (kind==0 && command.count==3) {
+      if (drawable) points.push_back({x,y});
+      x=[command[1] doubleValue]; y=[command[2] doubleValue];
+      started=true; drawable=false; continue;
+    }
+    if (!started) return {};
+    if (kind==3 && command.count==1) {
+      points.push_back({x,y}); drawable=false; continue;
+    }
     if (!((kind==1 && command.count==3) || (kind==2 && command.count==7))) return {};
     for (NSUInteger coordinate=1;coordinate<command.count;coordinate+=2)
       if ([command[coordinate] doubleValue]!=x || [command[coordinate+1] doubleValue]!=y) return {};
+    drawable=true;
   }
-  return std::array<double,2>{x,y};
+  if (drawable) points.push_back({x,y});
+  return points;
 }
 inline std::optional<double> dashCycle(const UserRaycastMenuSVGPaint::Stroke& stroke) {
   double cycle=0;

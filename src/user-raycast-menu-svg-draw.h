@@ -215,17 +215,17 @@ struct Sink {
       State filled(context); CGContextConcatCTM(context,transform(matrix));
       if (!fillPath(shape.value,fill,evenodd)) return false;
     }
-    if (stroke.kind==Kind::None || !metrics.width || (metrics.pointStroke && !metrics.capDot)) return true;
-    if (metrics.capDot) {
-      // Use the existing primitive/fill path for this explicit cap instead of
-      // relying on Quartz to stroke a path with no length. The walker already
-      // admitted its host-space bounds and reserved the extra outline work.
-      const auto& b=*metrics.capDot;
-      UserRaycastMenuSVGPrimitives::Primitive dot;
-      dot.kind=metrics.cap==1 ? UserRaycastMenuSVGPrimitives::Kind::Ellipse : UserRaycastMenuSVGPrimitives::Kind::Rectangle;
-      dot.values=metrics.cap==1 ? std::array<double,6>{b.x+b.width/2,b.y+b.height/2,b.width/2,b.height/2,0,0}
-        : std::array<double,6>{b.x,b.y,b.width,b.height,0,0};
-      Owned<CGMutablePathRef> outline(path(dot)); if (!outline.value) return false;
+    if (stroke.kind==Kind::None || !metrics.width || (metrics.pointStroke && metrics.capDots.empty())) return true;
+    if (metrics.pointStroke) {
+      // All caps use one consistently wound outline and one fill, so overlap
+      // does not apply stroke opacity more than once. The walker reserved all
+      // outline work and admitted every center before entering this sink.
+      Owned<CGMutablePathRef> outline(CGPathCreateMutable()); if (!outline.value) return false;
+      for (const auto& center:metrics.capDots) {
+        CGRect box=CGRectMake(center[0]-metrics.width/2,center[1]-metrics.width/2,metrics.width,metrics.width);
+        if (metrics.cap==1) CGPathAddEllipseInRect(outline.value,nullptr,box);
+        else CGPathAddRect(outline.value,nullptr,box);
+      }
       State state(context); CGContextConcatCTM(context,transform(metrics.space.output));
       return fillPath(outline.value,stroke,false,metrics.nonScaling ? &metrics.space.path : nullptr);
     }

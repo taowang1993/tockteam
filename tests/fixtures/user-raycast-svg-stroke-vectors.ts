@@ -142,9 +142,8 @@ const capIndex = (actual: Observation, expected: number, index = 0): void => {
 const capDot = (actual: Observation, expected: number[] | null, index = 0): void => {
   const paint = actual.paints[index]
   assert.ok(paint, `missing paint ${index}`)
-  const value = Reflect.get(paint, 'capDot')
-  if (expected === null) assert.ok(value == null, `unexpected cap dot: ${JSON.stringify(value)}`)
-  else dataClose(value, expected)
+  const value = Reflect.get(paint, 'capDots') ?? []
+  dataClose(value, expected === null ? [] : [expected])
 }
 const dot = (name: string, svg: string, cap: number, bounds: number[], check?: (actual: Observation) => void, options: Partial<Vector> = {}): void => {
   nonscaling(name, svg, actual => {
@@ -231,9 +230,9 @@ add('mask content and target preserve their separate zero-length cap dots',
 
 for (const [name, cap, seed, expectedCommands, walked, paintCount] of [
   ['round dot exact cumulative reservation', 1, 32760, 32768, true, 1],
-  ['round dot insufficient cumulative reservation', 1, 32761, 32763, false, 0],
+  ['round dot insufficient cumulative reservation', 1, 32761, 32767, false, 0],
   ['square dot exact cumulative reservation', 2, 32756, 32768, true, 1],
-  ['square dot insufficient cumulative reservation', 2, 32757, 32759, false, 0],
+  ['square dot insufficient cumulative reservation', 2, 32757, 32767, false, 0],
 ] as const) nonscaling(`non-scaling zero-length ${name} adds input plus dot cost only`,
   `<svg><line x2="0" y2="0" stroke="red" stroke-width="4" stroke-linecap="${cap === 1 ? 'round' : 'square'}" vector-effect="non-scaling-stroke"/></svg>`, actual => {
     assert.equal(actual.budget?.commands, expectedCommands)
@@ -324,13 +323,13 @@ phaseCase('all-zero pattern normalizes to a solid round point cap without dash w
   }, { budget: { commands: 32760 } })
 
 // Nonempty normalized pattern has N=2, so its precharge is 2*N+1 = 5.
-// A painted point then adds its input cost 2 and cap outline cost 6 (round)
-// or 10 (square); a gap only pays input plus pattern precharge.
+// A painted point then reserves cap outline cost 6 (round) or 10 (square)
+// before its input cost 2; a gap only pays input plus pattern precharge.
 phaseCase('round on phase uses exact shared budget for input, helper and dot',
   phasedDot('2 2', '0'), 0, true, 'round', actual => assert.equal(actual.budget?.commands, 32768),
   { budget: { commands: 32755 } })
-nonscaling('round on phase is rejected when shared budget cannot fit its cap dot',
-  phasedDot('2 2', '0'), actual => assert.equal(actual.budget?.commands, 32763),
+nonscaling('round on phase retains helper and cap cost when input cannot fit',
+  phasedDot('2 2', '0'), actual => assert.equal(actual.budget?.commands, 32767),
   { budget: { commands: 32756 }, walked: false, paintCount: 0 })
 phaseCase('gap phase uses exact shared budget without a dot reservation',
   phasedDot('2 2', '3'), 3, false, 'round', actual => assert.equal(actual.budget?.commands, 32768),
@@ -369,7 +368,7 @@ phaseCase('three authored entries repeat to six before work reservation', phased
 }, { budget: { commands: 32747 } })
 nonscaling('a dash gap does not reserve or bound an unused enormous cap',
   '<svg><line stroke="red" stroke-width="1000000000" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="3"/></svg>', actual => { capDot(actual, null); pointStroke(actual, true) })
-for (const [seed, walked, paintCount, commands] of [[32742, true, 2, 32768], [32743, false, 1, 32763]] as const) add(
+for (const [seed, walked, paintCount, commands] of [[32742, true, 2, 32768], [32743, false, 1, 32767]] as const) add(
   'reused point lines share cumulative dash helper and dot work at seed ' + seed,
   '<svg><defs><line id="d" stroke="red" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 2"/></defs><use href="#d"/><use href="#d" x="1"/></svg>',
   actual => assert.equal(actual.budget?.commands, commands), { budget: { commands: seed }, walked, paintCount })
@@ -448,14 +447,14 @@ nonscaling('odd dash array normalizes before point-path phase selection',
     pointStroke(actual, true); nonScaling(actual, true); capIndex(actual, 1); capDot(actual, null)
     dataClose(actual.paints[0]!.dashes, [2,2]); assert.equal(actual.paints[0]!.dashPhase, 3)
   })
-nonscaling('move-only path remains unhandled instead of inventing a cap',
-  '<svg><path d="M1 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', () => {}, { walked: false, paintCount: 0 })
-nonscaling('multiple point subpaths remain unhandled',
-  '<svg><path d="M1 2 L1 2 M3 4 L3 4" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', () => {}, { walked: false, paintCount: 0 })
+nonscaling('move-only path is admitted without inventing a cap',
+  '<svg><path d="M1 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', actual => { pointStroke(actual, true); capDot(actual, null) })
+nonscaling('multiple point subpaths retain separate cap centers',
+  '<svg><path d="M1 2 L1 2 M3 4 L3 4" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', actual => capDots(actual, [[-1,0,4,4],[1,2,4,4]]))
 nonscaling('mixed zero and nonzero segments remain unhandled as a point stroke',
   '<svg><path d="M1 2 L1 2 L3 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', () => {}, { walked: false, paintCount: 0 })
-nonscaling('commands following close remain unhandled as a point stroke',
-  '<svg><path d="M1 2 Z L1 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', () => {}, { walked: false, paintCount: 0 })
+nonscaling('commands following close start a second point subpath',
+  '<svg><path d="M1 2 Z L1 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', actual => capDots(actual, [[-1,0,4,4],[-1,0,4,4]]))
 
 dot('duplicate polyline vertices use the shared point-path cap',
   '<svg><polyline points="4,5 4,5" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', 1, [2,3,4,4], actual => {
@@ -474,7 +473,7 @@ add('nonconstant cubic returning to its start remains an ordinary curve',
     pointStroke(actual, false); capDot(actual, null); assert.equal(actual.budget?.commands, 4)
   }, { budget: { commands: 0 } })
 add('omitted same-endpoint arc does not invent a point cap',
-  '<svg><path d="M2 3A1 1 0 0 1 2 3" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', undefined, { walked: false, paintCount: 0 })
+  '<svg><path d="M2 3A1 1 0 0 1 2 3" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', actual => { pointStroke(actual, true); capDot(actual, null) })
 for (const attrs of ['', 'stroke="red" stroke-width="0"']) add(`unused point path skips classification work with ${attrs ? 'zero width' : 'no stroke'}`,
   `<svg><path d="M0 0L0 0" ${attrs} stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`, actual => {
     pointStroke(actual, false); capDot(actual, null); assert.equal(actual.budget?.commands, 32768)
@@ -508,8 +507,8 @@ const pathDot = (cap: 'round' | 'square' = 'round', phase?: number): string =>
   `<svg><path d="M0 0L0 0" stroke="red" stroke-width="4" stroke-linecap="${cap}"${phase === undefined ? '' : ` stroke-dasharray="2 2" stroke-dashoffset="${phase}"`} vector-effect="non-scaling-stroke"/></svg>`
 for (const [name, seed, commands, walked, cap, phase] of [
   ['classification rejects before scanning',32767,32767,false,'round',undefined],
-  ['input reservation retains the scan cost',32765,32767,false,'round',undefined],
-  ['failed cap reservation retains scan and input',32759,32763,false,'round',undefined],
+  ['failed cap reservation retains only the scan cost',32765,32767,false,'round',undefined],
+  ['failed input reservation retains scan and cap cost',32759,32767,false,'round',undefined],
   ['round cap fits the exact cumulative boundary',32758,32768,true,'round',undefined],
   ['square cap fits the exact cumulative boundary',32754,32768,true,'square',undefined],
   ['dash gap fits without cap or path-copy work',32759,32768,true,'round',3],
@@ -517,10 +516,177 @@ for (const [name, seed, commands, walked, cap, phase] of [
   ['failed dash coverage retains only scan work',32763,32765,false,'round',0],
 ] as const) add(`point-path ${name}`, pathDot(cap,phase), actual => assert.equal(actual.budget?.commands, commands),
   { budget: { commands: seed }, walked, paintCount: walked ? 1 : 0 })
-for (const [seed,commands,walked,paintCount] of [[32748,32768,true,2],[32749,32763,false,1]] as const) add('reused point paths share one cumulative scan and cap budget',
+for (const [seed,commands,walked,paintCount] of [[32748,32768,true,2],[32749,32767,false,1]] as const) add('reused point paths share one cumulative scan and cap budget',
   '<svg><defs><path id="p" d="M0 0L0 0" stroke="red" stroke-width="4" stroke-linecap="round"/></defs><use href="#p"/><use href="#p" x="1"/></svg>',
   actual => assert.equal(actual.budget?.commands, commands), { budget: { commands: seed }, walked, paintCount })
 add('transformed point path rejects a cap beyond the host coordinate bound',
   '<svg><path d="M2 3L2 3" transform="scale(1000000000)" stroke="red" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>', undefined, { walked: false, paintCount: 0 })
+const capDots = (actual: Observation, expected: number[][], index = 0): void => {
+  const paint = actual.paints[index]; assert.ok(paint, `missing paint ${index}`)
+  dataClose(Reflect.get(paint, 'capDots') ?? [], expected)
+}
+add('compound zero-length path retains each cap in one stroke paint',
+  '<svg><path d="M1 2L1 2M3 4L3 4" stroke="red" stroke-width="2" stroke-opacity=".5" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[0,1,2,2],[2,3,2,2]]); dataClose(actual.paints[0]!.stroke, { none: false, rgba: [1,0,0,.5] })
+  })
+add('Move-only subpaths remain unstroked without rejecting the artwork',
+  '<svg><path d="M1 2M3 4" stroke="red" stroke-width="4" stroke-linecap="square"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [])
+  })
+// Insert after the existing capDots helper. These cases cover only compound
+// zero-length subpath classification and outline-space dot results; budget,
+// mask, instance and other stress rows remain with the parent fixture.
+add('compound zero path omits leading and trailing move-only pieces',
+  '<svg><path d="M0 0M1 2L1 2M3 4" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[0,1,2,2]])
+  })
+add('compound closed and open point subpaths each emit one square cap',
+  '<svg><path d="M0 0L0 0ZM4 5C4 5 4 5 4 5" stroke="red" stroke-width="4" stroke-linecap="square"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[-2,-2,4,4],[2,3,4,4]])
+  })
+add('duplicate coincident subpaths keep separate boxes in source order',
+  '<svg><path d="M2 3L2 3M2 3L2 3" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[1,2,2,2],[1,2,2,2]])
+  })
+add('an MZ subpath is drawable alongside a move-only subpath',
+  '<svg><path d="M0 0M3 4ZM8 9" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[2,3,2,2]])
+  })
+add('repeated close begins a second zero-length subpath at the closed point',
+  '<svg><path d="M1 2L1 2ZZ" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[0,1,2,2],[0,1,2,2]])
+  })
+add('line after close starts a new subpath at the closed point',
+  '<svg><path d="M1 2L1 2ZL1 2" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[0,1,2,2],[0,1,2,2]])
+  })
+add('coincident cubic after close starts a point subpath at the close point',
+  '<svg><path d="M2 3L2 3ZC2 3 2 3 2 3" stroke="red" stroke-width="4" stroke-linecap="square"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[0,1,4,4],[0,1,4,4]])
+  })
+add('a move-only piece between drawable subpaths contributes no dot',
+  '<svg><path d="M0 0L0 0M7 8M3 4L3 4" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[-1,-1,2,2],[2,3,2,2]])
+  })
+add('several coincident lines in one subpath emit one cap not one per segment',
+  '<svg><path d="M1 1L1 1L1 1L1 1M5 6L5 6" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[0,0,2,2],[4,5,2,2]])
+  })
+add('closed cubic point and following MZ remain separate drawable subpaths',
+  '<svg><path d="M-2 5C-2 5 -2 5 -2 5Z M4 -1Z" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[-3,4,2,2],[3,-2,2,2]])
+  })
+add('ordinary translation keeps compound dots in local outline coordinates',
+  '<svg><path d="M1 2L1 2M3 4L3 4" transform="translate(10 20)" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    pointStroke(actual, true); nonScaling(actual, false); capDots(actual, [[0,1,2,2],[2,3,2,2]])
+    dataClose(actual.paints[0]!.strokeOutput, [1,0,0,-1,10,12])
+  })
+add('non-scaling translation moves each compound dot into host outline coordinates',
+  '<svg><path d="M1 2L1 2M3 4L3 4" transform="translate(10 20)" stroke="red" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    pointStroke(actual, true); nonScaling(actual, true); capDots(actual, [[10,21,2,2],[12,23,2,2]])
+  })
+add('non-scaling authored skew places distinct compound dots in host coordinates',
+  '<svg><path d="M2 3L2 3M3 4L3 4" transform="matrix(1 1 -1 1 5 7)" stroke="red" stroke-width="2" stroke-linecap="square" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    pointStroke(actual, true); nonScaling(actual, true); capIndex(actual, 2); capDots(actual, [[3,11,2,2],[3,13,2,2]])
+  })
+add('reflection preserves source order while moving compound host dots',
+  '<svg><path d="M1 2L1 2M3 4L3 4" transform="scale(-1 1)" stroke="red" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[-2,1,2,2],[-4,3,2,2]])
+  })
+add('one selected on dash paints every zero-length subpath cap',
+  '<svg><path d="M0 0L0 0M3 4L3 4M6 8L6 8" stroke="red" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="0"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[-1,-1,2,2],[2,3,2,2],[5,7,2,2]])
+    assert.equal(actual.paints[0]!.dashPhase, 0)
+  })
+add('one selected gap suppresses every zero-length subpath cap',
+  '<svg><path d="M0 0L0 0M3 4L3 4" stroke="red" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="3"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, []); assert.equal(actual.paints[0]!.dashPhase, 3)
+  })
+add('exact on-dash boundary is shared by every compound point cap',
+  '<svg><path d="M0 0L0 0M3 4L3 4" stroke="red" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="2"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[-1,-1,2,2],[2,3,2,2]]); assert.equal(actual.paints[0]!.dashPhase, 2)
+  })
+add('odd dash list normalization is shared by every point subpath',
+  '<svg><path d="M0 0L0 0M3 4L3 4" stroke="red" stroke-width="2" stroke-linecap="round" stroke-dasharray="2" stroke-dashoffset="3"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, []); dataClose(actual.paints[0]!.dashes, [2,2])
+  })
+add('all-zero dash list clears and paints each compound point cap',
+  '<svg><path d="M0 0L0 0M3 4L3 4" stroke="red" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 0"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[-1,-1,2,2],[2,3,2,2]]); dataClose(actual.paints[0]!.dashes, [])
+  })
+add('compound point stroke keeps the original user-space gradient definition',
+  '<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="7" y2="8"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><path d="M1 2L1 2M3 4L3 4" stroke="url(#g)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    pointStroke(actual, true); capDots(actual, [[0,1,2,2],[2,3,2,2]])
+    dataClose(actual.paints[0]!.stroke, { kind: 'Linear', matrix: [1,0,0,1,0,0], geometry: [3,4,7,8,0], stops: [
+      { offset: 0, rgba: [1,0,0,1] }, { offset: 1, rgba: [0,0,1,1] },
+    ] })
+  })
+add('overlapping compound caps remain one translucent stroke paint',
+  '<svg><path d="M2 3L2 3M2 3L2 3" stroke="red" stroke-width="4" stroke-opacity=".5" stroke-linecap="round"/></svg>', actual => {
+    assert.equal(actual.paints.length, 1); pointStroke(actual, true)
+    capDots(actual, [[0,1,4,4],[0,1,4,4]])
+    dataClose(actual.paints[0]!.stroke, { none: false, rgba: [1,0,0,.5] })
+  }, { paintCount: 1 })
+
+const compoundDots = (cap: 'round' | 'square' = 'round', phase?: number): string =>
+  `<svg><path d="M0 0L0 0M3 4L3 4" stroke="red" stroke-width="2" stroke-linecap="${cap}"${phase === undefined ? '' : ` stroke-dasharray="2 2" stroke-dashoffset="${phase}"`} vector-effect="non-scaling-stroke"/></svg>`
+// N=4 classification, 6/10 per emitted cap, then N=4 input commands.
+for (const [name, seed, commands, walked, cap, phase] of [
+  ['classification fails before its scan',32765,32765,false,'round',undefined],
+  ['all cap work is reserved before metadata mapping',32753,32757,false,'round',undefined],
+  ['input failure retains scan and both cap reservations',32749,32765,false,'round',undefined],
+  ['round caps fit the exact shared boundary',32748,32768,true,'round',undefined],
+  ['square caps fit the exact shared boundary',32740,32768,true,'square',undefined],
+  ['dash coverage fails after scan only',32760,32764,false,'round',0],
+  ['painted dash reserves each cap once',32743,32768,true,'round',0],
+  ['dash gap reserves neither cap',32755,32768,true,'round',3],
+] as const) add(`compound point path ${name}`, compoundDots(cap,phase), actual => {
+  assert.equal(actual.budget?.commands, commands)
+  if (walked) { pointStroke(actual, true); capDots(actual, phase === 3 ? [] : [[-1,-1,2,2],[2,3,2,2]]) }
+}, { budget: { commands: seed }, walked, paintCount: walked ? 1 : 0 })
+for (const [seed,commands,walked,paintCount] of [[32728,32768,true,2],[32729,32765,false,1]] as const) add('reused compound point paths share scan and outline work',
+  '<svg><defs><path id="p" d="M0 0L0 0M3 4L3 4" stroke="red" stroke-width="2" stroke-linecap="round"/></defs><use href="#p"/><use href="#p" x="1"/></svg>', actual => {
+    assert.equal(actual.budget?.commands, commands); capDots(actual, [[-1,-1,2,2],[2,3,2,2]],0)
+    if (walked) capDots(actual, [[-1,-1,2,2],[2,3,2,2]],1)
+  }, { budget: { commands: seed }, walked, paintCount })
+for (const attrs of ['', 'stroke-dasharray="2 2"']) add('move-only pieces reserve only scan and input without dash or cap work',
+  `<svg><path d="M0 0M3 4" stroke="red" stroke-width="1000000000" stroke-linecap="round" ${attrs}/></svg>`, actual => {
+    assert.equal(actual.budget?.commands,32768); pointStroke(actual,true); capDots(actual,[])
+  }, { budget: { commands: 32764 } })
+add('a large unused dash list cannot reject a Move-only path',
+  `<svg><path d="M1 2" stroke="red" stroke-linecap="round" stroke-dasharray="${Array(255).fill('1').join(' ')}"/></svg>`, actual => {
+    pointStroke(actual,true); capDots(actual,[]); assert.equal(actual.paints[0]!.dashes.length,510); assert.equal(actual.budget?.commands,32768)
+  }, {budget:{commands:32766}})
+add('Move-only dash data leaves the shared budget for later visible geometry',
+  '<svg><path d="M1 2M3 4" stroke="red" stroke-linecap="round" stroke-dasharray="2 2"/><rect width="2" height="3" fill="blue"/></svg>', actual => {
+    pointStroke(actual,true); capDots(actual,[]); assert.equal(Reflect.get(actual.paints[1]!,'kind'),'Rectangle'); assert.equal(actual.budget?.commands,32768)
+  }, {budget:{commands:32754},paintCount:2})
+for (const source of ['M999999999 0M0 0L0 0','M0 0L0 0M999999999 0']) add('move-only coordinates are validated without unused stroke reach',
+  `<svg><path d="${source}" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>`, actual => capDots(actual,[[-2,-2,4,4]]))
+add('unused move-only coordinates still obey the raw projection bound',
+  '<svg><path d="M999999999 0M0 0L0 0" transform="scale(2)" stroke="red" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>', undefined, { walked:false,paintCount:0 })
+add('a later cap outside the host coordinate bound rejects the whole stroke',
+  '<svg><path d="M0 0L0 0M999999999 0L999999999 0" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', undefined, { walked:false,paintCount:0 })
+add('a compound dash gap skips otherwise excessive cap reach',
+  '<svg><path d="M0 0L0 0M3 4L3 4" stroke="red" stroke-width="1000000000" stroke-linecap="square" stroke-dasharray="2 2" stroke-dashoffset="3"/></svg>', actual => {
+    pointStroke(actual,true); capDots(actual,[]); assert.equal(actual.budget?.commands,13)
+  }, { budget:{commands:0} })
+add('compound object-bounds gradient uses original centers rather than cap boxes',
+  '<svg><defs><linearGradient id="g"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><path d="M2 3L2 3M6 7L6 7" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/></svg>', actual => {
+    capDots(actual,[[0,1,4,4],[4,5,4,4]]); dataClose(actual.paints[0]!.stroke,{kind:'Linear',matrix:[4,0,0,4,2,3],geometry:[0,0,1,0,0],stops:[{offset:0,rgba:[1,0,0,1]},{offset:1,rgba:[0,0,1,1]}]})
+  })
+add('reused fixed-width compound caps map all instance centers',
+  '<svg><defs><path id="p" d="M1 2L1 2M3 4Z" stroke="red" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></defs><use href="#p" x="4" y="5"/></svg>', actual => {
+    capDots(actual,[[4,6,2,2],[6,8,2,2]]); dataClose(actual.paints[0]!.strokePath,[1,0,0,1,4,5])
+  })
+add('mask and target retain distinct compound cap collections',
+  '<svg><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16"><path d="M2 3ZM4 5Z" stroke="white" stroke-width="2" stroke-linecap="round"/></mask></defs><path d="M4 5L4 5M6 7L6 7" stroke="red" stroke-width="4" stroke-linecap="square" mask="url(#m)"/></svg>', actual => {
+    capDots(actual,[[1,2,2,2],[3,4,2,2]],0); capDots(actual,[[2,3,4,4],[4,5,4,4]],1)
+  }, {paintCount:2})
+add('many compound point caps keep one bounded paint and cumulative work',
+  `<svg><path d="${Array.from({length:320},(_,i)=>`M${i%16} ${Math.floor(i/16)}L${i%16} ${Math.floor(i/16)}`).join('')}" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>`, actual => {
+    const boxes=Reflect.get(actual.paints[0]!,'capDots'); assert.ok(Array.isArray(boxes)); assert.equal(boxes.length,320)
+    dataClose(boxes[0],[-1,-1,2,2]); dataClose(boxes[319],[14,18,2,2]); assert.equal(actual.budget?.commands,32768)
+  }, {budget:{commands:29568},paintCount:1})
   return vectors
 }

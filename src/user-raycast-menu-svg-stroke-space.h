@@ -9,13 +9,13 @@ struct Space {
 };
 // A handled zero-length subpath has no segment direction. After dash coverage
 // selects paint, its cap is centered here (the +X fallback for square).
-inline std::optional<UserRaycastMenuSVGGeometry::Box> capDot(const Space& space, double x, double y, double width) {
+inline std::optional<std::array<double,2>> capPoint(const Space& space, double x, double y, double width) {
   using namespace UserRaycastMenuSVGGeometry;
   if (!bounded(x)||!bounded(y)||!bounded(width)||width<=0) return {};
   const auto& m=space.path;
   double cx=m[0]*x+m[2]*y+m[4],cy=m[1]*x+m[3]*y+m[5],radius=width/2;
   if (!bounded(cx-radius)||!bounded(cx+radius)||!bounded(cy-radius)||!bounded(cy+radius)) return {};
-  return Box{cx-radius,cy-radius,width,width};
+  return std::array<double,2>{cx,cy};
 }
 // F maps current user coordinates to the32-sample image. S is the existing
 // external fit of the root SVG viewport into that image, before root transform
