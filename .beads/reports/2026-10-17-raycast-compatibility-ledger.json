@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 8ca60295002854c94684caca3304309c7b46e21a adds approved opt-in native curved-stroke checks:40 fixed shapes/62 boundary calls pass parent+independent, noEmit0/defaultskip, actual controls/counts/finite area captured; no product caller change or universal simplicity/winding proof.681 pins/37 requirements/193 prior entries retained; both completion flags false.",
+  "checkpoint": "Source 4a6577a45466e855ec49613fa6f0c00f0bd18880 preserves prepared native arc endpoints with explicit cubics; actual native RED->GREEN, parent+independent9/9 (437pure/40native/62boundary), noEmit0.681pins/37requirements/194priorentries retained; general safe combination and full acceptance open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2475,7 +2475,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "1a07ba87e99963a30e19e83347fe0a9418b1a19d9a6682349eb0f1daec3be421"
+      "sha256": "2ab0c2b2bef116efbac4e4404de6312af4971160ceb7bdd6a3e414da2faaf72d"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
@@ -2715,11 +2715,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-emit.h",
-      "sha256": "1daf823ee3b65312bace0d04a45f480e48f2a61f0dc8c3cc458fba77fadd0f97"
+      "sha256": "4a1a203d4f8160925f2295821e0203f3b4106721db5fe8809216e19c6e1d7227"
     },
     {
       "path": "tests/user-raycast-svg-stroke-emit-native.test.ts",
-      "sha256": "74a3873fb995e88a6eb0d2e5ce2d7b7d5131dffadef35339e3c65ad1057d029b"
+      "sha256": "9f6fe6373d450676dabaafec248a31a9a59796a40808d2ec91acc6eb8fad26eb"
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-stream.h",
@@ -2739,7 +2739,7 @@
     },
     {
       "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
-      "sha256": "51b171df3a96808265a40764b5d8475ee1eee1d2c71847ab26e854937c8f5088"
+      "sha256": "111c11322f50eebe2dd26ba75c6a7e33cfded77a00b9f40c6492917c11e1da9a"
     }
   ],
   "verification": {
@@ -11108,6 +11108,34 @@
       "fullAcceptance": false,
       "sourcePaths": [
         "tests/user-raycast-svg-curved-outline-native.test.ts"
+      ]
+    },
+    "nativeMenuSVGEndpointCubics": {
+      "sourceCheckpoint": "4a6577a45466e855ec49613fa6f0c00f0bd18880",
+      "issue": "tockteam-qwzg.8.14.13.6.20.5.6.1",
+      "report": ".beads/reports/2026-10-21-raycast-svg-endpoint-cubics.md",
+      "proof": ".beads/reports/2026-10-21-raycast-svg-endpoint-cubics.json",
+      "proofSha256": "3f71eb8987e116b7bfd362eb78fe2f707c465f602ece9e2ec520329c677e050b",
+      "behavioralRedVerified": true,
+      "parentTestsPassed": 9,
+      "independentTestsPassed": 9,
+      "pureDataRows": 437,
+      "nativeFixedGeometryRows": 40,
+      "boundaryCalls": 62,
+      "typecheckExit": 0,
+      "compiledArchitectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "executedArchitecture": "arm64",
+      "activeArcsAdmissionChanged": false,
+      "universalWindingCertified": false,
+      "fullAcceptance": false,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-stroke-emit.h",
+        "src/user-raycast-menu-svg-draw.h",
+        "tests/user-raycast-svg-curved-outline-native.test.ts",
+        "tests/user-raycast-svg-stroke-emit-native.test.ts"
       ]
     }
   },
