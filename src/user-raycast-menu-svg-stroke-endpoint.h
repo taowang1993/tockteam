@@ -17,6 +17,9 @@ inline std::optional<Direction> direction(Point edge) {
   double scale=std::max(std::abs(edge[0]),std::abs(edge[1]));
   if (!scale) return {};
   Point scaled{edge[0]/scale,edge[1]/scale};
+  // A nonzero component that cannot survive normalization is unsupported;
+  // dropping it could turn a real corner into an apparently straight join.
+  if ((edge[0] && !scaled[0]) || (edge[1] && !scaled[1])) return {};
   double length=std::hypot(scaled[0],scaled[1]);
   return Direction{{scaled[0]/length,scaled[1]/length},edge,scale,length};
 }
@@ -62,9 +65,15 @@ inline std::optional<Segment> endpoints(Point start, const Point *points, size_t
     controls[i+1]=points[i];
   }
   std::optional<Direction> first,last;
-  for (size_t i=1;i<=count && !first;++i) first=direction(subtract(controls[i],start));
+  for (size_t i=1;i<=count && !first;++i) {
+    Point chord=subtract(controls[i],start); first=direction(chord);
+    if (!first && (chord[0] || chord[1])) return {};
+  }
   if (!first) return Segment{};
-  for (size_t i=count;i>0 && !last;--i) last=direction(subtract(controls[count],controls[i-1]));
+  for (size_t i=count;i>0 && !last;--i) {
+    Point chord=subtract(controls[count],controls[i-1]); last=direction(chord);
+    if (!last && (chord[0] || chord[1])) return {};
+  }
   Segment result{{first->tangent,0},{last->tangent,0},true};
   if (count==1) return result;
   double factor=count==2 ? .5 : 2.0/3.0;

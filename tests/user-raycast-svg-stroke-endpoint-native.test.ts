@@ -104,7 +104,7 @@ const vectors: readonly Vector[] = [
   vec('large half-width saturates negative bend', [[0, 0], [1, 0], [1, -1]], ep([1, 0], -1), ep([0, -1], -1), 1e9),
   vec('subnormal positive half-width with subnormal quadratic controls has finite half bend (min token maps to binary64 denorm_min)', [[0, 0], [m, '0'], [m, m]], ep([1, 0], 0.5), ep([0, 1], 0.5), m),
   vec('subnormal line control difference still yields unit diagonal tangent', [[0, 0], [m, m]], ep([0.7071067811865475, 0.7071067811865475], 0), ep([0.7071067811865475, 0.7071067811865475], 0)),
-  vec('tiny initial derivative and large transverse control avoid intermediate overflow (min token maps to binary64 denorm_min)', [[0, 0], [1e-300, 0], [1e9, m]], ep([1, 0], 0.0002470328229206233), ep([1, 0], 0), 1e-280),
+  vec('tiny initial derivative and subnormal transverse control avoid intermediate underflow and overflow (min token maps to binary64 denorm_min)', [[0, 0], [1e-300, 0], [1e-300, m]], ep([1, 0], 0.0002470328229206233), ep([0, 1], 1), 1e-280),
   vec('constant line is undrawn', [[2, 3], [2, 3]], ep([0, 0], 0), ep([0, 0], 0)),
   vec('cubic first tangent can come from its third control', [[0, 0], [0, 0], [0, 0], [3, 4]], ep([0.6, 0.8], 0), ep([0.6, 0.8], 0)),
   vec('cubic last tangent can come from its original start', [[0, 0], [3, 4], [3, 4], [3, 4]], ep([0.6, 0.8], 0), ep([0.6, 0.8], 0)),
@@ -124,6 +124,10 @@ const vectors: readonly Vector[] = [
   { name: 'non-finite start point rejects', start: ['nan', '0'], remaining: [[1, 0]], halfWidth: 1, expected: null },
   { name: 'infinite control point rejects', start: [0, 0], remaining: [['inf', 0]], halfWidth: 1, expected: null },
   { name: 'out-of-bound control rejects', start: [0, 0], remaining: [[1e9 + 1, 0]], halfWidth: 1, expected: null },
+  { name: 'nonzero line heading that underflows normalization rejects instead of losing its transverse component', start: [0, 0], remaining: [[1e9, 2e-315]], halfWidth: 1e9, expected: null },
+  { name: 'tiny initial curvature cannot hide an unrepresentable final direction', start: [0, 0], remaining: [[1e-300, 0], [1e9, m]], halfWidth: 1e-280, expected: null },
+  { name: 'unrepresentable first heading must not borrow a later control chord', start: [0, 0], remaining: [[1e9, 2e-315], [1e9, 1]], halfWidth: 1e9, expected: null },
+  { name: 'unrepresentable last heading propagates failure after a valid first heading', start: [0, 0], remaining: [[0, 1], [0, 0], [1e9, 2e-315]], halfWidth: 1e9, expected: null },
 ]
 
 type Observation = Readonly<{ name: string; shape: null | { drawn: boolean; first: EndpointExpected; last: EndpointExpected } }>
