@@ -23,6 +23,7 @@ test('default clip destinations are complete Markdown paths under the configured
 
 test('normalizes viewer input without accepting credentials or local schemes', () => {
   assert.equal(viewerInputUrl('example.com/article'), 'https://example.com/article')
+  assert.equal(viewerInputUrl('example.com:8080/article'), 'https://example.com:8080/article')
   assert.equal(viewerInputUrl('HTTPS://Example.COM:443/a#part'), 'https://example.com/a')
   for (const value of [
     '',

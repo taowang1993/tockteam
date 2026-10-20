@@ -20,8 +20,10 @@ export function viewerInputUrl(raw: string): string {
   const value = raw.trim()
   if (!value || /[\u0000-\u001f\u007f]/u.test(value)) throw new Error('Enter a public HTTP(S) URL.')
   try {
+    const hasScheme = /^[a-z][a-z\d+.-]*:/iu.test(value)
+    const hasHostnamePort = /^[^:/?#]+\.[^:/?#]+:\d+(?:[/?#]|$)/u.test(value)
     return normalizeViewerPageUrl(
-      /^[a-z][a-z\d+.-]*:/iu.test(value) ? value : `https://${value}`,
+      hasScheme && !hasHostnamePort ? value : `https://${value}`,
     )
   } catch {
     throw new Error('Enter a credential-free public HTTP(S) hostname.')
