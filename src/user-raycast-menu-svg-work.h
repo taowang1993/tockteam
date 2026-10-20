@@ -3,34 +3,68 @@
 #include "user-raycast-menu-svg-paint.h"
 
 namespace UserRaycastMenuSVGWork {
-// Already validated canonical commands. Every drawable subpath must stay at
-// its own Move point; Move-only pieces have no cap. A Close ends its subpath,
-// and a following drawing command begins another at the same point. Any
-// nonconstant segment leaves the whole path on the ordinary admission path.
-// Reserve path.count before this scan and its bounded candidate buffer growth.
-inline std::optional<std::vector<std::array<double,2>>> pointSubpaths(const UserRaycastMenuSVGPrimitives::Primitive& primitive) {
+struct Range { NSUInteger begin, end; double x, y; bool prepend; };
+struct PathParts {
+  std::vector<std::array<double,2>> points;
+  std::vector<Range> nonzero;
+  bool changed=false;
+};
+// Reserve path.count before the complete scan and bounded range/point growth.
+// Close ends a subpath. Subsequent drawing starts another at the closed point.
+inline std::optional<PathParts> pathParts(const UserRaycastMenuSVGPrimitives::Primitive& primitive) {
   using UserRaycastMenuSVGPrimitives::Kind;
   if (primitive.kind!=Kind::Path || !primitive.path.count) return {};
-  std::vector<std::array<double,2>> points;
-  double x=0,y=0; bool started=false,drawable=false;
-  for (NSArray *command in primitive.path) {
+  PathParts result;
+  double x=0,y=0,sx=0,sy=0; NSUInteger begin=0;
+  bool started=false,open=false,drawable=false,nonzero=false,prepend=false;
+  auto finish=[&](NSUInteger end) {
+    if (!open) return;
+    if (nonzero) result.nonzero.push_back({begin,end,sx,sy,prepend});
+    else { if (drawable) result.points.push_back({sx,sy}); result.changed=true; }
+    open=false;
+  };
+  for (NSUInteger i=0;i<primitive.path.count;++i) {
+    NSArray *command=primitive.path[i];
     NSUInteger kind=[command[0] unsignedIntegerValue];
     if (kind==0 && command.count==3) {
-      if (drawable) points.push_back({x,y});
-      x=[command[1] doubleValue]; y=[command[2] doubleValue];
-      started=true; drawable=false; continue;
+      finish(i); x=sx=[command[1] doubleValue]; y=sy=[command[2] doubleValue]; begin=i;
+      started=open=true; drawable=nonzero=prepend=false; continue;
     }
     if (!started) return {};
+    if (!open) {
+      open=true; sx=x; sy=y; begin=i; prepend=true;
+      drawable=nonzero=false; result.changed=true;
+    }
     if (kind==3 && command.count==1) {
-      points.push_back({x,y}); drawable=false; continue;
+      drawable=true; nonzero=nonzero || x!=sx || y!=sy;
+      x=sx; y=sy; finish(i+1); continue;
     }
     if (!((kind==1 && command.count==3) || (kind==2 && command.count==7))) return {};
+    bool constant=true;
     for (NSUInteger coordinate=1;coordinate<command.count;coordinate+=2)
-      if ([command[coordinate] doubleValue]!=x || [command[coordinate+1] doubleValue]!=y) return {};
-    drawable=true;
+      constant=constant && [command[coordinate] doubleValue]==x && [command[coordinate+1] doubleValue]==y;
+    result.changed=result.changed || constant; nonzero=nonzero || !constant; drawable=true;
+    x=[command[command.count-2] doubleValue]; y=[command.lastObject doubleValue];
   }
-  if (drawable) points.push_back({x,y});
-  return points;
+  finish(primitive.path.count); return result;
+}
+// The caller reserves path.count+nonzero.size() before this second scan and
+// Objective-C array/synthetic-Move growth. Original fill and bounds stay intact.
+inline NSArray *centerPath(const UserRaycastMenuSVGPrimitives::Primitive& primitive, const PathParts& parts) {
+  NSMutableArray *result=[NSMutableArray array];
+  for (const auto& range:parts.nonzero) {
+    double x=range.x,y=range.y;
+    if (range.prepend) [result addObject:@[@0,@(x),@(y)]];
+    for (NSUInteger i=range.begin;i<range.end;++i) {
+      NSArray *command=primitive.path[i]; NSUInteger kind=[command[0] unsignedIntegerValue];
+      bool constant=kind==1 || kind==2;
+      if (constant) for (NSUInteger k=1;k<command.count;k+=2)
+        constant=constant && [command[k] doubleValue]==x && [command[k+1] doubleValue]==y;
+      if (!constant) [result addObject:command];
+      if (kind==0 || kind==1 || kind==2) { x=[command[command.count-2] doubleValue]; y=[command.lastObject doubleValue]; }
+    }
+  }
+  return result;
 }
 inline std::optional<double> dashCycle(const UserRaycastMenuSVGPaint::Stroke& stroke) {
   double cycle=0;

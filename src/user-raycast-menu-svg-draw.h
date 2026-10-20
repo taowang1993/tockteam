@@ -3,6 +3,7 @@
 #import <CoreGraphics/CoreGraphics.h>
 #include "user-raycast-menu-svg-walk.h"
 #include "user-raycast-menu-svg-font-native.h"
+#include "user-raycast-menu-svg-stroke-union.h"
 
 namespace UserRaycastMenuSVGDraw {
 // All native resources belong to one optional, fixed-size artwork render.
@@ -43,6 +44,30 @@ inline CGMutablePathRef path(const UserRaycastMenuSVGPrimitives::Primitive& prim
       break;
   }
   return result;
+}
+inline void appendCaps(CGMutablePathRef outline, const UserRaycastMenuSVGPaint::Stroke& metrics, size_t copies) {
+  for (const auto& center:metrics.capDots) {
+    CGRect box=CGRectMake(center[0]-metrics.width/2,center[1]-metrics.width/2,metrics.width,metrics.width);
+    for (size_t i=0;i<copies;++i) {
+      if (metrics.cap==1) CGPathAddEllipseInRect(outline,nullptr,box);
+      else CGPathAddRect(outline,nullptr,box);
+    }
+  }
+}
+struct OutlineCounter {
+  UserRaycastMenuSVGStrokeUnion::Outline outline;
+  UserRaycastMenuSVGWalk::Budget& budget;
+};
+inline void countOutline(void *info, const CGPathElement *element) {
+  auto& counter=*static_cast<OutlineCounter *>(info);
+  if (!counter.outline.valid) return;
+  unsigned degree=0;
+  if (element) switch (element->type) {
+    case kCGPathElementMoveToPoint: case kCGPathElementAddLineToPoint: case kCGPathElementCloseSubpath: degree=1; break;
+    case kCGPathElementAddQuadCurveToPoint: degree=2; break;
+    case kCGPathElementAddCurveToPoint: degree=3; break;
+  }
+  counter.outline.observe(degree,[&](size_t count) { return counter.budget.shape(count); });
 }
 template<class Draw> bool intersectCoverage(CGContextRef context, Draw draw);
 struct MaskSink {
@@ -208,7 +233,7 @@ struct Sink {
              const UserRaycastMenuSVGGeometry::Matrix& matrix,
              const UserRaycastMenuSVGGradient::Paint& fill,
              const UserRaycastMenuSVGGradient::Paint& stroke,
-             const UserRaycastMenuSVGPaint::Stroke& metrics, bool evenodd) {
+             const UserRaycastMenuSVGPaint::Stroke& metrics, bool evenodd, UserRaycastMenuSVGWalk::Budget& budget) {
     using UserRaycastMenuSVGGradient::Kind;
     Owned<CGMutablePathRef> shape(path(primitive)); if (!shape.value) return false;
     {
@@ -221,25 +246,25 @@ struct Sink {
       // does not apply stroke opacity more than once. The walker reserved all
       // outline work and admitted every center before entering this sink.
       Owned<CGMutablePathRef> outline(CGPathCreateMutable()); if (!outline.value) return false;
-      for (const auto& center:metrics.capDots) {
-        CGRect box=CGRectMake(center[0]-metrics.width/2,center[1]-metrics.width/2,metrics.width,metrics.width);
-        if (metrics.cap==1) CGPathAddEllipseInRect(outline.value,nullptr,box);
-        else CGPathAddRect(outline.value,nullptr,box);
-      }
+      appendCaps(outline.value,metrics,1);
       State state(context); CGContextConcatCTM(context,transform(metrics.space.output));
       return fillPath(outline.value,stroke,false,metrics.nonScaling ? &metrics.space.path : nullptr);
     }
+    auto center=primitive; if (metrics.centerPath) center.path=metrics.centerPath;
+    Owned<CGMutablePathRef> filtered(metrics.centerPath ? path(center) : nullptr);
+    if (metrics.centerPath && !filtered.value) return false;
+    CGPathRef input=filtered.value ?: shape.value;
     auto host=transform(metrics.space.path);
-    Owned<CGPathRef> projected(metrics.nonScaling ? CGPathCreateCopyByTransformingPath(shape.value,&host) : nullptr);
+    Owned<CGPathRef> projected(metrics.nonScaling ? CGPathCreateCopyByTransformingPath(input,&host) : nullptr);
     if (metrics.nonScaling && !projected.value) return false;
-    CGPathRef stroked=metrics.nonScaling ? projected.value : shape.value;
+    CGPathRef stroked=metrics.nonScaling ? projected.value : input;
     State state(context); CGContextConcatCTM(context,transform(metrics.space.output));
     CGContextSetLineWidth(context, metrics.width);
     const CGLineCap caps[] = {kCGLineCapButt, kCGLineCapRound, kCGLineCapSquare};
     const CGLineJoin joins[] = {kCGLineJoinMiter, kCGLineJoinRound, kCGLineJoinBevel};
     CGContextSetLineCap(context, caps[metrics.cap]); CGContextSetLineJoin(context, joins[metrics.join]);
     CGContextSetMiterLimit(context, metrics.miter);
-    if (stroke.kind==Kind::Solid) {
+    if (stroke.kind==Kind::Solid && metrics.capDots.empty()) {
       const auto& s=stroke.color.rgba; CGContextSetRGBStrokeColor(context,s[0],s[1],s[2],s[3]);
       CGContextSetLineDash(context,metrics.phase,metrics.dashes.data(),metrics.dashes.size());
       CGContextBeginPath(context); CGContextAddPath(context,stroked); CGContextStrokePath(context); return true;
@@ -249,7 +274,20 @@ struct Sink {
     Owned<CGPathRef> dashed(metrics.dashes.empty() ? nullptr : CGPathCreateCopyByDashingPath(stroked,nullptr,metrics.phase,metrics.dashes.data(),metrics.dashes.size()));
     if (!metrics.dashes.empty() && !dashed.value) return false;
     Owned<CGPathRef> outline(CGPathCreateCopyByStrokingPath(dashed.value ?: stroked,nullptr,metrics.width,caps[metrics.cap],joins[metrics.join],metrics.miter));
-    return outline.value && fillPath(outline.value,stroke,false,metrics.nonScaling ? &metrics.space.path : nullptr);
+    if (!outline.value) return false;
+    if (!metrics.capDots.empty()) {
+      // Native outline generation/iteration is opaque, like the existing
+      // stroke expansion. Apply has no early stop: overflow latches without
+      // storing elements, and rejects before any extra copy/cap growth.
+      OutlineCounter count{{},budget}; CGPathApply(outline.value,&count,countOutline);
+      auto plan=UserRaycastMenuSVGStrokeUnion::prepare(count.outline,metrics.capDots.size(),metrics.cap,
+        [&](size_t commands) { return budget.shape(commands); });
+      if (!plan) return false;
+      Owned<CGMutablePathRef> combined(CGPathCreateMutable()); if (!combined.value) return false;
+      CGPathAddPath(combined.value,nullptr,outline.value); appendCaps(combined.value,metrics,plan->copies);
+      return fillPath(combined.value,stroke,false,metrics.nonScaling ? &metrics.space.path : nullptr);
+    }
+    return fillPath(outline.value,stroke,false,metrics.nonScaling ? &metrics.space.path : nullptr);
   }
 };
 inline NSImage *render(NSString *source) {

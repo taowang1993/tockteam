@@ -12,6 +12,7 @@ struct Stroke {
   UserRaycastMenuSVGStrokeSpace::Space space{};
   std::vector<std::array<double,2>> capDots{};
   bool pointStroke=false;
+  NSArray *centerPath=nil;
 };
 inline std::optional<Solid> solid(id value, NSString *currentColor, double opacity) {
   if (!std::isfinite(opacity) || opacity < 0 || opacity > 1) return {};

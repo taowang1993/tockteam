@@ -529,10 +529,16 @@ for (const [name, content] of [
   ['visible text', '<text>pending</text>'],
   ['font metric query', '<rect width="1ex" height="2"/>'], ['special join', '<rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/>'],
   ['transformed endpoint overflow', '<rect width="2" height="2" transform="scale(1000000000)"/>'],
-  ['mixed capped point and nonzero subpaths', '<path d="M2 2L2 2M3 3L4 3" stroke="red" stroke-linecap="round"/>'],
-  ['nonzero command after a closed point subpath', '<path d="M2 2ZL3 2" stroke="red" stroke-linecap="square"/>'],
   ['stroke outline overflow', '<rect width="2" height="2" stroke="red" stroke-width="1000000000"/>'],
 ] as const) add(`${name} omits the entire optional image`, `<svg>${content}</svg>`, undefined, { walked: false, paintCount: 0 })
+for (const [name, content] of [
+  ['mixed capped point and nonzero subpaths', '<path d="M2 2L2 2M3 3L4 3" stroke="red" stroke-linecap="round"/>'],
+  ['nonzero command after a closed point subpath', '<path d="M2 2ZL3 2" stroke="red" stroke-linecap="square"/>'],
+] as const) add(`${name} retains its point cap and ordinary stroke`, `<svg>${content}</svg>`, actual => {
+  dataClose(Reflect.get(actual.paints[0]!, 'capDots'), [[1.5,1.5,1,1]])
+  dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), name.startsWith('mixed') ? [[0,3,3],[1,4,3]] : [[0,2,2],[1,3,2]])
+  assert.equal(Reflect.get(actual.paints[0]!, 'pointStroke') ?? false, false)
+}, { paintCount: 1 })
 add('later unsupported content discards previously emitted artwork', '<svg><rect width="2" height="2"/><text>pending</text></svg>', undefined, { walked: false, paintCount: 1 })
 add('zero opacity subtree needs no text drawing', '<svg><g opacity="0"><text>invisible</text></g></svg>', undefined, { paintCount: 0 })
 add('derived intrinsic dimension overflow is rejected', '<svg width="4096%" viewBox="0 0 1 4"><rect width="1" height="1"/></svg>', undefined, { walked: false, paintCount: 0 })

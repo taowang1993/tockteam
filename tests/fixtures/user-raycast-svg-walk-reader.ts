@@ -159,7 +159,7 @@ struct Observer {
     return !failPaint && !failImage && !( [role hasSuffix:@"/mask"] ? failMaskPaint : [role hasSuffix:@"/target"] ? failTargetPaint : NO );
   }
   bool paint(const Primitive& primitive, const Matrix& matrix, const Paint& fill, const Paint& stroke,
-             const Stroke& metrics, bool evenodd) {
+             const Stroke& metrics, bool evenodd, UserRaycastMenuSVGWalk::Budget&) {
     NSMutableArray *dashes = [NSMutableArray arrayWithCapacity:metrics.dashes.size()];
     for (double value : metrics.dashes) [dashes addObject:@(value)];
     [events addObject:@{@"op":@"paint",@"role":role,@"index":@(paints.count)}];
@@ -173,7 +173,8 @@ struct Observer {
     for (const auto& center:metrics.capDots)
       [capDots addObject:@[@(center[0]-metrics.width/2),@(center[1]-metrics.width/2),@(metrics.width),@(metrics.width)]];
     if (capDots.count) painted[@"capDots"]=capDots;
-    if (metrics.nonScaling || metrics.pointStroke) {
+    if (metrics.centerPath) { painted[@"strokeInput"]=metrics.centerPath; painted[@"sourcePath"]=primitive.path; }
+    if (metrics.nonScaling || metrics.pointStroke || metrics.centerPath) {
       [painted addEntriesFromDictionary:@{@"nonScaling":@(metrics.nonScaling),@"strokePath":matrixArray(metrics.space.path),
         @"strokeOutput":matrixArray(metrics.space.output),@"dashPhase":@(metrics.phase),@"cap":@(metrics.cap),@"pointStroke":@(metrics.pointStroke)}];
     }

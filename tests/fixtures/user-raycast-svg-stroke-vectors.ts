@@ -451,8 +451,8 @@ nonscaling('move-only path is admitted without inventing a cap',
   '<svg><path d="M1 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', actual => { pointStroke(actual, true); capDot(actual, null) })
 nonscaling('multiple point subpaths retain separate cap centers',
   '<svg><path d="M1 2 L1 2 M3 4 L3 4" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', actual => capDots(actual, [[-1,0,4,4],[1,2,4,4]]))
-nonscaling('mixed zero and nonzero segments remain unhandled as a point stroke',
-  '<svg><path d="M1 2 L1 2 L3 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', () => {}, { walked: false, paintCount: 0 })
+nonscaling('internal constant segment keeps the nonzero stroke without a point cap',
+  '<svg><path d="M1 2 L1 2 L3 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', actual => { pointStroke(actual,false); capDots(actual,[]); dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,1,2],[1,3,2]]); dataClose(Reflect.get(actual.paints[0]!, 'sourcePath'), [[0,1,2],[1,1,2],[1,3,2]]) })
 nonscaling('commands following close start a second point subpath',
   '<svg><path d="M1 2 Z L1 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', actual => capDots(actual, [[-1,0,4,4],[-1,0,4,4]]))
 
@@ -740,6 +740,153 @@ for (const join of ['miter-clip', 'arcs'] as const) {
 for (const join of ['miter-clip', 'arcs'] as const) {
   add(`${join} join on a cornered path remains unhandled`,
     `<svg><path d="M0 0L10 0L10 10" stroke="red" stroke-width="2" stroke-linejoin="${join}"/></svg>`, undefined, { walked: false, paintCount: 0 })
+}
+
+// These mix supported point subpaths with ordinary drawn geometry. A default
+// root maps coordinates with [1,0,0,-1,0,32]; cap boxes use round radius
+// strokeWidth/2. `pointStroke` stays false for every mixed/nonzero path.
+add('leading point subpath adds one cap before a real line segment',
+  '<svg><path d="M0 0L0 0M2 4L12 4" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,2,4],[1,12,4]])
+    dataClose(Reflect.get(actual.paints[0]!, 'sourcePath'), [[0,0,0],[1,0,0],[0,2,4],[1,12,4]])
+    pointStroke(actual, false); capDots(actual, [[-1,-1,2,2]])
+    assert.equal(actual.paints.length, 1); assert.equal(actual.paints[0]!.strokeWidth, 2)
+  }, { paintCount: 1 })
+add('trailing point subpath adds one cap after a real line segment',
+  '<svg><path d="M2 4L12 4M15 7L15 7" stroke="red" stroke-width="4" stroke-linecap="square"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,2,4],[1,12,4]])
+    pointStroke(actual, false); capDots(actual, [[13,5,4,4]])
+    assert.equal(actual.paints.length, 1)
+  }, { paintCount: 1 })
+add('alternating point and nonzero subpaths emit only the two point caps in order',
+  '<svg><path d="M0 1L0 1M2 3L8 3M10 11L10 11M12 13L18 13" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,2,3],[1,8,3],[0,12,13],[1,18,13]])
+    pointStroke(actual, false); capDots(actual, [[-1,0,2,2],[9,10,2,2]])
+  }, { paintCount: 1 })
+add('constant cubic point and nonconstant returning cubic keep distinct classification',
+  '<svg><path d="M1 2C1 2 1 2 1 2M5 5C5 9 9 5 5 5" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,5,5],[2,5,9,9,5,5,5]])
+    pointStroke(actual, false); capDots(actual, [[0,1,2,2]])
+  }, { paintCount: 1 })
+add('constant commands inside a nonzero subpath do not create point caps',
+  '<svg><path d="M0 0L0 0L10 0C10 0 10 0 10 0L20 0" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,0,0],[1,10,0],[1,20,0]])
+    pointStroke(actual, false); capDots(actual, []); assert.equal(actual.paints.length, 1)
+  }, { paintCount: 1 })
+add('move-only pieces around a point and a real segment add no extra caps',
+  '<svg><path d="M20 30M1 2L1 2M40 50M3 4L9 4M60 70" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,3,4],[1,9,4]])
+    pointStroke(actual, false); capDots(actual, [[0,1,2,2]])
+  }, { paintCount: 1 })
+add('closed point subpath and ordinary open segment retain one paint',
+  '<svg><path d="M1 2L1 2ZM4 5L10 5" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,4,5],[1,10,5]])
+    pointStroke(actual, false); capDots(actual, [[0,1,2,2]]); assert.equal(actual.paints.length, 1)
+  }, { paintCount: 1 })
+add('line after close starts at the closed point and can form another point cap',
+  '<svg><path d="M1 2L1 2ZL1 2M5 6L9 6" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,5,6],[1,9,6]])
+    pointStroke(actual, false); capDots(actual, [[0,1,2,2],[0,1,2,2]])
+  }, { paintCount: 1 })
+add('coincident cubic after close starts another capped subpath before later geometry',
+  '<svg><path d="M2 3L2 3ZC2 3 2 3 2 3M6 7L12 7" stroke="red" stroke-width="2" stroke-linecap="square"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,6,7],[1,12,7]])
+    pointStroke(actual, false); capDots(actual, [[1,2,2,2],[1,2,2,2]])
+  }, { paintCount: 1 })
+add('repeated close contributes its own point cap while remaining path has geometry',
+  '<svg><path d="M1 2L1 2ZZM4 5L8 5" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,4,5],[1,8,5]])
+    pointStroke(actual, false); capDots(actual, [[0,1,2,2],[0,1,2,2]])
+  }, { paintCount: 1 })
+add('dash on phase paints each point subpath in a mixed path',
+  '<svg><path d="M0 0L0 0M2 3L7 3M10 11L10 11" stroke="red" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="0"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,2,3],[1,7,3]])
+    pointStroke(actual, false); capDots(actual, [[-1,-1,2,2],[9,10,2,2]])
+    dataClose(actual.paints[0]!.dashes, [2,2]); assert.equal(actual.paints[0]!.dashPhase, 0)
+  }, { paintCount: 1 })
+add('dash gap phase suppresses all point caps but retains the ordinary path stroke',
+  '<svg><path d="M0 0L0 0M2 3L7 3M10 11L10 11" stroke="red" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="3"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,2,3],[1,7,3]])
+    pointStroke(actual, false); capDots(actual, []); assert.equal(actual.paints[0]!.dashPhase, 3)
+    assert.equal(actual.paints.length, 1)
+  }, { paintCount: 1 })
+// Under matrix(1 1 -1 1 5 7), source point (2,3) maps to host (4,12);
+// width 2 therefore gives the host box [3,11,2,2].
+add('fixed-width skewed point subpath uses host cap bounds beside ordinary geometry',
+  '<svg><path d="M2 3L2 3M20 30L24 30" transform="matrix(1 1 -1 1 5 7)" stroke="red" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,20,30],[1,24,30]])
+    pointStroke(actual, false); nonScaling(actual, true); capDots(actual, [[3,11,2,2]])
+    dataClose(actual.paints[0]!.strokePath, [1,1,-1,1,5,7]); dataClose(actual.paints[0]!.strokeOutput, [1,0,0,-1,0,32])
+  }, { paintCount: 1 })
+// Authored translate(10,20) maps source point (1,2) to host (11,22), so a
+// fixed width 4 cap is [9,20,4,4]; H's output transform remains root-only.
+add('fixed-width translated point cap stays separate from its real line segment',
+  '<svg><path d="M1 2L1 2M3 4L9 4" transform="translate(10 20)" stroke="red" stroke-width="4" stroke-linecap="square" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,3,4],[1,9,4]])
+    pointStroke(actual, false); nonScaling(actual, true); capDots(actual, [[9,20,4,4]])
+    dataClose(actual.paints[0]!.strokePath, [1,0,0,1,10,20]); dataClose(actual.paints[0]!.strokeOutput, [1,0,0,-1,0,32])
+  }, { paintCount: 1 })
+add('inherited stroke on a reused mixed path keeps point cap and line together',
+  '<svg><defs><path id="mix" d="M1 2L1 2M3 4L9 4"/></defs><g stroke="red" stroke-width="2" stroke-linecap="round"><use href="#mix" x="4" y="5"/></g></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,3,4],[1,9,4]])
+    pointStroke(actual, false); capDots(actual, [[0,1,2,2]])
+    assert.equal(actual.paints.length, 1); dataClose(actual.paints[0]!.strokePath, [1,0,0,1,0,0]); dataClose(actual.paints[0]!.strokeOutput, [1,0,0,-1,4,27])
+  }, { paintCount: 1 })
+add('object-bounds stroke gradient uses original mixed path bounds not expanded cap boxes',
+  '<svg><defs><linearGradient id="g"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><path d="M2 3L2 3M0 0L10 10" fill="blue" stroke="url(#g)" stroke-width="20" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,0,0],[1,10,10]])
+    pointStroke(actual, false); capDots(actual, [[-8,-7,20,20]])
+    // The source path box is [0,0,10,10]. The 20-unit cap extends beyond it,
+    // but objectBoundingBox gradient matrix stays the source geometry's 10x10.
+    dataClose(actual.paints[0]!.stroke, { kind: 'Linear', matrix: [10,0,0,10,0,0], geometry: [0,0,1,0,0], stops: [
+      { offset: 0, rgba: [1,0,0,1] }, { offset: 1, rgba: [0,0,1,1] },
+    ] })
+  }, { paintCount: 1 })
+add('mask and target independently retain caps from mixed point and ordinary paths',
+  '<svg><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16"><path d="M2 3L2 3M4 5L10 5" stroke="white" stroke-width="2" stroke-linecap="round"/></mask></defs><path d="M4 5L4 5M6 7L12 7" stroke="red" stroke-width="4" stroke-linecap="square" mask="url(#m)"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,4,5],[1,10,5]])
+    dataClose(Reflect.get(actual.paints[1]!, 'strokeInput'), [[0,6,7],[1,12,7]])
+    assert.equal(actual.paints.length, 2)
+    pointStroke(actual, false, 0); pointStroke(actual, false, 1)
+    capDots(actual, [[1,2,2,2]], 0); capDots(actual, [[2,3,4,4]], 1)
+  }, { paintCount: 2 })
+
+add('nonzero drawing after close starts a new ordinary stroke subpath',
+  '<svg><path d="M0 0L3 0ZL0 4" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,0,0],[1,3,0],[3],[0,0,0],[1,0,4]])
+    dataClose(Reflect.get(actual.paints[0]!, 'sourcePath'), [[0,0,0],[1,3,0],[3],[1,0,4]])
+    pointStroke(actual, false); capDots(actual, [])
+  }, { paintCount: 1 })
+add('a repeated close after a nonzero subpath adds only its new point cap',
+  '<svg><path d="M1 2L4 2ZZ" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,1,2],[1,4,2],[3]])
+    pointStroke(actual, false); capDots(actual, [[0,1,2,2]])
+  }, { paintCount: 1 })
+add('a nonconstant cubic after a closed point keeps its synthesized move',
+  '<svg><path d="M1 2ZC1 3 3 2 4 5" stroke="red" stroke-width="2" stroke-linecap="square"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,1,2],[2,1,3,3,2,4,5]])
+    pointStroke(actual, false); capDots(actual, [[0,1,2,2]])
+  }, { paintCount: 1 })
+add('filtering constant segments preserves the close on a returning cubic',
+  '<svg><path d="M1 2L1 2C1 6 5 2 1 2L1 2Z" fill="blue" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,1,2],[2,1,6,5,2,1,2],[3]])
+    dataClose(Reflect.get(actual.paints[0]!, 'sourcePath'), [[0,1,2],[1,1,2],[2,1,6,5,2,1,2],[1,1,2],[3]])
+    dataClose(Reflect.get(actual.paints[0]!, 'fill'), {none:false,rgba:[0,0,1,1]})
+    pointStroke(actual, false); capDots(actual, [])
+  }, { paintCount: 1 })
+add('duplicate point centers beside a nonzero subpath remain one paint',
+  '<svg><path d="M1 2ZM1 2ZM3 4L7 4" stroke="red" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!, 'strokeInput'), [[0,3,4],[1,7,4]])
+    dataClose(actual.paints[0]!.stroke, {none:false,rgba:[1,0,0,.5]})
+    pointStroke(actual, false); capDots(actual, [[0,1,2,2],[0,1,2,2]])
+  }, { paintCount: 1 })
+// These check admission before the observing sink. The production sink must
+// also reserve native outline enumeration and union growth from this budget.
+for (const [commands, walked, final] of [[32747,true,32768],[32748,false,32765]] as const) {
+  add(`mixed stroke pre-sink work ${walked ? 'fits exactly' : 'rejects one extra unit'}`,
+    '<svg><path d="M0 0L0 0M2 4L12 4" stroke="red" stroke-width="2" stroke-linecap="round"/></svg>', actual => {
+      assert.equal(actual.budget?.commands, final)
+    }, {budget:{commands},walked,paintCount:walked ? 1 : 0})
 }
 
   return vectors
