@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "report": "2026-10-20 TockTeam Desktop path and navigation implementation review",
+  "reviewer": "/root/webclip_review",
+  "sourceRevision": "afee6d5fe93409f400294f43afff298d98f7aae8",
+  "scope": {
+    "requestedFileCount": 25,
+    "completeFiles": 25,
+    "partialFiles": 0,
+    "unreadFiles": 0,
+    "totalLines": 2308,
+    "generatedFilesIncluded": 0,
+    "excludedIntegrationPaths": [
+      "src/main.ts",
+      "src/preload.ts"
+    ],
+    "description": "Assigned Desktop copy/open-path, loopback, navigation, page routes, settings navigation, window commands, runtime environment, Web Clip frame modules and their matching tests. Main/preload integration remains parent-owned."
+  },
+  "reviewMethod": {
+    "coverage": "All 25 assigned first-party text files were read completely in bounded chunks. The changed copy-path channel and test were fully read before editing; after the TDD change, the final diff was reread and all new/changed lines were checked against the complete files. Current hashes and line counts are recorded below. No test output or search result substituted for source reading.",
+    "areas": [
+      "loopback authority, bearer authentication, and request/response budgets",
+      "operation identity, replay handling, and channel lifetime",
+      "cancellation, in-flight effects, and cleanup",
+      "native adapter boundaries and path validation",
+      "navigation origin and Web Clip frame authority",
+      "runtime environment authority scrubbing and endpoint wiring",
+      "settings and window command bounds",
+      "test isolation and resource cleanup"
+    ],
+    "disposition": "One confirmed replay-memory defect was reproduced through the public channel, fixed test-first, and covered by focused tests. No other confirmed defects or speculative concerns were retained."
+  },
+  "confirmedFindingCount": 1,
+  "findings": [
+    {
+      "id": "DCP-01",
+      "severity": "P3",
+      "title": "Copy-path channel retained an unbounded replay ledger",
+      "impact": "Every distinct valid operation ID was retained in the channel-lifetime Set, including requests whose native result was unavailable. A long-lived Desktop runtime could therefore accumulate replay state without a bound.",
+      "affectedPaths": [
+        "src/desktop-copy-path-channel.ts:237-246",
+        "tests/desktop-copy-path.test.ts:177-219"
+      ],
+      "evidence": "A public authenticated loopback-channel test sent 10,000 unique operations, confirmed replay of the first ID is denied, then sent a new ID. Before the fix the new request was incorrectly processed as copied instead of being refused at the bound; the native adapter was a controlled test callback.",
+      "fixStatus": "Fixed and independently reproduced by parent; source/test changes are ready for a local commit. Replay denial and new-channel lifetime reset pass. No native/installed acceptance claim.",
+      "verification": "RED: `node --experimental-strip-types --test --test-name-pattern='copy-path channel bounds replay memory' tests/desktop-copy-path.test.ts` failed as expected: capacity-over-limit returned copied, expected unavailable; finally stopped the channel. Test exercise 1,194.0 ms; runner 1,291.5 ms. GREEN: final-source focused regression passed 1/1 (exercise 1,232.1 ms; runner 1,322.2 ms). Safe direct test batch passed 32/32 (runner 3,128.1 ms).",
+      "number": 1
+    }
+  ],
+  "tests": [
+    {
+      "phase": "RED",
+      "command": "node --experimental-strip-types --test --test-name-pattern='copy-path channel bounds replay memory' tests/desktop-copy-path.test.ts",
+      "outcome": "Expected failure: capacity-over-limit returned copied instead of unavailable after 10,000 unique operations. Test finally stopped the channel.",
+      "durationMs": 1291.5,
+      "exerciseDurationMs": 1194
+    },
+    {
+      "phase": "GREEN",
+      "command": "node --experimental-strip-types --test --test-name-pattern='copy-path channel bounds replay memory' tests/desktop-copy-path.test.ts",
+      "outcome": "Passed 1/1; exact cap, replay denial, over-cap unavailable, and channel lifetime reset verified. Test finally stopped the channel.",
+      "durationMs": 1322.2,
+      "exerciseDurationMs": 1232.1
+    },
+    {
+      "phase": "GREEN",
+      "command": "node --experimental-strip-types --test tests/desktop-copy-path.test.ts tests/desktop-open-path-channel.test.ts tests/desktop-open-path.test.ts tests/desktop-navigation.test.ts tests/desktop-runtime-environment.test.ts tests/desktop-settings-navigation.test.ts tests/desktop-window-commands.test.ts tests/web-clip-frame.test.ts",
+      "outcome": "Passed 32/32, 0 skipped. No native operations were invoked; channel and temporary-file resources in the exercised tests are cleaned up by their test harnesses.",
+      "durationMs": 3128.1,
+      "replayExerciseDurationMs": 1191.7
+    }
+  ],
+  "testGaps": [
+    {
+      "path": "tests/desktop-channel-lifecycle.test.ts",
+      "reason": "Not run because it creates a temporary recovery root without removing it; avoiding an unowned leftover was preferable to invoking this test in the shared workspace."
+    },
+    {
+      "path": "tests/desktop-page-routes.integration.ts",
+      "reason": "Not run because it imports the staged DSH runtime; producing that runtime would require a build/stage operation outside this review slice."
+    }
+  ],
+  "workingTreeChanges": [
+    "src/desktop-copy-path-channel.ts",
+    "tests/desktop-copy-path.test.ts"
+  ],
+  "files": [
+    {
+      "path": "src/desktop-copy-path-channel.ts",
+      "purpose": "Authenticated loopback Host channel for copy-path requests, including request limits, cancellation, and replay protection.",
+      "sha256": "967e1f6ea7856716ab469dc58889164499b90ba81071d0a7f287957142abd066",
+      "lineCount": 267,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          267
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-copy-path-native.ts",
+      "purpose": "Native clipboard operation adapter for validated copy-path requests.",
+      "sha256": "a092422c50573a4b84d1291f985fd5429042f9a04242a1a27b58774b59795650",
+      "lineCount": 69,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-copy-path-provider.ts",
+      "purpose": "Runtime-side HTTP provider for validated copy-path operations.",
+      "sha256": "419922821bafe07101f42e22c7d4903c8cebc75be562240deed04b952b679934",
+      "lineCount": 109,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-copy-path.ts",
+      "purpose": "Copy-path request and result contract with bounded input validation.",
+      "sha256": "4c2d9d0b6fc94fea72cd79db8b6324c2d814c77de3aba36c87ef844f09d8f0c9",
+      "lineCount": 125,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-loopback.ts",
+      "purpose": "Shared loopback binding and bearer authorization helpers for private Desktop channels.",
+      "sha256": "fd6cbfdb5f9cc995b6e188b4bb0e1204361de402f12a7666aa2420374027affe",
+      "lineCount": 25,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          25
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-navigation.ts",
+      "purpose": "Runtime navigation policy allowing the splash document and active loopback origin.",
+      "sha256": "030dc59b78ebfeb0b0f1fb12905bfe9c6fa0e7dc7a50b8fe6265e051051ee34d",
+      "lineCount": 31,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-open-path-channel.ts",
+      "purpose": "Authenticated loopback Host channel for open-path requests, including limits, cancellation, and replay protection.",
+      "sha256": "56aa035fb1155992da0e853576fa308121cf5c540dbd22154cfbb4af4f72bb2c",
+      "lineCount": 267,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          267
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-open-path-native.ts",
+      "purpose": "Native default-application open adapter for validated document paths.",
+      "sha256": "a6898ef343761be8d173212edd9c51e41387fc516ece7789f0788792b36c8b7b",
+      "lineCount": 73,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-open-path-provider.ts",
+      "purpose": "Runtime-side HTTP provider for validated open-path operations.",
+      "sha256": "cdc401ed37049d62b14914d2fe4224c0b46364c448998a6de352bddece165fef",
+      "lineCount": 109,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-open-path.ts",
+      "purpose": "Open-path request and result contract with bounded input validation.",
+      "sha256": "f9ae073cf39b0b01054d22d7fe7fd11492c9f0d5b3bffcf57cc365d8ac6caef2",
+      "lineCount": 126,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-page-routes.ts",
+      "purpose": "Desktop route/page mapping and page-path selection.",
+      "sha256": "f713d8f119905658ed868317608f1e1898446e56398704c4a742990cbbf082ed",
+      "lineCount": 52,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-runtime-environment.ts",
+      "purpose": "Construction and scrubbing of runtime environments and owned capability endpoints.",
+      "sha256": "3e54ebd222eb8c931a29f05ef8ea4970fbafd6b3f7ae9ca56648536f9dbfdd09",
+      "lineCount": 49,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-settings-navigation.ts",
+      "purpose": "Bounded retry and target selection for opening TockCoder settings.",
+      "sha256": "e8e69166f9565a7c6f94f8ed96f9b2ef2c86bcf6b7f52212ce06785ae3e74d07",
+      "lineCount": 34,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-window-commands.ts",
+      "purpose": "Allow-listed native window command contract and owner checks.",
+      "sha256": "54b986f374690dc6aca048716c9232ecf37baa480a69120500b027f40813a0d1",
+      "lineCount": 51,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/web-clip-frame.ts",
+      "purpose": "Web Clip frame partition, document, navigation, and request filtering helpers.",
+      "sha256": "725918a22296970987f83eceeccc2992826abd65b681aad30baa9ecc02551a12",
+      "lineCount": 79,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-channel-lifecycle.test.ts",
+      "purpose": "Shared channel lifecycle and cancellation regression tests.",
+      "sha256": "782560719010d1d6a6c1421836c8cd03afba7fcbf4a32053c068bd1be1482e57",
+      "lineCount": 43,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-copy-path.test.ts",
+      "purpose": "Copy-path contract, provider, authenticated channel, cancellation, and replay-cap tests.",
+      "sha256": "6d6a29f98e80ddba55f1434393f1bc4d753d9f765c618013944d1cf696063e0c",
+      "lineCount": 221,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          221
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-navigation.test.ts",
+      "purpose": "Runtime navigation policy tests.",
+      "sha256": "42c2e498a1b3d6deea033d6c66f552551a75d29caeb6d2ec00427ad00e672548",
+      "lineCount": 17,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-open-path-channel.test.ts",
+      "purpose": "Open-path channel authentication, replay, request limits, and in-flight cancellation tests.",
+      "sha256": "ebbd08820b021dbfa516819329dc9f40850f986498c9ff4ffa516843970e669f",
+      "lineCount": 114,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          114
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-open-path.test.ts",
+      "purpose": "Open-path contract, provider, and native-dispatch adapter tests.",
+      "sha256": "dd735877128d17b03e3ff2105a587bc2896ed2e90250b899a70232fb26fa5ab8",
+      "lineCount": 36,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          36
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-page-routes.integration.ts",
+      "purpose": "Desktop page-route integration test against the staged DSH runtime.",
+      "sha256": "1597ca7ad406845648ba566cd6b5833277dffce71ad8dea3b5732ebe16da5637",
+      "lineCount": 59,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-runtime-environment.test.ts",
+      "purpose": "Runtime environment scrubbing, channel wiring, and Web Clip fixture gating tests.",
+      "sha256": "239df0845a8a5f30f83f026281738c7919c0f05788ad1c59f2aa16423ffc244e",
+      "lineCount": 97,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-settings-navigation.test.ts",
+      "purpose": "Settings navigation wait, retry, idempotence, and bounded-stop tests.",
+      "sha256": "bdb79dc42248f397dff9743ff1b6af2bf6478efe8633006036f7ebe28e03cbe9",
+      "lineCount": 79,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-window-commands.test.ts",
+      "purpose": "Native window command allow-list, owner availability, and zoom bound tests.",
+      "sha256": "f5379a8c76630f09f014139075b9386042c18dddd80cca475a4e66e991c58e43",
+      "lineCount": 98,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/web-clip-frame.test.ts",
+      "purpose": "Web Clip frame authorization, size, detach, navigation, credential, and response-filter tests.",
+      "sha256": "155ba89c931155f67ef1d0510b50a176ffc6091182c7c6c3431eeca2b1f12e0a",
+      "lineCount": 78,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    }
+  ],
+  "parentVerification": {
+    "reviewer": "/root",
+    "independentOriginalCurrent": ".beads/reports/2026-10-20-tocktutor-copy-path-parent-reproduction.json",
+    "publicTests": ".beads/reports/2026-10-20-tocktutor-copy-path-parent-tests.json",
+    "passed": 32,
+    "rootNoEmit": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exitCode": 2,
+      "log": "/tmp/tocktutor-copy-path-parent-types-20261020.log",
+      "disposition": "Concurrent owner test type error only at tests/user-raycast-svg-font-name-native.test.ts:181:47; owner notified, source untouched. Requires a fresh passing check; not a TockTutor finding."
+    },
+    "diffReview": "Parent read complete original copy channel, open capacity branch and exact final source/test diff; public old/current over-cap result copied -> unavailable; restart and replay verified.",
+    "nativeLimitations": "Controlled callback; no Electron, clipboard or installed artifact claim.",
+    "rootNoEmitRecovery": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exitCode": 0,
+      "log": "/tmp/tocktutor-copy-path-parent-types-green-20261020.log",
+      "note": "Concurrent owner fixed its test typing; fresh rerun passed. Final owner frozen-snapshot check is separately pending."
+    }
+  }
+}

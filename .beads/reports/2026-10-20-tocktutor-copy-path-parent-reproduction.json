@@ -1,0 +1,54 @@
+{
+  "createdAt": "2026-10-20T01:19:16.362Z",
+  "reviewer": "/root",
+  "rootPid": 79791,
+  "baseRevision": "afee6d5f",
+  "sourcePath": "src/desktop-copy-path-channel.ts",
+  "beforeSha256": "29ba89f02ad83289d525c0b54ff8c4ab8326222ebec618521ad94795cc4f7e1d",
+  "currentSha256": "967e1f6ea7856716ab469dc58889164499b90ba81071d0a7f287957142abd066",
+  "method": "Independent public HTTP comparison of pinned pre-fix and current channels; real authentication/validation/replay/restart paths, controlled clipboard callback.",
+  "before": {
+    "maximum": 10000,
+    "duplicate": {
+      "operationId": "copy-0",
+      "status": "denied"
+    },
+    "overflow": {
+      "operationId": "copy-overflow",
+      "status": "copied"
+    },
+    "effectsAtCapacity": 10001,
+    "restarted": {
+      "operationId": "copy-0",
+      "status": "copied"
+    },
+    "effectsAfterRestart": 10002,
+    "milliseconds": 15065
+  },
+  "after": {
+    "maximum": 10000,
+    "duplicate": {
+      "operationId": "copy-0",
+      "status": "denied"
+    },
+    "overflow": {
+      "operationId": "copy-overflow",
+      "status": "unavailable"
+    },
+    "effectsAtCapacity": 10000,
+    "restarted": {
+      "operationId": "copy-0",
+      "status": "copied"
+    },
+    "effectsAfterRestart": 10001,
+    "milliseconds": 15805
+  },
+  "limitations": [
+    "No system clipboard or Electron use; controlled native effect.",
+    "No native or installed-artifact behavior claim."
+  ],
+  "cleanup": {
+    "bothChannelsStoppedInFinally": true,
+    "privateModuleRootRemoved": true
+  }
+}

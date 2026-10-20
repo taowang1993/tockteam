@@ -174,5 +174,48 @@ test('copy-path channel stops an in-flight clipboard effect before it is committ
   assert.deepEqual(await (await request).json(), { operationId: 'operation-1', status: 'cancelled' })
 })
 
+test('copy-path channel bounds replay memory and resets it with the channel lifetime', async t => {
+  const maximumOperations = 10_000
+  let effects = 0
+  const channel = new DesktopCopyPathChannel({
+    isAvailable: () => true,
+    onCopy: async value => {
+      effects += 1
+      return { operationId: value.operationId, status: 'copied' }
+    },
+  })
+  let environment = await channel.start()
+  const send = async (operationId: string): Promise<{ operationId: string; status: string }> => {
+    const response = await fetch(environment.endpoint, {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${environment.token}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify(input({ operationId })),
+    })
+    assert.equal(response.ok, true)
+    return await response.json() as { operationId: string; status: string }
+  }
+  const started = performance.now()
+  try {
+    for (let index = 0; index < maximumOperations; index += 1) {
+      const operationId = `capacity-${index}`
+      assert.deepEqual(await send(operationId), { operationId, status: 'copied' })
+    }
+    assert.deepEqual(await send('capacity-0'), { operationId: 'capacity-0', status: 'denied' })
+    assert.deepEqual(await send('capacity-over-limit'), { operationId: 'capacity-over-limit', status: 'unavailable' })
+    assert.equal(effects, maximumOperations)
+    await channel.stop()
+
+    environment = await channel.start()
+    assert.deepEqual(await send('capacity-0'), { operationId: 'capacity-0', status: 'copied' })
+    assert.equal(effects, maximumOperations + 1)
+  } finally {
+    await channel.stop()
+    t.diagnostic(`public channel replay-cap exercise completed in ${(performance.now() - started).toFixed(1)} ms`)
+  }
+})
+
 void DesktopCopyPathProvider
 void httpRequest

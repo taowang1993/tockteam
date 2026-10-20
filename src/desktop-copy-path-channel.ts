@@ -238,6 +238,11 @@ export class DesktopCopyPathChannel {
       jsonResponse(response, 200, { operationId: input.operationId, status: 'denied' })
       return
     }
+    // Bound replay memory for this channel lifetime; restart after 10,000 copies.
+    if (this.consumed.size >= 10_000) {
+      jsonResponse(response, 200, { operationId: input.operationId, status: 'unavailable' })
+      return
+    }
     this.consumed.add(input.operationId)
     let result: DesktopCopyPathResult
     try {

@@ -1,0 +1,22 @@
+{
+  "createdAt": "2026-10-20T01:19:36.038Z",
+  "command": [
+    ".stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/desktop-copy-path.test.ts",
+    "tests/desktop-navigation.test.ts",
+    "tests/desktop-open-path-channel.test.ts",
+    "tests/desktop-open-path.test.ts",
+    "tests/desktop-runtime-environment.test.ts",
+    "tests/desktop-settings-navigation.test.ts",
+    "tests/desktop-window-commands.test.ts",
+    "tests/web-clip-frame.test.ts"
+  ],
+  "log": "/tmp/tocktutor-copy-path-parent-tests-20261020.log",
+  "rootPid": 80057,
+  "processGroup": 80057,
+  "exitCode": 0,
+  "cleanupVerified": true
+}
