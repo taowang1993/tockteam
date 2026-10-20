@@ -2,12 +2,18 @@
 #include <cmath>
 #include <cstddef>
 #include <optional>
+#include <tuple>
 #include <utility>
 #include <vector>
 
 namespace UserRaycastMenuSVGFontFace {
 struct Range { double minimum,maximum; };
 struct Match { size_t index; double weight; };
+enum class Style { Normal, Oblique, Italic };
+// Canonical metadata for one already matched family. Width is a percentage;
+// only Oblique uses angle ranges. Descriptor/axis normalization is upstream.
+struct Face { Range weight,width; Style style; Range angle; };
+struct Selected { size_t index; double weight,width,angle; bool italic; };
 inline std::optional<Match> weight(const std::vector<Range>& faces, double requested, size_t& work) {
   if (!std::isfinite(requested) || requested<1 || requested>1000 || faces.empty() || faces.size()>256
     || work>8192 || faces.size()>8192-work) return {};
@@ -35,5 +41,41 @@ inline std::optional<Match> weight(const std::vector<Range>& faces, double reque
     if (rank<bestRank) { best=Match{index,value}; bestRank=rank; }
   }
   return best;
+}
+inline std::optional<Selected> normal(const std::vector<Face>& faces, double requestedWeight, size_t& work) {
+  if (!std::isfinite(requestedWeight) || requestedWeight<1 || requestedWeight>1000 || faces.empty() || faces.size()>256
+    || work>8192 || faces.size()>8192-work) return {};
+  auto ordered=[](const Range& range) { return std::isfinite(range.minimum) && std::isfinite(range.maximum) && range.minimum<=range.maximum; };
+  for (const auto& face:faces) {
+    if (!ordered(face.weight) || face.weight.minimum<1 || face.weight.maximum>1000
+      || !ordered(face.width) || face.width.minimum<=0 || face.width.maximum>1e9
+      || !ordered(face.angle) || face.angle.minimum<-90 || face.angle.maximum>90
+      || (face.style!=Style::Normal && face.style!=Style::Oblique && face.style!=Style::Italic)
+      || (face.style!=Style::Oblique && (face.angle.minimum!=0 || face.angle.maximum!=0))) return {};
+  }
+  auto coordinate=[](double wanted, const Range& range) { return wanted<range.minimum ? range.minimum : wanted>range.maximum ? range.maximum : wanted; };
+  // The admitted SVG style has normal width/style. Compare actual coordinates
+  // in CSS search order before weight; avoid rounded distance subtraction.
+  using Rank=std::tuple<unsigned,double,unsigned,double>;
+  std::optional<Rank> best;
+  std::vector<Range> candidates;
+  std::vector<size_t> indices;
+  candidates.reserve(faces.size()); indices.reserve(faces.size());
+  for (size_t index=0;index<faces.size();++index) {
+    const auto& face=faces[index];
+    double width=coordinate(100,face.width), angle=face.style==Style::Oblique ? coordinate(0,face.angle) : 0;
+    unsigned widthGroup=width==100 ? 0 : width<100 ? 1 : 2;
+    unsigned styleGroup=face.style==Style::Italic ? 1 : angle<0 ? 2 : 0;
+    Rank rank{widthGroup,width<100 ? -width : width,styleGroup,angle<0 ? -angle : angle};
+    if (!best || rank<*best) { best=rank; candidates.clear(); indices.clear(); }
+    if (rank==*best) { candidates.push_back(face.weight); indices.push_back(index); }
+  }
+  // Keep the whole operation atomic when filtering fits but its remaining
+  // weight candidates exceed the allowance. weight() charges that final set.
+  size_t tentative=work+faces.size();
+  auto matched=weight(candidates,requestedWeight,tentative); if (!matched) return {};
+  size_t index=indices[matched->index]; const auto& face=faces[index];
+  work=tentative;
+  return Selected{index,matched->weight,coordinate(100,face.width),face.style==Style::Oblique ? coordinate(0,face.angle) : 0,face.style==Style::Italic};
 }
 }
