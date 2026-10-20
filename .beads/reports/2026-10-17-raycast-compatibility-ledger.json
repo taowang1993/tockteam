@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source f435ce1fa8c61fbf9e713ae4b0eedb50981ec2de adds raw SVG Text/Tspan source collection with reserved bounded work and original UTF16 chunk/span identity. Compiled nil RED->GREEN2, expanded41 exposed separate now-saved BOM fix12bd5f6d, final3fixtures133data/noEmit0, independentall3/current0.660pins37IDs/bothfalse; actualnative/fullacceptanceOPEN.",
+  "checkpoint": "Source 55374ce1a9241e6eaa43995223cc9dcf1cbe1d51 maps admitted SVG text x/y lists to caller-addressable codepoints with original node/list ownership. Compiled nil RED to GREEN2; final4 fixtures189 data checks and noEmit0; independent all-three-reference review0 findings.662 checked pins/37 IDs; native and full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2656,6 +2656,14 @@
     {
       "path": "tests/user-raycast-svg-text-content-native.test.ts",
       "sha256": "f7cda4f7ce390cd8791197eb8d4dd52e020e4191953756a4b9b656b621ad3471"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-position.h",
+      "sha256": "7382d2e40c01d7f4af31fec77e06d926fc2b55cebf861b545bec92501a6b1f0f"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-position-native.test.ts",
+      "sha256": "b3c3a79736de373a8bfa293c53681f61c5c53d040fca476286ea519f4e930ee2"
     }
   ],
   "verification": {
@@ -10491,6 +10499,26 @@
       "installedChanged": false,
       "fullAcceptance": false,
       "ledgerPins": 660
+    },
+    "nativeMenuSVGTextPosition": {
+      "sourceCommit": "55374ce1a9241e6eaa43995223cc9dcf1cbe1d51",
+      "report": ".beads/reports/2026-10-20-raycast-svg-text-position.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-text-position.json",
+      "proofSha256": "461e171f218a283f374616a7020a5cf63512ada43b810706dc5c8a944b2c14f3",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.17"
+      ],
+      "currentConfirmedFindings": 0,
+      "parentTests": 4,
+      "parentDataCases": 189,
+      "independentTests": 4,
+      "independentDataCases": 189,
+      "countsOverlap": true,
+      "nativeModuleLoaded": false,
+      "actualDrawingExecuted": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 662
     }
   },
   "requirements": [
