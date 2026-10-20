@@ -43,13 +43,26 @@ int main() {
   while (std::getline(std::cin,line)) { @autoreleasepool {
     NSData *data=[NSData dataWithBytes:line.data() length:line.size()];
     NSDictionary *row=[NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+    NSDictionary *batch=[row[@"batch"] isKindOfClass:NSDictionary.class] ? row[@"batch"] : nil;
+    size_t remaining=batch ? [batch[@"capacity"] unsignedIntegerValue] : 0;
+    size_t attempts=batch ? [batch[@"attempts"] unsignedIntegerValue] : 1;
+    if (!attempts || attempts>8) { std::cout << "null\n"; continue; }
+    NSMutableArray *admissions=[NSMutableArray arrayWithCapacity:attempts],*outcomes=[NSMutableArray arrayWithCapacity:attempts];
     size_t calls=0,reserved=0;
     bool accepted=false,deny=[row[@"denyReserve"] boolValue];
-    auto reserve=[&](size_t amount) { calls++; reserved=amount; accepted=!deny; return accepted; };
-    auto result=joined(point(row[@"at"]),endpoint(row[@"incoming"]),endpoint(row[@"outgoing"]),number(row[@"width"]),number(row[@"limit"]),reserve);
+    auto reserve=[&](size_t amount) {
+      calls++; reserved=amount; accepted=!deny && (!batch || amount<=remaining);
+      if (accepted && batch) remaining-=amount;
+      return accepted;
+    };
+    std::optional<Join> result;
+    for (size_t i=0;i<attempts;++i) {
+      result=joined(point(row[@"at"]),endpoint(row[@"incoming"]),endpoint(row[@"outgoing"]),number(row[@"width"]),number(row[@"limit"]),reserve);
+      [admissions addObject:@(accepted)]; [outcomes addObject:@(result.has_value())];
+    }
     id shape=NSNull.null;
     if (result) shape=joinObject(*result);
-    NSDictionary *output=@{@"name":row[@"name"] ?: NSNull.null,@"shape":shape,@"reserveCalls":@(calls),@"reserved":@(reserved),@"accepted":@(accepted)};
+    NSDictionary *output=@{@"name":row[@"name"] ?: NSNull.null,@"shape":shape,@"reserveCalls":@(calls),@"reserved":@(reserved),@"accepted":@(accepted),@"admissions":admissions,@"outcomes":outcomes,@"remaining":@(remaining)};
     NSData *encoded=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
     if (!encoded) { std::cout << "null\n"; continue; }
     std::cout.write(static_cast<const char *>(encoded.bytes),encoded.length); std::cout << '\n';
@@ -78,6 +91,7 @@ type Vector = Readonly<{
   width: number | string
   limit: number | string
   denyReserve?: boolean
+  batch?: Readonly<{ capacity: number; attempts: number; outcomes: readonly boolean[]; remaining: number }>
   expected: JoinExpected
 }>
 type ObservedEdge = Readonly<{ points: readonly Hom[]; curved: boolean; source: number }>
@@ -87,6 +101,9 @@ type Observation = Readonly<{
   reserveCalls: number
   reserved: number
   accepted: boolean
+  admissions: readonly boolean[]
+  outcomes: readonly boolean[]
+  remaining: number
 }>
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
 
@@ -275,6 +292,19 @@ const adjustmentVectors: readonly Vector[] = [
 ]
 
 const vectors: readonly Vector[] = [
+  {
+    name: 'shared reserve budget rejects the second corner without replenishing unused credit', at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([-1, 0], -0.5), width: 2, limit: 100,
+    batch: { capacity: 55, attempts: 2, outcomes: [true, false], remaining: 27 }, expected: null,
+  },
+  {
+    name: 'shared reserve budget remains exhausted on the third corner', at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([-1, 0], -0.5), width: 2, limit: 100,
+    batch: { capacity: 56, attempts: 3, outcomes: [true, true, false], remaining: 0 }, expected: null,
+  },
+  {
+    name: 'shared reserve budget admits two complete corners at exact capacity', at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([-1, 0], -0.5), width: 2, limit: 100,
+    batch: { capacity: 56, attempts: 2, outcomes: [true, true], remaining: 0 },
+    expected: expected([0, 2.5, 1.5, 0], { sources: [3, 2, 1, 0], curves: [false, true, true, false], vertices: [[0, 0], [0, 1], [0, 4], [0, -1]], edges: [edge(3, false), edge(2, true, [[0, 1, 1], [1.5, 0, 0], [0, 4, 1]]), edge(1, true, [[0, 4, 1], [2.5, 0, 0], [0, -1, 1]]), edge(0, false)] }),
+  },
   ...adjustmentVectors,
   ...referenceClipVectors,
   {
@@ -410,9 +440,14 @@ test('supplied SVG stroke arc joins construct complete corners and preserve refe
       try {
         const row = actual[index]!, want = vector.expected
         assert.equal(row.name, vector.name)
-        assert.equal(row.reserveCalls, 1, `${vector.name}: reserve callback count`)
+        assert.equal(row.reserveCalls, vector.batch?.attempts ?? 1, `${vector.name}: reserve callback count`)
         assert.equal(row.reserved, 28, `${vector.name}: reserved capacity`)
-        assert.equal(row.accepted, !vector.denyReserve, `${vector.name}: reservation outcome`)
+        assert.equal(row.accepted, vector.batch ? vector.batch.outcomes.at(-1) : !vector.denyReserve, `${vector.name}: reservation outcome`)
+        if (vector.batch) {
+          assert.deepEqual(row.admissions, vector.batch.outcomes, `${vector.name}: shared admission sequence`)
+          assert.deepEqual(row.outcomes, vector.batch.outcomes, `${vector.name}: returned geometry sequence`)
+          assert.equal(row.remaining, vector.batch.remaining, `${vector.name}: remaining shared credit`)
+        }
         if (want === null) { assert.equal(row.shape, null); return }
         assert.ok(row.shape && Array.isArray(row.shape.edges), `${vector.name}: join result exists`)
         assert.equal(row.shape.count, want.sources?.length ?? want.curves?.length ?? want.edges?.length ?? want.vertices?.length ?? row.shape.count)
