@@ -5,6 +5,8 @@
 #include "user-raycast-menu-svg-font-native.h"
 #include "user-raycast-menu-svg-stroke-union.h"
 #include "user-raycast-menu-svg-stroke-join.h"
+#include "user-raycast-menu-svg-stroke-stream.h"
+#include <utility>
 
 namespace UserRaycastMenuSVGDraw {
 // All native resources belong to one optional, fixed-size artwork render.
@@ -96,6 +98,111 @@ inline void countOutline(void *info, const CGPathElement *element) {
     }
     if (counter.outline.record(degree) && type==kCGPathElementMoveToPoint) counter.positioned=true;
   } catch (...) { counter.outline.valid=false; }
+}
+// Native preparation only; Paint and Walker do not admit this helper yet.
+// These two private paths never escape a failed stream or outline check.
+struct ArcsBuilder {
+  UserRaycastMenuSVGStrokeStream::Stream stream;
+  UserRaycastMenuSVGWalk::Budget& budget;
+  Owned<CGMutablePathRef> strips{nullptr},supplements{nullptr};
+  bool hasStrips=false;
+  ArcsBuilder(const UserRaycastMenuSVGPaint::Stroke& metrics,UserRaycastMenuSVGWalk::Budget& shared)
+    :stream(metrics.width,metrics.miter,metrics.cap<=2 ? int(metrics.cap) : -1),budget(shared) {
+    if (!stream.valid) return;
+    for (double value:metrics.space.output) if (!UserRaycastMenuSVGGeometry::bounded(value)) { stream.valid=false; return; }
+    strips.value=CGPathCreateMutable(); supplements.value=CGPathCreateMutable();
+    if (!strips.value || !supplements.value) stream.valid=false;
+  }
+  bool strip(const UserRaycastMenuSVGStrokeStream::Strip& item) {
+    if (!item.count || item.count>item.points.size()) return false;
+    CGPathMoveToPoint(strips.value,nullptr,item.start[0],item.start[1]);
+    const auto& p=item.points;
+    switch (item.count) {
+      case 1: CGPathAddLineToPoint(strips.value,nullptr,p[0][0],p[0][1]); break;
+      case 2: CGPathAddQuadCurveToPoint(strips.value,nullptr,p[0][0],p[0][1],p[1][0],p[1][1]); break;
+      case 3: CGPathAddCurveToPoint(strips.value,nullptr,p[0][0],p[0][1],p[1][0],p[1][1],p[2][0],p[2][1]); break;
+    }
+    hasStrips=true; return true;
+  }
+  bool supplement(const UserRaycastMenuSVGStrokeEmit::Plan& plan) {
+    using UserRaycastMenuSVGStrokeEmit::Kind;
+    if (plan.count>plan.commands.size()) return false;
+    for (size_t i=0;i<plan.count;++i) {
+      const auto& c=plan.commands[i];
+      switch (c.kind) {
+        case Kind::Move: CGPathMoveToPoint(supplements.value,nullptr,c.end[0],c.end[1]); break;
+        case Kind::Line: CGPathAddLineToPoint(supplements.value,nullptr,c.end[0],c.end[1]); break;
+        case Kind::Arc: CGPathAddArcToPoint(supplements.value,nullptr,c.tangent[0],c.tangent[1],c.end[0],c.end[1],c.radius); break;
+        case Kind::Close: CGPathCloseSubpath(supplements.value); break;
+        default: return false;
+      }
+    }
+    return true;
+  }
+};
+inline void collectArcs(void *info,const CGPathElement *element) {
+  auto& builder=*static_cast<ArcsBuilder *>(info);
+  if (!builder.stream.valid) return;
+  try {
+    if (!builder.budget.shape(1) || !element) { builder.stream.valid=false; return; }
+    using UserRaycastMenuSVGStrokeStream::Command;
+    Command kind; size_t count;
+    switch (element->type) {
+      case kCGPathElementMoveToPoint: kind=Command::Move; count=1; break;
+      case kCGPathElementAddLineToPoint: kind=Command::Line; count=1; break;
+      case kCGPathElementAddQuadCurveToPoint: kind=Command::Quadratic; count=2; break;
+      case kCGPathElementAddCurveToPoint: kind=Command::Cubic; count=3; break;
+      case kCGPathElementCloseSubpath: kind=Command::Close; count=0; break;
+      default: builder.stream.valid=false; return;
+    }
+    if (count && !element->points) { builder.stream.valid=false; return; }
+    UserRaycastMenuSVGStrokeStream::Point points[3]{};
+    for (size_t i=0;i<count;++i) points[i]={element->points[i].x,element->points[i].y};
+    auto reserve=[&](size_t amount) { return builder.budget.shape(amount); };
+    auto strip=[&](const auto& item) { return builder.strip(item); };
+    auto supplement=[&](const auto& plan) { return builder.supplement(plan); };
+    builder.stream.accept(kind,points,count,reserve,strip,supplement);
+  } catch (...) { builder.stream.valid=false; }
+}
+// Input is already projected and dashed in outline coordinates. A retained
+// empty path is success; nullptr is failure. No context state or fill changes.
+inline CGPathRef copyArcsOutline(CGPathRef input,const UserRaycastMenuSVGPaint::Stroke& metrics,UserRaycastMenuSVGWalk::Budget& budget) {
+  try {
+    if (!input || metrics.join!=4) return nullptr;
+    ArcsBuilder builder{metrics,budget}; if (!builder.stream.valid) return nullptr;
+    CGPathApply(input,&builder,collectArcs);
+    if (!builder.stream.valid) return nullptr;
+    auto reserve=[&](size_t amount) { return budget.shape(amount); };
+    auto supplement=[&](const auto& plan) { return builder.supplement(plan); };
+    if (!builder.stream.finish(reserve,supplement)) return nullptr;
+    for (auto center:metrics.capDots) {
+      auto plan=UserRaycastMenuSVGStrokeStream::cap(center,{0,0},metrics.width,int(metrics.cap),true,reserve);
+      if (!plan || !builder.supplement(*plan)) return nullptr;
+    }
+    Owned<CGPathRef> base(builder.hasStrips
+      ? CGPathCreateCopyByStrokingPath(builder.strips.value,nullptr,metrics.width,kCGLineCapButt,kCGLineJoinBevel,metrics.miter)
+      : CGPathCreateMutable());
+    if (!base.value) return nullptr;
+    OutlineCounter baseCount{budget,metrics.space.output},extraCount{budget,metrics.space.output};
+    if (!baseCount.outline.valid || !extraCount.outline.valid) return nullptr;
+    CGPathApply(base.value,&baseCount,countOutline);
+    if (!baseCount.outline.valid) return nullptr;
+    CGPathApply(builder.supplements.value,&extraCount,countOutline);
+    if (!extraCount.outline.valid) return nullptr;
+    if (!extraCount.outline.elements) return std::exchange(base.value,nullptr);
+    // ArcToPoint may emit extra native curves/lines. S is its actual output,
+    // and B bounds the actual butt outline; source Plan.count is not S.
+    auto plan=UserRaycastMenuSVGStrokeUnion::prepareCommands(baseCount.outline,extraCount.outline.elements,reserve);
+    if (!plan) return nullptr;
+    Owned<CGMutablePathRef> combined(CGPathCreateMutable()); if (!combined.value) return nullptr;
+    CGPathAddPath(combined.value,nullptr,base.value);
+    for (size_t i=0;i<plan->copies;++i) CGPathAddPath(combined.value,nullptr,builder.supplements.value);
+    OutlineCounter finalCount{budget,metrics.space.output};
+    if (!finalCount.outline.valid) return nullptr;
+    CGPathApply(combined.value,&finalCount,countOutline);
+    if (!finalCount.outline.valid || finalCount.outline.elements>plan->commands) return nullptr;
+    return std::exchange(combined.value,nullptr);
+  } catch (...) { return nullptr; }
 }
 struct JoinBuilder {
   UserRaycastMenuSVGStrokeJoin::Stream stream;
