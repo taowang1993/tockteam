@@ -16,6 +16,10 @@ enum class Style { Normal, Oblique, Italic };
 // only Oblique uses angle ranges. Descriptor/axis normalization is upstream.
 struct Face { Range weight,width; Style style; Range angle; };
 struct Selected { size_t index; double weight,width,angle; bool italic; };
+// The caller supplies the canonical style forms actually available in a face;
+// raw variation axes do not implicitly create other forms here.
+struct StyledFace { Range weight,width; std::optional<Range> angle,italic; };
+struct StyledSelected { size_t index; double weight,width; std::optional<double> angle,italic; };
 struct TableTraits { double weight,width; bool italic,oblique; };
 struct Axis { uint32_t tag; Range values; double defaultValue; };
 struct Variation { Range values; double defaultValue; };
@@ -86,20 +90,34 @@ inline std::optional<Match> weight(const std::vector<Range>& faces, double reque
   }
   return best;
 }
-inline std::optional<Selected> normal(const std::vector<Face>& faces, double requestedWeight, size_t& work) {
+inline std::optional<StyledSelected> normalStyled(const std::vector<StyledFace>& faces, double requestedWeight, size_t& work) {
   if (!std::isfinite(requestedWeight) || requestedWeight<1 || requestedWeight>1000 || faces.empty() || faces.size()>256
     || work>8192 || faces.size()>8192-work) return {};
   auto ordered=[](const Range& range) { return std::isfinite(range.minimum) && std::isfinite(range.maximum) && range.minimum<=range.maximum; };
   for (const auto& face:faces) {
     if (!ordered(face.weight) || face.weight.minimum<1 || face.weight.maximum>1000
       || !ordered(face.width) || face.width.minimum<=0 || face.width.maximum>1e9
-      || !ordered(face.angle) || face.angle.minimum<-90 || face.angle.maximum>90
-      || (face.style!=Style::Normal && face.style!=Style::Oblique && face.style!=Style::Italic)
-      || (face.style!=Style::Oblique && (face.angle.minimum!=0 || face.angle.maximum!=0))) return {};
+      || (!face.angle && !face.italic)
+      || (face.angle && (!ordered(*face.angle) || face.angle->minimum<-90 || face.angle->maximum>90))
+      || (face.italic && (!ordered(*face.italic) || face.italic->minimum<0 || face.italic->maximum>1))) return {};
   }
   auto coordinate=[](double wanted, const Range& range) { return wanted<range.minimum ? range.minimum : wanted>range.maximum ? range.maximum : wanted; };
-  // The admitted SVG style has normal width/style. Compare actual coordinates
-  // in CSS search order before weight; avoid rounded distance subtraction.
+  struct Choice { std::pair<unsigned,double> rank; std::optional<double> angle,italic; };
+  auto style=[&](const StyledFace& face) {
+    Choice result{{3,0},{},{}};
+    if (face.angle) {
+      double value=coordinate(0,*face.angle);
+      result=Choice{{value<0 ? 2u : 0u,value<0 ? -value : value},value,{}};
+    }
+    if (face.italic) {
+      double value=coordinate(0,*face.italic);
+      std::pair<unsigned,double> rank{1,value};
+      if (rank<result.rank) result=Choice{rank,{},value};
+    }
+    return result;
+  };
+  // CSS normal style searches nonnegative angles, then italic coordinates,
+  // then negative angles. Preserve the chosen kind, including italic zero.
   using Rank=std::tuple<unsigned,double,unsigned,double>;
   std::optional<Rank> best;
   std::vector<Range> candidates;
@@ -107,10 +125,9 @@ inline std::optional<Selected> normal(const std::vector<Face>& faces, double req
   candidates.reserve(faces.size()); indices.reserve(faces.size());
   for (size_t index=0;index<faces.size();++index) {
     const auto& face=faces[index];
-    double width=coordinate(100,face.width), angle=face.style==Style::Oblique ? coordinate(0,face.angle) : 0;
+    double width=coordinate(100,face.width); auto chosen=style(face);
     unsigned widthGroup=width==100 ? 0 : width<100 ? 1 : 2;
-    unsigned styleGroup=face.style==Style::Italic ? 1 : angle<0 ? 2 : 0;
-    Rank rank{widthGroup,width<100 ? -width : width,styleGroup,angle<0 ? -angle : angle};
+    Rank rank{widthGroup,width<100 ? -width : width,chosen.rank.first,chosen.rank.second};
     if (!best || rank<*best) { best=rank; candidates.clear(); indices.clear(); }
     if (rank==*best) { candidates.push_back(face.weight); indices.push_back(index); }
   }
@@ -119,8 +136,21 @@ inline std::optional<Selected> normal(const std::vector<Face>& faces, double req
   size_t tentative=work+faces.size();
   auto matched=weight(candidates,requestedWeight,tentative); if (!matched) return {};
   size_t index=indices[matched->index]; const auto& face=faces[index];
-  work=tentative;
-  return Selected{index,matched->weight,coordinate(100,face.width),face.style==Style::Oblique ? coordinate(0,face.angle) : 0,face.style==Style::Italic};
+  auto chosen=style(face); work=tentative;
+  return StyledSelected{index,matched->weight,coordinate(100,face.width),chosen.angle,chosen.italic};
+}
+inline std::optional<Selected> normal(const std::vector<Face>& faces, double requestedWeight, size_t& work) {
+  if (faces.empty() || faces.size()>256 || work>8192 || faces.size()>8192-work) return {};
+  std::vector<StyledFace> canonical; canonical.reserve(faces.size());
+  for (const auto& face:faces) {
+    if ((face.style!=Style::Normal && face.style!=Style::Oblique && face.style!=Style::Italic)
+      || (face.style!=Style::Oblique && (face.angle.minimum!=0 || face.angle.maximum!=0))) return {};
+    canonical.push_back(StyledFace{face.weight,face.width,
+      face.style==Style::Italic ? std::nullopt : std::optional<Range>(face.angle),
+      face.style==Style::Italic ? std::optional<Range>(Range{1,1}) : std::nullopt});
+  }
+  auto selected=normalStyled(canonical,requestedWeight,work); if (!selected) return {};
+  return Selected{selected->index,selected->weight,selected->width,selected->angle.value_or(0),selected->italic.has_value()};
 }
 inline std::optional<TableTraits> os2(const uint8_t *data, size_t size) {
   if (!data || size<2 || size>65536) return {};
