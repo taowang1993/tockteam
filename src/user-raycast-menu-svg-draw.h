@@ -99,6 +99,59 @@ inline void countOutline(void *info, const CGPathElement *element) {
     if (counter.outline.record(degree) && type==kCGPathElementMoveToPoint) counter.positioned=true;
   } catch (...) { counter.outline.valid=false; }
 }
+template<class Draw> inline CGImageRef copyStrokeCoverage(
+    const UserRaycastMenuSVGGeometry::Matrix& output, UserRaycastMenuSVGWalk::Budget& budget, Draw draw) {
+  try {
+    // Union binary samples before averaging. Antialiased source-over fills
+    // would inflate coincident edges and leave seams between adjoining parts.
+    auto scaled=UserRaycastMenuSVGGeometry::multiply({8,0,0,8,0,0},output);
+    if (!scaled || !budget.layer() || !budget.layer() || !budget.image(65536-1024)) return nullptr;
+    Owned<CGColorSpaceRef> gray(CGColorSpaceCreateDeviceGray()); if (!gray.value) return nullptr;
+    Owned<CGContextRef> scratch(CGBitmapContextCreate(nullptr,256,256,8,256,gray.value,kCGImageAlphaNone));
+    if (!scratch.value) return nullptr;
+    CGContextSetAllowsAntialiasing(scratch.value,false); CGContextSetShouldAntialias(scratch.value,false);
+    CGContextSetGrayFillColor(scratch.value,0,1); CGContextFillRect(scratch.value,CGRectMake(0,0,256,256));
+    CGContextConcatCTM(scratch.value,transform(*scaled));
+    CGContextSetGrayFillColor(scratch.value,1,1);
+    bool valid=true;
+    // One call is one nonzero-fill operand, including any internal holes.
+    // Only separate calls are ORed; never split a native stroke's contours.
+    auto add=[&](CGPathRef component) {
+      if (!valid || !component) return valid=false;
+      OutlineCounter count{budget,*scaled};
+      CGPathApply(component,&count,countOutline);
+      if (!count.outline.valid || !budget.shape(count.outline.elements)) return valid=false;
+      CGContextBeginPath(scratch.value); CGContextAddPath(scratch.value,component); CGContextFillPath(scratch.value);
+      return true;
+    };
+    // Failure stays private, even if a callback ignores an add rejection.
+    if (!draw(add) || !valid) return nullptr;
+    Owned<CGContextRef> reduced(CGBitmapContextCreate(nullptr,32,32,8,32,gray.value,kCGImageAlphaNone));
+    auto format=[](CGContextRef context,size_t side) {
+      CGColorSpaceRef space=CGBitmapContextGetColorSpace(context);
+      return CGBitmapContextGetWidth(context)==side && CGBitmapContextGetHeight(context)==side
+        && CGBitmapContextGetBytesPerRow(context)==side && CGBitmapContextGetBitsPerComponent(context)==8
+        && CGBitmapContextGetBitsPerPixel(context)==8 && CGBitmapContextGetAlphaInfo(context)==kCGImageAlphaNone
+        && space && CGColorSpaceGetModel(space)==kCGColorSpaceModelMonochrome;
+    };
+    if (!reduced.value || !format(scratch.value,256) || !format(reduced.value,32)) return nullptr;
+    CGContextFlush(scratch.value);
+    const auto *source=static_cast<const uint8_t *>(CGBitmapContextGetData(scratch.value));
+    auto *target=static_cast<uint8_t *>(CGBitmapContextGetData(reduced.value));
+    if (!source || !target) return nullptr;
+    for (size_t y=0;y<32;++y) for (size_t x=0;x<32;++x) {
+      unsigned covered=0;
+      for (size_t dy=0;dy<8;++dy) for (size_t dx=0;dx<8;++dx) {
+        uint8_t sample=source[(y*8+dy)*256+x*8+dx];
+        if (sample!=0 && sample!=255) return nullptr;
+        covered+=sample==255;
+      }
+      target[y*32+x]=uint8_t((255*covered+32)/64);
+    }
+    // The snapshot owns its storage after both bitmap contexts are released.
+    return CGBitmapContextCreateImage(reduced.value);
+  } catch (...) { return nullptr; }
+}
 // Native preparation only; Paint and Walker do not admit this helper yet.
 // These two private paths never escape a failed stream or outline check.
 struct ArcsBuilder {
