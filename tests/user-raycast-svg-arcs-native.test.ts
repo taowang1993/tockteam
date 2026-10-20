@@ -67,6 +67,7 @@ type JoinExpected = null | Readonly<{
   curves?: readonly boolean[]
   edges?: readonly EdgeExpected[]
   vertices?: readonly Point[]
+  plane?: Readonly<{ normal: Point; distance: number }>
   radii: readonly [number, number, number, number]
 }>
 type Vector = Readonly<{
@@ -101,7 +102,90 @@ const circularArcControls = (center: Point, start: Point, end: Point): readonly 
   const middle: Hom = [weight * center[0] + (start[0] + end[0] - 2 * center[0]) / (2 * weight), weight * center[1] + (start[1] + end[1] - 2 * center[1]) / (2 * weight), weight]
   return [[start[0], start[1], 1], middle, [end[0], end[1], 1]]
 }
+// Candidate fragment for tests/user-raycast-svg-arcs-native.test.ts.
+// Uses the existing Vector/ep/expected/edge/circularArcControls helpers. All expected
+// intersections below come from the separate supplied reference probe and its known
+// circle centers, not the production implicit-circle or clipping-root calculation.
+const referenceClipVectors: readonly Vector[] = [
+  {
+    name: 'symmetric intersecting arcs are clipped by the one-unit reference arc',
+    at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([0, 1], 0.5), width: 2, limit: 1,
+    expected: expected([0, 3, 3, 0], {
+      plane: { normal: [Math.SQRT1_2, -Math.SQRT1_2], distance: 1 },
+      sources: [3, 2, -1, 1, 0], curves: [false, true, false, true, false],
+      vertices: [
+        [0, 0], [1, 0],
+        [0.9663869079363128, -0.44782665443678216],
+        [0.4478266544367817, -0.9663869079363128], [0, -1],
+      ],
+      edges: [
+        edge(3, false),
+        edge(2, true, circularArcControls([-2, 0], [1, 0], [0.9663869079363128, -0.44782665443678216])),
+        edge(-1, false),
+        edge(1, true, circularArcControls([0, 2], [0.4478266544367817, -0.9663869079363128], [0, -1])),
+        edge(0, false),
+      ],
+    }),
+  },
+  {
+    name: 'asymmetric reference arc keeps both clipped source arcs',
+    at: [0, 0], incoming: ep([1, 0], 0.25), outgoing: ep([0, 1], 0.5), width: 2, limit: 1,
+    expected: expected([0, 5, 3, 0], {
+      plane: { normal: [0.6594041757458742, -0.7517886225588309], distance: 0.9992878976403008 },
+      sources: [3, 2, -1, 1, 0], curves: [false, true, false, true, false],
+      vertices: [
+        [0, 0], [1, 0],
+        [0.9602074923836019, -0.4870026714875273],
+        [0.3929712117822648, -0.9845334412270104], [0, -1],
+      ],
+      edges: [
+        edge(3, false),
+        edge(2, true, circularArcControls([-2, 0], [1, 0], [0.9602074923836019, -0.4870026714875273])),
+        edge(-1, false),
+        edge(1, true, circularArcControls([0, 4], [0.3929712117822648, -0.9845334412270104], [0, -1])),
+        edge(0, false),
+      ],
+    }),
+  },
+  {
+    name: 'strict reference clip removes the outside bevel while retaining the opposite source line',
+    at: [0, 0], incoming: ep([1, 0], -1 / 2.001), outgoing: ep([Math.cos(0.7), Math.sin(0.7)], 1 / 1.001), width: 2, limit: 1,
+    expected: expected([0, 1.001, 2.001, 0], {
+      plane: { normal: [0.12125464770771094, -0.9926214335834578], distance: 0.9913247206159873 },
+      sources: [3, 2, -1, 0], curves: [false, true, false, false],
+      vertices: [
+        [0, 0], [Math.sin(0.7), -Math.cos(0.7)],
+        [0.3815583162389503, -0.9520840165507339], [0, -0.9986936480277389],
+      ],
+      edges: [
+        edge(3, false),
+        edge(2, true, circularArcControls(
+          [-Math.sin(0.7) / (1 / 1.001), Math.cos(0.7) / (1 / 1.001)],
+          [Math.sin(0.7), -Math.cos(0.7)],
+          [0.3815583162389503, -0.9520840165507339],
+        )),
+        edge(-1, false),
+        edge(0, false),
+      ],
+    }),
+  },
+]
+
+
 const vectors: readonly Vector[] = [
+  ...referenceClipVectors,
+  {
+    name: 'exact-reversal curved corner clips on the forward reference line', at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([-1, 0], 0.5), width: 2, limit: 1,
+    expected: expected([0, 3, 3, 0], { sources: [3, 2, -1, 1, 0], curves: [false, true, false, true, false], plane: { normal: [1, 0], distance: 1 }, vertices: [[0, 0], [0, 1], [1, Math.sqrt(8) - 2], [1, 2 - Math.sqrt(8)], [0, -1]] }),
+  },
+  {
+    name: 'rotated translated and scaled asymmetric reference cut keeps physical radii', at: [10, 20], incoming: ep([0, 3], 0.25), outgoing: ep([-7, 0], 0.5), width: 4, limit: 1,
+    expected: expected([0, 10, 6, 0], { sources: [3, 2, -1, 1, 0], curves: [false, true, false, true, false], vertices: [[10, 20], [10, 22], [10 + 2 * 0.4870026714875273, 20 + 2 * 0.9602074923836019], [10 + 2 * 0.9845334412270104, 20 + 2 * 0.3929712117822648], [12, 20]] }),
+  },
+  {
+    name: 'reflected strict cut removes the bevel after translation and scaling', at: [10, 20], incoming: ep([1, 0], 1 / 2.001), outgoing: ep([Math.cos(0.7), -Math.sin(0.7)], -1 / 1.001), width: 4, limit: 1,
+    expected: expected([0, 2.002, 4.002, 0], { sources: [0, -1, 2, 3], curves: [false, false, true, false], vertices: [[10, 20], [10, 20 + 2 * 0.9986936480277389], [10 + 2 * 0.3815583162389503, 20 + 2 * 0.9520840165507339], [10 + 2 * Math.sin(0.7), 20 + 2 * Math.cos(0.7)]] }),
+  },
   {
     name: 'left-turn miter produces clockwise full corner', at: [0, 0], incoming: ep([1, 0]), outgoing: ep([0, 1]), width: 2, limit: 4,
     expected: expected([0, 0, 0, 0], { sources: [3, 2, 1, 0], curves: [false, false, false, false], vertices: [[0, 0], [1, 0], [1, -1], [0, -1]] }),
@@ -198,7 +282,7 @@ function assertClose(actual: unknown, expectedValue: number, scale: number, labe
   assert.ok(Math.abs(actual - expectedValue) <= tolerance, `${label}: ${actual} differs from ${expectedValue} by more than ${tolerance}`)
 }
 
-test('supplied SVG stroke arc join vectors cover full miter and round fallback construction', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
+test('supplied SVG stroke arc joins construct complete corners and preserve reference cuts', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-stroke-arcs-')), root = `${temporary}.noindex`
   renameSync(temporary, root); chmodSync(root, 0o700)
   const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
@@ -231,7 +315,18 @@ test('supplied SVG stroke arc join vectors cover full miter and round fallback c
         assert.equal(row.shape.count, want.sources?.length ?? want.curves?.length ?? want.edges?.length ?? want.vertices?.length ?? row.shape.count)
         if (want.sources) assert.deepEqual(row.shape.edges.map(item => item.source), want.sources, `${vector.name}: source provenance`)
         if (want.curves) assert.deepEqual(row.shape.edges.map(item => item.curved), want.curves, `${vector.name}: curve flags`)
-        assert.deepEqual(row.shape.radii, want.radii, `${vector.name}: physical source radii`)
+        want.radii.forEach((radius, source) => assertClose(row.shape!.radii[source], radius, Math.max(1, Math.abs(radius)), `${vector.name}: source ${source} radius`))
+        row.shape.edges.forEach((item, index) => {
+          assert.deepEqual(item.points[2], row.shape!.edges[(index + 1) % row.shape!.count]!.points[0], `${vector.name}: connected closure`)
+          assert.equal(item.points[0]![2], 1)
+          assert.equal(item.points[2]![2], 1)
+          assert.ok(item.points[1]![2] >= 0 && item.points[1]![2] <= 1, `${vector.name}: minor-arc weight`)
+          if (want.plane) for (const t of [0, 0.125, 0.25, 0.5, 0.75, 0.875, 1]) {
+            const u = 1 - t, hom = [0, 1, 2].map(axis => u * u * item.points[0]![axis]! + 2 * u * t * item.points[1]![axis]! + t * t * item.points[2]![axis]!)
+            const projection = (want.plane.normal[0] * hom[0]! + want.plane.normal[1] * hom[1]!) / hom[2]!
+            assert.ok(projection <= want.plane.distance + 1e-12, `${vector.name}: retained sample lies inside independent reference cut`)
+          }
+        })
         if (want.edges) {
           assert.equal(row.shape.edges.length, want.edges.length)
           want.edges.forEach((edgeWant, edgeIndex) => {
@@ -270,7 +365,7 @@ test('supplied SVG stroke arc join vectors cover full miter and round fallback c
       } catch (cause) { failures.push(new Error(vector.name, { cause })) }
     })
     if (failures.length) throw new AggregateError(failures, `${failures.length} supplied stroke-arcs vectors failed`)
-    t.diagnostic(`${vectors.length} supplied full-miter and round-fallback join vectors; no rendering, font, image, or graphics API calls`)
+    t.diagnostic(`${vectors.length} supplied complete-corner join vectors, including reference-arc cuts; no rendering, font, image, or graphics API calls`)
   } finally {
     const after = lstatSync(root)
     assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')

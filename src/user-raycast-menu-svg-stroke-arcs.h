@@ -67,6 +67,25 @@ inline std::optional<double> physicalRadius(double h, double k) {
   if (!(radius>0) || !std::isfinite(radius)) return {};
   return radius;
 }
+struct Reference { UserRaycastMenuSVGStrokeClip::Plane plane{}; bool cut=false; };
+inline std::optional<Reference> reference(Point point, double c, double s, double limit) {
+  auto bisector=UserRaycastMenuSVGStrokeEndpoint::direction(c>=0 ? Point{s,-1-c} : Point{1-c,-s});
+  if (!bisector) return {};
+  Point e=bisector->tangent,n{-e[1],e[0]};
+  double along=dot(e,point),across=dot(n,point),radius=std::hypot(point[0],point[1]);
+  if (along<0 || !radius || !std::isfinite(radius)) return {};
+  double angle=std::atan2(across,along),factor=angle ? angle/std::sin(angle) : 1;
+  if (radius<=limit/factor) return Reference{};
+  // The reference circle passes through the vertex, tangent to the outer
+  // bisector. Evaluate its tangent and normal distance at arc length limit.
+  double curvature=2*(across/radius)/radius;
+  if (across && !curvature) return {};
+  double sweep=curvature*limit,sine=std::sin(sweep),cosine=std::cos(sweep);
+  double distance=limit*(sweep ? sine/sweep : 1);
+  Point normal{std::fma(e[0],cosine,n[0]*sine),std::fma(e[1],cosine,n[1]*sine)};
+  if (!UserRaycastMenuSVGStrokeClip::finite(normal) || !std::isfinite(distance) || distance<0) return {};
+  return Reference{{normal,distance},true};
+}
 template<class Reserve> std::optional<Join> joined(Point at, Endpoint incoming, Endpoint outgoing, double width, double limit, Reserve& reserve) {
   using namespace UserRaycastMenuSVGStrokeClip;
   if (!reserve(28) || !UserRaycastMenuSVGStrokeJoin::bounded(at) || !UserRaycastMenuSVGStrokeJoin::metrics(width,limit) || !valid(incoming) || !valid(outgoing)) return {};
@@ -106,20 +125,20 @@ template<class Reserve> std::optional<Join> joined(Point at, Endpoint incoming, 
     auto firstSweep=minorSweep({1,0},subtract(point,a)),lastSweep=minorSweep({-c,-s},subtract(point,b));
     if (!firstSweep || !lastSweep || (k1 && (!*firstSweep || std::signbit(*firstSweep)!=std::signbit(k1)))
       || (k2 && (!*lastSweep || std::signbit(-*lastSweep)!=std::signbit(k2)))) return {};
-    // Until reference-arc clipping is connected, only return an already
-    // bounded complete corner. A clipped curved corner still fails closed.
-    if (std::max(std::abs(point[0]),std::abs(point[1]))>limit) return {};
-    auto bisector=UserRaycastMenuSVGStrokeEndpoint::direction(c>=0 ? Point{s,-1-c} : Point{1-c,-s});
-    if (!bisector) return {};
-    Point e=bisector->tangent,n{-e[1],e[0]}; double along=dot(e,point),across=dot(n,point);
-    if (along<0) return {};
-    double angle=std::atan2(across,along),factor=angle ? angle/std::sin(angle) : 1;
-    if (std::hypot(point[0],point[1])*factor>limit) return {};
+    auto boundary=reference(point,c,s,limit); if (!boundary) return {};
     if (!append({0,0},a,0,0) || !append(a,point,k1 ? *firstSweep : 0,1)
       || !append(point,b,k2 ? -*lastSweep : 0,2) || !append(b,{0,0},0,3)) return {};
     auto firstRadius=physicalRadius(h,k1),lastRadius=physicalRadius(h,k2);
     if (!firstRadius || !lastRadius) return {};
     result.radii[1]=*firstRadius; result.radii[2]=*lastRadius;
+    if (boundary->cut) {
+      Corner corner; corner.count=result.contour.count;
+      std::copy_n(result.contour.edges.begin(),corner.count,corner.edges.begin());
+      // The outer reserve(28) already admitted four source and24 output slots.
+      auto admitted=[](size_t amount) { return amount==24; };
+      auto contour=clipped(corner,boundary->plane,admitted); if (!contour) return {};
+      result.contour=*contour;
+    }
   }
   // The canonical left-turn outline is counterclockwise. Reflection changes
   // its sign, so reverse only for a positive-orientation physical frame.
