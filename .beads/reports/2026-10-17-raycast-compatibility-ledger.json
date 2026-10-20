@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56 adds explicit declared font-weight convention conversion. Finalparent4/254data/noEmit0; earlierbroader16/626data+6JSwithin16 beforefixturetypecorrection; independent4/254,current0. All648pins match; native/font/text/full37-group acceptance remainsopen.",
+  "checkpoint": "Source 6e31f68b4ea5db44bd440b9b40ac98ac5c49c170 adds pure synthetic SVG font canonicalization and coordinate preparation. Parent 17/712 data cases, including 656 synthetic and 56 Host cases, plus 6 JavaScript tests within17; typecheck0. Independent4/288; zero findings. All649 pins match. Production font adapter and native/text/GUI/installed/full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2555,7 +2555,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font-face.h",
-      "sha256": "55f4421d8b80c638b7f91132538de7bcf1695a331c52fa0c17f1c02ca94afb0a"
+      "sha256": "eb3f70da48a2cf9c62301555b795c15de0755b4ebb31878133fefcd7a5b914c3"
     },
     {
       "path": "tests/user-raycast-svg-font-face-native.test.ts",
@@ -2608,6 +2608,10 @@
     {
       "path": "tests/user-raycast-svg-font-catalog-native.test.ts",
       "sha256": "af72fec0f71aab7ba57a12379e36dc9c1ceec67c32d68f967b6b966aed6ca747"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-canonical-native.test.ts",
+      "sha256": "08fffeb63a832341baf9e67b79393113e98bc84f1673a7ba6838522e88ed7e56"
     }
   ],
   "verification": {
@@ -10209,6 +10213,29 @@
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 648
+    },
+    "nativeMenuSVGFontCanonical": {
+      "sourceCommit": "6e31f68b4ea5db44bd440b9b40ac98ac5c49c170",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-canonical.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-canonical.json",
+      "proofSha256": "782ea31ac1a647dedb4732c0564d858f49b66fee0fcf85de082bc26c17682392",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.13.2"
+      ],
+      "parentPassed": 17,
+      "finalDataCases": 712,
+      "syntheticCases": 656,
+      "hostCases": 56,
+      "javascriptTestsWithinPassedCount": 6,
+      "canonicalVectors": 86,
+      "typecheckExit": 0,
+      "independentPassed": 4,
+      "independentDataCases": 288,
+      "currentConfirmedFindings": 0,
+      "productionIntegrated": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 649
     }
   },
   "requirements": [

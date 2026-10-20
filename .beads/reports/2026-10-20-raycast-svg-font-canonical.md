@@ -1,0 +1,20 @@
+# SVG Font Canonical Faces and Coordinates
+
+Source: 6e31f68b4ea5db44bd440b9b40ac98ac5c49c170. The pure helper combines already supplied table traits with validated axis metadata to produce canonical weight, width and available style forms. Modern OpenType weight values remain unchanged; Apple legacy classes use their explicit mapping. Variable wght and wdth ranges replace static values. Style axes take precedence over static table flags, and a non-neutral opposite style default prevents exposing a misleading style form. For fonts without style axes, static oblique takes priority over italic, which takes priority over upright.
+
+Coordinate preparation starts every axis at its declared default and preserves input order. It applies selected weight, width and exactly one style channel, flips OpenType slnt to CSS angle, and converts CSS optical size in pixels to OpenType points at 0.75 before clamping. Selected recognized values outside their axis ranges fail instead of being silently clamped. Both operations validate all metadata before atomically charging one unit plus each axis. The conventions follow [CSS Fonts 4](https://www.w3.org/TR/css-fonts-4/) and Microsoft's registered [slant](https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxistag_slnt), [italic](https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxistag_ital), and [optical-size](https://learn.microsoft.com/en-us/typography/opentype/spec/dvaraxistag_opsz) axis definitions.
+
+The initial clean compile exposed a fixture BOOL-narrowing setup error, which was corrected before behavioral RED. The next RED failed 43 intended assertions. Four initial GREEN signed-zero observer mismatches were corrected; the implementation remained unchanged. The canonical fixture then passed **86 synthetic cases** (45 canonical faces and 41 coordinate cases). Final parent verification passed **17 tests and 712 data cases**, including **656 synthetic and 56 Host-model cases**, with 6 JavaScript tests within the 17; TypeScript checking exited 0. Independent review passed **4 tests and 288 data cases** with zero findings. Counts overlap.
+
+**Total confirmed findings: 0.**
+
+The final focused runner command was:
+
+```sh
+/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-font-canonical-final-parent-focused-20261020-a --test --test-concurrency=2 --test-timeout=180000 tests/user-raycast-svg-font-canonical-native.test.ts tests/user-raycast-svg-font-catalog-native.test.ts tests/user-raycast-svg-font-name-native.test.ts tests/user-raycast-svg-font-family-native.test.ts tests/user-raycast-svg-font-provider-native.test.ts tests/user-raycast-svg-font-style-native.test.ts tests/user-raycast-svg-font-axis-native.test.ts tests/user-raycast-svg-font-table-native.test.ts tests/user-raycast-svg-font-match-native.test.ts tests/user-raycast-svg-font-face-native.test.ts tests/user-raycast-svg-font-native.test.ts tests/user-raycast-svg-font-values.test.ts
+/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-font-canonical-final-parent-types-20261020-a node_modules/typescript/bin/tsc --noEmit --pretty false
+```
+
+The proof verifies both clean-red archive pairs, all run artifacts and selected-input snapshots, one-time wrapper/root/group custody, the exact independent receipt hash, and all 649 saved compatibility pins. There are 37 unique requirement IDs; both completion flags remain false. Text artifacts are embedded only up to 1 MiB each, and the proof is capped below 4 MiB.
+
+The helper is not connected to production. The fixtures use supplied synthetic metadata, compile universal Foundation-only binaries and execute only the host slice. No actual font file, native font lookup, shaping, drawing, GUI, module loading, product build/stage or installed/profile change occurred. The native adapter, real font matching, text/glyph integration and native/GUI/Electron/signed/installed/human/full acceptance remain open. Restart Electron after a later approved build/install; the installed app is unchanged.
