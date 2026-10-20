@@ -19,7 +19,8 @@
   "limitations": [
     "Generated output line shifts and changed function contexts can surface preexisting diagnostics. No mass refactor, suppression or generated edit applied.",
     "Large component/complexity and state-effect warnings remain maintainability/behavior review context; passing lint is not a replacement for the complete core source read.",
-    "No pre-change score was captured; score76 is observational, not a zero-regression score claim."
+    "No pre-change score was captured; score76 is observational, not a zero-regression score claim.",
+    "The initial checkpoint mislabeled non-ref source candidates as a semantic-tag suggestion. This correction retains their actual rule/message and marks them for review. No unrelated source was changed."
   ],
   "diagnostics": [
     {
@@ -42,7 +43,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -64,7 +65,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -86,7 +87,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -108,7 +109,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -130,7 +131,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -153,7 +154,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -176,7 +177,7 @@
         "react-jsx-only",
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -199,7 +200,7 @@
         "react-jsx-only",
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -222,7 +223,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -245,7 +246,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -268,7 +269,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -291,7 +292,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -314,7 +315,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -337,7 +338,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -360,7 +361,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -383,7 +384,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -406,7 +407,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -429,7 +430,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -452,7 +453,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -475,7 +476,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -498,7 +499,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -521,7 +522,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -544,7 +545,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -567,7 +568,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -590,7 +591,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -613,7 +614,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -636,7 +637,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -659,7 +660,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -682,7 +683,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -705,7 +706,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -728,7 +729,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -751,7 +752,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -774,7 +775,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -797,7 +798,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -820,7 +821,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -843,7 +844,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -866,7 +867,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -889,7 +890,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -912,7 +913,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -935,7 +936,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -958,7 +959,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "dist/route.js",
@@ -980,7 +981,7 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Generated duplicate/source mapping; retain for source review, no generated file edit."
+      "reviewDisposition": "Generated duplicate; map back to first-party source before accepting or fixing. No generated edit and no standalone bug confirmation."
     },
     {
       "filePath": "src/route.tsx",
@@ -1000,7 +1001,8 @@
       "id": "src/route.tsx::2144:89::react-doctor/no-non-null-assertion-on-maybe-undefined-result::0d6c7c8f3e43407d2d9b4be7960178a1e25fa6991853ebbbeb4e2e64b1d840ef",
       "normalizedFilePath": "src/route.tsx",
       "tags": [],
-      "reviewDisposition": "Unchanged preexisting expression shifted by one inserted line. Preflight validates owner/path/capacity, then synchronous openNoteTab retains/creates the target tab before access. Not introduced by the mode fix."
+      "reviewDisposition": "Pre-existing unchanged expression; owner/path/capacity preflight and synchronous openNoteTab postcondition inspected. No new defect established.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1022,7 +1024,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1044,7 +1047,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1066,7 +1070,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1088,7 +1093,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1111,7 +1117,8 @@
         "react-jsx-only",
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1134,7 +1141,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1157,7 +1165,8 @@
         "react-jsx-only",
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1180,7 +1189,8 @@
         "react-jsx-only",
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1203,7 +1213,8 @@
         "react-jsx-only",
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1226,7 +1237,8 @@
         "react-jsx-only",
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1249,7 +1261,8 @@
       "tags": [
         "react-jsx-only"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1272,7 +1285,8 @@
         "react-jsx-only",
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1295,7 +1309,8 @@
         "react-jsx-only",
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1318,7 +1333,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1341,7 +1357,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1364,7 +1381,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1387,7 +1405,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1410,7 +1429,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1433,7 +1453,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1456,7 +1477,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1479,7 +1501,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1502,7 +1525,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1525,7 +1549,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1548,7 +1573,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1571,7 +1597,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1594,7 +1621,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1617,7 +1645,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1640,7 +1669,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1663,7 +1693,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1686,7 +1717,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1709,7 +1741,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1732,7 +1765,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1755,7 +1789,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1778,7 +1813,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1801,7 +1837,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1824,7 +1861,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1847,7 +1885,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1870,7 +1909,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1893,7 +1933,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1916,7 +1957,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1939,7 +1981,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1962,7 +2005,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -1985,7 +2029,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -2008,7 +2053,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -2031,7 +2077,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -2054,7 +2101,8 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     },
     {
       "filePath": "src/route.tsx",
@@ -2076,7 +2124,15 @@
       "tags": [
         "test-noise"
       ],
-      "reviewDisposition": "Existing valid ARIA search role; a suggested native tag migration is not a confirmed behavior regression."
+      "reviewDisposition": "Pre-existing source diagnostic outside the mode change; retained as unverified source-review context. No blanket false-positive claim, suppression, refactor or new-defect confirmation.",
+      "reportedSourceSpanExistedBeforeModeFix": true
     }
-  ]
+  ],
+  "triageStatus": "incomplete candidate assessment; all source diagnostics retained separately from confirmed findings",
+  "sourceSpanComparison": {
+    "base": "f8f3acb0",
+    "reportedSourceDiagnostics": 48,
+    "unchangedSourceSpans": 48,
+    "method": "Exact reported source-line range comparison, accounting for the one added line after2139; proves prior text, not semantic correctness."
+  }
 }
