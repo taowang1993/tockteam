@@ -41,6 +41,7 @@ const reports = [
   'model-reveal-lifecycle-review', 'discovery-file-search-tests-review',
   'provider-boundary-tests-review', 'discovery-file-search-source-review',
   'shared-provider-source-review',
+  'terminal-workflow-source-review', 'content-alignment-review',
 ]
 const accepted = []
 const staleAttestations = []
@@ -147,7 +148,7 @@ if (existsSync(assetReportPath)) {
 }
 
 verifyTockTutorBuildManifest()
-const buildReportPath = process.argv[2] ?? '.beads/reports/2026-10-20-tocktutor-final-current-build-checkpoint.json'
+const buildReportPath = process.argv[2] ?? '.beads/reports/2026-10-20-tocktutor-final-nested-rebuild.json'
 const buildReport = JSON.parse(readFileSync(buildReportPath, 'utf8'))
 assert.equal(buildReport.reproducible.byteIdentical, true)
 for (const output of buildReport.reproducible.files) {

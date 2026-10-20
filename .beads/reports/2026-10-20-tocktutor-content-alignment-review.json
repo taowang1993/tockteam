@@ -1,0 +1,1126 @@
+{
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+  "scope": "Read-only historical review of the complete content-alignment manifest and safe current-local reference consistency checks. No app, browser, native helper, build, install, test, or capture was run.",
+  "files": [
+    {
+      "path": ".agents/uiux/tocktutor/content-alignment.json",
+      "purpose": "Historical first-party TockTutor-versus-Obsidian screenshot, fixture, gallery, capture-provenance and cleanup metadata; reviewed as archival assertions, not current runtime proof.",
+      "sha256": "3a8d411479f564518f5dfe71f475b513c878aa4a4a8212ecc8814819f89f0ca2",
+      "bytes": 624061,
+      "lineCount": 17041,
+      "reviewedRanges": [
+        [
+          1,
+          17041
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523"
+    }
+  ],
+  "review": {
+    "parsedAsJson": true,
+    "objectSections": 55,
+    "captureMetadataEntries": 62,
+    "pairScreenshotReferences": 48,
+    "currentLocalChecks": {
+      "captureFilesChecked": 62,
+      "captureSha256AndByteLengthMismatches": 0,
+      "pairScreenshotRefsMissingFromAllowlistOrCaptureMap": 0,
+      "pairScreenshotFilesAbsentFromScreenshotsOrLatestCaptureDirectory": 0,
+      "designatedSupplementalGalleryRefsChecked": 6,
+      "designatedSupplementalGalleryRefsMissing": 0
+    },
+    "historicalInterpretation": [
+      "The manifest contains dated refreshes and retained capture records from September and October 2026. Its statuses such as verified-historical and verified-current describe the contemporaneous publication/check, not a new runtime run in this review.",
+      "The latest-captures/2026-10-06/proof.json is referenced as supplemental historical evidence; it reports status partial and humanVisualAcceptance, fullFlowAcceptance, and installedAcceptance as false. The manifest’s latestCaptureCount/allowlist and proof capture records count different things; no current product proof is inferred from that file.",
+      "Current local bytes for all 62 files in the manifest capture map match each recorded SHA-256 and byte count. Matching a historical metadata entry does not refresh its age, provenance, or product-validity claim.",
+      "The fixture map deliberately retains a 1324-byte historical comparison.md revision while comparisonNoteRevision and the newer pair records describe the 1413-byte frontmatter-expanded revision. The stated unchanged Markdown body and historical-reference distinctions account for this difference; it is not treated as a defect.",
+      "The manifest itself records scope limits, superseded refreshes, pending user visual acceptance, and non-certification for installed/SDK/native behavior. Those caveats remain material."
+    ],
+    "exactReadAndValidation": "All 17,041 lines were inspected in lossless, bounded `sed -n A,Bp` excerpts. Every excerpt was output without truncation; 100-line sections were used, with the previously truncated 5601–5700 and 6201–6300 sections reread as 30-line excerpts. No parse, hash, summary, key inventory or metadata check substitutes for the content inspection. The full read was complete at the pinned review revision; current-local reference checks were read-only and historical claims remain historical only.",
+    "rangeReceipts": [
+      {
+        "start": 1,
+        "end": 100,
+        "command": "sed -n '1,100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 101,
+        "end": 200,
+        "command": "sed -n '101,200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 201,
+        "end": 300,
+        "command": "sed -n '201,300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 301,
+        "end": 400,
+        "command": "sed -n '301,400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 401,
+        "end": 500,
+        "command": "sed -n '401,500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 501,
+        "end": 600,
+        "command": "sed -n '501,600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 601,
+        "end": 700,
+        "command": "sed -n '601,700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 701,
+        "end": 800,
+        "command": "sed -n '701,800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 801,
+        "end": 900,
+        "command": "sed -n '801,900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 901,
+        "end": 1000,
+        "command": "sed -n '901,1000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1001,
+        "end": 1100,
+        "command": "sed -n '1001,1100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1101,
+        "end": 1200,
+        "command": "sed -n '1101,1200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1201,
+        "end": 1300,
+        "command": "sed -n '1201,1300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1301,
+        "end": 1400,
+        "command": "sed -n '1301,1400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1401,
+        "end": 1500,
+        "command": "sed -n '1401,1500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1501,
+        "end": 1600,
+        "command": "sed -n '1501,1600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1601,
+        "end": 1700,
+        "command": "sed -n '1601,1700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1701,
+        "end": 1800,
+        "command": "sed -n '1701,1800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1801,
+        "end": 1900,
+        "command": "sed -n '1801,1900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 1901,
+        "end": 2000,
+        "command": "sed -n '1901,2000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2001,
+        "end": 2100,
+        "command": "sed -n '2001,2100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2101,
+        "end": 2200,
+        "command": "sed -n '2101,2200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2201,
+        "end": 2300,
+        "command": "sed -n '2201,2300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2301,
+        "end": 2400,
+        "command": "sed -n '2301,2400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2401,
+        "end": 2500,
+        "command": "sed -n '2401,2500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2501,
+        "end": 2600,
+        "command": "sed -n '2501,2600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2601,
+        "end": 2700,
+        "command": "sed -n '2601,2700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2701,
+        "end": 2800,
+        "command": "sed -n '2701,2800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2801,
+        "end": 2900,
+        "command": "sed -n '2801,2900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 2901,
+        "end": 3000,
+        "command": "sed -n '2901,3000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3001,
+        "end": 3100,
+        "command": "sed -n '3001,3100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3101,
+        "end": 3200,
+        "command": "sed -n '3101,3200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3201,
+        "end": 3300,
+        "command": "sed -n '3201,3300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3301,
+        "end": 3400,
+        "command": "sed -n '3301,3400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3401,
+        "end": 3500,
+        "command": "sed -n '3401,3500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3501,
+        "end": 3600,
+        "command": "sed -n '3501,3600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3601,
+        "end": 3700,
+        "command": "sed -n '3601,3700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3701,
+        "end": 3800,
+        "command": "sed -n '3701,3800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3801,
+        "end": 3900,
+        "command": "sed -n '3801,3900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 3901,
+        "end": 4000,
+        "command": "sed -n '3901,4000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4001,
+        "end": 4100,
+        "command": "sed -n '4001,4100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4101,
+        "end": 4200,
+        "command": "sed -n '4101,4200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4201,
+        "end": 4300,
+        "command": "sed -n '4201,4300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4301,
+        "end": 4400,
+        "command": "sed -n '4301,4400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4401,
+        "end": 4500,
+        "command": "sed -n '4401,4500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4501,
+        "end": 4600,
+        "command": "sed -n '4501,4600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4601,
+        "end": 4700,
+        "command": "sed -n '4601,4700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4701,
+        "end": 4800,
+        "command": "sed -n '4701,4800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4801,
+        "end": 4900,
+        "command": "sed -n '4801,4900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 4901,
+        "end": 5000,
+        "command": "sed -n '4901,5000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5001,
+        "end": 5100,
+        "command": "sed -n '5001,5100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5101,
+        "end": 5200,
+        "command": "sed -n '5101,5200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5201,
+        "end": 5300,
+        "command": "sed -n '5201,5300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5301,
+        "end": 5400,
+        "command": "sed -n '5301,5400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5401,
+        "end": 5500,
+        "command": "sed -n '5401,5500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5501,
+        "end": 5600,
+        "command": "sed -n '5501,5600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5601,
+        "end": 5630,
+        "command": "sed -n '5601,5630p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5631,
+        "end": 5660,
+        "command": "sed -n '5631,5660p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5661,
+        "end": 5690,
+        "command": "sed -n '5661,5690p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5691,
+        "end": 5700,
+        "command": "sed -n '5691,5700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5701,
+        "end": 5800,
+        "command": "sed -n '5701,5800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5801,
+        "end": 5900,
+        "command": "sed -n '5801,5900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 5901,
+        "end": 6000,
+        "command": "sed -n '5901,6000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6001,
+        "end": 6100,
+        "command": "sed -n '6001,6100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6101,
+        "end": 6200,
+        "command": "sed -n '6101,6200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6201,
+        "end": 6230,
+        "command": "sed -n '6201,6230p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6231,
+        "end": 6260,
+        "command": "sed -n '6231,6260p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6261,
+        "end": 6290,
+        "command": "sed -n '6261,6290p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6291,
+        "end": 6300,
+        "command": "sed -n '6291,6300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6301,
+        "end": 6400,
+        "command": "sed -n '6301,6400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6401,
+        "end": 6500,
+        "command": "sed -n '6401,6500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6501,
+        "end": 6600,
+        "command": "sed -n '6501,6600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6601,
+        "end": 6700,
+        "command": "sed -n '6601,6700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6701,
+        "end": 6800,
+        "command": "sed -n '6701,6800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6801,
+        "end": 6900,
+        "command": "sed -n '6801,6900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 6901,
+        "end": 7000,
+        "command": "sed -n '6901,7000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7001,
+        "end": 7100,
+        "command": "sed -n '7001,7100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7101,
+        "end": 7200,
+        "command": "sed -n '7101,7200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7201,
+        "end": 7300,
+        "command": "sed -n '7201,7300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7301,
+        "end": 7400,
+        "command": "sed -n '7301,7400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7401,
+        "end": 7500,
+        "command": "sed -n '7401,7500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7501,
+        "end": 7600,
+        "command": "sed -n '7501,7600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7601,
+        "end": 7700,
+        "command": "sed -n '7601,7700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7701,
+        "end": 7800,
+        "command": "sed -n '7701,7800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7801,
+        "end": 7900,
+        "command": "sed -n '7801,7900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 7901,
+        "end": 8000,
+        "command": "sed -n '7901,8000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8001,
+        "end": 8100,
+        "command": "sed -n '8001,8100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8101,
+        "end": 8200,
+        "command": "sed -n '8101,8200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8201,
+        "end": 8300,
+        "command": "sed -n '8201,8300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8301,
+        "end": 8400,
+        "command": "sed -n '8301,8400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8401,
+        "end": 8500,
+        "command": "sed -n '8401,8500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8501,
+        "end": 8600,
+        "command": "sed -n '8501,8600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8601,
+        "end": 8700,
+        "command": "sed -n '8601,8700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8701,
+        "end": 8800,
+        "command": "sed -n '8701,8800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8801,
+        "end": 8900,
+        "command": "sed -n '8801,8900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 8901,
+        "end": 9000,
+        "command": "sed -n '8901,9000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9001,
+        "end": 9100,
+        "command": "sed -n '9001,9100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9101,
+        "end": 9200,
+        "command": "sed -n '9101,9200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9201,
+        "end": 9300,
+        "command": "sed -n '9201,9300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9301,
+        "end": 9400,
+        "command": "sed -n '9301,9400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9401,
+        "end": 9500,
+        "command": "sed -n '9401,9500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9501,
+        "end": 9600,
+        "command": "sed -n '9501,9600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9601,
+        "end": 9700,
+        "command": "sed -n '9601,9700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9701,
+        "end": 9800,
+        "command": "sed -n '9701,9800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9801,
+        "end": 9900,
+        "command": "sed -n '9801,9900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 9901,
+        "end": 10000,
+        "command": "sed -n '9901,10000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10001,
+        "end": 10100,
+        "command": "sed -n '10001,10100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10101,
+        "end": 10200,
+        "command": "sed -n '10101,10200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10201,
+        "end": 10300,
+        "command": "sed -n '10201,10300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10301,
+        "end": 10400,
+        "command": "sed -n '10301,10400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10401,
+        "end": 10500,
+        "command": "sed -n '10401,10500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10501,
+        "end": 10600,
+        "command": "sed -n '10501,10600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10601,
+        "end": 10700,
+        "command": "sed -n '10601,10700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10701,
+        "end": 10800,
+        "command": "sed -n '10701,10800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10801,
+        "end": 10900,
+        "command": "sed -n '10801,10900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 10901,
+        "end": 11000,
+        "command": "sed -n '10901,11000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11001,
+        "end": 11100,
+        "command": "sed -n '11001,11100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11101,
+        "end": 11200,
+        "command": "sed -n '11101,11200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11201,
+        "end": 11300,
+        "command": "sed -n '11201,11300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11301,
+        "end": 11400,
+        "command": "sed -n '11301,11400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11401,
+        "end": 11500,
+        "command": "sed -n '11401,11500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11501,
+        "end": 11600,
+        "command": "sed -n '11501,11600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11601,
+        "end": 11700,
+        "command": "sed -n '11601,11700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11701,
+        "end": 11800,
+        "command": "sed -n '11701,11800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11801,
+        "end": 11900,
+        "command": "sed -n '11801,11900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 11901,
+        "end": 12000,
+        "command": "sed -n '11901,12000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12001,
+        "end": 12100,
+        "command": "sed -n '12001,12100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12101,
+        "end": 12200,
+        "command": "sed -n '12101,12200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12201,
+        "end": 12300,
+        "command": "sed -n '12201,12300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12301,
+        "end": 12400,
+        "command": "sed -n '12301,12400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12401,
+        "end": 12500,
+        "command": "sed -n '12401,12500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12501,
+        "end": 12600,
+        "command": "sed -n '12501,12600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12601,
+        "end": 12700,
+        "command": "sed -n '12601,12700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12701,
+        "end": 12800,
+        "command": "sed -n '12701,12800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12801,
+        "end": 12900,
+        "command": "sed -n '12801,12900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 12901,
+        "end": 13000,
+        "command": "sed -n '12901,13000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13001,
+        "end": 13100,
+        "command": "sed -n '13001,13100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13101,
+        "end": 13200,
+        "command": "sed -n '13101,13200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13201,
+        "end": 13300,
+        "command": "sed -n '13201,13300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13301,
+        "end": 13400,
+        "command": "sed -n '13301,13400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13401,
+        "end": 13500,
+        "command": "sed -n '13401,13500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13501,
+        "end": 13600,
+        "command": "sed -n '13501,13600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13601,
+        "end": 13700,
+        "command": "sed -n '13601,13700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13701,
+        "end": 13800,
+        "command": "sed -n '13701,13800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13801,
+        "end": 13900,
+        "command": "sed -n '13801,13900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 13901,
+        "end": 14000,
+        "command": "sed -n '13901,14000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14001,
+        "end": 14100,
+        "command": "sed -n '14001,14100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14101,
+        "end": 14200,
+        "command": "sed -n '14101,14200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14201,
+        "end": 14300,
+        "command": "sed -n '14201,14300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14301,
+        "end": 14400,
+        "command": "sed -n '14301,14400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14401,
+        "end": 14500,
+        "command": "sed -n '14401,14500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14501,
+        "end": 14600,
+        "command": "sed -n '14501,14600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14601,
+        "end": 14700,
+        "command": "sed -n '14601,14700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14701,
+        "end": 14800,
+        "command": "sed -n '14701,14800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14801,
+        "end": 14900,
+        "command": "sed -n '14801,14900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 14901,
+        "end": 15000,
+        "command": "sed -n '14901,15000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15001,
+        "end": 15100,
+        "command": "sed -n '15001,15100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15101,
+        "end": 15200,
+        "command": "sed -n '15101,15200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15201,
+        "end": 15300,
+        "command": "sed -n '15201,15300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15301,
+        "end": 15400,
+        "command": "sed -n '15301,15400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15401,
+        "end": 15500,
+        "command": "sed -n '15401,15500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15501,
+        "end": 15600,
+        "command": "sed -n '15501,15600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15601,
+        "end": 15700,
+        "command": "sed -n '15601,15700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15701,
+        "end": 15800,
+        "command": "sed -n '15701,15800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15801,
+        "end": 15900,
+        "command": "sed -n '15801,15900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 15901,
+        "end": 16000,
+        "command": "sed -n '15901,16000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16001,
+        "end": 16100,
+        "command": "sed -n '16001,16100p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16101,
+        "end": 16200,
+        "command": "sed -n '16101,16200p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16201,
+        "end": 16300,
+        "command": "sed -n '16201,16300p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16301,
+        "end": 16400,
+        "command": "sed -n '16301,16400p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16401,
+        "end": 16500,
+        "command": "sed -n '16401,16500p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16501,
+        "end": 16600,
+        "command": "sed -n '16501,16600p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16601,
+        "end": 16700,
+        "command": "sed -n '16601,16700p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16701,
+        "end": 16800,
+        "command": "sed -n '16701,16800p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16801,
+        "end": 16900,
+        "command": "sed -n '16801,16900p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 16901,
+        "end": 17000,
+        "command": "sed -n '16901,17000p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      },
+      {
+        "start": 17001,
+        "end": 17041,
+        "command": "sed -n '17001,17041p' .agents/uiux/tocktutor/content-alignment.json",
+        "result": "complete non-truncated content inspected"
+      }
+    ]
+  },
+  "confirmedFindings": [],
+  "unverifiedConcerns": [
+    {
+      "concern": "Historical status labels like verified-current can be misread without their capture date and linked proof status. The manifest has explicit dates and its current/latest supplementary proof is partial with user visual/full-flow/installed acceptance false; a reader should keep those qualifications attached.",
+      "status": "documentation/readability concern only; no false current runtime claim confirmed from the manifest context"
+    }
+  ],
+  "execution": {
+    "commands": [
+      "git rev-parse HEAD",
+      "wc -l .agents/uiux/tocktutor/content-alignment.json",
+      "shasum -a 256 .agents/uiux/tocktutor/content-alignment.json",
+      "node read-only JSON parse and local reference/hash validation scripts (inline; no files written)"
+    ],
+    "applicationsOrTestsRun": false,
+    "mutationsOutsideReport": false
+  }
+}

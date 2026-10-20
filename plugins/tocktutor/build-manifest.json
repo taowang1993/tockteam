@@ -175,11 +175,11 @@
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client.js",
-      "sha256": "46af13bc5ffcea4f758071afbc63d638ca6a9a74ebb8b6957e881aea1c35a1c9"
+      "sha256": "44527f3822c7e9d6322da70a75150798c9667f0680a2de6d9f6f14f6793032e0"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client.js.map",
-      "sha256": "6266b432a8894eecb817a63adc313672425745e97b8e3390b85f1cfbaca14d9b"
+      "sha256": "d7bcaa0e40c0f777d0478d8e0e19ca2bc83d34bab57eaa9eb1f0a3fe9197f51c"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/guard.d.ts",
@@ -503,11 +503,11 @@
     },
     {
       "path": "packages/tockbot-web-clip/lib/client.js",
-      "sha256": "f8b6147a0bf458e5fc774a1ada8580b2cf0efeda927208ac2ba86c8fd6adfe92"
+      "sha256": "de86f14f626d46a92e2ca39706bd9987e8940d449f72bb687c05672deb432059"
     },
     {
       "path": "packages/tockbot-web-clip/lib/client.js.map",
-      "sha256": "3d521b497ce1979d32b6ba04434acb5fc4630df9d8670dddcf6e8c9631b0db29"
+      "sha256": "e1584a191e044c16f735afc41354e77c8e2a53fb47dd5110f07c7a059941113f"
     },
     {
       "path": "packages/tockbot-web-clip/lib/fetch.d.ts",
@@ -687,11 +687,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-assistant/lib/client-bundle.js",
-      "sha256": "8135e9df01be74d7f55ddaf41542c0a0e5a91aa9b3ceb2050b91441744f3f9cd"
+      "sha256": "70143591cb0e89cede88f5252e01adf5898e08d406e10be5894045baef977815"
     },
     {
       "path": "packages/tockteam-tocktutor-assistant/lib/client-bundle.js.map",
-      "sha256": "01bdd89fa0441697dee7032184503061f715e18975d52d7b7f6b7cdefb45b52a"
+      "sha256": "65b653d60c978365c3a0ac5aec859360e846a7d0a0f2c352a1924b04b20fe34a"
     },
     {
       "path": "packages/tockteam-tocktutor-assistant/lib/client.d.ts",
@@ -1151,11 +1151,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-import-export/dist/client.js",
-      "sha256": "7b14b2a6a16794037eddf5a417caf77ff0d9f1e152fdccc279e8ae39fa61ef2d"
+      "sha256": "9e7c5614ac0d372d93fa5a3cd2bd95df2210c5d8daab568d1b42e8c0dafbf2f1"
     },
     {
       "path": "packages/tockteam-tocktutor-import-export/dist/client.js.map",
-      "sha256": "037a3a3f0d1054139a60759990c0818e90ae0f54fcfd3d31042b71c5d24bfd24"
+      "sha256": "5998b6426107b49daa9ec2638a9c56cf449f79cef080e2c5b73e6cf5cc858c65"
     },
     {
       "path": "packages/tockteam-tocktutor-import-export/dist/core.d.ts",
@@ -1839,11 +1839,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client.js",
-      "sha256": "46d7086b3b27e6c8eb1f4e194f7cba8ac9cd041b1bb5fa378ce796c3456b38ee"
+      "sha256": "f0f02510cedbac7e5c79b54a1c852a8811be17246df7e2f6f20538038b325c25"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client.js.map",
-      "sha256": "800675d018637c35a9c889426cdd909ce9174203f18c467ced6a8e9452bbc325"
+      "sha256": "60b72ab47f712c3e176f817c7392ea03f5c7300a5e0a49d9b55214906e7bd4e9"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/composer.d.ts",

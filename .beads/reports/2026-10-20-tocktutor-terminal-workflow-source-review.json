@@ -1,0 +1,193 @@
+{
+  "reportVersion": 1,
+  "task": "Read-only TockLauncher terminal and workflow production-source review",
+  "reviewer": "/root/outside_inventory",
+  "beadsIssue": "tockteam-sri5.63",
+  "sourceRevision": "b819a4878b4f9ea9394198dda6b39e447de675a1",
+  "scope": [
+    "src/launcher-terminal-process.ts",
+    "src/launcher-terminal.ts",
+    "src/launcher-workflow-contract.ts",
+    "src/launcher-workflow-process.ts",
+    "src/launcher-workflow.ts"
+  ],
+  "files": [
+    {
+      "path": "src/launcher-terminal-process.ts",
+      "purpose": "Constructs and launches the platform-specific terminal invocation; resolves finite trusted Windows executable paths and identities.",
+      "sha256": "bb532cf63b036890901cf04b9628c7d4382cb68de4d2fd9e85e2a2e1ad55562a",
+      "lineCount": 266,
+      "status": "fully-reviewed",
+      "reviewedRanges": [[1, 266]],
+      "includedBecause": "Direct production implementation of terminal executable selection, command argument construction, detached startup, abort, and startup deadline behavior."
+    },
+    {
+      "path": "src/launcher-terminal.ts",
+      "purpose": "Owns the main-process Terminal Launcher provider catalog, action tokens, approval boundary, state validation, cancellation, and audit records.",
+      "sha256": "077b13fc11946888cd95f1bd47f8c9a9fa007bec3864a772e9deea7445b9a33c",
+      "lineCount": 344,
+      "status": "fully-reviewed",
+      "reviewedRanges": [[1, 344]],
+      "includedBecause": "Direct production authority and lifecycle owner for user-authored terminal commands and effect dispatch."
+    },
+    {
+      "path": "src/launcher-workflow-contract.ts",
+      "purpose": "Defines and validates workflow actions/settings, platform-specific action shapes, URL and path input rules, and persistence gate behavior.",
+      "sha256": "ccc48847c170c03d5d85b634dafad4e28578bdaf0caed6a20a668467ec8e9bce",
+      "lineCount": 236,
+      "status": "fully-reviewed",
+      "reviewedRanges": [[1, 236]],
+      "includedBecause": "Direct public data contract feeding workflow path capture, confirmation, execution, and settings persistence."
+    },
+    {
+      "path": "src/launcher-workflow-process.ts",
+      "purpose": "Runs bounded workflow commands with constrained environment/output, deadlines, cancellation, and owned-process cleanup.",
+      "sha256": "afdff31d3b9fd4e629da23f78b8a1276c40c85bae321ad59213583f6ecd08a44",
+      "lineCount": 389,
+      "status": "fully-reviewed",
+      "reviewedRanges": [[1, 389]],
+      "includedBecause": "Direct process owner for the Execute Command workflow action, including POSIX process-group and Windows staged-runtime cleanup."
+    },
+    {
+      "path": "src/launcher-workflow.ts",
+      "purpose": "Owns workflow target staging and revalidation, approval-before-effects sequencing, action lifecycle, cancellation, and sanitized audit.",
+      "sha256": "8b200c51af62ca5a853f671e9647a6948d6bf5eed95c07df79cbcaac774c5574",
+      "lineCount": 675,
+      "status": "fully-reviewed",
+      "reviewedRanges": [[1, 675]],
+      "includedBecause": "Direct production dispatcher connecting workflow settings and staged targets to the Host-owned effect adapters."
+    }
+  ],
+  "contextFiles": [
+    {
+      "path": "src/main.ts",
+      "purpose": "Desktop Host adapters for native confirmation, process and shell effects, identity capture, and provider construction.",
+      "sha256": "e9299d5d31ff7886c3ae7630687c1ea1f3fa595c954bff3d4b708b3556a8a291",
+      "lineCount": 5225,
+      "status": "partial-context-read",
+      "reviewedRanges": [[792, 821], [2115, 2166], [2172, 2300]],
+      "includedBecause": "Checked call/effect ownership across the production Desktop boundary; this is not a full review of main.ts.",
+      "observations": [
+        "Terminal provider is created in main and routes confirmation and launch through Host-owned callbacks.",
+        "Workflow confirmation uses the Host dialog adapter; command, file, URL, and terminal effects are Host-owned callbacks carrying the workflow signal.",
+        "The bounded workflow command runner receives the staged runtime root from main; fixture effects are gated to fixture mode."
+      ]
+    },
+    {
+      "path": "src/launcher-terminal-config.ts",
+      "purpose": "Finite supported terminal catalog and platform defaults imported by both action implementations.",
+      "sha256": "4152c71ce44aa02af9ca3b245ccbccfee3464360d77a45c82f69077b48647ef6",
+      "lineCount": 51,
+      "status": "partial-context-read",
+      "reviewedRanges": [[1, 51]],
+      "includedBecause": "Directly imported policy/configuration boundary for accepted terminal IDs and enabled defaults."
+    },
+    {
+      "path": ".agents/references/tocklauncher.md",
+      "purpose": "Product and security contract for terminal commands and workflow execution.",
+      "sha256": "4c9b2cfd361f6a190fdf341d58fb5c6a9480655b7a95904c3c310092396d83ae",
+      "lineCount": 544,
+      "status": "partial-context-read",
+      "reviewedRanges": [[158, 159], [277, 279], [338, 338], [470, 470]],
+      "includedBecause": "Used to distinguish explicit account-level command execution after native confirmation from an OS sandbox guarantee."
+    }
+  ],
+  "relatedTests": [
+    { "path": "tests/launcher-terminal-process.test.ts", "sha256": "7f0ea053bc0620cd571a29b203c627fb5303b4c61f5e65715be6caea2e471789", "lineCount": 87, "status": "fully-read", "reviewedRanges": [[1, 87]] },
+    { "path": "tests/launcher-terminal.test.ts", "sha256": "19d661d48a39da58fee487026e2f63888fc35ffbfeabacaa44dafb567c223f9e", "lineCount": 328, "status": "fully-read", "reviewedRanges": [[1, 328]] },
+    { "path": "tests/launcher-workflow-contract.test.ts", "sha256": "ed6bd6412d8b5cd7a4a18562021c9a78c431854132390a414c0c175995504b44", "lineCount": 74, "status": "fully-read", "reviewedRanges": [[1, 74]] },
+    { "path": "tests/launcher-workflow-process.test.ts", "sha256": "7b8274807f572a46e518a144ae7a7a62f2f458ade3d5908ebc4a52af37f00b1d", "lineCount": 250, "status": "fully-read", "reviewedRanges": [[1, 250]] },
+    { "path": "tests/launcher-workflow.test.ts", "sha256": "37babcc49fb7a254fa3659a15a505f3dd06b5982bf898c2c8b5d7172f5715c56", "lineCount": 370, "status": "fully-read", "reviewedRanges": [[1, 370]] },
+    { "path": "tests/launcher-workflow-settings.test.ts", "sha256": "49db78fa4da0e14a1e4cedfd05db414a1b333fa36fe6e6beb28bf1b811db0ba7", "lineCount": 81, "status": "fully-read", "reviewedRanges": [[1, 81]] },
+    { "path": "tests/launcher-settings-contract.test.ts", "sha256": "e2a216b5ec9dc6c74740645e52ea529d4445779f90537fb889720225eddf6bd9", "lineCount": 215, "status": "fully-read", "reviewedRanges": [[1, 215]] },
+    { "path": "tests/launcher-settings-interactions.test.ts", "sha256": "4c222b4da9c293d3450bb581d4451dc1378cd31132099359c8b82b014f080f2e", "lineCount": 127, "status": "fully-read", "reviewedRanges": [[1, 127]] },
+    { "path": "tests/launcher-extension-settings.test.ts", "sha256": "78ed45939e6e672ac44c185efdf0bb326b97bef2fbc6be70fec4de0be3eb79d4", "lineCount": 87, "status": "fully-read", "reviewedRanges": [[1, 87]] },
+    { "path": "tests/launcher-integration.test.ts", "sha256": "82fd3056dfeb387717ac10b148923e47c9f1e21f8ed77ce9e66d032ebf0f1f55", "lineCount": 212, "status": "fully-read", "reviewedRanges": [[1, 212]] }
+  ],
+  "dependencyEdges": [
+    {
+      "from": "src/launcher-terminal-process.ts",
+      "to": "src/launcher-terminal.ts",
+      "provenance": "Terminal request/platform types imported at line 4; resolver and detached launcher accept the request type at lines 79-105 and 180-265."
+    },
+    {
+      "from": "src/launcher-terminal.ts",
+      "to": "src/launcher-terminal-config.ts",
+      "provenance": "Finite terminal IDs, defaults, and platform catalog imported at lines 3-18 and checked during search/action execution."
+    },
+    {
+      "from": "src/launcher-terminal.ts",
+      "to": "src/launcher-actions.ts",
+      "provenance": "Action records, provider result types, and completion helper imported at line 2."
+    },
+    {
+      "from": "src/launcher-workflow-contract.ts",
+      "to": "src/launcher-terminal-config.ts",
+      "provenance": "Finite platform terminal IDs imported at lines 2-6 and enforced for OpenTerminal action values."
+    },
+    {
+      "from": "src/launcher-workflow-contract.ts",
+      "to": "src/launcher-settings-contract.ts",
+      "provenance": "Settings snapshot type imported at line 1; workflow save-gate integration appears in the reviewed contract file."
+    },
+    {
+      "from": "src/launcher-workflow.ts",
+      "to": "src/launcher-workflow-contract.ts",
+      "provenance": "Workflow action/settings/token parsers and digest helpers are imported in the module header and used for staging, current-state checks, and action validation."
+    },
+    {
+      "from": "src/launcher-workflow.ts",
+      "to": "src/launcher-workflow-process.ts",
+      "provenance": "Default ExecuteCommand path calls runBoundedWorkflowCommand at lines 612-615."
+    },
+    {
+      "from": "src/main.ts",
+      "to": "src/launcher-terminal.ts",
+      "provenance": "Provider import and construction at lines 171 and 2115; Host effect bindings at lines 2115-2166."
+    },
+    {
+      "from": "src/main.ts",
+      "to": "src/launcher-workflow.ts",
+      "provenance": "Provider import and construction at lines 172 and 2214; Host confirmation and effects at lines 2172-2300."
+    },
+    {
+      "from": "src/main.ts",
+      "to": "src/launcher-terminal-process.ts",
+      "provenance": "Trusted terminal launch adapter resolves/invokes platform process handling at lines 792-821 and is called by terminal/workflow effect adapters."
+    }
+  ],
+  "assessment": {
+    "confirmedFindingCount": 0,
+    "findings": [],
+    "commandAndAuthority": [
+      "Terminal and ExecuteCommand strings are explicitly user-authored account-level commands. Confirmation and effects are owned by Desktop main; this is not an OS sandbox or command allowlist, consistent with the product contract.",
+      "Terminal uses finite terminal IDs; Linux is explicitly unsupported. macOS uses fixed AppleScript programs with command/directory supplied separately as arguments. Windows resolution is restricted to known system/program roots, ignores PATH, captures file identity, and revalidates before process launch.",
+      "Workflow parser enforces exact object keys, bounded action/workflow counts and strings, unique IDs, finite terminal IDs, absolute file paths, and credential-free HTTP(S) URLs. Targets are staged and revalidated before effects.",
+      "Workflow obtains approval for every action before beginning the effect phase. Effects then run sequentially and are checked against current generation/settings. Audit records contain workflow digest/counters rather than command text.",
+      "Workflow command execution has bounded time/output and process cleanup ownership. The Desktop adapter supplies signal-aware effect methods; the reusable provider's compatibility fallbacks are abort-raced for effects that do not accept a signal."
+    ],
+    "nativeAndProcessDistinctions": [
+      "The macOS/Windows native terminal launch is intentionally detached after the child reports spawn; the terminal application is not a workflow-owned process tree and is not claimed to be stopped on provider close.",
+      "The workflow ExecuteCommand process is separately owned. POSIX uses a process group with bounded drain/cleanup; Windows uses the staged owned-process helper and waits for cleanup. The contract documents platform limitations rather than promising confinement for escaped descendants or a Windows Job Object."
+    ],
+    "unverifiedConcerns": []
+  },
+  "verification": {
+    "sourceRead": "All five assigned source files were read completely in bounded line ranges; exact current hashes are recorded above.",
+    "testRead": "Ten direct/transitive provider, process, contract, settings, and integration test files (1,831 lines total) were read completely; exact hashes/ranges are recorded above.",
+    "commands": [
+      "sed -n with bounded ranges covering lines 1 through EOF for each assigned source/test file",
+      "rg -n across assigned source and src/main.ts to establish import/call boundaries",
+      "sha256sum and wc -l across reviewed source, context, and test files",
+      "git status --short -- <assigned source and test paths> (no changes reported)"
+    ],
+    "testsExecuted": [],
+    "nativeOrDesktopExecution": false,
+    "buildOrPackagingExecution": false
+  },
+  "gaps": [
+    "No terminal application, native effect, or workflow child process was launched; this slice was specifically read-only and execution was not authorized.",
+    "No test command, Electron smoke, packaging build, or installed smoke was run. Existing tests were inspected, not executed.",
+    "src/main.ts and .agents/references/tocklauncher.md were inspected only over the cited context ranges and are not marked fully reviewed."
+  ]
+}
