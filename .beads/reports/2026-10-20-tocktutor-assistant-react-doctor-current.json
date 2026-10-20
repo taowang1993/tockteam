@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 3,
+  "sourceRevision": "6f5be87d52c417362766093a2b559f7838bd0070",
+  "mode": "baseline",
+  "baseline": {
+    "baseRef": "f8f3acb01c761b223618f69388da29d1868b5d0e",
+    "source": "base",
+    "matchedCount": 29,
+    "newCount": 0,
+    "fixedCount": 0,
+    "baseTotalCount": 29
+  },
+  "reactDetected": true,
+  "version": "0.9.18",
+  "ok": true,
+  "directory": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+  "diff": {
+    "baseBranch": "f8f3acb0",
+    "currentBranch": "main",
+    "changedFileCount": 7,
+    "isCurrentChanges": false
+  },
+  "projects": [
+    {
+      "directory": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+      "packageRoot": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+      "sourceFilterConfigHash": "bccba9af786c396a5fb90c4b05d568dfa2361741e7b91c1c423877cbaa48bf12",
+      "framework": "unknown",
+      "project": {
+        "rootDirectory": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+        "projectName": "@tockteam/tocktutor-assistant",
+        "reactVersion": "^18.2.0",
+        "reactMajorVersion": 18,
+        "tailwindVersion": null,
+        "zodVersion": "4.4.3",
+        "zodMajorVersion": 4,
+        "mobxVersion": null,
+        "mobxMajorVersion": null,
+        "hasMobxReact": false,
+        "mobxReactVersion": null,
+        "hasMobxReactLite": false,
+        "mobxReactLiteVersion": null,
+        "hasMobxStateTree": false,
+        "hasMobxReactObserver": false,
+        "zustandVersion": null,
+        "zustandMajorVersion": null,
+        "framework": "unknown",
+        "hasTypeScript": true,
+        "hasReactCompiler": false,
+        "hasReactCompilerLintPlugin": false,
+        "hasTanStackQuery": false,
+        "hasI18nLibrary": false,
+        "hasRadixUi": false,
+        "hasBaseUi": false,
+        "hasReactAriaComponents": false,
+        "hasTanstackTable": false,
+        "hasTanstackVirtual": false,
+        "hasTanstackForm": false,
+        "tanstackQueryVersion": null,
+        "styledComponentsVersion": null,
+        "valtioVersion": null,
+        "valtioMajorVersion": null,
+        "hasRemotion": false,
+        "remotionVersion": null,
+        "remotionMajorVersion": null,
+        "hasThree": false,
+        "threeVersion": null,
+        "threeRelease": null,
+        "hasReactThreeFiber": false,
+        "reactThreeFiberVersion": null,
+        "reactThreeFiberMajorVersion": null,
+        "hasSsrDependency": false,
+        "preactVersion": null,
+        "preactMajorVersion": null,
+        "hasReactNativeWorkspace": false,
+        "nextjsVersion": null,
+        "nextjsMajorVersion": null,
+        "reactRouterVersion": null,
+        "hasReactRouterFramework": false,
+        "expoVersion": null,
+        "shopifyFlashListVersion": null,
+        "shopifyFlashListMajorVersion": null,
+        "hasReanimated": false,
+        "reanimatedVersion": null,
+        "hasShadcnUi": false,
+        "isPreES2023Target": false,
+        "isStaticExport": false,
+        "sourceFileCount": 90
+      },
+      "diagnostics": [],
+      "score": {
+        "score": 33,
+        "label": "Critical",
+        "rules": {
+          "react-doctor/no-ref-current-in-render": {
+            "priority": null,
+            "tier": "P3"
+          },
+          "react-doctor/no-adjust-state-on-prop-change": {
+            "priority": 47,
+            "tier": "P3"
+          },
+          "react-doctor/js-set-map-lookups": {
+            "priority": 48,
+            "tier": "P3"
+          },
+          "react-doctor/no-json-parse-stringify-clone": {
+            "priority": null,
+            "tier": "P3"
+          },
+          "react-doctor/rules-of-hooks": {
+            "priority": 89,
+            "tier": "P0"
+          },
+          "react-doctor/no-spread-accumulator-in-reduce": {
+            "priority": null,
+            "tier": "P3"
+          },
+          "react-doctor/server-sequential-independent-await": {
+            "priority": 60,
+            "tier": "P2"
+          },
+          "react-doctor/no-high-complexity-react-function": {
+            "priority": null,
+            "tier": "P3"
+          },
+          "react-doctor/no-giant-component": {
+            "priority": 30,
+            "tier": "P3"
+          },
+          "react-doctor/no-array-index-as-key": {
+            "priority": 66,
+            "tier": "P2"
+          }
+        }
+      },
+      "skippedChecks": [],
+      "analyzedFiles": [
+        "lib/assistant-panel.js",
+        "lib/client-bundle.js",
+        "src/assistant-panel.tsx",
+        "tests/assistant-panel.test.tsx"
+      ],
+      "analyzedFileCount": 4,
+      "complete": true,
+      "scannedFileCount": 4,
+      "elapsedMilliseconds": 3624.619792
+    }
+  ],
+  "diagnostics": [],
+  "summary": {
+    "errorCount": 0,
+    "warningCount": 0,
+    "affectedFileCount": 0,
+    "totalDiagnosticCount": 0,
+    "score": 33,
+    "scoreLabel": "Critical"
+  },
+  "elapsedMilliseconds": 3729.8652500000003,
+  "error": null
+}

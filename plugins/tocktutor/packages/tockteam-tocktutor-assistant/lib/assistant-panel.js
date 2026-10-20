@@ -127,10 +127,10 @@ export function TockTutorAssistantPanel(props) {
     const [proposalOffset, setProposalOffset] = useState(0);
     const [decision, setDecision] = useState(null);
     const [settingsSaving, setSettingsSaving] = useState(false);
-    const [status, setStatus] = useState(null);
+    const [statusMessage, setStatusMessage] = useState(null);
     const pending = useRef(new Set());
-    const reviewPending = useRef(new Set());
-    const reviewControllers = reviewPending.current;
+    const reviewLoadPending = useRef(new Set());
+    const decisionPending = useRef(new Set());
     const followingRef = useRef(true);
     const scrollRef = useRef(null);
     const statusRef = useRef(null);
@@ -143,6 +143,10 @@ export function TockTutorAssistantPanel(props) {
         routeRef.current = { epoch: routeRef.current.epoch + 1, key: reviewKey };
     }
     const routeEpoch = routeRef.current.epoch;
+    const status = statusMessage?.routeEpoch === routeEpoch ? statusMessage.text : null;
+    const setStatus = useCallback((text) => {
+        setStatusMessage({ routeEpoch, text });
+    }, [routeEpoch]);
     const auditPage = audit?.key === reviewKey ? audit.value : null;
     const proposalPage = proposals?.key === reviewKey ? proposals.value : null;
     const activeDecision = decision?.routeEpoch === routeEpoch ? decision : null;
@@ -166,7 +170,7 @@ export function TockTutorAssistantPanel(props) {
     const loadAudit = useCallback((offset = 0) => {
         const controller = new AbortController();
         pending.current.add(controller);
-        reviewPending.current.add(controller);
+        reviewLoadPending.current.add(controller);
         return props.remote.tocktutorAssistant.audit({ limit: 20, offset }, controller.signal)
             .then(remoteValue)
             .then(value => {
@@ -181,13 +185,13 @@ export function TockTutorAssistantPanel(props) {
         })
             .finally(() => {
             pending.current.delete(controller);
-            reviewPending.current.delete(controller);
+            reviewLoadPending.current.delete(controller);
         });
-    }, [props.remote, reviewKey]);
+    }, [props.remote, reviewKey, setStatus]);
     const loadProposals = useCallback((offset = 0) => {
         const controller = new AbortController();
         pending.current.add(controller);
-        reviewPending.current.add(controller);
+        reviewLoadPending.current.add(controller);
         return props.remote.tocktutorAssistant.listProposals({ limit: 20, offset }, controller.signal)
             .then(remoteValue)
             .then(value => {
@@ -202,9 +206,9 @@ export function TockTutorAssistantPanel(props) {
         })
             .finally(() => {
             pending.current.delete(controller);
-            reviewPending.current.delete(controller);
+            reviewLoadPending.current.delete(controller);
         });
-    }, [props.remote, reviewKey]);
+    }, [props.remote, reviewKey, setStatus]);
     useEffect(() => {
         const controller = new AbortController();
         pending.current.add(controller);
@@ -217,20 +221,28 @@ export function TockTutorAssistantPanel(props) {
         })
             .catch(error => {
             if (!controller.signal.aborted)
-                setStatus(error instanceof Error ? error.message : 'Assistant settings could not be loaded.');
+                setStatusMessage({
+                    routeEpoch: routeRef.current.epoch,
+                    text: error instanceof Error ? error.message : 'Assistant settings could not be loaded.',
+                });
         })
             .finally(() => { pending.current.delete(controller); });
         return () => { controller.abort(); };
     }, [props.remote]);
+    useEffect(() => () => {
+        for (const controller of decisionPending.current)
+            controller.abort();
+        decisionPending.current.clear();
+    }, [reviewKey]);
     useEffect(() => {
         void loadAudit();
         void loadProposals();
         return () => {
-            for (const controller of reviewControllers)
+            for (const controller of reviewLoadPending.current)
                 controller.abort();
-            reviewControllers.clear();
+            reviewLoadPending.current.clear();
         };
-    }, [loadAudit, loadProposals, reviewControllers, session.running, transcript.runningCalls.length]);
+    }, [loadAudit, loadProposals, reviewLoadPending, session.running, transcript.runningCalls.length]);
     useEffect(() => () => {
         for (const controller of pending.current)
             controller.abort();
@@ -247,7 +259,7 @@ export function TockTutorAssistantPanel(props) {
         }
         const controller = new AbortController();
         pending.current.add(controller);
-        reviewPending.current.add(controller);
+        decisionPending.current.add(controller);
         setDecision({ action, routeEpoch, proposalId: proposal.proposalId });
         setStatus(action === 'approve' ? 'Approving proposal…' : 'Rejecting proposal…');
         const request = action === 'approve'
@@ -278,7 +290,7 @@ export function TockTutorAssistantPanel(props) {
         })
             .finally(() => {
             pending.current.delete(controller);
-            reviewPending.current.delete(controller);
+            decisionPending.current.delete(controller);
             setDecision(current => current?.routeEpoch === routeEpoch
                 && current.proposalId === proposal.proposalId
                 ? null
@@ -382,7 +394,7 @@ export function TockTutorAssistantPanel(props) {
                                         const expired = proposal.expiresAt <= renderedAt;
                                         const pendingDecision = activeDecision?.proposalId === proposal.proposalId;
                                         const operation = proposal.operation === 'create' ? 'Create' : 'Update';
-                                        return (_jsxs("article", { className: "grid gap-[7px] rounded-lg border border-[var(--tta-border)] bg-[var(--tta-bg)] p-2.5", children: [_jsxs("h3", { className: "text-[13px] [overflow-wrap:anywhere]", children: [operation, " ", proposal.destination] }), _jsxs("p", { className: "text-xs text-[var(--tta-muted)]", children: [String(proposal.contentChars), " characters \u00B7 ", String(proposal.contentBytes), " bytes"] }), _jsx("pre", { className: "m-0 max-h-[180px] overflow-auto whitespace-pre-wrap rounded-md border border-[var(--tta-border)] bg-[var(--tta-panel)] p-2 font-mono text-xs leading-normal", children: boundedText(proposal.preview, 1_000) }), proposal.warnings.length > 0 && (_jsx("ul", { "aria-label": `Warnings for ${proposal.destination}`, children: proposal.warnings.map((warning, index) => (_jsx("li", { children: boundedText(warning, 500) }, String(index)))) })), proposal.skippedEntryCount > 0 && (_jsxs("p", { children: [String(proposal.skippedEntryCount), " skipped ", proposal.skippedEntryCount === 1 ? 'entry' : 'entries', proposal.skippedEntries.length > 0 ? `: ${proposal.skippedEntries.join(', ')}` : ''] })), _jsxs("div", { className: "flex flex-wrap gap-1.5", children: [_jsx(Button, { unstyled: true, "aria-label": expired ? undefined : `Approve ${operation} ${proposal.destination}`, className: "cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground disabled:cursor-default disabled:opacity-50", disabled: expired || activeDecision !== null, onClick: () => { decideProposal(proposal, 'approve'); }, type: "button", children: expired ? 'Expired' : pendingDecision && activeDecision.action === 'approve' ? 'Approving…' : 'Approve' }), _jsx(Button, { unstyled: true, "aria-label": `Reject ${operation} ${proposal.destination}`, className: "cursor-pointer rounded-[7px] border border-[var(--tta-border)] bg-[var(--tta-panel)] px-[9px] py-1.5 font-semibold text-inherit disabled:cursor-default disabled:opacity-50", disabled: expired || activeDecision !== null, onClick: () => { decideProposal(proposal, 'reject'); }, type: "button", children: pendingDecision && activeDecision.action === 'reject' ? 'Rejecting…' : 'Reject' })] })] }, proposal.proposalId));
+                                        return (_jsxs("article", { className: "grid gap-[7px] rounded-lg border border-[var(--tta-border)] bg-[var(--tta-bg)] p-2.5", children: [_jsxs("h3", { className: "text-[13px] [overflow-wrap:anywhere]", children: [operation, " ", proposal.destination] }), _jsxs("p", { className: "text-xs text-[var(--tta-muted)]", children: [String(proposal.contentChars), " characters \u00B7 ", String(proposal.contentBytes), " bytes"] }), _jsx("pre", { className: "m-0 max-h-[180px] overflow-auto whitespace-pre-wrap rounded-md border border-[var(--tta-border)] bg-[var(--tta-panel)] p-2 font-mono text-xs leading-normal", children: boundedText(proposal.preview, 1_000) }), proposal.warnings.length > 0 && (_jsx("ul", { "aria-label": `Warnings for ${proposal.destination}`, children: proposal.warnings.map((warning, index) => (_jsx("li", { children: boundedText(warning, 500) }, String(index)))) })), proposal.skippedEntryCount > 0 && (_jsxs("p", { children: [String(proposal.skippedEntryCount), " skipped ", proposal.skippedEntryCount === 1 ? 'entry' : 'entries', proposal.skippedEntries.length > 0 ? `: ${proposal.skippedEntries.join(', ')}` : ''] })), _jsxs("div", { className: "flex flex-wrap gap-1.5", children: [_jsx(Button, { unstyled: true, "aria-label": expired ? undefined : `Approve ${operation} ${proposal.destination}`, className: "cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground! disabled:cursor-default disabled:opacity-50", disabled: expired || activeDecision !== null, onClick: () => { decideProposal(proposal, 'approve'); }, type: "button", children: expired ? 'Expired' : pendingDecision && activeDecision.action === 'approve' ? 'Approving…' : 'Approve' }), _jsx(Button, { unstyled: true, "aria-label": `Reject ${operation} ${proposal.destination}`, className: "cursor-pointer rounded-[7px] border border-[var(--tta-border)] bg-[var(--tta-panel)] px-[9px] py-1.5 font-semibold text-inherit disabled:cursor-default disabled:opacity-50", disabled: expired || activeDecision !== null, onClick: () => { decideProposal(proposal, 'reject'); }, type: "button", children: pendingDecision && activeDecision.action === 'reject' ? 'Rejecting…' : 'Reject' })] })] }, proposal.proposalId));
                                     }), proposalPage !== null && (proposalOffset > 0 || proposalPage.nextOffset !== null) && (_jsxs("nav", { "aria-label": "Proposal Pages", className: "flex flex-wrap gap-1.5", children: [_jsx(Button, { unstyled: true, "aria-label": "Previous Proposal Page", className: "cursor-pointer rounded-[7px] border border-[var(--tta-border)] bg-[var(--tta-panel)] px-[9px] py-1.5 font-semibold text-inherit disabled:cursor-default disabled:opacity-50", disabled: proposalOffset === 0, onClick: () => { void loadProposals(Math.max(0, proposalOffset - 20)); }, type: "button", children: "Previous" }), _jsx(Button, { unstyled: true, "aria-label": "Next Proposal Page", className: "cursor-pointer rounded-[7px] border border-[var(--tta-border)] bg-[var(--tta-panel)] px-[9px] py-1.5 font-semibold text-inherit disabled:cursor-default disabled:opacity-50", disabled: proposalPage.nextOffset === null, onClick: () => { if (proposalPage.nextOffset !== null)
                                                     void loadProposals(proposalPage.nextOffset); }, type: "button", children: "Next" })] }))] }))] }) }), showJumpToLatest && (_jsxs(Button, { unstyled: true, className: "tocktutor-assistant-jump absolute right-4 bottom-28 z-2 flex items-center gap-[5px] rounded-lg border border-[var(--tta-border)] bg-[var(--tta-panel)] px-2 py-[5px] text-xs shadow-[0_1px_4px_rgb(0_0_0_/_10%)] [&_svg]:size-3.5", onClick: scrollToLatest, type: "button", children: [_jsx(ArrowDown, { "aria-hidden": "true" }), "Jump to Latest"] })), _jsx("div", { className: "tocktutor-assistant-composer-wrap relative flex-none px-3 pb-[2px]", children: _jsxs(Popover, { open: menuOpen, onOpenChange: setMenuOpen, children: [_jsxs(PopoverContent, { unstyled: true, align: "start", "aria-label": "Assistant Options", className: cn(ASSISTANT_SURFACE, 'tocktutor-assistant-add-menu z-50 grid max-h-[min(520px,calc(100vh-180px))] w-[min(304px,calc(100vw-24px))] gap-1 overflow-auto rounded-[10px] border border-[var(--tta-border)] bg-[var(--tta-panel)] p-2 shadow-md outline-none'), id: "tocktutor-assistant-add-menu", side: "top", sideOffset: 8, children: [_jsxs(Button, { unstyled: true, className: "flex min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-transparent bg-transparent px-2 py-1.5 text-left text-[13px] leading-[18px] text-inherit hover:border-[var(--tta-border)] hover:bg-[var(--tta-bg)] focus-visible:border-[var(--tta-border)] focus-visible:bg-[var(--tta-bg)] disabled:cursor-default disabled:opacity-50 [&_span]:min-w-0 [&_span]:truncate [&_svg]:size-3.5 [&_svg]:flex-none", disabled: props.activePath === null, onClick: () => {
                                             if (props.activePath !== null)
@@ -404,7 +416,7 @@ export function TockTutorAssistantPanel(props) {
                                                                 }, value: settings?.writePermission ?? 'read-only', children: [_jsx(NativeSelectOption, { value: "read-only", children: "Read Only" }), _jsx(NativeSelectOption, { value: "propose", children: "Propose Writes" })] })] }), _jsxs(Label, { unstyled: true, className: "grid gap-1 text-xs", children: ["AI Search", _jsxs(NativeSelect, { unstyled: true, "aria-label": "AI Search", className: "w-full rounded-[7px] border border-[var(--tta-border)] bg-[var(--tta-panel)] px-2 py-[7px] text-inherit", disabled: settings === null || settingsSaving, onChange: event => {
                                                                     const aiSearch = event.target.value === 'off' || event.target.value === 'automatic' ? event.target.value : 'on-demand';
                                                                     setSettings(currentSettings => currentSettings === null ? null : { ...currentSettings, aiSearch });
-                                                                }, value: settings?.aiSearch ?? 'on-demand', children: [_jsx(NativeSelectOption, { value: "off", children: "Off" }), _jsx(NativeSelectOption, { value: "on-demand", children: "On Demand" }), _jsx(NativeSelectOption, { value: "automatic", children: "Automatic" })] })] }), _jsx(Button, { unstyled: true, className: "cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground disabled:cursor-default disabled:opacity-50", disabled: settings === null || settingsSaving, type: "submit", children: settingsSaving ? 'Saving…' : 'Save Settings' })] })] }), _jsxs("details", { className: "border-t border-[var(--tta-border)] pt-1", children: [_jsx("summary", { className: "cursor-pointer px-2 py-1.5 text-[13px]", children: "Audit History" }), _jsxs("section", { "aria-label": "Audit History", className: "tocktutor-assistant-audit grid gap-2 p-2", children: [auditPage === null && _jsx("p", { children: "Loading audit history\u2026" }), auditPage !== null && auditPage.entries.length === 0 && _jsx("p", { children: "No audit entries." }), auditPage?.dropped !== undefined && auditPage.dropped > 0 && (_jsxs("p", { children: [String(auditPage.dropped), " older audit ", auditPage.dropped === 1 ? 'entry was' : 'entries were', " dropped by bounded retention."] })), auditPage?.entries.slice(0, 20).map(entry => {
+                                                                }, value: settings?.aiSearch ?? 'on-demand', children: [_jsx(NativeSelectOption, { value: "off", children: "Off" }), _jsx(NativeSelectOption, { value: "on-demand", children: "On Demand" }), _jsx(NativeSelectOption, { value: "automatic", children: "Automatic" })] })] }), _jsx(Button, { unstyled: true, className: "cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground! disabled:cursor-default disabled:opacity-50", disabled: settings === null || settingsSaving, type: "submit", children: settingsSaving ? 'Saving…' : 'Save Settings' })] })] }), _jsxs("details", { className: "border-t border-[var(--tta-border)] pt-1", children: [_jsx("summary", { className: "cursor-pointer px-2 py-1.5 text-[13px]", children: "Audit History" }), _jsxs("section", { "aria-label": "Audit History", className: "tocktutor-assistant-audit grid gap-2 p-2", children: [auditPage === null && _jsx("p", { children: "Loading audit history\u2026" }), auditPage !== null && auditPage.entries.length === 0 && _jsx("p", { children: "No audit entries." }), auditPage?.dropped !== undefined && auditPage.dropped > 0 && (_jsxs("p", { children: [String(auditPage.dropped), " older audit ", auditPage.dropped === 1 ? 'entry was' : 'entries were', " dropped by bounded retention."] })), auditPage?.entries.slice(0, 20).map(entry => {
                                                         const outcome = entry.outcome.split('-').map(part => `${part.slice(0, 1).toUpperCase()}${part.slice(1)}`).join(' ');
                                                         const operation = entry.operation === 'create' ? 'Create' : 'Update';
                                                         const time = auditTime(entry.timestamp);

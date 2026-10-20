@@ -225,10 +225,10 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
     proposalId: string
   } | null>(null)
   const [settingsSaving, setSettingsSaving] = useState(false)
-  const [status, setStatus] = useState<string | null>(null)
+  const [statusMessage, setStatusMessage] = useState<{ routeEpoch: number; text: string } | null>(null)
   const pending = useRef(new Set<AbortController>())
-  const reviewPending = useRef(new Set<AbortController>())
-  const reviewControllers = reviewPending.current
+  const reviewLoadPending = useRef(new Set<AbortController>())
+  const decisionPending = useRef(new Set<AbortController>())
   const followingRef = useRef(true)
   const scrollRef = useRef<HTMLDivElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
@@ -240,6 +240,10 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
     routeRef.current = { epoch: routeRef.current.epoch + 1, key: reviewKey }
   }
   const routeEpoch = routeRef.current.epoch
+  const status = statusMessage?.routeEpoch === routeEpoch ? statusMessage.text : null
+  const setStatus = useCallback((text: string): void => {
+    setStatusMessage({ routeEpoch, text })
+  }, [routeEpoch])
   const auditPage = audit?.key === reviewKey ? audit.value : null
   const proposalPage = proposals?.key === reviewKey ? proposals.value : null
   const activeDecision = decision?.routeEpoch === routeEpoch ? decision : null
@@ -276,7 +280,7 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
   const loadAudit = useCallback((offset = 0): Promise<void> => {
     const controller = new AbortController()
     pending.current.add(controller)
-    reviewPending.current.add(controller)
+    reviewLoadPending.current.add(controller)
     return props.remote.tocktutorAssistant.audit({ limit: 20, offset }, controller.signal)
       .then(remoteValue)
       .then(value => {
@@ -290,14 +294,14 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
       })
       .finally(() => {
         pending.current.delete(controller)
-        reviewPending.current.delete(controller)
+        reviewLoadPending.current.delete(controller)
       })
-  }, [props.remote, reviewKey])
+  }, [props.remote, reviewKey, setStatus])
 
   const loadProposals = useCallback((offset = 0): Promise<void> => {
     const controller = new AbortController()
     pending.current.add(controller)
-    reviewPending.current.add(controller)
+    reviewLoadPending.current.add(controller)
     return props.remote.tocktutorAssistant.listProposals({ limit: 20, offset }, controller.signal)
       .then(remoteValue)
       .then(value => {
@@ -311,9 +315,9 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
       })
       .finally(() => {
         pending.current.delete(controller)
-        reviewPending.current.delete(controller)
+        reviewLoadPending.current.delete(controller)
       })
-  }, [props.remote, reviewKey])
+  }, [props.remote, reviewKey, setStatus])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -326,20 +330,28 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
         }
       })
       .catch(error => {
-        if (!controller.signal.aborted) setStatus(error instanceof Error ? error.message : 'Assistant settings could not be loaded.')
+        if (!controller.signal.aborted) setStatusMessage({
+          routeEpoch: routeRef.current!.epoch,
+          text: error instanceof Error ? error.message : 'Assistant settings could not be loaded.',
+        })
       })
       .finally(() => { pending.current.delete(controller) })
     return () => { controller.abort() }
   }, [props.remote])
 
+  useEffect(() => () => {
+    for (const controller of decisionPending.current) controller.abort()
+    decisionPending.current.clear()
+  }, [reviewKey])
+
   useEffect(() => {
     void loadAudit()
     void loadProposals()
     return () => {
-      for (const controller of reviewControllers) controller.abort()
-      reviewControllers.clear()
+      for (const controller of reviewLoadPending.current) controller.abort()
+      reviewLoadPending.current.clear()
     }
-  }, [loadAudit, loadProposals, reviewControllers, session.running, transcript.runningCalls.length])
+  }, [loadAudit, loadProposals, reviewLoadPending, session.running, transcript.runningCalls.length])
 
   useEffect(() => () => {
     for (const controller of pending.current) controller.abort()
@@ -359,7 +371,7 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
     }
     const controller = new AbortController()
     pending.current.add(controller)
-    reviewPending.current.add(controller)
+    decisionPending.current.add(controller)
     setDecision({ action, routeEpoch, proposalId: proposal.proposalId })
     setStatus(action === 'approve' ? 'Approving proposal…' : 'Rejecting proposal…')
     const request = action === 'approve'
@@ -389,7 +401,7 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
       })
       .finally(() => {
         pending.current.delete(controller)
-        reviewPending.current.delete(controller)
+        decisionPending.current.delete(controller)
         setDecision(current => current?.routeEpoch === routeEpoch
           && current.proposalId === proposal.proposalId
           ? null
@@ -566,7 +578,7 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
                     <div className="flex flex-wrap gap-1.5">
                       <Button unstyled
                         aria-label={expired ? undefined : `Approve ${operation} ${proposal.destination}`}
-                        className="cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground disabled:cursor-default disabled:opacity-50"
+                        className="cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground! disabled:cursor-default disabled:opacity-50"
                         disabled={expired || activeDecision !== null}
                         onClick={() => { decideProposal(proposal, 'approve') }}
                         type="button"
@@ -705,7 +717,7 @@ export function TockTutorAssistantPanel(props: TockTutorAssistantPanelProps): Re
                   <NativeSelectOption value="automatic">Automatic</NativeSelectOption>
                 </NativeSelect>
               </Label>
-              <Button unstyled className="cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground disabled:cursor-default disabled:opacity-50" disabled={settings === null || settingsSaving} type="submit">
+              <Button unstyled className="cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground! disabled:cursor-default disabled:opacity-50" disabled={settings === null || settingsSaving} type="submit">
                 {settingsSaving ? 'Saving…' : 'Save Settings'}
               </Button>
             </form>

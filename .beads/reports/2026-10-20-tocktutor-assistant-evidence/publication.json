@@ -1,0 +1,96 @@
+{
+  "createdAt": "2026-10-20T00:56:16.704Z",
+  "reviewer": "/root",
+  "publishedFrom": "/private/tmp/tocktutor-combined-final-parent-20261020",
+  "allowlist": [
+    "assistant-approval.png",
+    "web-viewer.png",
+    "import-review.png",
+    "proof.json",
+    "publication.json"
+  ],
+  "files": [
+    {
+      "name": "assistant-approval.png",
+      "source": "/private/tmp/tocktutor-combined-final-parent-20261020/tocktutor-assistant-approval-proof.png",
+      "sha256": "585f655ae09b12e92fdb9aa2fc008ef9e0eab81e6fb5094905a12e0e5cccb380",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479966092",
+        "uid": "501",
+        "gid": "0",
+        "mode": "33188",
+        "nlink": "1",
+        "size": "81226",
+        "mtimeNs": "1792457741673329693",
+        "ctimeNs": "1792457741673329693"
+      }
+    },
+    {
+      "name": "web-viewer.png",
+      "source": "/private/tmp/tocktutor-combined-final-parent-20261020/tocktutor-web-viewer-proof.png",
+      "sha256": "09531939b69485270ef9d5e7edfafbc45912f5f2ced1872776ad33196757d248",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479966013",
+        "uid": "501",
+        "gid": "0",
+        "mode": "33188",
+        "nlink": "1",
+        "size": "109818",
+        "mtimeNs": "1792457738826606950",
+        "ctimeNs": "1792457738826606950"
+      }
+    },
+    {
+      "name": "import-review.png",
+      "source": "/private/tmp/tocktutor-combined-final-parent-20261020/tocktutor-import-review-proof.png",
+      "sha256": "c00e371c02ad4877211227d2d9f1c2cb8ff3a2bd69aea986c3963f8cfabde9e1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479966072",
+        "uid": "501",
+        "gid": "0",
+        "mode": "33188",
+        "nlink": "1",
+        "size": "129933",
+        "mtimeNs": "1792457740078655943",
+        "ctimeNs": "1792457740078655943"
+      }
+    },
+    {
+      "name": "proof.json",
+      "source": "/private/tmp/tocktutor-combined-final-parent-20261020/proof.json",
+      "sha256": "d65bf0cfdbb267a9bd595faccabf16a0c9ff49bb2355573870ac8b693e8d9579"
+    }
+  ],
+  "geometry": {
+    "cssPixels": [
+      1512,
+      949
+    ],
+    "dpr": 2,
+    "pixels": [
+      3024,
+      1898
+    ]
+  },
+  "theme": {
+    "inline": "dark",
+    "computed": "dark",
+    "skin": null
+  },
+  "visualReview": "Assistant screenshot visually inspected after actual textbox focus then blur closed the Add Context tooltip. Approve label readable; canceled progress message absent. Web Viewer/import screenshots use the same validated real-source flow.",
+  "cleanup": {
+    "verified": true,
+    "rootPid": 62123,
+    "observed": 17,
+    "postRunIdentityAndGroupCensusClear": true
+  },
+  "limitations": [
+    "The form, route, client API normalization, Host response parsing, and document-approval call use current source. Electron WebView methods and the Desktop authorization bridge use a local adapter; this proof does not start Electron.",
+    "The Host fetch is controlled and local to the page. The returned inert HTML is rendered through a sandboxed srcdoc iframe; no actual internet request is made.",
+    "The assistant approval proof mounts the current TockTutorAssistantPanel through the real TockTutor Workbench assistant slot and opens it through the visible Open Assistant control. Session, conversation, vault, queue, and Host adapters are isolated in memory; this does not run the complete application route, start the DSH agent, or invoke a real vault mutation. The assistant package source is included in the Tailwind scan, and the proof records the emitted approval button color rules and computed theme values.",
+    "The screenshot remains in the isolated temporary evidence directory and has not been published to the TockTutor gallery."
+  ]
+}

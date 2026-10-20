@@ -60,9 +60,18 @@
       "Generated lib payloads were not individually reviewed in this source pass.",
       "Desktop main/preload and the owning Runtime/Workbench implementations remain parent-owned and were not re-reviewed here.",
       "No package-wide test command was run because it invokes generation/build and loader-composition or packed-loader can pack/install and start child processes; the direct focused tests below were used."
-    ]
+    ],
+    "parentLatestStatusRegression": {
+      "sourceLinesRead": [
+        175,
+        470
+      ],
+      "sourceAndTestDiffFullyRead": true,
+      "reviewer": "/root"
+    },
+    "confirmedFindings": 3
   },
-  "confirmedFindingCount": 1,
+  "confirmedFindingCount": 3,
   "findings": [
     {
       "number": 1,
@@ -81,19 +90,80 @@
         ],
         [
           365,
-          368
+          402
         ]
       ],
       "regressionTest": {
         "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/assistant-panel.test.tsx",
         "ranges": [
           [
-            707,
+            704,
             764
           ]
-        ]
+        ],
+        "redCommand": "pnpm exec vitest run tests/assistant-panel.test.tsx --environment jsdom -t 'keeps an in-flight approval alive when the same-route transcript refreshes'",
+        "redOutcome": "Expected RED before the source change: exit 1, 1 failed and 13 skipped. The same-route running-state change aborted the approval signal."
       },
-      "fixStatus": "Fixed in source: refresh-load controllers are separate from decision controllers; decision controllers are canceled on reviewKey change or unmount. The existing A→B→A cancellation test remains covered. Parent is independently verifying generated output and browser behavior."
+      "fixStatus": "Fixed in source: queue-refresh controllers are separate from decision controllers; decisions are canceled on reviewKey change or unmount. Component and real Workbench-slot browser checks confirmed same-route activity refresh preserves approval and route changes cancel it. Generated payload verification remains parent-owned."
+    },
+    {
+      "number": 2,
+      "id": "TTA-02",
+      "severity": "P3",
+      "title": "[P3] Keep action labels readable against the primary button fill",
+      "impact": "In the canonical dark theme, the Approve and Save Settings buttons inherited the white Workbench text color while their primary fill was also white. The Approve label was unreadable, obscuring a safety-critical proposal decision; the Save Settings action had the same contrast failure.",
+      "affectedPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/assistant-panel.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+      ],
+      "sourceRanges": [
+        [
+          572,
+          580
+        ],
+        [
+          713,
+          715
+        ]
+      ],
+      "cause": {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+        "range": [
+          7584,
+          7584
+        ],
+        "selector": "[&_button]:text-inherit",
+        "evidence": "The unlayered emitted descendant selector matched the button at ancestor depth 11 and overrode the normal semantic foreground utility. In the failing browser proof, both foreground and background were rgb(249, 250, 251), while --dsw-alias-label-primary-foreground resolved to #0f1115."
+      },
+      "fixStatus": "Fixed in source at both actions with Tailwind 4 text-primary-foreground! so the theme semantic foreground wins without changing the broad Workbench reset. The strict browser proof measured rgb(15, 17, 21) text on rgb(249, 250, 251) fill for both buttons.",
+      "browserRegression": {
+        "redReport": ".beads/reports/2026-10-20-tocktutor-assistant-contrast-red.json",
+        "redCommand": "node scripts/tocktutor-web-viewer-proof.mjs --assistant-approval --report .beads/reports/2026-10-20-tocktutor-assistant-contrast-red.json",
+        "redOutcome": "Expected failure before the fix: the real Approve button had rgb(249, 250, 251) text on rgb(249, 250, 251) fill; process cleanup was verified.",
+        "greenReport": ".beads/reports/2026-10-20-tocktutor-assistant-workbench-browser-proof-final-green.json",
+        "greenCommand": "node scripts/tocktutor-web-viewer-proof.mjs --assistant-approval --report .beads/reports/2026-10-20-tocktutor-assistant-workbench-browser-proof-final-green.json"
+      }
+    },
+    {
+      "number": 3,
+      "id": "TTA-03",
+      "severity": "P3",
+      "title": "Clear approval progress after leaving the note cancels the request",
+      "impact": "The assistant still shows Approving proposal… after route navigation has canceled that approval and the proposal button is enabled again, misleading the user about whether a write is running.",
+      "affectedPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/assistant-panel.tsx",
+        "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/assistant-panel.test.tsx"
+      ],
+      "fixStatus": "Fixed in source: status messages carry routeEpoch and are displayed only for the current route epoch, so cancellation immediately removes progress and a later A-B-A return cannot revive it. Existing signal guards still ignore canceled completion.",
+      "verification": {
+        "redCommand": "node ../../../../node_modules/pnpm/bin/pnpm.mjs exec vitest run tests/assistant-panel.test.tsx --environment jsdom -t 'does not revive an aborted decision after navigating A to B to A'",
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+        "redOutcome": "Exit1: expected empty status after cancellation, received Approving proposal…; one failed,13skipped.",
+        "redLog": "/tmp/tocktutor-assistant-status-red-20261020.log",
+        "greenCommand": "node ../../../../node_modules/pnpm/bin/pnpm.mjs exec vitest run tests/assistant-panel.test.tsx --environment jsdom",
+        "greenOutcome": "14/14 passed; strict tsc --noEmit also passed.",
+        "browser": "Parent strict combined proof passes with synchronous epoch projection. Screenshot bytes match the previously published clean image585f655a…; current proof is separately retained."
+      }
     }
   ],
   "verification": [
@@ -131,13 +201,29 @@
       "command": "Parent-reported nested package build",
       "workingDirectory": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
       "outcome": "Parent reported the nested build passed after the source fix; generated lib output remains outside this reviewer’s file-by-file verification."
+    },
+    {
+      "command": "node scripts/tocktutor-web-viewer-proof.mjs --assistant-approval --report .beads/reports/2026-10-20-tocktutor-assistant-contrast-red.json",
+      "workingDirectory": ".",
+      "outcome": "Expected RED before TTA-02 fix: the actual Approve control in the Workbench assistant slot had computed foreground rgb(249, 250, 251), identical to its background; intended --dsw-alias-label-primary-foreground was rgb(15, 17, 21). Browser/server process cleanup was verified."
+    },
+    {
+      "command": "node scripts/tocktutor-web-viewer-proof.mjs --assistant-approval --report .beads/reports/2026-10-20-tocktutor-assistant-workbench-browser-proof-final-green.json",
+      "workingDirectory": ".",
+      "outcome": "Exit 0. Strict proof passed with the real Workbench assistant slot opened by Open Assistant. Same-route approval survived running/tool-state refresh; route change aborted the decision and its late result was ignored after return. Approve and Save Settings foreground measured rgb(15, 17, 21) over rgb(249, 250, 251). Viewport 1512x949 CSS px at DPR 2; dark theme with no skin; no browser runtime errors or external requests; cleanup verified. Screenshot is local and unpublished: 3024x1898 px, assistant PNG SHA256 ce9e0f8d0bf5f81389780cfb999aa568f5dc5c45b98b7dced04a81a348b1c11f (corrected by parent from the proof’s assistantApproval.screenshot; previous hash was the separate Web Viewer image)."
+    },
+    {
+      "command": "node --check scripts/tocktutor-web-viewer-proof.mjs && node --check scripts/tocktutor-assistant-approval-proof.mjs",
+      "workingDirectory": ".",
+      "outcome": "Exit 0; both bounded browser-proof scripts pass Node syntax checking."
     }
   ],
   "gapsAndLimitations": [
-    "83 tracked generated lib files were not individually reviewed; parent owns generated rebuild and persisted package verification.",
+    "83 tracked generated lib files were not individually reviewed; parent owns the serial generated rebuild and persisted package verification. The current browser proof uses the source fixture and local adapters.",
     "The complete package test suite was not run. loader-composition.test.ts performs real subprocess composition, and packed-loader.test.ts invokes package packing/prepack, installation in a temporary consumer, a local server, and a Pennivo child.",
     "The remaining node:test suites were read but not run in this focused implementation pass.",
-    "Browser proof for same-route activity refresh and route-change cancellation is pending the parent-requested bounded headless run; no Electron/native app was launched.",
+    "The assistant browser proof mounts the current component through the real TockTutor Workbench assistant slot and actual Open Assistant control, but uses isolated in-memory Session, conversation, vault, queue, and Host adapters; it does not run the complete application route, DSH agent, Electron, or a real vault mutation.",
+    "The final browser screenshot remains in an isolated temporary evidence directory and has not been published; parent will inspect and independently rerun the combined browser proof before any publication.",
     "No historical report claim is presented as fresh verification."
   ],
   "files": [
@@ -164,7 +250,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/THIRD_PARTY_NOTICES/Pennivo.txt",
@@ -189,7 +276,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/cordis.patch.yml",
@@ -214,7 +302,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/package.json",
@@ -239,7 +328,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/scripts/build-client.mjs",
@@ -264,7 +354,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/scripts/generate-typert.mjs",
@@ -289,7 +380,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/agent-continuation.ts",
@@ -314,7 +406,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/approval.ts",
@@ -339,26 +432,28 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/assistant-panel.tsx",
       "purpose": "Render the assistant transcript, settings, staged proposals, audit history, and review actions",
       "kind": "first-party-source",
       "scope": "in-scope",
-      "sha256": "b887fff57ece8c05bfda51146f3736e05f4652be7b902a3bad2b6e64d6d3eedc",
+      "sha256": "62dce3dda1fe2be5cc700d83d18d317a74a6d4badc0516768fa203bc8cc1972f",
       "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
-      "lineCount": 807,
+      "lineCount": 814,
       "reviewer": "/root/historical_context",
       "reviewedRanges": [
         [
           1,
-          807
+          814
         ]
       ],
       "status": "fully-reviewed",
       "findings": [
-        "TTA-01"
+        "TTA-01",
+        "TTA-02"
       ],
       "reasons": [
         "Assigned assistant package source/test/config review",
@@ -366,7 +461,21 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed at review base; the changed hunks were re-read after the source/test update, and the remaining content was confirmed unchanged by the scoped diff."
+      "reviewNotes": "The full file was read at the review base. Re-read the modified lifecycle hunk (lines 227-403) and both modified action class lines (574 and 713) after edits; current source diff contains only the reviewed fixes.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "priorAttestation": {
+        "sha256": "89e9ad86055710ce5bcbb424a63523d7cd5cde243692281e8afaf79e1bb678c1",
+        "reviewedRanges": [
+          [
+            1,
+            808
+          ]
+        ]
+      },
+      "parentDiffReview": {
+        "reviewer": "/root",
+        "method": "Original complete file reading retained; all final source/test changes independently read, including synchronous route-epoch status projection and global settings-error handling."
+      }
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/client.ts",
@@ -391,7 +500,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/context.ts",
@@ -416,7 +526,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/index.ts",
@@ -441,7 +552,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/pennivo-child.ts",
@@ -466,7 +578,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/production-turns.ts",
@@ -491,7 +604,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/proposal-state.ts",
@@ -516,7 +630,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/proposals.ts",
@@ -541,7 +656,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/read-tool-registration.ts",
@@ -566,7 +682,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/read-tools.ts",
@@ -591,7 +708,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/remote-model.ts",
@@ -616,7 +734,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/remote-types.ts",
@@ -641,7 +760,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/remote.ts",
@@ -666,7 +786,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/search-intelligence.ts",
@@ -691,7 +812,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/text-turn.ts",
@@ -716,7 +838,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/turn-bindings.ts",
@@ -741,7 +864,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/write-tool-registration.ts",
@@ -766,7 +890,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/agent-continuation.test.ts",
@@ -791,7 +916,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/approval.test.ts",
@@ -816,32 +942,51 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/assistant-panel.test.tsx",
       "purpose": "Verify panel subscriptions, user-visible status, review actions, cancellation, and route/session behavior",
       "kind": "test-or-fixture",
       "scope": "in-scope",
-      "sha256": "d544e2a7a6d0e6bb4922564e1925753d28b26f4255ba05f78d2cbaa387fcd35a",
+      "sha256": "1761e11733f58156252c52ffa1985bd05e08dec59f35708ba388e807994171c5",
       "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
-      "lineCount": 887,
+      "lineCount": 896,
       "reviewer": "/root/historical_context",
       "reviewedRanges": [
         [
           1,
-          887
+          896
         ]
       ],
       "status": "fully-reviewed",
-      "findings": [],
+      "findings": [
+        "TTA-01"
+      ],
       "reasons": [
         "Assigned assistant package source/test/config review",
         "TockTutor and Pennivo-derived product contract"
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed at review base; the changed hunks were re-read after the source/test update, and the remaining content was confirmed unchanged by the scoped diff."
+      "reviewNotes": "The full file was read at the review base. Re-read the added same-route approval regression (lines 704-764) after edits; current source diff contains only this reviewed regression.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670",
+      "priorAttestation": {
+        "sha256": "d544e2a7a6d0e6bb4922564e1925753d28b26f4255ba05f78d2cbaa387fcd35a",
+        "reviewedRanges": [
+          [
+            1,
+            887
+          ]
+        ],
+        "reviewer": "/root/historical_context"
+      },
+      "parentDiffReview": {
+        "reviewer": "/root",
+        "at": "2026-10-20T00:53:30.152Z",
+        "method": "Original full-file reading retained; parent independently read current affected lifecycle/status code and complete source/test diff including the added regression."
+      }
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/client-boundary.test.ts",
@@ -866,7 +1011,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/find-backlinks.test.ts",
@@ -891,7 +1037,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/get-outline.test.ts",
@@ -916,7 +1063,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/list-files.test.ts",
@@ -941,7 +1089,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/list-snapshots.test.ts",
@@ -966,7 +1115,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/list-trash.test.ts",
@@ -991,7 +1141,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/loader-composition.test.ts",
@@ -1016,7 +1167,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/packed-loader.test.ts",
@@ -1041,7 +1193,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/pennivo-child.test.ts",
@@ -1066,7 +1219,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/production-turns.test.ts",
@@ -1091,7 +1245,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/proposal-state.test.ts",
@@ -1116,7 +1271,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/proposals.test.ts",
@@ -1141,7 +1297,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/read-tool-registration.test.ts",
@@ -1166,7 +1323,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/read-tools.test.ts",
@@ -1191,7 +1349,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/remote-client.test.ts",
@@ -1216,7 +1375,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/remote-host.test.ts",
@@ -1241,7 +1401,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/search-intelligence.test.ts",
@@ -1266,7 +1427,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/search.test.ts",
@@ -1291,7 +1453,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/settings-context.test.ts",
@@ -1316,7 +1479,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/text-turn.test.ts",
@@ -1341,7 +1505,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/turn-bindings.test.ts",
@@ -1366,7 +1531,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/write-tool-registration.test.ts",
@@ -1391,7 +1557,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tsconfig.build.json",
@@ -1416,7 +1583,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tsconfig.json",
@@ -1441,7 +1609,8 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     },
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/vitest.config.ts",
@@ -1466,7 +1635,83 @@
       ],
       "reviewRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
       "reviewedAt": "2026-10-20T00:36:50.000Z",
-      "reviewNotes": "Full-file reading completed in bounded chunks; current working-tree hash recorded."
+      "reviewNotes": "Full-file reading completed in bounded chunks at the review base; current working-tree SHA256 and line count recorded.",
+      "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670"
     }
-  ]
+  ],
+  "workingTreeRevision": "b5f53db9330e938473edc548caa236740f64c670",
+  "workingTreeState": "Hashes and line counts below describe current working-tree contents. The committed review base is unchanged for assigned package files; only the two listed assistant source/test files have reviewer-owned source changes. Parent-owned generated outputs are excluded.",
+  "browserProofArtifacts": {
+    "runner": {
+      "path": "scripts/tocktutor-web-viewer-proof.mjs",
+      "sha256": "f84d2f5cc319ccbcb7d41624742756756fec9dd443e0bbd0984a902604704051"
+    },
+    "assistantFixture": {
+      "path": "scripts/tocktutor-assistant-approval-proof.mjs",
+      "sha256": "39d92c1562665329630c1ca19ee6c26aa765960b43494b9b021d394124932ce3"
+    },
+    "finalReport": ".beads/reports/2026-10-20-tocktutor-combined-current-parent-browser-proof.json"
+  },
+  "parentReviewRevision": "b5f53db9330e938473edc548caa236740f64c670",
+  "parentVerification": {
+    "component": {
+      "passed": 14,
+      "failed": 0,
+      "log": "/tmp/tocktutor-assistant-epoch-final-green-20261020.log",
+      "command": "node node_modules/vitest/vitest.mjs run tests/assistant-panel.test.tsx --environment jsdom"
+    },
+    "noEmit": {
+      "passed": true,
+      "log": "/tmp/tocktutor-assistant-epoch-final-types-20261020.log"
+    },
+    "buildCheckpoint": ".beads/reports/2026-10-20-tocktutor-final-current-build-checkpoint.json",
+    "browser": ".beads/reports/2026-10-20-tocktutor-combined-current-parent-browser-proof.json",
+    "publishedEvidence": ".beads/reports/2026-10-20-tocktutor-assistant-evidence",
+    "gaps": "Full app/native/packed root gates remain under parent active review.",
+    "harnessSetupFailure": {
+      "log": "/tmp/tocktutor-assistant-final-green-20261020.log",
+      "cause": "Direct root Vitest path did not exist; corrected to package-local node_modules/vitest/vitest.mjs. This setup failure is not a product defect."
+    },
+    "reactDoctor": {
+      "command": "react-doctor plugins/tocktutor/packages/tockteam-tocktutor-assistant --scope changed --base f8f3acb0 --json --no-cache",
+      "summary": {
+        "errorCount": 0,
+        "warningCount": 0,
+        "affectedFileCount": 0,
+        "totalDiagnosticCount": 0,
+        "score": 33,
+        "scoreLabel": "Critical"
+      },
+      "report": ".beads/reports/2026-10-20-tocktutor-assistant-react-doctor-current.json",
+      "scope": "Fresh changed-scope comparison after both serial builds completed. No new errors or warnings; score33 unchanged. Full-code score does not imply a clean package."
+    },
+    "discardedQualityAttempts": [
+      "Intermediate effect-reset version introduced an adjust-state-on-prop-change warning; replaced by immediate route-epoch projection.",
+      "Intermediate scoped status callback introduced a settings-effect dependency warning; global settings-error reporting now uses the current route ref without rerunning settings on every note switch.",
+      "Two quality scans overlapped a build; discarded as current-byte evidence. The recorded final scan began only after both final builds completed."
+    ],
+    "currentProofSourceInputs": [
+      {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/assistant-panel.tsx",
+        "sha256": "62dce3dda1fe2be5cc700d83d18d317a74a6d4badc0516768fa203bc8cc1972f"
+      },
+      {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/assistant-panel.test.tsx",
+        "sha256": "1761e11733f58156252c52ffa1985bd05e08dec59f35708ba388e807994171c5"
+      },
+      {
+        "path": "scripts/tocktutor-web-viewer-proof.mjs",
+        "sha256": "f84d2f5cc319ccbcb7d41624742756756fec9dd443e0bbd0984a902604704051"
+      },
+      {
+        "path": "scripts/tocktutor-assistant-approval-proof.mjs",
+        "sha256": "39d92c1562665329630c1ca19ee6c26aa765960b43494b9b021d394124932ce3"
+      }
+    ],
+    "currentPublishedImage": {
+      "path": ".beads/reports/2026-10-20-tocktutor-assistant-evidence/assistant-approval.png",
+      "sha256": "585f655ae09b12e92fdb9aa2fc008ef9e0eab81e6fb5094905a12e0e5cccb380"
+    },
+    "cleanupVerified": true
+  }
 }

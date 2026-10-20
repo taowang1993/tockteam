@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "b5f53db9330e938473edc548caa236740f64c670",
+  "reviewer": "/root",
+  "scope": "Full current reading of reusable bounded browser proof tools, capture custody utilities and process cleanup helper/test. Source and test reading is separate from passing browser proof or generated reproduction.",
+  "confirmedFindingCount": 0,
+  "findings": [],
+  "files": [
+    {
+      "path": "scripts/tocktutor-web-viewer-proof.mjs",
+      "purpose": "Bounded real Workbench source browser verification with controlled Host/desktop adapters",
+      "sha256": "f84d2f5cc319ccbcb7d41624742756756fec9dd443e0bbd0984a902604704051",
+      "lineCount": 646,
+      "reviewedRanges": [
+        [
+          1,
+          646
+        ]
+      ],
+      "reviewer": "/root",
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Fully read current file in bounded output, resolving truncated ranges; current final changes reviewed as complete diffs. Scope-specific mock Host boundaries, exact route/theme/geometry, owned temporary data, process identity and cleanup reviewed."
+    },
+    {
+      "path": "scripts/tocktutor-import-review-proof.mjs",
+      "purpose": "Bounded real Workbench source browser verification with controlled Host/desktop adapters",
+      "sha256": "2211b1388c3aee4972c1ff1ec9e8f62a5421b38e66ab800930d6341568bb9aa3",
+      "lineCount": 113,
+      "reviewedRanges": [
+        [
+          1,
+          113
+        ]
+      ],
+      "reviewer": "/root",
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Fully read current file in bounded output, resolving truncated ranges; current final changes reviewed as complete diffs. Scope-specific mock Host boundaries, exact route/theme/geometry, owned temporary data, process identity and cleanup reviewed."
+    },
+    {
+      "path": "scripts/tocktutor-assistant-approval-proof.mjs",
+      "purpose": "Bounded real Workbench source browser verification with controlled Host/desktop adapters",
+      "sha256": "39d92c1562665329630c1ca19ee6c26aa765960b43494b9b021d394124932ce3",
+      "lineCount": 301,
+      "reviewedRanges": [
+        [
+          1,
+          301
+        ]
+      ],
+      "reviewer": "/root",
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Fully read current file in bounded output, resolving truncated ranges; current final changes reviewed as complete diffs. Scope-specific mock Host boundaries, exact route/theme/geometry, owned temporary data, process identity and cleanup reviewed."
+    },
+    {
+      "path": "scripts/tocktutor-workbench-dispatch-proof.mjs",
+      "purpose": "Bounded real Workbench source browser verification with controlled Host/desktop adapters",
+      "sha256": "5c62342d9dd9e7f407a40f40070d595dba75817083201f7c4eaa6a518f862a5f",
+      "lineCount": 291,
+      "reviewedRanges": [
+        [
+          1,
+          291
+        ]
+      ],
+      "reviewer": "/root",
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Fully read current file in bounded output, resolving truncated ranges; current final changes reviewed as complete diffs. Scope-specific mock Host boundaries, exact route/theme/geometry, owned temporary data, process identity and cleanup reviewed."
+    },
+    {
+      "path": "scripts/tocktutor-capture-artifact.mjs",
+      "purpose": "Pinned capture metadata, bounded reads, private copies and transactional publication input custody",
+      "sha256": "4952e5402fdb8fcc7a0ab1712e4f7a6e9734b02ffc43fdc1cae60a7a5a5b7504",
+      "lineCount": 232,
+      "reviewedRanges": [
+        [
+          1,
+          232
+        ]
+      ],
+      "reviewer": "/root",
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Fully read current file in bounded output, resolving truncated ranges; current final changes reviewed as complete diffs. Scope-specific mock Host boundaries, exact route/theme/geometry, owned temporary data, process identity and cleanup reviewed."
+    },
+    {
+      "path": "scripts/tocktutor-capture-artifact.d.mts",
+      "purpose": "Pinned capture metadata, bounded reads, private copies and transactional publication input custody",
+      "sha256": "a987ccc1421c2769f83a8401aa4334aa6377731616fddaf65ceb81f5c60a355b",
+      "lineCount": 60,
+      "reviewedRanges": [
+        [
+          1,
+          60
+        ]
+      ],
+      "reviewer": "/root",
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Fully read current file in bounded output, resolving truncated ranges; current final changes reviewed as complete diffs. Scope-specific mock Host boundaries, exact route/theme/geometry, owned temporary data, process identity and cleanup reviewed."
+    },
+    {
+      "path": "scripts/process-cleanup.mjs",
+      "purpose": "Owned child process group/tree shutdown and inspection tests",
+      "sha256": "b3c0e97351034918a0efa502ea3e508af34f2b19f5b0254c13a3e4d4ced4edaa",
+      "lineCount": 155,
+      "reviewedRanges": [
+        [
+          1,
+          155
+        ]
+      ],
+      "reviewer": "/root",
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Fully read current file in bounded output, resolving truncated ranges; current final changes reviewed as complete diffs. Scope-specific mock Host boundaries, exact route/theme/geometry, owned temporary data, process identity and cleanup reviewed."
+    },
+    {
+      "path": "tests/process-cleanup.test.ts",
+      "purpose": "Owned child process group/tree shutdown and inspection tests",
+      "sha256": "1bda1bcf5fa6ec9e711a4567eeed3f03c720d4e93df6e92c641657fea45fbc37",
+      "lineCount": 108,
+      "reviewedRanges": [
+        [
+          1,
+          108
+        ]
+      ],
+      "reviewer": "/root",
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Fully read current file in bounded output, resolving truncated ranges; current final changes reviewed as complete diffs. Scope-specific mock Host boundaries, exact route/theme/geometry, owned temporary data, process identity and cleanup reviewed."
+    },
+    {
+      "path": "tests/tocktutor-capture-artifact.test.ts",
+      "purpose": "Pinned capture metadata, bounded reads, private copies and transactional publication input custody",
+      "sha256": "dcdfb652b42b03ad43693223a68f938185abd37fa25a25b2a3c2f6f9e38767dd",
+      "lineCount": 230,
+      "reviewedRanges": [
+        [
+          1,
+          230
+        ]
+      ],
+      "reviewer": "/root",
+      "status": "fully-reviewed",
+      "findings": [],
+      "reviewNotes": "Fully read current file in bounded output, resolving truncated ranges; current final changes reviewed as complete diffs. Scope-specific mock Host boundaries, exact route/theme/geometry, owned temporary data, process identity and cleanup reviewed."
+    }
+  ],
+  "partialFiles": [
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "reviewedRanges": [
+        [
+          15,
+          15
+        ],
+        [
+          42,
+          48
+        ]
+      ],
+      "sha256": "4ab1982a0b71f7931caa41d78cf5038ac53a2b6af4b5f7b4fd97021641a3fc01",
+      "purpose": "TockTutor proof uses the shared descendant census data type and pure graph walk; feature-private launcher protocol is outside this path review."
+    }
+  ],
+  "verification": [
+    {
+      "command": ".stage/node-runtime/bin/node --experimental-strip-types --test tests/process-cleanup.test.ts tests/tocktutor-capture-artifact.test.ts",
+      "outcome": "31/31 passed",
+      "log": "/tmp/tocktutor-capture-cleanup-parent-20261020.log"
+    },
+    {
+      "command": "node scripts/tocktutor-web-viewer-proof.mjs --review-cancellation --assistant-approval --evidence /private/tmp/tocktutor-combined-final-parent-20261020 --report .beads/reports/2026-10-20-tocktutor-combined-final-parent-browser-proof.json",
+      "outcome": "Passed eight URL acceptance/rejection scenarios,three import cancellation/retry scenarios,two assistant approval lifecycle scenarios, both primary button computed colors and canceled status reset. Browser errors0; cleanupverified.",
+      "evidence": ".beads/reports/2026-10-20-tocktutor-assistant-evidence"
+    }
+  ],
+  "gaps": [
+    "Native display and full Electron/DSH integration remain separate requirements.",
+    "The 100-image threshold is not asserted by these tools."
+  ],
+  "harnessFailures": [
+    {
+      "report": ".beads/reports/2026-10-20-tocktutor-combined-status-parent-browser-proof.json",
+      "cause": "Empty status is CSS hidden; accessible role locator excluded it, so harness timed out. Fixed locator with includeHidden:true. Cleanupverified; no productbug."
+    },
+    {
+      "report": ".beads/reports/2026-10-20-tocktutor-combined-status-green-parent-browser-proof.json",
+      "cause": "Popover returned focus to its tooltip trigger after Escape. Direct visible textbox click followed by blur now dismisses it before capture. Cleanupverified; no confirmed productbug."
+    }
+  ]
+}

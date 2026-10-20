@@ -694,14 +694,82 @@ describe('TockTutorAssistantPanel', () => {
     const approve = await screen.findByRole('button', { name: 'Approve Create Same.md' }) as HTMLButtonElement
     fireEvent.click(approve)
     expect(approve.disabled).toBe(true)
+    expect(screen.getByRole('status').textContent).toBe('Approving proposal…')
 
     mounted.rerender(<TockTutorAssistantPanel activePath="B.md" remote={remote} sessions={sessions} uiConversation={conversationFor(sessions)} vault={vaultB} />)
     await waitFor(() => { expect(decisionSignals[0]?.aborted).toBe(true) })
+    expect(screen.getByRole('status').textContent).toBe('')
     mounted.rerender(<TockTutorAssistantPanel activePath="A.md" remote={remote} sessions={sessions} uiConversation={conversationFor(sessions)} vault={vaultA} />)
     const revisited = await screen.findByRole('button', { name: 'Approve Create Same.md' }) as HTMLButtonElement
     expect(revisited.disabled).toBe(false)
     expect(revisited.textContent).toBe('Approve')
+    await act(async () => {
+      approval.resolve(await success({
+        auditCorrelationId: 'audit', destination: 'Same.md', operation: 'create',
+        proposalId: 'proposal', snapshotCaptured: false, status: 'created',
+      }))
+    })
+    expect(screen.getByRole('status').textContent).toBe('')
     mounted.unmount()
+  })
+
+  it('keeps an in-flight approval alive when the same-route transcript refreshes', async () => {
+    const approval = deferred<Awaited<ReturnType<AssistantPanelRemote['tocktutorAssistant']['approveProposal']>>>()
+    const decisionSignals: AbortSignal[] = []
+    const session = new FakeSession()
+    session.publish({ ...emptyConversation(), running: true, runningCalls: [{ callId: 'read-1', name: 'read_note' }] })
+    const staged = {
+      auditCorrelationId: 'audit', contentBytes: 1, contentChars: 1,
+      createdAt: Date.now(), destination: 'Same.md', expiresAt: Date.now() + 60_000,
+      operation: 'create' as const, preview: 'same', proposalId: 'proposal',
+      skippedEntries: [], skippedEntryCount: 0, warnings: [],
+    }
+    const remote: AssistantPanelRemote = {
+      tocktutorAssistant: {
+        approveProposal: (_request, signal) => {
+          if (signal !== undefined) decisionSignals.push(signal)
+          return approval.promise
+        },
+        audit: () => success({ dropped: 0, entries: [], nextOffset: null, total: 0 }),
+        currentSettings: () => success({ provider: 'provider', model: 'model', writePermission: 'propose' as const }),
+        listProposals: () => success({ nextOffset: null, proposals: [staged], total: 1 }),
+        rejectProposal: () => success({ auditCorrelationId: 'audit', proposalId: 'proposal' }),
+        saveSettings: value => success(value),
+      },
+    }
+    const sessions: AssistantPanelSessions = {
+      binding: () => ({ session }),
+      list: { getSnapshot: () => ({ current: 'selected' }), subscribe: () => () => {} },
+      scope: () => undefined,
+    }
+    const vault = { generation: 1, id: `vault:${'a'.repeat(64)}` }
+    const mounted = render(<TockTutorAssistantPanel
+      activePath="Same.md"
+      remote={remote}
+      sessions={sessions}
+      uiConversation={conversationFor(sessions)}
+      vault={vault}
+    />)
+
+    try {
+      const approve = await screen.findByRole('button', { name: 'Approve Create Same.md' }) as HTMLButtonElement
+      fireEvent.click(approve)
+      expect(approve.disabled).toBe(true)
+      expect(decisionSignals[0]?.aborted).toBe(false)
+
+      act(() => session.publish({ ...session.snapshot, running: false, runningCalls: [] }))
+      expect(decisionSignals[0]?.aborted).toBe(false)
+
+      await act(async () => {
+        approval.resolve(await success({
+          auditCorrelationId: 'audit', destination: 'Same.md', operation: 'create',
+          proposalId: 'proposal', snapshotCaptured: false, status: 'created',
+        }))
+      })
+      expect(await screen.findByText('Same.md was created.')).toBeTruthy()
+    } finally {
+      mounted.unmount()
+    }
   })
 
   it('aborts every pending request and removes session subscriptions on unmount', async () => {
