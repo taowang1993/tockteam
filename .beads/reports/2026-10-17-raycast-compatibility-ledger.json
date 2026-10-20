@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source a1f0a93aba818a8dc9203f4c80484c0f89d1c9b6 preserves one canonical SVG font style coordinate and shares matching with the static API. Parent12/12 includes324 data cases and6 JavaScript tests within12/noEmit0; independent4/231, zero current findings. All642 pins match; native provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
+  "checkpoint": "Source b0878b4dfac9c6bce19733630ad7e2d2d2120353 shares font metadata reservations with the renderer allowance and expires per-query leases. Parent12/12 includes415 data cases and6 JavaScript tests within12/noEmit0; production bridge universal compile-only731600bytes; independent3/314Host, zero current findings. All642 pins match; native provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2471,7 +2471,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "ab55beae4e59450fabddca4e9ec0c6b0f172a42a5f2c63c751b39ff9a8eabb49"
+      "sha256": "b3bd3adaf767683ffd435d3c888c104c39b18f033414ce2b987930235e7a18e1"
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
@@ -2479,7 +2479,7 @@
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
-      "sha256": "784ac8e8ffcab2830a8b51461ba1babb6705a6b396d346e66547454373049f93"
+      "sha256": "95623a77376e38044890acd8e3c183fe7114515388391b63f7cf497298b3afe6"
     },
     {
       "path": "src/user-raycast-menu-svg-bounds.h",
@@ -2491,7 +2491,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-gradient.h",
-      "sha256": "dcf219430d86b7944b43aa45ad59ba8646ca4f7c2c208fa8b46aafe8e52031c7"
+      "sha256": "700108248dd70e973392ae2e01fdf6ac6d2dfe3a9a0468127480515609160dc5"
     },
     {
       "path": "tests/user-raycast-svg-gradient-native.test.ts",
@@ -2547,7 +2547,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font.h",
-      "sha256": "4d214bd09c3a411afcf75947b88f6cfde346d30a627e970a66a871b1561848f8"
+      "sha256": "06f85e4d414a2faa8b38cf98ae10ada5928610e0173e7e8ee2d10b3b1f7f7224"
     },
     {
       "path": "tests/user-raycast-svg-font-native.test.ts",
@@ -10056,6 +10056,39 @@
       "currentConfirmedFindings": 0,
       "productionIntegrated": false,
       "productionBridgeIncludesHelper": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 642
+    },
+    "nativeMenuSVGFontBudget": {
+      "sourceCommit": "b0878b4dfac9c6bce19733630ad7e2d2d2120353",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-budget.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-budget.json",
+      "proofSha256": "1a8b6dbfb1b8f50c7ddeb3fbd3f705993e53d49f9728bb61e938aa3ef351e25c",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.9"
+      ],
+      "parentPassed": 12,
+      "totalHostVectors": 404,
+      "syntheticRGBAArrays": 11,
+      "totalDataCases": 415,
+      "javascriptTestsWithinPassedCount": 6,
+      "typecheckExit": 0,
+      "universalCompileOnly": {
+        "compiled": true,
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "bytes": 731600,
+        "sha256": "88a8032f5e5a09fa068030cf19542ab4db7d84980c341887e6bc68a9fbc464ff",
+        "loaded": false
+      },
+      "independentPassed": 3,
+      "independentHostVectors": 314,
+      "currentConfirmedFindings": 0,
+      "productionSourceIntegrated": true,
+      "nativeFontProviderConnected": false,
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 642
