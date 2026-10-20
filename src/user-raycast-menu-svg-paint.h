@@ -31,7 +31,7 @@ inline std::optional<Solid> solid(id value, NSString *currentColor, double opaci
 // Standard cap/join numbers map explicitly to public CG constants in the
 // consumer. Special joins remain pending there. Metrics stay in the nearest
 // viewport's units; the consumer chooses the space in which to stroke.
-inline std::optional<Stroke> stroke(NSDictionary *style, double width, double height, double em, double ex) {
+inline std::optional<Stroke> stroke(NSDictionary *style, double width, double height, double em, double ex, bool hasJoins=true) {
   using namespace UserRaycastMenuSVGGeometry;
   if (!bounded(width)||!bounded(height)||width<=0||height<=0||width>4096||height>4096||width*height>8*1024*1024
     ||!bounded(em)||!bounded(ex)||em<0||ex<0||!UserRaycastMenuSVG::one(style[@"vector-effect"],@[@"none",@"non-scaling-stroke"])) return {};
@@ -44,6 +44,9 @@ inline std::optional<Stroke> stroke(NSDictionary *style, double width, double he
   if (!size||!phase||!UserRaycastMenuSVG::number(style[@"stroke-miterlimit"],1)) return {};
   NSArray *caps=@[@"butt",@"round",@"square"], *joins=@[@"miter",@"round",@"bevel"];
   NSUInteger cap=[caps indexOfObject:style[@"stroke-linecap"]], join=[joins indexOfObject:style[@"stroke-linejoin"]];
+  // A standalone Line has no junction, including after dashing. Keep the
+  // closed special values inert there; actual joins remain unsupported.
+  if (join==NSNotFound && !hasJoins && UserRaycastMenuSVG::one(style[@"stroke-linejoin"],@[@"miter-clip",@"arcs"])) join=0;
   if (cap==NSNotFound||join==NSNotFound||!UserRaycastMenuSVG::array(style[@"stroke-dasharray"],512)||[style[@"stroke-dasharray"] count]%2) return {};
   Stroke result{*size,*phase,[style[@"stroke-miterlimit"] doubleValue],unsigned(cap),unsigned(join),{}};
   result.nonScaling=[style[@"vector-effect"] isEqual:@"non-scaling-stroke"];

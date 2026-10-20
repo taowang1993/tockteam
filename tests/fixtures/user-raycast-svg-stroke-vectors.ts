@@ -688,5 +688,59 @@ add('many compound point caps keep one bounded paint and cumulative work',
     const boxes=Reflect.get(actual.paints[0]!,'capDots'); assert.ok(Array.isArray(boxes)); assert.equal(boxes.length,320)
     dataClose(boxes[0],[-1,-1,2,2]); dataClose(boxes[319],[14,18,2,2]); assert.equal(actual.budget?.commands,32768)
   }, {budget:{commands:29568},paintCount:1})
+// A line segment has no join vertex: the special join value should not make
+// the line unsupported. Authored scale(2) composed with the default root Y
+// reflection gives matrix [2,0,0,-2,0,32]; fixed-width H has
+// host-path matrix [2,0,0,2,0,0] and default root output [1,0,0,-1,0,32].
+for (const join of ['miter-clip', 'arcs'] as const) {
+  const cap = join === 'miter-clip' ? 'round' : 'square'
+  add(`${join} join accepts an ordinary solid Line with no junction`,
+    `<svg><line x1="1" y1="2" x2="10" y2="2" stroke="red" stroke-width="2" stroke-linejoin="${join}"/></svg>`, actual => {
+      assert.equal(actual.paints.length, 1); assert.equal(actual.paints[0]!.strokeWidth, 2)
+      dataClose(actual.paints[0]!.matrix, [1,0,0,-1,0,32]); nonScaling(actual, false)
+    }, { paintCount: 1 })
+
+  nonscaling(`${join} join accepts transformed fixed-width dashed Line metrics`,
+    `<svg><line x2="10" transform="scale(2)" stroke="red" stroke-width="3" stroke-dasharray="2 1" stroke-linejoin="${join}" vector-effect="non-scaling-stroke"/></svg>`, actual => {
+      const paint = actual.paints[0]!
+      assert.equal(paint.strokeWidth, 3); dataClose(paint.dashes, [2,1])
+      dataClose(paint.matrix, [2,0,0,-2,0,32]); dataClose(paint.strokePath, [2,0,0,2,0,0])
+      dataClose(paint.strokeOutput, [1,0,0,-1,0,32]); nonScaling(actual, true)
+    })
+
+  // The point cap is centered at (2,3), and width 4 gives box (0,1,4,4).
+  add(`${join} join accepts a zero-length ${cap}-capped Line`,
+    `<svg><line x1="2" y1="3" x2="2" y2="3" stroke="red" stroke-width="4" stroke-linecap="${cap}" stroke-linejoin="${join}"/></svg>`, actual => {
+      pointStroke(actual, true); capIndex(actual, cap === 'round' ? 1 : 2); capDots(actual, [[0,1,4,4]])
+    }, { paintCount: 1 })
+
+  // Gradient coordinates (3,4) to (7,8) are unchanged because the gradient
+  // uses userSpaceOnUse; a Line has no join vertex to resolve.
+  add(`${join} join accepts a user-space gradient Line`,
+    `<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="7" y2="8"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><line x2="10" stroke="url(#g)" stroke-width="2" stroke-linejoin="${join}"/></svg>`, actual => {
+      assert.equal(actual.paints.length, 1); assert.equal(Reflect.get(actual.paints[0]!.stroke, 'kind'), 'Linear')
+      dataClose(actual.paints[0]!.stroke, { kind: 'Linear', matrix: [1,0,0,1,0,0], geometry: [3,4,7,8,0], stops: [
+        { offset: 0, rgba: [1,0,0,1] }, { offset: 1, rgba: [0,0,1,1] },
+      ] })
+    }, { paintCount: 1 })
+
+  add(`${join} join inherited by a Line still has no junction`,
+    `<svg><g stroke-linejoin="${join}"><line x2="10" stroke="red" stroke-width="2" stroke-linejoin="inherit"/></g></svg>`, actual => {
+      assert.equal(actual.paints.length, 1); dataClose(actual.paints[0]!.matrix, [1,0,0,-1,0,32])
+    }, { paintCount: 1 })
+
+  add(`${join} join inherited through use onto a Line target stays supported`,
+    `<svg><defs><line id="target" x2="10" stroke="red" stroke-width="2"/></defs><g stroke-linejoin="${join}"><use href="#target"/></g></svg>`, actual => {
+      assert.equal(actual.paints.length, 1); dataClose(actual.paints[0]!.matrix, [1,0,0,-1,0,32])
+    }, { paintCount: 1 })
+}
+
+// These controls have actual multi-segment junctions, so support remains
+// fail-closed for each special join instead of globally relaxing join policy.
+for (const join of ['miter-clip', 'arcs'] as const) {
+  add(`${join} join on a cornered path remains unhandled`,
+    `<svg><path d="M0 0L10 0L10 10" stroke="red" stroke-width="2" stroke-linejoin="${join}"/></svg>`, undefined, { walked: false, paintCount: 0 })
+}
+
   return vectors
 }

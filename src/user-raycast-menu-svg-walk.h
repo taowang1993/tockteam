@@ -220,7 +220,7 @@ template<class Sink> struct Walker {
       auto bounds=UserRaycastMenuSVGBounds::resolve(*primitive); if (!bounds) return false;
       fill=UserRaycastMenuSVGGradient::resolve(resources,style[@"fill"],style[@"color"],[style[@"fill-opacity"] doubleValue],bounds->box,width,height,refs.fill);
       stroke=UserRaycastMenuSVGGradient::resolve(resources,style[@"stroke"],style[@"color"],[style[@"stroke-opacity"] doubleValue],bounds->box,width,height,refs.stroke);
-      metrics=UserRaycastMenuSVGPaint::stroke(style,width,height,em,ex);
+      metrics=UserRaycastMenuSVGPaint::stroke(style,width,height,em,ex,primitive->kind!=UserRaycastMenuSVGPrimitives::Kind::Line);
       if (metrics) {
         auto space=UserRaycastMenuSVGStrokeSpace::resolve(matrix,rootOutput,metrics->nonScaling);
         if (!space) return false;
