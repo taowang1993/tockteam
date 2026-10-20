@@ -85,8 +85,12 @@ struct ClipObserver {
 };
 struct Observer {
   NSInteger failPush = -1; bool failPaint = false, failImage = false, failMaskPaint=false, failTargetPaint=false, failComposite=false; NSUInteger attempts = 0;
-  bool metricEnabled=false, failMetric=false; double metricFactor=.25; std::optional<double> metricValue;
+  bool metricEnabled=false, failMetric=false, ignoreReservationFailure=false, retainReservation=false, probeReservation=false, probePreviousReservation=false;
+  double metricFactor=.25; std::optional<double> metricValue;
+  NSArray *reservationCounts=@[];
   NSMutableArray *fontRequests=[NSMutableArray array];
+  NSMutableArray *reservationResults=[NSMutableArray array], *reservationAfter=[NSMutableArray array], *reservationPrevious=[NSMutableArray array];
+  std::vector<UserRaycastMenuSVGFont::Reserve> retainedReservations;
   NSMutableArray *pushes = [NSMutableArray array];
   NSMutableArray *pops = [NSMutableArray array];
   NSMutableArray *paints = [NSMutableArray array];
@@ -97,15 +101,33 @@ struct Observer {
   NSMutableArray *events=[NSMutableArray array];
   NSMutableArray *timeline=[NSMutableArray array];
   NSString *role=@"root";
-  UserRaycastMenuSVGFont::Query metricProvider() {
+  UserRaycastMenuSVGFont::Provider metricProvider() {
     if (!metricEnabled) return {};
-    return [this](const UserRaycastMenuSVGFont::Request& request) -> std::optional<double> {
+    return [this](const UserRaycastMenuSVGFont::Request& request, const UserRaycastMenuSVGFont::Reserve& reserve) -> std::optional<double> {
       NSMutableArray *family=[NSMutableArray arrayWithCapacity:request.family.count];
       for (id name in request.family) [family addObject:name];
       [fontRequests addObject:@{@"family":family,@"size":@(request.size),@"weight":@(request.weight)}];
+      if (probePreviousReservation && !retainedReservations.empty()) {
+        auto& previous=retainedReservations.back();
+        [reservationPrevious addObject:@(previous(0))];
+        [reservationPrevious addObject:@(previous(1))];
+      }
+      if (retainReservation) retainedReservations.push_back(reserve);
+      for (NSNumber *count in reservationCounts) {
+        bool accepted=reserve([count unsignedLongLongValue]);
+        [reservationResults addObject:@(accepted)];
+        if (!accepted && !ignoreReservationFailure) return {};
+      }
       if (failMetric) return {};
       return metricValue.value_or(request.size*metricFactor);
     };
+  }
+  void probeRetainedReservation() {
+    if (!probeReservation) return;
+    for (auto& retained:retainedReservations) {
+      [reservationAfter addObject:@(retained(0))];
+      [reservationAfter addObject:@(retained(1))];
+    }
   }
   template<class Mask, class Target> bool masked(Mask mask, Target target) {
     [events addObject:@{@"op":@"mask-begin",@"role":role}];
@@ -184,6 +206,11 @@ int main() {
       if (metric[@"factor"]) observer.metricFactor=[metric[@"factor"] doubleValue];
       if (metric[@"value"]) observer.metricValue=[metric[@"value"] doubleValue];
       observer.failMetric=[metric[@"fail"] boolValue];
+      observer.reservationCounts=metric[@"reservations"] ?: @[];
+      observer.ignoreReservationFailure=[metric[@"ignoreReservationFailure"] boolValue];
+      observer.retainReservation=[metric[@"retainReservation"] boolValue];
+      observer.probeReservation=[metric[@"probeReservation"] boolValue];
+      observer.probePreviousReservation=[metric[@"probePreviousReservation"] boolValue];
     }
     for (NSString *key in @[@"failClip",@"failMaskPush",@"failMaskShape"]) if (row[key]) {
       NSInteger failure=[row[key] integerValue];
@@ -208,17 +235,24 @@ int main() {
       if (seed[@"pixels"]) walker.budget.pixels=[seed[@"pixels"] unsignedIntegerValue];
       if (seed[@"fontWork"]) resources.fonts.work=[seed[@"fontWork"] unsignedIntegerValue];
       walked=walker.visit(0,UserRaycastMenuSVGStyle::initial(),Matrix{1,0,0,-1,0,32},32,32,[seed[@"depth"] unsignedIntegerValue]);
+      if ([row[@"probeWhileAlive"] boolValue]) observer.probeRetainedReservation();
       NSMutableDictionary *budgetResult=[@{@"nodes":@(walker.budget.nodes),@"commands":@(walker.budget.commands),@"offscreen":@(walker.budget.offscreen),
         @"pixels":@(walker.budget.pixels),@"resourceWork":@(resources.work)} mutableCopy];
       if (observer.metricEnabled || seed[@"fontWork"]) budgetResult[@"fontWork"]=@(resources.fonts.work);
       budgetData=budgetResult;
     } else walked=walk(*model,observer,observer.metricProvider());
+    if (![row[@"probeWhileAlive"] boolValue]) observer.probeRetainedReservation();
     NSMutableDictionary *result = [@{
       @"read": @YES, @"walked": @(walked), @"pushes": observer.pushes,
       @"events":observer.events, @"timeline":observer.timeline, @"pops": observer.pops, @"paints": observer.paints, @"images": observer.images, @"clips":observer.clips, @"sourceCount":@(observer.sources.count),
       @"balanced": @(observer.pushes.count == observer.pops.count),@"budget":budgetData
     } mutableCopy];
     if (observer.metricEnabled) result[@"fontRequests"]=observer.fontRequests;
+    if (observer.metricEnabled && (observer.reservationCounts.count || observer.retainReservation || observer.probeReservation)) {
+      result[@"reservationResults"]=observer.reservationResults;
+      if (observer.probeReservation) result[@"reservationAfter"]=observer.reservationAfter;
+      if (observer.probePreviousReservation) result[@"reservationPrevious"]=observer.reservationPrevious;
+    }
     NSData *output = [NSJSONSerialization dataWithJSONObject:result options:0 error:nil];
     if (!output) { std::cout << "null\n"; continue; }
     std::cout.write(static_cast<const char *>(output.bytes), output.length); std::cout << '\n';
@@ -230,8 +264,8 @@ type Color = { none?: boolean; rgba?: number[]; kind?: string; matrix?: number[]
 type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean }
 type ClipEvent = { op: string; level: number; kind?: string; values?: number[]; matrix?: number[]; evenodd?: boolean }
 type Seed = { nodes?: number; commands?: number; offscreen?: number; pixels?: number; resourceWork?: number; fontWork?: number; styles?: number; depth?: number }
-type Observation = { events: { op: string; role: string; index?: number }[]; timeline: { op: string; role: string; index?: number; ok?: boolean; layer?: boolean }[]; read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; clips: ClipEvent[]; budget: (Seed & { fontWork?: number }) | null; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[]; fontRequests?: { family: { kind: string; name: string }[]; size: number; weight: number }[] }
-type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean; failImage?: boolean; failMaskPaint?: boolean; failTargetPaint?: boolean; failComposite?: boolean; failClip?: number; failMaskPush?: number; failMaskShape?: number; budget?: Seed; metric?: { factor?: number; value?: number; fail?: boolean } }
+type Observation = { events: { op: string; role: string; index?: number }[]; timeline: { op: string; role: string; index?: number; ok?: boolean; layer?: boolean }[]; read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; clips: ClipEvent[]; budget: (Seed & { fontWork?: number }) | null; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[]; fontRequests?: { family: { kind: string; name: string }[]; size: number; weight: number }[]; reservationResults?: boolean[]; reservationAfter?: boolean[]; reservationPrevious?: boolean[] }
+type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean; failImage?: boolean; failMaskPaint?: boolean; failTargetPaint?: boolean; failComposite?: boolean; failClip?: number; failMaskPush?: number; failMaskShape?: number; budget?: Seed; probeWhileAlive?: boolean; metric?: { factor?: number; value?: number; fail?: boolean; reservations?: number[]; ignoreReservationFailure?: boolean; retainReservation?: boolean; probeReservation?: boolean; probePreviousReservation?: boolean } }
 function dataClose(actual: unknown, expected: unknown): void {
   if (typeof expected === 'number') { assert.ok(typeof actual === 'number' && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`); return }
   if (Array.isArray(expected)) { assert.ok(Array.isArray(actual)); assert.equal(actual.length, expected.length); expected.forEach((value, index) => dataClose(actual[index], value)); return }
@@ -397,6 +431,81 @@ add('last shared work unit can supply one font measurement', '<svg><rect x="1ex"
 add('last query unit succeeds and the next request is rejected before callback', '<svg><rect x="1ex" width="2" height="2"/><rect x="2ex" width="2" height="2"/></svg>', actual => {
   assert.equal(actual.fontRequests!.length, 1); assert.equal(actual.budget!.fontWork, 8192); assert.equal(actual.paints.length, 1)
 }, { walked: false, metric: {}, budget: { fontWork: 8191 } })
+add('synthetic metric provider can reserve shared resource work before returning a measurement', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [4, 0, 2, 2, 0, 0]); dataClose(actual.reservationResults, [true])
+  assert.equal(actual.budget!.resourceWork, 4); assert.equal(actual.budget!.nodes, 2)
+  assert.ok(actual.budget!.resourceWork! + actual.budget!.nodes! <= 8192)
+}, { metric: { reservations: [3] }, budget: {} })
+add('reservation that exactly fits the shared budget is charged before paint', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true]); assert.equal(actual.paints.length, 1)
+  assert.equal(actual.budget!.resourceWork, 8190); assert.equal(actual.budget!.nodes, 2)
+}, { metric: { reservations: [3] }, budget: { resourceWork: 8186 } })
+add('reservation exceeding the shared budget rejects before paint without charging it', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [false]); assert.equal(actual.paints.length, 0)
+  assert.equal(actual.budget!.resourceWork, 8187); assert.equal(actual.budget!.nodes, 2)
+}, { walked: false, metric: { reservations: [4] }, budget: { resourceWork: 8186 } })
+add('failed second reservation leaves only earlier accepted work charged', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true, false]); assert.equal(actual.paints.length, 0)
+  assert.equal(actual.budget!.resourceWork, 8189); assert.equal(actual.budget!.nodes, 2)
+}, { walked: false, metric: { reservations: [2, 2] }, budget: { resourceWork: 8186 } })
+add('provider stops attempting reservations at the first failure unless configured to ignore it', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true, false]); assert.equal(actual.paints.length, 0)
+  assert.equal(actual.budget!.resourceWork, 8189)
+}, { walked: false, metric: { reservations: [2, 2, 0, 1] }, budget: { resourceWork: 8186 } })
+add('ignored reservation failure remains sticky for later reservations and the whole walk', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true, false, false, false]); assert.equal(actual.paints.length, 0)
+  assert.equal(actual.budget!.resourceWork, 8189); assert.equal(actual.budget!.nodes, 2)
+}, { walked: false, metric: { reservations: [2, 2, 0, 1], ignoreReservationFailure: true }, budget: { resourceWork: 8186 } })
+add('zero reservation succeeds at the exact shared work limit', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true]); assert.equal(actual.paints.length, 1)
+  assert.equal(actual.budget!.resourceWork, 8190); assert.equal(actual.budget!.nodes, 2)
+}, { metric: { reservations: [0] }, budget: { resourceWork: 8189 } })
+add('failed positive reservation after zero makes later zero reservation fail too', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true, false, false]); assert.equal(actual.paints.length, 0)
+  assert.equal(actual.budget!.resourceWork, 8190); assert.equal(actual.budget!.nodes, 2)
+}, { walked: false, metric: { reservations: [0, 1, 0], ignoreReservationFailure: true }, budget: { resourceWork: 8189 } })
+add('oversized reservation is rejected without charging its requested work', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [false]); assert.equal(actual.paints.length, 0); assert.equal(actual.budget!.resourceWork, 1)
+}, { walked: false, metric: { reservations: [Number.MAX_SAFE_INTEGER], ignoreReservationFailure: true }, budget: {} })
+add('metric callback failure preserves reservations accepted before it returns nil', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true]); assert.equal(actual.paints.length, 0); assert.equal(actual.budget!.resourceWork, 3)
+}, { walked: false, metric: { reservations: [2], fail: true }, budget: {} })
+add('cached parent metric is reused without repeating its reservation', '<svg><g font-size="20" letter-spacing="1ex"><rect width="1ex" height="1"/></g></svg>', actual => {
+  assert.equal(actual.fontRequests!.length, 1); dataClose(actual.reservationResults, [true]); assert.equal(actual.paints.length, 1)
+}, { metric: { reservations: [2] }, budget: {} })
+add('distinct font sizes get independent resource reservations', '<svg><g font-size="20"><rect width="1ex" height="1"/></g><g font-size="40"><rect width="1ex" height="1"/></g></svg>', actual => {
+  requestedFont(actual, 20); requestedFont(actual, 40); assert.equal(actual.fontRequests!.length, 2)
+  dataClose(actual.reservationResults, [true, true, true, true]); assert.equal(actual.paints.length, 2)
+  assert.ok(actual.budget!.resourceWork! + actual.budget!.nodes! <= 8192)
+}, { metric: { reservations: [2, 2] }, budget: {} })
+add('retained reservation copies expire while resources are still alive', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationAfter, [false, false]); assert.equal(actual.budget!.resourceWork, 1)
+}, { metric: { retainReservation: true, probeReservation: true }, probeWhileAlive: true, budget: {} })
+add('retained reservation copies expire after resources are destroyed', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationAfter, [false, false]); assert.equal(actual.budget, null)
+}, { metric: { retainReservation: true, probeReservation: true } })
+add('a previous query lease stays expired while a later lease is active', '<svg><rect font-size="20" x="1ex" width="2" height="2"/><rect font-size="40" x="1ex" width="2" height="2"/></svg>', actual => {
+  assert.equal(actual.fontRequests!.length, 2); dataClose(actual.reservationPrevious, [false, false])
+  dataClose(actual.reservationResults, [true, true]); dataClose(actual.reservationAfter, [false, false, false, false])
+  assert.equal(actual.budget!.resourceWork, 6); assert.equal(actual.budget!.nodes, 3)
+}, { metric: { reservations: [2], retainReservation: true, probeReservation: true, probePreviousReservation: true }, budget: {} })
+add('a failed metric query retires its copied reservation', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true]); dataClose(actual.reservationAfter, [false, false])
+  assert.equal(actual.budget!.resourceWork, 3)
+}, { walked: false, metric: { reservations: [2], fail: true, retainReservation: true, probeReservation: true }, budget: {} })
+add('an invalid measurement keeps already reserved work charged', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true]); assert.equal(actual.budget!.resourceWork, 3); assert.equal(actual.paints.length, 0)
+}, { walked: false, metric: { reservations: [2], value: -1 }, budget: {} })
+add('ordinary walk entry shares metadata reservations without a seeded budget', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [true]); dataClose(actual.paints[0]!.values, [4, 0, 2, 2, 0, 0]); assert.equal(actual.budget, null)
+}, { metric: { reservations: [3] } })
+add('cached contexts retire the one reservation without creating another lease', '<svg><g font-size="20" letter-spacing="1ex"><rect width="1ex" height="1"/></g></svg>', actual => {
+  assert.equal(actual.fontRequests!.length, 1); dataClose(actual.reservationResults, [true]); dataClose(actual.reservationAfter, [false, false])
+  assert.equal(actual.budget!.resourceWork, 3)
+}, { metric: { reservations: [2], retainReservation: true, probeReservation: true }, probeWhileAlive: true, budget: {} })
+add('a failed ignored reservation retires before the resources leave scope', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
+  dataClose(actual.reservationResults, [false]); dataClose(actual.reservationAfter, [false, false]); assert.equal(actual.budget!.resourceWork, 1)
+}, { walked: false, metric: { reservations: [Number.MAX_SAFE_INTEGER], ignoreReservationFailure: true, retainReservation: true, probeReservation: true }, probeWhileAlive: true, budget: {} })
 add('negative provider measurement rejects the optional artwork', '<svg><rect x="1ex" width="2" height="2"/></svg>', actual => {
   assert.equal(actual.fontRequests!.length, 1); assert.equal(actual.paints.length, 0)
 }, { walked: false, metric: { value: -1 } })
@@ -836,7 +945,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 test('native SVG walker maps validated artwork and restores scopes on omission', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
   const input = vectors.map(vector => {
-    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint, failImage: vector.failImage, failMaskPaint: vector.failMaskPaint, failTargetPaint: vector.failTargetPaint, failComposite: vector.failComposite, failClip: vector.failClip, failMaskPush: vector.failMaskPush, failMaskShape: vector.failMaskShape, budget: vector.budget, metric: vector.metric }) }
+    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint, failImage: vector.failImage, failMaskPaint: vector.failMaskPaint, failTargetPaint: vector.failTargetPaint, failComposite: vector.failComposite, failClip: vector.failClip, failMaskPush: vector.failMaskPush, failMaskShape: vector.failMaskShape, budget: vector.budget, metric: vector.metric, probeWhileAlive: vector.probeWhileAlive }) }
     catch (error) { throw new Error(`Host-model setup failed for ${vector.name}`, { cause: error }) }
   }).join('\n') + '\n'
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-walk-'))

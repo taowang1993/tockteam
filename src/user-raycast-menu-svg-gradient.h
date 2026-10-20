@@ -3,6 +3,7 @@
 #include "user-raycast-menu-svg-style.h"
 #include "user-raycast-menu-svg-primitives.h"
 #include "user-raycast-menu-svg-font.h"
+#include <memory>
 
 namespace UserRaycastMenuSVGGradient {
 using UserRaycastMenuSVGGeometry::Matrix;
@@ -50,10 +51,23 @@ struct Resources {
   size_t work=0, styles=0;
   UserRaycastMenuSVGFont::Resolver fonts;
   std::function<size_t()> workLimit;
-  explicit Resources(const UserRaycastMenuSVG::Model& model, UserRaycastMenuSVGFont::Query provider={}) : nodes(model.value[@"nodes"]), computed([NSMutableArray arrayWithCapacity:nodes.count]), geometryComputed([NSMutableArray arrayWithCapacity:nodes.count]) {
+  explicit Resources(const UserRaycastMenuSVG::Model& model, UserRaycastMenuSVGFont::Provider provider={}) : nodes(model.value[@"nodes"]), computed([NSMutableArray arrayWithCapacity:nodes.count]), geometryComputed([NSMutableArray arrayWithCapacity:nodes.count]) {
     if (provider) fonts.query=[this,provider](const UserRaycastMenuSVGFont::Request& font) -> std::optional<double> {
       if (!charge(1)) return {};
-      return provider(font);
+      struct Lease { Resources *owner; bool failed; };
+      auto lease=std::make_shared<Lease>(Lease{this,false});
+      UserRaycastMenuSVGFont::Reserve reserve=[weak=std::weak_ptr<Lease>(lease)](size_t count) {
+        auto active=weak.lock();
+        if (!active || active->failed) return false;
+        if (!active->owner->charge(count)) { active->failed=true; return false; }
+        return true;
+      };
+      // Metadata consumes the same dynamic allowance as geometry. A provider
+      // cannot publish a measurement after ignoring a failed reservation.
+      // Only weak copies can escape; the last owning lease ends on return,
+      // including exception unwinding, before Resources can be destroyed.
+      auto value=provider(font,reserve);
+      return lease->failed ? std::nullopt : value;
     };
     parents.fill(-1);
     for (NSUInteger i=0;i<nodes.count;++i) {

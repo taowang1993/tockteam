@@ -14,6 +14,10 @@ struct Request {
   double size,weight;
 };
 using Query=std::function<std::optional<double>(const Request&)>;
+// Reservations are synchronous on the walk's thread. Retained copies expire
+// when the provider returns; they never extend a Resources lifetime.
+using Reserve=std::function<bool(size_t)>;
+using Provider=std::function<std::optional<double>(const Request&,const Reserve&)>;
 inline std::optional<Request> request(NSDictionary *style) {
   id size=style[@"font-size"],weight=style[@"font-weight"],family=style[@"font-family"];
   if (!UserRaycastMenuSVG::length(size,true) || ![size[1] isEqual:@"px"]
