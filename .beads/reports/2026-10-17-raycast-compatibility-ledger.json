@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source e8754be289cba1553be06b5b1d9dac990cd2f044 adds bounded pure SVG stroke streams. Final73 stream rows and independent343 geometry rows/noEmit0.679 pins/37 requirements/190 prior verification entries retained with one new entry. Both completion flags false; native/whole acceptance remain open.",
+  "checkpoint": "Source f153bfdd3acf736cc3e0687a7ecd0955ea4e3fb0 validates returned outline controls and mapped bounds. Final62 outline rows, independent436 data rows, unchangedUnion31/90algebraic witnesses/noEmit0/universalcompile0 notloaded.680 pins/37 requirements/191 prior verification entries retained. Both completion flags false; curved-native/whole acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2475,7 +2475,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "14edafcf764be2a744e2fddf482e20c11204bf35147e4822f680971e70bd8cc4"
+      "sha256": "f71ae3a9f10d7a8f9a24ab47a4d4b3525154a8e04a3e40f33dbcfb88e26e7eda"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
@@ -2671,7 +2671,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-union.h",
-      "sha256": "c3bad2538573138910ab686d909682441e54963edbf5b74d5835a5040450a8fd"
+      "sha256": "297ff26b389c2170aebb761ed4ed25f5be794764d7a2f9515b1b5527dfe256bf"
     },
     {
       "path": "tests/user-raycast-svg-stroke-union-native.test.ts",
@@ -2732,6 +2732,10 @@
     {
       "path": "tests/user-raycast-svg-stroke-stream-native.test.ts",
       "sha256": "500f5d9c039eef34eeaea9fa4a62d754c4b37ec9e54a3ba94d66f61a7c488329"
+    },
+    {
+      "path": "tests/user-raycast-svg-outline-bounds-native.test.ts",
+      "sha256": "f66bd0f1e70c944970809807343fc8dc3252074be3ddee96b212d1c348834f85"
     }
   ],
   "verification": {
@@ -11025,6 +11029,28 @@
       ],
       "activeArcsAdmissionChanged": false,
       "runtimeConsumerChanged": false,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGOutlineBounds": {
+      "sourceCheckpoint": "f153bfdd3acf736cc3e0687a7ecd0955ea4e3fb0",
+      "issue": "tockteam-qwzg.8.14.13.6.20.5.3",
+      "report": ".beads/reports/2026-10-20-raycast-svg-outline-bounds.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-outline-bounds.json",
+      "proofSha256": "578ccfd15a5c51e58e0a9559e9ae32f281d71cf8a310f1ca91196d4a9b4f9f9f",
+      "totalRows": 436,
+      "outlineRows": 62,
+      "unionRows": 31,
+      "windingWitnesses": 90,
+      "typecheckExit": 0,
+      "productionCompileExit": 0,
+      "nativeModuleLoaded": false,
+      "independentFreshCheck": true,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-draw.h",
+        "src/user-raycast-menu-svg-stroke-union.h",
+        "tests/user-raycast-svg-outline-bounds-native.test.ts"
+      ],
+      "activeArcsAdmissionChanged": false,
       "fullAcceptance": false
     }
   },
