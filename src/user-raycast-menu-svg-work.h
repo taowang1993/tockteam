@@ -20,6 +20,21 @@ inline std::optional<double> dashPhase(const UserRaycastMenuSVGPaint::Stroke& st
   if (phase<0) phase+=*cycle;
   return phase==0 || phase==*cycle ? 0 : phase;
 }
+struct PointCoverage { bool painted; double phase; };
+// The caller supplies the validated, even-length computed dash list and
+// reserves 2*N+1 work units before either linear scan. SVG's zero-length
+// dash-position algorithm selects the first cumulative prefix >= phase;
+// an exact boundary therefore belongs to the preceding entry, including 0.
+inline std::optional<PointCoverage> pointCoverage(const UserRaycastMenuSVGPaint::Stroke& stroke) {
+  auto phase=dashPhase(stroke); if (!phase) return {};
+  if (stroke.dashes.empty()) return PointCoverage{true,*phase};
+  double end=0;
+  for (size_t i=0;i<stroke.dashes.size();++i) {
+    end+=stroke.dashes[i];
+    if (end>=*phase) return PointCoverage{i%2==0,*phase};
+  }
+  return {};
+}
 inline std::optional<size_t> dashCommands(const UserRaycastMenuSVGPrimitives::Primitive& primitive,
                                           const UserRaycastMenuSVGPaint::Stroke& stroke,
                                           const UserRaycastMenuSVGGeometry::Matrix& matrix={1,0,0,1,0,0}) {

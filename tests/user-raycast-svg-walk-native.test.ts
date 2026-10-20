@@ -185,9 +185,9 @@ struct Observer {
       @"dashes": dashes, @"evenodd": @(evenodd)
     } mutableCopy];
     if (metrics.capDot) painted[@"capDot"]=@[@(metrics.capDot->x),@(metrics.capDot->y),@(metrics.capDot->width),@(metrics.capDot->height)];
-    if (metrics.nonScaling || metrics.capDot) {
+    if (metrics.nonScaling || metrics.pointLine) {
       [painted addEntriesFromDictionary:@{@"nonScaling":@(metrics.nonScaling),@"strokePath":matrixArray(metrics.space.path),
-        @"strokeOutput":matrixArray(metrics.space.output),@"dashPhase":@(metrics.phase),@"cap":@(metrics.cap)}];
+        @"strokeOutput":matrixArray(metrics.space.output),@"dashPhase":@(metrics.phase),@"cap":@(metrics.cap),@"pointLine":@(metrics.pointLine)}];
     }
     [paints addObject:painted];
     return !failPaint && !( [role hasSuffix:@"/mask"] ? failMaskPaint : [role hasSuffix:@"/target"] ? failTargetPaint : NO );

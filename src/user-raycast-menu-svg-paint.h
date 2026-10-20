@@ -11,6 +11,7 @@ struct Stroke {
   bool nonScaling=false;
   UserRaycastMenuSVGStrokeSpace::Space space{};
   std::optional<UserRaycastMenuSVGGeometry::Box> capDot{};
+  bool pointLine=false;
 };
 inline std::optional<Solid> solid(id value, NSString *currentColor, double opacity) {
   if (!std::isfinite(opacity) || opacity < 0 || opacity > 1) return {};

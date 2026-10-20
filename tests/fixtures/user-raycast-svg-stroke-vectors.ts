@@ -202,8 +202,8 @@ dot('all-zero dash entries normalize away before the round dot is admitted',
   '<svg><line x2="0" y2="0" stroke="red" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 0"/></svg>', 1, [-2, -2, 4, 4], actual => {
     dataClose(actual.paints[0]!.dashes, []); nonScaling(actual, false)
   })
-nonscaling('a dashed zero-length capped line stays fail-closed',
-  '<svg><line x2="0" y2="0" stroke="red" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 1"/></svg>', () => {}, { walked: false, paintCount: 0 })
+nonscaling('a dashed zero-length capped line paints a dash selected at phase zero',
+  '<svg><line x2="0" y2="0" stroke="red" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 1"/></svg>', actual => capDot(actual, [-2, -2, 4, 4]))
 nonscaling('a degenerate complex path remains fail-closed beside supported basic lines',
   '<svg><path d="M1 2L1 2" stroke="red" stroke-width="4" stroke-linecap="round"/></svg>', () => {}, { walked: false, paintCount: 0 })
 
@@ -254,5 +254,126 @@ nonscaling('zero-size source bounds do not become the cap box for gradient resol
   })
 nonscaling('zero-length cap reach above the coordinate limit stays omitted',
   '<svg><line stroke="red" stroke-width="1000000000" stroke-linecap="round"/></svg>', () => {}, { walked: false, paintCount: 0 })
+for (const [phase, painted] of [[0, true], [2, true], [3, false]] as const) nonscaling(`zero-length dash coverage at phase ${phase}`,
+  `<svg><line stroke="red" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="${phase}"/></svg>`, actual => capDot(actual, painted ? [-1, -1, 2, 2] : null))
+const pointLine = (actual: Observation, expected: boolean, index = 0): void => {
+  const paint = actual.paints[index]
+  assert.ok(paint, `missing paint ${index}`)
+  assert.equal(Reflect.get(paint, 'pointLine') ?? false, expected)
+}
+const phaseCase = (name: string, svg: string, phase: number, painted: boolean, cap: 'round' | 'square' = 'round', check?: (actual: Observation) => void, options: Partial<Vector> = {}): void => {
+  nonscaling(name, svg, actual => {
+    const paint = actual.paints[0]!
+    assert.equal(paint.dashPhase, phase)
+    pointLine(actual, true)
+    capDot(actual, painted ? [-2, -2, 4, 4] : null)
+    if (cap === 'square') capIndex(actual, 2)
+    else capIndex(actual, 1)
+    nonScaling(actual, true)
+    check?.(actual)
+  }, options)
+}
+
+const phasedDot = (dasharray: string, offset: string, cap: 'round' | 'square' = 'round'): string =>
+  `<svg><line x1="0" y1="0" x2="0" y2="0" stroke="red" stroke-width="4" stroke-linecap="${cap}" stroke-dasharray="${dasharray}" stroke-dashoffset="${offset}" vector-effect="non-scaling-stroke"/></svg>`
+
+phaseCase('zero phase selects the first on dash and paints a round point cap', phasedDot('2 2', '0'), 0, true)
+phaseCase('phase one remains inside the first on dash', phasedDot('2 2', '1'), 1, true)
+phaseCase('exact first boundary belongs to the earlier on dash', phasedDot('2 2', '2'), 2, true)
+phaseCase('phase three selects the first off dash without rejecting the walk', phasedDot('2 2', '3'), 3, false)
+phaseCase('full cycle wraps to the first painted dash', phasedDot('2 2', '4'), 0, true)
+phaseCase('negative one wraps to the off dash', phasedDot('2 2', '-1'), 3, false)
+phaseCase('negative two wraps to the exact on boundary', phasedDot('2 2', '-2'), 2, true)
+phaseCase('negative three wraps inside the on dash', phasedDot('2 2', '-3'), 1, true)
+phaseCase('odd authored dash list repeats before phase selection', phasedDot('2', '3'), 3, false, 'round', actual => {
+  dataClose(actual.paints[0]!.dashes, [2, 2])
+})
+phaseCase('leading zero dash at phase zero is still the selected painted entry', phasedDot('0 2 2 2', '0'), 0, true, 'round', actual => {
+  dataClose(actual.paints[0]!.dashes, [0, 2, 2, 2])
+})
+phaseCase('middle zero dash keeps the preceding entry on an exact boundary', phasedDot('2 0 2 2', '2'), 2, true, 'round', actual => {
+  dataClose(actual.paints[0]!.dashes, [2, 0, 2, 2])
+})
+phaseCase('middle zero dash selects the following on entry immediately after its boundary', phasedDot('2 0 2 2', '2.5'), 2.5, true, 'round', actual => {
+  dataClose(actual.paints[0]!.dashes, [2, 0, 2, 2])
+})
+phaseCase('full cycle with trailing zero entries wraps to the first painted dash', phasedDot('2 2 0 0', '4'), 0, true, 'round', actual => {
+  dataClose(actual.paints[0]!.dashes, [2, 2, 0, 0])
+})
+
+phaseCase('painted square point cap preserves its cap index', phasedDot('2 2', '1', 'square'), 1, true, 'square')
+nonscaling('square point cap uses the authored non-axis host orientation',
+  '<svg><line x1="2" y1="3" x2="2" y2="3" transform="matrix(1 1 -1 1 5 7)" stroke="red" stroke-width="4" stroke-linecap="square" stroke-dasharray="2 2" stroke-dashoffset="0" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    assert.equal(actual.paints[0]!.dashPhase, 0); pointLine(actual, true); capIndex(actual, 2); capDot(actual, [2, 10, 4, 4]); nonScaling(actual, true)
+    dataClose(actual.paints[0]!.strokePath, [1, 1, -1, 1, 5, 7])
+    dataClose(actual.paints[0]!.strokeOutput, [1, 0, 0, -1, 0, 32])
+  })
+phaseCase('reused zero line applies phase and point-cap status after instance placement',
+  '<svg><defs><line id="d" x1="3" y1="4" x2="3" y2="4" stroke="red" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="3" vector-effect="non-scaling-stroke"/></defs><use href="#d" transform="translate(2 1)"/></svg>', 3, false, 'round', actual => {
+    dataClose(actual.paints[0]!.strokePath, [1, 0, 0, 1, 2, 1]); dataClose(actual.paints[0]!.strokeOutput, [1, 0, 0, -1, 0, 32])
+  })
+phaseCase('gradient paint remains in its user coordinate system for a painted dot',
+  '<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="7" y2="8"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><line x2="0" y2="0" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="0" vector-effect="non-scaling-stroke"/></svg>', 0, true, 'round', actual => {
+    dataClose(actual.paints[0]!.stroke, { kind: 'Linear', matrix: [1, 0, 0, 1, 0, 0], geometry: [3, 4, 7, 8, 0], stops: [
+      { offset: 0, rgba: [1, 0, 0, 1] }, { offset: 1, rgba: [0, 0, 1, 1] },
+    ] })
+  })
+phaseCase('all-zero pattern normalizes to a solid round point cap without dash work',
+  phasedDot('0 0', '0'), 0, true, 'round', actual => {
+    dataClose(actual.paints[0]!.dashes, [])
+  }, { budget: { commands: 32760 } })
+
+// Nonempty normalized pattern has N=2, so its precharge is 2*N+1 = 5.
+// A painted point then adds its input cost 2 and cap outline cost 6 (round)
+// or 10 (square); a gap only pays input plus pattern precharge.
+phaseCase('round on phase uses exact shared budget for input, helper and dot',
+  phasedDot('2 2', '0'), 0, true, 'round', actual => assert.equal(actual.budget?.commands, 32768),
+  { budget: { commands: 32755 } })
+nonscaling('round on phase is rejected when shared budget cannot fit its cap dot',
+  phasedDot('2 2', '0'), actual => assert.equal(actual.budget?.commands, 32763),
+  { budget: { commands: 32756 }, walked: false, paintCount: 0 })
+phaseCase('gap phase uses exact shared budget without a dot reservation',
+  phasedDot('2 2', '3'), 3, false, 'round', actual => assert.equal(actual.budget?.commands, 32768),
+  { budget: { commands: 32761 } })
+nonscaling('gap phase is rejected when shared budget cannot fit its dash helper',
+  phasedDot('2 2', '3'), actual => assert.equal(actual.budget?.commands, 32764),
+  { budget: { commands: 32764 }, walked: false, paintCount: 0 })
+phaseCase('square on phase uses exact shared budget including its larger dot',
+  phasedDot('2 2', '1', 'square'), 1, true, 'square', actual => assert.equal(actual.budget?.commands, 32768),
+  { budget: { commands: 32751 } })
+nonscaling('all-zero pattern charges no phase helper before its round dot',
+  phasedDot('0 0', '0'), actual => {
+    assert.equal(actual.budget?.commands, 32768); capDot(actual, [-2, -2, 4, 4]); pointLine(actual, true)
+  }, { budget: { commands: 32760 } })
+
+nonscaling('nonempty dash pattern with no stroke skips point-cap work',
+  '<svg><line x2="0" stroke="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    assert.equal(actual.budget?.commands, 32768); capDot(actual, null); pointLine(actual, false)
+  }, { budget: { commands: 32766 } })
+nonscaling('zero-width dashed stroke skips phase helper and point-cap work',
+  '<svg><line x2="0" stroke="red" stroke-width="0" stroke-linecap="square" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    assert.equal(actual.budget?.commands, 32768); capDot(actual, null); pointLine(actual, false)
+  }, { budget: { commands: 32766 } })
+add('complex degenerate path remains fail-closed even at an on dash phase',
+  '<svg><path d="M0 0L0 0" stroke="red" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="0" vector-effect="non-scaling-stroke"/></svg>', undefined, { walked: false, paintCount: 0 })
+
+
+
+phaseCase('exact gap end precedes later zero entries without selecting a new dash', phasedDot('2 2 0 0 2 2', '4'), 4, false)
+phaseCase('a leading zero dash does not take the later exact gap end', phasedDot('0 2 2 2', '2'), 2, false)
+phaseCase('four-entry normalized pattern reserves both linear scans', phasedDot('2 0 2 2', '2.5'), 2.5, true, 'round', actual => assert.equal(actual.budget?.commands, 32768), { budget: { commands: 32751 } })
+phaseCase('three authored entries repeat to six before work reservation', phasedDot('1 1 1', '0'), 0, true, 'round', actual => {
+  dataClose(actual.paints[0]!.dashes, [1, 1, 1, 1, 1, 1]); assert.equal(actual.budget?.commands, 32768)
+}, { budget: { commands: 32747 } })
+nonscaling('a dash gap does not reserve or bound an unused enormous cap',
+  '<svg><line stroke="red" stroke-width="1000000000" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="3"/></svg>', actual => { capDot(actual, null); pointLine(actual, true) })
+for (const [seed, walked, paintCount, commands] of [[32742, true, 2, 32768], [32743, false, 1, 32763]] as const) add(
+  'reused point lines share cumulative dash helper and dot work at seed ' + seed,
+  '<svg><defs><line id="d" stroke="red" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 2"/></defs><use href="#d"/><use href="#d" x="1"/></svg>',
+  actual => assert.equal(actual.budget?.commands, commands), { budget: { commands: seed }, walked, paintCount })
+add('mask content can select a dash gap while its target paints a square cap',
+  '<svg><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16"><line x1="2" y1="3" x2="2" y2="3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2" stroke-dashoffset="3" vector-effect="non-scaling-stroke"/></mask></defs><line x1="4" y1="5" x2="4" y2="5" stroke="red" stroke-width="4" stroke-linecap="square" stroke-dasharray="2 2" vector-effect="non-scaling-stroke" mask="url(#m)"/></svg>', actual => {
+    capDot(actual, null, 0); pointLine(actual, true, 0); capDot(actual, [2, 3, 4, 4], 1); pointLine(actual, true, 1)
+  }, { paintCount: 2 })
   return vectors
 }
