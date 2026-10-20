@@ -36,7 +36,7 @@ for (const path of paths) {
     try { const manifest = JSON.parse(content); if (manifest.name) packageRoots.set(manifest.name, { root: dirname(path), manifest }) } catch {}
   }
   const generated = generatedPattern.test(path) || path.endsWith('.map') || path === 'plugins/tocktutor/build-manifest.json' || path === 'host.d.ts'
-  const kind = generated ? 'generated' : binary ? 'binary-asset' : /(?:^|\/)(?:tests|fixtures)\//u.test(path) ? 'test-or-fixture' : /\.(?:md|txt)$/iu.test(path) ? 'documentation' : codePattern.test(path) ? 'first-party-source' : 'configuration-or-asset'
+  const kind = generated ? 'generated' : path === 'pnpm-lock.yaml' || path === 'plugins/tocktutor/pnpm-lock.yaml' ? 'generated-dependency-input' : binary ? 'binary-asset' : /(?:^|\/)(?:tests|fixtures)\//u.test(path) ? 'test-or-fixture' : /\.(?:md|txt)$/iu.test(path) ? 'documentation' : codePattern.test(path) ? 'first-party-source' : 'configuration-or-asset'
   const reasons = []
   if (path.startsWith('plugins/tocktutor/')) reasons.push('TockTutor workspace')
   if (path === 'plugins/plugin-marketplace/package.json') reasons.push('Owning marketplace package export and protected-bundle composition contract')

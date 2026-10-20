@@ -23,6 +23,8 @@ const reports = [
   'workbench-navigation-review',
   'surface-runtime-review', 'parent-desktop-review',
   'shared-browser-review', 'workbench-residual-review',
+  'desktop-path-navigation-review', 'parent-root-contract-review',
+  'parity-dependency-provenance-review', 'launcher-boundary-tests-review',
 ]
 const accepted = []
 const staleAttestations = []
@@ -65,6 +67,7 @@ for (const suffix of reports) {
     }
     assert.deepEqual(entry.unreadRanges ?? [], [], `Explicit unread review gap: ${entry.path}`)
     Object.assign(current, {
+      scope: 'in-scope',
       purpose: entry.purpose ?? current.purpose,
       sha256, lineCount, status: 'fully-reviewed',
       reviewer: entry.reviewer ?? report.reviewer ?? (['workbench-core-review', 'editors-review'].includes(suffix) ? '/root/outside_inventory' : '/root'),
@@ -97,6 +100,12 @@ for (const suffix of reports) {
     const provenance = ledger.generatedProvenance.find(file => file.path === entry.path)
     assert.ok(provenance, `Generated trace missing inventory provenance: ${entry.path}`)
     provenance.verifiedBuild = current.generatedVerification
+  }
+  for (const entry of report.dependencyInputs ?? []) {
+    const current = files.get(entry.path)
+    assert.equal(current?.kind, 'generated-dependency-input', `Dependency input requires explicit classification: ${entry.path}`)
+    assert.equal(hash(readFileSync(entry.path)), entry.sha256, `Dependency input hash drift: ${entry.path}`)
+    Object.assign(current, { status: entry.status, purpose: entry.purpose, reviewer: report.reviewer ?? '/root/package_provenance', reviewedRanges: [], dependencyVerification: { ...entry, report: path, reportSha256: hash(readFileSync(path)) }, reviewNotes: 'Machine-generated dependency input: parsed/pin-matched provenance only; no line-reading, package-internals, installation, archive or runtime verification credit.' })
   }
   const reportFindings = Array.isArray(report.findings) ? report.findings : report.findings?.items ?? []
   for (const rawFinding of reportFindings) {

@@ -1,0 +1,1451 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-20",
+  "parentIssue": "tockteam-sri5",
+  "task": "Mechanical parity-ledger reading and package-manager lockfile provenance only; no implementation changes.",
+  "parityLedger": {
+    "path": "plugins/tocktutor/parity/ledger.json",
+    "sha256": "ece815c17ef0062204437f594c89f7d5ecbf343a8bd37d90fd40c5f96d756a5c",
+    "lineCount": 2505,
+    "readCoverage": {
+      "complete": true,
+      "ranges": [
+        [
+          1,
+          2505
+        ]
+      ],
+      "method": "read in bounded sed ranges (1-220, 221-500, 501-900, 901-1300, 1301-1700, 1701-2100, 2101-2505)"
+    },
+    "sourceMetadata": {
+      "tockbotCommit": "af214b2d1a5df8ca23bf99fad9f0408a07c2e4ba",
+      "tockbotReference": {
+        "path": "/Users/max/projects/tockbot/.agents/reference/tocktutor.md",
+        "sha256": "85dab58ff094e66517798e13b46010ce20aaefe8110e72ea63f1f265c15a8165"
+      },
+      "obsidianChecklist": {
+        "path": "/Users/max/projects/resources/.tutor/obsidian.md",
+        "sha256": "cdc5466f6cb56bab100622b7ccf8fe37c112f7031efb004a1908fb998bd49479",
+        "declaredRows": 123,
+        "observedRows": 122,
+        "observedChecked": 88,
+        "observedUnchecked": 34,
+        "observedNotNeeded": 5,
+        "discrepancy": "The canonical checklist prose declares 123 rows, but 122 checkbox rows are present at the pinned source revision. The ledger preserves every observed row and records the mismatch instead of inventing a capability."
+      }
+    },
+    "statusCounts": {
+      "proven": 88,
+      "excluded": 34
+    },
+    "additionalCapabilityStatusCounts": {
+      "proven": 6
+    },
+    "residualCapabilityStatusCounts": {
+      "proven": 14
+    },
+    "retainedDivergenceStatusCounts": {
+      "excluded": 2
+    },
+    "claimAssessment": {
+      "status": "historical ledger assertions; not freshly verified by this task",
+      "generatedAt": "2026-08-26",
+      "sourceTockbotCommit": "af214b2d1a5df8ca23bf99fad9f0408a07c2e4ba",
+      "sourceTockbotReference": {
+        "path": "/Users/max/projects/tockbot/.agents/reference/tocktutor.md",
+        "sha256": "85dab58ff094e66517798e13b46010ce20aaefe8110e72ea63f1f265c15a8165"
+      },
+      "obsidianChecklist": {
+        "path": "/Users/max/projects/resources/.tutor/obsidian.md",
+        "sha256": "cdc5466f6cb56bab100622b7ccf8fe37c112f7031efb004a1908fb998bd49479",
+        "declaredRows": 123,
+        "observedRows": 122,
+        "observedChecked": 88,
+        "observedUnchecked": 34,
+        "observedNotNeeded": 5,
+        "discrepancy": "The canonical checklist prose declares 123 rows, but 122 checkbox rows are present at the pinned source revision. The ledger preserves every observed row and records the mismatch instead of inventing a capability."
+      },
+      "visualEvidenceCapturedAt": "2026-09-08",
+      "visualEvidenceCaptureCount": 50,
+      "referenceVersion": "Obsidian 1.13.7",
+      "recordedFocusedCommands": [
+        "pnpm -C plugins/tocktutor --filter @tockteam/tocktutor-workbench test",
+        "pnpm -C plugins/tocktutor --filter tockbot-web-clip test",
+        "node --test tests/desktop-dispatch-owner.test.ts tests/desktop-dispatch-channel.test.ts",
+        "node --test tests/desktop-dispatch-owner.test.ts tests/desktop-caller-bridge.test.ts",
+        "pnpm -C plugins/tocktutor --filter @tockteam/note-vault-tools test",
+        "pnpm -C plugins/tocktutor --filter @tockteam/tocktutor-assistant test"
+      ],
+      "recordedRealConsumerCheckDescriptions": [
+        {
+          "id": "editor-source-codemirror",
+          "description": "Packaged Electron /tocktutor Source mode: open, edit, select, save, switch tabs, and restart without source normalization."
+        },
+        {
+          "id": "editor-source-fidelity",
+          "description": "Packaged Electron Source mode: exercise multiple cursors, rectangular selection, line edits, no-format paste, folds, task/comment decorations, and source recovery."
+        },
+        {
+          "id": "editor-live-preview-milkdown",
+          "description": "Packaged Electron /tocktutor Live Preview: edit, undo/redo, switch tabs, restore workspace state, and dispose the editor during route changes."
+        },
+        {
+          "id": "editor-live-preview-blocks",
+          "description": "Packaged Electron Live Preview: toggle tasks, callout types/folds, comments, heading/list folds, properties, hard breaks, and line commands with keyboard and pointer."
+        },
+        {
+          "id": "editor-live-preview-tables-commands",
+          "description": "Packaged Electron Live Preview: navigate and mutate GFM tables, use formatting/slash commands, preview links, drag/drop content, and preserve undo history."
+        },
+        {
+          "id": "embed-recursive-resolution",
+          "description": "Packaged Electron fixture vault: resolve exact-path and unambiguous basename targets recursively to depth three while rejecting cycles, traversal, ambiguity, and stale generations."
+        },
+        {
+          "id": "embed-reading-slides-export",
+          "description": "Packaged Electron Reading and Slides: render nested note/Canvas/Base and local image/audio/video/PDF fixtures, then inspect inert HTML/PDF output and cleanup."
+        },
+        {
+          "id": "embed-editor-widgets",
+          "description": "Packaged Electron Source and Live Preview: activate nested media, note, Canvas, Base, Mermaid, and math widgets, then select/click to restore exact authored source."
+        },
+        {
+          "id": "render-safe-raw-html",
+          "description": "Packaged Electron Reading and export: render allowed static text/table tags and prove scripts, handlers, unsafe URLs, frames, styles, forms, and malformed markup stay inert."
+        },
+        {
+          "id": "render-external-embeds",
+          "description": "Packaged Electron live embed flow: load only validated credential-free external image/YouTube/Twitter/X/HTTP(S) content in the isolated viewer and inspect blocked private/credential URLs."
+        },
+        {
+          "id": "protocol-vault-routing",
+          "description": "Packaged Electron: issue overlapping choose-vault, named/recent-vault, shorthand, and absolute-path requests against copied vaults and verify canonical identity, dirty-save gating, and latest-request-wins."
+        },
+        {
+          "id": "protocol-pane-clipboard-callbacks",
+          "description": "Packaged Electron: exercise tab/split/window panes, clipboard content, append/prepend/overwrite, heading/block jumps, and x-success/x-error callbacks with exact completion."
+        },
+        {
+          "id": "agent-note-read-tools",
+          "description": "Disposable DSH headless model task: invoke notes_search and notes_read against a non-guessable fixture, return exact bounded canonical JSON, then verify cancellation and vault replacement fail closed."
+        },
+        {
+          "id": "agent-staged-write-tools",
+          "description": "Disposable packaged Desktop model flow: stage create/update and organize-capture proposals, review/approve or reject them, and verify no mutation before approval plus restart recovery."
+        }
+      ],
+      "note": "Commands and consumer-check descriptions are ledger claims only; none were executed here. Artifact existence is not fresh verification."
+    },
+    "limitations": [
+      "Current hash and complete line coverage do not mean the claims or evidence paths were independently validated.",
+      "Historical capturedAt/generatedAt values are retained as stated; no fresh app launch, build, focused command, or real-consumer check was run.",
+      "The ledger explicitly says claims.exhaustive=false and only reports bounded Tockbot residual compatibility."
+    ]
+  },
+  "lockfiles": {
+    "method": "YAML parsed from checked-in text using the installed yaml module. This is package-manager input provenance metadata, not implementation review.",
+    "files": {
+      "pnpm-lock.yaml": {
+        "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457",
+        "lockfileVersion": "9.0",
+        "importerCount": 22,
+        "packageEntryCount": 1208,
+        "snapshotEntryCount": 1233,
+        "importers": {
+          ".": {
+            "dependencies": {
+              "color": {
+                "specifier": "4.2.3",
+                "version": "4.2.3"
+              },
+              "electron-updater": {
+                "specifier": "6.8.3",
+                "version": "6.8.3(supports-color@7.2.0)"
+              },
+              "fast-xml-parser": {
+                "specifier": "5.7.0",
+                "version": "5.7.0"
+              },
+              "fuse.js": {
+                "specifier": "7.1.0",
+                "version": "7.1.0"
+              },
+              "fuzzysort": {
+                "specifier": "3.1.0",
+                "version": "3.1.0"
+              },
+              "mathjs": {
+                "specifier": "15.2.0",
+                "version": "15.2.0"
+              },
+              "mdast-util-from-markdown": {
+                "specifier": "2.0.3",
+                "version": "2.0.3(supports-color@7.2.0)"
+              },
+              "mdast-util-gfm-table": {
+                "specifier": "2.0.0",
+                "version": "2.0.0(supports-color@7.2.0)"
+              },
+              "micromark-extension-gfm-table": {
+                "specifier": "2.1.1",
+                "version": "2.1.1"
+              },
+              "uuid": {
+                "specifier": "14.0.0",
+                "version": "14.0.0"
+              }
+            },
+            "devDependencies": {
+              "@deepseek-ai/cordis": {
+                "specifier": "4.0.2",
+                "version": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+              },
+              "@deepseek-ai/cordis-plugin-include": {
+                "specifier": "1.0.7",
+                "version": "1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/cordis-plugin-loader": {
+                "specifier": "1.0.3",
+                "version": "1.0.3(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-client-store": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@types/react@18.3.31)(react@18.3.1)"
+              },
+              "@pennivo/mcp-server": {
+                "specifier": "1.4.0",
+                "version": "1.4.0(supports-color@7.2.0)"
+              },
+              "@tockteam/note-vault-tools": {
+                "specifier": "file:plugins/tocktutor/packages/tockteam-note-vault-tools",
+                "version": "file:plugins/tocktutor/packages/tockteam-note-vault-tools(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-tools@0.1.2-rc.1(de5e1ff2d608fbe22667925341ad1dfc))(tockbot-note-runtime@file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault))"
+              },
+              "@tockteam/tocktutor-workbench": {
+                "specifier": "file:plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+                "version": "file:plugins/tocktutor/packages/tockteam-tocktutor-workbench(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-api-remotes@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))))(@deepseek-ai/dsh-client-ui-slots@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@tockteam/desktop@)(prosemirror-model@1.25.11)(prosemirror-state@1.4.4)(prosemirror-view@1.42.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(tockbot-note-runtime@file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault))(typescript@6.0.3)"
+              },
+              "@tockteam/ui": {
+                "specifier": "link:plugins/ui",
+                "version": "link:plugins/ui"
+              },
+              "@types/color": {
+                "specifier": "4.2.1",
+                "version": "4.2.1"
+              },
+              "@types/node": {
+                "specifier": "^24.10.0",
+                "version": "24.13.3"
+              },
+              "@types/react": {
+                "specifier": "~18.3.31",
+                "version": "18.3.31"
+              },
+              "@types/react-dom": {
+                "specifier": "^18.3.1",
+                "version": "18.3.7(@types/react@18.3.31)"
+              },
+              "electron": {
+                "specifier": "42.3.0",
+                "version": "42.3.0(supports-color@7.2.0)"
+              },
+              "electron-builder": {
+                "specifier": "^26.0.12",
+                "version": "26.15.3(electron-builder-squirrel-windows@26.15.3)(supports-color@7.2.0)"
+              },
+              "esbuild": {
+                "specifier": "^0.25.12",
+                "version": "0.25.12"
+              },
+              "lucide": {
+                "specifier": "0.473.0",
+                "version": "0.473.0"
+              },
+              "lucide-react": {
+                "specifier": "0.473.0",
+                "version": "0.473.0(react@18.3.1)"
+              },
+              "pnpm": {
+                "specifier": "11.21.0",
+                "version": "11.21.0"
+              },
+              "tockbot-note-runtime": {
+                "specifier": "file:plugins/tocktutor/packages/tockbot-note-runtime",
+                "version": "file:plugins/tocktutor/packages/tockbot-note-runtime(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(bluebird@3.7.2)(supports-color@7.2.0)(tockbot-note-vault@file:plugins/tocktutor/packages/tockbot-note-vault)"
+              },
+              "tockbot-note-vault": {
+                "specifier": "file:plugins/tocktutor/packages/tockbot-note-vault",
+                "version": "file:plugins/tocktutor/packages/tockbot-note-vault"
+              },
+              "tsdown": {
+                "specifier": "0.22.2",
+                "version": "0.22.2(tsx@4.23.12)(typescript@6.0.3)"
+              },
+              "typescript": {
+                "specifier": "^6.0.3",
+                "version": "6.0.3"
+              }
+            }
+          },
+          "plugins/ui": {
+            "dependencies": {
+              "@radix-ui/react-accordion": {
+                "specifier": "1.2.20",
+                "version": "1.2.20(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-alert-dialog": {
+                "specifier": "1.1.23",
+                "version": "1.1.23(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-checkbox": {
+                "specifier": "1.3.11",
+                "version": "1.3.11(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-dialog": {
+                "specifier": "1.1.23",
+                "version": "1.1.23(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-dropdown-menu": {
+                "specifier": "2.1.24",
+                "version": "2.1.24(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-popover": {
+                "specifier": "1.1.23",
+                "version": "1.1.23(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-slider": {
+                "specifier": "1.4.7",
+                "version": "1.4.7(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-switch": {
+                "specifier": "1.3.7",
+                "version": "1.3.7(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-toggle": {
+                "specifier": "1.1.18",
+                "version": "1.1.18(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-toggle-group": {
+                "specifier": "1.1.19",
+                "version": "1.1.19(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "@radix-ui/react-tooltip": {
+                "specifier": "1.2.16",
+                "version": "1.2.16(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "class-variance-authority": {
+                "specifier": "0.7.1",
+                "version": "0.7.1"
+              },
+              "clsx": {
+                "specifier": "2.1.1",
+                "version": "2.1.1"
+              },
+              "cmdk": {
+                "specifier": "1.1.1",
+                "version": "1.1.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+              },
+              "lucide-react": {
+                "specifier": "0.473.0",
+                "version": "0.473.0(react@18.3.1)"
+              }
+            },
+            "devDependencies": {
+              "@types/react": {
+                "specifier": "~18.3.1",
+                "version": "18.3.31"
+              },
+              "esbuild": {
+                "specifier": "0.25.12",
+                "version": "0.25.12"
+              },
+              "react": {
+                "specifier": "^18.2.0",
+                "version": "18.3.1"
+              },
+              "react-dom": {
+                "specifier": "^18.2.0",
+                "version": "18.3.1(react@18.3.1)"
+              },
+              "typescript": {
+                "specifier": "^6.0.3",
+                "version": "6.0.3"
+              }
+            }
+          }
+        },
+        "patchedDependencies": {
+          "chokidar@5.0.0": "135665604472560fdea01cd2ccbff5a05c7a5134666c5ada3d5f8908ed8ffb50"
+        },
+        "selectedResolutions": {
+          "@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1": {
+            "integrity": "sha512-vBWD0NpriPd96ltbWaAw+iKeWFIEjiAcCWYtmqEcV1Ms+FaV02usjjm7LCmhSQhMZpBSBc7EZUX0spGlpjI1bA=="
+          },
+          "@pennivo/mcp-server@1.4.0": {
+            "integrity": "sha512-EkYNczPaIhKfkcsPix2JOqso+chq3NjeF2HexNAMdXCAoVwxK9Da8w+e0GRt3/py0L6Ex1Nr2K5Miu7d36UfZQ=="
+          },
+          "chokidar@5.0.0": {
+            "integrity": "sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw=="
+          },
+          "flexsearch@0.8.212": {
+            "integrity": "sha512-wSyJr1GUWoOOIISRu+X2IXiOcVfg9qqBRyCPRUdLMIGJqPzMo+jMRlvE83t14v1j0dRMEaBbER/adQjp6Du2pw=="
+          },
+          "react-dom@18.3.1": {
+            "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+          },
+          "react@18.3.1": {
+            "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="
+          },
+          "sqlite3@5.1.7": {
+            "integrity": "sha512-GGIyOiFaG+TUra3JIfkI/zGP8yZYLPQ0pl1bH+ODjiX57sPhrLU5sQJn1y9bDKZUFYkX1crlrPfSYt0BKKdkog=="
+          }
+        }
+      },
+      "plugins/tocktutor/pnpm-lock.yaml": {
+        "sha256": "4e27e7940ffd7a54e0f6ef045aa53747f97b34db0cc8be4b059a7267c54bab72",
+        "lockfileVersion": "9.0",
+        "importerCount": 11,
+        "packageEntryCount": 827,
+        "snapshotEntryCount": 827,
+        "importers": {
+          ".": {
+            "devDependencies": {
+              "@deepseek-ai/dsh-app-boot": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis-plugin-group@1.0.1(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-home-paths@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-launch-environment@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-system-prompt@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-llm@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))))"
+              },
+              "@deepseek-ai/dsh-client-modules": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              }
+            }
+          },
+          "../ui": {
+            "dependencies": {
+              "@radix-ui/react-accordion": {
+                "specifier": "1.2.20",
+                "version": "1.2.20(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-alert-dialog": {
+                "specifier": "1.1.23",
+                "version": "1.1.23(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-checkbox": {
+                "specifier": "1.3.11",
+                "version": "1.3.11(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-dialog": {
+                "specifier": "1.1.23",
+                "version": "1.1.23(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-dropdown-menu": {
+                "specifier": "2.1.24",
+                "version": "2.1.24(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-popover": {
+                "specifier": "1.1.23",
+                "version": "1.1.23(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-slider": {
+                "specifier": "1.4.7",
+                "version": "1.4.7(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-switch": {
+                "specifier": "1.3.7",
+                "version": "1.3.7(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-toggle": {
+                "specifier": "1.1.18",
+                "version": "1.1.18(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-toggle-group": {
+                "specifier": "1.1.19",
+                "version": "1.1.19(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@radix-ui/react-tooltip": {
+                "specifier": "1.2.16",
+                "version": "1.2.16(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "class-variance-authority": {
+                "specifier": "0.7.1",
+                "version": "0.7.1"
+              },
+              "clsx": {
+                "specifier": "2.1.1",
+                "version": "2.1.1"
+              },
+              "cmdk": {
+                "specifier": "1.1.1",
+                "version": "1.1.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "lucide-react": {
+                "specifier": "0.473.0",
+                "version": "0.473.0(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "react": {
+                "specifier": "link:../../node_modules/.pnpm/react@18.3.1/node_modules/react",
+                "version": "link:../../node_modules/.pnpm/react@18.3.1/node_modules/react"
+              }
+            },
+            "devDependencies": {
+              "@types/react": {
+                "specifier": "~18.3.1",
+                "version": "18.3.31"
+              },
+              "esbuild": {
+                "specifier": "0.25.12",
+                "version": "0.25.12"
+              },
+              "react-dom": {
+                "specifier": "^18.2.0",
+                "version": "18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "typescript": {
+                "specifier": "^6.0.3",
+                "version": "6.0.3"
+              }
+            }
+          },
+          "packages/tockbot-note-desktop": {
+            "dependencies": {
+              "@tockteam/desktop": {
+                "specifier": "link:../../../..",
+                "version": "link:../../../.."
+              },
+              "@tockteam/ui": {
+                "specifier": "0.1.0",
+                "version": "link:../../../ui"
+              },
+              "react": {
+                "specifier": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react",
+                "version": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react"
+              },
+              "zod": {
+                "specifier": "4.4.3",
+                "version": "4.4.3"
+              }
+            },
+            "devDependencies": {
+              "@deepseek-ai/cordis": {
+                "specifier": "4.0.2",
+                "version": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+              },
+              "@deepseek-ai/cordis-plugin-include": {
+                "specifier": "1.0.7",
+                "version": "1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/cordis-plugin-loader": {
+                "specifier": "1.0.3",
+                "version": "1.0.3(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-api-remotes": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)))"
+              },
+              "@deepseek-ai/dsh-client-ui-slots": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-typert-generator": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-typert-protocol": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@tockteam/tocktutor-workbench": {
+                "specifier": "workspace:0.1.7",
+                "version": "link:../tockteam-tocktutor-workbench"
+              },
+              "@types/node": {
+                "specifier": "22.20.0",
+                "version": "22.20.0"
+              },
+              "@types/react": {
+                "specifier": "18.3.31",
+                "version": "18.3.31"
+              },
+              "@types/react-dom": {
+                "specifier": "18.3.7",
+                "version": "18.3.7(@types/react@18.3.31)"
+              },
+              "esbuild": {
+                "specifier": "0.25.12",
+                "version": "0.25.12"
+              },
+              "react-dom": {
+                "specifier": "18.3.1",
+                "version": "18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "tockbot-note-runtime": {
+                "specifier": "workspace:0.1.2",
+                "version": "link:../tockbot-note-runtime"
+              },
+              "typescript": {
+                "specifier": "6.0.3",
+                "version": "6.0.3"
+              }
+            }
+          },
+          "packages/tockbot-note-runtime": {
+            "dependencies": {
+              "@deepseek-ai/schemastery": {
+                "specifier": "3.18.1",
+                "version": "3.18.1"
+              },
+              "chokidar": {
+                "specifier": "5.0.0",
+                "version": "5.0.0(patch_hash=135665604472560fdea01cd2ccbff5a05c7a5134666c5ada3d5f8908ed8ffb50)"
+              },
+              "flexsearch": {
+                "specifier": "0.8.212",
+                "version": "0.8.212"
+              },
+              "sqlite3": {
+                "specifier": "5.1.7",
+                "version": "5.1.7"
+              }
+            },
+            "devDependencies": {
+              "@deepseek-ai/cordis": {
+                "specifier": "4.0.2",
+                "version": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+              },
+              "@deepseek-ai/cordis-plugin-include": {
+                "specifier": "1.0.7",
+                "version": "1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/cordis-plugin-loader": {
+                "specifier": "1.0.3",
+                "version": "1.0.3(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-typert-protocol": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@types/node": {
+                "specifier": "22.20.0",
+                "version": "22.20.0"
+              },
+              "tockbot-note-vault": {
+                "specifier": "workspace:0.6.0",
+                "version": "link:../tockbot-note-vault"
+              },
+              "typescript": {
+                "specifier": "6.0.3",
+                "version": "6.0.3"
+              }
+            },
+            "optionalDependencies": {
+              "@deepseek-ai/dsh-win32-process": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              }
+            }
+          },
+          "packages/tockbot-note-vault": {
+            "dependencies": {
+              "schemastery": {
+                "specifier": "^3.18.0",
+                "version": "3.18.0"
+              }
+            }
+          },
+          "packages/tockbot-web-clip": {
+            "dependencies": {
+              "@deepseek-ai/schemastery": {
+                "specifier": "3.18.1",
+                "version": "3.18.1"
+              },
+              "lucide-react": {
+                "specifier": "0.473.0",
+                "version": "0.473.0(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "react": {
+                "specifier": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react",
+                "version": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react"
+              }
+            },
+            "devDependencies": {
+              "@deepseek-ai/cordis": {
+                "specifier": "4.0.2",
+                "version": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+              },
+              "@deepseek-ai/cordis-plugin-include": {
+                "specifier": "1.0.7",
+                "version": "1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/cordis-plugin-loader": {
+                "specifier": "1.0.3",
+                "version": "1.0.3(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-client-ui-slots": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@tockteam/tocktutor-workbench": {
+                "specifier": "workspace:0.1.7",
+                "version": "link:../tockteam-tocktutor-workbench"
+              },
+              "@tockteam/ui": {
+                "specifier": "workspace:*",
+                "version": "link:../../../ui"
+              },
+              "@types/node": {
+                "specifier": "22.20.0",
+                "version": "22.20.0"
+              },
+              "@types/react": {
+                "specifier": "18.3.1",
+                "version": "18.3.1"
+              },
+              "esbuild": {
+                "specifier": "0.25.12",
+                "version": "0.25.12"
+              },
+              "tockbot-note-runtime": {
+                "specifier": "workspace:0.1.2",
+                "version": "link:../tockbot-note-runtime"
+              },
+              "typescript": {
+                "specifier": "6.0.3",
+                "version": "6.0.3"
+              }
+            }
+          },
+          "packages/tockteam-note-vault-tools": {
+            "devDependencies": {
+              "@deepseek-ai/cordis": {
+                "specifier": "4.0.2",
+                "version": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+              },
+              "@deepseek-ai/dsh-tools": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(de5e1ff2d608fbe22667925341ad1dfc)"
+              },
+              "@deepseek-ai/dsh-util-values": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@types/node": {
+                "specifier": "22.20.0",
+                "version": "22.20.0"
+              },
+              "tockbot-note-runtime": {
+                "specifier": "workspace:0.1.2",
+                "version": "link:../tockbot-note-runtime"
+              },
+              "tockbot-note-vault": {
+                "specifier": "workspace:0.6.0",
+                "version": "link:../tockbot-note-vault"
+              },
+              "typescript": {
+                "specifier": "6.0.3",
+                "version": "6.0.3"
+              }
+            }
+          },
+          "packages/tockteam-tocktutor": {
+            "dependencies": {
+              "@tockteam/desktop": {
+                "specifier": "link:../../../..",
+                "version": "link:../../../.."
+              },
+              "@tockteam/note-vault-tools": {
+                "specifier": "0.1.2",
+                "version": "link:../tockteam-note-vault-tools"
+              },
+              "@tockteam/tocktutor-assistant": {
+                "specifier": "0.1.5",
+                "version": "link:../tockteam-tocktutor-assistant"
+              },
+              "@tockteam/tocktutor-import-export": {
+                "specifier": "0.1.1",
+                "version": "link:../tockteam-tocktutor-import-export"
+              },
+              "@tockteam/tocktutor-workbench": {
+                "specifier": "0.1.7",
+                "version": "link:../tockteam-tocktutor-workbench"
+              },
+              "tockbot-note-desktop": {
+                "specifier": "0.1.2",
+                "version": "link:../tockbot-note-desktop"
+              },
+              "tockbot-note-runtime": {
+                "specifier": "0.1.2",
+                "version": "link:../tockbot-note-runtime"
+              },
+              "tockbot-note-vault": {
+                "specifier": "0.6.0",
+                "version": "link:../tockbot-note-vault"
+              },
+              "tockbot-web-clip": {
+                "specifier": "0.1.2",
+                "version": "link:../tockbot-web-clip"
+              }
+            },
+            "devDependencies": {
+              "@deepseek-ai/cordis": {
+                "specifier": "4.0.2",
+                "version": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+              },
+              "@deepseek-ai/cordis-plugin-include": {
+                "specifier": "1.0.7",
+                "version": "1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/cordis-plugin-loader": {
+                "specifier": "1.0.3",
+                "version": "1.0.3(@deepseek-ai/cordis@4.0.2)"
+              },
+              "react": {
+                "specifier": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react",
+                "version": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react"
+              },
+              "react-dom": {
+                "specifier": "18.3.1",
+                "version": "18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              }
+            }
+          },
+          "packages/tockteam-tocktutor-assistant": {
+            "dependencies": {
+              "@deepseek-ai/schemastery": {
+                "specifier": "3.18.1",
+                "version": "3.18.1"
+              },
+              "@pennivo/mcp-server": {
+                "specifier": "1.4.0",
+                "version": "1.4.0"
+              },
+              "@tockteam/ui": {
+                "specifier": "0.1.0",
+                "version": "link:../../../ui"
+              },
+              "lucide-react": {
+                "specifier": "0.473.0",
+                "version": "0.473.0(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "react": {
+                "specifier": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react",
+                "version": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react"
+              },
+              "zod": {
+                "specifier": "4.4.3",
+                "version": "4.4.3"
+              }
+            },
+            "devDependencies": {
+              "@deepseek-ai/cordis": {
+                "specifier": "4.0.2",
+                "version": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+              },
+              "@deepseek-ai/cordis-plugin-include": {
+                "specifier": "1.0.7",
+                "version": "1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/cordis-plugin-loader": {
+                "specifier": "1.0.3",
+                "version": "1.0.3(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-agent": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(6f833cf90b9dd3f0d529840b1aebfb48)"
+              },
+              "@deepseek-ai/dsh-api-gateway": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-api-remotes": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)))"
+              },
+              "@deepseek-ai/dsh-api-session-controller": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(39a038eaaed2d5c67dbbb106f7f367e9)"
+              },
+              "@deepseek-ai/dsh-client-connection": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))"
+              },
+              "@deepseek-ai/dsh-client-modules": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-client-ui-chat": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-client-ui-conversation": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(typescript@6.0.3)"
+              },
+              "@deepseek-ai/dsh-client-ui-session": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-client-ui-slots": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-host-webserver": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-invariants": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-llm": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-session": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)))"
+              },
+              "@deepseek-ai/dsh-settings": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-brand@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-session@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))))(@deepseek-ai/schemastery@3.18.1)"
+              },
+              "@deepseek-ai/dsh-storage": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-storage-domain": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-storage@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))"
+              },
+              "@deepseek-ai/dsh-storage-json": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-storage@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))"
+              },
+              "@deepseek-ai/dsh-subprocess": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-subprocess-local": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-subprocess@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-timeout@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))"
+              },
+              "@deepseek-ai/dsh-system-prompt": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-llm@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2))(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)))"
+              },
+              "@deepseek-ai/dsh-tools": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(de5e1ff2d608fbe22667925341ad1dfc)"
+              },
+              "@deepseek-ai/dsh-typert-generator": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-typert-protocol": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-typert-registry": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-util-values": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@testing-library/dom": {
+                "specifier": "10.4.1",
+                "version": "10.4.1"
+              },
+              "@testing-library/react": {
+                "specifier": "16.3.2",
+                "version": "16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@tockteam/desktop": {
+                "specifier": "link:../../../..",
+                "version": "link:../../../.."
+              },
+              "@tockteam/tocktutor-workbench": {
+                "specifier": "workspace:0.1.7",
+                "version": "link:../tockteam-tocktutor-workbench"
+              },
+              "@types/node": {
+                "specifier": "22.20.0",
+                "version": "22.20.0"
+              },
+              "@types/react": {
+                "specifier": "18.3.31",
+                "version": "18.3.31"
+              },
+              "@types/react-dom": {
+                "specifier": "18.3.7",
+                "version": "18.3.7(@types/react@18.3.31)"
+              },
+              "esbuild": {
+                "specifier": "0.25.12",
+                "version": "0.25.12"
+              },
+              "jsdom": {
+                "specifier": "29.1.1",
+                "version": "29.1.1"
+              },
+              "react-dom": {
+                "specifier": "18.3.1",
+                "version": "18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "tockbot-note-runtime": {
+                "specifier": "workspace:0.1.2",
+                "version": "link:../tockbot-note-runtime"
+              },
+              "tockbot-note-vault": {
+                "specifier": "workspace:0.6.0",
+                "version": "link:../tockbot-note-vault"
+              },
+              "typescript": {
+                "specifier": "6.0.3",
+                "version": "6.0.3"
+              },
+              "vitest": {
+                "specifier": "4.1.8",
+                "version": "4.1.8(@types/node@22.20.0)(jsdom@29.1.1)(vite@6.4.3(@types/node@22.20.0)(yaml@2.9.0))"
+              }
+            }
+          },
+          "packages/tockteam-tocktutor-import-export": {
+            "dependencies": {
+              "@tockteam/desktop": {
+                "specifier": "link:../../../..",
+                "version": "link:../../../.."
+              },
+              "@tockteam/ui": {
+                "specifier": "0.1.0",
+                "version": "link:../../../ui"
+              },
+              "react": {
+                "specifier": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react",
+                "version": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react"
+              },
+              "zod": {
+                "specifier": "4.4.3",
+                "version": "4.4.3"
+              }
+            },
+            "devDependencies": {
+              "@deepseek-ai/cordis": {
+                "specifier": "4.0.2",
+                "version": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+              },
+              "@deepseek-ai/cordis-plugin-include": {
+                "specifier": "1.0.7",
+                "version": "1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/cordis-plugin-loader": {
+                "specifier": "1.0.3",
+                "version": "1.0.3(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-api-remotes": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)))"
+              },
+              "@deepseek-ai/dsh-client-ui-slots": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-typert-generator": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-typert-protocol": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@tockteam/tocktutor-workbench": {
+                "specifier": "workspace:0.1.7",
+                "version": "link:../tockteam-tocktutor-workbench"
+              },
+              "@types/node": {
+                "specifier": "22.20.0",
+                "version": "22.20.0"
+              },
+              "@types/react": {
+                "specifier": "18.3.31",
+                "version": "18.3.31"
+              },
+              "@types/react-dom": {
+                "specifier": "18.3.7",
+                "version": "18.3.7(@types/react@18.3.31)"
+              },
+              "esbuild": {
+                "specifier": "0.25.12",
+                "version": "0.25.12"
+              },
+              "react-dom": {
+                "specifier": "18.3.1",
+                "version": "18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "tockbot-note-runtime": {
+                "specifier": "workspace:0.1.2",
+                "version": "link:../tockbot-note-runtime"
+              },
+              "tockbot-note-vault": {
+                "specifier": "workspace:0.6.0",
+                "version": "link:../tockbot-note-vault"
+              },
+              "typescript": {
+                "specifier": "6.0.3",
+                "version": "6.0.3"
+              },
+              "undici-types": {
+                "specifier": "6.21.0",
+                "version": "6.21.0"
+              }
+            }
+          },
+          "packages/tockteam-tocktutor-workbench": {
+            "dependencies": {
+              "@codemirror/commands": {
+                "specifier": "6.10.3",
+                "version": "6.10.3"
+              },
+              "@codemirror/lang-javascript": {
+                "specifier": "6.2.5",
+                "version": "6.2.5"
+              },
+              "@codemirror/lang-markdown": {
+                "specifier": "6.5.0",
+                "version": "6.5.0"
+              },
+              "@codemirror/lang-yaml": {
+                "specifier": "6.1.3",
+                "version": "6.1.3"
+              },
+              "@codemirror/language": {
+                "specifier": "6.12.3",
+                "version": "6.12.3"
+              },
+              "@codemirror/language-data": {
+                "specifier": "6.5.2",
+                "version": "6.5.2"
+              },
+              "@codemirror/state": {
+                "specifier": "6.6.0",
+                "version": "6.6.0"
+              },
+              "@codemirror/view": {
+                "specifier": "6.41.1",
+                "version": "6.41.1"
+              },
+              "@floating-ui/dom": {
+                "specifier": "1.8.0",
+                "version": "1.8.0"
+              },
+              "@lezer/highlight": {
+                "specifier": "1.2.3",
+                "version": "1.2.3"
+              },
+              "@milkdown/components": {
+                "specifier": "7.22.2",
+                "version": "7.22.2(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.41.1)(typescript@5.9.3)"
+              },
+              "@milkdown/core": {
+                "specifier": "7.22.2",
+                "version": "7.22.2"
+              },
+              "@milkdown/crepe": {
+                "specifier": "7.22.2",
+                "version": "7.22.2(prosemirror-model@1.25.11)(prosemirror-state@1.4.4)(prosemirror-view@1.42.3)(typescript@5.9.3)"
+              },
+              "@milkdown/plugin-block": {
+                "specifier": "7.22.2",
+                "version": "7.22.2"
+              },
+              "@milkdown/plugin-history": {
+                "specifier": "7.22.2",
+                "version": "7.22.2"
+              },
+              "@milkdown/plugin-listener": {
+                "specifier": "7.22.2",
+                "version": "7.22.2"
+              },
+              "@milkdown/plugin-slash": {
+                "specifier": "7.22.2",
+                "version": "7.22.2"
+              },
+              "@milkdown/preset-commonmark": {
+                "specifier": "7.22.2",
+                "version": "7.22.2"
+              },
+              "@milkdown/preset-gfm": {
+                "specifier": "7.22.2",
+                "version": "7.22.2"
+              },
+              "@milkdown/prose": {
+                "specifier": "7.22.2",
+                "version": "7.22.2"
+              },
+              "@milkdown/react": {
+                "specifier": "7.22.2",
+                "version": "7.22.2(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.41.1)(prosemirror-model@1.25.11)(prosemirror-state@1.4.4)(prosemirror-view@1.42.3)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)(typescript@5.9.3)"
+              },
+              "@milkdown/utils": {
+                "specifier": "7.22.2",
+                "version": "7.22.2"
+              },
+              "@tockteam/desktop": {
+                "specifier": "link:../../../..",
+                "version": "link:../../../.."
+              },
+              "@tockteam/ui": {
+                "specifier": "0.1.0",
+                "version": "link:../../../ui"
+              },
+              "codemirror": {
+                "specifier": "6.0.2",
+                "version": "6.0.2"
+              },
+              "lucide-react": {
+                "specifier": "0.473.0",
+                "version": "0.473.0(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "react": {
+                "specifier": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react",
+                "version": "link:../../../../node_modules/.pnpm/react@18.3.1/node_modules/react"
+              },
+              "yaml": {
+                "specifier": "2.9.0",
+                "version": "2.9.0"
+              },
+              "zod": {
+                "specifier": "4.4.3",
+                "version": "4.4.3"
+              }
+            },
+            "devDependencies": {
+              "@deepseek-ai/cordis": {
+                "specifier": "4.0.2",
+                "version": "4.0.2(@deepseek-ai/cordis-plugin-include@1.0.7)(@deepseek-ai/cordis-plugin-loader@1.0.3)"
+              },
+              "@deepseek-ai/cordis-plugin-include": {
+                "specifier": "1.0.7",
+                "version": "1.0.7(@deepseek-ai/cordis-plugin-loader@1.0.3)(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/cordis-plugin-loader": {
+                "specifier": "1.0.3",
+                "version": "1.0.3(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-api-remotes": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-scope@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)(@deepseek-ai/dsh-invariants@0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)))"
+              },
+              "@deepseek-ai/dsh-client-ui-slots": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-typert-generator": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@deepseek-ai/dsh-typert-protocol": {
+                "specifier": "0.1.2-rc.1",
+                "version": "0.1.2-rc.1(@deepseek-ai/cordis@4.0.2)"
+              },
+              "@radix-ui/react-dialog": {
+                "specifier": "1.1.23",
+                "version": "1.1.23(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@testing-library/dom": {
+                "specifier": "10.4.1",
+                "version": "10.4.1"
+              },
+              "@testing-library/react": {
+                "specifier": "16.3.2",
+                "version": "16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react))(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "@types/node": {
+                "specifier": "22.20.0",
+                "version": "22.20.0"
+              },
+              "@types/react": {
+                "specifier": "18.3.31",
+                "version": "18.3.31"
+              },
+              "@types/react-dom": {
+                "specifier": "18.3.7",
+                "version": "18.3.7(@types/react@18.3.31)"
+              },
+              "esbuild": {
+                "specifier": "0.25.12",
+                "version": "0.25.12"
+              },
+              "jsdom": {
+                "specifier": "29.1.1",
+                "version": "29.1.1"
+              },
+              "mermaid": {
+                "specifier": "11.13.0",
+                "version": "11.13.0"
+              },
+              "react-dom": {
+                "specifier": "18.3.1",
+                "version": "18.3.1(react@..+node_modules+.pnpm+react@18.3.1+node_modules+react)"
+              },
+              "tockbot-note-runtime": {
+                "specifier": "workspace:0.1.2",
+                "version": "link:../tockbot-note-runtime"
+              },
+              "tockbot-note-vault": {
+                "specifier": "workspace:0.6.0",
+                "version": "link:../tockbot-note-vault"
+              },
+              "typescript": {
+                "specifier": "5.9.3",
+                "version": "5.9.3"
+              },
+              "vitest": {
+                "specifier": "4.1.8",
+                "version": "4.1.8(@types/node@22.20.0)(jsdom@29.1.1)(vite@6.4.3(@types/node@22.20.0)(yaml@2.9.0))"
+              }
+            }
+          }
+        },
+        "patchedDependencies": {
+          "chokidar@5.0.0": "135665604472560fdea01cd2ccbff5a05c7a5134666c5ada3d5f8908ed8ffb50"
+        },
+        "selectedResolutions": {
+          "@deepseek-ai/dsh-typert-generator@0.1.2-rc.1": {
+            "integrity": "sha512-F0Md0Aex2ZFdr3JJZ5LiqO0tWjJtpkJHFNECfMTLxsq3yMals4qT2PBUwMuL8nOj83t8HYrxuulzDoroOu48pA=="
+          },
+          "@deepseek-ai/dsh-typert-protocol@0.1.2-rc.1": {
+            "integrity": "sha512-vBWD0NpriPd96ltbWaAw+iKeWFIEjiAcCWYtmqEcV1Ms+FaV02usjjm7LCmhSQhMZpBSBc7EZUX0spGlpjI1bA=="
+          },
+          "@pennivo/mcp-server@1.4.0": {
+            "integrity": "sha512-EkYNczPaIhKfkcsPix2JOqso+chq3NjeF2HexNAMdXCAoVwxK9Da8w+e0GRt3/py0L6Ex1Nr2K5Miu7d36UfZQ=="
+          },
+          "chokidar@5.0.0": {
+            "integrity": "sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw=="
+          },
+          "flexsearch@0.8.212": {
+            "integrity": "sha512-wSyJr1GUWoOOIISRu+X2IXiOcVfg9qqBRyCPRUdLMIGJqPzMo+jMRlvE83t14v1j0dRMEaBbER/adQjp6Du2pw=="
+          },
+          "react-dom@18.3.1": {
+            "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+          },
+          "sqlite3@5.1.7": {
+            "integrity": "sha512-GGIyOiFaG+TUra3JIfkI/zGP8yZYLPQ0pl1bH+ODjiX57sPhrLU5sQJn1y9bDKZUFYkX1crlrPfSYt0BKKdkog=="
+          }
+        }
+      }
+    },
+    "manifestComparison": {
+      "manifestsCompared": 11,
+      "lockSpecifierDiscrepancies": [],
+      "limitations": "Only manifest specifiers represented in corresponding nested-lock importer entries were compared; this is mechanical matching, not semantic compatibility review."
+    },
+    "patch": {
+      "name": "chokidar@5.0.0",
+      "nestedLockHash": "135665604472560fdea01cd2ccbff5a05c7a5134666c5ada3d5f8908ed8ffb50",
+      "rootLockHash": "135665604472560fdea01cd2ccbff5a05c7a5134666c5ada3d5f8908ed8ffb50",
+      "patchPath": "plugins/tocktutor/patches/chokidar@5.0.0.patch",
+      "patchSha256": "135665604472560fdea01cd2ccbff5a05c7a5134666c5ada3d5f8908ed8ffb50",
+      "hashesMatchPatchBytes": true,
+      "basePackageResolution": {
+        "nested": {
+          "integrity": "sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw=="
+        },
+        "root": {
+          "integrity": "sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw=="
+        }
+      },
+      "status": "patch binding and package integrity observed mechanically; patched behavior not reviewed or tested"
+    },
+    "contractComparison": {
+      "dshSource": {
+        "path": "dsh-source.json",
+        "package": "@deepseek-ai/dsh",
+        "version": "0.1.2-rc.1",
+        "integrity": "sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+        "tarball": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.2-rc.1.tgz",
+        "packageManager": "pnpm@11.20.0"
+      },
+      "manifestPins": {
+        "rootDshRuntimeDependency": null,
+        "nestedTockTutorDirectDshRuntimeDependency": null,
+        "nestedWorkspaceDshBoot": "0.1.2-rc.1",
+        "nestedWorkspaceDshClientModules": "0.1.2-rc.1",
+        "workspaceReactOverride": "react -> link:../../node_modules/.pnpm/react@18.3.1/node_modules/react",
+        "nestedReactOverrideSource": "plugins/tocktutor/pnpm-workspace.yaml"
+      },
+      "observed": {
+        "dshTarballIntegrityMatchesLockEntry": null,
+        "chokidarPatchIsBoundInBothLocks": true,
+        "reactLockedVersions": {
+          "root": [
+            "react-dom@18.3.1",
+            "react@18.3.1",
+            "react@19.2.8"
+          ],
+          "nested": [
+            "react-dom@18.3.1"
+          ]
+        },
+        "nestedReactOverridePointsToRootReact1831": true,
+        "dshTarballPackageEntryPresent": false,
+        "dshTarballIntegrityComparison": "not applicable: the @deepseek-ai/dsh tarball is recorded in dsh-source.json and has no package entry in either pnpm lockfile"
+      },
+      "interpretation": "The repository records DSH runtime tarball/version/integrity separately in dsh-source.json; workspace DSH package dependencies pin the rc.1 family. Nested workspace overrides React to the root-installed 18.3.1 path, and nested/root lockfiles bind the same chokidar patch digest. Parsed data does not prove package installation or runtime singleton behavior.",
+      "dshLockEntryPresence": {
+        "pnpm-lock.yaml": false,
+        "plugins/tocktutor/pnpm-lock.yaml": false
+      }
+    }
+  },
+  "verification": {
+    "commandsRun": [
+      "wc -l and sha256sum for parity ledger and lockfiles",
+      "bounded sed reads of parity/ledger.json",
+      "read-only YAML parse of checked-in lockfiles",
+      "JSON parse of relevant package manifests and dsh-source.json"
+    ],
+    "commandsNotRun": [
+      "any focusedCommand strings from parity ledger",
+      "any realConsumerCheck strings from parity ledger",
+      "install/build/test/launch commands"
+    ],
+    "implementationReviewCredit": "none"
+  },
+  "sourceReview": [
+    {
+      "path": "plugins/tocktutor/parity/ledger.json",
+      "purpose": "TockTutor-versus-Obsidian bounded parity claims, historical evidence references, residual capabilities, and retained divergences",
+      "sha256": "ece815c17ef0062204437f594c89f7d5ecbf343a8bd37d90fd40c5f96d756a5c",
+      "lineCount": 2505,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          2505
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "afee6d5fe93409f400294f43afff298d98f7aae8"
+    }
+  ],
+  "dependencyInputs": [
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457",
+      "purpose": "Root pnpm generated dependency input; lockfileVersion 9.0; 22 importers, 1208 package entries, 1233 snapshots",
+      "generator": "pnpm lockfileVersion9",
+      "status": "generated-dependency-input-provenance-inventoried"
+    },
+    {
+      "path": "plugins/tocktutor/pnpm-lock.yaml",
+      "sha256": "4e27e7940ffd7a54e0f6ef045aa53747f97b34db0cc8be4b059a7267c54bab72",
+      "purpose": "Nested TockTutor workspace pnpm generated dependency input; lockfileVersion 9.0; 11 importers, 827 package entries, 827 snapshots",
+      "generator": "pnpm lockfileVersion9",
+      "status": "generated-dependency-input-provenance-inventoried"
+    }
+  ],
+  "dependencyInputLimitations": [
+    "Lockfiles were parsed mechanically for importer specifiers, package resolutions, and patch bindings; neither lockfile receives source-reading or implementation-review credit.",
+    "No dependency installation, package archive inspection, patched package inspection, or runtime verification was performed. Lock metadata does not prove installed files, package-internal behavior, integrity at installation time, or runtime singleton identity."
+  ]
+}

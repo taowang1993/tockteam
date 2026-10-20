@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-20",
+  "parentIssue": "tockteam-sri5",
+  "childIssue": "tockteam-sri5.26",
+  "scope": "Test-file reading only. Parent has read the implementation source and owns architecture/final defect decisions. No source or test code changed.",
+  "sourceReview": [
+    {
+      "path": "tests/launcher-actions.test.ts",
+      "purpose": "LauncherActionStore action opacity, ownership/expiry/single-use, cancellation, invalidation, success usage, and deferred Recent ranking persistence.",
+      "sha256": "5213c7bcf4f5b15d0a1a0ac6b1234fae55d3162b2770bf2e509c26bde8211e1b",
+      "lineCount": 260,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          260
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "7d2c993b26535492bc78aea25e2248c01eb81074"
+    },
+    {
+      "path": "tests/launcher-window-controller.test.ts",
+      "purpose": "Launcher overlay prepare/show/hide/toggle, window ownership, readiness races, appearance preferences, shortcut behavior, display bounds, origin capture and owner-scoped hide/dialog behavior.",
+      "sha256": "410709995209ba374f25dbf17b858e7f2f21eaa3c5d78d9cef205169851413fa",
+      "lineCount": 748,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          748
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "7d2c993b26535492bc78aea25e2248c01eb81074"
+    },
+    {
+      "path": "tests/launcher-lifecycle.test.ts",
+      "purpose": "Lifecycle setting normalization, startup toggle queue/retry, tray ownership, launch-at-login helper, commands, shutdown and cancellation ordering.",
+      "sha256": "52a81faa8c98daa6f74abe5ea6d270c607272d4b3c467f91e33d7ddd9979726b",
+      "lineCount": 359,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          359
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "7d2c993b26535492bc78aea25e2248c01eb81074"
+    },
+    {
+      "path": "tests/launcher-lifecycle-readiness.test.ts",
+      "purpose": "Overlapping readiness signals, cold setup serialization, startup display failure, and retry.",
+      "sha256": "4ee4f2e000d96fc2cf3f56babb551ff4f88930f53e233118eb28c749bf67191e",
+      "lineCount": 113,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          113
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "7d2c993b26535492bc78aea25e2248c01eb81074"
+    },
+    {
+      "path": "tests/launcher-ipc.test.ts",
+      "purpose": "Launcher search/action IPC ownership, stale operations, extra arguments, expiry mapping and path-error redaction.",
+      "sha256": "6eba7141e76f27eb8919455f342e3116c1e77256e52731107bb4f7badd1b7ef8",
+      "lineCount": 163,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          163
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "7d2c993b26535492bc78aea25e2248c01eb81074"
+    },
+    {
+      "path": "tests/launcher-command-transport.test.ts",
+      "purpose": "Preload-to-IPC command details and bounded command input using an installed action lease.",
+      "sha256": "1a40df32c9a88ff84e0dd6b011e2326f4fb1df59c86eb9558d3a6a2ac820bc79",
+      "lineCount": 149,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          149
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "7d2c993b26535492bc78aea25e2248c01eb81074"
+    }
+  ],
+  "testNotes": [
+    {
+      "path": "tests/launcher-actions.test.ts",
+      "topLevelTestCount": 13,
+      "observations": [
+        "Uses injected deterministic IDs, clock, fake execute/cancel callbacks, and in-memory launcher core search.",
+        "Deferred promises settle through explicit release/reject callbacks and setImmediate gates; action/cancellation behavior and ranking persistence are asserted separately.",
+        "No filesystem, network, Electron launch, or external process effects observed in the test source."
+      ]
+    },
+    {
+      "path": "tests/launcher-window-controller.test.ts",
+      "topLevelTestCount": 35,
+      "observations": [
+        "FakeWindow, FakeWebContents, fake display work area, fake shortcuts, and fake focus callbacks isolate the controller from Electron and OS effects.",
+        "Covers overlapping prepare/show/toggle, pending load invalidation, renderer death, navigation, before-show capture, dialog holds, action owner cleanup, and hide admission.",
+        "One test also instantiates LauncherOsExtensions with injected effects for abort-on-window-clear; this only invokes fakes.",
+        "Some tests dispose controllers in finally; several synchronous/simple fake-only tests omit dispose, leaving only in-memory fake listeners/callbacks. Candidate for test hygiene review, not a confirmed leak."
+      ]
+    },
+    {
+      "path": "tests/launcher-lifecycle.test.ts",
+      "topLevelTestCount": 15,
+      "observations": [
+        "Uses in-memory queue, settings accessors, tray object, updater and overlay callbacks; no real OS launch/tray/login item effects.",
+        "Deferred native-update/show and command operations are controlled by promises and explicit finish/abort callbacks.",
+        "Shutdown-during-startup test uses one microtask turn for cold initialization ordering; whether this is a brittle scheduling assumption is an unverified test-quality candidate."
+      ]
+    },
+    {
+      "path": "tests/launcher-lifecycle-readiness.test.ts",
+      "topLevelTestCount": 3,
+      "observations": [
+        "All readiness/setup/show behavior is injected; deferred promises gate work and finally blocks dispose lifecycle controllers.",
+        "Assertions distinguish shared in-flight failure from fresh later readiness retry."
+      ]
+    },
+    {
+      "path": "tests/launcher-ipc.test.ts",
+      "topLevelTestCount": 4,
+      "observations": [
+        "FakeIpc stores handlers in memory; action store, guard, search and surface adapters are injected.",
+        "Covers search supersession, invocation cancellation during search, post-search owner recheck, expiry mapping and generic error messages.",
+        "All handlers are disposed in each test; no Electron process or native IPC registration is used."
+      ]
+    },
+    {
+      "path": "tests/launcher-command-transport.test.ts",
+      "topLevelTestCount": 4,
+      "observations": [
+        "Creates a unique OS temporary root and registers t.after recursive cleanup; catalog, legacy and source folders remain under that root.",
+        "Writes a fixture package.json and run.js containing marker-writing code, but asserts marker absence; no command runner is called in this test file.",
+        "Uses MemoryIpc, preload bridge and fake launcher owner. It imports UserRaycastInstallCatalog and user-raycast launcher-search contracts; those source-owner implementations are outside this review, so only assertions/harness behavior receive test reading credit."
+      ]
+    }
+  ],
+  "testQualityCandidates": [
+    {
+      "id": "CAND-1",
+      "status": "unverified candidate for parent inspection",
+      "paths": [
+        "tests/launcher-lifecycle.test.ts"
+      ],
+      "observation": "The cold-start shutdown case uses a single await Promise.resolve() as the ordering point before disposal. Current direct test passes, but the test may be sensitive to future scheduling changes; this is not evidence of a product defect."
+    },
+    {
+      "id": "CAND-2",
+      "status": "unverified candidate for parent inspection",
+      "paths": [
+        "tests/launcher-window-controller.test.ts"
+      ],
+      "observation": "Several fake-only controller tests do not call dispose in finally. Their controllers retain only test-local fake callbacks/listeners, so no leak is confirmed; consider uniform cleanup assertions if reviewer sees value."
+    },
+    {
+      "id": "CAND-3",
+      "status": "unverified coverage limitation",
+      "paths": [
+        "tests/launcher-actions.test.ts",
+        "tests/launcher-window-controller.test.ts",
+        "tests/launcher-lifecycle.test.ts",
+        "tests/launcher-lifecycle-readiness.test.ts",
+        "tests/launcher-ipc.test.ts",
+        "tests/launcher-command-transport.test.ts"
+      ],
+      "observation": "These are unit-level tests with injected window, IPC, settings, shortcut, tray, command and native effects. They do not establish real Electron window, OS shortcut, app activation, tray, or packaged runtime behavior."
+    },
+    {
+      "id": "CAND-4",
+      "status": "unverified ownership boundary note",
+      "paths": [
+        "tests/launcher-command-transport.test.ts"
+      ],
+      "observation": "The assigned test exercises transport through UserRaycastInstallCatalog and user-raycast search imports, while those active feature-owner implementations remain outside this task. No Raycast source review credit is claimed."
+    }
+  ],
+  "verification": {
+    "command": "node --test tests/launcher-actions.test.ts tests/launcher-window-controller.test.ts tests/launcher-lifecycle.test.ts tests/launcher-lifecycle-readiness.test.ts tests/launcher-ipc.test.ts tests/launcher-command-transport.test.ts",
+    "exitCode": 0,
+    "passed": 76,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "runTwiceForProcessEvidence": true,
+    "process": {
+      "rootPid": 80860,
+      "processGroupId": 80859,
+      "exitObserved": true,
+      "postExitProcessGroupCheck": "ps -g 80859 returned no processes"
+    },
+    "effects": "All six files were read before execution. Effects were controlled: in-memory fakes plus one temporary fixture root removed by test-context cleanup; no real launcher/Electron/native app was launched, and commandFile fixture was not executed.",
+    "note": "Passing direct tests do not validate untested native integrations or confer implementation review credit."
+  },
+  "limitations": [
+    "No source implementation was read or reviewed in this task.",
+    "Candidate notes are not confirmed findings and require parent judgment.",
+    "No Raycast owner files, marketplace files, or capture-agent files were reviewed."
+  ]
+}

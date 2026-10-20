@@ -1,0 +1,26 @@
+{
+  "createdAt": "2026-10-20T01:19:50.145Z",
+  "command": [
+    ".stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/tocktutor-diagnostics.test.ts",
+    "tests/launcher-window-registry.test.ts",
+    "tests/launcher-theme.test.ts",
+    "tests/launcher-specialists.test.ts",
+    "tests/launcher-preload-bridge.test.ts",
+    "tests/launcher-security.test.ts",
+    "tests/launcher-provider-lifecycle.test.ts",
+    "tests/launcher-contract.test.ts",
+    "tests/launcher-window-ipc.test.ts",
+    "tests/launcher-workbench-navigation.test.ts"
+  ],
+  "log": "/tmp/tocktutor-parent-root-contract-tests-20261020.log",
+  "rootPid": 80169,
+  "processGroup": 80169,
+  "exitCode": 0,
+  "cleanupVerified": true,
+  "limitations": [
+    "Controlled native/window callbacks; no Electron, real OS clipboard or app launch."
+  ]
+}
