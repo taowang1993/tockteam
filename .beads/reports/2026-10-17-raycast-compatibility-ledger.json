@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 5116855c2bbc8ed63415b51967d8c8cec8f9a3c7 adds the pure SVG endpoint curvature prerequisite only; final47 supplied vectors and noEmit pass, including two RED-to-GREEN collinearity regressions.670 source pins/37 requirements/181 earlier verification entries retained; both incomplete flags false. Active arcs renderer and native/full acceptance remain open.",
+  "checkpoint": "Source 1d4ed5ccf10154be593a31a78c3fdd0fa6d31faa adds the unconnected SVG corner clipping prerequisite only; final25 constructor+38 clip cases, independent fresh check and noEmit pass.672 source pins/37 requirements/182 earlier verification entries retained; both incomplete flags false. Active arcs renderer and native/full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2696,6 +2696,14 @@
     {
       "path": "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
       "sha256": "4b516ada4a5e476380a8ec7d2bdb07a0021451b7f7eff7c260c434e2dc3c5388"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-stroke-clip.h",
+      "sha256": "d7df877844af4ddf1d5fd055360c8ed7f1fc8a149c80f9840442d6989a98e4f3"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-clip-native.test.ts",
+      "sha256": "ca19cb791c660e02303b9d520100c32a432df100b9acc05cd046d57eb17e6ab1"
     }
   ],
   "verification": {
@@ -10788,6 +10796,24 @@
       "sourcePaths": [
         "src/user-raycast-menu-svg-stroke-endpoint.h",
         "tests/user-raycast-svg-stroke-endpoint-native.test.ts"
+      ],
+      "activeArcsAdmissionChanged": false,
+      "runtimeConsumerChanged": false,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGCornerClipping": {
+      "sourceCheckpoint": "1d4ed5ccf10154be593a31a78c3fdd0fa6d31faa",
+      "issue": "tockteam-qwzg.8.14.13.6.20.2",
+      "report": ".beads/reports/2026-10-20-raycast-svg-corner-clipping.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-corner-clipping.json",
+      "proofSha256": "fd3c3dec22ae4c94a73e3b79ad908d2ba180333b5c5cdf57f5c628412e5ce2b5",
+      "constructorVectors": 25,
+      "clipVectors": 38,
+      "typecheckExit": 0,
+      "independentFreshCheck": true,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-stroke-clip.h",
+        "tests/user-raycast-svg-stroke-clip-native.test.ts"
       ],
       "activeArcsAdmissionChanged": false,
       "runtimeConsumerChanged": false,
