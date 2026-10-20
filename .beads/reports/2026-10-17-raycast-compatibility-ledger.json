@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Test fdee3e7d110fe61b39a79801883c03a23d4772e3 verifies actual saved SVG button cold reopening and four-slot v1/v2 projection with byte-preserved state and retired callbacks. Parent59 tests including120 Foundation admission vectors/noEmit0; independent38/current0/all3; 97/100 selected explicit inputs unchanged. No product/native source changed.663 pins/37IDs/prior requirements and verification/both incomplete flags preserved; native and full acceptance open.",
+  "checkpoint": "Source 096000fb13145cd27852320b638477700768dfd9 prevents unused admitted special join values from omitting standalone SVG Lines. Behavioral RED12, GREEN425; final6 fixtures/598 data/noEmit0, independent3/482/current0/all3; universal951552 compile-only never loaded.663 source pins/37 requirement IDs and incomplete flags retained; real special joins/native/full acceptance stay open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2459,7 +2459,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-paint.h",
-      "sha256": "63f05788fad671572a16ccd70b9fb0d0c5d3f5ea9ae34a07e0cda9bdb8be9e69"
+      "sha256": "ab203c44b6f68dccd295e99fb0c7159fdd28e579976a040c368de8c8d18262f3"
     },
     {
       "path": "tests/user-raycast-svg-primitives-native.test.ts",
@@ -2471,7 +2471,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "ee6a4c12c4f46d55e8d6d39170895f90573db3f4e331ef612356fc3b90cc81fc"
+      "sha256": "d8ca1e2fa98e5654531a3948c9dde94442367e3d9f148edf78b238c14e80c681"
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
@@ -2647,7 +2647,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-svg-stroke-vectors.ts",
-      "sha256": "442c3d5a43f77d20272b51829d7ff71d8779c990d8118905aa43baa253cb4a2c"
+      "sha256": "175ca6b7623817e7ff4b074dd5d4ea27022f1ef43f2db1fde4cff3b7bf5a23d9"
     },
     {
       "path": "src/user-raycast-menu-svg-text-content.h",
@@ -10600,6 +10600,37 @@
       "parentSelectedInputs": 97,
       "independentSelectedInputs": 100,
       "productSourceChanged": false,
+      "nativeModuleLoaded": false,
+      "actualDrawingExecuted": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 663
+    },
+    "nativeMenuSVGUnjoinedLine": {
+      "sourceCommit": "096000fb13145cd27852320b638477700768dfd9",
+      "report": ".beads/reports/2026-10-20-raycast-svg-unjoined-line.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-unjoined-line.json",
+      "proofSha256": "65bfd4239ee208856ec6f11a994b97f22ad8b22397c68ebb71e5fc7222550bf3",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.16"
+      ],
+      "fixedFindings": 1,
+      "currentConfirmedFindings": 0,
+      "parentTests": 6,
+      "parentDataCases": 598,
+      "independentTests": 3,
+      "independentDataCases": 482,
+      "countsOverlap": true,
+      "universal": {
+        "compiled": true,
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "bytes": 951552,
+        "sha256": "6b4f4eb1740043c446ada963c850d3f79ad094ab1811ff60e08e40c8f5efbd3e",
+        "loaded": false
+      },
       "nativeModuleLoaded": false,
       "actualDrawingExecuted": false,
       "installedChanged": false,
