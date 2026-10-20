@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source f153bfdd3acf736cc3e0687a7ecd0955ea4e3fb0 validates returned outline controls and mapped bounds. Final62 outline rows, independent436 data rows, unchangedUnion31/90algebraic witnesses/noEmit0/universalcompile0 notloaded.680 pins/37 requirements/191 prior verification entries retained. Both completion flags false; curved-native/whole acceptance remain open.",
+  "checkpoint": "Source c3a86cfc590fcb351c5390067ae9b17f0c2ff533 prepares an uncalled native curved outline helper. Existing436 data rows/noEmit0, production and independently forced-body universal compilation0; no helper/native execution or behavioral RED proof.680 pins/37 requirements/192 prior verification entries retained. Both completion flags false; actual contour/native/whole acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2475,7 +2475,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "f71ae3a9f10d7a8f9a24ab47a4d4b3525154a8e04a3e40f33dbcfb88e26e7eda"
+      "sha256": "1a07ba87e99963a30e19e83347fe0a9418b1a19d9a6682349eb0f1daec3be421"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
@@ -11049,6 +11049,28 @@
         "src/user-raycast-menu-svg-draw.h",
         "src/user-raycast-menu-svg-stroke-union.h",
         "tests/user-raycast-svg-outline-bounds-native.test.ts"
+      ],
+      "activeArcsAdmissionChanged": false,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGCurvedNativeSource": {
+      "sourceCheckpoint": "c3a86cfc590fcb351c5390067ae9b17f0c2ff533",
+      "issue": "tockteam-qwzg.8.14.13.6.20.5.4",
+      "report": ".beads/reports/2026-10-20-raycast-svg-curved-native-source.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-curved-native-source.json",
+      "proofSha256": "e3ddbe751650babf71daa3ae3735547f6973f1544283ecdef2ce3a78ef62d5d4",
+      "existingSuppliedDataRows": 436,
+      "newNativeBehaviorCases": 0,
+      "typecheckExit": 0,
+      "productionCompileExit": 0,
+      "forcedBodyCompileExit": 0,
+      "independentBodyCompileExit": 0,
+      "nativeModuleLoaded": false,
+      "nativeAPIsExecuted": false,
+      "helperHasNoProductionCaller": true,
+      "behavioralRedVerified": false,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-draw.h"
       ],
       "activeArcsAdmissionChanged": false,
       "fullAcceptance": false
