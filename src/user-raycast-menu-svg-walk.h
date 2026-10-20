@@ -37,9 +37,9 @@ inline bool shapeBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive
   if (primitive.kind == Kind::Rectangle) return check(v[0],v[1]) && check(v[0]+v[2],v[1]) && check(v[0],v[1]+v[3]) && check(v[0]+v[2],v[1]+v[3]);
   if (primitive.kind == Kind::Ellipse) return bounded(2*v[2]) && bounded(2*v[3]) && check(v[0]-v[2],v[1]-v[3]) && check(v[0]+v[2],v[1]-v[3]) && check(v[0]-v[2],v[1]+v[3]) && check(v[0]+v[2],v[1]+v[3]);
   if (primitive.kind == Kind::Line) {
-    // Quartz's degenerate capped/dashed subpaths need a separate fidelity
-    // check. Omit the whole optional SVG instead of silently losing a dot.
-    if (stroke && metrics.width && metrics.cap && v[0]==v[2] && v[1]==v[3]) return false;
+    // Undashed point lines carry an explicit cap outline. Dashed degenerate
+    // lines still need a separate fidelity check before using native stroking.
+    if (stroke && metrics.width && metrics.cap && v[0]==v[2] && v[1]==v[3] && !metrics.capDot) return false;
     return check(v[0],v[1]) && check(v[2],v[3]);
   }
   if (primitive.kind == Kind::Path) {
@@ -220,6 +220,12 @@ template<class Sink> struct Walker {
         auto space=UserRaycastMenuSVGStrokeSpace::resolve(matrix,rootOutput,metrics->nonScaling);
         if (!space) return false;
         metrics->space=*space;
+        const auto& v=primitive->values;
+        if (stroke && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && metrics->width && metrics->cap && metrics->dashes.empty()
+          && primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Line && v[0]==v[2] && v[1]==v[3]) {
+          metrics->capDot=UserRaycastMenuSVGStrokeSpace::capDot(*space,v[0],v[1],metrics->width);
+          if (!metrics->capDot) return false;
+        }
       }
       if (!fill||!stroke||!metrics || budget.nodes>8192-resources.work
         || !shapeBounds(*primitive,matrix,stroke->kind!=UserRaycastMenuSVGGradient::Kind::None,*metrics)
@@ -234,7 +240,9 @@ template<class Sink> struct Walker {
       if (!budget.shape(commands)) return false;
       // The fixed-width path is copied into host coordinates before dashing
       // or outlining. Reserve its input commands before entering the sink.
-      if (metrics->nonScaling && metrics->width && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && !budget.shape(commands)) return false;
+      if (metrics->capDot) {
+        if (!budget.shape(metrics->cap==1 ? 6 : 10)) return false;
+      } else if (metrics->nonScaling && metrics->width && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && !budget.shape(commands)) return false;
     }
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;

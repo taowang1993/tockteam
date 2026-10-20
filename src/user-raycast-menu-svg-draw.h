@@ -216,6 +216,19 @@ struct Sink {
       if (!fillPath(shape.value,fill,evenodd)) return false;
     }
     if (stroke.kind==Kind::None || !metrics.width) return true;
+    if (metrics.capDot) {
+      // Use the existing primitive/fill path for this explicit cap instead of
+      // relying on Quartz to stroke a path with no length. The walker already
+      // admitted its host-space bounds and reserved the extra outline work.
+      const auto& b=*metrics.capDot;
+      UserRaycastMenuSVGPrimitives::Primitive dot;
+      dot.kind=metrics.cap==1 ? UserRaycastMenuSVGPrimitives::Kind::Ellipse : UserRaycastMenuSVGPrimitives::Kind::Rectangle;
+      dot.values=metrics.cap==1 ? std::array<double,6>{b.x+b.width/2,b.y+b.height/2,b.width/2,b.height/2,0,0}
+        : std::array<double,6>{b.x,b.y,b.width,b.height,0,0};
+      Owned<CGMutablePathRef> outline(path(dot)); if (!outline.value) return false;
+      State state(context); CGContextConcatCTM(context,transform(metrics.space.output));
+      return fillPath(outline.value,stroke,false,metrics.nonScaling ? &metrics.space.path : nullptr);
+    }
     auto host=transform(metrics.space.path);
     Owned<CGPathRef> projected(metrics.nonScaling ? CGPathCreateCopyByTransformingPath(shape.value,&host) : nullptr);
     if (metrics.nonScaling && !projected.value) return false;

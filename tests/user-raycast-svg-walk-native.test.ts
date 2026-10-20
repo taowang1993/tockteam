@@ -184,9 +184,10 @@ struct Observer {
       @"fill": paintObject(fill), @"stroke": paintObject(stroke), @"strokeWidth": @(metrics.width),
       @"dashes": dashes, @"evenodd": @(evenodd)
     } mutableCopy];
-    if (metrics.nonScaling) {
-      [painted addEntriesFromDictionary:@{@"nonScaling":@YES,@"strokePath":matrixArray(metrics.space.path),
-        @"strokeOutput":matrixArray(metrics.space.output),@"dashPhase":@(metrics.phase)}];
+    if (metrics.capDot) painted[@"capDot"]=@[@(metrics.capDot->x),@(metrics.capDot->y),@(metrics.capDot->width),@(metrics.capDot->height)];
+    if (metrics.nonScaling || metrics.capDot) {
+      [painted addEntriesFromDictionary:@{@"nonScaling":@(metrics.nonScaling),@"strokePath":matrixArray(metrics.space.path),
+        @"strokeOutput":matrixArray(metrics.space.output),@"dashPhase":@(metrics.phase),@"cap":@(metrics.cap)}];
     }
     [paints addObject:painted];
     return !failPaint && !( [role hasSuffix:@"/mask"] ? failMaskPaint : [role hasSuffix:@"/target"] ? failTargetPaint : NO );
@@ -778,7 +779,7 @@ for (const [name, budget] of [
 for (const [name, content] of [
   ['visible text', '<text>pending</text>'],
   ['font metric query', '<rect width="1ex" height="2"/>'], ['special join', '<rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/>'],
-  ['degenerate capped line', '<line stroke="red" stroke-linecap="round"/>'], ['transformed endpoint overflow', '<rect width="2" height="2" transform="scale(1000000000)"/>'],
+  ['transformed endpoint overflow', '<rect width="2" height="2" transform="scale(1000000000)"/>'],
   ['degenerate capped path', '<path d="M2 2L2 2" stroke="red" stroke-linecap="round"/>'],
   ['empty capped closed subpath', '<path d="M2 2Z" stroke="red" stroke-linecap="square"/>'],
   ['stroke outline overflow', '<rect width="2" height="2" stroke="red" stroke-width="1000000000"/>'],
