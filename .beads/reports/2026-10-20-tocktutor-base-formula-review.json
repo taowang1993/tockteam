@@ -1,0 +1,315 @@
+{
+  "report": "2026-10-20 TockTutor Workbench Base formula source review",
+  "reviewer": "/root/webclip_review",
+  "sourceReadRevision": "312659e49ae865d875365471b901b46c92bbbbb3",
+  "finalBaseRevision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+  "scope": {
+    "package": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+    "requestedPatterns": [
+      "src/NotesBase*.ts",
+      "src/base.ts"
+    ],
+    "requestedFileCount": 19,
+    "discoveredTrackedFiles": 18,
+    "completeFiles": 18,
+    "totalLines": 5052,
+    "generatedFilesIncluded": 0,
+    "discrepancy": "The exact tracked-file search for both requested patterns finds 18 files totaling 5,052 lines; no nineteenth matching tracked source path was present. All 18 matches were reviewed."
+  },
+  "reviewMethod": {
+    "coverage": "Every assigned source file was read from line 1 through its final line in bounded chunks. The first full read was at sourceReadRevision; after the confirmed fix, NotesBaseFormulaTagsMatch.ts was reread in full. Current file hashes and line counts are recorded below. No source or test output was treated as a substitute for reading the assigned implementation files.",
+    "areas": [
+      "formula and filter correctness",
+      "untrusted values and object snapshots",
+      "vault path and link confinement",
+      "regex and other work limits",
+      "tag and metadata semantics",
+      "summary and rich-value behavior",
+      "architecture and test quality"
+    ],
+    "disposition": "One confirmed tag-matching defect was reproduced through the public Base query API, fixed with a one-line normalization change, and covered by a regression test. No generated files were changed."
+  },
+  "provenance": {
+    "formulaEvaluator": {
+      "classification": "First-party TockTeam implementation adapted from pinned Tockbot material; derived code remains within review scope and was not excluded as vendored.",
+      "repository": "https://github.com/taowang1993/tockbot",
+      "revision": "af214b2d1a5df8ca23bf99fad9f0408a07c2e4ba",
+      "evidencePath": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-evaluator-provenance.ts",
+      "adaptations": "NodeNext imports, narrowed unknown contracts, helper extraction, bounded regular-expression work, bounded snapshots and conversions, and explicit unsupported results for unsafe or unsupported values."
+    },
+    "formulaTests": {
+      "classification": "First-party tests include vectors derived from the pinned Tockbot formula tests. Existing vectors were used for focused verification, not as a substitute for reading these 18 implementation files.",
+      "evidencePath": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-upstream.test.tsx"
+    }
+  },
+  "summary": {
+    "confirmedFindingCount": 1,
+    "disposition": "One confirmed defect fixed in the working tree; parent build and independent verification remain pending.",
+    "unverifiedConcerns": []
+  },
+  "findings": [
+    {
+      "id": 1,
+      "severity": "medium",
+      "title": "Base formula tag checks reject the hash-prefixed tags supplied by Base hydration",
+      "impact": "The Base adapter stores frontmatter and inline tags with a leading #, but noteHasTag previously removed # only from the query. As a result, file.hasTag(\"project\") and file.hasTag(\"#project\") returned false for a loaded note tagged #project/active, which could produce incorrect formula values or exclude matching rows when used by a filter.",
+      "affectedPaths": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaTagsMatch.ts:2-5",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts:77-82",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts:170-208"
+      ],
+      "evidence": "Before the fix, a direct evaluateNotesBaseFormula call with fileTagsFor returning [\"#project\"] produced {supported:true,value:false}. The regression now exercises queryExecutableBaseView with actual frontmatter and inline tags, so the production fileTags adapter supplies hash-prefixed values.",
+      "fixStatus": "Fixed in the working tree. Matching now strips leading # characters, trims, and lowercases both candidate and query before exact/nested matching.",
+      "verification": "The new public query test failed before the source change and passed after it. The test checks nested tags, queries with and without a leading #, an inline tag, and rejection of a sibling prefix. Parent owns independent verification and generated-payload rebuild."
+    }
+  ],
+  "tests": [
+    {
+      "phase": "RED",
+      "command": "node --experimental-strip-types --test tests/base-executable-port.test.ts",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Failed as intended: 1 of 23 tests failed; the new test observed false for all positive hash-prefixed tag cases while the sibling-prefix negative case remained false."
+    },
+    {
+      "phase": "GREEN",
+      "command": "node --experimental-strip-types --test tests/base-executable-port.test.ts",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Passed: 23 tests; failed: 0; skipped: 0."
+    },
+    {
+      "command": "node_modules/.bin/vitest run tests/base-formula-upstream.test.tsx --environment jsdom",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Passed: 1 test file; 228 tests; failed: 0.",
+      "resourceReview": "Focused Vitest/jsdom only; no browser, application, server, native process, or persistent fixture was started."
+    },
+    {
+      "command": "pnpm test",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Not run: the package script begins with a build that writes generated dist output."
+    },
+    {
+      "command": "pnpm run typecheck",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "outcome": "Not run: the package script generates typert output."
+    }
+  ],
+  "gaps": [
+    "The assignment expected 19 tracked source files; the exact requested patterns produced 18. Parent should reconcile this with the initial coverage ledger if it names a nineteenth path outside those patterns.",
+    "No package build, typecheck wrapper, generated output, browser, native application, or full package test wrapper was run. Parent owns the build and generated-payload verification."
+  ],
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFilterTree.ts",
+      "purpose": "Parses and evaluates bounded nested Base filter trees.",
+      "sha256": "1511fea9affadfe205597dade22da2b657e12985f1b05c298f3ea460a0818c66",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 142,
+      "readRanges": [{ "start": 1, "end": 142 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+      "purpose": "Implements the public bounded Notes Base formula and summary evaluators.",
+      "sha256": "c7a1959c1fb30bdeedce6fc1b96630fc97b99e4a2c82b4a26b3e43b984a62fc6",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 2479,
+      "readRanges": [{ "start": 1, "end": 2479 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaArithmetic.ts",
+      "purpose": "Evaluates bounded numeric, comparison, boolean, date-offset, and duration arithmetic expressions.",
+      "sha256": "5cf9fe154317a7d7071b2d9d98e7e88ffdcf784176be76c42714e85bb358942b",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 407,
+      "readRanges": [{ "start": 1, "end": 407 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaDate.ts",
+      "purpose": "Formats dates for the Notes Base formula evaluator.",
+      "sha256": "f6877134c9023143d9bab8ac66fec83550735166ce7ea9785ae6c9df474e6daf",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 186,
+      "readRanges": [{ "start": 1, "end": 186 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaHtml.ts",
+      "purpose": "Parses a bounded safe HTML subset into inert rich-value nodes and text/markup projections.",
+      "sha256": "c5619d36c523fcbd569473877d9c1ff75397d3daa62a3574558735a8dcba1bb1",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 154,
+      "readRanges": [{ "start": 1, "end": 154 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaIcon.ts",
+      "purpose": "Validates formula icon names and creates inert icon values and SVG markup.",
+      "sha256": "15b12d6122e8988a3f46523e0116e7d2051080721150bbb9b7fdba1bb49b6b6e",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 428,
+      "readRanges": [{ "start": 1, "end": 428 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaImage.ts",
+      "purpose": "Normalizes bounded image URLs and creates inert image values and text projections.",
+      "sha256": "6f6931fe3a57fef5240fcc0c1c4007b20427b132ac8f1a2f4b21adb6bf9eb7e9",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 85,
+      "readRanges": [{ "start": 1, "end": 85 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaLink.ts",
+      "purpose": "Creates inert note-link values with validated path and display metadata.",
+      "sha256": "b5557883ce0628e1aed43fd622ab5a633a1a01fa8e53839993d2a026c2208d57",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 68,
+      "readRanges": [{ "start": 1, "end": 68 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaMedia.ts",
+      "purpose": "Restricts local Base image values to an allowlisted set of image extensions.",
+      "sha256": "dee1e5cb32a733111ea1d85a56acd26d5f1ad3908870d388083ea3a64d654bf3",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 12,
+      "readRanges": [{ "start": 1, "end": 12 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaObject.ts",
+      "purpose": "Takes bounded, guarded snapshots of plain-object properties for formula evaluation.",
+      "sha256": "66f1187f185bf5e85e3076ceeab1893db15373e6570f9715d9cca49fb34cc531",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 74,
+      "readRanges": [{ "start": 1, "end": 74 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaPath.ts",
+      "purpose": "Normalizes vault-relative paths and evaluates bounded file/link relationship helpers.",
+      "sha256": "1fd092dde6ad710c4a6a801ec235fdaefa27cda87d7fdd54d364eb18b4bac997",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 257,
+      "readRanges": [{ "start": 1, "end": 257 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaRegex.ts",
+      "purpose": "Parses and evaluates size- and work-bounded regular-expression formula helpers.",
+      "sha256": "ecb88bd7d502a7c6595d3801fd5e7fd326e01eb86399f167ce069ec23a907b73",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 349,
+      "readRanges": [{ "start": 1, "end": 349 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaSyntax.ts",
+      "purpose": "Provides quote-escape detection shared by formula parsing helpers.",
+      "sha256": "f7b6bf356acd850fff2c15f024c1826a6afc056a449e93bba5a7368a89919f8c",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 7,
+      "readRanges": [{ "start": 1, "end": 7 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaTags.ts",
+      "purpose": "Snapshots bounded tag arrays and evaluates loaded-file tag calls.",
+      "sha256": "1446ae1210280067ceac8d2231ee62e71366fc13cf3c38061eef798ad2322cd8",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 93,
+      "readRanges": [{ "start": 1, "end": 93 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaTagsMatch.ts",
+      "purpose": "Performs exact and nested case-insensitive tag matching after normalizing the query and candidates.",
+      "sha256": "db04f33789e2d77ded6867a3a84579e45ef25a0f9286b7945849f1d79be867c9",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829 plus working-tree fix",
+      "lineCount": 7,
+      "readRanges": [{ "start": 1, "end": 7 }],
+      "unreadRanges": [],
+      "status": "full",
+      "workingTreeModified": true,
+      "findings": [1]
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaValue.ts",
+      "purpose": "Recognizes rich formula value types and converts them into safe human-readable text.",
+      "sha256": "908b4e1378bd739daba54b5cd1e17c0c4271dac9127938aef208265fec0b0d76",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 38,
+      "readRanges": [{ "start": 1, "end": 38 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseSummaryUnique.ts",
+      "purpose": "Counts unique summary values using bounded recursive identity generation.",
+      "sha256": "7c57e14851c32ab4cc4968e00ce89848930805602d7b67374dc8af4fc4dcc0bc",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 88,
+      "readRanges": [{ "start": 1, "end": 88 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base.ts",
+      "purpose": "Projects bounded Base document content into inert view definitions and warnings.",
+      "sha256": "8a4b32de4a930268f103a3ffd0dff759b28c57269d009503869c83a4195b8bd5",
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829",
+      "lineCount": 178,
+      "readRanges": [{ "start": 1, "end": 178 }],
+      "unreadRanges": [],
+      "status": "full",
+      "findings": []
+    }
+  ],
+  "supportingChanges": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+      "purpose": "Public Base query regression using actual frontmatter/inline tag hydration.",
+      "sha256": "6eb1d917ac8e1dcd8d49e8ce083b832dc392848c14b97af79ffd965379ff908d",
+      "lineCount": 456,
+      "revision": "2f04cbf76bd6942d740e635d6e1a1b0338646829 plus working-tree regression",
+      "readRanges": [{ "start": 1, "end": 456 }],
+      "unreadRanges": [],
+      "status": "full",
+      "workingTreeModified": true,
+      "addedBehaviorTestRange": { "start": 170, "end": 207 }
+    }
+  ]
+}

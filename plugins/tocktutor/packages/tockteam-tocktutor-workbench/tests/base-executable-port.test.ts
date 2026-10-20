@@ -167,6 +167,45 @@ test('hydrates .markdown files and exposes their basename to Base formulas', () 
   assert.equal(query.rows[0]?.values['note.status'], 'ready')
 })
 
+test('matches Base formula tags produced by the real file-tags adapter', () => {
+  const parsed = parseExecutableBase(`formulas:
+  hasProject: 'file("Plan.md").hasTag("project")'
+  hasProjectWithHash: 'file("Plan.md").hasTag("#project")'
+  hasNestedProject: 'file("Plan.md").hasTag("project/active")'
+  hasNestedProjectWithHash: 'file("Plan.md").hasTag("#project/active")'
+  hasInline: 'file("Plan.md").hasTag("inline/example")'
+  rejectsSiblingPrefix: 'file("Plan.md").hasTag("pro")'
+views:
+  - type: table
+    name: Tags
+    order:
+      - formula.hasProject
+      - formula.hasProjectWithHash
+      - formula.hasNestedProject
+      - formula.hasNestedProjectWithHash
+      - formula.hasInline
+      - formula.rejectsSiblingPrefix
+`)
+  assert.equal(parsed.status, 'ready')
+  if (parsed.status !== 'ready') return
+
+  const query = queryExecutableBaseView(parsed, parsed.views[0]!, [{
+    path: 'Plan.md',
+    revision: revision('e'),
+    source: `---\ntags: [project/active]\n---\n#inline/example\n`,
+  }])
+
+  assert.deepEqual(query.unsupported, [])
+  assert.deepEqual(query.rows[0]?.values, {
+    'formula.hasProject': true,
+    'formula.hasProjectWithHash': true,
+    'formula.hasNestedProject': true,
+    'formula.hasNestedProjectWithHash': true,
+    'formula.hasInline': true,
+    'formula.rejectsSiblingPrefix': false,
+  })
+})
+
 test('shows vault notes with ordinary punctuation in a Base without admitting unsafe paths', () => {
   const parsed = parseExecutableBase('views:\n  - type: table\n    name: Table\n')
   assert.equal(parsed.status, 'ready')

@@ -1,0 +1,59 @@
+{
+  "createdAt": "2026-10-20T00:48:06.732Z",
+  "finding": "BSE-01",
+  "source": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaTagsMatch.ts",
+  "sourceBefore": "9481d3c17574d3ec1e18dc69830f1db233963c7603eace4af0baa8801ecf6561",
+  "sourceAfter": "db04f33789e2d77ded6867a3a84579e45ef25a0f9286b7945849f1d79be867c9",
+  "before": [
+    {
+      "query": "project",
+      "value": false
+    },
+    {
+      "query": "#project",
+      "value": false
+    },
+    {
+      "query": "project/active",
+      "value": false
+    },
+    {
+      "query": "#project/active",
+      "value": false
+    },
+    {
+      "query": "pro",
+      "value": false
+    }
+  ],
+  "after": [
+    {
+      "query": "project",
+      "value": true
+    },
+    {
+      "query": "#project",
+      "value": true
+    },
+    {
+      "query": "project/active",
+      "value": true
+    },
+    {
+      "query": "#project/active",
+      "value": true
+    },
+    {
+      "query": "pro",
+      "value": false
+    }
+  ],
+  "publicQueryVerification": {
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --experimental-strip-types --test tests/base-executable-port.test.ts",
+    "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+    "passed": 23,
+    "failed": 0,
+    "log": "/tmp/tocktutor-base-tags-parent-20261020.log"
+  },
+  "remaining": "Generated and browser Base-view verification pending fresh rebuild."
+}
