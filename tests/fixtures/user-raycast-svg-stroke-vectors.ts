@@ -106,15 +106,115 @@ nonscaling('an explicit vector-effect inherit activates the group value',
     dataClose(actual.paints[0]!.matrix, [2, 0, 0, -2, 0, 32]); assert.equal(actual.paints[0]!.strokeWidth, 2)
     nonScaling(actual, true)
   })
-nonscaling('unimplemented use-level vector effect omits the optional artwork',
-  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2"/></defs><use href="#l" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', () => {}, { walked: false, paintCount: 0 })
+nonscaling('use-level vector effect preserves ordinary descendant stroke by default',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2"/></defs><use href="#l" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); nonScaling(actual,false)
+  })
 nonscaling('explicit vector effect on a definition survives use transform',
   '<svg><defs><g id="g"><line x2="10" stroke="red" stroke-width="2" vector-effect="non-scaling-stroke"/></g></defs><use href="#g" transform="scale(3)"/></svg>', actual => {
     dataClose(actual.paints[0]!.matrix, [3, 0, 0, -3, 0, 32]); assert.equal(actual.paints[0]!.strokeWidth, 2)
     nonScaling(actual, true)
   })
-nonscaling('use-level vector effect stays unsupported even with an inheriting child',
-  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></defs><use href="#l" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', () => {}, { walked: false, paintCount: 0 })
+nonscaling('use-level vector effect reaches an explicitly inheriting shape',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></defs><use href="#l" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); dataClose(actual.paints[0]!.strokePath,[2,0,0,2,0,0])
+    dataClose(actual.paints[0]!.strokeOutput,[1,0,0,-1,0,32]); nonScaling(actual,true)
+  })
+nonscaling('use unset resolves to none before a referenced child inherits',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></defs><use href="#l" transform="scale(2)" vector-effect="unset"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); nonScaling(actual,false)
+  })
+nonscaling('use initial resolves to none before a referenced child inherits',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></defs><use href="#l" transform="scale(2)" vector-effect="initial"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); nonScaling(actual,false)
+  })
+nonscaling('use revert resolves to the initial none value before child inherit',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></defs><use href="#l" transform="scale(2)" vector-effect="revert"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); nonScaling(actual,false)
+  })
+nonscaling('use none is inherited only by a child that explicitly requests inherit',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></defs><use href="#l" transform="scale(2)" vector-effect="none"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); nonScaling(actual,false)
+  })
+nonscaling('use inherit at the root resolves from the root initial value',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></defs><use href="#l" transform="scale(2)" vector-effect="inherit"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); nonScaling(actual,false)
+  })
+
+nonscaling('referenced group resets use effect before its inheriting child',
+  '<svg><defs><g id="g" vector-effect="unset"><line x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></g></defs><use href="#g" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); nonScaling(actual,false)
+  })
+nonscaling('explicit inherit on a referenced group carries use effect through an inherit chain',
+  '<svg><defs><g id="g" vector-effect="inherit"><line x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></g></defs><use href="#g" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    const paint=actual.paints[0]!
+    dataClose(paint.matrix,[2,0,0,-2,0,32]); dataClose(paint.strokePath,[2,0,0,2,0,0])
+    dataClose(paint.strokeOutput,[1,0,0,-1,0,32]); nonScaling(actual,true)
+  })
+nonscaling('an inheriting child does not inherit through a group with initial effect',
+  '<svg><defs><g id="g" vector-effect="initial"><line x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></g></defs><use href="#g" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); nonScaling(actual,false)
+  })
+
+nonscaling('nested use with explicit inherit carries the outer use effect to its line',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/><use id="inner" href="#l" vector-effect="inherit"/></defs><use href="#inner" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    const paint=actual.paints[0]!
+    dataClose(paint.matrix,[2,0,0,-2,0,32]); dataClose(paint.strokePath,[2,0,0,2,0,0])
+    dataClose(paint.strokeOutput,[1,0,0,-1,0,32]); nonScaling(actual,true)
+  })
+nonscaling('nested use none resets the outer effect before its inheriting line',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/><use id="inner" href="#l" vector-effect="none"/></defs><use href="#inner" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    dataClose(actual.paints[0]!.matrix,[2,0,0,-2,0,32]); nonScaling(actual,false)
+  })
+
+nonscaling('sibling uses keep independent computed effects without changing the definition',
+  '<svg><defs><line id="l" x2="10" stroke="red" stroke-width="2" vector-effect="inherit"/></defs><use href="#l" transform="scale(2)" vector-effect="non-scaling-stroke"/><use href="#l" transform="scale(3)"/></svg>', actual => {
+    assert.equal(actual.paints.length,2)
+    dataClose(actual.paints.map(paint=>paint.matrix),[[2,0,0,-2,0,32],[3,0,0,-3,0,32]])
+    nonScaling(actual,true,0); nonScaling(actual,false,1)
+    dataClose(actual.paints[0]!.strokePath,[2,0,0,2,0,0]); dataClose(actual.paints[0]!.strokeOutput,[1,0,0,-1,0,32])
+  }, { paintCount: 2 })
+nonscaling('symbol viewport mapping and inherited use effect stay in separate spaces',
+  '<svg><symbol id="s" viewBox="0 0 4 4" preserveAspectRatio="none" vector-effect="inherit"><line x2="1" stroke="red" vector-effect="inherit"/></symbol><use href="#s" x="2" y="3" width="16" height="8" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    const paint=actual.paints[0]!
+    dataClose(paint.strokePath,[4,0,0,2,2,3]); dataClose(paint.strokeOutput,[1,0,0,-1,0,32])
+    nonScaling(actual,true)
+  })
+nonscaling('use effect does not mutate a referenced user-space gradient definition',
+  '<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="7" y2="8"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient><line id="l" x2="10" stroke="url(#g)" stroke-width="2" vector-effect="inherit"/></defs><use href="#l" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    dataClose(Reflect.get(actual.paints[0]!.stroke,'geometry'),[3,4,7,8,0]); nonScaling(actual,true)
+  })
+
+// The existing fixed-width line budget charges four units. USE should preserve
+// that exact boundary for an explicit child inherit, including the one-short
+// rejection before any paint is observed.
+const useInheritedLine='<svg><defs><line id="l" x2="1" stroke="red" vector-effect="inherit"/></defs><use href="#l" vector-effect="non-scaling-stroke"/></svg>'
+for (const [commands,walked,final] of [[32764,true,32768],[32765,false,32767]] as const) {
+  nonscaling(`use inherited stroke path copy ${walked ? 'fits exactly' : 'rejects one remaining unit'}`,
+    useInheritedLine, actual => {
+      assert.equal(actual.budget?.commands,final)
+      if(walked) nonScaling(actual,true)
+    }, {budget:{commands},walked,paintCount:walked?1:0})
+}
+
+// A USE value does not activate host-space dash expansion for its ordinary
+// child. The same definition explicitly inheriting that value does, and its
+// over-limit expansion is refused before paint.
+nonscaling('use-level effect leaves an ordinary dashed definition outside the host expansion budget',
+  '<svg><defs><line id="d" x2="10" transform="scale(1000)" stroke="red" stroke-dasharray="1 1"/></defs><use href="#d" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    assert.equal(actual.paints[0]!.strokeWidth,1)
+    dataClose(actual.paints[0]!.dashes,[1,1]); nonScaling(actual,false)
+  })
+nonscaling('explicit child inherit applies the existing bound to use-level dashed expansion',
+  '<svg><defs><line id="d" x2="10" transform="scale(1000)" stroke="red" stroke-dasharray="1 1" vector-effect="inherit"/></defs><use href="#d" vector-effect="non-scaling-stroke"/></svg>', actual => {
+    assert.equal(actual.paints.length,0)
+  }, {walked:false,paintCount:0})
+
+for(const reset of ['none','initial','unset'] as const) nonscaling(`explicit referenced ${reset} overrides a use stroke hint`,
+  `<svg><defs><line id="l" x2="10" stroke="red" vector-effect="${reset}"/></defs><use href="#l" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>`,actual=>nonScaling(actual,false))
+nonscaling('a symbol resets the use stroke hint without explicit inheritance',
+  '<svg><symbol id="s" viewBox="0 0 4 4"><line x2="1" stroke="red" vector-effect="inherit"/></symbol><use href="#s" width="16" height="16" vector-effect="non-scaling-stroke"/></svg>',actual=>nonScaling(actual,false))
+
 nonscaling('transformed shape keeps a user-space gradient paint definition',
   '<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="7" y2="8"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><line x2="10" transform="skewX(45)" fill="none" stroke="url(#g)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>', actual => {
     dataClose(actual.paints[0]!.matrix, [1, 0, 1, -1, 0, 32])

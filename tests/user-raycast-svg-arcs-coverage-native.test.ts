@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
+import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
 // @ts-expect-error First-party cleanup owns the exact detached child and its process group.
@@ -14,6 +15,20 @@ import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
 
 // Independent straight-corner reference uses three rectangles. SVG arcs at
 // zero curvature retains the clipped-miter corner, here below its limit.
+const reuseCases = [
+  { name: 'reused stroke explicitly inherits fixed width', attribute: 'inherit', fixed: true },
+  { name: 'reused stroke keeps ordinary width by default', attribute: '', fixed: false },
+  { name: 'reused stroke can override fixed width with none', attribute: 'none', fixed: false },
+].map(({ name, attribute, fixed }) => {
+  const shape = (effect: string) => `<line x1="4" y1="8" x2="12" y2="8" stroke="red" stroke-width="2"${effect ? ` vector-effect="${effect}"` : ''}/>`
+  const definition=shape(attribute).replace('<line ', '<line id="shape" ')
+  const svg=`<svg><defs>${definition}</defs><use href="#shape" transform="scale(2)" vector-effect="non-scaling-stroke"/></svg>`
+  const direct = `<svg><g transform="scale(2)">${shape(fixed ? 'non-scaling-stroke' : 'none')}</g></svg>`
+  const model = (xml: string) => userRaycastSVGModel('data:image/svg+xml;base64,' + Buffer.from(xml).toString('base64'))
+  const parsed = model(svg), reference = model(direct); assert.ok(parsed && reference)
+  return { name, model: parsed, reference }
+})
+
 const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #import <AppKit/AppKit.h>
 #import <CoreGraphics/CoreGraphics.h>
@@ -429,6 +444,22 @@ int main(int argc,char **argv) {
     auto squarePixels=actual(corner,square,solid(0.2,0.6,0.2,1),{1,0,0,1,0,0});
     rows.push_back(row(@"square-cap arc stroke retains its endpoints",squarePixels,sample(squarePixels,{{3,8},{16,23},{1,8},{16,25}})));
 
+    NSData *fixedModels=[[NSData alloc] initWithBase64EncodedString:@"${Buffer.from(JSON.stringify(reuseCases)).toString('base64')}" options:0];
+    NSArray *models=[NSJSONSerialization JSONObjectWithData:fixedModels options:0 error:nil];
+    auto fromModel=[&](NSDictionary *data) -> NSData * {
+      auto model=UserRaycastMenuSVG::read([NSJSONSerialization dataWithJSONObject:data options:0 error:nil]);
+      if(!model) return nil; auto f=surface(32); if(!f.context.value) return nil;
+      Sink sink{f.context.value,f.color.value};
+      // No ex, text or image nodes: the default empty font provider is enough.
+      if(!UserRaycastMenuSVGWalk::walk(*model,sink)) return nil;
+      return snapshot(f.context.value,32);
+    };
+    for(NSDictionary *item:models) {
+      NSData *pixels=fromModel(item[@"model"]),*reference=fromModel(item[@"reference"]);
+      NSMutableDictionary *result=[row(item[@"name"],pixels,sample(pixels,{{12,14},{12,16},{12,19}})) mutableCopy];
+      result[@"referencePixels"]=reference ? [reference base64EncodedStringWithOptions:0] : @""; rows.push_back(result);
+    }
+
     for(NSDictionary *item:rows) { NSData *json=[NSJSONSerialization dataWithJSONObject:item options:0 error:nil]; if(!json) return 65;
       std::cout.write((const char *)json.bytes,json.length); std::cout << '\n'; }
   }
@@ -500,7 +531,7 @@ const assertOneShotCapDot = (row: {
 
 
 type Controls={ boundaries:Parameters<typeof assertArcsCoverageBoundaries>[0]; split:Parameters<typeof assertSupplementUnion>[0]; failures:Parameters<typeof assertSupplementFailures>[0]; finish:Parameters<typeof assertOneShotCapDot>[0] }
-type NativeRow = Readonly<{ name: string; ok: boolean; pixels: string; samples: number[][]; referenceMatched: boolean; gradientReference?: string; boundaries?: Controls["boundaries"]; split?: Controls["split"]; failures?: Controls["failures"]; finish?: Controls["finish"] }>
+type NativeRow = Readonly<{ name: string; ok: boolean; pixels: string; samples: number[][]; referenceMatched: boolean; gradientReference?: string; referencePixels?: string; boundaries?: Controls["boundaries"]; split?: Controls["split"]; failures?: Controls["failures"]; finish?: Controls["finish"] }>
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
 async function runOwned(child: ChildProcess, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {
   let timer: NodeJS.Timeout | undefined, bytes = 0
@@ -536,13 +567,20 @@ test('fixed first-party SVG arcs Sink pixel coverage', { skip: process.platform!
     const result=await runOwned(reader,20_000,256*1024,pid=>pids.push(pid)); assert.equal(result.code,0,result.stderr); assert.equal(result.stderr,'')
     const rows=result.stdout.trimEnd().split('\n').map(line=>JSON.parse(line) as NativeRow)
     t.diagnostic('fixed Sink pixels: '+JSON.stringify(rows))
-    assert.equal(rows.length,13)
+    assert.equal(rows.length,16)
     const controls=rows[0]!; assert.ok(controls.boundaries && controls.split && controls.failures && controls.finish)
     assertArcsCoverageBoundaries(controls.boundaries); assertSupplementUnion(controls.split)
     assertSupplementFailures(controls.failures); assertOneShotCapDot(controls.finish)
     for(const row of rows) { assert.equal(row.ok,true,row.name); assert.equal(Buffer.from(row.pixels,'base64').length,4096,row.name); assert.equal(row.samples.length>0,true,row.name) }
+    const reused=rows.filter(row=>row.name.startsWith('reused stroke'))
+    assert.equal(reused.length,3)
+    for(const row of reused) assert.deepEqual(Buffer.from(row.pixels,'base64'),Buffer.from(row.referencePixels ?? '', 'base64'),row.name+': reuse matches directly styled shape pixels')
     const byName=new Map(rows.map(row=>[row.name,row])); assert.equal(byName.get('orthogonal corner equals independent rectangle-union reference')?.referenceMatched,true)
     const pixel=(row:NativeRow,x:number,y:number): number[] => { const bytes=Buffer.from(row.pixels,'base64'); const i=((31-y)*32+x)*4; return [...bytes.subarray(i,i+4)] }
+    const fixedReuse=byName.get('reused stroke explicitly inherits fixed width')!
+    assert.equal(pixel(fixedReuse,12,16)[3],255); assert.equal(pixel(fixedReuse,12,14)[3],0)
+    assert.equal(pixel(byName.get('reused stroke keeps ordinary width by default')!,12,14)[3],255)
+    assert.equal(pixel(byName.get('reused stroke can override fixed width with none')!,12,14)[3],255)
     const translucent=byName.get('translucent joined overlap is painted once')!
     assert.equal(pixel(translucent,16,8)[3],128,'one filled union applies source alpha once at the shared corner')
     const clipped=byName.get('joined opacity and clip are applied around the single outline')!

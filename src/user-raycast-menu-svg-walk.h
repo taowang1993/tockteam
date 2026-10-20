@@ -206,9 +206,8 @@ template<class Sink> struct Walker {
     bool viewportNode=layout->viewportNode, instance=layout->instance;
     NSInteger target=layout->target; InstanceSize instanceSize=layout->instanceSize;
     if (layout->empty) return true;
-    // The non-inherited value on use itself has no implemented group effect.
-    // Do not silently ignore it or copy it into the referenced descendants.
-    if (instance && ![style[@"vector-effect"] isEqual:@"none"]) return false;
+    // Resolve vector-effect normally in each instance node. It is not
+    // inherited unless the referenced shape (and intermediate nodes) asks.
     bool container=instance || viewportNode || [kind isEqual:@"g"];
     bool image=[kind isEqual:@"image"];
     std::optional<UserRaycastMenuSVGImage::Placement> picture;
