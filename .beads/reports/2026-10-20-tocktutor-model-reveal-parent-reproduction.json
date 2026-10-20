@@ -1,0 +1,51 @@
+{
+  "createdAt": "2026-10-20T02:09:20.718Z",
+  "reviewer": "/root",
+  "command": ".stage/node-runtime/bin/node .beads/reports/2026-10-20-tocktutor-model-reveal-reproduce.mjs",
+  "node": {
+    "version": "v24.20.0",
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+  },
+  "sourceRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+  "originalRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+  "originalSourceSha256": "4dacf018552c65bf635dffc9a96d9e813aafc7d6d6f4f16743ce48b5ac1637b6",
+  "currentSourceSha256": "b5e8f316a4764c678d1636837b75a0ef88d40357aca24e2c1d044b57a0649af5",
+  "testSha256": "d6338e739e91f1487589e8bae5cd9bf729621419d9031f38b99af3e10e10157a",
+  "cases": [
+    {
+      "name": "original",
+      "rootPid": 2949,
+      "pgid": 2949,
+      "result": {
+        "code": 1,
+        "signal": null
+      },
+      "cleanup": {
+        "verified": true,
+        "remaining": ""
+      },
+      "output": "Warning: Each child in a list should have a unique \"key\" prop.\n\nCheck the render method of `ProviderEditor`. See https://reactjs.org/link/warning-keys for more information.\n    at path\n    at ProviderEditor (evalmachine.<anonymous>:1453:12)\n✔ fresh Models settings foreground OpenRouter and request its key without losing DeepSeek (14.590375ms)\n✔ Desktop owns its onboarding flow while Web keeps the native welcome and key prompts (4.703792ms)\n✔ OpenRouter shows its built-in default in Models without creating a custom catalog entry (4.674208ms)\n✔ a changed pinned client or an alias outside the staged runtime fails without touching either (4.259417ms)\n✔ saved key stays masked until explicitly revealed in Desktop; Web keeps the old behavior (4.61675ms)\n✖ a pending reveal cannot expose a saved key after the same provider editor changes key reference (275.497708ms)\n✔ breaks a staged hardlink without modifying its original source (5.034666ms)\n✔ validates every staged copy before modifying any (5.258542ms)\n✔ full, quick, and Nix staging install the OpenRouter Models setting (0.155209ms)\nℹ tests 9\nℹ suites 0\nℹ pass 8\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 374.982541\n\n✖ failing tests:\n\ntest at tests/models-settings-default.test.ts:159:1\n✖ a pending reveal cannot expose a saved key after the same provider editor changes key reference (275.497708ms)\n  AssertionError [ERR_ASSERTION]: the new reference is not blocked by the old reveal\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-model-reveal-parent.noindex-0WNWdi/original/tests/models-settings-default.test.ts:299:12)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "current",
+      "rootPid": 2962,
+      "pgid": 2962,
+      "result": {
+        "code": 0,
+        "signal": null
+      },
+      "cleanup": {
+        "verified": true,
+        "remaining": ""
+      },
+      "output": "Warning: Each child in a list should have a unique \"key\" prop.\n\nCheck the render method of `ProviderEditor`. See https://reactjs.org/link/warning-keys for more information.\n    at path\n    at ProviderEditor (evalmachine.<anonymous>:1453:12)\n✔ fresh Models settings foreground OpenRouter and request its key without losing DeepSeek (16.255708ms)\n✔ Desktop owns its onboarding flow while Web keeps the native welcome and key prompts (4.83825ms)\n✔ OpenRouter shows its built-in default in Models without creating a custom catalog entry (4.4005ms)\n✔ a changed pinned client or an alias outside the staged runtime fails without touching either (3.803625ms)\n✔ saved key stays masked until explicitly revealed in Desktop; Web keeps the old behavior (4.210791ms)\n✔ a pending reveal cannot expose a saved key after the same provider editor changes key reference (249.999542ms)\n✔ breaks a staged hardlink without modifying its original source (8.564375ms)\n✔ validates every staged copy before modifying any (5.431083ms)\n✔ full, quick, and Nix staging install the OpenRouter Models setting (0.170042ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 353.209792\n"
+    }
+  ],
+  "limitations": [
+    "Identical current regression tests run against original/current adapters in disposable copied trees. Dependencies are read through existing links; no package installation or staging occurs.",
+    "Actual adapted pinned ProviderEditor uses React/JSDOM with fake key descriptions/reveals. No native credentials, browser, Electron, real Profile or product build."
+  ],
+  "inputHashesUnchanged": true,
+  "passed": true,
+  "temporaryRemoved": true
+}

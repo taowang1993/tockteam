@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { createRequire } from 'node:module'
 import { linkSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -44,6 +45,19 @@ test('fresh Models settings foreground OpenRouter and request its key without lo
     assert.equal(readFileSync(join(installed, 'lib', 'client.js'), 'utf8'), original)
     prioritizeOpenRouterModelsSettings(root)
     assert.equal(readFileSync(client, 'utf8'), adapted)
+
+    const previousStage = adapted
+      .replace('\n\t\t\tconst revealGeneration = (0, react.useRef)(0);', '')
+      .replace('\n\t\t\t\tsetRevealBusy(false);\n\t\t\t\tsetSavedKey(void 0);', '\n\t\t\t\tsetSavedKey(void 0);')
+      .replace('\n\t\t\t\t\trevealGeneration.current += 1;', '')
+      .replace('\n\t\t\t\t\t\t\t\t\tconst generation = ++revealGeneration.current;\n', '\n')
+      .replace('\n\t\t\t\t\t\t\t\t\t\tif (generation !== revealGeneration.current) return;\n', '\n')
+      .replace('\n\t\t\t\t\t\t\t\t\t\tif (generation === revealGeneration.current) setFailure(t("savedKeyUnavailable"));', '\n\t\t\t\t\t\t\t\t\t\tsetFailure(t("savedKeyUnavailable"));')
+      .replace('} finally { if (generation === revealGeneration.current) setRevealBusy(false); }', '} finally { setRevealBusy(false); }')
+    assert.equal(createHash('sha256').update(previousStage).digest('hex'), '9515495eedc63274b6d53cb27360e1a3a77b871e4c6f29599c24d5d897932648', 'the compatibility fixture is the prior staged adaptation')
+    writeFileSync(client, previousStage)
+    prioritizeOpenRouterModelsSettings(root)
+    assert.equal(readFileSync(client, 'utf8'), adapted, 'the current adapter normalizes the previous staged copy before applying the fix')
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
@@ -140,6 +154,199 @@ test('saved key stays masked until explicitly revealed in Desktop; Web keeps the
     assert.doesNotMatch(adapted, /remote\.credentials\.resolve/u)
     assert.equal(readFileSync(join(installed, 'lib', 'client.js'), 'utf8'), original)
   } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('a pending reveal cannot expose a saved key after the same provider editor changes key reference', async () => {
+  const { root, client } = fixture()
+  const globalProperties = new Map<string, PropertyDescriptor | undefined>()
+  let dom: any
+  let reactRoot: { render(element: unknown): void; unmount(): void } | undefined
+  try {
+    const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom') as { JSDOM: new (html: string, options: object) => any }
+    dom = new JSDOM('<!doctype html><html><head></head><body><div id="root"></div></body></html>', { pretendToBeVisual: true, url: 'http://localhost/' })
+    for (const name of ['window', 'document', 'navigator', 'IS_REACT_ACT_ENVIRONMENT']) globalProperties.set(name, Object.getOwnPropertyDescriptor(globalThis, name))
+    prioritizeOpenRouterModelsSettings(root)
+    const adapted = readFileSync(client, 'utf8')
+    const exportAnchor = '\n\t\texports.apply = apply;'
+    assert.equal(adapted.split(exportAnchor).length - 1, 1, 'the pinned client exposes one stable test instrumentation point')
+    const instrumented = adapted.replace(exportAnchor, '\n\t\texports.__testProviderEditor = ProviderEditor;' + exportAnchor)
+
+    Object.defineProperty(globalThis, 'window', { configurable: true, writable: true, value: dom.window })
+    Object.defineProperty(globalThis, 'document', { configurable: true, writable: true, value: dom.window.document })
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, writable: true, value: dom.window.navigator })
+    Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, writable: true, value: true })
+
+    const packageRequire = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
+    const React = packageRequire('react') as { createElement(type: unknown, props: unknown): unknown; act(callback: () => Promise<void>): Promise<void> }
+    const ReactDOM = packageRequire('react-dom/client') as { createRoot(container: Element): { render(element: unknown): void; unmount(): void } }
+    let componentUnmounted = false
+    let postUnmountStateUpdates = 0
+    const ReactForClient = new Proxy(React as any, {
+      get(target, property, receiver) {
+        if (property === 'useState') return (initial: unknown) => {
+          const [value, setValue] = target.useState(initial)
+          return [value, (next: unknown) => {
+            if (componentUnmounted) postUnmountStateUpdates += 1
+            setValue(next)
+          }]
+        }
+        return Reflect.get(target, property, receiver)
+      }
+    })
+    let clientExports: Record<string, unknown> | undefined
+    dom.window.__ModuleLoader__ = {
+      load({ factory }: { factory(require: (specifier: string) => unknown): Record<string, unknown> }) {
+        clientExports = factory(specifier => {
+          if (specifier === 'react') return ReactForClient
+          if (specifier === 'react/jsx-runtime') return packageRequire(specifier)
+          if (specifier === '@deepseek-ai/dsh-client-ui-primitives' || specifier === '@deepseek-ai/dsh-client-store') return {}
+          throw new Error(`unexpected pinned client dependency: ${specifier}`)
+        })
+      }
+    }
+    new Script(instrumented).runInNewContext({ window: dom.window, document: dom.window.document, structuredClone, console })
+    const ProviderEditor = clientExports?.__testProviderEditor
+    assert.equal(typeof ProviderEditor, 'function', 'test renders ProviderEditor from the actual adapted pinned client')
+
+    const deferred = <T,>() => {
+      let resolve!: (value: T) => void
+      let reject!: (reason?: unknown) => void
+      const promise = new Promise<T>((done, fail) => { resolve = done; reject = fail })
+      return { promise, resolve, reject }
+    }
+    const descriptions: Array<{ keyRef: string; resolve(value: { configured: boolean; writable: boolean }): void; reject(reason?: unknown): void; promise: Promise<{ configured: boolean; writable: boolean }> }> = []
+    const reveals: Array<{ keyRef: string; resolve(value: string | null): void; reject(reason?: unknown): void; promise: Promise<string | null> }> = []
+    dom.window.dshDesktop = {
+      revealSavedModelKey(keyRef: string) {
+        const request = deferred<string | null>()
+        reveals.push({ keyRef, ...request })
+        return request.promise
+      }
+    }
+    const operations = {
+      describeCredential(keyRef: string) {
+        const request = deferred<{ configured: boolean; writable: boolean }>()
+        descriptions.push({ keyRef, ...request })
+        return request.promise
+      }
+    }
+    const settingsPath = ['providers', 'acme']
+    const schema = {
+      getPath(source: any, path: string[]) { return path.reduce((value, key) => value?.[key], source) },
+      rehydrate(value: unknown) { return value },
+      nodeAtPath(_root: unknown, path: string[]) { return path.join('/') === settingsPath.join('/') ? {} : undefined },
+      hasPath(source: any, path: string[]) { return path.every((key, index) => path.slice(0, index + 1).reduce((value, at) => value?.[at], source) !== undefined) },
+      deletePath(source: any, path: string[]) { return source },
+      setPath(source: any, path: string[], value: unknown) { return source },
+      validate() { return undefined }
+    }
+    const namespace = (keyRef: string) => ({
+      ns: 'llm-pi-ai',
+      revision: keyRef === 'ACME_KEY' ? 1 : 2,
+      schema: {},
+      user: {},
+      base: {},
+      value: { providers: { acme: { apiKeyEnv: keyRef } } }
+    })
+    const translations: Record<string, string> = {
+      keyInput: 'API Key',
+      keyPlaceholder: 'Enter Your API Key',
+      keyPlaceholderNative: 'Use Provider Login',
+      showNewKey: 'Show New API Key',
+      hideNewKey: 'Hide New API Key',
+      showSavedKey: 'Show Saved API Key',
+      hideSavedKey: 'Hide Saved API Key',
+      savedKeyInput: 'Saved API Key',
+      savedKeyPrivate: 'Saved Keys Are Private',
+      savedKeyUnavailable: 'Saved Key Unavailable',
+      apply: 'Apply',
+      applying: 'Applying',
+      cancel: 'Cancel',
+      customized: 'Custom Settings',
+      baseUrl: 'Base URL',
+      baseUrlDefault: 'Default Base URL'
+    }
+    const props = (keyRef: string) => ({
+      provider: 'acme',
+      displayName: 'Acme',
+      namespace: namespace(keyRef),
+      schema,
+      settingsPath,
+      operations,
+      t: (key: string) => translations[key] ?? key,
+      credentialOnly: true,
+      onClose: () => undefined
+    })
+    reactRoot = ReactDOM.createRoot(dom.window.document.getElementById('root'))
+    const render = async (keyRef: string) => React.act(async () => {
+      reactRoot!.render(React.createElement(ProviderEditor, { ...props(keyRef), key: 'acme' }))
+    })
+    const input = () => dom.window.document.querySelector('input[aria-label="API Key"], input[aria-label="Saved API Key"]') as HTMLInputElement | null
+    const button = (label: string) => dom.window.document.querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement | null
+
+    await render('ACME_KEY')
+    assert.equal(descriptions[0]?.keyRef, 'ACME_KEY')
+    await React.act(async () => { descriptions[0]!.resolve({ configured: true, writable: true }) })
+    assert.equal(button('Show Saved API Key')?.disabled, false)
+    await React.act(async () => { button('Show Saved API Key')!.click() })
+    assert.equal(reveals[0]?.keyRef, 'ACME_KEY')
+    assert.equal(input()?.readOnly, true, 'the field reflects the pending reveal state')
+
+    await render('ACME_NEXT_KEY')
+    assert.equal(descriptions[1]?.keyRef, 'ACME_NEXT_KEY')
+    await React.act(async () => { descriptions[1]!.resolve({ configured: true, writable: true }) })
+    assert.equal(input()?.value, '', 'the new key reference starts without the old revealed value')
+    assert.equal(button('Show Saved API Key')?.disabled, false, 'the new reference is not blocked by the old reveal')
+    await React.act(async () => { button('Show Saved API Key')!.click() })
+    assert.equal(reveals[1]?.keyRef, 'ACME_NEXT_KEY')
+    await React.act(async () => { reveals[0]!.resolve('fake-old-key') })
+
+    assert.equal(input()?.value, '', 'a late result for the old key reference must never be rendered')
+    assert.equal(input()?.type, 'password')
+    assert.equal(input()?.readOnly, true, 'the old request must not clear the new reference pending state')
+    assert.equal(button('Show Saved API Key')?.disabled, true)
+    await React.act(async () => { reveals[1]!.resolve('fake-new-key') })
+    assert.equal(input()?.value, 'fake-new-key', 'only the reveal requested for the current reference is shown')
+    assert.equal(input()?.type, 'text')
+
+    await React.act(async () => { button('Hide Saved API Key')!.click() })
+    await React.act(async () => { button('Show Saved API Key')!.click() })
+    assert.equal(reveals[2]?.keyRef, 'ACME_NEXT_KEY')
+    await render('ACME_FINAL_KEY')
+    assert.equal(descriptions[2]?.keyRef, 'ACME_FINAL_KEY')
+    await React.act(async () => { descriptions[2]!.resolve({ configured: true, writable: true }) })
+    await React.act(async () => { button('Show Saved API Key')!.click() })
+    assert.equal(reveals[3]?.keyRef, 'ACME_FINAL_KEY')
+    await React.act(async () => { reveals[2]!.reject(new Error('fake stale reveal failure')) })
+    assert.equal(dom.window.document.querySelector('.zGbnIq_error'), null, 'a stale rejection does not become a current-reference error')
+    assert.equal(input()?.readOnly, true, 'a stale rejection does not clear the current request busy state')
+    await React.act(async () => { reveals[3]!.resolve('fake-final-key') })
+    assert.equal(input()?.value, 'fake-final-key')
+
+    await React.act(async () => { button('Hide Saved API Key')!.click() })
+    await React.act(async () => { button('Show Saved API Key')!.click() })
+    assert.equal(reveals[4]?.keyRef, 'ACME_FINAL_KEY')
+    await React.act(async () => { reactRoot!.unmount() })
+    reactRoot = undefined
+    componentUnmounted = true
+    await React.act(async () => { reveals[4]!.resolve('fake-unmounted-key') })
+    assert.equal(postUnmountStateUpdates, 0, 'effect cleanup invalidates an outstanding reveal when the editor unmounts')
+    assert.equal(readFileSync(join(installed, 'lib', 'client.js'), 'utf8'), original, 'the test never changes the installed pinned source')
+  } finally {
+    try {
+      if (reactRoot !== undefined) {
+        const react = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('react') as { act(callback: () => Promise<void>): Promise<void> }
+        await react.act(async () => { reactRoot!.unmount() })
+      }
+    } finally {
+      dom?.window.close()
+      for (const [name, descriptor] of globalProperties) {
+        if (descriptor === undefined) Reflect.deleteProperty(globalThis, name)
+        else Object.defineProperty(globalThis, name, descriptor)
+      }
+      rmSync(root, { recursive: true, force: true })
+    }
+  }
 })
 
 test('breaks a staged hardlink without modifying its original source', () => {

@@ -14,6 +14,7 @@ const PREVIOUS_STAGED_SHA256 = new Set([
   '56cf3f48f01b9d725d78b47f07076e8a05658a9861bb38177b9a8ff5edacef87',
   '2998f14676b330da0be1f4899ad59f1ceecd123a64d4a31ea09f1b335d792493',
   'ec77adcd6583246c8dbf3e2463261aeda0863ff7783f6cd5ead497a9c4f72af0',
+  '9515495eedc63274b6d53cb27360e1a3a77b871e4c6f29599c24d5d897932648',
 ])
 const DEEPSEEK_ROUTE = 'candidate.entry.provider === "deepseek-official" && candidate.entry.settingsNs === "llm-deepseek" && candidate.entry.settingsPath.length === 0'
 const OPENROUTER_ROUTE = 'candidate.entry.provider === "openrouter" && candidate.entry.settingsNs === "llm-pi-ai" && candidate.entry.settingsPath.join("/") === "providers/openrouter"'
@@ -90,12 +91,17 @@ const CHANGES = [
   ],
   [
     'const [keyDraft, setKeyDraft] = (0, react.useState)("");\n\t\t\tconst [keyState, setKeyState]',
-    'const [keyDraft, setKeyDraft] = (0, react.useState)("");\n\t\t\tconst [showKeyDraft, setShowKeyDraft] = (0, react.useState)(false);\n\t\t\tconst [savedKey, setSavedKey] = (0, react.useState)(void 0);\n\t\t\tconst [revealBusy, setRevealBusy] = (0, react.useState)(false);\n\t\t\tconst [keyState, setKeyState]',
+    'const [keyDraft, setKeyDraft] = (0, react.useState)("");\n\t\t\tconst [showKeyDraft, setShowKeyDraft] = (0, react.useState)(false);\n\t\t\tconst [savedKey, setSavedKey] = (0, react.useState)(void 0);\n\t\t\tconst [revealBusy, setRevealBusy] = (0, react.useState)(false);\n\t\t\tconst revealGeneration = (0, react.useRef)(0);\n\t\t\tconst [keyState, setKeyState]',
     1,
   ],
   [
     'let stale = false;\n\t\t\t\tsetKeyState(void 0);',
-    'let stale = false;\n\t\t\t\tsetSavedKey(void 0);\n\t\t\t\tsetShowKeyDraft(false);\n\t\t\t\tsetKeyState(void 0);',
+    'let stale = false;\n\t\t\t\tsetRevealBusy(false);\n\t\t\t\tsetSavedKey(void 0);\n\t\t\t\tsetShowKeyDraft(false);\n\t\t\t\tsetKeyState(void 0);',
+    1,
+  ],
+  [
+    '\t\t\t\treturn () => {\n\t\t\t\t\tstale = true;\n\t\t\t\t};\n\t\t\t}, [operations, keyRef]);',
+    '\t\t\t\treturn () => {\n\t\t\t\t\tstale = true;\n\t\t\t\t\trevealGeneration.current += 1;\n\t\t\t\t};\n\t\t\t}, [operations, keyRef]);',
     1,
   ],
   [
@@ -151,15 +157,17 @@ const CHANGES = [
 									if (savedKey !== void 0) { setSavedKey(void 0); return; }
 									if (keyDraft.length > 0) { setShowKeyDraft((shown) => !shown); return; }
 									if (!canRevealSaved || keyState?.configured !== true) return;
+									const generation = ++revealGeneration.current;
 									setRevealBusy(true);
 									setFailure(void 0);
 									try {
 										const stored = await window.dshDesktop.revealSavedModelKey(keyRef);
+										if (generation !== revealGeneration.current) return;
 										if (stored === null) setFailure(t("savedKeyUnavailable"));
 										else setSavedKey(stored);
 									} catch {
-										setFailure(t("savedKeyUnavailable"));
-									} finally { setRevealBusy(false); }
+										if (generation === revealGeneration.current) setFailure(t("savedKeyUnavailable"));
+									} finally { if (generation === revealGeneration.current) setRevealBusy(false); }
 								},
 								children: (0, react_jsx_runtime.jsx)("svg", {
 									width: 16,

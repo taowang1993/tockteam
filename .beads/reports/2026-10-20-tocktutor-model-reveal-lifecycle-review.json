@@ -1,0 +1,381 @@
+{
+  "report": ".beads/reports/2026-10-20-tocktutor-model-reveal-lifecycle-review.json",
+  "task": "Verify and fix stale saved-model-key reveal results when a mounted ProviderEditor changes keyRef.",
+  "beads": {
+    "id": "tockteam-sri5.49",
+    "parent": "tockteam-sri5",
+    "status": "source fixed and independently verified; final product build/Desktop gates pending on parent"
+  },
+  "baseline": {
+    "commit": "075efab77ae082bed22a2404bc6570835caaa706",
+    "scope": [
+      "scripts/models-settings-default.mjs",
+      "tests/models-settings-default.test.ts"
+    ],
+    "sourceEditsOutsideScope": false,
+    "generatedOrInstalledOutputsChanged": false,
+    "commitsCreated": false
+  },
+  "files": [
+    {
+      "path": "scripts/models-settings-default.mjs",
+      "purpose": "Hash-guarded adapter for the pinned DSH Models UI staged/Nix runtime copy.",
+      "inclusionReason": "Owns the Desktop saved-model-key reveal callback and its React effect lifetime.",
+      "status": "fully-reviewed",
+      "lineCountAtBaseline": 275,
+      "baselineSha256": "4dacf018552c65bf635dffc9a96d9e813aafc7d6d6f4f16743ce48b5ac1637b6",
+      "lineCount": 283,
+      "sha256": "b5e8f316a4764c678d1636837b75a0ef88d40357aca24e2c1d044b57a0649af5",
+      "reviewedRanges": [
+        {
+          "start": 1,
+          "end": 283,
+          "status": "full"
+        }
+      ],
+      "unreadRanges": [],
+      "changedRanges": [
+        {
+          "start": 17,
+          "end": 17,
+          "reason": "Allowlist the exact previous staged adapter hash so a staged copy can be normalized safely before the updated patch is applied."
+        },
+        {
+          "start": 93,
+          "end": 105,
+          "reason": "Generation ownership invalidates a pending reveal on keyRef/operations change and on component cleanup."
+        },
+        {
+          "start": 160,
+          "end": 170,
+          "reason": "Only the current reveal generation may update the visible key, error, or pending state."
+        }
+      ],
+      "reviewer": "/root/outside_inventory",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/models-settings-default.test.ts",
+      "purpose": "Tests the pinned-runtime adapter, staged-copy safety, and actual adapted ProviderEditor behavior.",
+      "inclusionReason": "Direct regression coverage for changed credential-reference lifetime, stale completion, errors, and unmount cleanup.",
+      "status": "fully-reviewed",
+      "lineCountAtBaseline": 175,
+      "baselineSha256": "eaa3105ca3c435d35eeeeeaf304ae1d5074317f468009f287d5a1cc4e5b577d4",
+      "lineCount": 382,
+      "sha256": "d6338e739e91f1487589e8bae5cd9bf729621419d9031f38b99af3e10e10157a",
+      "reviewedRanges": [
+        {
+          "start": 1,
+          "end": 382,
+          "status": "full"
+        }
+      ],
+      "unreadRanges": [],
+      "changedRanges": [
+        {
+          "start": 3,
+          "end": 3,
+          "reason": "Loads React and ReactDOM from the existing Workbench package for the actual component regression."
+        },
+        {
+          "start": 49,
+          "end": 60,
+          "reason": "Reconstructs and hash-checks the previous staged adapter bytes, then verifies the current adapter normalizes them."
+        },
+        {
+          "start": 159,
+          "end": 350,
+          "reason": "Renders the actual adapted ProviderEditor in JSDOM using controlled fake credential descriptions and deferred reveal calls."
+        }
+      ],
+      "reviewer": "/root/outside_inventory",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    }
+  ],
+  "pinnedUpstreamProvenance": {
+    "package": "@deepseek-ai/dsh-client-ui-settings-models@0.1.2-rc.1",
+    "installedSource": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@deepseek-ai+dsh-client-ui-settings-models@0.1.2-rc.1_@deepseek-ai+cordis@4.0.1/node_modules/@deepseek-ai/dsh-client-ui-settings-models/lib/client.js",
+    "sha256": "7acf9736edeea519c63791e946a135f5cc854c95c299fd9864e82074fce587e5",
+    "unchangedByTask": true,
+    "reviewedRanges": [
+      {
+        "start": 919,
+        "end": 947,
+        "purpose": "Derives the credential key reference from the configured provider apiKeyEnv."
+      },
+      {
+        "start": 1360,
+        "end": 1765,
+        "purpose": "ProviderEditor state, keyRef-dependent effect, reveal callback, and cleanup."
+      },
+      {
+        "start": 1957,
+        "end": 1981,
+        "purpose": "Configured provider row keeps a stable provider React key while settings update."
+      },
+      {
+        "start": 2045,
+        "end": 2057,
+        "purpose": "Configured provider editor ownership and settings prop flow."
+      },
+      {
+        "start": 2086,
+        "end": 2099,
+        "purpose": "Add-provider editor keying for lifecycle comparison."
+      }
+    ],
+    "lifetimeConclusion": "The configured row is keyed by provider, so an apiKeyEnv/keyRef update can rerender the same ProviderEditor instance. A pending reveal from the earlier keyRef must not update the new context."
+  },
+  "findingsCount": 1,
+  "findings": [
+    {
+      "number": 1,
+      "id": "TTK-MODEL-REVEAL-01",
+      "severity": "P3",
+      "status": "fixed in assigned source and covered by focused regression",
+      "impact": "If the provider's credential reference changed while a saved-key reveal was pending, a late result could be shown in the new provider context. A stale completion could also clear the current request's busy state or restore an obsolete error. The reveal still required an explicit Desktop reveal action; no unauthorized credential access or saved-data corruption was observed.",
+      "affectedPath": "scripts/models-settings-default.mjs",
+      "fix": "Tie reveal success, failure, and finally updates to a monotonically increasing generation. Invalidate the generation when keyRef/operations changes and during effect cleanup; clear the old busy state when the new effect starts. Preserve the exact previous staged hash in the accepted migration set.",
+      "verification": "Parent independently replayed identical9 tests against pinned original/current adapter (8pass1fail ->9pass0fail) onstagedNode24.20.0; strict root noEmit, syntax/whitespace and changed-scope React Doctor pass. Guarded Desktop/rendered/native credential acceptance remains pending."
+    }
+  ],
+  "tdd": {
+    "initialRed": {
+      "command": "node --test tests/models-settings-default.test.ts",
+      "result": "8 passed, 1 failed",
+      "failure": "AssertionError [ERR_ASSERTION]: a late result for the old key reference must never be rendered; actual 'fake-old-key' did not equal expected ''.",
+      "reproductionSource": {
+        "path": "tests/models-settings-default.test.ts",
+        "operationSequence": [
+          "Render the same keyed ProviderEditor for ACME_KEY and resolve its credential description as configured.",
+          "Click Show Saved API Key; hold revealSavedModelKey(ACME_KEY) pending.",
+          "Rerender the same provider key with ACME_NEXT_KEY and resolve its credential description.",
+          "Resolve the old ACME_KEY reveal with fake-old-key.",
+          "Assert the new reference remains masked and blank."
+        ],
+        "assertion": "assert.equal(input()?.value, '', 'a late result for the old key reference must never be rendered')"
+      }
+    },
+    "strengthenedRed": {
+      "command": "node --test tests/models-settings-default.test.ts",
+      "result": "8 passed, 1 failed",
+      "failure": "The new-reference enabled-state assertion failed: the new reveal button remained disabled while the old keyRef request was pending (actual true, expected false).",
+      "purpose": "Demonstrated that simply suppressing stale key display would not restore usable pending state for the new reference."
+    },
+    "green": {
+      "command": "node --test tests/models-settings-default.test.ts",
+      "result": "9 passed, 0 failed",
+      "coverage": [
+        "A new keyRef can reveal while the old keyRef request remains unresolved.",
+        "Late old success cannot reveal a key or clear the new request's busy state.",
+        "Late old rejection cannot install an error or clear the current request's busy state.",
+        "Only the current keyRef result is displayed.",
+        "Unmount cleanup invalidates a pending request; the test observes zero post-unmount state setter calls.",
+        "The installed pinned package remains byte-identical.",
+        "The prior staged adapter hash is reconstructed exactly and normalized by the current adapter."
+      ]
+    },
+    "originalVersusCurrentReplay": {
+      "status": "parent independently verified",
+      "report": ".beads/reports/2026-10-20-tocktutor-model-reveal-parent-reproduction.json"
+    }
+  },
+  "compatibility": {
+    "previousStagedAdapterSha256": "9515495eedc63274b6d53cb27360e1a3a77b871e4c6f29599c24d5d897932648",
+    "verified": true,
+    "migrationBehavior": "The adapter accepts only this exact previous staged byte sequence, then normalizes it to the current staged output. The pinned installed upstream bytes remain unchanged."
+  },
+  "otherChecks": [
+    {
+      "command": "node --check scripts/models-settings-default.mjs",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --check -- scripts/models-settings-default.mjs tests/models-settings-default.test.ts",
+      "result": "passed"
+    }
+  ],
+  "cleanup": {
+    "disposableFixture": "Removed in the test finally block.",
+    "jsdom": "Window closed in finally; modified process globals restored.",
+    "externalProcessesLaunched": 0,
+    "installedPinnedPackageModified": false,
+    "generatedBuildOrStageRun": false
+  },
+  "limitationsAndPendingGates": [
+    "The regression renders the actual adapted ProviderEditor component under a stable provider key and exercises controlled credential and reveal adapters; it does not mount the entire DSH ModelsSection or invoke Desktop IPC.",
+    "Only fake credential values were used; no real credential reads occurred.",
+    "No Electron, native app, browser, root build, package wrapper, installer, or generated output verification was run in this task.",
+    "Final staged product build, guarded Desktop screenshot/flow and actual native credential IPC acceptance remain pending. No screenshot was produced for this fix."
+  ],
+  "nonFindingNotes": [
+    "The React test emits an existing missing-list-key warning from inline SVG path children in ProviderEditor; it does not affect the regression result and is outside this fix."
+  ],
+  "reviewer": "/root/outside_inventory",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "parentReview": {
+    "reviewer": "/root",
+    "revision": "a7212e340222bda962962c29b862d7abbddb0671",
+    "method": "Parent fully read original adapter/tests, relevant pinned ProviderEditor/ModelsSection/refFor ranges and entire final source/test diff. Same current9 tests independently replayed against pinned original/current adapter in copied disposable trees.",
+    "reproduction": {
+      "command": ".stage/node-runtime/bin/node .beads/reports/2026-10-20-tocktutor-model-reveal-reproduce.mjs",
+      "report": ".beads/reports/2026-10-20-tocktutor-model-reveal-parent-reproduction.json",
+      "original": {
+        "exitCode": 1,
+        "passed": 8,
+        "failed": 1
+      },
+      "current": {
+        "exitCode": 0,
+        "passed": 9,
+        "failed": 0
+      },
+      "node": "v24.20.0",
+      "rootPids": [
+        2949,
+        2962
+      ],
+      "cleanupVerified": true
+    },
+    "rootTypes": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+      "exitCode": 0
+    },
+    "syntaxWhitespace": {
+      "commands": [
+        ".stage/node-runtime/bin/node --check scripts/models-settings-default.mjs",
+        "git diff --check -- scripts/models-settings-default.mjs tests/models-settings-default.test.ts"
+      ],
+      "exitCode": 0
+    },
+    "reactDoctor": {
+      "command": "react-doctor --project . --scope changed --base a7212e340222bda962962c29b862d7abbddb0671 --no-supply-chain --no-score --json --json-out /tmp/tocktutor-model-reveal-react-doctor-20261020.json --max-duration 45",
+      "exitCode": 0,
+      "version": "0.9.18",
+      "newDiagnostics": 0,
+      "matchedExistingDiagnostics": 2,
+      "numericScore": null,
+      "rawReport": {
+        "schemaVersion": 3,
+        "sourceRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+        "mode": "baseline",
+        "baseline": {
+          "baseRef": "a7212e340222bda962962c29b862d7abbddb0671",
+          "source": "base",
+          "matchedCount": 2,
+          "newCount": 0,
+          "fixedCount": 0,
+          "baseTotalCount": 2
+        },
+        "reactDetected": true,
+        "version": "0.9.18",
+        "ok": true,
+        "directory": "/Users/taowang/projects/tockteam",
+        "diff": {
+          "baseBranch": "a7212e340222bda962962c29b862d7abbddb0671",
+          "currentBranch": "main",
+          "changedFileCount": 6,
+          "isCurrentChanges": false
+        },
+        "projects": [
+          {
+            "directory": "/Users/taowang/projects/tockteam",
+            "packageRoot": "/Users/taowang/projects/tockteam",
+            "sourceFilterConfigHash": "bccba9af786c396a5fb90c4b05d568dfa2361741e7b91c1c423877cbaa48bf12",
+            "framework": "unknown",
+            "project": {
+              "rootDirectory": "/Users/taowang/projects/tockteam",
+              "projectName": "@tockteam/desktop",
+              "reactVersion": "^18.2.0",
+              "reactMajorVersion": 18,
+              "tailwindVersion": "4.3.3",
+              "zodVersion": null,
+              "zodMajorVersion": null,
+              "mobxVersion": null,
+              "mobxMajorVersion": null,
+              "hasMobxReact": false,
+              "mobxReactVersion": null,
+              "hasMobxReactLite": false,
+              "mobxReactLiteVersion": null,
+              "hasMobxStateTree": false,
+              "hasMobxReactObserver": false,
+              "zustandVersion": null,
+              "zustandMajorVersion": null,
+              "framework": "unknown",
+              "hasTypeScript": true,
+              "hasReactCompiler": false,
+              "hasReactCompilerLintPlugin": false,
+              "hasTanStackQuery": false,
+              "hasI18nLibrary": false,
+              "hasRadixUi": true,
+              "hasBaseUi": false,
+              "hasReactAriaComponents": false,
+              "hasTanstackTable": false,
+              "hasTanstackVirtual": false,
+              "hasTanstackForm": false,
+              "tanstackQueryVersion": null,
+              "styledComponentsVersion": null,
+              "valtioVersion": null,
+              "valtioMajorVersion": null,
+              "hasRemotion": false,
+              "remotionVersion": null,
+              "remotionMajorVersion": null,
+              "hasThree": false,
+              "threeVersion": null,
+              "threeRelease": null,
+              "hasReactThreeFiber": false,
+              "reactThreeFiberVersion": null,
+              "reactThreeFiberMajorVersion": null,
+              "hasSsrDependency": false,
+              "preactVersion": null,
+              "preactMajorVersion": null,
+              "hasReactNativeWorkspace": false,
+              "nextjsVersion": null,
+              "nextjsMajorVersion": null,
+              "reactRouterVersion": null,
+              "hasReactRouterFramework": false,
+              "expoVersion": null,
+              "shopifyFlashListVersion": null,
+              "shopifyFlashListMajorVersion": null,
+              "hasReanimated": false,
+              "reanimatedVersion": null,
+              "hasShadcnUi": true,
+              "isPreES2023Target": false,
+              "isStaticExport": false,
+              "sourceFileCount": 1824
+            },
+            "diagnostics": [],
+            "score": null,
+            "skippedChecks": [],
+            "analyzedFiles": [
+              ".beads/reports/2026-10-20-tocktutor-consolidate-coverage.mjs",
+              ".beads/reports/2026-10-20-tocktutor-review-inventory.mjs",
+              "scripts/models-settings-default.mjs",
+              "tests/models-settings-default.test.ts"
+            ],
+            "analyzedFileCount": 4,
+            "complete": true,
+            "scannedFileCount": 4,
+            "elapsedMilliseconds": 1415.372209
+          }
+        ],
+        "diagnostics": [],
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "affectedFileCount": 0,
+          "totalDiagnosticCount": 0,
+          "score": null,
+          "scoreLabel": null
+        },
+        "elapsedMilliseconds": 1608.885125,
+        "error": null
+      },
+      "limitation": "The tool scans the adapter/test JS/TS, not React JSX hidden inside an adaptation string. Actual component behavior is tested separately; no numeric score regression claim."
+    },
+    "setupCorrections": [
+      "Initial React Doctor invocation combined explicit file arguments with --scope changed; CLI rejected it before scanning. Corrected to --project . and the changed-source scan passed.",
+      "The reviewer briefly tried an extra permanent previous-stage control, then removed only its own experimental hunks before freezing; final independent replay is a separate disposable script."
+    ]
+  }
+}
