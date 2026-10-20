@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source a67d17c2867353ccfecefba6d0e73b4592a2ab39 adds bounded undashed zero-length line cap source. Compiled behavioral RED2->GREEN251/expanded275,final6Foundationfixtures448data,noEmit0,universalcompile-only0,independentall3review/data. All658pins/37IDschecked; actualnative/installed/fullacceptanceOPEN.",
+  "checkpoint": "Source b3bdd4c86608ec9b16e7686f0eb2c22867bed036 adds bounded dash-phase coverage for zero-length basic lines. Behavioral RED4->GREEN278/expanded313,final6Foundationfixtures486data,noEmit0,universalcompile-only0,independentall3review/data. All658pins/37IDschecked; actualnative/installed/fullacceptanceOPEN.",
   "goal": {
     "active": true,
     "id": null,
@@ -2459,7 +2459,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-paint.h",
-      "sha256": "af9987da7e3dd8050efb7d7cf3ad51bd1c17dffcf859a0fe94ca61527594c168"
+      "sha256": "6c16ca393284c87d48df35d4f05f7019b94a39ad7790acade01c81a164d74c0a"
     },
     {
       "path": "tests/user-raycast-svg-primitives-native.test.ts",
@@ -2471,15 +2471,15 @@
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "8f41035a95687a9650b3c56851342244522ea41d2d3aaad275d7942512fff2db"
+      "sha256": "b825450b2a35d604f0879d7a847f7058c54dd20842c644ee4b4b35ad4f13706e"
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "301be5afe33feb85ee1db45ee4422b2cb70932c5a0b0875928ed923c611633d2"
+      "sha256": "501655c280eb7f3465beddecd593d0f61f3abcb37ad65319b58cf1b07c6a66b9"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
-      "sha256": "31fd7fe3f45709471335e1b1c45eb7095cabf39c199128e920111767df7e6f29"
+      "sha256": "682c5e4515bf2a7413b310eab4ce1ab6bed3480e91ecbe10b5c3165646b061df"
     },
     {
       "path": "src/user-raycast-menu-svg-bounds.h",
@@ -2499,7 +2499,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-work.h",
-      "sha256": "1afb79ebea215604c948c7da075df047722cbca8a202553336f50b420dc30c06"
+      "sha256": "9508476222ec112b786cdf763dcb15b98d589c126172e0172a0c118d32afd631"
     },
     {
       "path": "tests/user-raycast-svg-work-native.test.ts",
@@ -2647,7 +2647,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-svg-stroke-vectors.ts",
-      "sha256": "b7aae05d94175debf95490eb585dc28156e8c1bb9c029b44b264b0b54dedc4af"
+      "sha256": "e49628f78c44d8909646761de604c8d3bfb0443568053ff193cfb5feca6c0a7c"
     }
   ],
   "verification": {
@@ -10411,6 +10411,27 @@
       "parentDataCases": 448,
       "independentTests": 3,
       "independentDataCases": 332,
+      "countsOverlap": true,
+      "currentConfirmedFindings": 0,
+      "squareHostDirectionIsExplicitInterpretation": true,
+      "nativeModuleLoaded": false,
+      "actualDrawingExecuted": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 658
+    },
+    "nativeMenuSVGPointDash": {
+      "sourceCommit": "b3bdd4c86608ec9b16e7686f0eb2c22867bed036",
+      "report": ".beads/reports/2026-10-20-raycast-svg-point-dash.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-point-dash.json",
+      "proofSha256": "86a0524ca2845cda33f10db2a22d8321c56abc030a13006999b81a7d346893ab",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.13"
+      ],
+      "parentTests": 6,
+      "parentDataCases": 486,
+      "independentTests": 3,
+      "independentDataCases": 370,
       "countsOverlap": true,
       "currentConfirmedFindings": 0,
       "squareHostDirectionIsExplicitInterpretation": true,
