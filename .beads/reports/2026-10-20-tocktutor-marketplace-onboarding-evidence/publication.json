@@ -1,0 +1,150 @@
+{
+  "createdAt": "2026-10-20T01:41:43.816Z",
+  "reviewer": "/root",
+  "publishedFrom": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm",
+  "allowlist": [
+    "marketplace.png",
+    "onboarding.png",
+    "proof.json",
+    "publication.json"
+  ],
+  "files": [
+    {
+      "name": "marketplace.png",
+      "source": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-marketplace-metadata-proof.png",
+      "sha256": "10d69b63a64c0095272c8a243105882124ca7840da5f1462877da9967d502892",
+      "identity": {
+        "dev": "16777234",
+        "ino": "480002840",
+        "uid": "501",
+        "gid": "20",
+        "mode": "33188",
+        "nlink": "1",
+        "size": "145227",
+        "mtimeNs": "1792460423500177291",
+        "ctimeNs": "1792460423500177291"
+      }
+    },
+    {
+      "name": "onboarding.png",
+      "source": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-desktop-onboarding-disposal-proof.png",
+      "sha256": "7f2801f728fbd43773add8e154c45265043bd1b8c86a80f8403e5c6ecbd911a3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "480002841",
+        "uid": "501",
+        "gid": "20",
+        "mode": "33188",
+        "nlink": "1",
+        "size": "69231",
+        "mtimeNs": "1792460423660741006",
+        "ctimeNs": "1792460423660741006"
+      }
+    },
+    {
+      "name": "proof.json",
+      "sha256": "ed4f005619028aad8aed7b5e90e30abe369c5f7550728db44c821e60f9c4d579"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "plugins/plugin-marketplace/src/client/plugin.tsx",
+      "sha256": "360298efa61bc1c443bcee9fe69c50dfd132ada64c0f7995023fd978fd7be683"
+    },
+    {
+      "path": "plugins/plugin-marketplace/src/client/i18n.ts",
+      "sha256": "3f5311187ff00587b617393abc3d3f236acab6eae29d09501ec1ddc487cc5604"
+    },
+    {
+      "path": "src/desktop-onboarding.ts",
+      "sha256": "99b6858da4a5692fb6e69e1c153367e56fbfe4ce5c96d37d0e8f5a9179aa9218"
+    },
+    {
+      "path": "scripts/tocktutor-web-viewer-proof.mjs",
+      "sha256": "1d016b8d07954a9573b729a126a3f85d81f540dfd01024ddfd15bd4c76592863"
+    },
+    {
+      "path": "scripts/tocktutor-marketplace-metadata-proof.mjs",
+      "sha256": "a8b4f391660596aa0916a4192dbdbaeada918955cb01065f6ac0bedd9daccd6a"
+    },
+    {
+      "path": "scripts/tailwind.mjs",
+      "sha256": "b3ff54d8346aa3952281461ff92b5686733616d2cd4d16dc9cddde0a1640d62b"
+    },
+    {
+      "path": "plugins/skins/src/client/tailwind.css",
+      "sha256": "6ccde226620e24390b600423c8f222e0e24cb456a0a0c70d5161bf8b12aad4d6"
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js",
+      "sha256": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+    }
+  ],
+  "sourceCustody": "Product and harness held stable during parent RED90338/GREEN90489; pins recorded after run. Scripts do not independently assert source stability.",
+  "geometry": [
+    1512,
+    949,
+    2
+  ],
+  "theme": {
+    "requested": "dark",
+    "inlineColorScheme": "dark",
+    "computedColorScheme": "dark",
+    "rootSkin": null,
+    "bodySkin": null
+  },
+  "visualReadability": {
+    "marketplacePrimaryAction": {
+      "facts": {
+        "text": "Preview install",
+        "visible": true,
+        "foreground": "rgb(15, 17, 21)",
+        "background": "rgb(249, 250, 251)",
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "12px",
+        "contrastRatio": 18.082282383551934
+      },
+      "bodyFontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "checks": {
+        "visible": true,
+        "label": true,
+        "bodyUsesSansFont": true,
+        "labelUsesSansFont": true,
+        "contrastAtLeast4_5": true
+      },
+      "passed": true
+    },
+    "onboardingChooseFolder": {
+      "facts": {
+        "text": "Choose Folder\nPick a folder for your first session.",
+        "visible": true,
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(35, 35, 36)",
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "fontSize": "14px",
+        "contrastRatio": 15.026101925946511
+      },
+      "bodyFontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "checks": {
+        "visible": true,
+        "label": true,
+        "bodyUsesSansFont": true,
+        "labelUsesSansFont": true,
+        "contrastAtLeast4_5": true
+      },
+      "passed": true
+    },
+    "passed": true
+  },
+  "visualReview": "Parent visually inspected both current screenshots: actual Marketplace action and Choose Folder labels readable with sans typography. Disposable catalog and chooser fixtures only.",
+  "cleanup": {
+    "verified": true,
+    "rootPid": 90489,
+    "postRunIdentityAndGroupCensusClear": true
+  },
+  "limitations": [
+    "The actual Marketplace apply() and settings.plugins.tab component plus src/desktop-onboarding.ts are bundled from current source. The bridge, catalog, locale service, credentials adapter, workspace chooser, and deferred replies use disposable in-memory fixtures; this proof does not start the full DSH client or Desktop shell.",
+    "Repository metadata responses are controlled deferred fixture values; no actual Marketplace network, repository, or native operation is invoked.",
+    "The screenshot remains in the isolated temporary evidence directory and has not been published to the TockTutor gallery."
+  ]
+}

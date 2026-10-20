@@ -12,11 +12,13 @@ import { buildTailwindCss } from './tailwind.mjs'
 import { readCaptureFile } from './tocktutor-capture-artifact.mjs'
 import { importReviewFixture, importReviewProgram } from './tocktutor-import-review-proof.mjs'
 import { assistantApprovalFixture, assistantApprovalProgram } from './tocktutor-assistant-approval-proof.mjs'
+import { marketplaceMetadataFixture, marketplaceMetadataProgram } from './tocktutor-marketplace-metadata-proof.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const workbenchRoot = join(repo, 'plugins/tocktutor/packages/tockteam-tocktutor-workbench')
 const webClipRoot = join(repo, 'plugins/tocktutor/packages/tockbot-web-clip')
 const assistantRoot = join(repo, 'plugins/tocktutor/packages/tockteam-tocktutor-assistant')
+const marketplaceRoot = join(repo, 'plugins/plugin-marketplace')
 const approvedPageHtml = '<!doctype html><html><head><meta charset="utf-8"><title>Approved Local Fixture</title></head><body><main><h1>Approved Inert Page</h1><p>Returned by the controlled Host fixture.</p></main></body></html>'
 
 const fixture = `
@@ -175,7 +177,7 @@ function processCensus() {
 const processIdentity = row => `${row.pid}:${row.pgid}:${row.startedAt}`
 
 function parseArgs(args) {
-  const options = { evidence: undefined, report: undefined, timeout: 60000, reviewCancellation: false, assistantApproval: false }
+  const options = { evidence: undefined, report: undefined, timeout: 60000, reviewCancellation: false, assistantApproval: false, marketplaceMetadata: false }
   for (let index = 0; index < args.length; index += 1) {
     const value = args[index]
     if (value === '--evidence') options.evidence = args[++index]
@@ -183,10 +185,12 @@ function parseArgs(args) {
     else if (value === '--timeout') options.timeout = Number(args[++index])
     else if (value === '--review-cancellation') options.reviewCancellation = true
     else if (value === '--assistant-approval') options.assistantApproval = true
+    else if (value === '--marketplace-metadata') options.marketplaceMetadata = true
     else if (value === '--help') return { help: true }
     else throw new Error(`Unknown argument: ${value}`)
   }
   assert.ok(Number.isSafeInteger(options.timeout) && options.timeout >= 1000 && options.timeout <= 300000, 'Timeout must be 1000..300000 ms')
+  assert.ok(!options.marketplaceMetadata || (!options.reviewCancellation && !options.assistantApproval), 'Marketplace metadata mode runs as its own browser proof')
   if (options.evidence !== undefined) {
     const evidence = resolve(options.evidence), parent = realpathSync.native(dirname(evidence))
     const roots = [tmpdir(), '/tmp', '/private/tmp'].map(path => realpathSync.native(path))
@@ -209,7 +213,7 @@ function parseArgs(args) {
 async function main() {
   const options = parseArgs(process.argv.slice(2))
   if (options.help) {
-    console.log('Usage: node scripts/tocktutor-web-viewer-proof.mjs [--evidence /tmp/new-owned-dir] [--report .beads/reports/new-proof.json] [--timeout 60000] [--review-cancellation] [--assistant-approval]')
+    console.log('Usage: node scripts/tocktutor-web-viewer-proof.mjs [--evidence /tmp/new-owned-dir] [--report .beads/reports/new-proof.json] [--timeout 60000] [--review-cancellation | --assistant-approval | --marketplace-metadata]')
     return
   }
   let ownedRoot = options.evidence ? resolve(options.evidence) : await mkdtemp(join(tmpdir(), 'tocktutor-web-viewer-proof-'))
@@ -229,6 +233,7 @@ async function main() {
   let failure
   const result = {
     schemaVersion: 1,
+    proofMode: options.marketplaceMetadata ? 'marketplace-metadata' : 'web-viewer',
     startedAt: new Date().toISOString(),
     rootPid: process.pid,
     session,
@@ -242,6 +247,8 @@ async function main() {
     hostApiCalls: [],
     browserErrors: [],
     externalRequests: [],
+    browserWarnings: [],
+    visualReadability: null,
     screenshot: null,
     cleanup: { verified: false, remaining: [], processGroups: [], observed: [] },
     passed: false,
@@ -310,12 +317,16 @@ async function main() {
   try {
     const configPath = join(ownedRoot, 'playwright.json')
     await writeFile(configPath, JSON.stringify({ browser: { browserName: 'chromium', launchOptions: { channel: 'chromium', headless: true, args: ['--use-mock-keychain'] }, contextOptions: { viewport: { width: 1512, height: 949 }, deviceScaleFactor: 2, colorScheme: 'dark' } } }), { mode: 0o600, flag: 'wx' })
-    const cssSources = [
+    const cssSources = options.marketplaceMetadata ? [
+      { base: marketplaceRoot, pattern: 'src/**/*.{ts,tsx}', negated: false },
+      { base: join(repo, 'plugins/ui'), pattern: 'src/**/*.{ts,tsx}', negated: false },
+    ] : [
       { base: workbenchRoot, pattern: 'src/**/*.{ts,tsx}', negated: false },
       { base: webClipRoot, pattern: 'src/**/*.{ts,tsx}', negated: false },
       { base: join(repo, 'plugins/tocktutor/packages/tockteam-tocktutor-import-export'), pattern: 'src/**/*.{ts,tsx}', negated: false },
       { base: join(repo, 'plugins/ui'), pattern: 'src/**/*.{ts,tsx}', negated: false },
     ]
+    if (options.marketplaceMetadata) cssSources.push({ base: repo, pattern: 'src/desktop-onboarding.ts', negated: false })
     if (options.assistantApproval) cssSources.push({ base: assistantRoot, pattern: 'src/**/*.{ts,tsx}', negated: false })
     const css = await buildTailwindCss(repo, cssSources)
     const assistantTailwindCss = options.assistantApproval ? {
@@ -331,7 +342,10 @@ async function main() {
     const themeSheets = [...themeSource.matchAll(/^\s*var \w+_css_default = (".*");$/gm)].map(([, literal]) => JSON.parse(literal))
     assert.equal(themeSheets.length, 6, 'Load all six pinned DSH theme sheets')
     let js
-    const html = `<!doctype html><html style="color-scheme:dark"><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>${themeSheets.join('\n')}</style><style>${css}</style></head><body data-ds-dark-theme style="margin:0"><main style="box-sizing:border-box;height:100vh"></main><script type="module" src="/fixture.js"></script></body></html>`
+    const globalTypographyCss = options.marketplaceMetadata
+      ? '<style>body { margin:0; font:var(--dsw-font-s-14); background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-primary) } button,input { font:inherit;color:inherit }</style>'
+      : ''
+    const html = `<!doctype html><html style="color-scheme:dark"><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>${themeSheets.join('\n')}</style>${globalTypographyCss}<style>${css}</style></head><body data-ds-dark-theme style="margin:0"><main style="box-sizing:border-box;height:100vh"></main><script type="module" src="/fixture.js"></script></body></html>`
     server = createServer((request, response) => {
       if (request.url === '/fixture.js') {
         response.setHeader('Content-Type', 'text/javascript')
@@ -342,17 +356,33 @@ async function main() {
       response.setHeader('Content-Type', 'text/html; charset=utf-8')
       response.end(html)
     })
-    const fixtureSource = fixture.replace('/* ASSISTANT_APPROVAL_FIXTURE */', options.assistantApproval ? assistantApprovalFixture : '')
-    const built = await build({ stdin: { contents: `const includeImportReview = ${options.reviewCancellation};\nconst includeAssistantApproval = ${options.assistantApproval};\n${fixtureSource}`, resolveDir: workbenchRoot, loader: 'tsx' }, bundle: true, format: 'esm', platform: 'browser', write: false, loader: { '.svg': 'dataurl', '.woff2': 'dataurl' } })
+    const fixtureSource = options.marketplaceMetadata
+      ? marketplaceMetadataFixture
+      : fixture.replace('/* ASSISTANT_APPROVAL_FIXTURE */', options.assistantApproval ? assistantApprovalFixture : '')
+    const fixtureContents = options.marketplaceMetadata
+      ? fixtureSource
+      : `const includeImportReview = ${options.reviewCancellation};\nconst includeAssistantApproval = ${options.assistantApproval};\n${fixtureSource}`
+    const built = await build({
+      stdin: { contents: fixtureContents, resolveDir: options.marketplaceMetadata ? marketplaceRoot : workbenchRoot, loader: 'tsx' },
+      bundle: true,
+      format: 'esm',
+      platform: 'browser',
+      write: false,
+      loader: { '.svg': 'dataurl', '.woff2': 'dataurl' },
+      ...(options.marketplaceMetadata ? { nodePaths: [join(marketplaceRoot, 'node_modules'), join(repo, 'node_modules'), join(repo, 'plugins/ui/node_modules')] } : {}),
+    })
     js = built.outputFiles[0].contents
     stop()
     esbuildStopped = true
     await new Promise((resolveListen, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolveListen) })
-    const localUrl = `http://127.0.0.1:${server.address().port}/tocktutor/One.md`
+    const localUrl = options.marketplaceMetadata
+      ? `http://127.0.0.1:${server.address().port}/marketplace-metadata`
+      : `http://127.0.0.1:${server.address().port}/tocktutor/One.md`
     await cli('open', localUrl, `--config=${configPath}`)
     browserOpened = true
     observe()
-    const screenshotPath = join(ownedRoot, 'tocktutor-web-viewer-proof.png')
+    const screenshotPath = join(ownedRoot, options.marketplaceMetadata ? 'tocktutor-marketplace-metadata-proof.png' : 'tocktutor-web-viewer-proof.png')
+    const onboardingScreenshotPath = join(ownedRoot, 'tocktutor-desktop-onboarding-disposal-proof.png')
     const program = `async page => {
       const pageErrors = []
       const consoleErrors = []
@@ -475,8 +505,49 @@ async function main() {
       await page.screenshot({ path: screenshot, scale: 'device' })
       return JSON.stringify({ geometry, theme, route: finalState.route, phase: finalState.phase, activePanel: finalState.activePanel, visibleState: finalState, hostPortState, defaultHostnameState, explicitHttpsState, rejections, pageText: finalPageText, networkEvidence, pageErrors, consoleErrors, screenshot })
     }`
-    const output = await cli('run-code', program)
+    const output = await cli('run-code', options.marketplaceMetadata ? marketplaceMetadataProgram(screenshotPath, onboardingScreenshotPath) : program)
     const browserResult = extractJSON(output)
+    if (options.marketplaceMetadata) {
+      result.marketplaceMetadata = browserResult
+      result.geometry = browserResult.geometry
+      result.route = browserResult.route
+      result.phase = 'component-mounted'
+      result.activePanel = browserResult.activePanel
+      result.visibleState = browserResult.visibleState
+      result.visualReadability = browserResult.visualReadability ?? null
+      if (browserResult.visualReadability?.passed === false) throw new Error(browserResult.failure ?? 'Marketplace visual readability assertions failed.')
+      result.theme = { requested: 'dark', inlineColorScheme: browserResult.theme.inline, computedColorScheme: browserResult.theme.computed, rootSkin: browserResult.theme.rootSkin, bodySkin: browserResult.theme.bodySkin }
+      result.scenarios = browserResult.scenarios
+      result.onboardingLifecycle = browserResult.onboardingLifecycle
+      result.hostApiCalls = browserResult.visibleState.dispatches
+      result.browserErrors = browserResult.browserErrors
+      result.browserWarnings = browserResult.browserWarnings
+      result.externalRequests = browserResult.networkEvidence.externalRequests
+      result.networkEvidence = browserResult.networkEvidence
+      assert.equal(browserResult.visualReadability?.passed, true, 'Marketplace proof must pass text, font, and contrast checks before capturing screenshots')
+      const screenshot = readCaptureFile(browserResult.screenshot, { maxBytes: 16 * 1024 ** 2 })
+      assert.equal(screenshot.bytes.toString('ascii', 12, 16), 'IHDR', 'Marketplace screenshot must be a PNG')
+      assert.deepEqual([screenshot.bytes.readUInt32BE(16), screenshot.bytes.readUInt32BE(20)], [3024, 1898], 'Marketplace screenshot must be 3024×1898 device pixels')
+      result.screenshot = { path: screenshot.path, sha256: screenshot.sha256, bytes: screenshot.bytes.length, identity: screenshot.identity, pixels: [3024, 1898], localOnly: true }
+      assert.deepEqual(result.geometry, [1512, 949, 2], 'Marketplace screenshot must use the exact CSS viewport and device scale')
+      assert.equal(result.theme.inlineColorScheme, 'dark', 'Marketplace proof must request built-in dark mode')
+      assert.equal(result.theme.computedColorScheme, 'dark', 'Marketplace proof must render in dark mode')
+      assert.equal(result.theme.rootSkin, null, 'Marketplace proof must not apply a named skin')
+      assert.equal(result.theme.bodySkin, null, 'Marketplace proof must not apply a named skin')
+      assert.deepEqual(result.browserErrors, [], 'Marketplace browser errors must be empty')
+      assert.deepEqual(result.browserWarnings, [], 'Marketplace browser warnings must be empty')
+      assert.deepEqual(result.externalRequests, [], 'Marketplace fixture must not make external requests')
+      assert.deepEqual(result.networkEvidence.failedRequests, [], 'Marketplace fixture requests must complete')
+      assert.equal(browserResult.disposal?.disposed, true, 'Marketplace component must be disposed after the deferred response settles')
+      assert.equal(browserResult.onboardingLifecycle?.finalState?.disposed, true, 'Desktop onboarding setup must be disposed after its deferred chooser resolves')
+      assert.equal(browserResult.onboardingLifecycle?.finalState?.openPathsCalls, 0, 'Late onboarding chooser results must not start a workspace')
+      assert.deepEqual(browserResult.onboardingLifecycle?.finalState?.openedPaths, [], 'Late onboarding chooser paths must not escape into a session')
+      assert.equal(browserResult.onboardingLifecycle?.finalState?.dialogCount, 0, 'Disposed Desktop onboarding dialog must stay removed')
+      const onboardingScreenshot = readCaptureFile(browserResult.onboardingLifecycle.screenshot, { maxBytes: 16 * 1024 ** 2 })
+      assert.equal(onboardingScreenshot.bytes.toString('ascii', 12, 16), 'IHDR', 'Onboarding screenshot must be a PNG')
+      assert.deepEqual([onboardingScreenshot.bytes.readUInt32BE(16), onboardingScreenshot.bytes.readUInt32BE(20)], [3024, 1898], 'Onboarding screenshot must be 3024×1898 device pixels')
+      result.onboardingLifecycle.screenshot = { path: onboardingScreenshot.path, sha256: onboardingScreenshot.sha256, bytes: onboardingScreenshot.bytes.length, identity: onboardingScreenshot.identity, pixels: [3024, 1898], localOnly: true }
+    } else {
     result.geometry = browserResult.geometry
     result.theme = { requested: 'dark', inlineColorScheme: browserResult.theme.inline, computedColorScheme: browserResult.theme.computed, rootSkin: browserResult.theme.rootSkin, bodySkin: browserResult.theme.bodySkin }
     result.route = browserResult.route
@@ -520,13 +591,14 @@ async function main() {
       assert.deepEqual(result.assistantApproval.networkEvidence.externalRequests, [], 'Assistant panel proof must not access external hosts')
       assert.equal(result.assistantApproval.scenarios.length, 2, 'Both assistant approval lifetime scenarios must run')
     }
+    }
     result.passed = true
   } catch (error) {
     failure = error
     result.failure = String(error)
     result.stack = error?.stack ?? null
     result.passed = false
-    if (browserOpened) {
+    if (browserOpened && !options.marketplaceMetadata) {
       const failureScreenshot = join(ownedRoot, 'failure-state.png')
       try {
         await cli('screenshot', `--filename=${failureScreenshot}`)
@@ -579,7 +651,11 @@ async function main() {
     }
     result.endedAt = new Date().toISOString()
     result.passed = result.passed && result.cleanup.verified
-    result.gaps = [
+    result.gaps = options.marketplaceMetadata ? [
+      'The actual Marketplace apply() and settings.plugins.tab component plus src/desktop-onboarding.ts are bundled from current source. The bridge, catalog, locale service, credentials adapter, workspace chooser, and deferred replies use disposable in-memory fixtures; this proof does not start the full DSH client or Desktop shell.',
+      'Repository metadata responses are controlled deferred fixture values; no actual Marketplace network, repository, or native operation is invoked.',
+      'The screenshot remains in the isolated temporary evidence directory and has not been published to the TockTutor gallery.',
+    ] : [
       'The form, route, client API normalization, Host response parsing, and document-approval call use current source. Electron WebView methods and the Desktop authorization bridge use a local adapter; this proof does not start Electron.',
       'The Host fetch is controlled and local to the page. The returned inert HTML is rendered through a sandboxed srcdoc iframe; no actual internet request is made.',
       ...(options.assistantApproval ? ['The assistant approval proof mounts the current TockTutorAssistantPanel through the real TockTutor Workbench assistant slot and opens it through the visible Open Assistant control. Session, conversation, vault, queue, and Host adapters are isolated in memory; this does not run the complete application route, start the DSH agent, or invoke a real vault mutation. The assistant package source is included in the Tailwind scan, and the proof records the emitted approval button color rules and computed theme values.'] : []),
@@ -590,7 +666,7 @@ async function main() {
       try {
         const report = {
           schemaVersion: 1,
-          title: 'TockTutor Web Viewer Browser Verification',
+          title: options.marketplaceMetadata ? 'TockTutor Marketplace Metadata Browser Verification' : 'TockTutor Web Viewer Browser Verification',
           date: result.startedAt.slice(0, 10),
           findingCount: 0,
           outcome: result.passed ? 'passed' : 'failed',
@@ -608,14 +684,19 @@ async function main() {
             visibleState: result.visibleState,
             browserErrors: result.browserErrors,
             externalRequests: result.externalRequests,
+            browserWarnings: result.browserWarnings,
+            visualReadability: result.visualReadability,
             cleanup: result.cleanup,
             importReview: result.importReview ?? null,
             assistantApproval: result.assistantApproval ?? null,
+            marketplaceMetadata: result.marketplaceMetadata ?? null,
+            onboardingLifecycle: result.onboardingLifecycle ?? null,
           },
           evidence: {
             directory: ownedRoot,
             proof: join(ownedRoot, 'proof.json'),
             screenshot: result.screenshot,
+            onboardingScreenshot: result.onboardingLifecycle?.screenshot ?? null,
             publication: 'not published; parent must inspect and use the allowlisted transactional publication workflow',
           },
           gaps: result.gaps,

@@ -1,0 +1,94 @@
+{
+  "createdAt": "2026-10-20T01:43:48.533Z",
+  "reviewer": "/root",
+  "method": "Merge all actual pinned DSH body light/dark variable declarations; overlay each authored skin palette; recursively resolve primary label and brand fill and calculate sRGB text contrast.",
+  "sourcePins": [
+    {
+      "path": ".stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js",
+      "sha256": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+    },
+    {
+      "path": "plugins/skins/src/skins.ts",
+      "sha256": "db9ced9112ff1688bac68f3d0f1e40cf0f6152787118aaf4f5ff8a70af49b4be"
+    },
+    {
+      "path": "plugins/skins/src/client/tailwind.css",
+      "sha256": "6ccde226620e24390b600423c8f222e0e24cb456a0a0c70d5161bf8b12aad4d6"
+    },
+    {
+      "path": "plugins/plugin-marketplace/src/client/plugin.tsx",
+      "sha256": "360298efa61bc1c443bcee9fe69c50dfd132ada64c0f7995023fd978fd7be683"
+    }
+  ],
+  "rows": [
+    {
+      "appearance": "light",
+      "skin": null,
+      "foreground": "#fff",
+      "background": "#0f1115",
+      "contrast": 18.896452054380127,
+      "passed": true
+    },
+    {
+      "appearance": "light",
+      "skin": "tockteam-skin-navy",
+      "foreground": "#fff",
+      "background": "#17667d",
+      "contrast": 6.495286296385493,
+      "passed": true
+    },
+    {
+      "appearance": "light",
+      "skin": "tockteam-skin-jade",
+      "foreground": "#fff",
+      "background": "#246c4a",
+      "contrast": 6.327357784412685,
+      "passed": true
+    },
+    {
+      "appearance": "light",
+      "skin": "tockteam-skin-ember",
+      "foreground": "#fff",
+      "background": "#96511c",
+      "contrast": 6.016250779894747,
+      "passed": true
+    },
+    {
+      "appearance": "dark",
+      "skin": null,
+      "foreground": "#0f1115",
+      "background": "#f9fafb",
+      "contrast": 18.082282383551934,
+      "passed": true
+    },
+    {
+      "appearance": "dark",
+      "skin": "tockteam-skin-navy",
+      "foreground": "#0f1115",
+      "background": "#49c8eb",
+      "contrast": 9.668356927793951,
+      "passed": true
+    },
+    {
+      "appearance": "dark",
+      "skin": "tockteam-skin-jade",
+      "foreground": "#0f1115",
+      "background": "#52d6a0",
+      "contrast": 10.334566488412754,
+      "passed": true
+    },
+    {
+      "appearance": "dark",
+      "skin": "tockteam-skin-ember",
+      "foreground": "#0f1115",
+      "background": "#f59e5b",
+      "contrast": 8.930198334550125,
+      "passed": true
+    }
+  ],
+  "setupCorrection": "Initial probe read only the first body block (static values), omitted later alias declarations, and failed before a result. Corrected to merge all same-selector blocks.",
+  "limitations": [
+    "Token-value arithmetic only; not rendered theme, interactive state, selected-state or Desktop verification.",
+    "Current real component diagnostics independently measured built-in dark values. Guarded Electron/all-theme rendered acceptance remains pending."
+  ]
+}

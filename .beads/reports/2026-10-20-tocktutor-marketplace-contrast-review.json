@@ -1,0 +1,262 @@
+{
+  "reportDate": "2026-10-20",
+  "reviewer": "/root/webclip_review",
+  "revision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+  "scope": "Independent review of the Marketplace primary action foreground fix and the final proof harness/helper used for isolated component diagnostics.",
+  "reviewMethod": {
+    "skill": "review",
+    "referencesRead": [
+      "code-simplification",
+      "security-hardening",
+      "performance-optimization"
+    ],
+    "completeFilesRead": 3,
+    "reviewedFiles": [
+      "plugins/plugin-marketplace/src/client/plugin.tsx",
+      "scripts/tocktutor-web-viewer-proof.mjs",
+      "scripts/tocktutor-marketplace-metadata-proof.mjs"
+    ]
+  },
+  "files": [
+    {
+      "path": "plugins/plugin-marketplace/src/client/plugin.tsx",
+      "purpose": "Marketplace client surface, action styles, metadata selection and lifecycle behavior.",
+      "sha256": "360298efa61bc1c443bcee9fe69c50dfd132ada64c0f7995023fd978fd7be683",
+      "lineCount": 715,
+      "reviewedRanges": [
+        {
+          "start": 1,
+          "end": 715
+        }
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "scripts/tocktutor-web-viewer-proof.mjs",
+      "purpose": "Bounded browser proof harness with existing WebViewer/import/assistant modes and Marketplace metadata mode.",
+      "sha256": "1d016b8d07954a9573b729a126a3f85d81f540dfd01024ddfd15bd4c76592863",
+      "lineCount": 727,
+      "reviewedRanges": [
+        {
+          "start": 1,
+          "end": 727
+        }
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "scripts/tocktutor-marketplace-metadata-proof.mjs",
+      "purpose": "Reusable Marketplace metadata selection and onboarding disposal scenarios for the proof harness.",
+      "sha256": "a8b4f391660596aa0916a4192dbdbaeada918955cb01065f6ac0bedd9daccd6a",
+      "lineCount": 481,
+      "reviewedRanges": [
+        {
+          "start": 1,
+          "end": 481
+        }
+      ],
+      "status": "fully-reviewed"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": ".stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js",
+      "package": "@deepseek-ai/dsh-client-ui-theme@0.1.2-rc.1",
+      "sha256": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761",
+      "themeSheets": [
+        "base",
+        "corner_shape",
+        "design_platform",
+        "scrollbar",
+        "gradient_shadow_text",
+        "shiki"
+      ]
+    },
+    {
+      "path": "plugins/skins/src/client/tailwind.css",
+      "sha256": "6ccde226620e24390b600423c8f222e0e24cb456a0a0c70d5161bf8b12aad4d6"
+    },
+    {
+      "path": "plugins/ui/src/button.tsx",
+      "sha256": "28122e50cf2a76232a3bc5ad6db2dbbef32c8dcbb3e3c99fd3037327349eaa53"
+    }
+  ],
+  "findingCount": 1,
+  "findings": [
+    {
+      "id": "MKT-02",
+      "severity": "P3",
+      "title": "Marketplace primary action used the inverted brand token as its foreground",
+      "impact": "In the canonical dark theme the primary action rendered near-white text over a near-white brand background, making the action label effectively unreadable at a 1:1 contrast ratio.",
+      "affectedPath": "plugins/plugin-marketplace/src/client/plugin.tsx",
+      "affectedRange": "line 70",
+      "evidence": "BUTTON_CLASSES paired data-[primary=true]:bg-brand with data-[primary=true]:text-brand-foreground. The pinned theme maps brand-foreground to the inverted brand alias, while the standard Button component pairs primary fill with primary-foreground. The pre-fix real-component diagnostic measured foreground rgb(249, 250, 251) and background rgb(249, 250, 251), contrast 1:1.",
+      "fix": "Changed only the primary action foreground class from text-brand-foreground to text-primary-foreground, preserving the brand background.",
+      "fixStatus": "fixed in source; parent independently verified controlled RED/GREEN, focused tests/types and captured readable labels; actual Desktop acceptance remains open",
+      "verification": "Pre-fix RED and post-fix GREEN isolated component diagnostics are recorded below. Parent independently reviewed the source diff and separately ran the same proof."
+    }
+  ],
+  "harnessCorrections": [
+    {
+      "issue": "Marketplace fixture body used browser-default serif typography and controls did not inherit the application font/color.",
+      "correction": "Marketplace mode now applies the standard DSH body font/background/text variables and makes button/input inherit font and color, following the existing sidebar settings proof fixture. This is fixture setup only; the original WebViewer/import/assistant modes remain intact."
+    },
+    {
+      "issue": "The first interaction proof asserted pending state immediately after dispatch, before React committed the busy label.",
+      "correction": "The helper now waits for the header button to display Working… and become disabled before asserting that controls remain busy. This was a proof synchronization race, not a product defect."
+    },
+    {
+      "issue": "A fixture plugin factory initially omitted the plugin id used to distinguish selection and dispatch routes.",
+      "correction": "The helper fixture now supplies each plugin id explicitly and asserts the public selection/dispatch sequence by plugin id."
+    },
+    {
+      "issue": "A capture could otherwise be produced before checking whether the action label was visually usable.",
+      "correction": "Marketplace and onboarding capture paths now assert visible action text, the expected sans font, and at least 4.5:1 text contrast before capturing. Marketplace failure-state capture is suppressed when readiness assertions fail."
+    }
+  ],
+  "testEvidence": {
+    "red": {
+      "command": "node scripts/tocktutor-web-viewer-proof.mjs --marketplace-metadata --timeout 60000",
+      "result": "failed as expected before the foreground fix at the pre-capture visual assertion",
+      "diagnostic": {
+        "label": "Preview install",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(249, 250, 251)",
+        "contrastRatio": 1,
+        "font": "sans"
+      },
+      "capturesWritten": 0,
+      "cleanupVerified": true,
+      "rootPid": 90093,
+      "evidencePath": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-aaf9Ts/proof.json"
+    },
+    "green": {
+      "command": "node scripts/tocktutor-web-viewer-proof.mjs --marketplace-metadata --timeout 60000",
+      "result": "passed",
+      "rootPid": 92294,
+      "evidencePath": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-TuuWuB",
+      "scenarios": [
+        "Select Two while One's repository stats request is deferred: only One is dispatched and controls remain busy.",
+        "After One resolves, Two is automatically dispatched; the busy state lasts through Two, stale alerts do not appear, and details remain on Plugin Two.",
+        "Dispose/unmount during deferred refresh and confirm clean teardown.",
+        "Dispose onboarding setup while the chooser is deferred; the late chooser result does not open a workspace or write credentials, and setup remains removed."
+      ],
+      "geometry": {
+        "cssViewport": "1512x949",
+        "deviceScaleFactor": 2,
+        "capturePixels": "3024x1898",
+        "colorScheme": "dark",
+        "skin": null,
+        "route": "/marketplace-metadata",
+        "activePanel": "settings.plugins.tab"
+      },
+      "visualAssertions": {
+        "marketplacePrimaryAction": {
+          "text": "Preview install",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(249, 250, 251)",
+          "font": "12px sans-serif",
+          "contrastRatio": 18.082282383551934
+        },
+        "onboardingChooseFolder": {
+          "text": "Choose Folder",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(35, 35, 36)",
+          "font": "14px sans-serif",
+          "contrastRatio": 15.026101925946511
+        }
+      },
+      "runtimeAndNetwork": {
+        "browserErrors": 0,
+        "browserWarnings": 0,
+        "failedRequests": 0,
+        "externalRequests": 0
+      },
+      "cleanup": {
+        "verified": true,
+        "remainingProcesses": 0,
+        "remainingBrowserSessionRows": 0,
+        "serverStopped": true,
+        "inMemoryEsbuildStopped": true
+      },
+      "privateScreenshots": [
+        {
+          "name": "Marketplace primary action",
+          "sha256": "10d69b63a64c0095272c8a243105882124ca7840da5f1462877da9967d502892",
+          "pixels": "3024x1898",
+          "bytes": 145227,
+          "published": false,
+          "visuallyInspected": true
+        },
+        {
+          "name": "Onboarding Choose Folder",
+          "sha256": "7f2801f728fbd43773add8e154c45265043bd1b8c86a80f8403e5c6ecbd911a3",
+          "pixels": "3024x1898",
+          "bytes": 69231,
+          "published": false,
+          "visuallyInspected": true
+        }
+      ]
+    },
+    "additionalChecks": [
+      "node --check passed for both proof scripts.",
+      "The embedded browser program parsed with new Function(...).",
+      "git diff --check passed."
+    ]
+  },
+  "verificationLimits": [
+    "The GREEN results are isolated headless component diagnostics using controlled in-memory bridge, catalog, repository-stats, locale, workspace, and credential adapters. They exercise the actual Marketplace component and the actual onboarding setup function, but do not run the full DSH application or perform Marketplace network/native work.",
+    "The screenshots are private diagnostic artifacts and were not published.",
+    "Per the stricter .pi/rules/web.md rendered-app rule, actual Desktop/guarded Electron rendered verification remains unavailable and open. No extended_display tool was available, and this task authorized no additional native or standalone app launch. These component diagnostics do not satisfy final Desktop acceptance."
+  ],
+  "unverifiedConcerns": [],
+  "reviewConclusion": "One confirmed P3 issue was independently reproduced before the fix and passed the isolated real-component diagnostic after the parent’s one-line token correction. The component and both proof scripts were fully read at the hashes above. Final rendered Desktop/Electron acceptance remains open.",
+  "parentVerification": {
+    "red": {
+      "command": ".stage/node-runtime/bin/node scripts/tocktutor-web-viewer-proof.mjs --marketplace-metadata --timeout 60000 --report .beads/reports/2026-10-20-tocktutor-marketplace-contrast-parent-red.json",
+      "rootPid": 90338,
+      "exitCode": 1,
+      "contrast": 1,
+      "screenshotsAbsent": true,
+      "cleanupVerified": true
+    },
+    "green": {
+      "command": ".stage/node-runtime/bin/node scripts/tocktutor-web-viewer-proof.mjs --marketplace-metadata --timeout 60000 --report .beads/reports/2026-10-20-tocktutor-marketplace-contrast-parent-green.json",
+      "rootPid": 90489,
+      "exitCode": 0,
+      "contrast": 18.082282383551934,
+      "onboardingContrast": 15.026101925946511,
+      "lifecycleScenarios": 4,
+      "browserErrors": 0,
+      "browserWarnings": 0,
+      "externalRequests": 0,
+      "failedRequests": 0,
+      "cleanupVerified": true
+    },
+    "focused": {
+      "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/plugin-marketplace-view.test.ts tests/plugin-marketplace.test.ts",
+      "exitCode": 0,
+      "tests": 47
+    },
+    "types": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --ignoreConfig --noEmit --target ES2024 --module NodeNext --moduleResolution NodeNext --lib ES2024,DOM --jsx react-jsx --types node --allowImportingTsExtensions --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck tests/plugin-marketplace-view.test.ts plugins/plugin-marketplace/src/client/plugin.tsx",
+      "exitCode": 0
+    },
+    "reactDoctor": {
+      "command": "react-doctor --project plugins/plugin-marketplace --scope changed --base 8d866be4 --verbose --no-supply-chain --no-score --json-out /tmp/tocktutor-marketplace-contrast-react-doctor-20261020.json",
+      "exitCode": 0,
+      "changedFiles": 1,
+      "newDiagnostics": 0,
+      "numericScore": "not requested; no numerical score-regression claim"
+    },
+    "tokenArithmetic": ".beads/reports/2026-10-20-tocktutor-marketplace-token-contrast.json",
+    "combinedModeRerun": {
+      "report": ".beads/reports/2026-10-20-tocktutor-combined-contrast-era-parent-browser-proof.json",
+      "rootPid": 91238,
+      "exitCode": 0,
+      "cleanupVerified": true
+    },
+    "publication": ".beads/reports/2026-10-20-tocktutor-marketplace-onboarding-evidence/publication.json",
+    "requiredDesktopVerification": "Open; extended_display tool unavailable. No Electron launch was attempted. Isolated component diagnostics do not satisfy final Desktop rendered verification under .pi/rules/web.md."
+  }
+}

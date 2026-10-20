@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Marketplace Metadata Browser Verification",
+  "date": "2026-10-20",
+  "findingCount": 0,
+  "outcome": "passed",
+  "commands": {
+    "invocation": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "/Users/taowang/projects/tockteam/scripts/tocktutor-web-viewer-proof.mjs",
+      "--marketplace-metadata",
+      "--timeout",
+      "60000",
+      "--report",
+      ".beads/reports/2026-10-20-tocktutor-marketplace-contrast-parent-green.json"
+    ],
+    "playwrightCli": [
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-90489",
+        "open",
+        "http://127.0.0.1:53944/marketplace-metadata",
+        "--config=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/playwright.json"
+      ],
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-90489",
+        "run-code",
+        "async page => {\n    const pageErrors = [], consoleErrors = [], consoleWarnings = [], requests = [], failedRequests = []\n    page.on('pageerror', error => pageErrors.push(error.message))\n    page.on('console', message => {\n      if (message.type() === 'error') consoleErrors.push(message.text())\n      if (message.type() === 'warning') consoleWarnings.push(message.text())\n    })\n    page.on('request', request => requests.push(request.url()))\n    page.on('requestfailed', request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText ?? null }))\n    const inspectVisual = selector => page.evaluate(selector => {\n      const element = document.querySelector(selector)\n      if (!element) return null\n      const style = getComputedStyle(element)\n      const rect = element.getBoundingClientRect()\n      const channels = value => {\n        const values = value.match(/[0-9.]+/gu)?.map(Number) ?? []\n        if ((values.length !== 3 && values.length !== 4) || (values.length === 4 && values[3] !== 1)) return null\n        return values.slice(0, 3)\n      }\n      const luminance = color => {\n        if (!color) return null\n        const linear = color.map(value => {\n          const channel = value / 255\n          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4\n        })\n        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]\n      }\n      const foregroundLuminance = luminance(channels(style.color))\n      const backgroundLuminance = luminance(channels(style.backgroundColor))\n      const contrastRatio = foregroundLuminance === null || backgroundLuminance === null\n        ? null\n        : (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) / (Math.min(foregroundLuminance, backgroundLuminance) + 0.05)\n      return {\n        text: (element.innerText ?? element.textContent ?? '').trim(),\n        visible: rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden',\n        foreground: style.color,\n        background: style.backgroundColor,\n        fontFamily: style.fontFamily,\n        fontSize: style.fontSize,\n        contrastRatio,\n      }\n    }, selector)\n    const readability = (facts, expectedLabel, bodyFontFamily) => {\n      const checks = {\n        visible: facts?.visible === true,\n        label: typeof facts?.text === 'string' && facts.text.includes(expectedLabel),\n        bodyUsesSansFont: bodyFontFamily.includes('sans-serif'),\n        labelUsesSansFont: facts?.fontFamily?.includes('sans-serif') === true,\n        contrastAtLeast4_5: typeof facts?.contrastRatio === 'number' && facts.contrastRatio >= 4.5,\n      }\n      return { facts, bodyFontFamily, checks, passed: Object.values(checks).every(Boolean) }\n    }\n    await page.addInitScript(() => {\n      const errors = [], warnings = []\n      Object.defineProperty(window, '__marketplaceRuntimeErrors', { configurable: false, value: errors })\n      Object.defineProperty(window, '__marketplaceRuntimeWarnings', { configurable: false, value: warnings })\n      addEventListener('error', event => errors.push({ type: 'error', message: event.message, source: event.filename, line: event.lineno }))\n      addEventListener('unhandledrejection', event => errors.push({ type: 'unhandledrejection', message: String(event.reason) }))\n      for (const method of ['error', 'warn']) {\n        const original = console[method].bind(console)\n        console[method] = (...args) => {\n          const entry = { type: 'console.' + method, message: args.map(String).join(' ') }\n          if (method === 'error') errors.push(entry)\n          else warnings.push(entry)\n          original(...args)\n        }\n      }\n    })\n    await page.reload({ waitUntil: 'domcontentloaded' })\n    const root = page.locator('[data-tockteam-plugin-marketplace-settings]')\n    await root.waitFor({ state: 'visible' })\n    const cardOne = page.locator('button[data-tockteam-marketplace-plugin=\"plugin-one\"]')\n    const cardTwo = page.locator('button[data-tockteam-marketplace-plugin=\"plugin-two\"]')\n    const refresh = root.locator('header button').first()\n    await cardOne.waitFor({ state: 'visible' })\n    await page.waitForFunction(() => window.__proof.initialRefreshCompleted && document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')?.textContent?.trim() === 'Refresh' && !document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')?.disabled)\n    const statsCommands = () => page.evaluate(() => window.__proof.dispatches.filter(command => command.type === 'load-repository-stats').map(command => command.pluginId))\n    const assertBusyAndSelectable = async selectedId => {\n      const state = await page.evaluate(() => {\n        const root = document.querySelector('[data-tockteam-plugin-marketplace-settings]')\n        const refresh = root?.querySelector('header button')\n        const cards = [...(root?.querySelectorAll('[data-tockteam-marketplace-plugin]') ?? [])]\n        return { refreshText: refresh?.textContent?.trim() ?? null, refreshDisabled: refresh?.disabled ?? null, cards: cards.map(card => ({ id: card.getAttribute('data-tockteam-marketplace-plugin'), selected: card.getAttribute('data-selected') === 'true', disabled: card.disabled })) }\n      })\n      if (state.refreshText !== 'Working…' || state.refreshDisabled !== true) throw new Error('Marketplace controls did not stay busy during repository metadata loading: ' + JSON.stringify(state))\n      if (state.cards.some(card => card.disabled)) throw new Error('Plugin cards must remain selectable while repository metadata is loading: ' + JSON.stringify(state.cards))\n      if (selectedId !== undefined && state.cards.find(card => card.id === selectedId)?.selected !== true) throw new Error('The selected Marketplace card did not remain visible: ' + JSON.stringify(state.cards))\n      return state\n    }\n\n    await cardOne.click()\n    await page.waitForFunction(() => window.__proof.dispatches.filter(command => command.type === 'load-repository-stats').length === 1)\n    await page.waitForFunction(() => {\n      const refresh = document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')\n      return refresh?.textContent?.trim() === 'Working…' && refresh.disabled\n    })\n    const firstBusy = await assertBusyAndSelectable('plugin-one')\n    await cardTwo.click()\n    await page.waitForFunction(() => document.querySelector('button[data-tockteam-marketplace-plugin=\"plugin-two\"]')?.getAttribute('data-selected') === 'true')\n    await page.waitForTimeout(50)\n    const whileFirstDeferred = await assertBusyAndSelectable('plugin-two')\n    const beforeFirstResolution = await statsCommands()\n    if (JSON.stringify(beforeFirstResolution) !== '[\"plugin-one\"]') throw new Error('Selecting Plugin Two dispatched its metadata request before Plugin One settled: ' + JSON.stringify(beforeFirstResolution))\n    const firstDetails = await page.locator('[aria-label=\"Plugin Two details\"]').innerText()\n    if (!firstDetails.includes('Plugin Two')) throw new Error('Plugin Two details did not follow the current selection while its metadata was queued.')\n\n    await page.evaluate(() => window.__proof.finishStats('plugin-one'))\n    await page.waitForFunction(() => window.__proof.dispatches.filter(command => command.type === 'load-repository-stats').length === 2)\n    const whileSecondDeferred = await assertBusyAndSelectable('plugin-two')\n    const afterFirstResolution = await statsCommands()\n    if (JSON.stringify(afterFirstResolution) !== '[\"plugin-one\",\"plugin-two\"]') throw new Error('Queued Marketplace metadata dispatch order changed: ' + JSON.stringify(afterFirstResolution))\n    await page.evaluate(() => window.__proof.finishStats('plugin-two'))\n    await page.waitForFunction(() => {\n      const refresh = document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')\n      return refresh?.textContent?.trim() === 'Refresh' && !refresh.disabled\n    })\n    const alerts = await root.locator('[role=\"alert\"]').allTextContents()\n    if (alerts.some(text => text.trim() !== '')) throw new Error('Marketplace displayed a stale metadata error: ' + JSON.stringify(alerts))\n    const finalDetails = await page.locator('[aria-label=\"Plugin Two details\"]').innerText()\n    if (!finalDetails.includes('Plugin Two')) throw new Error('Plugin Two details were replaced after its queued metadata completed.')\n    const visible = await page.evaluate(() => {\n      const root = document.querySelector('[data-tockteam-plugin-marketplace-settings]')\n      const refresh = root?.querySelector('header button')\n      const cards = [...(root?.querySelectorAll('[data-tockteam-marketplace-plugin]') ?? [])]\n      return {\n        geometry: [innerWidth, innerHeight, devicePixelRatio],\n        route: location.pathname,\n        slotName: window.__proof.slotName,\n        slotId: window.__proof.slotId,\n        visible: root !== null && root.getBoundingClientRect().width > 0,\n        selectedId: cards.find(card => card.getAttribute('data-selected') === 'true')?.getAttribute('data-tockteam-marketplace-plugin') ?? null,\n        cards: cards.map(card => ({ id: card.getAttribute('data-tockteam-marketplace-plugin'), disabled: card.disabled })),\n        refreshText: refresh?.textContent?.trim() ?? null,\n        refreshDisabled: refresh?.disabled ?? null,\n        detailsText: document.querySelector('[aria-label=\"Plugin Two details\"]')?.textContent?.trim() ?? null,\n        alerts: Array.from(root?.querySelectorAll('[role=\"alert\"]') ?? []).map(alert => alert.textContent?.trim() ?? ''),\n        inlineColorScheme: document.documentElement.style.colorScheme,\n        computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\n        rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\n        bodySkin: document.body.dataset.tockteamSkin ?? null,\n        dispatches: window.__proof.dispatches,\n        runtimeErrors: window.__marketplaceRuntimeErrors,\n        runtimeWarnings: window.__marketplaceRuntimeWarnings,\n      }\n    })\n    if (JSON.stringify(visible.geometry) !== '[1512,949,2]' || visible.route !== '/marketplace-metadata' || visible.slotName !== 'settings.plugins.tab' || visible.slotId !== 'tockteam-plugin-marketplace' || !visible.visible) throw new Error('Marketplace route, slot, or viewport mismatch: ' + JSON.stringify(visible))\n    if (visible.inlineColorScheme !== 'dark' || visible.computedColorScheme !== 'dark' || visible.rootSkin !== null || visible.bodySkin !== null) throw new Error('Marketplace proof must use built-in dark appearance with no active skin: ' + JSON.stringify(visible))\n    if (visible.selectedId !== 'plugin-two' || visible.refreshText !== 'Refresh' || visible.refreshDisabled || visible.alerts.some(text => text !== '')) throw new Error('Marketplace selection or pending/error state did not settle: ' + JSON.stringify(visible))\n    if (JSON.stringify(await statsCommands()) !== '[\"plugin-one\",\"plugin-two\"]') throw new Error('Unexpected repository metadata command sequence: ' + JSON.stringify(await statsCommands()))\n    const bodyFontFamily = await page.evaluate(() => getComputedStyle(document.body).fontFamily)\n    const primaryActionVisual = await inspectVisual('aside[aria-label=\"Plugin Two details\"] button[data-primary=\"true\"]')\n    const primaryActionReadability = readability(primaryActionVisual, 'Preview install', bodyFontFamily)\n    if (!primaryActionReadability.passed) return JSON.stringify({\n      geometry: visible.geometry,\n      route: visible.route,\n      activePanel: visible.slotName,\n      visibleState: visible,\n      visualReadability: { marketplacePrimaryAction: primaryActionReadability, onboardingChooseFolder: null, passed: false },\n      failure: 'Marketplace primary action failed its pre-capture text/font/contrast assertions.',\n      screenshot: null,\n    })\n    const screenshot = \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-marketplace-metadata-proof.png\"\n    await page.screenshot({ path: screenshot, scale: 'device' })\n\n    await refresh.click()\n    await page.waitForFunction(() => window.__proof.refreshCalls === 2 && document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')?.textContent?.trim() === 'Working…')\n    const busyBeforeDispose = await assertBusyAndSelectable('plugin-two')\n    await page.evaluate(() => window.__proof.dispose())\n    await page.evaluate(() => window.__proof.resolveDisposalRefresh())\n    await page.waitForFunction(() => window.__proof.disposalRefreshSettled)\n    await page.waitForTimeout(50)\n    const disposed = await page.evaluate(() => ({\n      disposed: window.__proof.disposed,\n      unmounted: document.querySelector('[data-tockteam-plugin-marketplace-settings]') === null,\n      slotUnregisterCount: window.__proof.slotUnregisterCount,\n      localeUnregisterCount: window.__proof.localeUnregisterCount,\n      deferredRefreshSettled: window.__proof.disposalRefreshSettled,\n    }))\n    if (!disposed.disposed || !disposed.unmounted || disposed.slotUnregisterCount !== 1 || disposed.localeUnregisterCount !== 1 || !disposed.deferredRefreshSettled) throw new Error('Marketplace dispose/unmount did not release registrations and settle the deferred request: ' + JSON.stringify(disposed))\n\n    await page.evaluate(() => window.__proof.onboarding.start())\n    const setupDialog = page.locator('dialog[data-tockteam-onboarding=\"true\"]')\n    await setupDialog.waitFor({ state: 'visible' })\n    await page.waitForFunction(() => {\n      const dialog = document.querySelector('dialog[data-tockteam-onboarding=\"true\"]')\n      return dialog?.open === true && dialog.querySelector('h2')?.textContent === 'Choose a Workspace'\n    })\n    const onboardingVisible = await page.evaluate(() => {\n      const dialog = document.querySelector('dialog[data-tockteam-onboarding=\"true\"]')\n      const button = dialog?.querySelector('#tockteam-onboarding-choose')\n      return {\n        geometry: [innerWidth, innerHeight, devicePixelRatio],\n        open: dialog?.open ?? false,\n        heading: dialog?.querySelector('h2')?.textContent ?? null,\n        chooseButton: button?.textContent?.trim() ?? null,\n        chooseDisabled: button?.disabled ?? null,\n        inlineColorScheme: document.documentElement.style.colorScheme,\n        computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\n        rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\n        bodySkin: document.body.dataset.tockteamSkin ?? null,\n      }\n    })\n    if (JSON.stringify(onboardingVisible.geometry) !== '[1512,949,2]' || !onboardingVisible.open || onboardingVisible.heading !== 'Choose a Workspace' || onboardingVisible.chooseDisabled || !onboardingVisible.chooseButton?.includes('Choose Folder')) throw new Error('Desktop onboarding setup dialog was not visible and ready: ' + JSON.stringify(onboardingVisible))\n    if (onboardingVisible.inlineColorScheme !== 'dark' || onboardingVisible.computedColorScheme !== 'dark' || onboardingVisible.rootSkin !== null || onboardingVisible.bodySkin !== null) throw new Error('Onboarding proof must use built-in dark appearance with no active skin: ' + JSON.stringify(onboardingVisible))\n    const onboardingChooseVisual = await inspectVisual('#tockteam-onboarding-choose')\n    const onboardingChooseReadability = readability(onboardingChooseVisual, 'Choose Folder', bodyFontFamily)\n    if (!onboardingChooseReadability.passed) throw new Error('Onboarding choose-folder action failed its pre-capture text/font/contrast assertions: ' + JSON.stringify(onboardingChooseReadability))\n    const onboardingScreenshot = \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-desktop-onboarding-disposal-proof.png\"\n    await page.screenshot({ path: onboardingScreenshot, scale: 'device' })\n    await setupDialog.getByRole('button', { name: 'Choose Folder', exact: true }).click()\n    await page.waitForFunction(() => window.__proof.onboarding.chooseCalls === 1)\n    const onboardingPending = await page.evaluate(() => ({\n      chooseCalls: window.__proof.onboarding.chooseCalls,\n      chooseDisabled: document.querySelector('#tockteam-onboarding-choose')?.disabled ?? null,\n      openPathsCalls: window.__proof.onboarding.openPathsCalls,\n      dialogOpen: document.querySelector('dialog[data-tockteam-onboarding=\"true\"]')?.open ?? false,\n    }))\n    if (onboardingPending.chooseCalls !== 1 || !onboardingPending.chooseDisabled || !onboardingPending.dialogOpen || onboardingPending.openPathsCalls !== 0) throw new Error('Deferred onboarding chooser did not remain pending before disposal: ' + JSON.stringify(onboardingPending))\n    await page.evaluate(() => window.__proof.onboarding.dispose())\n    const onboardingRemovedBeforeLateResult = await page.evaluate(() => ({\n      disposed: window.__proof.onboarding.disposed,\n      dialogCount: document.querySelectorAll('dialog[data-tockteam-onboarding=\"true\"]').length,\n      openDialogCount: document.querySelectorAll('dialog[open]').length,\n    }))\n    if (!onboardingRemovedBeforeLateResult.disposed || onboardingRemovedBeforeLateResult.dialogCount !== 0 || onboardingRemovedBeforeLateResult.openDialogCount !== 0) throw new Error('Disposed onboarding contribution left its setup dialog mounted: ' + JSON.stringify(onboardingRemovedBeforeLateResult))\n    await page.evaluate(() => window.__proof.onboarding.resolveWorkspace(['/tmp/late-onboarding-browser-fixture']))\n    await page.waitForFunction(() => window.__proof.onboarding.chooserSettled)\n    await page.waitForTimeout(50)\n    const onboardingFinal = await page.evaluate(() => ({\n      disposed: window.__proof.onboarding.disposed,\n      chooserSettled: window.__proof.onboarding.chooserSettled,\n      chooseCalls: window.__proof.onboarding.chooseCalls,\n      openPathsCalls: window.__proof.onboarding.openPathsCalls,\n      openedPaths: window.__proof.onboarding.openedPaths,\n      dialogCount: document.querySelectorAll('dialog[data-tockteam-onboarding=\"true\"]').length,\n      openDialogCount: document.querySelectorAll('dialog[open]').length,\n      completeCalls: window.__proof.onboarding.completeCalls,\n      credentialsDescribeCalls: window.__proof.onboarding.credentialsDescribeCalls,\n      credentialsWriteCalls: window.__proof.onboarding.credentialsWriteCalls,\n    }))\n    if (!onboardingFinal.disposed || !onboardingFinal.chooserSettled || onboardingFinal.chooseCalls !== 1 || onboardingFinal.openPathsCalls !== 0 || onboardingFinal.openedPaths.length !== 0 || onboardingFinal.dialogCount !== 0 || onboardingFinal.openDialogCount !== 0 || onboardingFinal.completeCalls !== 0 || onboardingFinal.credentialsWriteCalls !== 0) throw new Error('Late chooser response escaped the disposed onboarding lifecycle: ' + JSON.stringify(onboardingFinal))\n\n    const requestOrigin = new URL(page.url()).origin\n    const externalRequests = requests.filter(url => /^https?:/u.test(url) && new URL(url).origin !== requestOrigin)\n    const networkEvidence = { requests, failedRequests, externalRequests }\n    const runtimeErrors = await page.evaluate(() => window.__marketplaceRuntimeErrors)\n    const runtimeWarnings = await page.evaluate(() => window.__marketplaceRuntimeWarnings)\n    const browserErrors = [...runtimeErrors, ...pageErrors.map(message => ({ type: 'pageerror', message })), ...consoleErrors.map(message => ({ type: 'console.error', message }))]\n    const browserWarnings = [...runtimeWarnings, ...consoleWarnings.map(message => ({ type: 'console.warning', message }))]\n    if (externalRequests.length || failedRequests.length) throw new Error('Marketplace proof made an unexpected or failed request: ' + JSON.stringify(networkEvidence))\n    if (browserErrors.length || browserWarnings.length) throw new Error('Marketplace browser runtime errors or warnings: ' + JSON.stringify({ browserErrors, browserWarnings }))\n    return JSON.stringify({\n      geometry: visible.geometry,\n      theme: { inline: visible.inlineColorScheme, computed: visible.computedColorScheme, rootSkin: visible.rootSkin, bodySkin: visible.bodySkin },\n      route: visible.route,\n      activePanel: visible.slotName,\n      visibleState: visible,\n      scenarios: [\n        { name: 'select-two-while-one-metadata-is-deferred', dispatchedBeforeResolution: beforeFirstResolution, selected: 'plugin-two', cardsStayedSelectable: true, refreshStayedBusy: firstBusy.refreshText === whileFirstDeferred.refreshText && whileFirstDeferred.refreshDisabled, passed: true },\n        { name: 'queued-two-loads-after-one-and-pending-does-not-clear-between', dispatchOrder: afterFirstResolution, firstPending: whileFirstDeferred.refreshText, secondPending: whileSecondDeferred.refreshText, finalRefresh: visible.refreshText, staleAlerts: visible.alerts, passed: true },\n        { name: 'dispose-unmount-settles-late-refresh-without-stale-ui', busyBeforeDispose, disposed, passed: true },\n        { name: 'disposed-onboarding-ignores-late-workspace-choice', setup: onboardingVisible, chooserWhilePending: onboardingPending, removedBeforeLateResult: onboardingRemovedBeforeLateResult, finalState: onboardingFinal, passed: true },\n      ],\n      disposal: disposed,\n      onboardingLifecycle: { visible: onboardingVisible, pending: onboardingPending, removedBeforeLateResult: onboardingRemovedBeforeLateResult, finalState: onboardingFinal, screenshot: onboardingScreenshot },\n      visualReadability: { marketplacePrimaryAction: primaryActionReadability, onboardingChooseFolder: onboardingChooseReadability, passed: true },\n      browserErrors,\n      browserWarnings,\n      networkEvidence,\n      screenshot,\n    })\n  }"
+      ],
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-90489",
+        "close"
+      ]
+    ],
+    "browser": "Chromium headless; --use-mock-keychain; HOME preserved",
+    "fixtureBuild": "in-memory esbuild bundle; Tailwind CSS built in memory"
+  },
+  "coverage": {
+    "assertions": [
+      {
+        "name": "select-two-while-one-metadata-is-deferred",
+        "dispatchedBeforeResolution": [
+          "plugin-one"
+        ],
+        "selected": "plugin-two",
+        "cardsStayedSelectable": true,
+        "refreshStayedBusy": true,
+        "passed": true
+      },
+      {
+        "name": "queued-two-loads-after-one-and-pending-does-not-clear-between",
+        "dispatchOrder": [
+          "plugin-one",
+          "plugin-two"
+        ],
+        "firstPending": "Working…",
+        "secondPending": "Working…",
+        "finalRefresh": "Refresh",
+        "staleAlerts": [],
+        "passed": true
+      },
+      {
+        "name": "dispose-unmount-settles-late-refresh-without-stale-ui",
+        "busyBeforeDispose": {
+          "refreshText": "Working…",
+          "refreshDisabled": true,
+          "cards": [
+            {
+              "id": "plugin-one",
+              "selected": false,
+              "disabled": false
+            },
+            {
+              "id": "plugin-two",
+              "selected": true,
+              "disabled": false
+            }
+          ]
+        },
+        "disposed": {
+          "disposed": true,
+          "unmounted": true,
+          "slotUnregisterCount": 1,
+          "localeUnregisterCount": 1,
+          "deferredRefreshSettled": true
+        },
+        "passed": true
+      },
+      {
+        "name": "disposed-onboarding-ignores-late-workspace-choice",
+        "setup": {
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "open": true,
+          "heading": "Choose a Workspace",
+          "chooseButton": "Choose Folder\n              Pick a folder for your first session.",
+          "chooseDisabled": false,
+          "inlineColorScheme": "dark",
+          "computedColorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null
+        },
+        "chooserWhilePending": {
+          "chooseCalls": 1,
+          "chooseDisabled": true,
+          "openPathsCalls": 0,
+          "dialogOpen": true
+        },
+        "removedBeforeLateResult": {
+          "disposed": true,
+          "dialogCount": 0,
+          "openDialogCount": 0
+        },
+        "finalState": {
+          "disposed": true,
+          "chooserSettled": true,
+          "chooseCalls": 1,
+          "openPathsCalls": 0,
+          "openedPaths": [],
+          "dialogCount": 0,
+          "openDialogCount": 0,
+          "completeCalls": 0,
+          "credentialsDescribeCalls": 1,
+          "credentialsWriteCalls": 0
+        },
+        "passed": true
+      }
+    ],
+    "hostApiCalls": [
+      {
+        "type": "refresh"
+      },
+      {
+        "type": "load-repository-stats",
+        "pluginId": "plugin-one"
+      },
+      {
+        "type": "load-repository-stats",
+        "pluginId": "plugin-two"
+      }
+    ],
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "theme": {
+      "requested": "dark",
+      "inlineColorScheme": "dark",
+      "computedColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null
+    },
+    "route": "/marketplace-metadata",
+    "phase": "component-mounted",
+    "activePanel": "settings.plugins.tab",
+    "editorMode": null,
+    "visibleState": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/marketplace-metadata",
+      "slotName": "settings.plugins.tab",
+      "slotId": "tockteam-plugin-marketplace",
+      "visible": true,
+      "selectedId": "plugin-two",
+      "cards": [
+        {
+          "id": "plugin-one",
+          "disabled": false
+        },
+        {
+          "id": "plugin-two",
+          "disabled": false
+        }
+      ],
+      "refreshText": "Refresh",
+      "refreshDisabled": false,
+      "detailsText": "Plugin TwoBundlePlugin Two metadata fixtureCategorypluginsMechanismBundleUpdatedUnknownStars3Forks1Open Issues and Pull Requests2LanguageTypeScriptLicenseMITRepositoryexample/plugin-twoSource TrustCommunity sourceRuntime boundaryOfficial Profile bundle mechanismPreview installView source",
+      "alerts": [],
+      "inlineColorScheme": "dark",
+      "computedColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "dispatches": [
+        {
+          "type": "refresh"
+        },
+        {
+          "type": "load-repository-stats",
+          "pluginId": "plugin-one"
+        },
+        {
+          "type": "load-repository-stats",
+          "pluginId": "plugin-two"
+        }
+      ],
+      "runtimeErrors": [],
+      "runtimeWarnings": []
+    },
+    "browserErrors": [],
+    "externalRequests": [],
+    "browserWarnings": [],
+    "visualReadability": {
+      "marketplacePrimaryAction": {
+        "facts": {
+          "text": "Preview install",
+          "visible": true,
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(249, 250, 251)",
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+          "fontSize": "12px",
+          "contrastRatio": 18.082282383551934
+        },
+        "bodyFontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "checks": {
+          "visible": true,
+          "label": true,
+          "bodyUsesSansFont": true,
+          "labelUsesSansFont": true,
+          "contrastAtLeast4_5": true
+        },
+        "passed": true
+      },
+      "onboardingChooseFolder": {
+        "facts": {
+          "text": "Choose Folder\nPick a folder for your first session.",
+          "visible": true,
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(35, 35, 36)",
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "contrastRatio": 15.026101925946511
+        },
+        "bodyFontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "checks": {
+          "visible": true,
+          "label": true,
+          "bodyUsesSansFont": true,
+          "labelUsesSansFont": true,
+          "contrastAtLeast4_5": true
+        },
+        "passed": true
+      },
+      "passed": true
+    },
+    "cleanup": {
+      "verified": true,
+      "remaining": [],
+      "processGroups": [
+        90516,
+        90525,
+        90526,
+        90564,
+        90610
+      ],
+      "observed": [
+        {
+          "pid": 90516,
+          "ppid": 90489,
+          "pgid": 90516,
+          "startedAt": "Tue Oct 20 09:40:22 2026",
+          "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-90489 open http://127.0.0.1:53944/marketplace-metadata --config=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/playwright.json"
+        },
+        {
+          "pid": 90525,
+          "ppid": 1,
+          "pgid": 90525,
+          "startedAt": "Tue Oct 20 09:40:22 2026",
+          "command": "/opt/homebrew/Cellar/node@24/24.22.0/bin/node /Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/entry/cliDaemon.js tocktutor-web-viewer-90489 --config=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/playwright.json"
+        },
+        {
+          "pid": 90526,
+          "ppid": 90525,
+          "pgid": 90526,
+          "startedAt": "Tue Oct 20 09:40:22 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --use-mock-keychain --disable-blink-features=AutomationControlled --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-ZC2WRd --remote-debugging-pipe --no-startup-window"
+        },
+        {
+          "pid": 90532,
+          "ppid": 90526,
+          "pgid": 90526,
+          "startedAt": "Tue Oct 20 09:40:22 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (GPU).app/Contents/MacOS/Google Chrome for Testing Helper (GPU) --type=gpu-process --gpu-recent-crash-count=0 --disable-breakpad --headless --enable-unsafe-swiftshader --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-ZC2WRd --start-stack-profiler --gpu-preferences=WAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAADAAAAAEAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --shared-files --field-trial-handle=1718379636,r,5239381913468847815,17300842931499433012,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,14662071146397456429,11300024026403845731,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=28"
+        },
+        {
+          "pid": 90533,
+          "ppid": 90526,
+          "pgid": 90526,
+          "startedAt": "Tue Oct 20 09:40:22 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --mute-audio --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-ZC2WRd --start-stack-profiler --shared-files --field-trial-handle=1718379636,r,5239381913468847815,17300842931499433012,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,14662071146397456429,11300024026403845731,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=26"
+        },
+        {
+          "pid": 90534,
+          "ppid": 90526,
+          "pgid": 90526,
+          "startedAt": "Tue Oct 20 09:40:22 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --mute-audio --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-ZC2WRd --shared-files --field-trial-handle=1718379636,r,5239381913468847815,17300842931499433012,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,14662071146397456429,11300024026403845731,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=46"
+        },
+        {
+          "pid": 90536,
+          "ppid": 90526,
+          "pgid": 90526,
+          "startedAt": "Tue Oct 20 09:40:22 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --top-chrome-webui --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-ZC2WRd --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=2682110589808 --shared-files --field-trial-handle=1718379636,r,5239381913468847815,17300842931499433012,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,14662071146397456429,11300024026403845731,4 --trace-process-track-uuid=3190708991934122588 --seatbelt-client=81"
+        },
+        {
+          "pid": 90537,
+          "ppid": 90526,
+          "pgid": 90526,
+          "startedAt": "Tue Oct 20 09:40:22 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-ZC2WRd --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=2682110614414 --shared-files --field-trial-handle=1718379636,r,5239381913468847815,17300842931499433012,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,14662071146397456429,11300024026403845731,4 --trace-process-track-uuid=3190708993808206286 --seatbelt-client=81"
+        },
+        {
+          "pid": 90538,
+          "ppid": 90526,
+          "pgid": 90526,
+          "startedAt": "Tue Oct 20 09:40:22 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-ZC2WRd --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=2682110614708 --shared-files --field-trial-handle=1718379636,r,5239381913468847815,17300842931499433012,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,14662071146397456429,11300024026403845731,4 --trace-process-track-uuid=3190708992871164437 --seatbelt-client=81"
+        },
+        {
+          "pid": 90564,
+          "ppid": 90489,
+          "pgid": 90564,
+          "startedAt": "Tue Oct 20 09:40:23 2026",
+          "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-90489 run-code async page => {\\012    const pageErrors = [], consoleErrors = [], consoleWarnings = [], requests = [], failedRequests = []\\012    page.on('pageerror', error => pageErrors.push(error.message))\\012    page.on('console', message => {\\012      if (message.type() === 'error') consoleErrors.push(message.text())\\012      if (message.type() === 'warning') consoleWarnings.push(message.text())\\012    })\\012    page.on('request', request => requests.push(request.url()))\\012    page.on('requestfailed', request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText ?? null }))\\012    const inspectVisual = selector => page.evaluate(selector => {\\012      const element = document.querySelector(selector)\\012      if (!element) return null\\012      const style = getComputedStyle(element)\\012      const rect = element.getBoundingClientRect()\\012      const channels = value => {\\012        const values = value.match(/[0-9.]+/gu)?.map(Number) ?? []\\012        if ((values.length !== 3 && values.length !== 4) || (values.length === 4 && values[3] !== 1)) return null\\012        return values.slice(0, 3)\\012      }\\012      const luminance = color => {\\012        if (!color) return null\\012        const linear = color.map(value => {\\012          const channel = value / 255\\012          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4\\012        })\\012        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]\\012      }\\012      const foregroundLuminance = luminance(channels(style.color))\\012      const backgroundLuminance = luminance(channels(style.backgroundColor))\\012      const contrastRatio = foregroundLuminance === null || backgroundLuminance === null\\012        ? null\\012        : (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) / (Math.min(foregroundLuminance, backgroundLuminance) + 0.05)\\012      return {\\012        text: (element.innerText ?? element.textContent ?? '').trim(),\\012        visible: rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden',\\012        foreground: style.color,\\012        background: style.backgroundColor,\\012        fontFamily: style.fontFamily,\\012        fontSize: style.fontSize,\\012        contrastRatio,\\012      }\\012    }, selector)\\012    const readability = (facts, expectedLabel, bodyFontFamily) => {\\012      const checks = {\\012        visible: facts?.visible === true,\\012        label: typeof facts?.text === 'string' && facts.text.includes(expectedLabel),\\012        bodyUsesSansFont: bodyFontFamily.includes('sans-serif'),\\012        labelUsesSansFont: facts?.fontFamily?.includes('sans-serif') === true,\\012        contrastAtLeast4_5: typeof facts?.contrastRatio === 'number' && facts.contrastRatio >= 4.5,\\012      }\\012      return { facts, bodyFontFamily, checks, passed: Object.values(checks).every(Boolean) }\\012    }\\012    await page.addInitScript(() => {\\012      const errors = [], warnings = []\\012      Object.defineProperty(window, '__marketplaceRuntimeErrors', { configurable: false, value: errors })\\012      Object.defineProperty(window, '__marketplaceRuntimeWarnings', { configurable: false, value: warnings })\\012      addEventListener('error', event => errors.push({ type: 'error', message: event.message, source: event.filename, line: event.lineno }))\\012      addEventListener('unhandledrejection', event => errors.push({ type: 'unhandledrejection', message: String(event.reason) }))\\012      for (const method of ['error', 'warn']) {\\012        const original = console[method].bind(console)\\012        console[method] = (...args) => {\\012          const entry = { type: 'console.' + method, message: args.map(String).join(' ') }\\012          if (method === 'error') errors.push(entry)\\012          else warnings.push(entry)\\012          original(...args)\\012        }\\012      }\\012    })\\012    await page.reload({ waitUntil: 'domcontentloaded' })\\012    const root = page.locator('[data-tockteam-plugin-marketplace-settings]')\\012    await root.waitFor({ state: 'visible' })\\012    const cardOne = page.locator('button[data-tockteam-marketplace-plugin=\"plugin-one\"]')\\012    const cardTwo = page.locator('button[data-tockteam-marketplace-plugin=\"plugin-two\"]')\\012    const refresh = root.locator('header button').first()\\012    await cardOne.waitFor({ state: 'visible' })\\012    await page.waitForFunction(() => window.__proof.initialRefreshCompleted && document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')?.textContent?.trim() === 'Refresh' && !document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')?.disabled)\\012    const statsCommands = () => page.evaluate(() => window.__proof.dispatches.filter(command => command.type === 'load-repository-stats').map(command => command.pluginId))\\012    const assertBusyAndSelectable = async selectedId => {\\012      const state = await page.evaluate(() => {\\012        const root = document.querySelector('[data-tockteam-plugin-marketplace-settings]')\\012        const refresh = root?.querySelector('header button')\\012        const cards = [...(root?.querySelectorAll('[data-tockteam-marketplace-plugin]') ?? [])]\\012        return { refreshText: refresh?.textContent?.trim() ?? null, refreshDisabled: refresh?.disabled ?? null, cards: cards.map(card => ({ id: card.getAttribute('data-tockteam-marketplace-plugin'), selected: card.getAttribute('data-selected') === 'true', disabled: card.disabled })) }\\012      })\\012      if (state.refreshText !== 'Working…' || state.refreshDisabled !== true) throw new Error('Marketplace controls did not stay busy during repository metadata loading: ' + JSON.stringify(state))\\012      if (state.cards.some(card => card.disabled)) throw new Error('Plugin cards must remain selectable while repository metadata is loading: ' + JSON.stringify(state.cards))\\012      if (selectedId !== undefined && state.cards.find(card => card.id === selectedId)?.selected !== true) throw new Error('The selected Marketplace card did not remain visible: ' + JSON.stringify(state.cards))\\012      return state\\012    }\\012\\012    await cardOne.click()\\012    await page.waitForFunction(() => window.__proof.dispatches.filter(command => command.type === 'load-repository-stats').length === 1)\\012    await page.waitForFunction(() => {\\012      const refresh = document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')\\012      return refresh?.textContent?.trim() === 'Working…' && refresh.disabled\\012    })\\012    const firstBusy = await assertBusyAndSelectable('plugin-one')\\012    await cardTwo.click()\\012    await page.waitForFunction(() => document.querySelector('button[data-tockteam-marketplace-plugin=\"plugin-two\"]')?.getAttribute('data-selected') === 'true')\\012    await page.waitForTimeout(50)\\012    const whileFirstDeferred = await assertBusyAndSelectable('plugin-two')\\012    const beforeFirstResolution = await statsCommands()\\012    if (JSON.stringify(beforeFirstResolution) !== '[\"plugin-one\"]') throw new Error('Selecting Plugin Two dispatched its metadata request before Plugin One settled: ' + JSON.stringify(beforeFirstResolution))\\012    const firstDetails = await page.locator('[aria-label=\"Plugin Two details\"]').innerText()\\012    if (!firstDetails.includes('Plugin Two')) throw new Error('Plugin Two details did not follow the current selection while its metadata was queued.')\\012\\012    await page.evaluate(() => window.__proof.finishStats('plugin-one'))\\012    await page.waitForFunction(() => window.__proof.dispatches.filter(command => command.type === 'load-repository-stats').length === 2)\\012    const whileSecondDeferred = await assertBusyAndSelectable('plugin-two')\\012    const afterFirstResolution = await statsCommands()\\012    if (JSON.stringify(afterFirstResolution) !== '[\"plugin-one\",\"plugin-two\"]') throw new Error('Queued Marketplace metadata dispatch order changed: ' + JSON.stringify(afterFirstResolution))\\012    await page.evaluate(() => window.__proof.finishStats('plugin-two'))\\012    await page.waitForFunction(() => {\\012      const refresh = document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')\\012      return refresh?.textContent?.trim() === 'Refresh' && !refresh.disabled\\012    })\\012    const alerts = await root.locator('[role=\"alert\"]').allTextContents()\\012    if (alerts.some(text => text.trim() !== '')) throw new Error('Marketplace displayed a stale metadata error: ' + JSON.stringify(alerts))\\012    const finalDetails = await page.locator('[aria-label=\"Plugin Two details\"]').innerText()\\012    if (!finalDetails.includes('Plugin Two')) throw new Error('Plugin Two details were replaced after its queued metadata completed.')\\012    const visible = await page.evaluate(() => {\\012      const root = document.querySelector('[data-tockteam-plugin-marketplace-settings]')\\012      const refresh = root?.querySelector('header button')\\012      const cards = [...(root?.querySelectorAll('[data-tockteam-marketplace-plugin]') ?? [])]\\012      return {\\012        geometry: [innerWidth, innerHeight, devicePixelRatio],\\012        route: location.pathname,\\012        slotName: window.__proof.slotName,\\012        slotId: window.__proof.slotId,\\012        visible: root !== null && root.getBoundingClientRect().width > 0,\\012        selectedId: cards.find(card => card.getAttribute('data-selected') === 'true')?.getAttribute('data-tockteam-marketplace-plugin') ?? null,\\012        cards: cards.map(card => ({ id: card.getAttribute('data-tockteam-marketplace-plugin'), disabled: card.disabled })),\\012        refreshText: refresh?.textContent?.trim() ?? null,\\012        refreshDisabled: refresh?.disabled ?? null,\\012        detailsText: document.querySelector('[aria-label=\"Plugin Two details\"]')?.textContent?.trim() ?? null,\\012        alerts: Array.from(root?.querySelectorAll('[role=\"alert\"]') ?? []).map(alert => alert.textContent?.trim() ?? ''),\\012        inlineColorScheme: document.documentElement.style.colorScheme,\\012        computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\\012        rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\\012        bodySkin: document.body.dataset.tockteamSkin ?? null,\\012        dispatches: window.__proof.dispatches,\\012        runtimeErrors: window.__marketplaceRuntimeErrors,\\012        runtimeWarnings: window.__marketplaceRuntimeWarnings,\\012      }\\012    })\\012    if (JSON.stringify(visible.geometry) !== '[1512,949,2]' || visible.route !== '/marketplace-metadata' || visible.slotName !== 'settings.plugins.tab' || visible.slotId !== 'tockteam-plugin-marketplace' || !visible.visible) throw new Error('Marketplace route, slot, or viewport mismatch: ' + JSON.stringify(visible))\\012    if (visible.inlineColorScheme !== 'dark' || visible.computedColorScheme !== 'dark' || visible.rootSkin !== null || visible.bodySkin !== null) throw new Error('Marketplace proof must use built-in dark appearance with no active skin: ' + JSON.stringify(visible))\\012    if (visible.selectedId !== 'plugin-two' || visible.refreshText !== 'Refresh' || visible.refreshDisabled || visible.alerts.some(text => text !== '')) throw new Error('Marketplace selection or pending/error state did not settle: ' + JSON.stringify(visible))\\012    if (JSON.stringify(await statsCommands()) !== '[\"plugin-one\",\"plugin-two\"]') throw new Error('Unexpected repository metadata command sequence: ' + JSON.stringify(await statsCommands()))\\012    const bodyFontFamily = await page.evaluate(() => getComputedStyle(document.body).fontFamily)\\012    const primaryActionVisual = await inspectVisual('aside[aria-label=\"Plugin Two details\"] button[data-primary=\"true\"]')\\012    const primaryActionReadability = readability(primaryActionVisual, 'Preview install', bodyFontFamily)\\012    if (!primaryActionReadability.passed) return JSON.stringify({\\012      geometry: visible.geometry,\\012      route: visible.route,\\012      activePanel: visible.slotName,\\012      visibleState: visible,\\012      visualReadability: { marketplacePrimaryAction: primaryActionReadability, onboardingChooseFolder: null, passed: false },\\012      failure: 'Marketplace primary action failed its pre-capture text/font/contrast assertions.',\\012      screenshot: null,\\012    })\\012    const screenshot = \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-marketplace-metadata-proof.png\"\\012    await page.screenshot({ path: screenshot, scale: 'device' })\\012\\012    await refresh.click()\\012    await page.waitForFunction(() => window.__proof.refreshCalls === 2 && document.querySelector('[data-tockteam-plugin-marketplace-settings] header button')?.textContent?.trim() === 'Working…')\\012    const busyBeforeDispose = await assertBusyAndSelectable('plugin-two')\\012    await page.evaluate(() => window.__proof.dispose())\\012    await page.evaluate(() => window.__proof.resolveDisposalRefresh())\\012    await page.waitForFunction(() => window.__proof.disposalRefreshSettled)\\012    await page.waitForTimeout(50)\\012    const disposed = await page.evaluate(() => ({\\012      disposed: window.__proof.disposed,\\012      unmounted: document.querySelector('[data-tockteam-plugin-marketplace-settings]') === null,\\012      slotUnregisterCount: window.__proof.slotUnregisterCount,\\012      localeUnregisterCount: window.__proof.localeUnregisterCount,\\012      deferredRefreshSettled: window.__proof.disposalRefreshSettled,\\012    }))\\012    if (!disposed.disposed || !disposed.unmounted || disposed.slotUnregisterCount !== 1 || disposed.localeUnregisterCount !== 1 || !disposed.deferredRefreshSettled) throw new Error('Marketplace dispose/unmount did not release registrations and settle the deferred request: ' + JSON.stringify(disposed))\\012\\012    await page.evaluate(() => window.__proof.onboarding.start())\\012    const setupDialog = page.locator('dialog[data-tockteam-onboarding=\"true\"]')\\012    await setupDialog.waitFor({ state: 'visible' })\\012    await page.waitForFunction(() => {\\012      const dialog = document.querySelector('dialog[data-tockteam-onboarding=\"true\"]')\\012      return dialog?.open === true && dialog.querySelector('h2')?.textContent === 'Choose a Workspace'\\012    })\\012    const onboardingVisible = await page.evaluate(() => {\\012      const dialog = document.querySelector('dialog[data-tockteam-onboarding=\"true\"]')\\012      const button = dialog?.querySelector('#tockteam-onboarding-choose')\\012      return {\\012        geometry: [innerWidth, innerHeight, devicePixelRatio],\\012        open: dialog?.open ?? false,\\012        heading: dialog?.querySelector('h2')?.textContent ?? null,\\012        chooseButton: button?.textContent?.trim() ?? null,\\012        chooseDisabled: button?.disabled ?? null,\\012        inlineColorScheme: document.documentElement.style.colorScheme,\\012        computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\\012        rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\\012        bodySkin: document.body.dataset.tockteamSkin ?? null,\\012      }\\012    })\\012    if (JSON.stringify(onboardingVisible.geometry) !== '[1512,949,2]' || !onboardingVisible.open || onboardingVisible.heading !== 'Choose a Workspace' || onboardingVisible.chooseDisabled || !onboardingVisible.chooseButton?.includes('Choose Folder')) throw new Error('Desktop onboarding setup dialog was not visible and ready: ' + JSON.stringify(onboardingVisible))\\012    if (onboardingVisible.inlineColorScheme !== 'dark' || onboardingVisible.computedColorScheme !== 'dark' || onboardingVisible.rootSkin !== null || onboardingVisible.bodySkin !== null) throw new Error('Onboarding proof must use built-in dark appearance with no active skin: ' + JSON.stringify(onboardingVisible))\\012    const onboardingChooseVisual = await inspectVisual('#tockteam-onboarding-choose')\\012    const onboardingChooseReadability = readability(onboardingChooseVisual, 'Choose Folder', bodyFontFamily)\\012    if (!onboardingChooseReadability.passed) throw new Error('Onboarding choose-folder action failed its pre-capture text/font/contrast assertions: ' + JSON.stringify(onboardingChooseReadability))\\012    const onboardingScreenshot = \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-desktop-onboarding-disposal-proof.png\"\\012    await page.screenshot({ path: onboardingScreenshot, scale: 'device' })\\012    await setupDialog.getByRole('button', { name: 'Choose Folder', exact: true }).click()\\012    await page.waitForFunction(() => window.__proof.onboarding.chooseCalls === 1)\\012    const onboardingPending = await page.evaluate(() => ({\\012      chooseCalls: window.__proof.onboarding.chooseCalls,\\012      chooseDisabled: document.querySelector('#tockteam-onboarding-choose')?.disabled ?? null,\\012      openPathsCalls: window.__proof.onboarding.openPathsCalls,\\012      dialogOpen: document.querySelector('dialog[data-tockteam-onboarding=\"true\"]')?.open ?? false,\\012    }))\\012    if (onboardingPending.chooseCalls !== 1 || !onboardingPending.chooseDisabled || !onboardingPending.dialogOpen || onboardingPending.openPathsCalls !== 0) throw new Error('Deferred onboarding chooser did not remain pending before disposal: ' + JSON.stringify(onboardingPending))\\012    await page.evaluate(() => window.__proof.onboarding.dispose())\\012    const onboardingRemovedBeforeLateResult = await page.evaluate(() => ({\\012      disposed: window.__proof.onboarding.disposed,\\012      dialogCount: document.querySelectorAll('dialog[data-tockteam-onboarding=\"true\"]').length,\\012      openDialogCount: document.querySelectorAll('dialog[open]').length,\\012    }))\\012    if (!onboardingRemovedBeforeLateResult.disposed || onboardingRemovedBeforeLateResult.dialogCount !== 0 || onboardingRemovedBeforeLateResult.openDialogCount !== 0) throw new Error('Disposed onboarding contribution left its setup dialog mounted: ' + JSON.stringify(onboardingRemovedBeforeLateResult))\\012    await page.evaluate(() => window.__proof.onboarding.resolveWorkspace(['/tmp/late-onboarding-browser-fixture']))\\012    await page.waitForFunction(() => window.__proof.onboarding.chooserSettled)\\012    await page.waitForTimeout(50)\\012    const onboardingFinal = await page.evaluate(() => ({\\012      disposed: window.__proof.onboarding.disposed,\\012      chooserSettled: window.__proof.onboarding.chooserSettled,\\012      chooseCalls: window.__proof.onboarding.chooseCalls,\\012      openPathsCalls: window.__proof.onboarding.openPathsCalls,\\012      openedPaths: window.__proof.onboarding.openedPaths,\\012      dialogCount: document.querySelectorAll('dialog[data-tockteam-onboarding=\"true\"]').length,\\012      openDialogCount: document.querySelectorAll('dialog[open]').length,\\012      completeCalls: window.__proof.onboarding.completeCalls,\\012      credentialsDescribeCalls: window.__proof.onboarding.credentialsDescribeCalls,\\012      credentialsWriteCalls: window.__proof.onboarding.credentialsWriteCalls,\\012    }))\\012    if (!onboardingFinal.disposed || !onboardingFinal.chooserSettled || onboardingFinal.chooseCalls !== 1 || onboardingFinal.openPathsCalls !== 0 || onboardingFinal.openedPaths.length !== 0 || onboardingFinal.dialogCount !== 0 || onboardingFinal.openDialogCount !== 0 || onboardingFinal.completeCalls !== 0 || onboardingFinal.credentialsWriteCalls !== 0) throw new Error('Late chooser response escaped the disposed onboarding lifecycle: ' + JSON.stringify(onboardingFinal))\\012\\012    const requestOrigin = new URL(page.url()).origin\\012    const externalRequests = requests.filter(url => /^https?:/u.test(url) && new URL(url).origin !== requestOrigin)\\012    const networkEvidence = { requests, failedRequests, externalRequests }\\012    const runtimeErrors = await page.evaluate(() => window.__marketplaceRuntimeErrors)\\012    const runtimeWarnings = await page.evaluate(() => window.__marketplaceRuntimeWarnings)\\012    const browserErrors = [...runtimeErrors, ...pageErrors.map(message => ({ type: 'pageerror', message })), ...consoleErrors.map(message => ({ type: 'console.error', message }))]\\012    const browserWarnings = [...runtimeWarnings, ...consoleWarnings.map(message => ({ type: 'console.warning', message }))]\\012    if (externalRequests.length || failedRequests.length) throw new Error('Marketplace proof made an unexpected or failed request: ' + JSON.stringify(networkEvidence))\\012    if (browserErrors.length || browserWarnings.length) throw new Error('Marketplace browser runtime errors or warnings: ' + JSON.stringify({ browserErrors, browserWarnings }))\\012    return JSON.stringify({\\012      geometry: visible.geometry,\\012      theme: { inline: visible.inlineColorScheme, computed: visible.computedColorScheme, rootSkin: visible.rootSkin, bodySkin: visible.bodySkin },\\012      route: visible.route,\\012      activePanel: visible.slotName,\\012      visibleState: visible,\\012      scenarios: [\\012        { name: 'select-two-while-one-metadata-is-deferred', dispatchedBeforeResolution: beforeFirstResolution, selected: 'plugin-two', cardsStayedSelectable: true, refreshStayedBusy: firstBusy.refreshText === whileFirstDeferred.refreshText && whileFirstDeferred.refreshDisabled, passed: true },\\012        { name: 'queued-two-loads-after-one-and-pending-does-not-clear-between', dispatchOrder: afterFirstResolution, firstPending: whileFirstDeferred.refreshText, secondPending: whileSecondDeferred.refreshText, finalRefresh: visible.refreshText, staleAlerts: visible.alerts, passed: true },\\012        { name: 'dispose-unmount-settles-late-refresh-without-stale-ui', busyBeforeDispose, disposed, passed: true },\\012        { name: 'disposed-onboarding-ignores-late-workspace-choice', setup: onboardingVisible, chooserWhilePending: onboardingPending, removedBeforeLateResult: onboardingRemovedBeforeLateResult, finalState: onboardingFinal, passed: true },\\012      ],\\012      disposal: disposed,\\012      onboardingLifecycle: { visible: onboardingVisible, pending: onboardingPending, removedBeforeLateResult: onboardingRemovedBeforeLateResult, finalState: onboardingFinal, screenshot: onboardingScreenshot },\\012      visualReadability: { marketplacePrimaryAction: primaryActionReadability, onboardingChooseFolder: onboardingChooseReadability, passed: true },\\012      browserErrors,\\012      browserWarnings,\\012      networkEvidence,\\012      screenshot,\\012    })\\012  }"
+        },
+        {
+          "pid": 90610,
+          "ppid": 90489,
+          "pgid": 90610,
+          "startedAt": "Tue Oct 20 09:40:24 2026",
+          "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-90489 close"
+        }
+      ],
+      "cliRoots": [
+        {
+          "pid": 90516,
+          "pgid": 90516
+        },
+        {
+          "pid": 90564,
+          "pgid": 90564
+        },
+        {
+          "pid": 90610,
+          "pgid": 90610
+        }
+      ],
+      "baselineSessionRows": 0,
+      "remainingSessionRows": [],
+      "serverStopped": true,
+      "esbuildStopped": true
+    },
+    "importReview": null,
+    "assistantApproval": null,
+    "marketplaceMetadata": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": {
+        "inline": "dark",
+        "computed": "dark",
+        "rootSkin": null,
+        "bodySkin": null
+      },
+      "route": "/marketplace-metadata",
+      "activePanel": "settings.plugins.tab",
+      "visibleState": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/marketplace-metadata",
+        "slotName": "settings.plugins.tab",
+        "slotId": "tockteam-plugin-marketplace",
+        "visible": true,
+        "selectedId": "plugin-two",
+        "cards": [
+          {
+            "id": "plugin-one",
+            "disabled": false
+          },
+          {
+            "id": "plugin-two",
+            "disabled": false
+          }
+        ],
+        "refreshText": "Refresh",
+        "refreshDisabled": false,
+        "detailsText": "Plugin TwoBundlePlugin Two metadata fixtureCategorypluginsMechanismBundleUpdatedUnknownStars3Forks1Open Issues and Pull Requests2LanguageTypeScriptLicenseMITRepositoryexample/plugin-twoSource TrustCommunity sourceRuntime boundaryOfficial Profile bundle mechanismPreview installView source",
+        "alerts": [],
+        "inlineColorScheme": "dark",
+        "computedColorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "dispatches": [
+          {
+            "type": "refresh"
+          },
+          {
+            "type": "load-repository-stats",
+            "pluginId": "plugin-one"
+          },
+          {
+            "type": "load-repository-stats",
+            "pluginId": "plugin-two"
+          }
+        ],
+        "runtimeErrors": [],
+        "runtimeWarnings": []
+      },
+      "scenarios": [
+        {
+          "name": "select-two-while-one-metadata-is-deferred",
+          "dispatchedBeforeResolution": [
+            "plugin-one"
+          ],
+          "selected": "plugin-two",
+          "cardsStayedSelectable": true,
+          "refreshStayedBusy": true,
+          "passed": true
+        },
+        {
+          "name": "queued-two-loads-after-one-and-pending-does-not-clear-between",
+          "dispatchOrder": [
+            "plugin-one",
+            "plugin-two"
+          ],
+          "firstPending": "Working…",
+          "secondPending": "Working…",
+          "finalRefresh": "Refresh",
+          "staleAlerts": [],
+          "passed": true
+        },
+        {
+          "name": "dispose-unmount-settles-late-refresh-without-stale-ui",
+          "busyBeforeDispose": {
+            "refreshText": "Working…",
+            "refreshDisabled": true,
+            "cards": [
+              {
+                "id": "plugin-one",
+                "selected": false,
+                "disabled": false
+              },
+              {
+                "id": "plugin-two",
+                "selected": true,
+                "disabled": false
+              }
+            ]
+          },
+          "disposed": {
+            "disposed": true,
+            "unmounted": true,
+            "slotUnregisterCount": 1,
+            "localeUnregisterCount": 1,
+            "deferredRefreshSettled": true
+          },
+          "passed": true
+        },
+        {
+          "name": "disposed-onboarding-ignores-late-workspace-choice",
+          "setup": {
+            "geometry": [
+              1512,
+              949,
+              2
+            ],
+            "open": true,
+            "heading": "Choose a Workspace",
+            "chooseButton": "Choose Folder\n              Pick a folder for your first session.",
+            "chooseDisabled": false,
+            "inlineColorScheme": "dark",
+            "computedColorScheme": "dark",
+            "rootSkin": null,
+            "bodySkin": null
+          },
+          "chooserWhilePending": {
+            "chooseCalls": 1,
+            "chooseDisabled": true,
+            "openPathsCalls": 0,
+            "dialogOpen": true
+          },
+          "removedBeforeLateResult": {
+            "disposed": true,
+            "dialogCount": 0,
+            "openDialogCount": 0
+          },
+          "finalState": {
+            "disposed": true,
+            "chooserSettled": true,
+            "chooseCalls": 1,
+            "openPathsCalls": 0,
+            "openedPaths": [],
+            "dialogCount": 0,
+            "openDialogCount": 0,
+            "completeCalls": 0,
+            "credentialsDescribeCalls": 1,
+            "credentialsWriteCalls": 0
+          },
+          "passed": true
+        }
+      ],
+      "disposal": {
+        "disposed": true,
+        "unmounted": true,
+        "slotUnregisterCount": 1,
+        "localeUnregisterCount": 1,
+        "deferredRefreshSettled": true
+      },
+      "onboardingLifecycle": {
+        "visible": {
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "open": true,
+          "heading": "Choose a Workspace",
+          "chooseButton": "Choose Folder\n              Pick a folder for your first session.",
+          "chooseDisabled": false,
+          "inlineColorScheme": "dark",
+          "computedColorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null
+        },
+        "pending": {
+          "chooseCalls": 1,
+          "chooseDisabled": true,
+          "openPathsCalls": 0,
+          "dialogOpen": true
+        },
+        "removedBeforeLateResult": {
+          "disposed": true,
+          "dialogCount": 0,
+          "openDialogCount": 0
+        },
+        "finalState": {
+          "disposed": true,
+          "chooserSettled": true,
+          "chooseCalls": 1,
+          "openPathsCalls": 0,
+          "openedPaths": [],
+          "dialogCount": 0,
+          "openDialogCount": 0,
+          "completeCalls": 0,
+          "credentialsDescribeCalls": 1,
+          "credentialsWriteCalls": 0
+        },
+        "screenshot": {
+          "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-desktop-onboarding-disposal-proof.png",
+          "sha256": "7f2801f728fbd43773add8e154c45265043bd1b8c86a80f8403e5c6ecbd911a3",
+          "bytes": 69231,
+          "identity": {
+            "dev": "16777234",
+            "ino": "480002841",
+            "uid": "501",
+            "gid": "20",
+            "mode": "33188",
+            "nlink": "1",
+            "size": "69231",
+            "mtimeNs": "1792460423660741006",
+            "ctimeNs": "1792460423660741006"
+          },
+          "pixels": [
+            3024,
+            1898
+          ],
+          "localOnly": true
+        }
+      },
+      "visualReadability": {
+        "marketplacePrimaryAction": {
+          "facts": {
+            "text": "Preview install",
+            "visible": true,
+            "foreground": "rgb(15, 17, 21)",
+            "background": "rgb(249, 250, 251)",
+            "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "fontSize": "12px",
+            "contrastRatio": 18.082282383551934
+          },
+          "bodyFontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+          "checks": {
+            "visible": true,
+            "label": true,
+            "bodyUsesSansFont": true,
+            "labelUsesSansFont": true,
+            "contrastAtLeast4_5": true
+          },
+          "passed": true
+        },
+        "onboardingChooseFolder": {
+          "facts": {
+            "text": "Choose Folder\nPick a folder for your first session.",
+            "visible": true,
+            "foreground": "rgb(249, 250, 251)",
+            "background": "rgb(35, 35, 36)",
+            "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "fontSize": "14px",
+            "contrastRatio": 15.026101925946511
+          },
+          "bodyFontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+          "checks": {
+            "visible": true,
+            "label": true,
+            "bodyUsesSansFont": true,
+            "labelUsesSansFont": true,
+            "contrastAtLeast4_5": true
+          },
+          "passed": true
+        },
+        "passed": true
+      },
+      "browserErrors": [],
+      "browserWarnings": [],
+      "networkEvidence": {
+        "requests": [
+          "http://127.0.0.1:53944/marketplace-metadata",
+          "http://127.0.0.1:53944/fixture.js"
+        ],
+        "failedRequests": [],
+        "externalRequests": []
+      },
+      "screenshot": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-marketplace-metadata-proof.png"
+    },
+    "onboardingLifecycle": {
+      "visible": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "open": true,
+        "heading": "Choose a Workspace",
+        "chooseButton": "Choose Folder\n              Pick a folder for your first session.",
+        "chooseDisabled": false,
+        "inlineColorScheme": "dark",
+        "computedColorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null
+      },
+      "pending": {
+        "chooseCalls": 1,
+        "chooseDisabled": true,
+        "openPathsCalls": 0,
+        "dialogOpen": true
+      },
+      "removedBeforeLateResult": {
+        "disposed": true,
+        "dialogCount": 0,
+        "openDialogCount": 0
+      },
+      "finalState": {
+        "disposed": true,
+        "chooserSettled": true,
+        "chooseCalls": 1,
+        "openPathsCalls": 0,
+        "openedPaths": [],
+        "dialogCount": 0,
+        "openDialogCount": 0,
+        "completeCalls": 0,
+        "credentialsDescribeCalls": 1,
+        "credentialsWriteCalls": 0
+      },
+      "screenshot": {
+        "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-desktop-onboarding-disposal-proof.png",
+        "sha256": "7f2801f728fbd43773add8e154c45265043bd1b8c86a80f8403e5c6ecbd911a3",
+        "bytes": 69231,
+        "identity": {
+          "dev": "16777234",
+          "ino": "480002841",
+          "uid": "501",
+          "gid": "20",
+          "mode": "33188",
+          "nlink": "1",
+          "size": "69231",
+          "mtimeNs": "1792460423660741006",
+          "ctimeNs": "1792460423660741006"
+        },
+        "pixels": [
+          3024,
+          1898
+        ],
+        "localOnly": true
+      }
+    }
+  },
+  "evidence": {
+    "directory": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm",
+    "proof": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/proof.json",
+    "screenshot": {
+      "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-marketplace-metadata-proof.png",
+      "sha256": "10d69b63a64c0095272c8a243105882124ca7840da5f1462877da9967d502892",
+      "bytes": 145227,
+      "identity": {
+        "dev": "16777234",
+        "ino": "480002840",
+        "uid": "501",
+        "gid": "20",
+        "mode": "33188",
+        "nlink": "1",
+        "size": "145227",
+        "mtimeNs": "1792460423500177291",
+        "ctimeNs": "1792460423500177291"
+      },
+      "pixels": [
+        3024,
+        1898
+      ],
+      "localOnly": true
+    },
+    "onboardingScreenshot": {
+      "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-QUEujm/tocktutor-desktop-onboarding-disposal-proof.png",
+      "sha256": "7f2801f728fbd43773add8e154c45265043bd1b8c86a80f8403e5c6ecbd911a3",
+      "bytes": 69231,
+      "identity": {
+        "dev": "16777234",
+        "ino": "480002841",
+        "uid": "501",
+        "gid": "20",
+        "mode": "33188",
+        "nlink": "1",
+        "size": "69231",
+        "mtimeNs": "1792460423660741006",
+        "ctimeNs": "1792460423660741006"
+      },
+      "pixels": [
+        3024,
+        1898
+      ],
+      "localOnly": true
+    },
+    "publication": "not published; parent must inspect and use the allowlisted transactional publication workflow"
+  },
+  "gaps": [
+    "The actual Marketplace apply() and settings.plugins.tab component plus src/desktop-onboarding.ts are bundled from current source. The bridge, catalog, locale service, credentials adapter, workspace chooser, and deferred replies use disposable in-memory fixtures; this proof does not start the full DSH client or Desktop shell.",
+    "Repository metadata responses are controlled deferred fixture values; no actual Marketplace network, repository, or native operation is invoked.",
+    "The screenshot remains in the isolated temporary evidence directory and has not been published to the TockTutor gallery."
+  ],
+  "failure": null
+}

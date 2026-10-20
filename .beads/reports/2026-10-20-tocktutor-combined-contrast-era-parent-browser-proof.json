@@ -1,0 +1,1203 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Web Viewer Browser Verification",
+  "date": "2026-10-20",
+  "findingCount": 0,
+  "outcome": "passed",
+  "commands": {
+    "invocation": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "/Users/taowang/projects/tockteam/scripts/tocktutor-web-viewer-proof.mjs",
+      "--review-cancellation",
+      "--assistant-approval",
+      "--timeout",
+      "60000",
+      "--report",
+      ".beads/reports/2026-10-20-tocktutor-combined-contrast-era-parent-browser-proof.json"
+    ],
+    "playwrightCli": [
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-91238",
+        "open",
+        "http://127.0.0.1:54268/tocktutor/One.md",
+        "--config=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/playwright.json"
+      ],
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-91238",
+        "run-code",
+        "async page => {\n      const pageErrors = []\n      const consoleErrors = []\n      const requests = []\n      const failedRequests = []\n      page.on('pageerror', error => pageErrors.push(error.message))\n      page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })\n      page.on('request', request => requests.push(request.url()))\n      page.on('requestfailed', request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText ?? null }))\n      await page.addInitScript(() => {\n        const errors = []\n        Object.defineProperty(window, '__harnessRuntimeErrors', { configurable: false, value: errors })\n        addEventListener('error', event => errors.push({ type: 'error', message: event.message, source: event.filename, line: event.lineno }))\n        addEventListener('unhandledrejection', event => errors.push({ type: 'unhandledrejection', message: String(event.reason) }))\n        const original = console.error.bind(console)\n        console.error = (...args) => { errors.push({ type: 'console.error', message: args.map(String).join(' ') }); original(...args) }\n      })\n      await page.reload({ waitUntil: 'domcontentloaded' })\n      await page.locator('.tocktutor-workbench[data-phase=\"ready\"]').waitFor()\n      const geometry = await page.evaluate(() => [innerWidth, innerHeight, devicePixelRatio])\n      if (JSON.stringify(geometry) !== '[1512,949,2]') throw new Error('Browser viewport or device scale mismatch: ' + JSON.stringify(geometry))\n      const workspaceButton = page.getByRole('button', { name: 'Workspace', exact: true })\n      await workspaceButton.click()\n      await page.getByRole('menuitem', { name: 'Web Viewer', exact: true }).click()\n      const form = page.getByRole('form', { name: 'Web Viewer Address' })\n      await form.waitFor({ state: 'visible' })\n      const input = form.getByRole('textbox', { name: 'URL', exact: true })\n      const go = form.getByRole('button', { name: 'Go', exact: true })\n      const frame = page.frameLocator('webview iframe[title=\"Approved Viewer Document\"]')\n      const heading = frame.getByRole('heading', { name: 'Approved Inert Page', exact: true })\n      const readViewState = async () => page.evaluate(() => {\n        const root = document.querySelector('.tocktutor-workbench')\n        const utility = document.querySelector('[aria-label=\"Workbench Utilities\"][data-view=\"web\"]')\n        const editor = root?.querySelector('.tocktutor-crepe-editor .ProseMirror, .cm-content, section[aria-label=\"Reading View\"]')\n        const editorMode = editor?.matches('.cm-content') ? 'source' : editor?.matches('.ProseMirror') ? 'live-preview' : editor ? 'reading' : null\n        const form = utility?.querySelector('form[aria-label=\"Web Viewer Address\"]')\n        const frame = utility?.querySelector('webview iframe[title=\"Approved Viewer Document\"]')\n        const errors = utility?.querySelectorAll('[role=\"alert\"]') ?? []\n        return {\n          geometry: [innerWidth, innerHeight, devicePixelRatio],\n          route: decodeURIComponent(location.pathname),\n          phase: root?.getAttribute('data-phase') ?? null,\n          activePanel: utility?.getAttribute('data-view') ?? null,\n          panelVisible: utility !== null && !utility.hidden && utility.getBoundingClientRect().width > 0,\n          formVisible: form !== null && form.getBoundingClientRect().width > 0,\n          urlInput: form?.querySelector('input[aria-label=\"URL\"]')?.value ?? null,\n          webViewerMode: form ? 'web-viewer' : null,\n          editorMode,\n          inlineColorScheme: document.documentElement.style.colorScheme,\n          computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\n          rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\n          bodySkin: document.body.dataset.tockteamSkin ?? null,\n          frameSandbox: frame?.getAttribute('sandbox') ?? null,\n          frameAllowsScripts: frame?.hasAttribute('allow-scripts') ?? false,\n          viewerAlerts: Array.from(errors).map(node => node.innerText.trim()),\n          apiCalls: window.__proof.apiCalls,\n          approvedDocuments: window.__proof.approvedDocuments.map(({ frameId, html, url }) => ({ frameId, htmlLength: html.length, url })),\n          loadUrls: window.__proof.loadUrls,\n          unexpectedFetches: window.__proof.unexpectedFetches,\n          runtimeErrors: window.__proof.runtimeErrors,\n          sidebarRegistered: window.__proof.sidebarRegistered,\n        }\n      })\n      const calls = async () => page.evaluate(() => window.__proof.apiCalls)\n      const submitAccepted = async (value, expectedUrl) => {\n        await input.fill(value)\n        await go.click()\n        await heading.waitFor()\n        await page.waitForFunction(expected => document.querySelector('form[aria-label=\"Web Viewer Address\"] input[aria-label=\"URL\"]')?.value === expected, expectedUrl)\n        const state = await readViewState()\n        const last = state.apiCalls.at(-1)\n        if (last?.path !== '/web-clip/api/viewer' || last.method !== 'POST' || last.body?.url !== expectedUrl) throw new Error('Normalized Host request mismatch for ' + value + ': ' + JSON.stringify(last))\n        if (state.activePanel !== 'web' || state.webViewerMode !== 'web-viewer' || state.frameSandbox !== '' || state.frameAllowsScripts) throw new Error('The Web Viewer did not render the approved page in an inert frame: ' + JSON.stringify(state))\n        if (state.viewerAlerts.length !== 0) throw new Error('Unexpected Web Viewer alert after accepted URL: ' + JSON.stringify(state.viewerAlerts))\n        return state\n      }\n      const submitRejected = async (value, label) => {\n        const beforeCalls = (await calls()).length\n        await input.fill(value)\n        await go.click()\n        const alert = page.locator('[aria-label=\"Workbench Utilities\"][data-view=\"web\"] [role=\"alert\"]').first()\n        await alert.waitFor({ state: 'visible' })\n        const after = await calls()\n        if (after.length !== beforeCalls) throw new Error('Rejected URL reached the Host API: ' + label)\n        const text = await alert.innerText()\n        if (!text.trim()) throw new Error('Rejected URL did not explain the validation error: ' + label)\n        const state = await readViewState()\n        if (state.frameSandbox !== '' || state.apiCalls.length !== beforeCalls) throw new Error('Rejected URL replaced the approved page: ' + label)\n        return { input: value, label, alert: text.trim(), hostCallsBefore: beforeCalls, hostCallsAfter: after.length }\n      }\n\n      const hostPortState = await submitAccepted('example.com:8080/article', 'https://example.com:8080/article')\n      const pageText = await frame.locator('body').innerText()\n      if (!pageText.includes('Approved Inert Page') || !pageText.includes('Returned by the controlled Host fixture.')) throw new Error('Approved inert Host page content was not visible: ' + pageText)\n      const sandbox = await page.locator('webview iframe[title=\"Approved Viewer Document\"]').getAttribute('sandbox')\n      if (sandbox !== '') throw new Error('Approved Host HTML must run without sandbox permissions.')\n      const defaultHostnameState = await submitAccepted('example.com/article', 'https://example.com/article')\n      const explicitHttpsState = await submitAccepted('HTTPS://Example.COM:443/secure', 'https://example.com/secure')\n      const rejections = []\n      for (const [value, label] of [\n        ['http://127.0.0.1/', 'private IP host'],\n        ['http://localhost/', 'local hostname'],\n        ['https://user:secret@example.com/', 'embedded credentials'],\n        ['javascript:alert(1)', 'javascript scheme'],\n        ['file:///etc/passwd', 'file scheme'],\n      ]) rejections.push(await submitRejected(value, label))\n      const finalState = await submitAccepted('example.com:8080/article', 'https://example.com:8080/article')\n      const finalPageText = await frame.locator('body').innerText()\n      const errors = await page.evaluate(() => window.__proof.runtimeErrors)\n      const requestUrls = requests.filter(url => /^https?:/u.test(url))\n      const externalRequests = requestUrls.filter(url => new URL(url).origin !== new URL(\"http://127.0.0.1:54268/tocktutor/One.md\").origin)\n      const networkEvidence = { requests, failedRequests, externalRequests }\n      if (externalRequests.length || failedRequests.length || (await page.evaluate(() => window.__proof.unexpectedFetches.length)) !== 0) throw new Error('Unexpected or failed browser network request: ' + JSON.stringify(networkEvidence))\n      if (errors.length || pageErrors.length || consoleErrors.length) throw new Error('Browser runtime errors: ' + JSON.stringify({ errors, pageErrors, consoleErrors }))\n      const theme = await page.evaluate(() => ({ inline: document.documentElement.style.colorScheme, computed: getComputedStyle(document.documentElement).colorScheme, rootSkin: document.documentElement.dataset.tockteamSkin ?? null, bodySkin: document.body.dataset.tockteamSkin ?? null }))\n      if (theme.inline !== 'dark' || theme.computed !== 'dark' || theme.rootSkin !== null || theme.bodySkin !== null) throw new Error('Canonical dark theme or skin state mismatch: ' + JSON.stringify(theme))\n      if (finalState.route !== '/tocktutor/One.md' || finalState.phase !== 'ready' || finalState.activePanel !== 'web' || !finalState.panelVisible || !finalState.formVisible || finalState.editorMode !== 'live-preview') throw new Error('Unexpected visible route, content mode, or panel state: ' + JSON.stringify(finalState))\n      if (!finalPageText.includes('Approved Inert Page')) throw new Error('Final approved page content was not visible.')\n      const screenshot = \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-web-viewer-proof.png\"\n      await page.screenshot({ path: screenshot, scale: 'device' })\n      return JSON.stringify({ geometry, theme, route: finalState.route, phase: finalState.phase, activePanel: finalState.activePanel, visibleState: finalState, hostPortState, defaultHostnameState, explicitHttpsState, rejections, pageText: finalPageText, networkEvidence, pageErrors, consoleErrors, screenshot })\n    }"
+      ],
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-91238",
+        "run-code",
+        "async page => {\n    const pageErrors = [], consoleErrors = []\n    page.on('pageerror', error => pageErrors.push(error.message))\n    page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })\n    await page.getByRole('button', { name: 'Workspace', exact: true }).click()\n    await page.getByRole('menuitem', { name: 'Reviews and Actions', exact: true }).click()\n    const panel = page.getByRole('region', { name: 'Import, Backup, and Restore', exact: true })\n    await panel.waitFor({ state: 'visible' })\n    const start = kind => panel.getByRole('button', { name: kind === 'import' ? 'Inspect Selected Format' : 'Create Vault Backup', exact: true }).click()\n    const cancel = async () => {\n      await panel.getByRole('button', { name: 'Cancel', exact: true }).click()\n      await panel.getByRole('button', { name: 'Inspect Selected Format', exact: true }).waitFor()\n    }\n    const reviewHeading = kind => panel.getByRole('heading', { name: kind === 'backup' ? 'Review 1 Planned Backup Entries' : 'Review 1 Planned Item', exact: true })\n    const scenarios = []\n    await start('import')\n    await page.waitForFunction(() => window.__proof.review.authorizations.length === 1)\n    await cancel()\n    await page.evaluate(() => window.__proof.review.authorization.resolve({ authorization: 'fixture-late-import' }))\n    // startBackup awaits its own authorization; the earlier authorization promise\n    // has already queued its continuation before this visible click is dispatched.\n    await start('backup')\n    await reviewHeading('backup').waitFor()\n    const pending = await page.evaluate(() => ({ authorizations: window.__proof.review.authorizations, requests: window.__proof.review.requests }))\n    if (JSON.stringify(pending.authorizations.map(item => item.operation)) !== '[\"import-source\",\"backup\"]' || pending.requests.length !== 1 || pending.requests[0].kind !== 'backup') throw new Error('Canceled authorization blocked the different operation: ' + JSON.stringify(pending))\n    scenarios.push({ name: 'cancel-pending-authorization-then-backup', passed: true, ...pending })\n    await cancel()\n    for (const staleKind of ['backup', 'import']) {\n      const currentKind = staleKind === 'import' ? 'backup' : 'import'\n      await page.evaluate(kind => window.__proof.review.configure('overlap', kind), staleKind)\n      await start(staleKind)\n      await page.waitForFunction(() => window.__proof.review.requests.length === 1)\n      await cancel()\n      await start(currentKind)\n      await page.waitForFunction(() => window.__proof.review.requests.length === 2)\n      await page.evaluate(() => window.__proof.review.stale.resolve({ ok: false, error: { message: 'Fixture terminal response.' } }))\n      await page.evaluate(() => window.__proof.review.lost.reject(new Error('Fixture response lost.')))\n      await panel.getByText('Fixture response lost.', { exact: true }).waitFor()\n      await start(currentKind)\n      await reviewHeading(currentKind).waitFor()\n      const overlap = await page.evaluate(kind => {\n        const review = window.__proof.review\n        return { authorizations: review.authorizations, requests: review.requests.filter(request => request.kind === kind) }\n      }, currentKind)\n      if (overlap.authorizations.length !== 2 || overlap.requests.length !== 2 || overlap.requests[0].authorization !== overlap.requests[1].authorization) throw new Error('Stale response erased current retry authorization: ' + JSON.stringify(overlap))\n      scenarios.push({ name: 'stale-' + staleKind + '-preserves-' + currentKind + '-retry', passed: true, ...overlap })\n      if (staleKind === 'backup') await cancel()\n    }\n    const visible = await page.evaluate(() => {\n      const root = document.querySelector('.tocktutor-workbench')\n      const panel = document.querySelector('[aria-label=\"Workbench Utilities\"]')\n      return { geometry: [innerWidth, innerHeight, devicePixelRatio], route: location.pathname, phase: root?.dataset.phase, panel: panel?.dataset.view,\n        theme: { inline: document.documentElement.style.colorScheme, computed: getComputedStyle(document.documentElement).colorScheme, skin: document.documentElement.dataset.tockteamSkin ?? null }, runtimeErrors: window.__harnessRuntimeErrors }\n    })\n    if (JSON.stringify(visible.geometry) !== '[1512,949,2]' || visible.route !== '/tocktutor/One.md' || visible.phase !== 'ready' || visible.panel !== 'extensions' || visible.theme.inline !== 'dark' || visible.theme.computed !== 'dark' || visible.theme.skin !== null) throw new Error('Import review visible state mismatch: ' + JSON.stringify(visible))\n    if (pageErrors.length || consoleErrors.length || visible.runtimeErrors.length) throw new Error('Import review browser runtime errors: ' + JSON.stringify({ pageErrors, consoleErrors, runtimeErrors: visible.runtimeErrors }))\n    const text = await panel.innerText()\n    if (text.includes('fixture-review-token') || text.includes('fixture-late-import') || text.includes('backup-2')) throw new Error('Opaque fixture authorization leaked into the review UI.')\n    await page.screenshot({ path: \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-import-review-proof.png\", scale: 'device' })\n    return JSON.stringify({ scenarios, visible, pageErrors, consoleErrors, text, screenshot: \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-import-review-proof.png\" })\n  }"
+      ],
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-91238",
+        "run-code",
+        "async page => {\n    const pageErrors = [], consoleErrors = [], requests = [], failedRequests = []\n    page.on('pageerror', error => pageErrors.push(error.message))\n    page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })\n    page.on('request', request => requests.push(request.url()))\n    page.on('requestfailed', request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText ?? null }))\n    const openAssistant = page.getByRole('button', { name: 'Open Assistant', exact: true })\n    await openAssistant.waitFor({ state: 'visible' })\n    await openAssistant.click()\n    const assistantSlot = page.locator('[aria-label=\"Assistant Panel\"]')\n    await assistantSlot.waitFor({ state: 'visible' })\n    const panel = page.locator('[aria-label=\"TockTutor Assistant\"]')\n    await panel.waitFor({ state: 'visible' })\n    if (await openAssistant.getAttribute('aria-expanded') !== 'true') throw new Error('The actual Workbench Open Assistant control did not open the Assistant panel.')\n    const sameRouteButton = panel.getByRole('button', { name: 'Approve Create Same.md', exact: true })\n    await sameRouteButton.waitFor({ state: 'visible' })\n    await sameRouteButton.click()\n    await page.waitForFunction(() => window.__proof.assistant.pendingApprovals.length === 1)\n    const firstBefore = await page.evaluate(() => ({\n      running: window.__proof.assistant.pendingApprovals[0].signal?.aborted === false,\n      calls: window.__proof.assistant.pendingApprovals[0].request,\n      route: location.pathname,\n    }))\n    if (!firstBefore.running || firstBefore.calls.proposalId !== 'proposal-same-route' || firstBefore.route !== '/tocktutor/One.md') throw new Error('The initial approval did not start on the expected live route: ' + JSON.stringify(firstBefore))\n\n    await page.evaluate(() => window.__proof.assistant.publishActivityRefresh())\n    await page.waitForFunction(() => window.__proof.assistant.proposalLoadCount >= 2)\n    const afterRefresh = await page.evaluate(() => ({\n      signalAborted: window.__proof.assistant.pendingApprovals[0].signal?.aborted ?? false,\n      activeCalls: window.__proof.assistant.abortedProposalIds,\n      liveCallCount: window.__proof.assistant.pendingApprovals.length,\n    }))\n    if (afterRefresh.signalAborted || afterRefresh.activeCalls.includes('proposal-same-route')) throw new Error('A same-route session/tool refresh canceled the accepted approval: ' + JSON.stringify(afterRefresh))\n    if (!await sameRouteButton.isDisabled() || await sameRouteButton.innerText() !== 'Approving…') throw new Error('The same-route approval stopped presenting as in progress during the refresh.')\n    await page.evaluate(() => window.__proof.assistant.resolveApproval(0))\n    await panel.getByText('Same.md was created.', { exact: true }).waitFor()\n    await panel.getByRole('button', { name: 'Approve Create Late.md', exact: true }).click()\n    await page.waitForFunction(() => window.__proof.assistant.pendingApprovals.length === 2)\n\n    await page.evaluate(() => window.__proof.navigateTo('/tocktutor/Other.md'))\n    await page.waitForFunction(() => location.pathname === '/tocktutor/Other.md' && window.__proof.assistant.abortedProposalIds.includes('proposal-route-change'))\n    const afterRouteChange = await page.evaluate(() => ({\n      route: location.pathname,\n      aborted: window.__proof.assistant.pendingApprovals[1].signal?.aborted ?? false,\n      abortedProposalIds: [...window.__proof.assistant.abortedProposalIds],\n      ownerRouteContexts: [...window.__proof.assistant.ownerRouteContexts],\n    }))\n    if (!afterRouteChange.aborted || afterRouteChange.route !== '/tocktutor/Other.md') throw new Error('A route change did not cancel the old decision: ' + JSON.stringify(afterRouteChange))\n    if ((await panel.getByRole('status', { includeHidden: true }).innerText()).trim() !== '') throw new Error('A canceled route decision left a stale progress message visible.')\n    if (!afterRouteChange.ownerRouteContexts.some(context => context.activePath === 'Other.md')) throw new Error('The real Workbench assistant slot did not receive the changed note owner context: ' + JSON.stringify(afterRouteChange.ownerRouteContexts))\n\n    await page.evaluate(() => window.__proof.navigateTo('/tocktutor/One.md'))\n    await page.waitForFunction(() => location.pathname === '/tocktutor/One.md')\n    const revisitedButton = panel.getByRole('button', { name: 'Approve Create Late.md', exact: true })\n    await revisitedButton.waitFor({ state: 'visible' })\n    if (await revisitedButton.isDisabled()) throw new Error('Returning to the original route revived the canceled decision state.')\n    await page.evaluate(() => window.__proof.assistant.resolveApproval(1))\n    await page.waitForTimeout(50)\n    if (await panel.getByText('Late.md was created.', { exact: true }).count() !== 0) throw new Error('A late result from the aborted route overwrote the revisited route state.')\n    if (await revisitedButton.isDisabled()) throw new Error('The aborted route decision left the revisited proposal locked.')\n    if ((await panel.getByRole('status', { includeHidden: true }).innerText()).trim() !== '') throw new Error('The revisited route still displays progress from a canceled decision.')\n\n    await panel.getByRole('button', { name: 'Add Context', exact: true }).click()\n    const options = page.locator('[aria-label=\"Assistant Options\"]')\n    await options.waitFor({ state: 'visible' })\n    await options.getByText('Assistant Settings', { exact: true }).click()\n    const saveSettingsButton = options.getByRole('button', { name: 'Save Settings', exact: true })\n    await saveSettingsButton.waitFor({ state: 'visible' })\n    const saveSettingsButtonStyle = await saveSettingsButton.evaluate(button => {\n      const style = getComputedStyle(button)\n      const foregroundToken = style.getPropertyValue('--dsw-alias-label-primary-foreground').trim()\n      const probe = document.createElement('span')\n      probe.style.color = foregroundToken\n      document.body.append(probe)\n      const expectedForegroundFromToken = getComputedStyle(probe).color\n      probe.remove()\n      return { accessibleName: button.getAttribute('aria-label') ?? button.innerText, className: button.className, color: style.color, backgroundColor: style.backgroundColor, expectedForegroundFromToken }\n    })\n    if (saveSettingsButtonStyle.color !== saveSettingsButtonStyle.expectedForegroundFromToken || saveSettingsButtonStyle.color === saveSettingsButtonStyle.backgroundColor) throw new Error('The actual Save Settings button text is not legible against its background: ' + JSON.stringify(saveSettingsButtonStyle))\n    await page.keyboard.press('Escape')\n    await options.waitFor({ state: 'hidden' })\n    await panel.getByRole('textbox', { name: 'Assistant Message', exact: true }).click()\n    await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur() })\n    await page.mouse.move(1_100, 500)\n    await page.getByRole('tooltip').waitFor({ state: 'hidden' })\n    await page.waitForTimeout(300)\n\n    const visible = await page.evaluate(() => {\n      const root = document.querySelector('.tocktutor-workbench')\n      const assistant = document.querySelector('[aria-label=\"Assistant Panel\"]')\n      const opener = document.querySelector('button[aria-label=\"Open Assistant\"]')\n      const approval = document.querySelector('[aria-label=\"Assistant Panel\"] button[aria-label=\"Approve Create Late.md\"]')\n      const approvalStyle = approval === null ? null : getComputedStyle(approval)\n      const tokenNames = [\n        '--tta-accent',\n        '--dsw-alias-brand-primary',\n        '--dsw-alias-label-primary-foreground',\n        '--dsw-alias-button-primary-fill',\n      ]\n      const approvalTokens = approvalStyle === null ? null : Object.fromEntries(tokenNames.map(name => [name, approvalStyle.getPropertyValue(name).trim()]))\n      let expectedApprovalForeground = null\n      if (approvalTokens !== null) {\n        const foregroundProbe = document.createElement('span')\n        foregroundProbe.style.color = approvalTokens['--dsw-alias-label-primary-foreground']\n        document.body.append(foregroundProbe)\n        expectedApprovalForeground = getComputedStyle(foregroundProbe).color\n        foregroundProbe.remove()\n      }\n      const approvalAncestors = []\n      if (approval !== null) for (let node = approval; node instanceof Element; node = node.parentElement) {\n        approvalAncestors.push(node)\n        if (node === document.documentElement) break\n      }\n      const matchedColorRules = []\n      for (const [styleIndex, sheet] of Array.from(document.styleSheets).entries()) {\n        const visit = (rules, layers = []) => {\n          for (const rule of rules) {\n            const layerName = rule.constructor?.name === 'CSSLayerBlockRule' && typeof rule.name === 'string' ? rule.name : null\n            const ruleLayers = layerName === null ? layers : [...layers, layerName]\n            if (typeof rule.selectorText === 'string' && rule.style) {\n              const matchedDepths = []\n              for (const [depth, node] of approvalAncestors.entries()) {\n                try { if (node.matches(rule.selectorText)) matchedDepths.push(depth) } catch {}\n              }\n              const declarations = ['color', 'background-color', ...tokenNames].flatMap(name => {\n                const value = rule.style.getPropertyValue(name)\n                return value === '' ? [] : [{ name, value, priority: rule.style.getPropertyPriority(name) }]\n              })\n              if (matchedDepths.length > 0 && declarations.length > 0) matchedColorRules.push({ styleIndex, layers: ruleLayers, selector: rule.selectorText, matchedDepths, declarations })\n            }\n            if (rule.cssRules) visit(rule.cssRules, ruleLayers)\n          }\n        }\n        try { visit(sheet.cssRules) } catch {}\n      }\n      return {\n        geometry: [innerWidth, innerHeight, devicePixelRatio],\n        route: location.pathname,\n        phase: root?.dataset.phase ?? null,\n        assistantVisible: assistant !== null && assistant.getBoundingClientRect().width > 0,\n        assistantOpen: opener?.getAttribute('aria-expanded') === 'true',\n        approvalButtonStyle: approval === null || approvalStyle === null ? null : {\n          accessibleName: approval.getAttribute('aria-label'),\n          text: approval.innerText,\n          className: approval.className,\n          color: approvalStyle.color,\n          backgroundColor: approvalStyle.backgroundColor,\n          borderColor: approvalStyle.borderColor,\n          tokens: approvalTokens,\n          expectedForegroundFromToken: expectedApprovalForeground,\n          ancestors: approvalAncestors.map((node, depth) => {\n            const style = getComputedStyle(node)\n            return { depth, tagName: node.tagName.toLowerCase(), className: typeof node.className === 'string' ? node.className : '', ariaLabel: node.getAttribute('aria-label'), color: style.color, backgroundColor: style.backgroundColor, tokens: Object.fromEntries(tokenNames.map(name => [name, style.getPropertyValue(name).trim()])) }\n          }),\n          matchedColorRules,\n        },\n        inlineColorScheme: document.documentElement.style.colorScheme,\n        computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\n        rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\n        bodySkin: document.body.dataset.tockteamSkin ?? null,\n        runtimeErrors: window.__proof.runtimeErrors,\n        approvalSignals: window.__proof.assistant.pendingApprovals.map(({ request, signal }) => ({ proposalId: request.proposalId, aborted: signal?.aborted ?? false })),\n        abortedProposalIds: [...window.__proof.assistant.abortedProposalIds],\n        ownerRouteContexts: [...window.__proof.assistant.ownerRouteContexts],\n        queue: [...window.__proof.assistant.pendingApprovals].map(({ request }) => request.proposalId),\n      }\n    })\n    visible.saveSettingsButtonStyle = saveSettingsButtonStyle\n    if (JSON.stringify(visible.geometry) !== '[1512,949,2]' || visible.route !== '/tocktutor/One.md' || visible.phase !== 'ready' || !visible.assistantVisible || !visible.assistantOpen) throw new Error('Assistant proof route or viewport did not settle: ' + JSON.stringify(visible))\n    if (visible.inlineColorScheme !== 'dark' || visible.computedColorScheme !== 'dark' || visible.rootSkin !== null || visible.bodySkin !== null) throw new Error('Assistant proof is not using the canonical dark theme without a skin: ' + JSON.stringify(visible))\n    if (visible.approvalButtonStyle === null || visible.approvalButtonStyle.color !== visible.approvalButtonStyle.expectedForegroundFromToken || visible.approvalButtonStyle.color === visible.approvalButtonStyle.backgroundColor) throw new Error('The actual Approve button text is not legible against its background: ' + JSON.stringify(visible.approvalButtonStyle))\n    const browserErrors = [\n      ...visible.runtimeErrors,\n      ...pageErrors.map(message => ({ type: 'pageerror', message })),\n      ...consoleErrors.map(message => ({ type: 'console.error', message })),\n    ]\n    if (browserErrors.length || failedRequests.length) throw new Error('Assistant browser errors or failed requests: ' + JSON.stringify({ browserErrors, failedRequests }))\n    const externalRequests = requests.filter(url => /^https?:/u.test(url) && new URL(url).origin !== new URL(page.url()).origin)\n    if (externalRequests.length) throw new Error('Assistant proof made an external request: ' + JSON.stringify(externalRequests))\n    const text = await panel.innerText()\n    if (!text.includes('Late.md') || text.includes('Late.md was created.')) throw new Error('The final panel did not retain the pending proposal without applying a stale completion.')\n    await page.screenshot({ path: \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-assistant-approval-proof.png\", scale: 'device' })\n    return JSON.stringify({\n      scenarios: [\n        { name: 'approval-survives-same-route-activity-refresh', passed: true, initial: firstBefore, afterRefresh, status: 'Same.md was created.' },\n        { name: 'route-change-cancels-decision-and-drops-late-result-after-return', passed: true, afterRouteChange, lateResultIgnored: true, revisitedButtonEnabled: true },\n      ],\n      placement: { kind: 'real-workbench-slot', slot: 'tockteam.tocktutor.workbench.assistant', openedBy: 'Open Assistant', fullRouteIntegration: false },\n      visible,\n      browserErrors,\n      networkEvidence: { requests, failedRequests, externalRequests },\n      text,\n      screenshot: \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-assistant-approval-proof.png\",\n    })\n  }"
+      ],
+      [
+        "playwright-cli",
+        "-s=tocktutor-web-viewer-91238",
+        "close"
+      ]
+    ],
+    "browser": "Chromium headless; --use-mock-keychain; HOME preserved",
+    "fixtureBuild": "in-memory esbuild bundle; Tailwind CSS built in memory"
+  },
+  "coverage": {
+    "assertions": [
+      {
+        "name": "host-port-prefix",
+        "input": "example.com:8080/article",
+        "expectedRequestUrl": "https://example.com:8080/article",
+        "renderedTitle": "Approved Inert Page",
+        "renderedText": "Approved Inert Page\n\nReturned by the controlled Host fixture.",
+        "passed": true
+      },
+      {
+        "name": "default-https-prefix",
+        "input": "example.com/article",
+        "expectedRequestUrl": "https://example.com/article",
+        "passed": true
+      },
+      {
+        "name": "explicit-https-normalization",
+        "input": "HTTPS://Example.COM:443/secure",
+        "expectedRequestUrl": "https://example.com/secure",
+        "passed": true
+      },
+      {
+        "name": "rejected-private IP host",
+        "input": "http://127.0.0.1/",
+        "label": "private IP host",
+        "alert": "Enter a credential-free public HTTP(S) hostname.",
+        "hostCallsBefore": 3,
+        "hostCallsAfter": 3,
+        "passed": true
+      },
+      {
+        "name": "rejected-local hostname",
+        "input": "http://localhost/",
+        "label": "local hostname",
+        "alert": "Enter a credential-free public HTTP(S) hostname.",
+        "hostCallsBefore": 3,
+        "hostCallsAfter": 3,
+        "passed": true
+      },
+      {
+        "name": "rejected-embedded credentials",
+        "input": "https://user:secret@example.com/",
+        "label": "embedded credentials",
+        "alert": "Enter a credential-free public HTTP(S) hostname.",
+        "hostCallsBefore": 3,
+        "hostCallsAfter": 3,
+        "passed": true
+      },
+      {
+        "name": "rejected-javascript scheme",
+        "input": "javascript:alert(1)",
+        "label": "javascript scheme",
+        "alert": "Enter a credential-free public HTTP(S) hostname.",
+        "hostCallsBefore": 3,
+        "hostCallsAfter": 3,
+        "passed": true
+      },
+      {
+        "name": "rejected-file scheme",
+        "input": "file:///etc/passwd",
+        "label": "file scheme",
+        "alert": "Enter a credential-free public HTTP(S) hostname.",
+        "hostCallsBefore": 3,
+        "hostCallsAfter": 3,
+        "passed": true
+      }
+    ],
+    "hostApiCalls": [
+      {
+        "method": "POST",
+        "path": "/web-clip/api/viewer",
+        "body": {
+          "url": "https://example.com:8080/article"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/web-clip/api/viewer",
+        "body": {
+          "url": "https://example.com/article"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/web-clip/api/viewer",
+        "body": {
+          "url": "https://example.com/secure"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/web-clip/api/viewer",
+        "body": {
+          "url": "https://example.com:8080/article"
+        }
+      }
+    ],
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "theme": {
+      "requested": "dark",
+      "inlineColorScheme": "dark",
+      "computedColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null
+    },
+    "route": "/tocktutor/One.md",
+    "phase": "ready",
+    "activePanel": "web",
+    "webViewerMode": "web-viewer",
+    "editorMode": "live-preview",
+    "visibleState": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/One.md",
+      "phase": "ready",
+      "activePanel": "web",
+      "panelVisible": true,
+      "formVisible": true,
+      "urlInput": "https://example.com:8080/article",
+      "webViewerMode": "web-viewer",
+      "editorMode": "live-preview",
+      "inlineColorScheme": "dark",
+      "computedColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "frameSandbox": "",
+      "frameAllowsScripts": false,
+      "viewerAlerts": [],
+      "apiCalls": [
+        {
+          "method": "POST",
+          "path": "/web-clip/api/viewer",
+          "body": {
+            "url": "https://example.com:8080/article"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/web-clip/api/viewer",
+          "body": {
+            "url": "https://example.com/article"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/web-clip/api/viewer",
+          "body": {
+            "url": "https://example.com/secure"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/web-clip/api/viewer",
+          "body": {
+            "url": "https://example.com:8080/article"
+          }
+        }
+      ],
+      "approvedDocuments": [
+        {
+          "frameId": 1842,
+          "htmlLength": 201,
+          "url": "tockteam-authorized://browser-proof/approved-document"
+        },
+        {
+          "frameId": 1842,
+          "htmlLength": 201,
+          "url": "tockteam-authorized://browser-proof/approved-document"
+        },
+        {
+          "frameId": 1842,
+          "htmlLength": 201,
+          "url": "tockteam-authorized://browser-proof/approved-document"
+        },
+        {
+          "frameId": 1842,
+          "htmlLength": 201,
+          "url": "tockteam-authorized://browser-proof/approved-document"
+        }
+      ],
+      "loadUrls": [
+        "tockteam-authorized://browser-proof/approved-document",
+        "tockteam-authorized://browser-proof/approved-document",
+        "tockteam-authorized://browser-proof/approved-document",
+        "tockteam-authorized://browser-proof/approved-document"
+      ],
+      "unexpectedFetches": [],
+      "runtimeErrors": [],
+      "sidebarRegistered": true
+    },
+    "browserErrors": [],
+    "externalRequests": [],
+    "browserWarnings": [],
+    "visualReadability": null,
+    "cleanup": {
+      "verified": true,
+      "remaining": [],
+      "processGroups": [
+        91264,
+        91273,
+        91274,
+        91314,
+        91352,
+        91394,
+        91427
+      ],
+      "observed": [
+        {
+          "pid": 91264,
+          "ppid": 91238,
+          "pgid": 91264,
+          "startedAt": "Tue Oct 20 09:42:04 2026",
+          "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-91238 open http://127.0.0.1:54268/tocktutor/One.md --config=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/playwright.json"
+        },
+        {
+          "pid": 91273,
+          "ppid": 1,
+          "pgid": 91273,
+          "startedAt": "Tue Oct 20 09:42:04 2026",
+          "command": "/opt/homebrew/Cellar/node@24/24.22.0/bin/node /Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/entry/cliDaemon.js tocktutor-web-viewer-91238 --config=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/playwright.json"
+        },
+        {
+          "pid": 91274,
+          "ppid": 91273,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:04 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --use-mock-keychain --disable-blink-features=AutomationControlled --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --remote-debugging-pipe --no-startup-window"
+        },
+        {
+          "pid": 91282,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:04 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (GPU).app/Contents/MacOS/Google Chrome for Testing Helper (GPU) --type=gpu-process --gpu-recent-crash-count=0 --disable-breakpad --headless --enable-unsafe-swiftshader --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --start-stack-profiler --gpu-preferences=WAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAADAAAAAEAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=27"
+        },
+        {
+          "pid": 91283,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:04 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --mute-audio --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --start-stack-profiler --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=27"
+        },
+        {
+          "pid": 91284,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:04 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --mute-audio --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=40"
+        },
+        {
+          "pid": 91286,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:04 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --top-chrome-webui --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=2682212386580 --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708991934122588 --seatbelt-client=81"
+        },
+        {
+          "pid": 91287,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:04 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --start-stack-profiler --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=2682212411105 --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708993808206286 --seatbelt-client=81"
+        },
+        {
+          "pid": 91288,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:04 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=2682212411428 --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708992871164437 --seatbelt-client=81"
+        },
+        {
+          "pid": 91314,
+          "ppid": 91238,
+          "pgid": 91314,
+          "startedAt": "Tue Oct 20 09:42:05 2026",
+          "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-91238 run-code async page => {\\012      const pageErrors = []\\012      const consoleErrors = []\\012      const requests = []\\012      const failedRequests = []\\012      page.on('pageerror', error => pageErrors.push(error.message))\\012      page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })\\012      page.on('request', request => requests.push(request.url()))\\012      page.on('requestfailed', request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText ?? null }))\\012      await page.addInitScript(() => {\\012        const errors = []\\012        Object.defineProperty(window, '__harnessRuntimeErrors', { configurable: false, value: errors })\\012        addEventListener('error', event => errors.push({ type: 'error', message: event.message, source: event.filename, line: event.lineno }))\\012        addEventListener('unhandledrejection', event => errors.push({ type: 'unhandledrejection', message: String(event.reason) }))\\012        const original = console.error.bind(console)\\012        console.error = (...args) => { errors.push({ type: 'console.error', message: args.map(String).join(' ') }); original(...args) }\\012      })\\012      await page.reload({ waitUntil: 'domcontentloaded' })\\012      await page.locator('.tocktutor-workbench[data-phase=\"ready\"]').waitFor()\\012      const geometry = await page.evaluate(() => [innerWidth, innerHeight, devicePixelRatio])\\012      if (JSON.stringify(geometry) !== '[1512,949,2]') throw new Error('Browser viewport or device scale mismatch: ' + JSON.stringify(geometry))\\012      const workspaceButton = page.getByRole('button', { name: 'Workspace', exact: true })\\012      await workspaceButton.click()\\012      await page.getByRole('menuitem', { name: 'Web Viewer', exact: true }).click()\\012      const form = page.getByRole('form', { name: 'Web Viewer Address' })\\012      await form.waitFor({ state: 'visible' })\\012      const input = form.getByRole('textbox', { name: 'URL', exact: true })\\012      const go = form.getByRole('button', { name: 'Go', exact: true })\\012      const frame = page.frameLocator('webview iframe[title=\"Approved Viewer Document\"]')\\012      const heading = frame.getByRole('heading', { name: 'Approved Inert Page', exact: true })\\012      const readViewState = async () => page.evaluate(() => {\\012        const root = document.querySelector('.tocktutor-workbench')\\012        const utility = document.querySelector('[aria-label=\"Workbench Utilities\"][data-view=\"web\"]')\\012        const editor = root?.querySelector('.tocktutor-crepe-editor .ProseMirror, .cm-content, section[aria-label=\"Reading View\"]')\\012        const editorMode = editor?.matches('.cm-content') ? 'source' : editor?.matches('.ProseMirror') ? 'live-preview' : editor ? 'reading' : null\\012        const form = utility?.querySelector('form[aria-label=\"Web Viewer Address\"]')\\012        const frame = utility?.querySelector('webview iframe[title=\"Approved Viewer Document\"]')\\012        const errors = utility?.querySelectorAll('[role=\"alert\"]') ?? []\\012        return {\\012          geometry: [innerWidth, innerHeight, devicePixelRatio],\\012          route: decodeURIComponent(location.pathname),\\012          phase: root?.getAttribute('data-phase') ?? null,\\012          activePanel: utility?.getAttribute('data-view') ?? null,\\012          panelVisible: utility !== null && !utility.hidden && utility.getBoundingClientRect().width > 0,\\012          formVisible: form !== null && form.getBoundingClientRect().width > 0,\\012          urlInput: form?.querySelector('input[aria-label=\"URL\"]')?.value ?? null,\\012          webViewerMode: form ? 'web-viewer' : null,\\012          editorMode,\\012          inlineColorScheme: document.documentElement.style.colorScheme,\\012          computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\\012          rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\\012          bodySkin: document.body.dataset.tockteamSkin ?? null,\\012          frameSandbox: frame?.getAttribute('sandbox') ?? null,\\012          frameAllowsScripts: frame?.hasAttribute('allow-scripts') ?? false,\\012          viewerAlerts: Array.from(errors).map(node => node.innerText.trim()),\\012          apiCalls: window.__proof.apiCalls,\\012          approvedDocuments: window.__proof.approvedDocuments.map(({ frameId, html, url }) => ({ frameId, htmlLength: html.length, url })),\\012          loadUrls: window.__proof.loadUrls,\\012          unexpectedFetches: window.__proof.unexpectedFetches,\\012          runtimeErrors: window.__proof.runtimeErrors,\\012          sidebarRegistered: window.__proof.sidebarRegistered,\\012        }\\012      })\\012      const calls = async () => page.evaluate(() => window.__proof.apiCalls)\\012      const submitAccepted = async (value, expectedUrl) => {\\012        await input.fill(value)\\012        await go.click()\\012        await heading.waitFor()\\012        await page.waitForFunction(expected => document.querySelector('form[aria-label=\"Web Viewer Address\"] input[aria-label=\"URL\"]')?.value === expected, expectedUrl)\\012        const state = await readViewState()\\012        const last = state.apiCalls.at(-1)\\012        if (last?.path !== '/web-clip/api/viewer' || last.method !== 'POST' || last.body?.url !== expectedUrl) throw new Error('Normalized Host request mismatch for ' + value + ': ' + JSON.stringify(last))\\012        if (state.activePanel !== 'web' || state.webViewerMode !== 'web-viewer' || state.frameSandbox !== '' || state.frameAllowsScripts) throw new Error('The Web Viewer did not render the approved page in an inert frame: ' + JSON.stringify(state))\\012        if (state.viewerAlerts.length !== 0) throw new Error('Unexpected Web Viewer alert after accepted URL: ' + JSON.stringify(state.viewerAlerts))\\012        return state\\012      }\\012      const submitRejected = async (value, label) => {\\012        const beforeCalls = (await calls()).length\\012        await input.fill(value)\\012        await go.click()\\012        const alert = page.locator('[aria-label=\"Workbench Utilities\"][data-view=\"web\"] [role=\"alert\"]').first()\\012        await alert.waitFor({ state: 'visible' })\\012        const after = await calls()\\012        if (after.length !== beforeCalls) throw new Error('Rejected URL reached the Host API: ' + label)\\012        const text = await alert.innerText()\\012        if (!text.trim()) throw new Error('Rejected URL did not explain the validation error: ' + label)\\012        const state = await readViewState()\\012        if (state.frameSandbox !== '' || state.apiCalls.length !== beforeCalls) throw new Error('Rejected URL replaced the approved page: ' + label)\\012        return { input: value, label, alert: text.trim(), hostCallsBefore: beforeCalls, hostCallsAfter: after.length }\\012      }\\012\\012      const hostPortState = await submitAccepted('example.com:8080/article', 'https://example.com:8080/article')\\012      const pageText = await frame.locator('body').innerText()\\012      if (!pageText.includes('Approved Inert Page') || !pageText.includes('Returned by the controlled Host fixture.')) throw new Error('Approved inert Host page content was not visible: ' + pageText)\\012      const sandbox = await page.locator('webview iframe[title=\"Approved Viewer Document\"]').getAttribute('sandbox')\\012      if (sandbox !== '') throw new Error('Approved Host HTML must run without sandbox permissions.')\\012      const defaultHostnameState = await submitAccepted('example.com/article', 'https://example.com/article')\\012      const explicitHttpsState = await submitAccepted('HTTPS://Example.COM:443/secure', 'https://example.com/secure')\\012      const rejections = []\\012      for (const [value, label] of [\\012        ['http://127.0.0.1/', 'private IP host'],\\012        ['http://localhost/', 'local hostname'],\\012        ['https://user:secret@example.com/', 'embedded credentials'],\\012        ['javascript:alert(1)', 'javascript scheme'],\\012        ['file:///etc/passwd', 'file scheme'],\\012      ]) rejections.push(await submitRejected(value, label))\\012      const finalState = await submitAccepted('example.com:8080/article', 'https://example.com:8080/article')\\012      const finalPageText = await frame.locator('body').innerText()\\012      const errors = await page.evaluate(() => window.__proof.runtimeErrors)\\012      const requestUrls = requests.filter(url => /^https?:/u.test(url))\\012      const externalRequests = requestUrls.filter(url => new URL(url).origin !== new URL(\"http://127.0.0.1:54268/tocktutor/One.md\").origin)\\012      const networkEvidence = { requests, failedRequests, externalRequests }\\012      if (externalRequests.length || failedRequests.length || (await page.evaluate(() => window.__proof.unexpectedFetches.length)) !== 0) throw new Error('Unexpected or failed browser network request: ' + JSON.stringify(networkEvidence))\\012      if (errors.length || pageErrors.length || consoleErrors.length) throw new Error('Browser runtime errors: ' + JSON.stringify({ errors, pageErrors, consoleErrors }))\\012      const theme = await page.evaluate(() => ({ inline: document.documentElement.style.colorScheme, computed: getComputedStyle(document.documentElement).colorScheme, rootSkin: document.documentElement.dataset.tockteamSkin ?? null, bodySkin: document.body.dataset.tockteamSkin ?? null }))\\012      if (theme.inline !== 'dark' || theme.computed !== 'dark' || theme.rootSkin !== null || theme.bodySkin !== null) throw new Error('Canonical dark theme or skin state mismatch: ' + JSON.stringify(theme))\\012      if (finalState.route !== '/tocktutor/One.md' || finalState.phase !== 'ready' || finalState.activePanel !== 'web' || !finalState.panelVisible || !finalState.formVisible || finalState.editorMode !== 'live-preview') throw new Error('Unexpected visible route, content mode, or panel state: ' + JSON.stringify(finalState))\\012      if (!finalPageText.includes('Approved Inert Page')) throw new Error('Final approved page content was not visible.')\\012      const screenshot = \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-web-viewer-proof.png\"\\012      await page.screenshot({ path: screenshot, scale: 'device' })\\012      return JSON.stringify({ geometry, theme, route: finalState.route, phase: finalState.phase, activePanel: finalState.activePanel, visibleState: finalState, hostPortState, defaultHostnameState, explicitHttpsState, rejections, pageText: finalPageText, networkEvidence, pageErrors, consoleErrors, screenshot })\\012    }"
+        },
+        {
+          "pid": 91323,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:06 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=9 --launch-time-ticks=2682214048322 --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708994745248135 --seatbelt-client=84"
+        },
+        {
+          "pid": 91324,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:06 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=10 --launch-time-ticks=2682214122222 --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708995682289984 --seatbelt-client=84"
+        },
+        {
+          "pid": 91325,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:06 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=11 --launch-time-ticks=2682214172865 --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708996619331833 --seatbelt-client=84"
+        },
+        {
+          "pid": 91326,
+          "ppid": 91274,
+          "pgid": 91274,
+          "startedAt": "Tue Oct 20 09:42:06 2026",
+          "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-YBPcyB --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=12 --launch-time-ticks=2682214389410 --shared-files --field-trial-handle=1718379636,r,709980064204707295,15210737840176644328,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15415461593129835531,8486105547407485194,4 --trace-process-track-uuid=3190708997556373682 --seatbelt-client=84"
+        },
+        {
+          "pid": 91352,
+          "ppid": 91238,
+          "pgid": 91352,
+          "startedAt": "Tue Oct 20 09:42:07 2026",
+          "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-91238 run-code async page => {\\012    const pageErrors = [], consoleErrors = []\\012    page.on('pageerror', error => pageErrors.push(error.message))\\012    page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })\\012    await page.getByRole('button', { name: 'Workspace', exact: true }).click()\\012    await page.getByRole('menuitem', { name: 'Reviews and Actions', exact: true }).click()\\012    const panel = page.getByRole('region', { name: 'Import, Backup, and Restore', exact: true })\\012    await panel.waitFor({ state: 'visible' })\\012    const start = kind => panel.getByRole('button', { name: kind === 'import' ? 'Inspect Selected Format' : 'Create Vault Backup', exact: true }).click()\\012    const cancel = async () => {\\012      await panel.getByRole('button', { name: 'Cancel', exact: true }).click()\\012      await panel.getByRole('button', { name: 'Inspect Selected Format', exact: true }).waitFor()\\012    }\\012    const reviewHeading = kind => panel.getByRole('heading', { name: kind === 'backup' ? 'Review 1 Planned Backup Entries' : 'Review 1 Planned Item', exact: true })\\012    const scenarios = []\\012    await start('import')\\012    await page.waitForFunction(() => window.__proof.review.authorizations.length === 1)\\012    await cancel()\\012    await page.evaluate(() => window.__proof.review.authorization.resolve({ authorization: 'fixture-late-import' }))\\012    // startBackup awaits its own authorization; the earlier authorization promise\\012    // has already queued its continuation before this visible click is dispatched.\\012    await start('backup')\\012    await reviewHeading('backup').waitFor()\\012    const pending = await page.evaluate(() => ({ authorizations: window.__proof.review.authorizations, requests: window.__proof.review.requests }))\\012    if (JSON.stringify(pending.authorizations.map(item => item.operation)) !== '[\"import-source\",\"backup\"]' || pending.requests.length !== 1 || pending.requests[0].kind !== 'backup') throw new Error('Canceled authorization blocked the different operation: ' + JSON.stringify(pending))\\012    scenarios.push({ name: 'cancel-pending-authorization-then-backup', passed: true, ...pending })\\012    await cancel()\\012    for (const staleKind of ['backup', 'import']) {\\012      const currentKind = staleKind === 'import' ? 'backup' : 'import'\\012      await page.evaluate(kind => window.__proof.review.configure('overlap', kind), staleKind)\\012      await start(staleKind)\\012      await page.waitForFunction(() => window.__proof.review.requests.length === 1)\\012      await cancel()\\012      await start(currentKind)\\012      await page.waitForFunction(() => window.__proof.review.requests.length === 2)\\012      await page.evaluate(() => window.__proof.review.stale.resolve({ ok: false, error: { message: 'Fixture terminal response.' } }))\\012      await page.evaluate(() => window.__proof.review.lost.reject(new Error('Fixture response lost.')))\\012      await panel.getByText('Fixture response lost.', { exact: true }).waitFor()\\012      await start(currentKind)\\012      await reviewHeading(currentKind).waitFor()\\012      const overlap = await page.evaluate(kind => {\\012        const review = window.__proof.review\\012        return { authorizations: review.authorizations, requests: review.requests.filter(request => request.kind === kind) }\\012      }, currentKind)\\012      if (overlap.authorizations.length !== 2 || overlap.requests.length !== 2 || overlap.requests[0].authorization !== overlap.requests[1].authorization) throw new Error('Stale response erased current retry authorization: ' + JSON.stringify(overlap))\\012      scenarios.push({ name: 'stale-' + staleKind + '-preserves-' + currentKind + '-retry', passed: true, ...overlap })\\012      if (staleKind === 'backup') await cancel()\\012    }\\012    const visible = await page.evaluate(() => {\\012      const root = document.querySelector('.tocktutor-workbench')\\012      const panel = document.querySelector('[aria-label=\"Workbench Utilities\"]')\\012      return { geometry: [innerWidth, innerHeight, devicePixelRatio], route: location.pathname, phase: root?.dataset.phase, panel: panel?.dataset.view,\\012        theme: { inline: document.documentElement.style.colorScheme, computed: getComputedStyle(document.documentElement).colorScheme, skin: document.documentElement.dataset.tockteamSkin ?? null }, runtimeErrors: window.__harnessRuntimeErrors }\\012    })\\012    if (JSON.stringify(visible.geometry) !== '[1512,949,2]' || visible.route !== '/tocktutor/One.md' || visible.phase !== 'ready' || visible.panel !== 'extensions' || visible.theme.inline !== 'dark' || visible.theme.computed !== 'dark' || visible.theme.skin !== null) throw new Error('Import review visible state mismatch: ' + JSON.stringify(visible))\\012    if (pageErrors.length || consoleErrors.length || visible.runtimeErrors.length) throw new Error('Import review browser runtime errors: ' + JSON.stringify({ pageErrors, consoleErrors, runtimeErrors: visible.runtimeErrors }))\\012    const text = await panel.innerText()\\012    if (text.includes('fixture-review-token') || text.includes('fixture-late-import') || text.includes('backup-2')) throw new Error('Opaque fixture authorization leaked into the review UI.')\\012    await page.screenshot({ path: \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-import-review-proof.png\", scale: 'device' })\\012    return JSON.stringify({ scenarios, visible, pageErrors, consoleErrors, text, screenshot: \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-import-review-proof.png\" })\\012  }"
+        },
+        {
+          "pid": 91394,
+          "ppid": 91238,
+          "pgid": 91394,
+          "startedAt": "Tue Oct 20 09:42:08 2026",
+          "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-91238 run-code async page => {\\012    const pageErrors = [], consoleErrors = [], requests = [], failedRequests = []\\012    page.on('pageerror', error => pageErrors.push(error.message))\\012    page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })\\012    page.on('request', request => requests.push(request.url()))\\012    page.on('requestfailed', request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText ?? null }))\\012    const openAssistant = page.getByRole('button', { name: 'Open Assistant', exact: true })\\012    await openAssistant.waitFor({ state: 'visible' })\\012    await openAssistant.click()\\012    const assistantSlot = page.locator('[aria-label=\"Assistant Panel\"]')\\012    await assistantSlot.waitFor({ state: 'visible' })\\012    const panel = page.locator('[aria-label=\"TockTutor Assistant\"]')\\012    await panel.waitFor({ state: 'visible' })\\012    if (await openAssistant.getAttribute('aria-expanded') !== 'true') throw new Error('The actual Workbench Open Assistant control did not open the Assistant panel.')\\012    const sameRouteButton = panel.getByRole('button', { name: 'Approve Create Same.md', exact: true })\\012    await sameRouteButton.waitFor({ state: 'visible' })\\012    await sameRouteButton.click()\\012    await page.waitForFunction(() => window.__proof.assistant.pendingApprovals.length === 1)\\012    const firstBefore = await page.evaluate(() => ({\\012      running: window.__proof.assistant.pendingApprovals[0].signal?.aborted === false,\\012      calls: window.__proof.assistant.pendingApprovals[0].request,\\012      route: location.pathname,\\012    }))\\012    if (!firstBefore.running || firstBefore.calls.proposalId !== 'proposal-same-route' || firstBefore.route !== '/tocktutor/One.md') throw new Error('The initial approval did not start on the expected live route: ' + JSON.stringify(firstBefore))\\012\\012    await page.evaluate(() => window.__proof.assistant.publishActivityRefresh())\\012    await page.waitForFunction(() => window.__proof.assistant.proposalLoadCount >= 2)\\012    const afterRefresh = await page.evaluate(() => ({\\012      signalAborted: window.__proof.assistant.pendingApprovals[0].signal?.aborted ?? false,\\012      activeCalls: window.__proof.assistant.abortedProposalIds,\\012      liveCallCount: window.__proof.assistant.pendingApprovals.length,\\012    }))\\012    if (afterRefresh.signalAborted || afterRefresh.activeCalls.includes('proposal-same-route')) throw new Error('A same-route session/tool refresh canceled the accepted approval: ' + JSON.stringify(afterRefresh))\\012    if (!await sameRouteButton.isDisabled() || await sameRouteButton.innerText() !== 'Approving…') throw new Error('The same-route approval stopped presenting as in progress during the refresh.')\\012    await page.evaluate(() => window.__proof.assistant.resolveApproval(0))\\012    await panel.getByText('Same.md was created.', { exact: true }).waitFor()\\012    await panel.getByRole('button', { name: 'Approve Create Late.md', exact: true }).click()\\012    await page.waitForFunction(() => window.__proof.assistant.pendingApprovals.length === 2)\\012\\012    await page.evaluate(() => window.__proof.navigateTo('/tocktutor/Other.md'))\\012    await page.waitForFunction(() => location.pathname === '/tocktutor/Other.md' && window.__proof.assistant.abortedProposalIds.includes('proposal-route-change'))\\012    const afterRouteChange = await page.evaluate(() => ({\\012      route: location.pathname,\\012      aborted: window.__proof.assistant.pendingApprovals[1].signal?.aborted ?? false,\\012      abortedProposalIds: [...window.__proof.assistant.abortedProposalIds],\\012      ownerRouteContexts: [...window.__proof.assistant.ownerRouteContexts],\\012    }))\\012    if (!afterRouteChange.aborted || afterRouteChange.route !== '/tocktutor/Other.md') throw new Error('A route change did not cancel the old decision: ' + JSON.stringify(afterRouteChange))\\012    if ((await panel.getByRole('status', { includeHidden: true }).innerText()).trim() !== '') throw new Error('A canceled route decision left a stale progress message visible.')\\012    if (!afterRouteChange.ownerRouteContexts.some(context => context.activePath === 'Other.md')) throw new Error('The real Workbench assistant slot did not receive the changed note owner context: ' + JSON.stringify(afterRouteChange.ownerRouteContexts))\\012\\012    await page.evaluate(() => window.__proof.navigateTo('/tocktutor/One.md'))\\012    await page.waitForFunction(() => location.pathname === '/tocktutor/One.md')\\012    const revisitedButton = panel.getByRole('button', { name: 'Approve Create Late.md', exact: true })\\012    await revisitedButton.waitFor({ state: 'visible' })\\012    if (await revisitedButton.isDisabled()) throw new Error('Returning to the original route revived the canceled decision state.')\\012    await page.evaluate(() => window.__proof.assistant.resolveApproval(1))\\012    await page.waitForTimeout(50)\\012    if (await panel.getByText('Late.md was created.', { exact: true }).count() !== 0) throw new Error('A late result from the aborted route overwrote the revisited route state.')\\012    if (await revisitedButton.isDisabled()) throw new Error('The aborted route decision left the revisited proposal locked.')\\012    if ((await panel.getByRole('status', { includeHidden: true }).innerText()).trim() !== '') throw new Error('The revisited route still displays progress from a canceled decision.')\\012\\012    await panel.getByRole('button', { name: 'Add Context', exact: true }).click()\\012    const options = page.locator('[aria-label=\"Assistant Options\"]')\\012    await options.waitFor({ state: 'visible' })\\012    await options.getByText('Assistant Settings', { exact: true }).click()\\012    const saveSettingsButton = options.getByRole('button', { name: 'Save Settings', exact: true })\\012    await saveSettingsButton.waitFor({ state: 'visible' })\\012    const saveSettingsButtonStyle = await saveSettingsButton.evaluate(button => {\\012      const style = getComputedStyle(button)\\012      const foregroundToken = style.getPropertyValue('--dsw-alias-label-primary-foreground').trim()\\012      const probe = document.createElement('span')\\012      probe.style.color = foregroundToken\\012      document.body.append(probe)\\012      const expectedForegroundFromToken = getComputedStyle(probe).color\\012      probe.remove()\\012      return { accessibleName: button.getAttribute('aria-label') ?? button.innerText, className: button.className, color: style.color, backgroundColor: style.backgroundColor, expectedForegroundFromToken }\\012    })\\012    if (saveSettingsButtonStyle.color !== saveSettingsButtonStyle.expectedForegroundFromToken || saveSettingsButtonStyle.color === saveSettingsButtonStyle.backgroundColor) throw new Error('The actual Save Settings button text is not legible against its background: ' + JSON.stringify(saveSettingsButtonStyle))\\012    await page.keyboard.press('Escape')\\012    await options.waitFor({ state: 'hidden' })\\012    await panel.getByRole('textbox', { name: 'Assistant Message', exact: true }).click()\\012    await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur() })\\012    await page.mouse.move(1_100, 500)\\012    await page.getByRole('tooltip').waitFor({ state: 'hidden' })\\012    await page.waitForTimeout(300)\\012\\012    const visible = await page.evaluate(() => {\\012      const root = document.querySelector('.tocktutor-workbench')\\012      const assistant = document.querySelector('[aria-label=\"Assistant Panel\"]')\\012      const opener = document.querySelector('button[aria-label=\"Open Assistant\"]')\\012      const approval = document.querySelector('[aria-label=\"Assistant Panel\"] button[aria-label=\"Approve Create Late.md\"]')\\012      const approvalStyle = approval === null ? null : getComputedStyle(approval)\\012      const tokenNames = [\\012        '--tta-accent',\\012        '--dsw-alias-brand-primary',\\012        '--dsw-alias-label-primary-foreground',\\012        '--dsw-alias-button-primary-fill',\\012      ]\\012      const approvalTokens = approvalStyle === null ? null : Object.fromEntries(tokenNames.map(name => [name, approvalStyle.getPropertyValue(name).trim()]))\\012      let expectedApprovalForeground = null\\012      if (approvalTokens !== null) {\\012        const foregroundProbe = document.createElement('span')\\012        foregroundProbe.style.color = approvalTokens['--dsw-alias-label-primary-foreground']\\012        document.body.append(foregroundProbe)\\012        expectedApprovalForeground = getComputedStyle(foregroundProbe).color\\012        foregroundProbe.remove()\\012      }\\012      const approvalAncestors = []\\012      if (approval !== null) for (let node = approval; node instanceof Element; node = node.parentElement) {\\012        approvalAncestors.push(node)\\012        if (node === document.documentElement) break\\012      }\\012      const matchedColorRules = []\\012      for (const [styleIndex, sheet] of Array.from(document.styleSheets).entries()) {\\012        const visit = (rules, layers = []) => {\\012          for (const rule of rules) {\\012            const layerName = rule.constructor?.name === 'CSSLayerBlockRule' && typeof rule.name === 'string' ? rule.name : null\\012            const ruleLayers = layerName === null ? layers : [...layers, layerName]\\012            if (typeof rule.selectorText === 'string' && rule.style) {\\012              const matchedDepths = []\\012              for (const [depth, node] of approvalAncestors.entries()) {\\012                try { if (node.matches(rule.selectorText)) matchedDepths.push(depth) } catch {}\\012              }\\012              const declarations = ['color', 'background-color', ...tokenNames].flatMap(name => {\\012                const value = rule.style.getPropertyValue(name)\\012                return value === '' ? [] : [{ name, value, priority: rule.style.getPropertyPriority(name) }]\\012              })\\012              if (matchedDepths.length > 0 && declarations.length > 0) matchedColorRules.push({ styleIndex, layers: ruleLayers, selector: rule.selectorText, matchedDepths, declarations })\\012            }\\012            if (rule.cssRules) visit(rule.cssRules, ruleLayers)\\012          }\\012        }\\012        try { visit(sheet.cssRules) } catch {}\\012      }\\012      return {\\012        geometry: [innerWidth, innerHeight, devicePixelRatio],\\012        route: location.pathname,\\012        phase: root?.dataset.phase ?? null,\\012        assistantVisible: assistant !== null && assistant.getBoundingClientRect().width > 0,\\012        assistantOpen: opener?.getAttribute('aria-expanded') === 'true',\\012        approvalButtonStyle: approval === null || approvalStyle === null ? null : {\\012          accessibleName: approval.getAttribute('aria-label'),\\012          text: approval.innerText,\\012          className: approval.className,\\012          color: approvalStyle.color,\\012          backgroundColor: approvalStyle.backgroundColor,\\012          borderColor: approvalStyle.borderColor,\\012          tokens: approvalTokens,\\012          expectedForegroundFromToken: expectedApprovalForeground,\\012          ancestors: approvalAncestors.map((node, depth) => {\\012            const style = getComputedStyle(node)\\012            return { depth, tagName: node.tagName.toLowerCase(), className: typeof node.className === 'string' ? node.className : '', ariaLabel: node.getAttribute('aria-label'), color: style.color, backgroundColor: style.backgroundColor, tokens: Object.fromEntries(tokenNames.map(name => [name, style.getPropertyValue(name).trim()])) }\\012          }),\\012          matchedColorRules,\\012        },\\012        inlineColorScheme: document.documentElement.style.colorScheme,\\012        computedColorScheme: getComputedStyle(document.documentElement).colorScheme,\\012        rootSkin: document.documentElement.dataset.tockteamSkin ?? null,\\012        bodySkin: document.body.dataset.tockteamSkin ?? null,\\012        runtimeErrors: window.__proof.runtimeErrors,\\012        approvalSignals: window.__proof.assistant.pendingApprovals.map(({ request, signal }) => ({ proposalId: request.proposalId, aborted: signal?.aborted ?? false })),\\012        abortedProposalIds: [...window.__proof.assistant.abortedProposalIds],\\012        ownerRouteContexts: [...window.__proof.assistant.ownerRouteContexts],\\012        queue: [...window.__proof.assistant.pendingApprovals].map(({ request }) => request.proposalId),\\012      }\\012    })\\012    visible.saveSettingsButtonStyle = saveSettingsButtonStyle\\012    if (JSON.stringify(visible.geometry) !== '[1512,949,2]' || visible.route !== '/tocktutor/One.md' || visible.phase !== 'ready' || !visible.assistantVisible || !visible.assistantOpen) throw new Error('Assistant proof route or viewport did not settle: ' + JSON.stringify(visible))\\012    if (visible.inlineColorScheme !== 'dark' || visible.computedColorScheme !== 'dark' || visible.rootSkin !== null || visible.bodySkin !== null) throw new Error('Assistant proof is not using the canonical dark theme without a skin: ' + JSON.stringify(visible))\\012    if (visible.approvalButtonStyle === null || visible.approvalButtonStyle.color !== visible.approvalButtonStyle.expectedForegroundFromToken || visible.approvalButtonStyle.color === visible.approvalButtonStyle.backgroundColor) throw new Error('The actual Approve button text is not legible against its background: ' + JSON.stringify(visible.approvalButtonStyle))\\012    const browserErrors = [\\012      ...visible.runtimeErrors,\\012      ...pageErrors.map(message => ({ type: 'pageerror', message })),\\012      ...consoleErrors.map(message => ({ type: 'console.error', message })),\\012    ]\\012    if (browserErrors.length || failedRequests.length) throw new Error('Assistant browser errors or failed requests: ' + JSON.stringify({ browserErrors, failedRequests }))\\012    const externalRequests = requests.filter(url => /^https?:/u.test(url) && new URL(url).origin !== new URL(page.url()).origin)\\012    if (externalRequests.length) throw new Error('Assistant proof made an external request: ' + JSON.stringify(externalRequests))\\012    const text = await panel.innerText()\\012    if (!text.includes('Late.md') || text.includes('Late.md was created.')) throw new Error('The final panel did not retain the pending proposal without applying a stale completion.')\\012    await page.screenshot({ path: \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-assistant-approval-proof.png\", scale: 'device' })\\012    return JSON.stringify({\\012      scenarios: [\\012        { name: 'approval-survives-same-route-activity-refresh', passed: true, initial: firstBefore, afterRefresh, status: 'Same.md was created.' },\\012        { name: 'route-change-cancels-decision-and-drops-late-result-after-return', passed: true, afterRouteChange, lateResultIgnored: true, revisitedButtonEnabled: true },\\012      ],\\012      placement: { kind: 'real-workbench-slot', slot: 'tockteam.tocktutor.workbench.assistant', openedBy: 'Open Assistant', fullRouteIntegration: false },\\012      visible,\\012      browserErrors,\\012      networkEvidence: { requests, failedRequests, externalRequests },\\012      text,\\012      screenshot: \"/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-assistant-approval-proof.png\",\\012    })\\012  }"
+        },
+        {
+          "pid": 91427,
+          "ppid": 91238,
+          "pgid": 91427,
+          "startedAt": "Tue Oct 20 09:42:10 2026",
+          "command": "node /Users/taowang/Library/pnpm/bin/../global/v11/b02d20b45890f131615c47dfc3c30047c1de388692e14a2ca5aca909e387a651/node_modules/@playwright/cli/playwright-cli.js -s=tocktutor-web-viewer-91238 close"
+        }
+      ],
+      "cliRoots": [
+        {
+          "pid": 91264,
+          "pgid": 91264
+        },
+        {
+          "pid": 91314,
+          "pgid": 91314
+        },
+        {
+          "pid": 91352,
+          "pgid": 91352
+        },
+        {
+          "pid": 91394,
+          "pgid": 91394
+        },
+        {
+          "pid": 91427,
+          "pgid": 91427
+        }
+      ],
+      "baselineSessionRows": 0,
+      "remainingSessionRows": [],
+      "serverStopped": true,
+      "esbuildStopped": true
+    },
+    "importReview": {
+      "scenarios": [
+        {
+          "name": "cancel-pending-authorization-then-backup",
+          "passed": true,
+          "authorizations": [
+            {
+              "operation": "import-source",
+              "authorization": "import-source-1",
+              "expectedVault": {
+                "generation": 1,
+                "id": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            },
+            {
+              "operation": "backup",
+              "authorization": "backup-2",
+              "expectedVault": {
+                "generation": 1,
+                "id": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            }
+          ],
+          "requests": [
+            {
+              "kind": "backup",
+              "authorization": "backup-2"
+            }
+          ]
+        },
+        {
+          "name": "stale-backup-preserves-import-retry",
+          "passed": true,
+          "authorizations": [
+            {
+              "operation": "backup",
+              "authorization": "backup-1",
+              "expectedVault": {
+                "generation": 1,
+                "id": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            },
+            {
+              "operation": "import-source",
+              "authorization": "import-source-2",
+              "expectedVault": {
+                "generation": 1,
+                "id": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            }
+          ],
+          "requests": [
+            {
+              "kind": "import",
+              "authorization": "import-source-2",
+              "format": "markdown-folder"
+            },
+            {
+              "kind": "import",
+              "authorization": "import-source-2",
+              "format": "markdown-folder"
+            }
+          ]
+        },
+        {
+          "name": "stale-import-preserves-backup-retry",
+          "passed": true,
+          "authorizations": [
+            {
+              "operation": "import-source",
+              "authorization": "import-source-1",
+              "expectedVault": {
+                "generation": 1,
+                "id": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            },
+            {
+              "operation": "backup",
+              "authorization": "backup-2",
+              "expectedVault": {
+                "generation": 1,
+                "id": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            }
+          ],
+          "requests": [
+            {
+              "kind": "backup",
+              "authorization": "backup-2"
+            },
+            {
+              "kind": "backup",
+              "authorization": "backup-2"
+            }
+          ]
+        }
+      ],
+      "visible": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/One.md",
+        "phase": "ready",
+        "panel": "extensions",
+        "theme": {
+          "inline": "dark",
+          "computed": "dark",
+          "skin": null
+        },
+        "runtimeErrors": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "text": "REVIEWED OPERATIONS\n\nImport, Backup, and Restore\n\nChoose the export shape you downloaded. Each source uses the existing reviewed Markdown or HTML transaction.\n\nReview 1 Planned Backup Entries\nSource\nActive Vault Snapshot\nTotal Bytes\n3\nPlan Digest\nsha256:eeeeeeeeeeeeeeee…\nApprove and Commit\nCancel",
+      "screenshot": {
+        "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-import-review-proof.png",
+        "sha256": "c00e371c02ad4877211227d2d9f1c2cb8ff3a2bd69aea986c3963f8cfabde9e1",
+        "bytes": 129933,
+        "identity": {
+          "dev": "16777234",
+          "ino": "480004437",
+          "uid": "501",
+          "gid": "20",
+          "mode": "33188",
+          "nlink": "1",
+          "size": "129933",
+          "mtimeNs": "1792460528015882880",
+          "ctimeNs": "1792460528015882880"
+        },
+        "pixels": [
+          3024,
+          1898
+        ],
+        "localOnly": true
+      }
+    },
+    "assistantApproval": {
+      "scenarios": [
+        {
+          "name": "approval-survives-same-route-activity-refresh",
+          "passed": true,
+          "initial": {
+            "running": true,
+            "calls": {
+              "proposalId": "proposal-same-route"
+            },
+            "route": "/tocktutor/One.md"
+          },
+          "afterRefresh": {
+            "signalAborted": false,
+            "activeCalls": [],
+            "liveCallCount": 1
+          },
+          "status": "Same.md was created."
+        },
+        {
+          "name": "route-change-cancels-decision-and-drops-late-result-after-return",
+          "passed": true,
+          "afterRouteChange": {
+            "route": "/tocktutor/Other.md",
+            "aborted": true,
+            "abortedProposalIds": [
+              "proposal-route-change"
+            ],
+            "ownerRouteContexts": [
+              {
+                "activePath": null,
+                "vaultId": null,
+                "vaultGeneration": null
+              },
+              {
+                "activePath": "One.md",
+                "vaultId": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "vaultGeneration": 1
+              },
+              {
+                "activePath": null,
+                "vaultId": null,
+                "vaultGeneration": null
+              },
+              {
+                "activePath": "Other.md",
+                "vaultId": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "vaultGeneration": 1
+              }
+            ]
+          },
+          "lateResultIgnored": true,
+          "revisitedButtonEnabled": true
+        }
+      ],
+      "placement": {
+        "kind": "real-workbench-slot",
+        "slot": "tockteam.tocktutor.workbench.assistant",
+        "openedBy": "Open Assistant",
+        "fullRouteIntegration": false
+      },
+      "visible": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/One.md",
+        "phase": "ready",
+        "assistantVisible": true,
+        "assistantOpen": true,
+        "approvalButtonStyle": {
+          "accessibleName": "Approve Create Late.md",
+          "text": "Approve",
+          "className": "cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground! disabled:cursor-default disabled:opacity-50",
+          "color": "rgb(15, 17, 21)",
+          "backgroundColor": "rgb(249, 250, 251)",
+          "borderColor": "rgb(249, 250, 251)",
+          "tokens": {
+            "--tta-accent": "#f9fafb",
+            "--dsw-alias-brand-primary": "#f9fafb",
+            "--dsw-alias-label-primary-foreground": "#0f1115",
+            "--dsw-alias-button-primary-fill": "#f9fafb"
+          },
+          "expectedForegroundFromToken": "rgb(15, 17, 21)",
+          "ancestors": [
+            {
+              "depth": 0,
+              "tagName": "button",
+              "className": "cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground! disabled:cursor-default disabled:opacity-50",
+              "ariaLabel": "Approve Create Late.md",
+              "color": "rgb(15, 17, 21)",
+              "backgroundColor": "rgb(249, 250, 251)",
+              "tokens": {
+                "--tta-accent": "#f9fafb",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 1,
+              "tagName": "div",
+              "className": "flex flex-wrap gap-1.5",
+              "ariaLabel": null,
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "#f9fafb",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 2,
+              "tagName": "article",
+              "className": "grid gap-[7px] rounded-lg border border-[var(--tta-border)] bg-[var(--tta-bg)] p-2.5",
+              "ariaLabel": null,
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgb(21, 21, 23)",
+              "tokens": {
+                "--tta-accent": "#f9fafb",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 3,
+              "tagName": "section",
+              "className": "tocktutor-assistant-reviews grid gap-2.5",
+              "ariaLabel": "Staged Proposals",
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "#f9fafb",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 4,
+              "tagName": "section",
+              "className": "tocktutor-assistant-transcript flex min-h-full min-w-0 flex-col gap-4",
+              "ariaLabel": "Live Assistant Output",
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "#f9fafb",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 5,
+              "tagName": "div",
+              "className": "tocktutor-assistant-scroll flex min-h-0 flex-[1_1_auto] flex-col overflow-auto p-3.5",
+              "ariaLabel": null,
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "#f9fafb",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 6,
+              "tagName": "aside",
+              "className": "text-foreground [--tta-accent:var(--dsw-alias-brand-primary)] [--tta-bg:var(--dsw-alias-bg-base)] [--tta-border:var(--dsw-alias-border-l1)] [--tta-muted:var(--dsw-alias-label-secondary)] [--tta-panel:var(--dsw-alias-bg-layer-1)] [&_*]:box-border [&_*::after]:box-border [&_*::before]:box-border [&_:is(button,input,select,textarea,summary):focus-visible]:outline-2 [&_:is(button,input,select,textarea,summary):focus-visible]:outline-offset-2 [&_:is(button,input,select,textarea,summary):focus-visible]:outline-ring [&_h2]:m-0 [&_h3]:m-0 [&_p]:m-0 motion-reduce:[&_*]:!scroll-auto motion-reduce:[&_*]:!duration-0 motion-reduce:[&_*::after]:!duration-0 motion-reduce:[&_*::before]:!duration-0 tocktutor-assistant-panel relative flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden bg-[var(--tta-panel)]",
+              "ariaLabel": "TockTutor Assistant",
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgb(35, 35, 36)",
+              "tokens": {
+                "--tta-accent": "#f9fafb",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 7,
+              "tagName": "div",
+              "className": "tocktutor-assistant-content h-full min-h-0 min-w-0 overflow-hidden [&[hidden]]:hidden",
+              "ariaLabel": "Assistant Panel",
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 8,
+              "tagName": "div",
+              "className": "min-h-0 min-w-0 overflow-hidden",
+              "ariaLabel": null,
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 9,
+              "tagName": "aside",
+              "className": "tocktutor-right-panel tocktutor-right-panel-assistant relative invisible grid min-h-0 min-w-0 w-0 max-w-[calc(100vw-var(--tockteam-rail-width,40px))] translate-x-6 grid-rows-[minmax(0,1fr)] overflow-hidden border-l-0 bg-[var(--tt-panel)] opacity-0 shadow-none transition-[width,opacity,transform,visibility] [transition-duration:420ms,300ms,460ms,0s] [transition-timing-function:cubic-bezier(.16,1,.3,1),cubic-bezier(.16,1,.3,1),linear] [transition-delay:0s,0s,0s,420ms] pointer-events-none data-[open=true]:visible data-[open=true]:translate-x-0 data-[open=true]:overflow-visible data-[open=true]:opacity-100 data-[open=true]:[transition-delay:0s] data-[open=true]:pointer-events-auto",
+              "ariaLabel": "Right Sidebar",
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgb(35, 35, 36)",
+              "tokens": {
+                "--tta-accent": "",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 10,
+              "tagName": "div",
+              "className": "tocktutor-grid relative grid h-full min-h-0 grid-cols-[var(--tockteam-primary-sidebar-width,280px)_minmax(0,1fr)_auto_auto] transition-[grid-template-columns] duration-300 ease-out [&>.tocktutor-right-panel]:pb-[var(--tt-footer-height)]",
+              "ariaLabel": null,
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 11,
+              "tagName": "main",
+              "className": "tocktutor-workbench tocktutor-icons h-full min-h-0 box-border bg-[var(--tt-bg)] pt-0 text-[var(--tt-text)] [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-bg:var(--dsw-alias-bg-base,#fff)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-footer-height:28px] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-selected:color-mix(in_srgb,var(--tt-accent)_14%,var(--tt-panel))] [--tt-text:var(--dsw-alias-label-primary,#27272a)] [font:14px/1.45_ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe_UI',sans-serif] [&_*]:box-border [&_*::after]:box-border [&_*::before]:box-border [&_[hidden]]:!hidden [&_button]:text-inherit [&_button]:[font:inherit] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[var(--tt-accent)] [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-offset-2 [&_input:focus-visible]:outline-[var(--tt-accent)] [&_svg]:block [&_svg]:size-4 [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-offset-2 [&_textarea:focus-visible]:outline-[var(--tt-accent)] motion-reduce:[&_*]:!scroll-auto motion-reduce:[&_*]:!delay-0 motion-reduce:[&_*]:!duration-0 motion-reduce:[&_*::after]:!delay-0 motion-reduce:[&_*::after]:!duration-0 motion-reduce:[&_*::before]:!delay-0 motion-reduce:[&_*::before]:!duration-0",
+              "ariaLabel": "TockTutor Workbench",
+              "color": "rgb(249, 250, 251)",
+              "backgroundColor": "rgb(21, 21, 23)",
+              "tokens": {
+                "--tta-accent": "",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 12,
+              "tagName": "div",
+              "className": "tocktutor-root h-full min-h-0",
+              "ariaLabel": null,
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 13,
+              "tagName": "main",
+              "className": "",
+              "ariaLabel": null,
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 14,
+              "tagName": "body",
+              "className": "",
+              "ariaLabel": null,
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "",
+                "--dsw-alias-brand-primary": "#f9fafb",
+                "--dsw-alias-label-primary-foreground": "#0f1115",
+                "--dsw-alias-button-primary-fill": "#f9fafb"
+              }
+            },
+            {
+              "depth": 15,
+              "tagName": "html",
+              "className": "",
+              "ariaLabel": null,
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "tokens": {
+                "--tta-accent": "",
+                "--dsw-alias-brand-primary": "",
+                "--dsw-alias-label-primary-foreground": "",
+                "--dsw-alias-button-primary-fill": ""
+              }
+            }
+          ],
+          "matchedColorRules": [
+            {
+              "styleIndex": 0,
+              "layers": [],
+              "selector": "body",
+              "matchedDepths": [
+                14
+              ],
+              "declarations": [
+                {
+                  "name": "--dsw-alias-brand-primary",
+                  "value": "var(--dsw-static-neutral-bluish-1000)",
+                  "priority": ""
+                },
+                {
+                  "name": "--dsw-alias-label-primary-foreground",
+                  "value": "var(--dsw-static-neutral-bluish-00)",
+                  "priority": ""
+                },
+                {
+                  "name": "--dsw-alias-button-primary-fill",
+                  "value": "var(--dsw-alias-brand-primary)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 0,
+              "layers": [],
+              "selector": "body[data-ds-dark-theme]",
+              "matchedDepths": [
+                14
+              ],
+              "declarations": [
+                {
+                  "name": "--dsw-alias-brand-primary",
+                  "value": "var(--dsw-static-neutral-bluish-50)",
+                  "priority": ""
+                },
+                {
+                  "name": "--dsw-alias-label-primary-foreground",
+                  "value": "var(--dsw-static-neutral-bluish-1000)",
+                  "priority": ""
+                },
+                {
+                  "name": "--dsw-alias-button-primary-fill",
+                  "value": "var(--dsw-alias-brand-primary)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".bg-\\[var\\(--tt-bg\\)\\]",
+              "matchedDepths": [
+                11
+              ],
+              "declarations": [
+                {
+                  "name": "background-color",
+                  "value": "var(--tt-bg)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".bg-\\[var\\(--tt-panel\\)\\]",
+              "matchedDepths": [
+                9
+              ],
+              "declarations": [
+                {
+                  "name": "background-color",
+                  "value": "var(--tt-panel)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".bg-\\[var\\(--tta-accent\\)\\]",
+              "matchedDepths": [
+                0
+              ],
+              "declarations": [
+                {
+                  "name": "background-color",
+                  "value": "var(--tta-accent)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".bg-\\[var\\(--tta-bg\\)\\]",
+              "matchedDepths": [
+                2
+              ],
+              "declarations": [
+                {
+                  "name": "background-color",
+                  "value": "var(--tta-bg)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".bg-\\[var\\(--tta-panel\\)\\]",
+              "matchedDepths": [
+                6
+              ],
+              "declarations": [
+                {
+                  "name": "background-color",
+                  "value": "var(--tta-panel)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".text-\\[var\\(--tt-text\\)\\]",
+              "matchedDepths": [
+                11
+              ],
+              "declarations": [
+                {
+                  "name": "color",
+                  "value": "var(--tt-text)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".text-foreground",
+              "matchedDepths": [
+                6
+              ],
+              "declarations": [
+                {
+                  "name": "color",
+                  "value": "var(--dsw-alias-label-primary)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".text-primary-foreground\\!",
+              "matchedDepths": [
+                0
+              ],
+              "declarations": [
+                {
+                  "name": "color",
+                  "value": "var(--dsw-alias-label-primary-foreground)",
+                  "priority": "important"
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".\\[--tta-accent\\:var\\(--dsw-alias-brand-primary\\)\\]",
+              "matchedDepths": [
+                6
+              ],
+              "declarations": [
+                {
+                  "name": "--tta-accent",
+                  "value": "var(--dsw-alias-brand-primary)",
+                  "priority": ""
+                }
+              ]
+            },
+            {
+              "styleIndex": 1,
+              "layers": [],
+              "selector": ".\\[\\&_button\\]\\:text-inherit button",
+              "matchedDepths": [
+                0
+              ],
+              "declarations": [
+                {
+                  "name": "color",
+                  "value": "inherit",
+                  "priority": ""
+                }
+              ]
+            }
+          ]
+        },
+        "inlineColorScheme": "dark",
+        "computedColorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "runtimeErrors": [],
+        "approvalSignals": [
+          {
+            "proposalId": "proposal-same-route",
+            "aborted": false
+          },
+          {
+            "proposalId": "proposal-route-change",
+            "aborted": true
+          }
+        ],
+        "abortedProposalIds": [
+          "proposal-route-change"
+        ],
+        "ownerRouteContexts": [
+          {
+            "activePath": null,
+            "vaultId": null,
+            "vaultGeneration": null
+          },
+          {
+            "activePath": "One.md",
+            "vaultId": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vaultGeneration": 1
+          },
+          {
+            "activePath": null,
+            "vaultId": null,
+            "vaultGeneration": null
+          },
+          {
+            "activePath": "Other.md",
+            "vaultId": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vaultGeneration": 1
+          },
+          {
+            "activePath": null,
+            "vaultId": null,
+            "vaultGeneration": null
+          },
+          {
+            "activePath": "One.md",
+            "vaultId": "vault:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "vaultGeneration": 1
+          }
+        ],
+        "queue": [
+          "proposal-same-route",
+          "proposal-route-change"
+        ],
+        "saveSettingsButtonStyle": {
+          "accessibleName": "Save Settings",
+          "className": "cursor-pointer rounded-[7px] border border-[var(--tta-accent)] bg-[var(--tta-accent)] px-[9px] py-1.5 font-semibold text-primary-foreground! disabled:cursor-default disabled:opacity-50",
+          "color": "rgb(15, 17, 21)",
+          "backgroundColor": "rgb(249, 250, 251)",
+          "expectedForegroundFromToken": "rgb(15, 17, 21)"
+        }
+      },
+      "browserErrors": [],
+      "networkEvidence": {
+        "requests": [],
+        "failedRequests": [],
+        "externalRequests": []
+      },
+      "text": "STAGED PROPOSALS\nCreate Late.md\n\n1 characters · 1 bytes\n\n# Browser approval fixture\nApprove\nReject",
+      "screenshot": {
+        "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-assistant-approval-proof.png",
+        "sha256": "585f655ae09b12e92fdb9aa2fc008ef9e0eab81e6fb5094905a12e0e5cccb380",
+        "bytes": 81226,
+        "identity": {
+          "dev": "16777234",
+          "ino": "480004442",
+          "uid": "501",
+          "gid": "20",
+          "mode": "33188",
+          "nlink": "1",
+          "size": "81226",
+          "mtimeNs": "1792460529650932145",
+          "ctimeNs": "1792460529650932145"
+        },
+        "pixels": [
+          3024,
+          1898
+        ],
+        "localOnly": true
+      },
+      "tailwindCss": {
+        "sourceRoot": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+        "sourceGlob": "src/**/*.{ts,tsx}",
+        "sourceIncluded": true,
+        "accentBackgroundRuleEmitted": true,
+        "primaryForegroundRuleEmitted": true,
+        "importantPrimaryForegroundRuleEmitted": true
+      }
+    },
+    "marketplaceMetadata": null,
+    "onboardingLifecycle": null
+  },
+  "evidence": {
+    "directory": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb",
+    "proof": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/proof.json",
+    "screenshot": {
+      "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-web-viewer-proof-MfkDFb/tocktutor-web-viewer-proof.png",
+      "sha256": "09531939b69485270ef9d5e7edfafbc45912f5f2ced1872776ad33196757d248",
+      "bytes": 109818,
+      "identity": {
+        "dev": "16777234",
+        "ino": "480004411",
+        "uid": "501",
+        "gid": "20",
+        "mode": "33188",
+        "nlink": "1",
+        "size": "109818",
+        "mtimeNs": "1792460526746486912",
+        "ctimeNs": "1792460526746486912"
+      },
+      "pixels": [
+        3024,
+        1898
+      ],
+      "localOnly": true
+    },
+    "onboardingScreenshot": null,
+    "publication": "not published; parent must inspect and use the allowlisted transactional publication workflow"
+  },
+  "gaps": [
+    "The form, route, client API normalization, Host response parsing, and document-approval call use current source. Electron WebView methods and the Desktop authorization bridge use a local adapter; this proof does not start Electron.",
+    "The Host fetch is controlled and local to the page. The returned inert HTML is rendered through a sandboxed srcdoc iframe; no actual internet request is made.",
+    "The assistant approval proof mounts the current TockTutorAssistantPanel through the real TockTutor Workbench assistant slot and opens it through the visible Open Assistant control. Session, conversation, vault, queue, and Host adapters are isolated in memory; this does not run the complete application route, start the DSH agent, or invoke a real vault mutation. The assistant package source is included in the Tailwind scan, and the proof records the emitted approval button color rules and computed theme values.",
+    "The screenshot remains in the isolated temporary evidence directory and has not been published to the TockTutor gallery."
+  ],
+  "failure": null
+}

@@ -67,7 +67,7 @@ declare global {
 
 export const inject = ['locale', 'slots']
 
-const BUTTON_CLASSES = 'min-h-9 cursor-pointer rounded-[8px] border border-border bg-surface px-[15px] font-[inherit] text-xs font-[570] text-inherit hover:bg-surface-muted disabled:cursor-default disabled:opacity-45 data-[primary=true]:border-brand data-[primary=true]:bg-brand data-[primary=true]:text-brand-foreground data-[danger=true]:border-destructive data-[danger=true]:text-destructive'
+const BUTTON_CLASSES = 'min-h-9 cursor-pointer rounded-[8px] border border-border bg-surface px-[15px] font-[inherit] text-xs font-[570] text-inherit hover:bg-surface-muted disabled:cursor-default disabled:opacity-45 data-[primary=true]:border-brand data-[primary=true]:bg-brand data-[primary=true]:text-primary-foreground data-[danger=true]:border-destructive data-[danger=true]:text-destructive'
 const ICON_BUTTON_CLASSES = 'grid size-9 cursor-pointer place-items-center rounded-[8px] border border-border bg-surface p-0 font-[inherit] text-inherit hover:bg-surface-muted disabled:cursor-default disabled:opacity-45 [&_svg]:size-[18px]'
 const PILL_CLASSES = 'inline-flex min-h-[21px] items-center rounded-full bg-surface-muted px-2 text-[9px] font-semibold text-muted-foreground data-[installed=true]:bg-[color-mix(in_srgb,var(--dsw-alias-state-success-primary)_12%,transparent)] data-[installed=true]:text-success data-[update=true]:bg-[color-mix(in_srgb,var(--dsw-alias-brand-primary)_12%,transparent)] data-[update=true]:text-brand data-[unsupported=true]:bg-[color-mix(in_srgb,var(--dsw-alias-state-warn-primary)_12%,transparent)] data-[unsupported=true]:text-warning data-[protected=true]:bg-[color-mix(in_srgb,var(--dsw-alias-brand-primary)_12%,transparent)] data-[protected=true]:text-brand'
 
