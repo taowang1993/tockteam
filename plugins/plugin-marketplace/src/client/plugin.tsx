@@ -430,19 +430,40 @@ function MarketplaceSurface({ bridge, locale, translate }: MarketplaceSettingsPr
   const [showBuiltins, setShowBuiltins] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const requestedStats = useRef(new Set<string>())
+  const dispatchQueue = useRef<Promise<void> | null>(null)
+  const pendingCount = useRef(0)
+  const mounted = useRef(false)
 
-  const run = useCallback(async (command: MarketplaceCommand): Promise<void> => {
+  const run = useCallback((command: MarketplaceCommand): Promise<void> => {
+    // Keep selection-triggered metadata lookups, but never replay a stale action.
+    if (pendingCount.current > 0 && command.type !== 'load-repository-stats') return Promise.resolve()
     if (command.type === 'refresh') requestedStats.current.clear()
+    pendingCount.current += 1
     setPending(true)
-    setLocalError(null)
-    try {
-      setSnapshot(await bridge.pluginMarketplace.dispatch(command))
-    } catch (error) {
-      setLocalError(error instanceof Error ? error.message : String(error))
-    } finally {
-      setPending(false)
-    }
+    const request = (dispatchQueue.current ?? Promise.resolve()).then(async () => {
+      if (!mounted.current) {
+        pendingCount.current -= 1
+        return
+      }
+      setLocalError(null)
+      try {
+        const snapshot = await bridge.pluginMarketplace.dispatch(command)
+        if (mounted.current) setSnapshot(snapshot)
+      } catch (error) {
+        if (mounted.current) setLocalError(error instanceof Error ? error.message : String(error))
+      } finally {
+        pendingCount.current -= 1
+        if (mounted.current) setPending(pendingCount.current > 0)
+      }
+    })
+    dispatchQueue.current = request.catch(() => undefined)
+    return request
   }, [bridge])
+
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
 
   useEffect(() => {
     let alive = true
@@ -460,14 +481,12 @@ function MarketplaceSurface({ bridge, locale, translate }: MarketplaceSettingsPr
     void bridge.pluginMarketplace.getSnapshot().then(initial => {
       if (!alive) return
       setSnapshot(initial)
-      return bridge.pluginMarketplace.dispatch({ type: 'refresh' })
-    }).then(refreshed => {
-      if (alive && refreshed !== undefined) setSnapshot(refreshed)
+      return run({ type: 'refresh' })
     }).catch((error: unknown) => {
       if (alive) setLocalError(error instanceof Error ? error.message : String(error))
     })
     return () => { alive = false }
-  }, [available, bridge])
+  }, [available, bridge, run])
 
   const catalogView = useMemo(() => deriveMarketplaceCatalogView(
     snapshot?.catalog ?? [],

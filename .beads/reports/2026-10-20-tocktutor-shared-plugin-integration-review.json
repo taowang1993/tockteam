@@ -1,0 +1,2510 @@
+{
+  "schemaVersion": 1,
+  "report": ".beads/reports/2026-10-20-tocktutor-shared-plugin-integration-review.json",
+  "task": "Shared plugin integration review for TockTutor/Workbench closure",
+  "reviewer": "/root/outside_inventory",
+  "beadsIssue": "tockteam-sri5.24",
+  "baseRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+  "frozenInventoryRevision": "0bbecc0b377a0c40fc58561abe19b91384225990",
+  "frozenInventoryLedger": ".beads/reports/2026-10-20-tocktutor-coverage-ledger.json",
+  "scope": {
+    "fileCount": 46,
+    "fullyReviewedCount": 46,
+    "partiallyReviewedCount": 0,
+    "unreadCount": 0,
+    "exclusions": [
+      "panel-controls src/index.ts and style.d.ts; pinned-summary src/index.ts; main/preload; shared sidebar/skins; Desktop native services; root launcher/security/window/action/lifecycle paths"
+    ],
+    "files": [
+      {
+        "path": "plugins/panel-controls/src/client.ts",
+        "purpose": "first-party-source: client.ts",
+        "kind": "first-party-source",
+        "sha256": "bab95506c3db68f44e895e5c89a4a7d9a8fb104dc03c72a10de79c797b5f9a97",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 2,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/sidebar/src/client/plugin.tsx"
+        ]
+      },
+      {
+        "path": "plugins/panel-controls/src/terminal/i18n.ts",
+        "purpose": "first-party-source: i18n.ts",
+        "kind": "first-party-source",
+        "sha256": "d1de17ef1895d846aa655eb160f5499ba187210d565a07a081a4f06132df7638",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 73,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 73
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/panel-controls/src/terminal/TerminalPanel.tsx"
+        ]
+      },
+      {
+        "path": "plugins/panel-controls/src/terminal/mount-utils.ts",
+        "purpose": "first-party-source: mount-utils.ts",
+        "kind": "first-party-source",
+        "sha256": "3f061aac900860be2123d07ee33056793fac638d87475066ca4dfcc904c7c12b",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 39,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 39
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/panel-controls/src/terminal/plugin.tsx"
+        ]
+      },
+      {
+        "path": "plugins/panel-controls/src/terminal/panel-store.ts",
+        "purpose": "first-party-source: panel-store.ts",
+        "kind": "first-party-source",
+        "sha256": "8e4a74446596e8052ae0f0b07d0fde18577928a155699c0ea1083be6b8432652",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 228,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 228
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/panel-controls/src/terminal/TerminalPanel.tsx"
+        ]
+      },
+      {
+        "path": "plugins/panel-controls/src/terminal/plugin.tsx",
+        "purpose": "first-party-source: plugin.tsx",
+        "kind": "first-party-source",
+        "sha256": "69e4dbc6c176d92fcd7941ffec898a925225ef046316a714de4a39cb54331fa8",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 270,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 270
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/panel-controls/src/terminal/TerminalPanel.tsx"
+        ]
+      },
+      {
+        "path": "plugins/panel-controls/src/terminal/terminal-socket.ts",
+        "purpose": "first-party-source: terminal-socket.ts",
+        "kind": "first-party-source",
+        "sha256": "33d6c512394e7afc4377b7e9f84cc34a555aba77660535821415dcf3be34bbdf",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 110,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 110
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/panel-controls/src/terminal/TerminalView.tsx"
+        ]
+      },
+      {
+        "path": "plugins/panel-controls/src/terminal/terminal-theme.ts",
+        "purpose": "first-party-source: terminal-theme.ts",
+        "kind": "first-party-source",
+        "sha256": "d03bfa56d499c389682947b209bfe6da8c92ea4e0551da67f1037d4c363a0b92",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 60,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 60
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/panel-controls/src/terminal/TerminalView.tsx"
+        ]
+      },
+      {
+        "path": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "purpose": "first-party-source: TerminalPanel.tsx",
+        "kind": "first-party-source",
+        "sha256": "317a301f27dce70d8578de84821680e235c5b937532b58553cc2353a6865c7df",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 299,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 299
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      },
+      {
+        "path": "plugins/panel-controls/src/terminal/TerminalView.tsx",
+        "purpose": "first-party-source: TerminalView.tsx",
+        "kind": "first-party-source",
+        "sha256": "e7b515d614ecf2e63dd7b8f7667e5ab8db234a91ae670e5c937fc722349c9fe0",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 142,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 142
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/panel-controls/src/terminal/TerminalPanel.tsx"
+        ]
+      },
+      {
+        "path": "plugins/pinned-summary/src/client.ts",
+        "purpose": "first-party-source: client.ts",
+        "kind": "first-party-source",
+        "sha256": "b0bc928d7f490065c5aca2266f98210843a79db39b1eb99f8b6f3367701bb824",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 793,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 793
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/shared/i18n.ts"
+        ]
+      },
+      {
+        "path": "plugins/pinned-summary/src/i18n.ts",
+        "purpose": "first-party-source: i18n.ts",
+        "kind": "first-party-source",
+        "sha256": "35cbb2622594962c20c0cbf99bd44b810df83c6f95225bca4a94d14c0a9bfba6",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 88,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 88
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/pinned-summary/src/client.ts"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/package.json",
+        "purpose": "Marketplace package manifest for candidate/install transaction owners",
+        "kind": "configuration-or-asset",
+        "sha256": "3cd7cbb28feb8b97205d73632b412ca13e18d417f9551b5598f451359c10578b",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 35,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 35
+          }
+        ],
+        "inclusionReasons": [
+          "Owning marketplace package export and protected-bundle composition contract"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/catalog.ts",
+        "purpose": "Marketplace catalog resolution on the path to protected TockTutor candidates",
+        "kind": "first-party-source",
+        "sha256": "2136bda0ed491a1861a155780a06442ca3d93d8de0a8406862e8197b7a68cfff",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 202,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 202
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/plugin-marketplace/src/protocol.ts"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/client.ts",
+        "purpose": "Marketplace client API used by the installation flow",
+        "kind": "first-party-source",
+        "sha256": "e310a152cc429e6a62176c84304d83c89ebc41b135a34c1eee027e7414626fdb",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 1,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/plugin-marketplace/src/client/plugin.tsx"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/client/catalog-view.ts",
+        "purpose": "Marketplace candidate presentation model",
+        "kind": "first-party-source",
+        "sha256": "52ccb1607429be58251ba5bbf546a2224d25529f1ea2e849a228930bb006942c",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 53,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 53
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/plugin-marketplace/src/protocol.ts"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/client/i18n.ts",
+        "purpose": "first-party-source: i18n.ts",
+        "kind": "first-party-source",
+        "sha256": "3f5311187ff00587b617393abc3d3f236acab6eae29d09501ec1ddc487cc5604",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 313,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 313
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/shared/i18n.ts"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "purpose": "Marketplace client surface and approval/apply entry point",
+        "kind": "first-party-source",
+        "sha256": "f99a584f76eade432cd40c70d4f1af317fd29ac1b5300f93a61fa8b65368d7a0",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 715,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 715
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/ui/src/alert.tsx"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/host/agent-gateway.ts",
+        "purpose": "Marketplace private-agent catalog/gateway owner",
+        "kind": "first-party-source",
+        "sha256": "53607d79aef27e3ed1f9fc9ed03a5411b881b7237a56b10cc909ea5734600898",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 215,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 215
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/plugin-marketplace/src/protocol.ts"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/host/platform.ts",
+        "purpose": "Marketplace Host platform services",
+        "kind": "first-party-source",
+        "sha256": "8d4dc43292c9c8088bff02c0d18724106449c8665dbb0955e99de68d3075aff1",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 660,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 660
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/shared/guarded-system.ts"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "purpose": "Marketplace prepare/apply/recovery transaction owner for pinned plugin candidates",
+        "kind": "first-party-source",
+        "sha256": "a74cd1dacb2dfc959af341a80b48424a24cd76f51e744ff7070f7e4ae8885267",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 1230,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 1230
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/plugin-marketplace/src/host/agent-gateway.ts"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/index.ts",
+        "purpose": "first-party-source: index.ts",
+        "kind": "first-party-source",
+        "sha256": "a3fa9a3a5f4cd4377dc0698a4090d3d50ac256c4d6f075f6cb69fae9b71a01df",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 18,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 18
+          }
+        ],
+        "inclusionReasons": []
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/protocol.ts",
+        "purpose": "first-party-source: protocol.ts",
+        "kind": "first-party-source",
+        "sha256": "e8f40fa10f56c27f915007841ace9a3451afcee22095f3876025da5346a70a03",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 314,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 314
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      },
+      {
+        "path": "plugins/plugin-marketplace/src/style.d.ts",
+        "purpose": "first-party-source: style.d.ts",
+        "kind": "first-party-source",
+        "sha256": "aaba130925aed4d5acbcc59b90dda1de7b21c3d2ec166aaeeca4b9456cc0c5f2",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 4,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 4
+          }
+        ],
+        "inclusionReasons": []
+      },
+      {
+        "path": "plugins/save-as-image/src/capture.ts",
+        "purpose": "first-party-source: capture.ts",
+        "kind": "first-party-source",
+        "sha256": "ce2203ac69432cf164617c823e9af4b84523f28f05f21ed826b2ce03f4022952",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 229,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 229
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/save-as-image/src/SaveAsImageAction.tsx"
+        ]
+      },
+      {
+        "path": "plugins/save-as-image/src/client.ts",
+        "purpose": "first-party-source: client.ts",
+        "kind": "first-party-source",
+        "sha256": "bd90df798082bf018fa7c09189d258e2bf5ccc81a3515d9cb4c3c5c93aec3b38",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 1,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/save-as-image/src/SaveAsImageAction.tsx"
+        ]
+      },
+      {
+        "path": "plugins/save-as-image/src/index.ts",
+        "purpose": "first-party-source: index.ts",
+        "kind": "first-party-source",
+        "sha256": "34fd7c868155d8d2accf046d2fe3ffbad4bfe0248b763d4e4e9a94b4b067c61c",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 4,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 4
+          }
+        ],
+        "inclusionReasons": []
+      },
+      {
+        "path": "plugins/save-as-image/src/locales.ts",
+        "purpose": "first-party-source: locales.ts",
+        "kind": "first-party-source",
+        "sha256": "b576ea375d1d2dafb3ad2055f7c5a22d5dc87f3114816269acdf8f8fda93492c",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 24,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 24
+          }
+        ],
+        "inclusionReasons": [
+          "import dependency: plugins/save-as-image/src/SaveAsImageAction.tsx"
+        ]
+      },
+      {
+        "path": "plugins/save-as-image/src/SaveAsImageAction.tsx",
+        "purpose": "first-party-source: SaveAsImageAction.tsx",
+        "kind": "first-party-source",
+        "sha256": "0a9539b915f0622c84d000279245f7d2d7fc70f823ae5d57e9c61e52e52e529d",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 151,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 151
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/ui/src/button.tsx"
+        ]
+      },
+      {
+        "path": "tests/desktop-runtime-environment.test.ts",
+        "purpose": "Runtime environment scrubbing, channel wiring, and Web Clip fixture gating tests.",
+        "kind": "test-or-fixture",
+        "sha256": "239df0845a8a5f30f83f026281738c7919c0f05788ad1c59f2aa16423ffc244e",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 97,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 97
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      },
+      {
+        "path": "tests/dsh-source.test.ts",
+        "purpose": "test-or-fixture: dsh-source.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "fdeb5a3a2e44faac449e7bee59b7ac2c13cfd2793988aafbc134c9678c827f9b",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 216,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 216
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      },
+      {
+        "path": "tests/guarded-system.test.ts",
+        "purpose": "test-or-fixture: guarded-system.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "b37c1dfc441d3a5441b956c67e9ad0bc9220482118240356fcd0ffc12a1a2620",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 81,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 81
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/shared/guarded-system.ts"
+        ]
+      },
+      {
+        "path": "tests/icons.test.ts",
+        "purpose": "test-or-fixture: icons.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "3d719a8f49b67e9d25a149cd3148da280207457e4c338b59f895e07c1be6ede2",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 37,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 37
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      },
+      {
+        "path": "tests/landlock-launcher.test.ts",
+        "purpose": "test-or-fixture: landlock-launcher.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "972cbdeb2b80a7ed93d49c54d8cefa8b54511724aaff2a1f6103f3bbd93a083d",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 73,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 73
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: src/landlock-launcher.ts"
+        ]
+      },
+      {
+        "path": "tests/pinned-summary-lifecycle.test.ts",
+        "purpose": "test-or-fixture: pinned-summary-lifecycle.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "7e5364b89840c350f2e719e7e7e5c874ea40b7f768275747c71b1c77da670465",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 60,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 60
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/pinned-summary/src/client.ts"
+        ]
+      },
+      {
+        "path": "tests/pinned-summary.test.ts",
+        "purpose": "test-or-fixture: pinned-summary.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "66bb1715dbde144c6920e56b05bc6d5b80c581cc1f9a6303494a7332219df32b",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 347,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 347
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/pinned-summary/src/client.ts"
+        ]
+      },
+      {
+        "path": "tests/plugin-marketplace-view.test.ts",
+        "purpose": "test-or-fixture: plugin-marketplace-view.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "c4b3169ce267bab015170ca44d6af98d94b8a0de87d23d73a502b581a88d1f34",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 378,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 378
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/plugin-marketplace/src/client/catalog-view.ts"
+        ]
+      },
+      {
+        "path": "tests/plugin-marketplace.test.ts",
+        "purpose": "test-or-fixture: plugin-marketplace.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "4d1853d61bd544589b3f2ce0a69fd76d51907f3bf57dd95af83197e9989683a1",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 1698,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 1698
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      },
+      {
+        "path": "tests/plugin.test.ts",
+        "purpose": "Desktop Host plugin and channel-adjacent assertions; provider implementation is separately owned.",
+        "kind": "test-or-fixture",
+        "sha256": "107072ab4f55e005888267134a97c4f4dfe6010a85bd0ed62418e85c903f63f6",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 316,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 316
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      },
+      {
+        "path": "tests/right-panel-layout.test.ts",
+        "purpose": "test-or-fixture: right-panel-layout.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "fa0a421d04a8f850ef3aa3aa66702e29a3386727ae62ab5188d339b9610111f7",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 274,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 274
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      },
+      {
+        "path": "tests/save-as-image.test.ts",
+        "purpose": "test-or-fixture: save-as-image.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "daefd66963cd59e6e6b52c6967c067c494fb6f227909588281beab2304d2b350",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 336,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 336
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/save-as-image/src/capture.ts"
+        ]
+      },
+      {
+        "path": "tests/settings-title-case.test.ts",
+        "purpose": "test-or-fixture: settings-title-case.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "52e222a92679a8f53e9a33736a503fd6046f3f027d9b12926a4bad49b042b56c",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 128,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 128
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: scripts/settings-title-case.mjs"
+        ]
+      },
+      {
+        "path": "tests/tailwind.test.ts",
+        "purpose": "test-or-fixture: tailwind.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "6e6ef9e0a07873dbef1ed9b87c6b70ee59d6eb79b23085ea99b969688dd092ad",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 269,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 269
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      },
+      {
+        "path": "tests/terminal-input.test.mjs",
+        "purpose": "test-or-fixture: terminal-input.test.mjs",
+        "kind": "test-or-fixture",
+        "sha256": "6dda7d1bc1ef12f3923a01c6be745f64a416ba466554d385cdee5f4bf05cc77d",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 157,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 157
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/panel-controls/src/terminal/terminal-socket.ts"
+        ]
+      },
+      {
+        "path": "tests/terminal-panel-store.test.ts",
+        "purpose": "test-or-fixture: terminal-panel-store.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "cd7fab69facdad98fd8aa548534113c075baf34fe7ac67fb149265ccc2d7af07",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 48,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 48
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/panel-controls/src/terminal/panel-store.ts"
+        ]
+      },
+      {
+        "path": "tests/terminal-protocol.test.ts",
+        "purpose": "test-or-fixture: terminal-protocol.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "03ef465195d15c2b8fac64c9048057381c7b85c12c921f9847e46a352b0f2f41",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 158,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 158
+          }
+        ],
+        "inclusionReasons": [
+          "import caller: plugins/panel-controls/src/terminal/terminal-socket.ts"
+        ]
+      },
+      {
+        "path": "tests/terminal-style.test.ts",
+        "purpose": "test-or-fixture: terminal-style.test.ts",
+        "kind": "test-or-fixture",
+        "sha256": "9a9ae1b0e284448bb703c8576c9ad55b76c45b5ec498c6105039f46734b9d5ec",
+        "sourceRevisionAtFreeze": "7d2c993b26535492bc78aea25e2248c01eb81074",
+        "lineCount": 50,
+        "status": "full",
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 50
+          }
+        ],
+        "inclusionReasons": [
+          "TockTutor name/service/configuration reference"
+        ]
+      }
+    ]
+  },
+  "dependencyProvenance": {
+    "method": "Frozen exact file inventory plus tracked import/export edges; package manifests and owning Desktop/Web composition/build/stage ranges were checked for applicability. Marketplace UI was exercised through actual apply() and settings-slot registration in JSDOM.",
+    "relevantImportEdgeCount": 233,
+    "importEdges": [
+      {
+        "from": "plugins/panel-controls/src/client.ts",
+        "line": 1,
+        "specifier": "./terminal/plugin.tsx",
+        "to": "plugins/panel-controls/src/terminal/plugin.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/client.ts",
+        "line": 2,
+        "specifier": "./terminal/plugin.tsx",
+        "to": "plugins/panel-controls/src/terminal/plugin.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 1,
+        "specifier": "@tockteam/ui/button",
+        "to": "plugins/ui/src/button.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 2,
+        "specifier": "@tockteam/ui/input",
+        "to": "plugins/ui/src/input.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 3,
+        "specifier": "@tockteam/ui/label",
+        "to": "plugins/ui/src/label.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 4,
+        "specifier": "@tockteam/ui/native-select",
+        "to": "plugins/ui/src/native-select.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 5,
+        "specifier": "@tockteam/ui/popover",
+        "to": "plugins/ui/src/popover.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 6,
+        "specifier": "@tockteam/ui/tooltip",
+        "to": "plugins/ui/src/tooltip.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 15,
+        "specifier": "react",
+        "to": null
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 16,
+        "specifier": "lucide-react",
+        "to": null
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 17,
+        "specifier": "./TerminalView.tsx",
+        "to": "plugins/panel-controls/src/terminal/TerminalView.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 27,
+        "specifier": "./panel-store.ts",
+        "to": "plugins/panel-controls/src/terminal/panel-store.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 28,
+        "specifier": "./panel-store.ts",
+        "to": "plugins/panel-controls/src/terminal/panel-store.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 29,
+        "specifier": "../../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 30,
+        "specifier": "../../../shared/use-i18n.ts",
+        "to": "plugins/shared/use-i18n.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalPanel.tsx",
+        "line": 31,
+        "specifier": "./i18n.ts",
+        "to": "plugins/panel-controls/src/terminal/i18n.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalView.tsx",
+        "line": 1,
+        "specifier": "@xterm/addon-fit",
+        "to": null
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalView.tsx",
+        "line": 2,
+        "specifier": "@xterm/xterm",
+        "to": null
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalView.tsx",
+        "line": 3,
+        "specifier": "react",
+        "to": null
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalView.tsx",
+        "line": 4,
+        "specifier": "./panel-store.ts",
+        "to": "plugins/panel-controls/src/terminal/panel-store.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalView.tsx",
+        "line": 5,
+        "specifier": "./terminal-socket.ts",
+        "to": "plugins/panel-controls/src/terminal/terminal-socket.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalView.tsx",
+        "line": 6,
+        "specifier": "./terminal-theme.ts",
+        "to": "plugins/panel-controls/src/terminal/terminal-theme.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalView.tsx",
+        "line": 7,
+        "specifier": "../../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/TerminalView.tsx",
+        "line": 8,
+        "specifier": "./i18n.ts",
+        "to": "plugins/panel-controls/src/terminal/i18n.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/i18n.ts",
+        "line": 1,
+        "specifier": "../../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/plugin.tsx",
+        "line": 1,
+        "specifier": "react",
+        "to": null
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/plugin.tsx",
+        "line": 2,
+        "specifier": "react-dom/client",
+        "to": null
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/plugin.tsx",
+        "line": 3,
+        "specifier": "@xterm/xterm/css/xterm.css",
+        "to": null
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/plugin.tsx",
+        "line": 4,
+        "specifier": "./TerminalPanel.tsx",
+        "to": "plugins/panel-controls/src/terminal/TerminalPanel.tsx"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/plugin.tsx",
+        "line": 5,
+        "specifier": "./mount-utils.ts",
+        "to": "plugins/panel-controls/src/terminal/mount-utils.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/plugin.tsx",
+        "line": 6,
+        "specifier": "./panel-store.ts",
+        "to": "plugins/panel-controls/src/terminal/panel-store.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/plugin.tsx",
+        "line": 7,
+        "specifier": "../../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/plugin.tsx",
+        "line": 8,
+        "specifier": "./i18n.ts",
+        "to": "plugins/panel-controls/src/terminal/i18n.ts"
+      },
+      {
+        "from": "plugins/panel-controls/src/terminal/terminal-theme.ts",
+        "line": 1,
+        "specifier": "@xterm/xterm",
+        "to": null
+      },
+      {
+        "from": "plugins/pinned-summary/src/client.ts",
+        "line": 3,
+        "specifier": "lucide",
+        "to": null
+      },
+      {
+        "from": "plugins/pinned-summary/src/client.ts",
+        "line": 4,
+        "specifier": "../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/pinned-summary/src/client.ts",
+        "line": 5,
+        "specifier": "../../shared/chrome-layer.ts",
+        "to": "plugins/shared/chrome-layer.ts"
+      },
+      {
+        "from": "plugins/pinned-summary/src/client.ts",
+        "line": 6,
+        "specifier": "../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/pinned-summary/src/client.ts",
+        "line": 10,
+        "specifier": "./i18n.ts",
+        "to": "plugins/pinned-summary/src/i18n.ts"
+      },
+      {
+        "from": "plugins/pinned-summary/src/i18n.ts",
+        "line": 1,
+        "specifier": "../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/catalog.ts",
+        "line": 5,
+        "specifier": "./protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/catalog.ts",
+        "line": 8,
+        "specifier": "./protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client.ts",
+        "line": 1,
+        "specifier": "./client/plugin.tsx",
+        "to": "plugins/plugin-marketplace/src/client/plugin.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/catalog-view.ts",
+        "line": 1,
+        "specifier": "../protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/i18n.ts",
+        "line": 1,
+        "specifier": "../../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 1,
+        "specifier": "@tockteam/ui/alert",
+        "to": "plugins/ui/src/alert.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 2,
+        "specifier": "@tockteam/ui/badge",
+        "to": "plugins/ui/src/badge.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 3,
+        "specifier": "@tockteam/ui/button",
+        "to": "plugins/ui/src/button.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 4,
+        "specifier": "@tockteam/ui/card",
+        "to": "plugins/ui/src/card.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 5,
+        "specifier": "@tockteam/ui/checkbox",
+        "to": "plugins/ui/src/checkbox.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 6,
+        "specifier": "@tockteam/ui/empty",
+        "to": "plugins/ui/src/empty.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 7,
+        "specifier": "@tockteam/ui/input",
+        "to": "plugins/ui/src/input.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 8,
+        "specifier": "@tockteam/ui/label",
+        "to": "plugins/ui/src/label.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 9,
+        "specifier": "@tockteam/ui/native-select",
+        "to": "plugins/ui/src/native-select.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 10,
+        "specifier": "@tockteam/ui/spinner",
+        "to": "plugins/ui/src/spinner.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 11,
+        "specifier": "@tockteam/ui/toggle-group",
+        "to": "plugins/ui/src/toggle-group.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 12,
+        "specifier": "@tockteam/ui/tooltip",
+        "to": "plugins/ui/src/tooltip.tsx"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 20,
+        "specifier": "react",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 21,
+        "specifier": "lucide-react",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 22,
+        "specifier": "../../../../src/contracts.ts",
+        "to": "src/contracts.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 23,
+        "specifier": "../../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 24,
+        "specifier": "../../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 25,
+        "specifier": "../../../shared/use-i18n.ts",
+        "to": "plugins/shared/use-i18n.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 32,
+        "specifier": "../protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 36,
+        "specifier": "./catalog-view.ts",
+        "to": "plugins/plugin-marketplace/src/client/catalog-view.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "line": 37,
+        "specifier": "./i18n.ts",
+        "to": "plugins/plugin-marketplace/src/client/i18n.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/agent-gateway.ts",
+        "line": 1,
+        "specifier": "node:crypto",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/agent-gateway.ts",
+        "line": 2,
+        "specifier": "node:http",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/agent-gateway.ts",
+        "line": 3,
+        "specifier": "node:net",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/agent-gateway.ts",
+        "line": 4,
+        "specifier": "../protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/agent-gateway.ts",
+        "line": 5,
+        "specifier": "./transaction-manager.ts",
+        "to": "plugins/plugin-marketplace/src/host/transaction-manager.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/platform.ts",
+        "line": 1,
+        "specifier": "node:child_process",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/platform.ts",
+        "line": 2,
+        "specifier": "../../../shared/guarded-system.ts",
+        "to": "plugins/shared/guarded-system.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/platform.ts",
+        "line": 11,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/platform.ts",
+        "line": 12,
+        "specifier": "node:os",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/platform.ts",
+        "line": 22,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/platform.ts",
+        "line": 23,
+        "specifier": "../protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/platform.ts",
+        "line": 27,
+        "specifier": "../protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "line": 1,
+        "specifier": "node:crypto",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "line": 17,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "line": 18,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "line": 19,
+        "specifier": "../catalog.ts",
+        "to": "plugins/plugin-marketplace/src/catalog.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "line": 33,
+        "specifier": "../protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "line": 36,
+        "specifier": "../protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "line": 37,
+        "specifier": "./platform.ts",
+        "to": "plugins/plugin-marketplace/src/host/platform.ts"
+      },
+      {
+        "from": "plugins/save-as-image/src/SaveAsImageAction.tsx",
+        "line": 3,
+        "specifier": "@tockteam/ui/button",
+        "to": "plugins/ui/src/button.tsx"
+      },
+      {
+        "from": "plugins/save-as-image/src/SaveAsImageAction.tsx",
+        "line": 9,
+        "specifier": "@tockteam/ui/tooltip",
+        "to": "plugins/ui/src/tooltip.tsx"
+      },
+      {
+        "from": "plugins/save-as-image/src/SaveAsImageAction.tsx",
+        "line": 10,
+        "specifier": "lucide-react",
+        "to": null
+      },
+      {
+        "from": "plugins/save-as-image/src/SaveAsImageAction.tsx",
+        "line": 11,
+        "specifier": "react",
+        "to": null
+      },
+      {
+        "from": "plugins/save-as-image/src/SaveAsImageAction.tsx",
+        "line": 17,
+        "specifier": "./capture.ts",
+        "to": "plugins/save-as-image/src/capture.ts"
+      },
+      {
+        "from": "plugins/save-as-image/src/SaveAsImageAction.tsx",
+        "line": 18,
+        "specifier": "../../shared/i18n.ts",
+        "to": "plugins/shared/i18n.ts"
+      },
+      {
+        "from": "plugins/save-as-image/src/SaveAsImageAction.tsx",
+        "line": 22,
+        "specifier": "./locales.ts",
+        "to": "plugins/save-as-image/src/locales.ts"
+      },
+      {
+        "from": "plugins/save-as-image/src/capture.ts",
+        "line": 3,
+        "specifier": "html-to-image",
+        "to": null
+      },
+      {
+        "from": "plugins/save-as-image/src/client.ts",
+        "line": 1,
+        "specifier": "./SaveAsImageAction.tsx",
+        "to": "plugins/save-as-image/src/SaveAsImageAction.tsx"
+      },
+      {
+        "from": "plugins/sidebar/src/client/plugin.tsx",
+        "line": 49,
+        "specifier": "../../../panel-controls/src/client.ts",
+        "to": "plugins/panel-controls/src/client.ts"
+      },
+      {
+        "from": "plugins/sidebar/src/client/plugin.tsx",
+        "line": 50,
+        "specifier": "../../../pinned-summary/src/client.ts",
+        "to": "plugins/pinned-summary/src/client.ts"
+      },
+      {
+        "from": "src/client.ts",
+        "line": 19,
+        "specifier": "../plugins/panel-controls/src/client.ts",
+        "to": "plugins/panel-controls/src/client.ts"
+      },
+      {
+        "from": "src/client.ts",
+        "line": 21,
+        "specifier": "../plugins/pinned-summary/src/client.ts",
+        "to": "plugins/pinned-summary/src/client.ts"
+      },
+      {
+        "from": "src/contracts.ts",
+        "line": 1,
+        "specifier": "../plugins/plugin-marketplace/src/protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "src/main.ts",
+        "line": 86,
+        "specifier": "../plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "to": "plugins/plugin-marketplace/src/host/transaction-manager.ts"
+      },
+      {
+        "from": "src/main.ts",
+        "line": 92,
+        "specifier": "../plugins/plugin-marketplace/src/host/agent-gateway.ts",
+        "to": "plugins/plugin-marketplace/src/host/agent-gateway.ts"
+      },
+      {
+        "from": "src/main.ts",
+        "line": 99,
+        "specifier": "../plugins/plugin-marketplace/src/host/platform.ts",
+        "to": "plugins/plugin-marketplace/src/host/platform.ts"
+      },
+      {
+        "from": "src/main.ts",
+        "line": 100,
+        "specifier": "../plugins/plugin-marketplace/src/protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "src/marketplace-tools.ts",
+        "line": 8,
+        "specifier": "../plugins/plugin-marketplace/src/protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "src/marketplace-tools.ts",
+        "line": 12,
+        "specifier": "../plugins/plugin-marketplace/src/host/agent-gateway.ts",
+        "to": "plugins/plugin-marketplace/src/host/agent-gateway.ts"
+      },
+      {
+        "from": "src/preload.ts",
+        "line": 16,
+        "specifier": "../plugins/plugin-marketplace/src/protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "tests/desktop-runtime-environment.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/desktop-runtime-environment.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/desktop-runtime-environment.test.ts",
+        "line": 3,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/desktop-runtime-environment.test.ts",
+        "line": 4,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/desktop-runtime-environment.test.ts",
+        "line": 5,
+        "specifier": "../plugins/plugin-marketplace/src/host/platform.ts",
+        "to": "plugins/plugin-marketplace/src/host/platform.ts"
+      },
+      {
+        "from": "tests/desktop-runtime-environment.test.ts",
+        "line": 11,
+        "specifier": "../src/desktop-runtime-environment.ts",
+        "to": "src/desktop-runtime-environment.ts"
+      },
+      {
+        "from": "tests/dsh-source.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/dsh-source.test.ts",
+        "line": 2,
+        "specifier": "node:child_process",
+        "to": null
+      },
+      {
+        "from": "tests/dsh-source.test.ts",
+        "line": 3,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/dsh-source.test.ts",
+        "line": 4,
+        "specifier": "node:os",
+        "to": null
+      },
+      {
+        "from": "tests/dsh-source.test.ts",
+        "line": 5,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/dsh-source.test.ts",
+        "line": 6,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/dsh-source.test.ts",
+        "line": 13,
+        "specifier": "../scripts/dsh-source.mjs",
+        "to": "scripts/dsh-source.mjs"
+      },
+      {
+        "from": "tests/fixtures/settings-design.tsx",
+        "line": 16,
+        "specifier": "../../plugins/plugin-marketplace/src/client/plugin.tsx",
+        "to": "plugins/plugin-marketplace/src/client/plugin.tsx"
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 1,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 2,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 3,
+        "specifier": "node:http",
+        "to": null
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 4,
+        "specifier": "node:fs/promises",
+        "to": null
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 5,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 6,
+        "specifier": "node:os",
+        "to": null
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 7,
+        "specifier": "../plugins/shared/guarded-system.ts",
+        "to": "plugins/shared/guarded-system.ts"
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 8,
+        "specifier": "../scripts/trusted-raycast-focus-proof-client.ts",
+        "to": "scripts/trusted-raycast-focus-proof-client.ts"
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 9,
+        "specifier": "../scripts/trusted-raycast-proof-cleanup.ts",
+        "to": "scripts/trusted-raycast-proof-cleanup.ts"
+      },
+      {
+        "from": "tests/guarded-system.test.ts",
+        "line": 10,
+        "specifier": "../plugins/plugin-marketplace/src/host/platform.ts",
+        "to": "plugins/plugin-marketplace/src/host/platform.ts"
+      },
+      {
+        "from": "tests/icons.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/icons.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/icons.test.ts",
+        "line": 3,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/icons.test.ts",
+        "line": 4,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/landlock-launcher.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/landlock-launcher.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/landlock-launcher.test.ts",
+        "line": 3,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/landlock-launcher.test.ts",
+        "line": 4,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/landlock-launcher.test.ts",
+        "line": 7,
+        "specifier": "../src/landlock-launcher.ts",
+        "to": "src/landlock-launcher.ts"
+      },
+      {
+        "from": "tests/landlock-launcher.test.ts",
+        "line": 8,
+        "specifier": "../plugins/plugin-marketplace/src/host/platform.ts",
+        "to": "plugins/plugin-marketplace/src/host/platform.ts"
+      },
+      {
+        "from": "tests/pinned-summary-lifecycle.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/pinned-summary-lifecycle.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/pinned-summary-lifecycle.test.ts",
+        "line": 3,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/pinned-summary-lifecycle.test.ts",
+        "line": 4,
+        "specifier": "../plugins/pinned-summary/src/client.ts",
+        "to": "plugins/pinned-summary/src/client.ts"
+      },
+      {
+        "from": "tests/pinned-summary.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/pinned-summary.test.ts",
+        "line": 2,
+        "specifier": "node:events",
+        "to": null
+      },
+      {
+        "from": "tests/pinned-summary.test.ts",
+        "line": 3,
+        "specifier": "node:perf_hooks",
+        "to": null
+      },
+      {
+        "from": "tests/pinned-summary.test.ts",
+        "line": 4,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/pinned-summary.test.ts",
+        "line": 14,
+        "specifier": "../plugins/pinned-summary/src/client.ts",
+        "to": "plugins/pinned-summary/src/client.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace-view.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/plugin-marketplace-view.test.ts",
+        "line": 2,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/plugin-marketplace-view.test.ts",
+        "line": 3,
+        "specifier": "../plugins/plugin-marketplace/src/client/catalog-view.ts",
+        "to": "plugins/plugin-marketplace/src/client/catalog-view.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace-view.test.ts",
+        "line": 4,
+        "specifier": "../plugins/plugin-marketplace/src/client/i18n.ts",
+        "to": "plugins/plugin-marketplace/src/client/i18n.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace-view.test.ts",
+        "line": 5,
+        "specifier": "../plugins/plugin-marketplace/src/protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 2,
+        "specifier": "node:child_process",
+        "to": null
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 3,
+        "specifier": "../plugins/shared/guarded-system.ts",
+        "to": "plugins/shared/guarded-system.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 4,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 5,
+        "specifier": "node:os",
+        "to": null
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 6,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 7,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 8,
+        "specifier": "node:url",
+        "to": null
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 9,
+        "specifier": "../plugins/plugin-marketplace/src/catalog.ts",
+        "to": "plugins/plugin-marketplace/src/catalog.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 14,
+        "specifier": "../plugins/plugin-marketplace/src/protocol.ts",
+        "to": "plugins/plugin-marketplace/src/protocol.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 20,
+        "specifier": "../plugins/plugin-marketplace/src/host/platform.ts",
+        "to": "plugins/plugin-marketplace/src/host/platform.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 28,
+        "specifier": "../plugins/plugin-marketplace/src/host/platform.ts",
+        "to": "plugins/plugin-marketplace/src/host/platform.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 34,
+        "specifier": "../plugins/plugin-marketplace/src/host/transaction-manager.ts",
+        "to": "plugins/plugin-marketplace/src/host/transaction-manager.ts"
+      },
+      {
+        "from": "tests/plugin-marketplace.test.ts",
+        "line": 35,
+        "specifier": "../plugins/plugin-marketplace/src/host/agent-gateway.ts",
+        "to": "plugins/plugin-marketplace/src/host/agent-gateway.ts"
+      },
+      {
+        "from": "tests/plugin.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/plugin.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/plugin.test.ts",
+        "line": 3,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/plugin.test.ts",
+        "line": 4,
+        "specifier": "../src/plugin.ts",
+        "to": "src/plugin.ts"
+      },
+      {
+        "from": "tests/plugin.test.ts",
+        "line": 8,
+        "specifier": "../src/marketplace-tools.ts",
+        "to": "src/marketplace-tools.ts"
+      },
+      {
+        "from": "tests/right-panel-layout.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/right-panel-layout.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/right-panel-layout.test.ts",
+        "line": 3,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/right-panel-layout.test.ts",
+        "line": 4,
+        "specifier": "node:url",
+        "to": null
+      },
+      {
+        "from": "tests/right-panel-layout.test.ts",
+        "line": 5,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/save-as-image.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/save-as-image.test.ts",
+        "line": 5,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/save-as-image.test.ts",
+        "line": 6,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/save-as-image.test.ts",
+        "line": 7,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/save-as-image.test.ts",
+        "line": 81,
+        "specifier": "../plugins/save-as-image/src/capture.ts",
+        "to": "plugins/save-as-image/src/capture.ts"
+      },
+      {
+        "from": "tests/save-as-image.test.ts",
+        "line": 119,
+        "specifier": "../plugins/save-as-image/src/capture.ts",
+        "to": "plugins/save-as-image/src/capture.ts"
+      },
+      {
+        "from": "tests/save-as-image.test.ts",
+        "line": 177,
+        "specifier": "../plugins/save-as-image/src/capture.ts",
+        "to": "plugins/save-as-image/src/capture.ts"
+      },
+      {
+        "from": "tests/save-as-image.test.ts",
+        "line": 236,
+        "specifier": "../plugins/save-as-image/src/capture.ts",
+        "to": "plugins/save-as-image/src/capture.ts"
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 3,
+        "specifier": "node:os",
+        "to": null
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 4,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 5,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 6,
+        "specifier": "../scripts/settings-title-case.mjs",
+        "to": "scripts/settings-title-case.mjs"
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 7,
+        "specifier": "../plugins/sidebar/src/client/i18n.ts",
+        "to": "plugins/sidebar/src/client/i18n.ts"
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 8,
+        "specifier": "../plugins/skins/src/client/i18n.ts",
+        "to": "plugins/skins/src/client/i18n.ts"
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 9,
+        "specifier": "../plugins/panel-controls/src/terminal/i18n.ts",
+        "to": "plugins/panel-controls/src/terminal/i18n.ts"
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 10,
+        "specifier": "../plugins/plugin-marketplace/src/client/i18n.ts",
+        "to": "plugins/plugin-marketplace/src/client/i18n.ts"
+      },
+      {
+        "from": "tests/settings-title-case.test.ts",
+        "line": 11,
+        "specifier": "../src/launcher-i18n.ts",
+        "to": "src/launcher-i18n.ts"
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 3,
+        "specifier": "node:module",
+        "to": null
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 4,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 5,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 6,
+        "specifier": "node:url",
+        "to": null
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 7,
+        "specifier": "esbuild",
+        "to": null
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 8,
+        "specifier": "../scripts/tailwind.mjs",
+        "to": "scripts/tailwind.mjs"
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 115,
+        "specifier": "react",
+        "to": null
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 116,
+        "specifier": "react-dom/server",
+        "to": null
+      },
+      {
+        "from": "tests/tailwind.test.ts",
+        "line": 117,
+        "specifier": "jsdom",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 2,
+        "specifier": "node:events",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 3,
+        "specifier": "node:fs/promises",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 4,
+        "specifier": "node:http",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 5,
+        "specifier": "node:module",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 6,
+        "specifier": "node:os",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 7,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 8,
+        "specifier": "node:url",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 9,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 10,
+        "specifier": "esbuild",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 11,
+        "specifier": "../plugins/panel-controls/src/terminal/terminal-socket.ts",
+        "to": "plugins/panel-controls/src/terminal/terminal-socket.ts"
+      },
+      {
+        "from": "tests/terminal-input.test.mjs",
+        "line": 12,
+        "specifier": "../scripts/better-sidebar-upstream-adapter.mjs",
+        "to": "scripts/better-sidebar-upstream-adapter.mjs"
+      },
+      {
+        "from": "tests/terminal-panel-store.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-panel-store.test.ts",
+        "line": 2,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-panel-store.test.ts",
+        "line": 8,
+        "specifier": "../plugins/panel-controls/src/terminal/panel-store.ts",
+        "to": "plugins/panel-controls/src/terminal/panel-store.ts"
+      },
+      {
+        "from": "tests/terminal-protocol.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-protocol.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-protocol.test.ts",
+        "line": 3,
+        "specifier": "node:test",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-protocol.test.ts",
+        "line": 4,
+        "specifier": "../plugins/panel-controls/src/terminal/terminal-socket.ts",
+        "to": "plugins/panel-controls/src/terminal/terminal-socket.ts"
+      },
+      {
+        "from": "tests/terminal-protocol.test.ts",
+        "line": 5,
+        "specifier": "../scripts/better-sidebar-upstream-adapter.mjs",
+        "to": "scripts/better-sidebar-upstream-adapter.mjs"
+      },
+      {
+        "from": "tests/terminal-style.test.ts",
+        "line": 1,
+        "specifier": "node:assert/strict",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-style.test.ts",
+        "line": 2,
+        "specifier": "node:fs",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-style.test.ts",
+        "line": 3,
+        "specifier": "node:path",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-style.test.ts",
+        "line": 4,
+        "specifier": "node:url",
+        "to": null
+      },
+      {
+        "from": "tests/terminal-style.test.ts",
+        "line": 5,
+        "specifier": "node:test",
+        "to": null
+      }
+    ],
+    "contextFiles": [
+      {
+        "path": "plugins/panel-controls/package.json",
+        "sha256": "539ab59d684435b6ebcdc6d714d591f5a31948fd3dc573f5030977a21f002453",
+        "lineCount": 39,
+        "readRanges": [
+          {
+            "start": 1,
+            "end": 39
+          }
+        ],
+        "attribution": "Direct package metadata and browser client contract; personally read in full."
+      },
+      {
+        "path": "plugins/pinned-summary/package.json",
+        "sha256": "2547206d395a442eda65df72e996309330d14b1f09e1fb57d12c36e2b23fcc90",
+        "lineCount": 30,
+        "readRanges": [
+          {
+            "start": 1,
+            "end": 30
+          }
+        ],
+        "attribution": "Direct package metadata and browser client contract; personally read in full."
+      },
+      {
+        "path": "plugins/save-as-image/package.json",
+        "sha256": "0ad427eba8dfd3d9badc61c2977c70564c816c5a04f27d63fcbba9c44dfa9212",
+        "lineCount": 40,
+        "readRanges": [
+          {
+            "start": 1,
+            "end": 40
+          }
+        ],
+        "attribution": "Direct package metadata and browser client contract; personally read in full."
+      },
+      {
+        "path": "package.json",
+        "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500",
+        "lineCount": 314,
+        "readRanges": [
+          {
+            "start": 75,
+            "end": 95
+          }
+        ],
+        "attribution": "Root Desktop package injection context supplied from parent review; range only."
+      },
+      {
+        "path": "web/package.json",
+        "sha256": "6e15e4f87f92dbe0c0a7d4ca4c8ca8a7f16cc59d3fd479ab98d8ccb8f50faeed",
+        "lineCount": 38,
+        "readRanges": [
+          {
+            "start": 20,
+            "end": 38
+          }
+        ],
+        "attribution": "Root Web package injection context supplied from parent review; range only."
+      },
+      {
+        "path": "cordis.patch.yml",
+        "sha256": "9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4",
+        "lineCount": 65,
+        "readRanges": [
+          {
+            "start": 36,
+            "end": 62
+          }
+        ],
+        "attribution": "Desktop composition context supplied from parent review; range only."
+      },
+      {
+        "path": "web/cordis.patch.yml",
+        "sha256": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320",
+        "lineCount": 50,
+        "readRanges": [
+          {
+            "start": 8,
+            "end": 54
+          }
+        ],
+        "attribution": "Web composition context supplied from parent review; range only."
+      },
+      {
+        "path": "scripts/build.mjs",
+        "sha256": "e6c5bff66f3f31842dfeaea0b7d7c79e6731c2783dd3c0b3debaefa972cc8f5c",
+        "lineCount": 441,
+        "readRanges": [
+          {
+            "start": 121,
+            "end": 131
+          }
+        ],
+        "attribution": "Plugin build ownership context supplied from parent review; range only."
+      },
+      {
+        "path": "scripts/stage-dsh.mjs",
+        "sha256": "bb3d4036679f68653acfe05964ff62c8cfb512dfcc7eec052cc274cea385ce1c",
+        "lineCount": 1116,
+        "readRanges": [
+          {
+            "start": 832,
+            "end": 846
+          },
+          {
+            "start": 984,
+            "end": 1000
+          }
+        ],
+        "attribution": "Staging/packaging provenance context supplied from parent review; ranges only."
+      }
+    ],
+    "composition": [
+      "Marketplace is Desktop-only: apply() exits when window.dshDesktop is unavailable; Desktop package/patch includes it and Web injection/patch omits it.",
+      "Panel controls, pinned summary, and save-as-image are web-compatible client plugins; package manifests and Desktop/Web composition inject them on supported surfaces.",
+      "Build/stage provenance is maintained by scripts/build.mjs and scripts/stage-dsh.mjs; no build or staging command was run in this slice.",
+      "The root security contract treats third-party bundles/plugins as trusted Host code and does not promise account-level read/network confinement; missing such controls was not classified as a defect.",
+      "Only selection-triggered repository-stat requests may queue behind another request; other actions are not replayed after pending work. The existing transaction command payloads and approval identities are unchanged."
+    ],
+    "runtimeHarnessEdges": [
+      {
+        "from": "tests/plugin-marketplace-view.test.ts",
+        "imported": "esbuild",
+        "use": "Bundle the actual Marketplace client source and React runtime for the DOM test."
+      },
+      {
+        "from": "tests/plugin-marketplace-view.test.ts",
+        "imported": "jsdom",
+        "resolution": "createRequire from the Workbench package manifest",
+        "use": "Isolated browser-like DOM for actual apply()/settings-slot/component interaction."
+      },
+      {
+        "from": "marketplace-component-test.tsx bundle",
+        "imported": "plugins/plugin-marketplace/src/client/plugin.tsx",
+        "use": "Actual apply() registration and MarketplaceSurface, not a host-only mock."
+      },
+      {
+        "from": "marketplace-component-test.tsx bundle",
+        "imported": "react, react-dom/client, react-dom",
+        "use": "Actual component rendering, act(), createRoot(), and flushSync()."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "number": 1,
+      "severity": "P3",
+      "title": "Marketplace metadata UI can lose the selected plugin request",
+      "impact": "When a user selects a second stats-null plugin while the first metadata request is pending, overlapping Host calls can cause a busy error, an inaccurate pending indicator, or leave the selected plugin without metadata until refresh. A deferred actual-component regression reproduced the dispatch, pending, recovery, and unmount lifecycle failures. No transaction approval, identity, or data-corruption issue was observed.",
+      "affectedPaths": [
+        {
+          "path": "plugins/plugin-marketplace/src/client/plugin.tsx",
+          "lineRanges": [
+            {
+              "start": 437,
+              "end": 459
+            },
+            {
+              "start": 482,
+              "end": 500
+            }
+          ]
+        },
+        {
+          "path": "tests/plugin-marketplace-view.test.ts",
+          "lineRanges": [
+            {
+              "start": 146,
+              "end": 378
+            }
+          ]
+        }
+      ],
+      "status": "fixed; parent focused tests/types and actual-slot browser lifecycle pass; final rebuilt/native distribution gates remain open",
+      "fix": "Serialize selection-triggered repository-stat requests, count queued plus active requests for pending state, route bootstrap refresh through the same queue, drop non-stat commands while work is pending instead of replaying them, skip queued requests after unmount, and clear an earlier local error when the queued command actually starts. Transaction approval payloads and identity fields were not changed.",
+      "verification": [
+        "RED before serialization fix: node --test tests/plugin-marketplace-view.test.ts failed because selecting Plugin Two while Plugin One stats was unresolved dispatched [plugin-one, plugin-two] instead of [plugin-one].",
+        "RED after serialization fix but before error timing fix: the added rejection/success case failed because first stats unavailable remained visible after queued Plugin Two started.",
+        "GREEN: node --test --test-concurrency=1 tests/plugin-marketplace-view.test.ts tests/plugin-marketplace.test.ts — 47/47 passed, including queueing, pending accuracy, queued recovery after rejection, and post-unmount skip/no-warning assertions.",
+        "GREEN: targeted TypeScript check for tests/plugin-marketplace-view.test.ts and plugins/plugin-marketplace/src/client/plugin.tsx passed."
+      ],
+      "id": "MKT-01"
+    }
+  ],
+  "findingCount": 1,
+  "otherReviewResults": {
+    "panelControlsTerminal": "No confirmed defects in assigned sources/tests; protocol, active-tab state, session lifecycle, parked input and close behavior were checked against direct tests.",
+    "pinnedSummary": "No confirmed defects; read-only binding, localization and lifecycle behavior were checked against tests.",
+    "saveAsImage": "No confirmed defects; browser-only slot, finalized-turn selection, bounded capture, download and cleanup behavior were checked against tests.",
+    "marketplaceTransaction": "No confirmed defect in assigned Host transaction, catalog, protocol, platform, agent gateway, trust/preview/apply and recovery code. Trusted Host bundle execution follows the documented contract."
+  },
+  "verification": {
+    "exactCommands": [
+      {
+        "command": "node --test tests/plugin-marketplace-view.test.ts",
+        "outcome": "RED before the serialization fix: actual stats dispatches included plugin-two while plugin-one was unresolved."
+      },
+      {
+        "command": "node --test tests/plugin-marketplace-view.test.ts",
+        "outcome": "RED after adding the rejection regression: stale first-request error remained visible after the queued second request began."
+      },
+      {
+        "command": "node --test --test-concurrency=1 tests/plugin-marketplace-view.test.ts tests/plugin-marketplace.test.ts",
+        "outcome": "PASS, 47 tests."
+      },
+      {
+        "command": "./node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2024 --module NodeNext --moduleResolution NodeNext --lib ES2024,DOM --jsx react-jsx --types node --allowImportingTsExtensions --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck tests/plugin-marketplace-view.test.ts plugins/plugin-marketplace/src/client/plugin.tsx",
+        "outcome": "PASS."
+      },
+      {
+        "command": "./node_modules/.bin/tsc --noEmit",
+        "outcome": "PASS on parent rerun after the unrelated graph-review-processes declaration/implicit-any issue was corrected; my earlier run was blocked by those five diagnostics."
+      },
+      {
+        "command": "react-doctor --project plugins/plugin-marketplace --scope lines --base HEAD --verbose --no-supply-chain --no-score",
+        "outcome": "Scanned one changed Marketplace source file; one maintainability warning remains at MarketplaceSurface line 420 (high control-flow complexity). The ref-initializer warning from constructing Promise.resolve() on render was addressed with a lazy ref. No React Doctor installation or project setup was performed."
+      },
+      {
+        "command": "git diff --check -- plugins/plugin-marketplace/src/client/plugin.tsx tests/plugin-marketplace-view.test.ts",
+        "outcome": "PASS."
+      }
+    ],
+    "skipped": [
+      "No packaging/prepack/build/stage/root build, browser or native launch, generated output, package install, commit, or push was performed."
+    ],
+    "parentResults": [
+      "Parent independently reviewed the Marketplace source/test diff and reran the staged Node test set: 47/47 passed.",
+      "Parent independently reran the strict targeted TypeScript noEmit check: passed.",
+      "I reran ./node_modules/.bin/tsc --noEmit: passed with no diagnostics.",
+      "Background actual-component browser verification remains pending with webclip_review; no browser result is claimed here."
+    ],
+    "pendingGates": [
+      "Browser proof of actual component behavior remains owned by webclip_review/parent and is not complete in this report.",
+      "Native and full distribution/build/package gates remain pending with parent; this focused Marketplace review did not run them."
+    ]
+  },
+  "unresolvedConcerns": [
+    "React Doctor still reports high control-flow complexity at MarketplaceSurface line 420. This is a component-wide maintainability diagnostic; no unrelated UI extraction was attempted in this focused concurrency fix.",
+    "Native and full distribution/build/package gates remain pending; they were outside this reviewer’s allowed scope.",
+    "Background actual-component browser verification remains pending with webclip_review; no browser proof is claimed here."
+  ],
+  "parentBrowserVerification": {
+    "report": ".beads/reports/2026-10-20-tocktutor-marketplace-onboarding-parent-browser-proof.json",
+    "rootPid": 86226,
+    "passed": true,
+    "scenarios": [
+      "Deferred Plugin One then queued Plugin Two, busy state and current selection",
+      "Dispose before late refresh; slot/locale cleanup"
+    ],
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "dark": true,
+    "skin": null,
+    "browserErrors": 0,
+    "browserWarnings": 0,
+    "externalRequests": 0,
+    "cleanupVerified": true,
+    "visualInspection": "Parent detected an unreadable pale primary CTA in the fixture capture; separate source/theme investigation is active. This lifecycle result does not claim visual acceptance."
+  }
+}
