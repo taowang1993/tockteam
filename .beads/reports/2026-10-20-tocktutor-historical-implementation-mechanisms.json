@@ -1,0 +1,1883 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Historical Implementation Claim Mechanisms",
+  "createdAt": "2026-10-20T02:28:45.611Z",
+  "sourceRevision": "81deb1f08eed3da6b317984ff5f6606ee0a56662",
+  "objective": "Add per-claim mechanism and exact current source/test evidence for implementation and migration claims without modifying the parent historical-revalidation report.",
+  "issue": "tockteam-sri5.41",
+  "inputEvidence": [
+    {
+      "path": ".beads/reports/2026-10-20-tocktutor-coverage-ledger.json",
+      "sha256": "eda916af0a752155df048a3bbd495df80b47fa7bf2a022bdd649ebd36968d960"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-tocktutor-historical-claim-revalidation.json",
+      "sha256": "fb9b021d77d1179cb807e97bec637745e27874b89f12fb99d50022a11bc9b795"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "sha256": "bee96d2fc8221d67d72aac61ee262f194b44ba568bbf3fdc7af70819c42950a9"
+    },
+    {
+      "path": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "sha256": "bb8d20ff4576bec280ad2a4ba6f832aa6d9f97428c545fc6dbbb8438905f7419"
+    },
+    {
+      "path": ".beads/reports/2026-09-29-tocktutor-mermaid-appearance-proof.md",
+      "sha256": "745ca284e993839c03bd821ae90229b4a070aefe46a93b34178b6d1a029a5145"
+    },
+    {
+      "path": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "sha256": "2a636383ad7eb2243d1b2bf808e035ccb70e9ff2072711fefe50028f4ac5898d"
+    },
+    {
+      "path": ".agents/references/tocktutor.md",
+      "sha256": "2881556d00055bc62e48fa8b0b8c876a94aa1b5050b8a05657472d03e1710c35"
+    }
+  ],
+  "reviewMethod": {
+    "fullFileReadLedger": ".beads/reports/2026-10-20-tocktutor-coverage-ledger.json",
+    "fullReadCredit": "Only paths marked fully-reviewed in the coverage ledger were treated as fully read; focused current line ranges are listed in each evidence record. Current SHA-256 and line count were recomputed from on-disk bytes during report creation.",
+    "freshTestsRun": [],
+    "freshBuildsRun": [],
+    "freshBrowserOrNativeRuns": [],
+    "testResults": "Previously recorded focused checks are cited with their exact commands and outputs from the parent revalidation report; they were not rerun during this mechanism enrichment."
+  },
+  "coverage": {
+    "assignedCurrentClaimCount": 17,
+    "assignedHistoricalOnlyCount": 5,
+    "totalRecords": 22,
+    "confirmedCurrentFindings": 0,
+    "otherHistoricalClaimCategoriesExcluded": [
+      "base/base-view",
+      "graph/reference"
+    ]
+  },
+  "currentClaims": [
+    {
+      "id": "impl-01",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A superseded inbound request could overwrite or append to an existing note after an awaited read.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "When an existing-target request awaits openDocument, the controller rechecks dispatch revision and vault identity before it interprets the read or performs the conditional save. It also rechecks ownership after the write and tree refresh before publishing the target as the active note.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "role": "source",
+          "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8",
+          "lineCount": 8213,
+          "fullReviewedRanges": [
+            [
+              1,
+              8213
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              985,
+              987
+            ],
+            [
+              1055,
+              1065
+            ],
+            [
+              1083,
+              1142
+            ]
+          ],
+          "notes": "The post-openDocument guard is at 1091; final side effects are guarded again after write and tree refresh."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx",
+          "role": "test",
+          "sha256": "3cf28b1c5bcd843f5e6db47a76517f8f8a69fb2a2c3e24ca0a1ec8c1fa096861",
+          "lineCount": 239,
+          "fullReviewedRanges": [
+            [
+              1,
+              239
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              145,
+              239
+            ]
+          ],
+          "notes": "Deferred read tests cover overwrite and append, navigation/edit/vault-switch supersession, and normal append/overwrite behavior."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx",
+          "testName": "does not overwrite an existing note after navigation supersedes the pending read",
+          "lineRange": [
+            145,
+            175
+          ],
+          "assertion": "After navigation to Three.md, the deferred read resolves; dispatch returns stale, Existing.md bytes stay unchanged, and Three.md remains active.",
+          "recordedCheckId": "wb-dispatch-races"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx",
+          "lineRange": [
+            177,
+            219
+          ],
+          "assertion": "All six policy/boundary combinations return stale without changing Existing.md; each boundary preserves its newer route/vault/draft state.",
+          "recordedCheckId": "wb-dispatch-races",
+          "testNameTemplate": "does not ${policy} an existing note after ${boundary} supersedes its read",
+          "caseValues": {
+            "policy": [
+              "append",
+              "overwrite"
+            ],
+            "boundary": [
+              "navigation",
+              "edit",
+              "vault switch"
+            ]
+          }
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx",
+          "lineRange": [
+            223,
+            239
+          ],
+          "assertion": "Control cases verify valid requests still write the requested content and navigate to Existing.md.",
+          "recordedCheckId": "wb-dispatch-races",
+          "testNameTemplate": "still applies the requested ${policy} policy to an existing note",
+          "caseValues": {
+            "policy": [
+              "append",
+              "overwrite"
+            ]
+          }
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "wb-dispatch-races",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/route-dispatch-races.test.tsx tests/canvas-edge-endpoints.test.tsx tests/button-hints.test.tsx --environment jsdom --maxWorkers=2",
+          "result": "3 files passed; 22 tests passed.",
+          "evidenceMode": "direct Vitest component tests; no app/browser launch"
+        }
+      ],
+      "limitations": [
+        "The historical report also contains a real-slot browser proof; this revalidation report records the component assertions, not a new browser run."
+      ]
+    },
+    {
+      "id": "impl-02",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A failed assistant proposal stage could leave an approvable phantom proposal or revive an unpublished stage after restart.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Proposal persistence is serialized through one promise chain. A stage is placed in the in-memory queue, then persisted; on a failed publication it rejects that exact proposal and makes a compensating save of the corrected queue before allowing later serialized operations. The staging marker is cleared in finally.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/index.ts",
+          "role": "source",
+          "sha256": "516dd3402e01b7dbb6896e15bf7e66f7d51c2f51184878cc811cb289cf35955b",
+          "lineCount": 1102,
+          "fullReviewedRanges": [
+            [
+              1,
+              1102
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              548,
+              582
+            ]
+          ],
+          "notes": "The queue serialization, rollback, compensation, and later-state persistence share runProposalPersistence."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/settings-context.test.ts",
+          "role": "test",
+          "sha256": "36fca6a468ca08bd018e951eb2ab83e61495e96fb4fcfa505ef31b9369c567a9",
+          "lineCount": 562,
+          "fullReviewedRanges": [
+            [
+              1,
+              562
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              275,
+              356
+            ]
+          ],
+          "notes": "Tests inject failed before/after publication writes, queue a later stage while the first write is pending, and inspect persisted/restarted queue state."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/settings-context.test.ts",
+          "lineRange": [
+            275,
+            323
+          ],
+          "assertion": "Both compensation outcomes exclude Failed.md from listing/restart while preserving Accepted.md and the later serialized Later.md proposal.",
+          "recordedCheckId": "assistant-state",
+          "testNameTemplate": "failed proposal persistence leaves no approvable stage or poisoned queue (compensation fails: ${compensationFails})",
+          "caseValues": {
+            "compensationFails": [
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/tests/settings-context.test.ts",
+          "lineRange": [
+            325,
+            356
+          ],
+          "assertion": "Reads the storage file before list/unload can repair it and asserts the serialized queue hydrates empty.",
+          "recordedCheckId": "assistant-state",
+          "testNameTemplate": "a failed ${publication}-publication stage withdraws its persisted review record",
+          "caseValues": {
+            "publication": [
+              "before",
+              "after"
+            ]
+          }
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "assistant-state",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+          "command": "node --test --test-concurrency=1 tests/settings-context.test.ts tests/proposals.test.ts tests/approval.test.ts",
+          "result": "51/51 passed.",
+          "evidenceMode": "direct Node tests"
+        }
+      ],
+      "limitations": [
+        "Tests exercise the ordinary proposal persistence path; historical audit explicitly notes no dedicated failed bound-agent mapping regression."
+      ]
+    },
+    {
+      "id": "impl-03",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Search could return newly read note bytes with the older inventory revision and metadata.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "During vault scan, the current document read is compared against the revision from the inventory item. A mismatch marks the scan truncated, records a bounded changed-between-inventory-and-read warning, and skips invoking the visitor; search results only receive the inventory revision after that gate.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+          "role": "source",
+          "sha256": "8960d5d074996cb4e9287fba726ab70f1b911d8d555e31f8e60123965f17fddb",
+          "lineCount": 4866,
+          "fullReviewedRanges": [
+            [
+              1,
+              4866
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              1858,
+              1895
+            ],
+            [
+              2000,
+              2003
+            ]
+          ],
+          "notes": "The mismatch branch skips visitor processing, while the search mapper labels accepted results with the inventory item revision."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/inspection-revision.test.ts",
+          "role": "test",
+          "sha256": "48080a4598d4aed4bcf829b29dd6ebb247d70a70638d6423c3ca61fd8304b697",
+          "lineCount": 52,
+          "fullReviewedRanges": [
+            [
+              1,
+              52
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              10,
+              47
+            ]
+          ],
+          "notes": "For literal/query/related modes, a mock inventory mutates the real temporary note before read; stale results are omitted and fresh retry revisions match."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/inspection-revision.test.ts",
+          "lineRange": [
+            10,
+            47
+          ],
+          "assertion": "Each mode returns no mismatched results, marks the scan truncated with a changed warning, then returns only results whose revision equals the current openDocument revision.",
+          "recordedCheckId": "runtime-inspection",
+          "testNameTemplate": "${mode} search omits a note changed after inventory and allows a fresh retry",
+          "caseValues": {
+            "mode": [
+              "literal",
+              "query",
+              "related"
+            ]
+          }
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "runtime-inspection",
+          "cwd": "plugins/tocktutor/packages/tockbot-note-runtime",
+          "command": "node --test --test-concurrency=1 tests/inspection-revision.test.ts",
+          "result": "3/3 passed.",
+          "evidenceMode": "direct Node test"
+        }
+      ],
+      "limitations": [
+        "Evidence is a direct runtime filesystem test in an isolated temporary vault; no app/native surface is involved."
+      ]
+    },
+    {
+      "id": "impl-04",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A reveal authorization could be replayed against another target, and concurrent attempts lacked a reservation.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "A reveal call claims the caller-bound authorization identity, then records that identity together with exact path and expected vault before invoking the native reveal. Exact retries join an in-flight promise or return the completed result; a changed target/vault/identity is rejected. Pending ownership is retained until the native promise settles.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/host-actions.ts",
+          "role": "source",
+          "sha256": "2fc11ce9b988b92ee808111488d32058188623a747479e150120d7537944062e",
+          "lineCount": 859,
+          "fullReviewedRanges": [
+            [
+              1,
+              859
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              711,
+              756
+            ]
+          ],
+          "notes": "The existing-record comparison and reservation precede revealEntry; pending is deleted only in finally after actual reveal completion."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/host-actions-replay-source.test.ts",
+          "role": "test",
+          "sha256": "ddb8866440545a7679c203791e8380db008308346ff4812c86b0a78216c652a2",
+          "lineCount": 208,
+          "fullReviewedRanges": [
+            [
+              1,
+              208
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              91,
+              208
+            ]
+          ],
+          "notes": "A real Cordis gateway is exercised through controlled reveal callbacks, including retries, target changes, abort-ignoring work, and disposal drainage."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/host-actions-replay-source.test.ts",
+          "testName": "recovers an exact reveal retry after a lost response",
+          "lineRange": [
+            91,
+            101
+          ],
+          "assertion": "Same authorization/path/vault returns revealed twice but makes one native reveal call.",
+          "recordedCheckId": "desktop-replay"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/host-actions-replay-source.test.ts",
+          "testName": "rejects a changed target when retrying a completed reveal authorization",
+          "lineRange": [
+            103,
+            116
+          ],
+          "assertion": "A second target rejects with the recovery error and does not add another reveal call.",
+          "recordedCheckId": "desktop-replay"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/host-actions-replay-source.test.ts",
+          "testName": "coalesces an exact same-authorization retry while reveal is still in flight",
+          "lineRange": [
+            153,
+            174
+          ],
+          "assertion": "Second caller stays pending; one reveal runs and both callers receive the same result.",
+          "recordedCheckId": "desktop-replay"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/host-actions-replay-source.test.ts",
+          "testName": "keeps the owner reservation until an abort-ignoring reveal settles and unload drains it",
+          "lineRange": [
+            176,
+            208
+          ],
+          "assertion": "Abort does not release reservation early; changed-target retry is rejected and lifetime.dispose waits until the controlled native call settles.",
+          "recordedCheckId": "desktop-replay"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "desktop-replay",
+          "cwd": "plugins/tocktutor/packages/tockbot-note-desktop",
+          "command": "node --test --test-concurrency=1 tests/host-actions-replay-source.test.ts",
+          "result": "6/6 passed.",
+          "evidenceMode": "direct Node test"
+        }
+      ],
+      "limitations": [
+        "The fixture uses controlled native seams. It verifies authorization/replay behavior, not an actual Finder transaction."
+      ]
+    },
+    {
+      "id": "impl-05",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A superseded split request could change the newly selected layout after its dirty-note save completed.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Split preparation awaits any dirty-note save and then checks the same dispatch revision and vault before allocating a new pane ID, mutating shellSession, or syncing the shell. The outer dispatch also checks ownership around navigation.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "role": "source",
+          "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8",
+          "lineCount": 8213,
+          "fullReviewedRanges": [
+            [
+              1,
+              8213
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              985,
+              987
+            ],
+            [
+              1055,
+              1065
+            ]
+          ],
+          "notes": "The stale guard is immediately before addPaneGroup and syncShell."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx",
+          "role": "test",
+          "sha256": "3cf28b1c5bcd843f5e6db47a76517f8f8a69fb2a2c3e24ca0a1ec8c1fa096861",
+          "lineCount": 239,
+          "fullReviewedRanges": [
+            [
+              1,
+              239
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              48,
+              143
+            ]
+          ],
+          "notes": "Controlled saves resolve after navigation, edit, or vault replacement; old split request returns stale and retains the one-pane layout."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx",
+          "testName": "does not split the route after a user navigation supersedes a pending split request",
+          "lineRange": [
+            48,
+            78
+          ],
+          "assertion": "Deferred save resolves after navigating to Three.md; dispatch returns stale and the layout remains one pane.",
+          "recordedCheckId": "wb-dispatch-races"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx",
+          "testName": "keeps a newer editor draft when it supersedes a pending split request",
+          "lineRange": [
+            80,
+            110
+          ],
+          "assertion": "Late save does not erase the newer unsaved draft and does not create a split.",
+          "recordedCheckId": "wb-dispatch-races"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-dispatch-races.test.tsx",
+          "testName": "does not split the new vault after a vault switch supersedes a pending split request",
+          "lineRange": [
+            112,
+            143
+          ],
+          "assertion": "After vault switch/reload and late save, the dispatch returns stale and does not add a pane.",
+          "recordedCheckId": "wb-dispatch-races"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "wb-dispatch-races",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/route-dispatch-races.test.tsx tests/canvas-edge-endpoints.test.tsx tests/button-hints.test.tsx --environment jsdom --maxWorkers=2",
+          "result": "3 files passed; 22 tests passed.",
+          "evidenceMode": "direct Vitest component tests; no app/browser launch"
+        },
+        {
+          "id": "wb-split-base",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/route-split-panes.test.tsx tests/base-executable-view.test.tsx --environment jsdom --maxWorkers=2",
+          "result": "2 files passed; 33/33 tests passed.",
+          "evidenceMode": "direct component tests"
+        }
+      ],
+      "limitations": [
+        "The recorded direct component check includes the split races; no fresh browser launch was made for this report."
+      ]
+    },
+    {
+      "id": "impl-06",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Canvas edge endpoints could resolve to an earlier edge ID instead of a node.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Canvas parsing keeps global unique IDs separate from the set of node IDs. Each edge endpoint must exist in nodeIds before the edge ID is admitted, so an earlier edge ID cannot masquerade as a node endpoint.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas.ts",
+          "role": "source",
+          "sha256": "4e2326d2d4a7c277bbf7f9e5ff5384cde82fc4ca1da16ba03f1a71f2a0f525e9",
+          "lineCount": 231,
+          "fullReviewedRanges": [
+            [
+              1,
+              231
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              135,
+              155
+            ]
+          ],
+          "notes": "Edge validation uses nodeIds for fromNode/toNode and ids for cross-kind uniqueness."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/canvas-edge-endpoints.test.tsx",
+          "role": "test",
+          "sha256": "0a093b4a220b80763fbdbd20fd3827906fa7fee63ba58df02f5feefbcf6320dc",
+          "lineCount": 43,
+          "fullReviewedRanges": [
+            [
+              1,
+              43
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              18,
+              43
+            ]
+          ],
+          "notes": "Tests reject edge-as-node endpoints, duplicate IDs across node/edge kinds, and dangling endpoints."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/canvas-edge-endpoints.test.tsx",
+          "testName": "rejects an edge that uses a previous edge as its source or target node",
+          "lineRange": [
+            19,
+            29
+          ],
+          "assertion": "An edge endpoint referencing prior edge ID rejects the document instead of resolving as a node.",
+          "recordedCheckId": "wb-component-basics"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/canvas-edge-endpoints.test.tsx",
+          "testName": "accepts distinct edges whose endpoints are nodes and rejects duplicate cross-kind IDs",
+          "lineRange": [
+            30,
+            38
+          ],
+          "assertion": "Valid node endpoints are accepted, but globally duplicated node/edge identifiers fail.",
+          "recordedCheckId": "wb-component-basics"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "wb-component-basics",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/route-dispatch-races.test.tsx tests/canvas-edge-endpoints.test.tsx tests/button-hints.test.tsx --environment jsdom --maxWorkers=2",
+          "result": "3 files passed; 22 tests passed.",
+          "evidenceMode": "direct component tests"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": "impl-07",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Bear import planning repeatedly scanned all archive entries for each note, causing a synchronous pause at the converter ceiling.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Bear import builds a directory-to-assets index in one pass over archive entries before walking notes. Each note reads only the indexed group for its parent directory, preserving the association of same-named sibling assets and rewritten note links.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/formats/converters.ts",
+          "role": "source",
+          "sha256": "0e5ccf4f8a622ca9429c24a6d16147e030ebfcfd1638680cae550d59066280bb",
+          "lineCount": 1012,
+          "fullReviewedRanges": [
+            [
+              1,
+              1012
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              940,
+              989
+            ]
+          ],
+          "notes": "One pre-pass builds assetsByDirectory; per-note lookup uses its exact directory key."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts",
+          "role": "test",
+          "sha256": "ae7f09dfe0e8e4eca52859dd5a3df309e692f624b4636eef7ab029ee61be23ba",
+          "lineCount": 357,
+          "fullReviewedRanges": [
+            [
+              1,
+              357
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              299,
+              327
+            ]
+          ],
+          "notes": "Sibling notes with same asset names keep distinct payload bytes and title-specific rewritten attachment paths."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts",
+          "testName": "keeps Bear attachments isolated to each sibling note directory",
+          "lineRange": [
+            299,
+            327
+          ],
+          "assertion": "Alpha/Beta/Gamma notes link to their own title-specific photo bytes; Alpha/Beta audio also stays isolated.",
+          "recordedCheckId": "import-formats"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "import-formats",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+          "command": "node --test --test-concurrency=1 tests/formats.test.ts",
+          "result": "20/20 passed.",
+          "evidenceMode": "direct Node test imports current converter source; no test-side process launch"
+        }
+      ],
+      "limitations": [
+        "Current converter logic was source-reviewed and format conversion tests passed; no new timing benchmark was run, so the historical pause magnitude is not freshly measured.",
+        "The historical implementation audit reports an archive-ceiling performance measurement, but this revalidation did not rerun a benchmark. The current regression proves association behavior, not elapsed-time improvement."
+      ]
+    },
+    {
+      "id": "impl-08",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Duplicate note titles repeatedly probed collision suffixes and caused a long planning pause.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Destination allocation memoizes a next-suffix hint per grow-only used Set and normalized case-folded prefix/suffix family. It probes only from that hint, checks each candidate through the canonical destination alias set, and preserves the 10,000-candidate fail-closed ceiling.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/formats/converters.ts",
+          "role": "source",
+          "sha256": "0e5ccf4f8a622ca9429c24a6d16147e030ebfcfd1638680cae550d59066280bb",
+          "lineCount": 1012,
+          "fullReviewedRanges": [
+            [
+              1,
+              1012
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              67,
+              92
+            ]
+          ],
+          "notes": "Hint key is NFKC plus locale-lowercase family; candidate alias is still checked and reserved."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts",
+          "role": "test",
+          "sha256": "ae7f09dfe0e8e4eca52859dd5a3df309e692f624b4636eef7ab029ee61be23ba",
+          "lineCount": 357,
+          "fullReviewedRanges": [
+            [
+              1,
+              357
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              43,
+              71
+            ]
+          ],
+          "notes": "Tests reserve explicit/case-fold aliases and preserve separate families around compatibility-dot suffix parsing."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts",
+          "testName": "allocates the first unused destination suffix across explicit and case-folded names",
+          "lineRange": [
+            43,
+            56
+          ],
+          "assertion": "After existing Note, Note-3 and case alias nOtE, allocations choose Note-2 then Note-5, proving first-free behavior with aliases.",
+          "recordedCheckId": "import-formats"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts",
+          "testName": "keeps collision suffix families separate when compatibility dots change the split",
+          "lineRange": [
+            58,
+            71
+          ],
+          "assertion": "Compatibility-dot filenames receive collision suffixes in the correct independent family.",
+          "recordedCheckId": "import-formats"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "import-formats",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+          "command": "node --test --test-concurrency=1 tests/formats.test.ts",
+          "result": "20/20 passed.",
+          "evidenceMode": "direct Node test imports current converter source; no test-side process launch"
+        }
+      ],
+      "limitations": [
+        "Current collision allocation is source-reviewed and format conversion tests passed; no new timing benchmark was run, so the historical pause magnitude is not freshly measured.",
+        "The historical benchmark is not freshly rerun; this evidence verifies suffix semantics and the current hint mechanism only."
+      ]
+    },
+    {
+      "id": "impl-09",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Bear/Evernote tags could be filename-sanitized and YAML type-like tags could stop being strings; Keep labels could also become non-string YAML values.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Imported tags are normalized and bounded to 96 characters, control characters are removed, and yamlTagScalar forces a quoted YAML string. Google Keep’s label-to-tag normalization also uses yamlScalar(..., true), avoiding type-like scalars becoming booleans/null/numbers.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/formats/converters.ts",
+          "role": "source",
+          "sha256": "0e5ccf4f8a622ca9429c24a6d16147e030ebfcfd1638680cae550d59066280bb",
+          "lineCount": 1012,
+          "fullReviewedRanges": [
+            [
+              1,
+              1012
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              120,
+              128
+            ],
+            [
+              650,
+              671
+            ],
+            [
+              832,
+              843
+            ],
+            [
+              998,
+              1008
+            ]
+          ],
+          "notes": "Bear/Evernote metadata uses yamlTagScalar; Keep uses forced string quoting after label normalization."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts",
+          "role": "test",
+          "sha256": "ae7f09dfe0e8e4eca52859dd5a3df309e692f624b4636eef7ab029ee61be23ba",
+          "lineCount": 357,
+          "fullReviewedRanges": [
+            [
+              1,
+              357
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              241,
+              261
+            ]
+          ],
+          "notes": "Test parses generated Bear/Evernote/Keep frontmatter and checks exact preserved string values and the 96-character bound."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts",
+          "testName": "preserves imported Bear and Evernote tags as bounded YAML strings",
+          "lineRange": [
+            241,
+            261
+          ],
+          "assertion": "Punctuation, YAML type-like values, quotes, and a 120-character tag survive as strings; long tag is truncated to 96. Keep labels true/null/42 remain strings.",
+          "recordedCheckId": "import-formats"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "import-formats",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+          "command": "node --test --test-concurrency=1 tests/formats.test.ts",
+          "result": "20/20 passed.",
+          "evidenceMode": "direct Node test imports current converter source; no test-side process launch"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": "impl-10",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "A Vitest component test was misrouted by the Node *.test.ts selector and omitted from the component selector.",
+      "classification": "test-suite defect",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "The current Workbench component fixture is named .test.tsx and imports describe/it/expect from Vitest. The package manifest’s component script selects tests/*.test.tsx, while the Node script selects tests/*.test.ts; the old misclassification/omission is structurally corrected.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/button-hints.test.tsx",
+          "role": "test",
+          "sha256": "4dd911f0540835e80588c8641e1b4560173eaf1ee117922ae47101ceeaa800c1",
+          "lineCount": 120,
+          "fullReviewedRanges": [
+            [
+              1,
+              120
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              1,
+              6
+            ],
+            [
+              15,
+              59
+            ]
+          ],
+          "notes": "Current test imports Vitest and exercises accessible names/actions, title metadata, tooltip suppression, and disabled controls."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json",
+          "role": "configuration",
+          "sha256": "f2441fb20e9dc993a37d91718b997c3cca1cddbdc463fcfd05b460a3be9a1dc3",
+          "lineCount": 128,
+          "fullReviewedRanges": [
+            [
+              1,
+              128
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              52,
+              56
+            ]
+          ],
+          "notes": "Node and component selectors are separate and include the `.test.tsx` file in the component lane."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/button-hints.test.tsx",
+          "testName": "removes native hints without changing accessible names, actions, or title metadata",
+          "lineRange": [
+            25,
+            46
+          ],
+          "assertion": "The selected component case checks accessible names, retained title metadata, focus, and that the action still fires.",
+          "recordedCheckId": "wb-component-basics"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/button-hints.test.tsx",
+          "testName": "blocks inherited and nested hints on native and role buttons, including disabled controls",
+          "lineRange": [
+            48,
+            57
+          ],
+          "assertion": "Tooltip/native hint policy clears button title inheritance but leaves non-button text title and disabled state intact.",
+          "recordedCheckId": "wb-component-basics"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "wb-component-basics",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/route-dispatch-races.test.tsx tests/canvas-edge-endpoints.test.tsx tests/button-hints.test.tsx --environment jsdom --maxWorkers=2",
+          "result": "3 files passed; 22 tests passed.",
+          "evidenceMode": "direct component tests"
+        }
+      ],
+      "limitations": [
+        "The source filename/selector mismatch is verified from current manifest/imports; the recorded component check is the evidence that this file was selected by the component runner."
+      ]
+    },
+    {
+      "id": "impl-11",
+      "reportPath": ".beads/reports/2026-10-19-tocktutor-implementation-audit.md",
+      "summary": "Tests expected obsolete native-owner props, Remote namespaces, palette contributions, tree descriptors, empty-pane state, menu rendering, and gutter contracts.",
+      "classification": "test-suite fixture drift",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "The previously stale fixture set now uses current caller/owner shapes and slot contracts in its tests: Desktop operations distinguish caller-bound Desktop actions from Workbench-owned note actions; route client uses a literal Remote namespace child and declares exact root slots; Assistant/Review/Native Actions owner contracts and empty-state renderings are distinct. Current UI tests assert the changed menu/slot/editor contracts rather than weakening production assertions.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/client-actions.test.ts",
+          "role": "test",
+          "sha256": "81f431cd7eb1b36bb36af7bd7c9c3d80ef2aabf37132187915a943a43ef250f8",
+          "lineCount": 821,
+          "fullReviewedRanges": [
+            [
+              1,
+              821
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              19,
+              137
+            ],
+            [
+              567,
+              821
+            ]
+          ],
+          "notes": "Current typed action fixtures use the caller-bound remote and include current Workbench action owner/lifecycle behavior."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/assistant-panel.test.ts",
+          "role": "test",
+          "sha256": "e96b7a7ef3de19ebe9b3a7e2bb2b1af5d3a1648cfff43c7ec3668aa4d7ac61fc",
+          "lineCount": 122,
+          "fullReviewedRanges": [
+            [
+              1,
+              122
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              31,
+              75
+            ],
+            [
+              76,
+              122
+            ]
+          ],
+          "notes": "Owner payload excludes content/agent identity and route supplies bounded props to the accessible sidebar."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "role": "test",
+          "sha256": "10c329384d145b5427dafee8520c765a8ec314449e99c53591d0c7a9b5f34204",
+          "lineCount": 1182,
+          "fullReviewedRanges": [
+            [
+              1,
+              1182
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              20,
+              68
+            ],
+            [
+              790,
+              880
+            ]
+          ],
+          "notes": "Current editor fixture asserts gutter visibility and exact source/edit behavior; Mermaid editor tests use source identities."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/loader-composition.test.ts",
+          "role": "test",
+          "sha256": "c6c440b97cbb3f11fe4bb00c3ae4b3a8fcbb31bb45d7adf80bbb81a1676c6af2",
+          "lineCount": 552,
+          "fullReviewedRanges": [
+            [
+              1,
+              552
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              180,
+              400
+            ]
+          ],
+          "notes": "Current composition fixture declares the exact Desktop-only root children and literal Remote namespace child."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-actions.test.ts",
+          "role": "test",
+          "sha256": "88d5b6b9dd838253de2be7030b132205314ee1a683bfe18a0ab736434b44d929",
+          "lineCount": 227,
+          "fullReviewedRanges": [
+            [
+              1,
+              227
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              82,
+              181
+            ]
+          ],
+          "notes": "Current Native Actions root list descriptor and bounded owner props are asserted."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/remote-client.test.ts",
+          "role": "test",
+          "sha256": "58af055db7e8a4d0b308bc80899c628724f9871260960b447dc3dc028b045b1a",
+          "lineCount": 222,
+          "fullReviewedRanges": [
+            [
+              1,
+              222
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              21,
+              222
+            ]
+          ],
+          "notes": "Current generated Remote artifacts are checked for strict read/tree/save/recovery contracts and mount failure handling."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/review-panel.test.ts",
+          "role": "test",
+          "sha256": "557da5c6125262f780d6bba200ffc44d24e0c70c667b6aa997432094dd50bf5e",
+          "lineCount": 172,
+          "fullReviewedRanges": [
+            [
+              1,
+              172
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              37,
+              110
+            ]
+          ],
+          "notes": "Review panel has a distinct root list contract and accessible empty state, independent from Assistant seat."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "role": "test",
+          "sha256": "54a2def34e63b32012b038493651da1ca89aaf9404653ab053cd7b06fe977ebb",
+          "lineCount": 4485,
+          "fullReviewedRanges": [
+            [
+              1,
+              4485
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              1179,
+              1603
+            ]
+          ],
+          "notes": "Route tests exercise current save gate, native protocol creation, bounded quick actions, and stale dispatch handling."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-client.test.ts",
+          "role": "test",
+          "sha256": "e5d0a22a7bfedbf4fe507f2995b19f1b50da7d87d4711b33e35ebe307af5dba1",
+          "lineCount": 328,
+          "fullReviewedRanges": [
+            [
+              1,
+              328
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              25,
+              124
+            ],
+            [
+              217,
+              327
+            ]
+          ],
+          "notes": "Client lifecycle test asserts exact namespace child/owner contract and no inappropriate Web/TUI workbench slot mounting."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-desktop/tests/client-actions.test.ts",
+          "testName": "dispatches Workbench actions and keeps Desktop-owned vault/window actions caller-bound",
+          "lineRange": [
+            732,
+            821
+          ],
+          "assertion": "Current fixture asserts the Workbench action crosses through the Workbench contract while Desktop vault/window methods remain caller-bound."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/assistant-panel.test.ts",
+          "testName": "route dispatches only bounded owner props into the accessible Right Sidebar",
+          "lineRange": [
+            53,
+            75
+          ],
+          "assertion": "Slot receives activePath/vault only; serialization contains no source/content."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-client.test.ts",
+          "testName": "client contribution mounts Remote and the exact lifecycle-owned route seat",
+          "lineRange": [
+            25,
+            124
+          ],
+          "assertion": "Asserts literal child slot names/types, a separate child Remote facade, live Assistant remote lookup, and ordered disposal."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/review-panel.test.ts",
+          "testName": "route renders an accessible empty Review panel without using the Assistant seat",
+          "lineRange": [
+            50,
+            75
+          ],
+          "assertion": "Empty Review path is distinct from Assistant and renders the accessible status contract."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "testName": "preserves exact source, reports selections, and accepts a real edit",
+          "lineRange": [
+            23,
+            68
+          ],
+          "assertion": "Current editor test checks source mode, gutter selector, selection and edits; the test file is component-runner `.test.tsx`."
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "wb-misc-node-tests",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "node --test --test-concurrency=1 --test-name-pattern='^(?!.*regenerates byte-identical pinned artifacts).*$' tests/assistant-panel.test.ts tests/native-actions.test.ts tests/remote-client.test.ts tests/review-panel.test.ts tests/route-client.test.ts tests/route.test.ts",
+          "result": "209/209 passed; the generator determinism test ran despite the supplied negative-lookahead test-name pattern.",
+          "evidenceMode": "direct Node tests; the unintended generator file writes are documented separately"
+        },
+        {
+          "id": "wb-editor-mermaid",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/editor-adapters.test.tsx --environment jsdom --maxWorkers=2 -t 'changes only the authored Mermaid fence|keeps delimiter-looking code inside its Mermaid fence|does not redirect an edit from an uppercase Mermaid fence|preserves CRLF line endings when editing a Mermaid fence|edits the selected Mermaid fence when another fence has identical text'",
+          "result": "5 passed; 85 skipped.",
+          "evidenceMode": "direct Vitest against source component"
+        }
+      ],
+      "limitations": [
+        "The direct Node test selector unexpectedly executed the generator determinism test despite the negative-lookahead pattern. Generated outputs were written and then byte-compared equal; see testEnvironmentEffects.",
+        "The persisted `wb-misc-node-tests` command covers the listed Workbench Node suites but not `tockbot-note-desktop/tests/client-actions.test.ts`; `wb-editor-mermaid` covers five selected editor adapter cases, not the full editor file. This evidence-enrichment step ran no tests. Claim concerns test-fixture drift, not the presence/absence of production behavior."
+      ]
+    },
+    {
+      "id": "migration-01",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Editing an uppercase or variant Mermaid fence among duplicates could change the wrong fence.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "The source-to-editor mapper locates all Markdown fences, matches the selected Mermaid code block by its document ordinal and surrounding document identity, allows case/length variants, and only returns a splice if reparsing yields every intended code block unchanged except the selected block.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "role": "source",
+          "sha256": "9d0dd82a5ab51fb810e71cc40a4a8cd1a99cb6bfec8ff001271779b6fcb029c9",
+          "lineCount": 750,
+          "fullReviewedRanges": [
+            [
+              1,
+              750
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              54,
+              108
+            ]
+          ],
+          "notes": "Selection identity, fence scan, ordinal, exact surrounding source checks, and reopen-equivalence validation are all in the helper."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "role": "test",
+          "sha256": "10c329384d145b5427dafee8520c765a8ec314449e99c53591d0c7a9b5f34204",
+          "lineCount": 1182,
+          "fullReviewedRanges": [
+            [
+              1,
+              1182
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              790,
+              806
+            ],
+            [
+              826,
+              838
+            ],
+            [
+              853,
+              867
+            ]
+          ],
+          "notes": "Component tests identify selected duplicate fences and ensure editing an uppercase fence does not redirect to identical lowercase content."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "testName": "does not redirect an edit from an uppercase Mermaid fence to an identical lowercase fence",
+          "lineRange": [
+            826,
+            838
+          ],
+          "assertion": "Editing first uppercase code block changes only that source span, despite a second identical lowercase fence.",
+          "recordedCheckId": "wb-editor-mermaid"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "testName": "edits the selected Mermaid fence when another fence has identical text",
+          "lineRange": [
+            853,
+            867
+          ],
+          "assertion": "Editor position identifies the second fence; only the second source fence changes.",
+          "recordedCheckId": "wb-editor-mermaid"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "wb-editor-mermaid",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/editor-adapters.test.tsx --environment jsdom --maxWorkers=2 -t 'changes only the authored Mermaid fence|keeps delimiter-looking code inside its Mermaid fence|does not redirect an edit from an uppercase Mermaid fence|preserves CRLF line endings when editing a Mermaid fence|edits the selected Mermaid fence when another fence has identical text'",
+          "result": "5 passed; 85 skipped.",
+          "evidenceMode": "direct Vitest against source component"
+        },
+        {
+          "id": "mermaid-renderer",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/mermaid-renderer.test.tsx --environment jsdom --maxWorkers=2",
+          "result": "1 file passed; 4/4 tests passed.",
+          "evidenceMode": "direct component/source tests; includes hidden-by-Settings fixed-size sandbox and appearance restoration cases"
+        }
+      ],
+      "limitations": [
+        "Historical migration report describes a Desktop save/reopen proof; no Desktop/browser proof was rerun for this revalidation."
+      ]
+    },
+    {
+      "id": "migration-02",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Pasted closing fence text could escape a Mermaid code block and reinterpret following note text after reopen.",
+      "classification": "product",
+      "severity": "P1",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Before splicing edited Mermaid body text, the helper scans standalone closing fence runs of the same marker and extends both delimiters beyond the longest inserted run. It reparses and verifies resulting code blocks, returning null rather than corrupting source if correspondence is ambiguous.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "role": "source",
+          "sha256": "9d0dd82a5ab51fb810e71cc40a4a8cd1a99cb6bfec8ff001271779b6fcb029c9",
+          "lineCount": 750,
+          "fullReviewedRanges": [
+            [
+              1,
+              750
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              54,
+              108
+            ]
+          ],
+          "notes": "The runs calculation grows delimiters and reparse check validates saved Markdown."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "role": "test",
+          "sha256": "10c329384d145b5427dafee8520c765a8ec314449e99c53591d0c7a9b5f34204",
+          "lineCount": 1182,
+          "fullReviewedRanges": [
+            [
+              1,
+              1182
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              807,
+              825
+            ]
+          ],
+          "notes": "The test inserts a standalone closing fence inside the diagram, saves, reopens, and checks it remains Mermaid code."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-adapters.test.tsx",
+          "testName": "keeps delimiter-looking code inside its Mermaid fence on save and reopen",
+          "lineRange": [
+            807,
+            825
+          ],
+          "assertion": "After serializing and remounting the editor, the literal closing delimiter and following text remain in the one Mermaid code block.",
+          "recordedCheckId": "wb-editor-mermaid"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "wb-editor-mermaid",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/editor-adapters.test.tsx --environment jsdom --maxWorkers=2 -t 'changes only the authored Mermaid fence|keeps delimiter-looking code inside its Mermaid fence|does not redirect an edit from an uppercase Mermaid fence|preserves CRLF line endings when editing a Mermaid fence|edits the selected Mermaid fence when another fence has identical text'",
+          "result": "5 passed; 85 skipped.",
+          "evidenceMode": "direct Vitest against source component"
+        }
+      ],
+      "limitations": [
+        "The `wb-editor-mermaid` pattern check is component-level serialization/reopen simulation; it is not a Desktop vault reopen."
+      ]
+    },
+    {
+      "id": "migration-03",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Quick consecutive image resizes could join one history group so a single Undo reversed multiple commits.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Each explicit image resize wraps its document transaction in `closeHistory` both before the change enters ordinary adjacent history and immediately afterward, creating a separate Undo boundary for rapid consecutive commits.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "role": "source",
+          "sha256": "9d0dd82a5ab51fb810e71cc40a4a8cd1a99cb6bfec8ff001271779b6fcb029c9",
+          "lineCount": 750,
+          "fullReviewedRanges": [
+            [
+              1,
+              750
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              532,
+              548
+            ]
+          ],
+          "notes": "The image resize callback dispatches closeHistory(tr), then closeHistory(view.state.tr)."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx",
+          "role": "test",
+          "sha256": "c293a8c15fcfea1ddd7ff804d9b24986bfaa71093702eecd4adb9318bf785580",
+          "lineCount": 124,
+          "fullReviewedRanges": [
+            [
+              1,
+              124
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              102,
+              116
+            ]
+          ],
+          "notes": "Rapidly commits 400 then 480 and one Undo restores exactly 400."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/image-resize.test.tsx",
+          "testName": "undoes each explicit resize separately, even when committed quickly",
+          "lineRange": [
+            102,
+            116
+          ],
+          "assertion": "The second resize is committed after rerender; one Undo returns content to the first committed size.",
+          "recordedCheckId": "image-resize"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "image-resize",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/image-resize.test.tsx --environment jsdom --maxWorkers=2",
+          "result": "1 file passed; 6/6 tests passed.",
+          "evidenceMode": "direct component/source tests"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": "migration-04",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Imported null property values could lose their declared controls and be inferred as mixed.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Scalar parsing preserves YAML `null`/`~` as null. When Obsidian declared-property metadata provides an expected type, null remains compatible with the declared date/checkbox/number/list type instead of degrading the control to mixed.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts",
+          "role": "source",
+          "sha256": "9760e3c48053bb9acbfac54377acc444c303c951bec18f42e4a6d7e1cd2ce7ef",
+          "lineCount": 382,
+          "fullReviewedRanges": [
+            [
+              1,
+              382
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              132,
+              143
+            ],
+            [
+              207,
+              222
+            ]
+          ],
+          "notes": "Null is preserved by scalar parsing and declared type compatibility explicitly allows null."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "role": "test",
+          "sha256": "d7f7832ff3fdcc06779a40a44eb84f0ebc20227242d662d76a8ade91472857c5",
+          "lineCount": 187,
+          "fullReviewedRanges": [
+            [
+              1,
+              187
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              75,
+              83
+            ]
+          ],
+          "notes": "Declared date/checkbox/number/multitext controls remain date/checkbox/number/list for null input."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+          "role": "test",
+          "sha256": "0a48035c59f055423408a64c1c81f3ad35f8b108b77283f1b2b8409687f602a7",
+          "lineCount": 1004,
+          "fullReviewedRanges": [
+            [
+              1,
+              1004
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              1,
+              1004
+            ]
+          ],
+          "notes": "The full component file was read and the linked-pane checks were included in the recorded 37-test component check."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "testName": "retains imported controls for null values and finite exponent-form numbers",
+          "lineRange": [
+            75,
+            83
+          ],
+          "assertion": "Declared null values keep imported control types; this assertion also covers finite exponent values through writer/parser round trips.",
+          "recordedCheckId": "property-source"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "property-source",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "node --test --test-concurrency=1 --test-name-pattern='retains imported controls for null values and finite exponent-form numbers' tests/properties.test.ts",
+          "result": "1/1 passed.",
+          "evidenceMode": "the selected test dynamically imports current src/properties.ts; the other spawnSync performance test did not match or run"
+        },
+        {
+          "id": "linked-panes",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/route-linked-panes.test.tsx --environment jsdom --maxWorkers=2",
+          "result": "1 file passed; 37/37 tests passed.",
+          "evidenceMode": "direct Vitest component/controller tests"
+        }
+      ],
+      "limitations": [
+        "The focused test dynamically imports current src/properties.ts for the null/exponent-form assertions; the linked-pane component test also passed.",
+        "The direct property-source assertion dynamically imports the current source. The linked-pane suite is supporting component evidence, not a standalone proof of null typing."
+      ],
+      "suiteEvidence": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+          "suiteLabel": "route-linked-panes.test.tsx component suite",
+          "lineRange": [
+            1,
+            1004
+          ],
+          "assertion": "Recorded suite-level check covers linked pane surface behavior; it is not the direct parser assertion.",
+          "recordedCheckId": "linked-panes"
+        }
+      ]
+    },
+    {
+      "id": "migration-05",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+      "summary": "Finite exponent-form numeric properties accepted and written by the editor could stop parsing as numbers after save.",
+      "classification": "product",
+      "severity": "P2",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "Numeric scalars accept exponent syntax only when Number(value) is finite. Before exposing a parsed numeric property as editable, decimalIdentity compares the original numeric text against the JavaScript number’s string form so a lossy round trip is retained as mixed text rather than silently altered.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts",
+          "role": "source",
+          "sha256": "9760e3c48053bb9acbfac54377acc444c303c951bec18f42e4a6d7e1cd2ce7ef",
+          "lineCount": 382,
+          "fullReviewedRanges": [
+            [
+              1,
+              382
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              123,
+              142
+            ],
+            [
+              191,
+              200
+            ]
+          ],
+          "notes": "Finite exponent parse and precision-preserving editability check are separate gates."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "role": "test",
+          "sha256": "d7f7832ff3fdcc06779a40a44eb84f0ebc20227242d662d76a8ade91472857c5",
+          "lineCount": 187,
+          "fullReviewedRanges": [
+            [
+              1,
+              187
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              75,
+              83
+            ]
+          ],
+          "notes": "Finite exponent values including 1e21, -1e-7, MAX_VALUE and MIN_VALUE are saved and parsed back exactly."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties.test.ts",
+          "testName": "retains imported controls for null values and finite exponent-form numbers",
+          "lineRange": [
+            75,
+            83
+          ],
+          "assertion": "After setFrontmatterProperty serializes each finite extreme, parsing returns the same numeric value and declared Number control.",
+          "recordedCheckId": "property-source"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "property-source",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "node --test --test-concurrency=1 --test-name-pattern='retains imported controls for null values and finite exponent-form numbers' tests/properties.test.ts",
+          "result": "1/1 passed.",
+          "evidenceMode": "the selected test dynamically imports current src/properties.ts; the other spawnSync performance test did not match or run"
+        }
+      ],
+      "limitations": [
+        "The focused property test dynamically imports current src/properties.ts; no build was run for this revalidation.",
+        "No build was run by this mechanism pass; the recorded selected Node test dynamically imports source. Historical real Desktop evidence is not freshly repeated."
+      ]
+    },
+    {
+      "id": "mermaid-appearance-01",
+      "reportPath": ".beads/reports/2026-09-29-tocktutor-mermaid-appearance-proof.md",
+      "summary": "Changing Appearance while Settings hid the note reportedly collapsed the nested Mermaid iframe to 0×0 and caused SVG geometry errors.",
+      "classification": "historical product correction described in a proof note",
+      "severity": "not assigned",
+      "historicalStatus": "Proof note says fixed and RED→GREEN component regressions passed; it does not name the source/test paths, which remain to be resolved during source review.",
+      "independentRevalidationStatus": "current source/tests independently verified",
+      "concreteCurrentMechanism": "The Mermaid renderer creates a sandboxed iframe with explicit fixed 1024×768 offscreen dimensions as a body child, so the iframe is not sized by the hidden note root while Settings is visible. The component test sets the root to display:none and checks the frame remains a body child with fixed width; cleanup removes it.",
+      "evidenceFiles": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-renderer.ts",
+          "role": "source",
+          "sha256": "144ccf5a2586e48214704df292afe7ad1751fccb62325290f31d76003774e3a9",
+          "lineCount": 97,
+          "fullReviewedRanges": [
+            [
+              1,
+              97
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              25,
+              40
+            ],
+            [
+              81,
+              96
+            ]
+          ],
+          "notes": "The iframe is fixed-size/offscreen and appended to body; disposer removes observer, handlers, and frame."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-renderer.test.tsx",
+          "role": "test",
+          "sha256": "76044bef0f76698365e31a8f955202bcf7717b2fd54925fb396d2b9e9a2f1f2a",
+          "lineCount": 97,
+          "fullReviewedRanges": [
+            [
+              1,
+              97
+            ]
+          ],
+          "reviewStatus": "fully-reviewed",
+          "relevantRanges": [
+            [
+              54,
+              64
+            ]
+          ],
+          "notes": "Hidden-root regression verifies body ownership/fixed layout and cleanup."
+        }
+      ],
+      "testCases": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/mermaid-renderer.test.tsx",
+          "testName": "keeps the sandbox laid out when its note is hidden by Settings",
+          "lineRange": [
+            54,
+            64
+          ],
+          "assertion": "With root display:none, sandbox remains attached to body with 1024px width; after disposal there is no iframe.",
+          "recordedCheckId": "mermaid-renderer"
+        }
+      ],
+      "previouslyRecordedChecks": [
+        {
+          "id": "mermaid-renderer",
+          "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+          "command": "./node_modules/.bin/vitest run tests/mermaid-renderer.test.tsx --environment jsdom --maxWorkers=2",
+          "result": "1 file passed; 4/4 tests passed.",
+          "evidenceMode": "direct component/source tests; includes hidden-by-Settings fixed-size sandbox and appearance restoration cases"
+        }
+      ],
+      "limitations": [
+        "Current mermaid-renderer source fixes the hidden-note frame sizing path and a component regression explicitly hides the root as Settings would; the 4-test suite passed. No full Desktop/browser visual proof was rerun.",
+        "This is a JSDOM component regression. Historical screenshot and real-browser appearance evidence was not freshly repeated."
+      ]
+    }
+  ],
+  "historicalOnly": [
+    {
+      "id": "recovery-harness-01",
+      "reportPath": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "summary": "Private capture entry compared a selected /tmp path with import.meta.url evidence under its canonical /private/tmp alias.",
+      "classification": "harness/tooling; not a product bug",
+      "status": "historical-only",
+      "historicalStatus": "Report states P1d fixed and offline RED/GREEN tested; actual app admission remained unverified.",
+      "reason": "The historical report records an offline harness correction; its private /tmp source and regression fixture are absent, and the original report explicitly held actual app admission.",
+      "currentEvidenceFiles": [],
+      "limitations": [
+        "The historical report records an offline harness correction; its private /tmp source and regression fixture are absent, and the original report explicitly held actual app admission."
+      ]
+    },
+    {
+      "id": "recovery-harness-02",
+      "reportPath": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "summary": "Private capture driver expected cdpEndpoint/entry/ready fields absent from the supported extended_display receipt.",
+      "classification": "harness/tooling; not a product bug",
+      "status": "historical-only",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "reason": "The historical report records an offline fixture correction; its private /tmp source/test artifacts are absent, and actual app admission was not verified.",
+      "currentEvidenceFiles": [],
+      "limitations": [
+        "The historical report records an offline fixture correction; its private /tmp source/test artifacts are absent, and actual app admission was not verified."
+      ]
+    },
+    {
+      "id": "recovery-harness-03",
+      "reportPath": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "summary": "Private harness raw-byte equality did not model the pinned DSH loader’s removal of terminal debug directives and framing changes.",
+      "classification": "harness/tooling; not a product bug",
+      "status": "historical-only",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "reason": "The historical report records offline normalization/framing checks; its private /tmp artifacts are absent, and actual loaded-resource behavior was not verified.",
+      "currentEvidenceFiles": [],
+      "limitations": [
+        "The historical report records offline normalization/framing checks; its private /tmp artifacts are absent, and actual loaded-resource behavior was not verified."
+      ]
+    },
+    {
+      "id": "recovery-harness-04",
+      "reportPath": ".beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md",
+      "summary": "Private witness metadata could retain credentials, query, or fragment from a complete resource URL.",
+      "classification": "harness/tooling; not a product bug",
+      "status": "historical-only",
+      "historicalStatus": "report states fixed; current source and tests still require independent revalidation",
+      "reason": "The historical report records privacy scrubbing tests only; related private harness artifacts are absent and no actual URL leak was claimed.",
+      "currentEvidenceFiles": [],
+      "limitations": [
+        "The historical report records privacy scrubbing tests only; related private harness artifacts are absent and no actual URL leak was claimed."
+      ]
+    },
+    {
+      "id": "missing-code-review-01",
+      "reportPath": ".agents/references/tocktutor.md:289 (points to an unavailable report)",
+      "summary": "The reference claims an October 2 Desktop proof of reviewed import/backup, exact committed/archive bytes, and expiry after awaited preflight; the cited Markdown report is missing in this checkout.",
+      "classification": "historical report claim; unavailable for inspection",
+      "status": "historical-only",
+      "historicalStatus": "Cannot inspect cited report or verify its evidence here; source paths are listed from the reference’s described responsibility and need independent current review.",
+      "reason": "The cited October 2 report does not exist in this checkout. Current import/export source was previously reviewed, but this historical proof claim cannot be independently inspected or reproduced from the absent report.",
+      "currentEvidenceFiles": [],
+      "limitations": [
+        "The cited October 2 report does not exist in this checkout. Current import/export source was previously reviewed, but this historical proof claim cannot be independently inspected or reproduced from the absent report."
+      ]
+    }
+  ],
+  "gapsAndLimitations": [
+    "The `impl-07` and `impl-08` elapsed-time improvements were reported by the historical implementation audit; no fresh benchmark is claimed. Current source mechanics and behavior assertions were reviewed.",
+    "The `impl-04` tests verify controlled native seams and do not establish a real Finder transaction.",
+    "The Mermaid editor and hidden-settings fixes have component-level regression evidence; no new Desktop/browser proof or screenshots were produced here.",
+    "The historical October 2 code-review report referenced by `.agents/references/tocktutor.md` is absent; no claim is made about its contents. Current import/export implementation claims are assigned to other review work.",
+    "The four private recovery-harness source/test trees were under `/tmp` and are not available in this checkout; their prior offline harness claims remain historical-only and did not establish app admission."
+  ]
+}

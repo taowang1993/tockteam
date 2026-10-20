@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "report": "Historical Base/Parser Mechanism Mapping",
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "49350135e4215e7b597749cde1245f76f3e527c3",
+  "scope": {
+    "historicalClaimReport": ".beads/reports/2026-10-20-tocktutor-historical-claim-revalidation.json",
+    "claimIds": [
+      "base-01",
+      "base-02",
+      "base-03",
+      "base-04",
+      "base-05",
+      "base-06",
+      "base-07",
+      "base-08",
+      "base-09",
+      "base-10",
+      "base-11",
+      "base-12",
+      "base-13",
+      "baseview-01",
+      "baseview-02",
+      "baseview-03",
+      "baseview-04",
+      "baseview-05",
+      "baseview-06",
+      "baseview-07",
+      "baseview-08",
+      "parser-01",
+      "parser-02",
+      "basecurrent-01",
+      "basecurrent-02",
+      "basecurrent-03",
+      "basefollow-01",
+      "basefollow-02",
+      "basefollow-03"
+    ],
+    "claimCount": 29,
+    "method": "Static source/test-range inspection only. No tests, builds, apps, browsers, native modules, installs or artifact-producing commands were executed. This report does not claim independent dynamic proof."
+  },
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts",
+      "sha256": "dd2237183855a86092ee77aadbcf16dd5766a1be394dfbf0ed4021239bb03fc1",
+      "lineCount": 6933,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+      "sha256": "c7a1959c1fb30bdeedce6fc1b96630fc97b99e4a2c82b4a26b3e43b984a62fc6",
+      "lineCount": 2479,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+      "sha256": "37ae1aca2a168e537de02eeb72ad4b9d8adc278cc1bb1a0cccc163b993f49c91",
+      "lineCount": 326,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx",
+      "sha256": "84686047ceb50bf203e649ee5ae846408200084f87be1b296a4201fca32caef9",
+      "lineCount": 596,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+      "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8",
+      "lineCount": 8213,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-edit.ts",
+      "sha256": "bd8c3aa6c8d21a10dd593c4455ebf53967a3fcf9a7b24102a8350916a21d1562",
+      "lineCount": 64,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFilterTree.ts",
+      "sha256": "1511fea9affadfe205597dade22da2b657e12985f1b05c298f3ea460a0818c66",
+      "lineCount": 142,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts",
+      "sha256": "f58b774d58256edf3f912ebe3c4c8c9181efa893e82058b6e4a390965ea39f72",
+      "lineCount": 346,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts",
+      "sha256": "f08a9cb6dae15007b8c01d3ab72ce013726455da52acb728da4f53e670253423",
+      "lineCount": 74,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaRegex.ts",
+      "sha256": "ecb88bd7d502a7c6595d3801fd5e7fd326e01eb86399f167ce069ec23a907b73",
+      "lineCount": 349,
+      "purpose": "Current implementation mechanism cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/loader-composition.test.ts",
+      "sha256": "c455aca89e317c9e449b01f6e132c8366d83baf03346b0b87eed9bd59aa249d2",
+      "lineCount": 6612,
+      "purpose": "Regression test cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+      "sha256": "6eb1d917ac8e1dcd8d49e8ce083b832dc392848c14b97af79ffd965379ff908d",
+      "lineCount": 456,
+      "purpose": "Regression test cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-upstream.test.tsx",
+      "sha256": "1ccb0e3b732f320be0ed62e15aa11a3e734f90d5dbd61d721773438772535a1b",
+      "lineCount": 6590,
+      "purpose": "Regression test cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-split-panes.test.tsx",
+      "sha256": "608e61cf3beff6745a7de9e317fb86466559d83acf4a02471e3eb1fff3865190",
+      "lineCount": 336,
+      "purpose": "Regression test cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+      "sha256": "54a2def34e63b32012b038493651da1ca89aaf9404653ab053cd7b06fe977ebb",
+      "lineCount": 4485,
+      "purpose": "Regression test cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-view.test.tsx",
+      "sha256": "0126ecab75d4af260d7c282fb23be3d117dcdf5c86e977705e632072db1f8be6",
+      "lineCount": 527,
+      "purpose": "Regression test cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-authoring.test.ts",
+      "sha256": "c14a3ea85051b5f839d3d0ac447417d940335daf7ffb131ee78d97de5b193efd",
+      "lineCount": 109,
+      "purpose": "Regression test cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-port.test.ts",
+      "sha256": "a7f202cf845d3bba5c6fe4b058be003b5923373a6203bc96fd5f11003f3e4321",
+      "lineCount": 178,
+      "purpose": "Regression test cited for a historical Base/parser/query claim."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+      "sha256": "4c4ac52788a8a2afeb5fa0a1887ad908b8c20efce2f97cefefa470ece78e0b43",
+      "lineCount": 2565,
+      "purpose": "Regression test cited for a historical Base/parser/query claim."
+    }
+  ],
+  "confirmedFindingCount": 0,
+  "confirmedFindings": [],
+  "claims": [
+    {
+      "id": "base-01",
+      "summary": "Two revision-checked writes could both pass the last validation and replace the same document, with both callers reporting success.",
+      "mechanism": "saveDocument serializes each vault/document key through runDraftOperation and rechecks the caller’s expected revision inside the serialized operation before snapshot/write. Thus the second same-revision caller observes the first commit and conflicts.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts",
+          "range": [
+            6859,
+            6903
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/loader-composition.test.ts",
+          "range": [
+            4556,
+            4605
+          ],
+          "testName": "two saves of the same revision serialize before the first write commits",
+          "limitation": "The current test uses compiled Runtime output; this review only traces the source and test, and performs no independent dynamic proof."
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-02",
+      "summary": "A numeric summary on an ordinary hydrated properties object could throw during Number conversion instead of becoming unsupported.",
+      "mechanism": "numericValues catches exceptions from Number conversion and drops non-finite results; summaries mark unsupported values instead of allowing an ordinary hydrated object conversion to escape.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+          "range": [
+            2373,
+            2380
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+          "range": [
+            202,
+            220
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            446,
+            455
+          ],
+          "testName": "refuses nonnumeric Base summary objects without throwing"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-03",
+      "summary": "concat() could exceed the bounded formula-output length, allowing chained formulas to grow synchronously.",
+      "mechanism": "concat accumulates output length before appending each piece and returns unsupported as soon as the configured formula-output bound would be exceeded.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+          "range": [
+            2344,
+            2355
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-upstream.test.tsx",
+          "range": [
+            34,
+            39
+          ],
+          "testName": "rejects concat results above the formula output budget"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-04",
+      "summary": "Changing focus to another pane before blur could discard a pending Base cell edit from the original pane.",
+      "mechanism": "The Base input submits on blur, while the route callback is bound to the pane’s captured Base identity/lifetime; split-pane pointer-down preserves the pending edit before focus shifts.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx",
+          "range": [
+            160,
+            210
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            6375,
+            6380
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-split-panes.test.tsx",
+          "range": [
+            141,
+            176
+          ],
+          "testName": "keeps a Base cell edit when pointer-down focuses a different split pane before blur"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-05",
+      "summary": "Changing a note could leave a loaded Base using stale hydrated rows, filters, summaries, exports, or row revisions.",
+      "mechanism": "Route hydration is epoch/revision scoped and publishes rows only while the captured document remains current; entry-change refresh triggers rehydration, and tests cover stale result replacement.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            1881,
+            1904
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            4657,
+            4696
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "range": [
+            1999,
+            2015
+          ],
+          "testName": "vault entry changes rehydrate an already loaded Base without reopening it",
+          "limitation": "Related race coverage also appears at route.test.ts:2054-2091 (“a Base cell save is not replaced by an older note hydration result”)."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "range": [
+            2054,
+            2091
+          ],
+          "testName": "a Base cell save is not replaced by an older note hydration result"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-06",
+      "summary": "A failed or oversized note read in one Promise.all batch could make valid Base rows look like a successful empty result.",
+      "mechanism": "Hydration treats any batch read failure as an error state and publishes no apparently successful empty result; read/validation errors route through the catch branch which clears rows and sets Base status to error.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            4657,
+            4696
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx",
+          "range": [
+            160,
+            210
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "range": [
+            1940,
+            1957
+          ],
+          "testName": "Base hydration reports a failed note read and succeeds after retry",
+          "limitation": "The old report did not list test paths; this route-level regression exercises failure/retry, not every oversized-item + mixed-valid-batch permutation."
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-07",
+      "summary": "A Base edit could continue after route disposal because it lacked owned cancellation, post-read disposal checks, and tracked teardown.",
+      "mechanism": "Base edit requests capture their document/path lifetime, own AbortControllers, check route currency after awaits, and add the promise to baseEdits; disposal aborts reads and awaits tracked writes.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            4699,
+            4735
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            5187,
+            5224
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "range": [
+            2092,
+            2121
+          ],
+          "testName": "disposing during a Base cell read blocks the late write and waits for the edit"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-08",
+      "summary": "Clearing a numeric input could leave rejected text visible as if saved while calculations still used the old number.",
+      "mechanism": "Invalid numeric edits fail parseBaseEditValue; the cell catches failure, restores the authoritative text and exposes aria-invalid/alert feedback without invoking the mutation callback.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-edit.ts",
+          "range": [
+            23,
+            34
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx",
+          "range": [
+            160,
+            210
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-view.test.tsx",
+          "range": [
+            431,
+            441
+          ],
+          "testName": "restores a rejected numeric edit and explains why it was not saved"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-09",
+      "summary": "The aggregate Base hydration byte ceiling was checked after fetching and retaining the note contents.",
+      "mechanism": "Hydration first rejects excessive estimated total size, then measures UTF-8 bytes after each bounded read batch and stops before launching later batches when actual bytes exceed the cap. One in-flight batch can resolve before the actual aggregate check.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            4657,
+            4696
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+          "range": [
+            155,
+            200
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "range": [
+            1959,
+            1975
+          ],
+          "testName": "Base hydration rejects a total-byte estimate before opening excess notes",
+          "limitation": "Also: route.test.ts:1976-1997, “Base hydration stops after actual note bytes exceed the total limit even when sizes are understated”. This verifies later reads stop; not a strict no-overread guarantee within a concurrently fetched batch."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "range": [
+            1976,
+            1997
+          ],
+          "testName": "Base hydration stops after actual note bytes exceed the total limit even when sizes are understated",
+          "limitation": "Proves stop before subsequent batches, not no-overread within an already in-flight concurrent batch."
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-10",
+      "summary": "if() with a string-literal comparison could treat the whole condition as a truthy string and select the wrong branch.",
+      "mechanism": "The formula parser evaluates boolean/comparison operators before generic function/scalar fallback; if() parses its condition as an expression and selects the corresponding branch.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+          "range": [
+            1733,
+            1755
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+          "range": [
+            2258,
+            2271
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-upstream.test.tsx",
+          "range": [
+            41,
+            46
+          ],
+          "testName": "evaluates nested quoted comparisons rather than treating them as one string"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-11",
+      "summary": "Bare scalar constants could be unsupported or treated as property names while parenthesized equivalents worked.",
+      "mechanism": "Top-level parenthesized groups are unwrapped and scalarArg is applied to the resulting expression, so bare constants follow the same scalar path as grouped constants.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+          "range": [
+            1714,
+            1727
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-upstream.test.tsx",
+          "range": [
+            48,
+            53
+          ],
+          "testName": "treats bare scalar formulas like grouped scalars"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-12",
+      "summary": "Quoted filter-list expressions could be unquoted twice and become unsupported.",
+      "mechanism": "Filter statement cleanup removes exactly the outer YAML quoting layer and JSON-decodes double-quoted scalars; subsequent tree parsing receives the intended expression once.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFilterTree.ts",
+          "range": [
+            38,
+            49
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts",
+          "range": [
+            129,
+            164
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            224,
+            246
+          ],
+          "testName": "preserves quotes inside Obsidian Base filter statements"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "base-13",
+      "summary": "Searching could hide a referenced file from a formula summary context and make a valid cross-file summary unsupported.",
+      "mechanism": "Query construction keeps the complete hydrated rowsByPath formula context and applies search to display rows before summary calculation; cross-file references remain resolvable even when a row is hidden.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+          "range": [
+            106,
+            116
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+          "range": [
+            300,
+            326
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            120,
+            134
+          ],
+          "testName": "search keeps cross-file formula lookup while summarizing only visible rows",
+          "limitation": "The test checks A’s searched result while a formula reads B; hidden-row summaries are also covered separately at lines 136-146."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            136,
+            146
+          ],
+          "testName": "search excludes hidden rows before evaluating summaries"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "baseview-01",
+      "summary": "View-name blur after split-pane focus or navigation could write to an identically sourced sibling Base.",
+      "mechanism": "Route callbacks close over Base path/lifetime/vault identity, so a blur from the original view cannot mutate a sibling view with the same source.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            6375,
+            6380
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-split-panes.test.tsx",
+          "range": [
+            178,
+            214
+          ],
+          "testName": "does not redirect a Base configuration blur into an identically sourced sibling Base after %s"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "baseview-02",
+      "summary": "A global “- name:” scan during Base authoring could match unrelated metadata and overwrite unrelated YAML.",
+      "mechanism": "Authoring locates the views section and edits only the selected parsed view block, then reparses and verifies the expected mutation instead of scanning all YAML for “- name:”.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts",
+          "range": [
+            9,
+            59
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-authoring.test.ts",
+          "range": [
+            48,
+            57
+          ],
+          "testName": "binds changes to the views section and recognizes bare-dash view entries",
+          "description": "Exercises authoring with unrelated metadata before the views section, so the edit remains scoped to views."
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "baseview-03",
+      "summary": "Adjacent admitted regex repetitions could bypass the work budget and trigger native backtracking stalls.",
+      "mechanism": "Regex parsing limits pattern/input size, repetition and captures; boundedMatchWork checks estimated work before native RegExp match/replace/split calls.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaRegex.ts",
+          "range": [
+            1,
+            112
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaRegex.ts",
+          "range": [
+            189,
+            198
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaRegex.ts",
+          "range": [
+            189,
+            198
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-port.test.ts",
+          "range": [
+            55,
+            66
+          ],
+          "testName": "bounds native regexp backtracking before matching, replacing, or splitting",
+          "limitation": "Test code uses a child process timeout, but this review did not execute it."
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "baseview-04",
+      "summary": "Malformed or duplicate restrictions could be ignored and leave a Base query broader than its source declared.",
+      "mechanism": "Parser rejects duplicate sections, unsupported scalar/nested global-filter content, and malformed restrictions instead of silently dropping them; unsupported parse results fail closed.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts",
+          "range": [
+            129,
+            164
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFilterTree.ts",
+          "range": [
+            52,
+            84
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            366,
+            377
+          ],
+          "testName": "fails closed instead of dropping malformed restrictions or ambiguous definitions"
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            378,
+            386
+          ],
+          "testName": "does not silently discard inline sections or nested scalar filters"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "baseview-05",
+      "summary": "Text formulas converting null-prototype property objects could throw and crash a Base.",
+      "mechanism": "Object-to-text conversion handles supported scalars/arrays and guards prototype access in try/catch; unsupported null-prototype objects return undefined, propagating unsupported rather than throwing.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+          "range": [
+            625,
+            645
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            434,
+            444
+          ],
+          "testName": "reports unsupported object-to-text formulas without crashing the Base"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "baseview-06",
+      "summary": "The mounted Base view omitted its own path/folder context, so this.file formulas behaved differently through the route.",
+      "mechanism": "The mounted view receives baseFile derived from the active Base document, including relativePath; formula context resolves this.file from that context.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            6431,
+            6435
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            7516,
+            7533
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+          "range": [
+            737,
+            751
+          ],
+          "testName": "evaluates this.file against the Base document in the mounted route"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "baseview-07",
+      "summary": "Source-authoring controls failed on valid files without a final newline or could mix LF/CRLF.",
+      "mechanism": "Authoring detects source newline style, preserves final newline, splices view edits using those lines, and reparses the result before returning it.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts",
+          "range": [
+            3,
+            7
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts",
+          "range": [
+            9,
+            74
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-authoring.test.ts",
+          "range": [
+            37,
+            46
+          ],
+          "testName": "authors valid Base files without requiring a final newline or changing their line endings"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "baseview-08",
+      "summary": "Averages could overflow to infinity for finite values whose mean remained representable.",
+      "mechanism": "Average calculation scales values before summation, then verifies the resulting number is finite, avoiding intermediate overflow for representable means.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts",
+          "range": [
+            2427,
+            2479
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-formula-port.test.ts",
+          "range": [
+            47,
+            53
+          ],
+          "testName": "keeps numeric summaries finite and averages large values without intermediate overflow"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "parser-01",
+      "summary": "Duplicate formula declarations could widen filters or let empty/unsupported first declarations disappear.",
+      "mechanism": "Formula parser tracks previously declared names and rejects duplicates or empty formula expressions, preventing a later duplicate from replacing/erasing the first restriction.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts",
+          "range": [
+            183,
+            192
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            402,
+            414
+          ],
+          "testName": "rejects duplicate formula definitions rather than widening a Base filter"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "parser-02",
+      "summary": "Empty inline entries in order/sort/summaries lists could be silently discarded and alter the configured view.",
+      "mechanism": "Inline and block summary/sort/order lists are bounded and reject empty entries (except documented trailing delimiter handling) instead of dropping a configured column/order key.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts",
+          "range": [
+            267,
+            322
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            416,
+            423
+          ],
+          "testName": "rejects empty entries in inline Base lists instead of dropping columns or sorts"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "basecurrent-01",
+      "summary": "A failed or wrong-generation tree refresh could leave stale Base rows available as if current.",
+      "mechanism": "Refresh publication checks generation/document currency and on failure clears stale rows; wrong-generation results cannot publish as current.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            4657,
+            4696
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "range": [
+            2016,
+            2053
+          ],
+          "testName": "a failed vault refresh makes a loaded Base unavailable until a fresh inventory succeeds",
+          "limitation": "The same range includes wrong-generation inventory regression."
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "range": [
+            2038,
+            2053
+          ],
+          "testName": "a wrong-generation inventory cannot leave stale Base results visible"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "basecurrent-02",
+      "summary": "Opening the same Base path in another vault could retain the previous vault’s view and search state.",
+      "mechanism": "The mounted Base component key includes vault id, generation and path, resetting local view/search state when the vault changes even if the file path is identical.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            7516,
+            7533
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+          "range": [
+            719,
+            735
+          ],
+          "testName": "does not carry Base view selection or search into another vault with the same file path"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "basecurrent-03",
+      "summary": "A valid inline comment on the views: header allowed reading but caused Add View and Rename View to do nothing.",
+      "mechanism": "Both views-section lookup sites accept an optional inline comment after views:, enabling rename/add operations while preserving that header text.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts",
+          "range": [
+            20,
+            20
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-authoring.ts",
+          "range": [
+            67,
+            67
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-authoring.test.ts",
+          "range": [
+            29,
+            35
+          ],
+          "testName": "authors views with an inline comment on the section header without erasing it"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "basefollow-01",
+      "summary": "An unindented comment inside a global filter block could stop parsing and silently remove later restrictions.",
+      "mechanism": "Global-filter block parsing consumes comments without terminating the block; parse failure returns unsupported rather than accepting a partial restriction set.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts",
+          "range": [
+            129,
+            164
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            387,
+            405
+          ],
+          "testName": "top-level comments do not truncate global or view filter blocks"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "basefollow-02",
+      "summary": "Unsupported inline sections or nested content under a scalar global filter could be discarded, showing a broader/incomplete view.",
+      "mechanism": "Inline sections and nested content in a scalar filter are rejected as unsupported at parse time rather than being ignored and yielding a broader query.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts",
+          "range": [
+            129,
+            164
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFilterTree.ts",
+          "range": [
+            87,
+            141
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            378,
+            386
+          ],
+          "testName": "does not silently discard inline sections or nested scalar filters"
+        }
+      ],
+      "currentFinding": false
+    },
+    {
+      "id": "basefollow-03",
+      "summary": "Summary overflow from hidden rows could prevent a valid one-note search result from appearing.",
+      "mechanism": "Summaries are computed from filtered/search-visible rows; a hidden row’s invalid/overflowing summary input therefore does not prevent a valid visible row result.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+          "range": [
+            202,
+            220
+          ]
+        },
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts",
+          "range": [
+            300,
+            326
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-port.test.ts",
+          "range": [
+            136,
+            146
+          ],
+          "testName": "search excludes hidden rows before evaluating summaries"
+        }
+      ],
+      "currentFinding": false
+    }
+  ],
+  "unverifiedConcerns": [
+    {
+      "id": "base-09-batch-overshoot",
+      "severity": "unverified concern",
+      "impact": "An actual-byte aggregate-limit check occurs after all reads in the current bounded concurrent batch resolve, so the current implementation may retain/read up to that batch before stopping. Existing tests prove estimate preflight and stopping later batches after measured overflow, not a strict no-overread limit inside an in-flight batch.",
+      "sourceRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "range": [
+            4657,
+            4696
+          ]
+        }
+      ],
+      "testRefs": [
+        {
+          "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route.test.ts",
+          "range": [
+            1959,
+            1997
+          ],
+          "testName": "Base hydration total-byte estimate and actual-byte-limit tests"
+        }
+      ],
+      "whyNotConfirmed": "No explicit product contract in this review establishes that one already-dispatched bounded batch must be cancelled or avoided based on bytes returned by other items in that same batch; no runtime reproduction was performed."
+    }
+  ],
+  "limitations": [
+    "Current evidence is pinned to sourceRevision above; the original historical-claim ledger sourceRevision is older and is not treated as current proof.",
+    "Named tests are read statically and were not run in this task.",
+    "Several historical claims did not name a precise test; adjacent test coverage and gaps are described per claim.",
+    "Some route tests import compiled Workbench dist; source was separately inspected, but no build was run to reconcile source and dist."
+  ]
+}

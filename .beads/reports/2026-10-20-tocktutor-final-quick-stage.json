@@ -1,0 +1,54 @@
+{
+  "reviewer": "/root",
+  "sourceRevision": "dcfbd8b6c98cd55133d58b637917ac244ae5b466",
+  "builtSourceRevision": "81deb1f08eed3da6b317984ff5f6606ee0a56662",
+  "startedAt": "2026-10-20T02:30:56.588Z",
+  "completedAt": "2026-10-20T02:31:31.998Z",
+  "command": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "scripts/stage-dsh.mjs",
+    "--quick"
+  ],
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "stdout": "Using pinned DSH npm release 0.1.2-rc.1 (sha512-RPq48TzxvwpdT9/7W…)\nRefreshing staged desktop bundles\nRefreshed staged DSH runtime: /Users/taowang/projects/tockteam/.stage/dsh-runtime\n",
+  "stderr": "",
+  "rootPidAndGroup": 10340,
+  "initialProcesses": [
+    {
+      "pid": 10340,
+      "ppid": 10333,
+      "pgid": 10340,
+      "startedAt": "Tue Oct 20 10:30:56 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node scripts/stage-dsh.mjs --quick"
+    }
+  ],
+  "processGroupAfterCleanup": [],
+  "changedInputs": [],
+  "changedBuiltOutputs": [],
+  "nodeRuntime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "expectedSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "afterSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "version": "v24.20.0"
+  },
+  "modelEvidence": {
+    "path": ".stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-settings-models/lib/client.js",
+    "exists": true,
+    "realpath": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/.pnpm/@deepseek-ai+dsh-client-ui-settings-models@0.1.2-rc.1_@deepseek-ai+cordis@4.0.2/node_modules/@deepseek-ai/dsh-client-ui-settings-models/lib/client.js",
+    "sha256": "41a2c3f5e1d0e09f5d6bdb15530af8a68d0528753b5704f51a1b4be4dfbe3e63",
+    "containsRevealGenerationGuard": true,
+    "containsGenerationCleanup": true,
+    "initialReversedOperandProbe": false,
+    "containsCurrentOnlyFailureAndBusyCleanup": true,
+    "expectedFromPinnedOriginalSha256": "41a2c3f5e1d0e09f5d6bdb15530af8a68d0528753b5704f51a1b4be4dfbe3e63",
+    "actualStagedBytesExactlyMatchAdaptation": true,
+    "pinnedOriginalSha256Unchanged": "7acf9736edeea519c63791e946a135f5cc854c95c299fd9864e82074fce587e5",
+    "privateComparisonFixtureRemoved": true,
+    "probeCorrection": "The initial probe looked for reversed operands; the emitted guard uses generation !== revealGeneration.current. Full staged-byte equality against a fresh private adaptation now validates the complete code."
+  },
+  "limitations": "Quick runtime staging and static byte-equivalence only. No staged module loaded, no native/font API, app/browser/Electron or installed smoke. Actual credential IPC/native acceptance remains open."
+}

@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Final Verification Gate Plan",
+  "issue": "tockteam-sri5.57",
+  "createdAt": "2026-10-20",
+  "analysisOnly": true,
+  "scope": "Serial verification plan for the current TockTutor and TockTeam tree. No build, typecheck, test, stage, package, installer, or app gate in this report was run by this analysis turn.",
+  "currentCheckpoint": {
+    "rootNoEmit": {
+      "revision": "07bcf1504acf1c785edba70d49ffaf50e140336c",
+      "result": "Parent-reported pass, exit 0",
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+      "scope": "Exact argv, input hashes, exit status, and process-group cleanup are recorded in .beads/reports/2026-10-20-tocktutor-final-root-types.json."
+    },
+    "tocktutorBuild": {
+      "result": "Parent-reported: two fresh serial build:tocktutor runs exited 0; 680 generated outputs matched; 1,158 read-input hashes were unchanged; process groups 6,110 and 7,386 were empty.",
+      "status": "Complete for the parent-pinned inputs. Recheck the final source hash if any writer changes the tree afterward."
+    },
+    "extendedDisplay": "Unavailable in this environment; do not run Electron/browser capture gates here.",
+    "installedSmoke": "Not run."
+  },
+  "freshnessAndCoordination": {
+    "workingTree": "Shared and has had concurrent edits; freeze writers and record the final revision plus relevant file hashes before further gates.",
+    "serialOnly": true,
+    "noConcurrentBuildOrInstall": "Wait for each build, stage, pack, or installed smoke process tree to finish before starting the next. Do not run package tests that invoke pnpm install during an installed smoke.",
+    "historicalCheckpoints": "Earlier build/package checkpoints refer to older source revisions and do not establish the final tree. The root no-emit report pins 07bcf1504acf1c785edba70d49ffaf50e140336c; the parent-owned nested-build report pins its own final input hashes."
+  },
+  "serialOrder": [
+    {
+      "step": 1,
+      "gate": "Freeze and pin inputs",
+      "command": "git rev-parse HEAD && git status --short",
+      "purpose": "Confirm writers are stopped; record the final revision and dirty paths before consuming generated outputs.",
+      "sideEffects": "Read-only. Do not stage or clean shared changes."
+    },
+    {
+      "step": 2,
+      "gate": "Root typecheck",
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+      "purpose": "Root package script is tsc --noEmit; rerun only if the pinned tree changed after the parent pass.",
+      "sideEffects": "No emitted files. This bypasses pnpm lifecycle/link behavior."
+    },
+    {
+      "step": 3,
+      "gate": "TockTutor nested build",
+      "command": "PATH=\"$PWD/.stage/node-runtime/bin:$PATH\" .stage/node-runtime/bin/node node_modules/pnpm/bin/pnpm.mjs run build:tocktutor",
+      "purpose": "Build nested packages serially and rewrite the owned build manifest.",
+      "sideEffects": "Writes generated package dist/lib/typert outputs and plugins/tocktutor/build-manifest.json. The two parent-owned runs have passed for their pinned inputs; do not repeat unless final hashes changed. No network or credential behavior is expected from this command itself."
+    },
+    {
+      "step": 4,
+      "gate": "Focused source and component tests",
+      "command": "Run only the individually named commands in safeFocusedTests below, from their stated working directories.",
+      "purpose": "Exercise already-reviewed regressions without package lifecycle hooks or broad test globs.",
+      "sideEffects": "Some Node tests import generated dist and therefore follow the nested build. The named commands avoid the package test wrappers and the known Typert-generator test."
+    },
+    {
+      "step": 5,
+      "gate": "Root source build",
+      "command": "PATH=\"$PWD/.stage/node-runtime/bin:$PATH\" .stage/node-runtime/bin/node scripts/build.mjs",
+      "purpose": "Build the root application after nested packages are final.",
+      "sideEffects": "Deletes and recreates root dist/, writes generated root outputs including host.d.ts, and copies package/launcher inputs. It is local filesystem work; it is not a test-only command. Inspect dirty-state ownership first."
+    },
+    {
+      "step": 6,
+      "gate": "Stage DSH runtime",
+      "command": "PATH=\"$PWD/.stage/node-runtime/bin:$PATH\" .stage/node-runtime/bin/node scripts/stage-dsh.mjs --quick",
+      "purpose": "Create/update the staged runtime required by later packaging/smokes.",
+      "sideEffects": "Mutates .stage and staged dependency links/copies. The staging path can obtain pinned runtime inputs when absent; verify cache/input availability and network implications before running. It must be serial with builds and package/install operations."
+    },
+    {
+      "step": 7,
+      "gate": "Packaged smoke",
+      "command": "PATH=\"$PWD/.stage/node-runtime/bin:$PATH\" .stage/node-runtime/bin/node scripts/launcher-packaged-smoke.mjs --tockteam-launcher-packaged-smoke",
+      "purpose": "Validate a packaged launcher using its bounded smoke path.",
+      "sideEffects": "This is not a pure pack check: it performs packaging/build work, writes temporary and release/package artifacts, and launches the packaged app. Run only with approved platform/display isolation and full process-tree cleanup."
+    },
+    {
+      "step": 8,
+      "gate": "Electron smoke",
+      "command": "PATH=\"$PWD/.stage/node-runtime/bin:$PATH\" .stage/node-runtime/bin/node scripts/launcher-electron-smoke.mjs",
+      "purpose": "Exercise the actual Electron host after build and stage gates.",
+      "sideEffects": "Launches Electron and mutates isolated app/profile/capture data. Requires the approved extended-display environment and owned process/CDP cleanup. Not available in this environment. On macOS pass --use-mock-keychain before any HOME override; preserve HOME and isolate user-data/app-data roots. Stop if SecurityAgent appears."
+    },
+    {
+      "step": 9,
+      "gate": "Installed smoke",
+      "command": "TOCKTEAM_INSTALLED_SMOKE_TEMP_ROOT=\"$PWD/.cache/tocktutor-installed-smoke.noindex\" PATH=\"$PWD/.stage/node-runtime/bin:$PATH\" .stage/node-runtime/bin/node node_modules/pnpm/bin/pnpm.mjs run test:launcher:installed",
+      "purpose": "Run once for the final commit after focused checks pass, if the platform and installed artifact are available.",
+      "sideEffects": "Launches an installed app and writes isolated temporary profile/report data. Keep the temp root under .noindex; never run concurrently with package-boundary or installer tests. This is not authorized or run in this analysis."
+    }
+  ],
+  "safeFocusedTests": [
+    {
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "command": "node_modules/.bin/vitest run tests/route-dispatch-races.test.tsx tests/canvas-edge-endpoints.test.tsx tests/button-hints.test.tsx --environment jsdom --maxWorkers=2",
+      "filesVerifiedOnDisk": true,
+      "freshResult": null
+    },
+    {
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+      "command": "node --test --test-concurrency=1 tests/settings-context.test.ts tests/proposals.test.ts tests/approval.test.ts",
+      "filesVerifiedOnDisk": true,
+      "freshResult": null
+    },
+    {
+      "cwd": "plugins/tocktutor/packages/tockbot-note-runtime",
+      "command": "node --test --test-concurrency=1 tests/inspection-revision.test.ts",
+      "filesVerifiedOnDisk": true,
+      "freshResult": null
+    },
+    {
+      "cwd": "plugins/tocktutor/packages/tockbot-note-desktop",
+      "command": "node --test --test-concurrency=1 tests/host-actions-replay-source.test.ts",
+      "filesVerifiedOnDisk": true,
+      "freshResult": null
+    },
+    {
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+      "command": "node --test --test-concurrency=1 tests/formats.test.ts",
+      "filesVerifiedOnDisk": true,
+      "freshResult": null
+    }
+  ],
+  "directNestedSuiteApproach": {
+    "rule": "After the successful parent-owned build:tocktutor checkpoint, invoke reviewed Node/Vitest test runners directly from the package cwd; do not call package test/typecheck scripts, because their lifecycle hooks rebuild and/or regenerate Typert outputs.",
+    "directTypechecks": [
+      {
+        "cwd": "plugins/tocktutor/packages/tockbot-note-runtime",
+        "command": "node_modules/.bin/tsc --noEmit"
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockbot-note-desktop",
+        "command": "node_modules/.bin/tsc --noEmit"
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+        "command": "node_modules/.bin/tsc --noEmit"
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+        "command": "node_modules/.bin/tsc --noEmit"
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+        "command": "node_modules/.bin/tsc -p tsconfig.json --noEmit"
+      }
+    ],
+    "componentSuites": [
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+        "command": "node_modules/.bin/vitest run tests/*.test.tsx --environment jsdom"
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+        "command": "node_modules/.bin/vitest run tests/*.test.tsx --environment jsdom"
+      }
+    ],
+    "fullNodeSuiteCaution": "Package test scripts expand to Node test globs, but those suites include package-boundary/packed-loader tests that execute pnpm pack and pnpm install in temporary consumer fixtures. Workbench also has a remote-client Typert-generator test that writes generated dist artifacts. Do not label or run the full Node globs as side-effect-free; for a complete suite, include them only as an explicitly approved serial packaging/test phase with generated-output hashes pinned before and after.",
+    "directNodeSuiteCommands": [
+      {
+        "cwd": "plugins/tocktutor/packages/tockbot-note-runtime",
+        "command": "node --test --test-concurrency=1 tests/*.test.ts",
+        "sideEffects": "This is the package's direct Node test line, without a build hook. The reviewed suite includes child-process/owned-process and native-clock harness tests; inspect their cleanup and run serially if opting into the full suite."
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockbot-note-desktop",
+        "command": "node --test --test-concurrency=1 tests/*.test.ts",
+        "sideEffects": "Must follow build:tocktutor. The glob includes packed-loader, which runs pnpm pack/install and may trigger package prepack builds."
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+        "command": "node --test --test-concurrency=1 tests/*.test.ts",
+        "sideEffects": "Not a read-only command: the glob includes package-boundary packing/install fixtures and remote-client Typert generation. For low-side-effect verification, use individually named test paths and the component-only Vitest suite."
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+        "command": "node --test --test-concurrency=1 tests/*.test.ts",
+        "sideEffects": "Includes packed-loader, which runs pnpm pack/install in a temporary .packed-loader-* directory under the package, starts a loopback WebServer fixture, and cleans up in finally; pack may rebuild generated outputs."
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+        "command": "node --test --test-concurrency=1 tests/*.test.ts",
+        "sideEffects": "Includes loader-composition, which packs plugin/UI artifacts, installs a temporary consumer with pnpm, and removes its temp directory in finally. Pack may run prepack builds."
+      }
+    ],
+    "packedLoaderAndBoundaryPath": [
+      {
+        "cwd": "plugins/tocktutor/packages/tockbot-note-desktop",
+        "command": "node --test --test-concurrency=1 tests/packed-loader.test.ts tests/package-boundary.test.ts",
+        "effects": "packed-loader invokes pnpm pack for this package and dependency packages, then pnpm install in a temporary consumer. pnpm pack can trigger prepack builds and rewrite dist/lib/typert outputs. The test’s consumer fixture is under the OS temp directory and is removed by its test cleanup. Run only after the nested build, serially, with generated-output hash snapshots and no concurrent installs."
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+        "command": "node --test --test-concurrency=1 tests/package-boundary.test.ts",
+        "precondition": "The retained Desktop archive at .cache/tocktutor-tests/tockteam-desktop-<version>.tgz must exist for its archive-content assertion; otherwise that assertion skips.",
+        "effects": "The peer-fixture test packs Desktop and Workbench, then pnpm-installs a temporary consumer with scripts disabled and strict peer checks. It cleans its temporary fixture in finally. Pack lifecycle may rebuild package outputs. Preparing the retained archive through scripts/prepare-tocktutor-desktop-artifact.mjs itself invokes root build/pack and writes the archive, so treat that as a separate packaging gate."
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+        "command": "node --test --test-concurrency=1 tests/packed-loader.test.ts",
+        "effects": "Packs the assistant package and runs pnpm install in a temporary .packed-loader-* directory under the package; its prepack may rebuild generated outputs. The test starts a loopback WebServer fixture and removes the temp directory in finally. Keep serial with all package manager activity."
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+        "command": "node --test --test-concurrency=1 tests/loader-composition.test.ts",
+        "effects": "Uses temporary filesystem fixtures and Cordis Loader composition; source inspection found no pnpm pack/install child command in this file. The fixtures are cleaned by the test."
+      },
+      {
+        "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+        "command": "node --test --test-concurrency=1 tests/loader-composition.test.ts",
+        "effects": "The loader composition path packs current plugin/UI artifacts and installs a temporary consumer. It is a packaging integration test, not a read-only unit test."
+      }
+    ],
+    "workbenchArchivePreparation": {
+      "cwd": ".",
+      "command": ".stage/node-runtime/bin/node scripts/prepare-tocktutor-desktop-artifact.mjs",
+      "purpose": "Produce the retained Desktop archive consumed by the Workbench package-boundary test; without it, that assertion skips.",
+      "sideEffects": "This invokes root Desktop packaging/build work, replaces the retained .cache/tocktutor-tests/tockteam-desktop-<version>.tgz artifact, and may rewrite root dist/package outputs. Run only as a separate, explicitly planned packaging phase after pinning generated-output hashes."
+    },
+    "rootManifestFixtureTest": {
+      "cwd": ".",
+      "command": "node --test --test-concurrency=1 tests/tocktutor-build-manifest.test.ts",
+      "effects": "The installer contract test copies the real install script into a temporary fixture containing a fake local pnpm entry that only records arguments; it does not perform a live nested install. Fixture cleanup is registered with the test."
+    }
+  },
+  "doNotUseAsBroadGates": [
+    {
+      "command": "pnpm run test:tocktutor or pnpm -C plugins/tocktutor test",
+      "reason": "The nested lifecycle includes pretest parity validation and prepare-tocktutor-desktop-artifact, which packs/builds and changes cache/output state; package tests also include build hooks."
+    },
+    {
+      "command": "pnpm run typecheck:tocktutor",
+      "reason": "Nested typecheck lifecycle invokes Typert generation and writes generated package files."
+    },
+    {
+      "command": "pnpm test or node --test tests/*.test.ts",
+      "reason": "Broad root glob includes tests with generator writes, installer/package mutations, native clipboard/app capture, and trusted extension/real-model or external-service behavior. Use only individually reviewed test paths."
+    },
+    {
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "command": "node --test --test-concurrency=1 tests/remote-client.test.ts",
+      "reason": "Contains a Typert generator regression that writes five generated dist artifacts; a prior attempted negative-lookahead selection still ran it."
+    },
+    {
+      "command": "pnpm install, pnpm run install:tocktutor, pnpm run start, or pnpm run start:fresh",
+      "reason": "Installs/relinks dependencies or starts long-lived runtime processes; not appropriate as a final gate here."
+    },
+    {
+      "command": "pnpm run dist:mac, dist:linux, dist:win, dist:web, or dist:tui",
+      "reason": "Builds/stages platform distributions and writes release outputs; platform-specific packaging tools and signing/runtime inputs may be needed. Run only in the relevant release environment with explicit artifact custody."
+    }
+  ],
+  "platformAndTrustGates": {
+    "desktopAndBrowser": "No extended-display capability is available in this environment. Defer actual Electron/browser verification; do not substitute a headless, foreground, or unowned app launch. Canonical screenshots require dark built-in theme, no skin, 1512x949 CSS viewport at DPR 2, verified document color scheme and absent skin marker, plus recorded runtime errors and full process-tree cleanup.",
+    "macos": "For any approved temporary Electron run, use --use-mock-keychain before HOME overrides; do not touch/reset Keychain. Isolate app data and user-data-dir while preserving HOME.",
+    "installed": "Use a .noindex temp root, run only once after focused checks, and serialize against installer/package-boundary tests.",
+    "platform_builds": "Run macOS/Linux/Windows distribution packaging only on the matching supported runner. This report does not authorize a release build, signing, install, or publication.",
+    "networkAndCredentials": "Focused local tests and no-emit checks are expected to use existing checkout/dependencies. Staging may need to fetch pinned DSH/Node inputs if caches are missing. Broad tests and packaging may exercise real-model, trusted-plugin, GitHub, or signing paths; inspect per-test/runner inputs and credentials before opt-in. No secrets should be printed or added to runtime environment for this plan."
+  },
+  "limitations": [
+    "No gates were executed by this analysis turn; safeFocusedTests are command recommendations only and contain no historical pass counts.",
+    "The parent-owned nested builds passed for their pinned inputs, but any subsequent source change invalidates that result for changed consumers.",
+    "The root no-emit pass is pinned to revision 07bcf1504acf1c785edba70d49ffaf50e140336c in final-root-types.json.",
+    "The final working tree was shared and dirty during analysis; no generated or source files were changed by this report author.",
+    "Packaged, Electron, installed, and platform distribution gates remain pending, with actual UI gates blocked here by the absent extended-display tool."
+  ]
+}

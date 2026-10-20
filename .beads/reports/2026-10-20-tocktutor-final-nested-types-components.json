@@ -1,0 +1,187 @@
+{
+  "reviewer": "/root",
+  "sourceRevision": "49350135e4215e7b597749cde1245f76f3e527c3",
+  "nodeVersion": "v24.20.0",
+  "startedAt": "2026-10-20T02:25:54.834Z",
+  "jobs": [
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9366,
+      "initialProcesses": [
+        {
+          "pid": 9366,
+          "ppid": 9357,
+          "pgid": 9366,
+          "startedAt": "Tue Oct 20 10:25:54 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9372,
+      "initialProcesses": [
+        {
+          "pid": 9372,
+          "ppid": 9357,
+          "pgid": 9372,
+          "startedAt": "Tue Oct 20 10:25:55 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-web-clip",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9378,
+      "initialProcesses": [
+        {
+          "pid": 9378,
+          "ppid": 9357,
+          "pgid": 9378,
+          "startedAt": "Tue Oct 20 10:25:56 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-note-vault-tools",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9382,
+      "initialProcesses": [
+        {
+          "pid": 9382,
+          "ppid": 9357,
+          "pgid": 9382,
+          "startedAt": "Tue Oct 20 10:25:57 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 2,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "tests/vitest.setup.ts(22,1): error TS2322: Type 'typeof IntersectionObserver' is not assignable to type '{ new (callback: IntersectionObserverCallback, options?: IntersectionObserverInit | undefined): IntersectionObserver; prototype: IntersectionObserver; }'.\n  Types of property 'prototype' are incompatible.\n    Property 'scrollMargin' is missing in type 'IntersectionObserver' but required in type 'IntersectionObserver'.\ntests/vitest.setup.ts(22,37): error TS2420: Class 'IntersectionObserver' incorrectly implements interface 'IntersectionObserver'.\n  Property 'scrollMargin' is missing in type 'IntersectionObserver' but required in type 'IntersectionObserver'.\ntests/vitest.setup.ts(28,115): error TS2345: Argument of type 'this' is not assignable to parameter of type 'IntersectionObserver'.\n  Property 'scrollMargin' is missing in type 'IntersectionObserver' but required in type 'IntersectionObserver'.\n",
+      "stderr": "",
+      "rootPidAndGroup": 9386,
+      "initialProcesses": [
+        {
+          "pid": 9386,
+          "ppid": 9357,
+          "pgid": 9386,
+          "startedAt": "Tue Oct 20 10:25:57 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    }
+  ],
+  "limitations": "Direct no-emit and JSDOM component runners only. No package lifecycle hook, app, browser, native helper, install or root build.",
+  "changedInputs": [],
+  "changedOutputs": [],
+  "updatedAt": "2026-10-20T02:26:00.492Z"
+}

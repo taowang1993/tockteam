@@ -1,0 +1,492 @@
+{
+  "reviewer": "/root",
+  "sourceRevision": "49350135e4215e7b597749cde1245f76f3e527c3",
+  "nodeVersion": "v24.20.0",
+  "startedAt": "2026-10-20T02:26:29.875Z",
+  "supersedesForNestedCompilerOnly": ".beads/reports/2026-10-20-tocktutor-final-nested-types-components.json",
+  "setupCorrection": "Previous attempt used root TypeScript6.0.3 against a package pinned to5.9.3. Its failed Workbench fixture typing check is retained as a runner mismatch, not a confirmed product bug. Current jobs use package-local compiler entry points.",
+  "jobs": [
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime",
+      "compilerVersion": "6.0.3",
+      "args": [
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9447,
+      "initialProcesses": [
+        {
+          "pid": 9447,
+          "ppid": 9439,
+          "pgid": 9447,
+          "startedAt": "Tue Oct 20 10:26:29 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop",
+      "compilerVersion": "6.0.3",
+      "args": [
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9451,
+      "initialProcesses": [
+        {
+          "pid": 9451,
+          "ppid": 9439,
+          "pgid": 9451,
+          "startedAt": "Tue Oct 20 10:26:30 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-web-clip",
+      "compilerVersion": "6.0.3",
+      "args": [
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-web-clip/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-web-clip/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9461,
+      "initialProcesses": [
+        {
+          "pid": 9461,
+          "ppid": 9439,
+          "pgid": 9461,
+          "startedAt": "Tue Oct 20 10:26:31 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-web-clip/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-note-vault-tools",
+      "compilerVersion": "6.0.3",
+      "args": [
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-note-vault-tools/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-note-vault-tools/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9465,
+      "initialProcesses": [
+        {
+          "pid": 9465,
+          "ppid": 9439,
+          "pgid": 9465,
+          "startedAt": "Tue Oct 20 10:26:32 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-note-vault-tools/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "compilerVersion": "5.9.3",
+      "args": [
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9469,
+      "initialProcesses": [
+        {
+          "pid": 9469,
+          "ppid": 9439,
+          "pgid": 9469,
+          "startedAt": "Tue Oct 20 10:26:32 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+      "compilerVersion": "6.0.3",
+      "args": [
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9477,
+      "initialProcesses": [
+        {
+          "pid": 9477,
+          "ppid": 9439,
+          "pgid": 9477,
+          "startedAt": "Tue Oct 20 10:26:35 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "no-emit",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+      "compilerVersion": "6.0.3",
+      "args": [
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--noEmit"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "",
+      "stderr": "",
+      "rootPidAndGroup": 9489,
+      "initialProcesses": [
+        {
+          "pid": 9489,
+          "ppid": 9439,
+          "pgid": 9489,
+          "startedAt": "Tue Oct 20 10:26:37 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "components-jsdom",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant",
+      "args": [
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/node_modules/vitest/vitest.mjs",
+        "run",
+        "tests/assistant-panel.test.tsx",
+        "--environment",
+        "jsdom",
+        "--maxWorkers=2"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/node_modules/vitest/vitest.mjs",
+        "run",
+        "tests/assistant-panel.test.tsx",
+        "--environment",
+        "jsdom",
+        "--maxWorkers=2"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "\n RUN  v4.1.8 /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant\n\n\n Test Files  1 passed (1)\n      Tests  14 passed (14)\n   Start at  10:26:38\n   Duration  3.23s (transform 1.89s, setup 0ms, import 2.63s, tests 313ms, environment 223ms)\n\n",
+      "stderr": "",
+      "rootPidAndGroup": 9496,
+      "initialProcesses": [
+        {
+          "pid": 9496,
+          "ppid": 9439,
+          "pgid": 9496,
+          "startedAt": "Tue Oct 20 10:26:38 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/node_modules/vitest/vitest.mjs run tests/assistant-panel.test.tsx --environment jsdom --maxWorkers=2"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    },
+    {
+      "kind": "components-jsdom",
+      "cwd": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "args": [
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/node_modules/vitest/vitest.mjs",
+        "run",
+        "tests/attachment-download-dialog.test.tsx",
+        "tests/base-executable-view.test.tsx",
+        "tests/base-formula-manifest.test.tsx",
+        "tests/base-formula-oracle.test.tsx",
+        "tests/base-formula-upstream.test.tsx",
+        "tests/base-new-note-dialog.test.tsx",
+        "tests/block-bookmark.test.tsx",
+        "tests/button-hints.test.tsx",
+        "tests/canvas-board.test.tsx",
+        "tests/canvas-edge-endpoints.test.tsx",
+        "tests/canvas-invalid.test.tsx",
+        "tests/desktop-diagnostics.test.tsx",
+        "tests/editor-adapters.test.tsx",
+        "tests/editor-search.test.tsx",
+        "tests/editor-tools.test.tsx",
+        "tests/editor-writing-preferences.test.tsx",
+        "tests/image-resize.test.tsx",
+        "tests/image-viewer.test.tsx",
+        "tests/inline-images.test.tsx",
+        "tests/live-preview-note-cleanup.test.tsx",
+        "tests/live-preview-slash-menu.test.tsx",
+        "tests/live-preview-source.test.tsx",
+        "tests/merge-review.test.tsx",
+        "tests/merged-editor.test.tsx",
+        "tests/mermaid-browser.test.tsx",
+        "tests/mermaid-renderer.test.tsx",
+        "tests/milkdown-crepe.test.tsx",
+        "tests/native-note-menu.test.tsx",
+        "tests/native-recording.test.tsx",
+        "tests/native-vault-palette.test.tsx",
+        "tests/note-backlinks-ui.test.tsx",
+        "tests/note-graph.test.tsx",
+        "tests/note-outline.test.tsx",
+        "tests/properties-controller.test.tsx",
+        "tests/properties-sidebar.test.tsx",
+        "tests/properties-suggestions.test.tsx",
+        "tests/properties-ui.test.tsx",
+        "tests/property-clear.test.tsx",
+        "tests/property-overlay-ownership.test.tsx",
+        "tests/property-type-ui.test.tsx",
+        "tests/remote-attachments.test.tsx",
+        "tests/route-attachment-download.test.tsx",
+        "tests/route-attachment-files.test.tsx",
+        "tests/route-blank-tabs.test.tsx",
+        "tests/route-creation-palette.test.tsx",
+        "tests/route-dispatch-races.test.tsx",
+        "tests/route-editor-readiness.test.tsx",
+        "tests/route-editor-tools.test.tsx",
+        "tests/route-final-palette.test.tsx",
+        "tests/route-gallery-palette.test.tsx",
+        "tests/route-graph-color-groups.test.tsx",
+        "tests/route-graph-entry.test.tsx",
+        "tests/route-graph-filters.test.tsx",
+        "tests/route-graph-lifecycle.test.tsx",
+        "tests/route-graph-queries.test.tsx",
+        "tests/route-graph-reliability.test.tsx",
+        "tests/route-insert-base.test.tsx",
+        "tests/route-linked-panes.test.tsx",
+        "tests/route-next-palette.test.tsx",
+        "tests/route-note-context-menu.test.tsx",
+        "tests/route-palette-actions.test.tsx",
+        "tests/route-palette-workflows.test.tsx",
+        "tests/route-panel-controls.test.tsx",
+        "tests/route-recovery-dialog.test.tsx",
+        "tests/route-source-navigation.test.tsx",
+        "tests/route-split-panes.test.tsx",
+        "tests/route-support-commands.test.tsx",
+        "tests/route-theme-palette.test.tsx",
+        "tests/route-writing-palette.test.tsx",
+        "tests/shared-alert-dialog.test.tsx",
+        "tests/shared-ui-ref-forwarding.test.tsx",
+        "tests/source-appearance.test.tsx",
+        "tests/vault-properties.test.tsx",
+        "tests/vault-tags.test.tsx",
+        "tests/web-clip-lifecycle.test.tsx",
+        "--environment",
+        "jsdom",
+        "--maxWorkers=2"
+      ],
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/node_modules/vitest/vitest.mjs",
+        "run",
+        "tests/attachment-download-dialog.test.tsx",
+        "tests/base-executable-view.test.tsx",
+        "tests/base-formula-manifest.test.tsx",
+        "tests/base-formula-oracle.test.tsx",
+        "tests/base-formula-upstream.test.tsx",
+        "tests/base-new-note-dialog.test.tsx",
+        "tests/block-bookmark.test.tsx",
+        "tests/button-hints.test.tsx",
+        "tests/canvas-board.test.tsx",
+        "tests/canvas-edge-endpoints.test.tsx",
+        "tests/canvas-invalid.test.tsx",
+        "tests/desktop-diagnostics.test.tsx",
+        "tests/editor-adapters.test.tsx",
+        "tests/editor-search.test.tsx",
+        "tests/editor-tools.test.tsx",
+        "tests/editor-writing-preferences.test.tsx",
+        "tests/image-resize.test.tsx",
+        "tests/image-viewer.test.tsx",
+        "tests/inline-images.test.tsx",
+        "tests/live-preview-note-cleanup.test.tsx",
+        "tests/live-preview-slash-menu.test.tsx",
+        "tests/live-preview-source.test.tsx",
+        "tests/merge-review.test.tsx",
+        "tests/merged-editor.test.tsx",
+        "tests/mermaid-browser.test.tsx",
+        "tests/mermaid-renderer.test.tsx",
+        "tests/milkdown-crepe.test.tsx",
+        "tests/native-note-menu.test.tsx",
+        "tests/native-recording.test.tsx",
+        "tests/native-vault-palette.test.tsx",
+        "tests/note-backlinks-ui.test.tsx",
+        "tests/note-graph.test.tsx",
+        "tests/note-outline.test.tsx",
+        "tests/properties-controller.test.tsx",
+        "tests/properties-sidebar.test.tsx",
+        "tests/properties-suggestions.test.tsx",
+        "tests/properties-ui.test.tsx",
+        "tests/property-clear.test.tsx",
+        "tests/property-overlay-ownership.test.tsx",
+        "tests/property-type-ui.test.tsx",
+        "tests/remote-attachments.test.tsx",
+        "tests/route-attachment-download.test.tsx",
+        "tests/route-attachment-files.test.tsx",
+        "tests/route-blank-tabs.test.tsx",
+        "tests/route-creation-palette.test.tsx",
+        "tests/route-dispatch-races.test.tsx",
+        "tests/route-editor-readiness.test.tsx",
+        "tests/route-editor-tools.test.tsx",
+        "tests/route-final-palette.test.tsx",
+        "tests/route-gallery-palette.test.tsx",
+        "tests/route-graph-color-groups.test.tsx",
+        "tests/route-graph-entry.test.tsx",
+        "tests/route-graph-filters.test.tsx",
+        "tests/route-graph-lifecycle.test.tsx",
+        "tests/route-graph-queries.test.tsx",
+        "tests/route-graph-reliability.test.tsx",
+        "tests/route-insert-base.test.tsx",
+        "tests/route-linked-panes.test.tsx",
+        "tests/route-next-palette.test.tsx",
+        "tests/route-note-context-menu.test.tsx",
+        "tests/route-palette-actions.test.tsx",
+        "tests/route-palette-workflows.test.tsx",
+        "tests/route-panel-controls.test.tsx",
+        "tests/route-recovery-dialog.test.tsx",
+        "tests/route-source-navigation.test.tsx",
+        "tests/route-split-panes.test.tsx",
+        "tests/route-support-commands.test.tsx",
+        "tests/route-theme-palette.test.tsx",
+        "tests/route-writing-palette.test.tsx",
+        "tests/shared-alert-dialog.test.tsx",
+        "tests/shared-ui-ref-forwarding.test.tsx",
+        "tests/source-appearance.test.tsx",
+        "tests/vault-properties.test.tsx",
+        "tests/vault-tags.test.tsx",
+        "tests/web-clip-lifecycle.test.tsx",
+        "--environment",
+        "jsdom",
+        "--maxWorkers=2"
+      ],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "stdout": "\n RUN  v4.1.8 /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench\n\n\n Test Files  75 passed (75)\n      Tests  1251 passed (1251)\n   Start at  10:26:41\n   Duration  61.33s (transform 6.91s, setup 121ms, import 45.55s, tests 57.01s, environment 15.81s)\n\n",
+      "stderr": "10:27:17 AM [vite] (client) Failed to load source map for /Users/taowang/projects/tockteam/node_modules/.pnpm/@deepseek-ai+dsh-client-store@0.1.2-rc.1_@deepseek-ai+cordis@4.0.2_@types+react@18.3.31_react@18.3.1/node_modules/@deepseek-ai/dsh-client-store/lib/index.js.\nError: An error occurred while trying to read the map file at index.js.map\nError: ENOENT: no such file or directory, open '/Users/taowang/projects/tockteam/node_modules/.pnpm/@deepseek-ai+dsh-client-store@0.1.2-rc.1_@deepseek-ai+cordis@4.0.2_@types+react@18.3.31_react@18.3.1/node_modules/@deepseek-ai/dsh-client-store/lib/index.js.map'\n    at open (node:internal/fs/promises:1345:25)\n    at Object.readFile (node:internal/fs/promises:1996:14)\n    at extractSourcemapFromFile (file:///Users/taowang/projects/tockteam/plugins/tocktutor/node_modules/.pnpm/vite@6.4.3_@types+node@22.20.0_yaml@2.9.0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:11154:53)\n    at loadAndTransform (file:///Users/taowang/projects/tockteam/plugins/tocktutor/node_modules/.pnpm/vite@6.4.3_@types+node@22.20.0_yaml@2.9.0/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35807:27)\n",
+      "rootPidAndGroup": 9512,
+      "initialProcesses": [
+        {
+          "pid": 9512,
+          "ppid": 9439,
+          "pgid": 9512,
+          "startedAt": "Tue Oct 20 10:26:41 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/node_modules/vitest/vitest.mjs run tests/attachment-download-dialog.test.tsx tests/base-executable-view.test.tsx tests/base-formula-manifest.test.tsx tests/base-formula-oracle.test.tsx tests/base-formula-upstream.test.tsx tests/base-new-note-dialog.test.tsx tests/block-bookmark.test.tsx tests/button-hints.test.tsx tests/canvas-board.test.tsx tests/canvas-edge-endpoints.test.tsx tests/canvas-invalid.test.tsx tests/desktop-diagnostics.test.tsx tests/editor-adapters.test.tsx tests/editor-search.test.tsx tests/editor-tools.test.tsx tests/editor-writing-preferences.test.tsx tests/image-resize.test.tsx tests/image-viewer.test.tsx tests/inline-images.test.tsx tests/live-preview-note-cleanup.test.tsx tests/live-preview-slash-menu.test.tsx tests/live-preview-source.test.tsx tests/merge-review.test.tsx tests/merged-editor.test.tsx tests/mermaid-browser.test.tsx tests/mermaid-renderer.test.tsx tests/milkdown-crepe.test.tsx tests/native-note-menu.test.tsx tests/native-recording.test.tsx tests/native-vault-palette.test.tsx tests/note-backlinks-ui.test.tsx tests/note-graph.test.tsx tests/note-outline.test.tsx tests/properties-controller.test.tsx tests/properties-sidebar.test.tsx tests/properties-suggestions.test.tsx tests/properties-ui.test.tsx tests/property-clear.test.tsx tests/property-overlay-ownership.test.tsx tests/property-type-ui.test.tsx tests/remote-attachments.test.tsx tests/route-attachment-download.test.tsx tests/route-attachment-files.test.tsx tests/route-blank-tabs.test.tsx tests/route-creation-palette.test.tsx tests/route-dispatch-races.test.tsx tests/route-editor-readiness.test.tsx tests/route-editor-tools.test.tsx tests/route-final-palette.test.tsx tests/route-gallery-palette.test.tsx tests/route-graph-color-groups.test.tsx tests/route-graph-entry.test.tsx tests/route-graph-filters.test.tsx tests/route-graph-lifecycle.test.tsx tests/route-graph-queries.test.tsx tests/route-graph-reliability.test.tsx tests/route-insert-base.test.tsx tests/route-linked-panes.test.tsx tests/route-next-palette.test.tsx tests/route-note-context-menu.test.tsx tests/route-palette-actions.test.tsx tests/route-palette-workflows.test.tsx tests/route-panel-controls.test.tsx tests/route-recovery-dialog.test.tsx tests/route-source-navigation.test.tsx tests/route-split-panes.test.tsx tests/route-support-commands.test.tsx tests/route-theme-palette.test.tsx tests/route-writing-palette.test.tsx tests/shared-alert-dialog.test.tsx tests/shared-ui-ref-forwarding.test.tsx tests/source-appearance.test.tsx tests/vault-properties.test.tsx tests/vault-tags.test.tsx tests/web-clip-lifecycle.test.tsx --environment jsdom --maxWorkers=2"
+        }
+      ],
+      "processGroupAfterCleanup": []
+    }
+  ],
+  "limitations": "Direct pinned no-emit and JSDOM component runners only. No package lifecycle hook, app, browser, native helper, install or root build.",
+  "changedInputs": [],
+  "changedOutputs": [],
+  "updatedAt": "2026-10-20T02:27:43.259Z"
+}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { relative, resolve } from 'node:path'
 import { verifyTockTutorBuildManifest } from '../../scripts/tocktutor-build-manifest.mjs'
 
 // Accept only explicit review attestations whose complete current bytes match.
@@ -147,6 +147,87 @@ if (existsSync(assetReportPath)) {
   }
 }
 
+// Revalidate old claims independently without granting additional file-reading
+// credit or turning historical captures into fresh product proof.
+const historicalPath = '.beads/reports/2026-10-20-tocktutor-historical-claim-revalidation.json'
+const mechanismPaths = [
+  '.beads/reports/2026-10-20-tocktutor-historical-base-mechanisms.json',
+  '.beads/reports/2026-10-20-tocktutor-historical-graph-reference-mechanisms.json',
+  '.beads/reports/2026-10-20-tocktutor-historical-implementation-mechanisms.json',
+]
+if (existsSync(historicalPath) && mechanismPaths.every(existsSync)) {
+  const historical = JSON.parse(readFileSync(historicalPath, 'utf8'))
+  const originalClaims = new Map(historical.claims.map(claim => [claim.id, claim]))
+  assert.equal(originalClaims.size, 67)
+  const currentClaims = new Map()
+  const oldOnly = new Map()
+  const mechanismReports = []
+  const currentEvidence = new Map()
+  for (const path of mechanismPaths) {
+    const report = JSON.parse(readFileSync(path, 'utf8'))
+    const sha256 = hash(readFileSync(path))
+    const records = report.currentClaims ?? report.claims
+    for (const file of report.files ?? records.flatMap(record => record.evidenceFiles)) {
+      const bytes = readFileSync(file.path)
+      assert.equal(hash(bytes), file.sha256, `Historical mechanism source drift: ${file.path}`)
+      assert.equal(bytes.toString('utf8').split('\n').length - (bytes.at(-1) === 10 ? 1 : 0), file.lineCount)
+      for (const [start, end] of [...(file.relevantRanges ?? []), ...(file.fullReviewedRanges ?? [])]) {
+        assert.ok(Number.isSafeInteger(start) && Number.isSafeInteger(end) && start >= 1 && end >= start && end <= file.lineCount, `Historical mechanism range drift: ${file.path}`)
+      }
+      currentEvidence.set(file.path, file.sha256)
+    }
+    for (const record of records) {
+      assert.ok(originalClaims.has(record.id), `Unknown historical claim: ${record.id}`)
+      assert.equal(currentClaims.has(record.id), false, `Duplicate historical mechanism: ${record.id}`)
+      const refs = [...(record.sourceRefs ?? record.sourceEvidence ?? []), ...(record.testRefs ?? record.regressionEvidence ?? [])]
+      for (const ref of refs) {
+        assert.ok(currentEvidence.has(ref.path), `Unpinned historical reference: ${ref.path}`)
+        const lines = readFileSync(ref.path, 'utf8').split('\n')
+        const ranges = ref.ranges ?? [ref.range]
+        for (const [start, end] of ranges) assert.ok(start >= 1 && end >= start && end <= lines.length)
+        if (ref.testName) assert.ok(ranges.map(([start, end]) => lines.slice(start - 1, end).join('\n')).join('\n').includes(ref.testName))
+      }
+      for (const test of record.testCases ?? []) {
+        if (!test.testName && !test.testNameTemplate) continue
+        assert.ok(currentEvidence.has(test.path), `Unpinned historical test case: ${test.path}`)
+        const [start, end] = test.lineRange
+        assert.ok(Number.isSafeInteger(start) && Number.isSafeInteger(end) && start >= 1 && end >= start && end <= files.get(test.path).lineCount)
+        assert.ok(readFileSync(test.path, 'utf8').split('\n').slice(start - 1, end).join('\n').includes(test.testName ?? test.testNameTemplate))
+      }
+      currentClaims.set(record.id, { record, path, sha256 })
+    }
+    for (const record of report.historicalOnly ?? []) oldOnly.set(record.id, { record, path, sha256 })
+    mechanismReports.push({ path, sha256, records: records.length, historicalOnly: report.historicalOnly?.length ?? 0 })
+  }
+  assert.equal(currentClaims.size, 62)
+  assert.equal(oldOnly.size, 5)
+  const componentPath = '.beads/reports/2026-10-20-tocktutor-final-nested-types-components-pinned.json'
+  const components = existsSync(componentPath) ? JSON.parse(readFileSync(componentPath, 'utf8')) : null
+  const nodePath = '.beads/reports/2026-10-20-tocktutor-final-nested-node-suites.json'
+  const nodeChecks = existsSync(nodePath) ? JSON.parse(readFileSync(nodePath, 'utf8')) : null
+  const completeNodeChecks = nodeChecks?.completedAt && nodeChecks.jobs.length === 9
+    && nodeChecks.changedInputs.length === 0 && nodeChecks.changedOutputs.length === 0
+    && nodeChecks.jobs.every(job => job.exit?.code === 0 && !job.timedOut
+      && job.processGroupAfterCleanup.length === 0 && job.observedTreeAfterCleanup.length === 0)
+  ledger.historicalClaims = [...originalClaims.values()].map(claim => {
+    const evidence = currentClaims.get(claim.id) ?? oldOnly.get(claim.id)
+    assert.ok(evidence, `No disposition for historical claim: ${claim.id}`)
+    const { record, path, sha256 } = evidence
+    const tests = new Set([...(record.testRefs ?? record.regressionEvidence ?? record.testCases ?? []).map(test => test.path), ...(record.evidenceFiles ?? []).filter(file => file.role === 'test').map(file => file.path)])
+    const freshChecks = (components?.jobs ?? []).filter(job => job.kind === 'components-jsdom' && job.exit.code === 0 && job.processGroupAfterCleanup.length === 0).flatMap(job => {
+      const matched = job.args.filter(arg => arg.startsWith('tests/')).map(arg => relative(root, resolve(job.cwd, arg))).filter(file => tests.has(file))
+      return matched.length ? [{ report: componentPath, reportSha256: hash(readFileSync(componentPath)), mode: 'JSDOM components; no graphical/native proof', command: job.command, files: matched, exitCode: 0 }] : []
+    })
+    if (completeNodeChecks) for (const job of nodeChecks.jobs) {
+      const matched = job.command.slice(1).filter(arg => /\.test\.(?:ts|js|mjs)$/u.test(arg))
+        .map(arg => relative(root, resolve(root, job.cwd, arg))).filter(file => tests.has(file))
+      if (matched.length) freshChecks.push({ report: nodePath, reportSha256: hash(readFileSync(nodePath)), mode: 'Direct Node package tests; private fixtures and serial packed consumers; no graphical acceptance', command: job.command, cwd: job.cwd, files: matched, exitCode: 0 })
+    }
+    return { ...claim, currentVerificationStatus: oldOnly.has(claim.id) ? 'historical-only; original private evidence unavailable' : 'current source mechanism and tests independently checked with stated qualifications', statusRationale: record.concreteCurrentMechanism ?? record.mechanism ?? record.reason, independentRevalidation: { report: path, reportSha256: sha256, recordId: record.id, disposition: record.disposition ?? record.independentRevalidationStatus ?? record.status, qualifications: [record.missingProof, record.proofQualification, ...(record.limitations ?? [])].filter(Boolean), readingCredit: false, freshGraphicalOrNativeProof: false }, freshChecks }
+  })
+  ledger.historicalRevalidation = { report: historicalPath, sha256: hash(readFileSync(historicalPath)), mechanismReports, currentMechanismsChecked: 62, historicalOnly: 5, currentEvidenceFilesHashChecked: currentEvidence.size, confirmedCurrentFindings: 0, freshGraphicalOrNativeProof: false }
+}
+
 verifyTockTutorBuildManifest()
 const buildReportPath = process.argv[2] ?? '.beads/reports/2026-10-20-tocktutor-final-nested-rebuild.json'
 const buildReport = JSON.parse(readFileSync(buildReportPath, 'utf8'))
@@ -159,6 +240,46 @@ for (const output of buildReport.reproducible.files) {
   const provenance = ledger.generatedProvenance.find(entry => entry.path === output.path)
   assert.ok(provenance, `Missing generated provenance: ${output.path}`)
   provenance.verifiedBuild = current.generatedVerification
+}
+const rootBuildPath = '.beads/reports/2026-10-20-tocktutor-final-root-build.json'
+const rootPackPath = '.beads/reports/2026-10-20-tocktutor-final-desktop-pack.json'
+if (existsSync(rootBuildPath) && existsSync(rootPackPath)) {
+  const built = JSON.parse(readFileSync(rootBuildPath, 'utf8'))
+  const packed = JSON.parse(readFileSync(rootPackPath, 'utf8'))
+  assert.equal(built.exit.code, 0)
+  assert.equal(packed.jobs.length, 1)
+  assert.equal(packed.jobs[0].exit.code, 0)
+  assert.deepEqual(packed.changedInputs, [])
+  assert.deepEqual(packed.changedOutputs, [])
+  assert.deepEqual(packed.jobs[0].processGroupAfterCleanup, [])
+  assert.deepEqual(packed.jobs[0].observedTreeAfterCleanup, [])
+  for (const output of built.outputs) assert.equal(hash(readFileSync(output.path)), output.sha256, `Root reproduction drift: ${output.path}`)
+  const declaration = files.get('host.d.ts')
+  const before = built.outputs.find(output => output.path === declaration.path)
+  const after = packed.outputsAfter.find(output => output.path === declaration.path)
+  assert.equal(before.sha256, after.sha256)
+  declaration.status = 'generated-reproduced-at-checkpoint'
+  declaration.generatedVerification = { ...declaration.generatedVerification, status: declaration.status, reproducibleBuilds: [rootBuildPath, rootPackPath].map(path => ({ path, sha256: hash(readFileSync(path)) })), sha256: before.sha256, rootOutputCount: built.outputs.length, noImplementationReadingCredit: true }
+  declaration.reviewNotes = 'Root declaration traced to reviewed source/generator and byte-identical across the explicit root build and required packaging lifecycle rebuild. Native/app acceptance remains separate.'
+  ledger.generatedProvenance.find(entry => entry.path === declaration.path).verifiedBuild = declaration.generatedVerification
+}
+const rootProvenancePath = '.beads/reports/2026-10-20-tocktutor-root-output-provenance.json'
+if (existsSync(rootProvenancePath)) {
+  const report = JSON.parse(readFileSync(rootProvenancePath, 'utf8'))
+  for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
+  for (const output of report.outputs) {
+    assert.equal(hash(readFileSync(output.path)), output.sha256)
+    for (const generator of output.owningGenerators) assert.equal(hash(readFileSync(generator.path)), generator.sha256)
+  }
+  ledger.rootDistributionProvenance = { report: rootProvenancePath, sha256: hash(readFileSync(rootProvenancePath)), ...report.counts, trackedLedgerOverlap: ['host.d.ts'], additionalIgnoredRootArtifacts: 205, implementationReadingCredit: false, limitations: report.limitations }
+}
+const finalGateNames = ['final-root-types', 'final-nested-rebuild', 'final-root-regressions', 'final-nested-types-components-pinned', 'final-root-build', 'final-quick-stage', 'final-root-composition', 'final-desktop-pack', 'final-nested-node-suites', 'final-web-runtime-smoke']
+ledger.finalVerification = {
+  overallStatus: 'incomplete; required guarded Desktop/native/installed verification remains pending',
+  reports: finalGateNames.map(name => `.beads/reports/2026-10-20-tocktutor-${name}.json`).filter(existsSync).map(path => ({ path, sha256: hash(readFileSync(path)) })),
+  runnerSetupCorrection: { report: '.beads/reports/2026-10-20-tocktutor-final-nested-types-components.json', disposition: 'Wrong compiler selected for Workbench in the first attempt; pinned compiler rerun passed. This setup error is not a confirmed product finding.' },
+  unresolvedGates: ['Guarded extended-display Electron/Desktop behavior and screenshots', 'Installed/packaged application smoke under approved display isolation', 'Actual credential IPC and native picker/pop-out/print/export/microphone flows', 'Human visual acceptance'],
+  permissionPending: { finding: 'DOC-01', path: 'AGENTS.md', applied: false },
 }
 const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard', 'scripts'], { encoding: 'utf8' }).trim().split('\n').filter(path => /(?:tocktutor-(?:web-viewer|import-review|assistant-approval)-proof\.mjs)$/u.test(path))
 for (const path of untracked) {

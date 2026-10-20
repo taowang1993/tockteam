@@ -1,0 +1,275 @@
+{
+  "reportVersion": 1,
+  "title": "Current Mechanisms for Historical TockTutor Graph and Reference Claims",
+  "reviewer": "/root/outside_inventory",
+  "beadsIssue": "tockteam-sri5.65",
+  "sourceRevision": "07bcf1504acf1c785edba70d49ffaf50e140336c",
+  "input": {
+    "path": ".beads/reports/2026-10-20-tocktutor-historical-claim-revalidation.json",
+    "sha256": "fb9b021d77d1179cb807e97bec637745e27874b89f12fb99d50022a11bc9b795",
+    "claimIds": ["graph-01", "graph-02", "graph-03", "graph-04", "graph-05", "graph-06", "graph-07", "graph-08", "graph-09", "graph-10", "graph-11", "reference-01", "reference-02", "reference-03", "reference-04", "reference-05"]
+  },
+  "scopeNote": "This is targeted current-source/current-test-range corroboration of 16 historical claims. It does not reread large files for full-file credit, rerun tests, or alter the historical claim report.",
+  "files": [
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx", "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8", "lineCount": 8213, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts", "sha256": "64b5453aed371b29ecd8020986c8fd326f99d4cb6199e761882dd3dcad870510", "lineCount": 224, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx", "sha256": "03fa0f264f16476aaa07e794e6f945bd73de59fc35ba9109b89b021a41a17482", "lineCount": 149, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx", "sha256": "197b220bf33238fe4d604672ef925f5e36f6ce032d682c3f7558b68c504fe2e0", "lineCount": 125, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx", "sha256": "20ef83d428ca419b8081d728f381dc80985d82a57e9398eb6a32d9feed0805b8", "lineCount": 62, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts", "sha256": "dd2237183855a86092ee77aadbcf16dd5766a1be394dfbf0ed4021239bb03fc1", "lineCount": 6933, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx", "sha256": "84686047ceb50bf203e649ee5ae846408200084f87be1b296a4201fca32caef9", "lineCount": 596, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/bookmarks.ts", "sha256": "b0149a21a65a06053638f2c3d659588901f16e99ac3666a87c6d06c0430cb12c", "lineCount": 250, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/web-viewer-panel.ts", "sha256": "d55c499d32b56a989f3fa763803ea9b8bad4056124fac70721990a0e8be75053", "lineCount": 23, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockbot-web-clip/src/client.tsx", "sha256": "2c2db524d5dec9bc0f48fbd4c2ca6fc8f7f6eabe772297b4345351263c44d431", "lineCount": 637, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx", "sha256": "560f311de4481adafc4efa4bce5afd0f686d29a8f5d730f602aab08b697f965a", "lineCount": 255, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts", "sha256": "df2c5da78680e3055184d204407d594cfc9818b9ec8bd148922e9a504f69a179", "lineCount": 312, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx", "sha256": "d517c73822bf9b64dfb1a4ee36f0f1f313d0f429e92aece66b7ff52e0c1a111a", "lineCount": 395, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-graph.test.tsx", "sha256": "b7d243804c615e7f7862c10bc55715c83c1cae374298d47e71a8a0cc8524092f", "lineCount": 117, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-color-groups.test.tsx", "sha256": "06740ee600a9a61f912d6ffeb0818d05929437c3f0a1196739af13de0caaaf86", "lineCount": 181, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-entry.test.tsx", "sha256": "c8b9ddf357b38a5263d82f439391feab86059dc60762af9ec9101892888d5800", "lineCount": 39, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx", "sha256": "3979dfc06bc7f1fae3a727df10a08bd853717a797a6d5b9778ecf16b379651a2", "lineCount": 123, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx", "sha256": "0a48035c59f055423408a64c1c81f3ad35f8b108b77283f1b2b8409687f602a7", "lineCount": 1004, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/loader-composition.test.ts", "sha256": "c455aca89e317c9e449b01f6e132c8366d83baf03346b0b87eed9bd59aa249d2", "lineCount": 6612, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-view.test.tsx", "sha256": "0126ecab75d4af260d7c282fb23be3d117dcdf5c86e977705e632072db1f8be6", "lineCount": 527, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/bookmarks.test.ts", "sha256": "56b215e4f966905c78cd41752bd84e06a2a468928c8a6faa51f9c31f24767b51", "lineCount": 108, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx", "sha256": "4c4ac52788a8a2afeb5fa0a1887ad908b8c20efce2f97cefefa470ece78e0b43", "lineCount": 2565, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/web-clip-lifecycle.test.tsx", "sha256": "68337b3f2488290a53261d39af8d9069ff4fe93e36b33f5b0b83350e38232e60", "lineCount": 279, "status": "targeted-ranges-read" },
+    { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-palette-actions.test.tsx", "sha256": "b25ba5dd6bb888be8fa2faaff754e895ec8a8b3e3154624d018dcf436bb1f8b2", "lineCount": 374, "status": "targeted-ranges-read" }
+  ],
+  "claims": [
+    {
+      "id": "graph-01",
+      "disposition": "current source mechanism and focused regression cases present; not rerun in this slice",
+      "mechanism": "Successful saves call refreshRelationships(); accepted vault change events do too. That method reloads the open main graph and each linked graph, while graph request ownership rejects stale results.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx", "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8", "ranges": [[3006, 3025], [3027, 3064], [5159, 5163]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx", "sha256": "d517c73822bf9b64dfb1a4ee36f0f1f313d0f429e92aece66b7ff52e0c1a111a", "testName": "refreshes an open %s graph after saving changed links", "ranges": [[308, 324]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx", "sha256": "d517c73822bf9b64dfb1a4ee36f0f1f313d0f429e92aece66b7ff52e0c1a111a", "testName": "refreshes an open %s graph after another note changes on disk", "ranges": [[326, 333]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx", "sha256": "d517c73822bf9b64dfb1a4ee36f0f1f313d0f429e92aece66b7ff52e0c1a111a", "testName": "supersedes a pending graph when saved vault contents change", "ranges": [[335, 351]] }
+      ],
+      "proofQualification": "Historical claim report records the graph suite passing; these tests were inspected but not rerun against this report revision."
+    },
+    {
+      "id": "graph-02",
+      "disposition": "current identity mechanism and focused regression present; not rerun in this slice",
+      "mechanism": "Graph edges use a JSON tuple of source path, target path, line, kind, and fragment as both deduplication identity and React key. This distinguishes multiple links on the same line even when endpoints match.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts", "sha256": "64b5453aed371b29ecd8020986c8fd326f99d4cb6199e761882dd3dcad870510", "ranges": [[7, 9], [43, 51]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx", "sha256": "03fa0f264f16476aaa07e794e6f945bd73de59fc35ba9109b89b021a41a17482", "ranges": [[119, 123]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx", "sha256": "d517c73822bf9b64dfb1a4ee36f0f1f313d0f429e92aece66b7ff52e0c1a111a", "testName": "renders distinct links on the same source line without duplicate identities", "ranges": [[363, 379]] }
+      ],
+      "proofQualification": "The regression feeds two wiki fragments and a Markdown link between the same notes, asserts three rendered edges through filter changes, and checks that React emitted no console error."
+    },
+    {
+      "id": "graph-03",
+      "disposition": "source and focused UI regressions present; not rerun in this slice",
+      "mechanism": "Local Graph disables tag/attachment settings. Both canvas node buttons and the node-list Open/Local actions are disabled unless graphDocumentPath accepts the target; tags and image attachments remain visible/copyable but cannot be opened as notes.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx", "sha256": "03fa0f264f16476aaa07e794e6f945bd73de59fc35ba9109b89b021a41a17482", "ranges": [[27, 29], [89, 95], [126, 143]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts", "sha256": "64b5453aed371b29ecd8020986c8fd326f99d4cb6199e761882dd3dcad870510", "ranges": [[120, 160]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx", "sha256": "d517c73822bf9b64dfb1a4ee36f0f1f313d0f429e92aece66b7ff52e0c1a111a", "testName": "does not offer unsupported tag or attachment changes for Local Graph", "ranges": [[164, 173]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-graph.test.tsx", "sha256": "b7d243804c615e7f7862c10bc55715c83c1cae374298d47e71a8a0cc8524092f", "testName": "keeps tag and attachment nodes visible without offering unavailable note actions", "ranges": [[92, 116]] }
+      ],
+      "proofQualification": "The tests directly exercise disabled controls and prove that clicking unsupported nodes does not call the open callback."
+    },
+    {
+      "id": "graph-04",
+      "disposition": "current rebase mechanism and concurrent-panel regression present; not rerun in this slice",
+      "mechanism": "Undo stores only the deleted group and its prior index. On undo it reads the latest saved groups, inserts only that group into the latest array, and respects the 16-row cap; it does not restore an old captured array.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx", "sha256": "197b220bf33238fe4d604672ef925f5e36f6ce032d682c3f7558b68c504fe2e0", "ranges": [[45, 52], [72, 79], [114, 123]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-color-groups.test.tsx", "sha256": "06740ee600a9a61f912d6ffeb0818d05929437c3f0a1196739af13de0caaaf86", "testName": "restores only the deleted group while preserving changes made in another graph panel", "ranges": [[107, 130]] }
+      ],
+      "proofQualification": "The test changes one group's color in the other graph panel between deletion and undo, then checks the concurrent color survives."
+    },
+    {
+      "id": "graph-05",
+      "disposition": "Workspace Global Graph path proven by current source and test; palette Global Graph path remains unproven",
+      "mechanism": "The shared openNavigation(view) handler sets the panel and calls onLoadGraph for graph; the route adapter maps that callback to controller.loadGraph. The command palette's Open Local Graph instead creates a linked graph through openLinkedNoteView.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx", "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8", "ranges": [[6511, 6526], [6867, 6870], [6943, 6946], [8110, 8115]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-entry.test.tsx", "sha256": "c8b9ddf357b38a5263d82f439391feab86059dc60762af9ec9101892888d5800", "testName": "loads and renders the graph when opened from Workspace", "ranges": [[27, 39]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-palette-actions.test.tsx", "sha256": "b25ba5dd6bb888be8fa2faaff754e895ec8a8b3e3154624d018dcf436bb1f8b2", "testName": "opens the existing note-bound %s view", "caseLabel": "Open Local Graph", "ranges": [[358, 374]] }
+      ],
+      "missingProof": "The palette regression proves a note-bound Local Graph opens. It does not exercise a Global Graph request initiated by a palette command. The reviewed current palette source exposes Open Local Graph, while the Workspace test proves the Global Graph path."
+    },
+    {
+      "id": "graph-06",
+      "disposition": "navigation and blank-tab cases proven; no distinct focus-only regression found",
+      "mechanism": "refreshLocalGraph reloads the Local Graph for an active Markdown/Canvas note and clears graph state when the selected path is empty or unsupported. loadGraphResult captures pane, path, vault, and lifetime, and rejects responses after focus/navigation/lifetime changes. Calls occur on note selection and tab changes.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx", "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8", "ranges": [[1700, 1761], [2578, 2584], [3498, 3507], [4150, 4160]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx", "sha256": "3979dfc06bc7f1fae3a727df10a08bd853717a797a6d5b9778ecf16b379651a2", "testName": "retargets an open Local Graph when Files opens another note", "ranges": [[5, 14]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx", "sha256": "3979dfc06bc7f1fae3a727df10a08bd853717a797a6d5b9778ecf16b379651a2", "testName": "withdraws the previous Local Graph when its editor opens a blank tab", "ranges": [[77, 85]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx", "sha256": "d517c73822bf9b64dfb1a4ee36f0f1f313d0f429e92aece66b7ff52e0c1a111a", "testName": "discards a late Local Graph after navigation while loading the new note graph", "ranges": [[221, 236]] }
+      ],
+      "missingProof": "The current implementation has a focused-pane and pane-lifetime guard, but the cited regression cases cover note navigation and a blank tab rather than an isolated focus-only transition."
+    },
+    {
+      "id": "graph-07",
+      "disposition": "current linked-owner refresh mechanism and regression present; not rerun in this slice",
+      "mechanism": "refreshRelationships reloads each graph linked pane independently after an accepted vault event or successful save. loadLinkedView requests the linked pane's bound path rather than the newly active editor's path.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx", "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8", "ranges": [[2390, 2395], [3006, 3010], [3060, 3062], [5159, 5163]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx", "sha256": "20ef83d428ca419b8081d728f381dc80985d82a57e9398eb6a32d9feed0805b8", "ranges": [[14, 24], [46, 58]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx", "sha256": "3979dfc06bc7f1fae3a727df10a08bd853717a797a6d5b9778ecf16b379651a2", "testName": "refreshes a bound Local Graph when a different note changes its neighborhood", "ranges": [[57, 75]] }
+      ],
+      "proofQualification": "The test pins Hub's linked graph, selects and edits Alpha, and verifies the linked Hub graph gains the new neighbor while the editor remains Alpha."
+    },
+    {
+      "id": "graph-08",
+      "disposition": "saved-source separation mechanism and both main/linked draft regressions present; not rerun in this slice",
+      "mechanism": "Graph requests come from the vault service using the selected saved path; draft edits do not replace the graph result. LinkedNotePane explicitly labels relationships as reflecting the saved note and retains the loaded graph while an unsaved source draft exists.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx", "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8", "ranges": [[1729, 1760], [2390, 2395]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx", "sha256": "20ef83d428ca419b8081d728f381dc80985d82a57e9398eb6a32d9feed0805b8", "ranges": [[40, 47], [58, 59]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx", "sha256": "3979dfc06bc7f1fae3a727df10a08bd853717a797a6d5b9778ecf16b379651a2", "testName": "keeps a saved Local Graph available while an unsaved draft changes during loading", "ranges": [[87, 102]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx", "sha256": "3979dfc06bc7f1fae3a727df10a08bd853717a797a6d5b9778ecf16b379651a2", "testName": "keeps a linked saved graph available while its owner draft changes during loading", "ranges": [[104, 123]] }
+      ]
+    },
+    {
+      "id": "graph-09",
+      "disposition": "current source passes the explicit bound and existing regression covers service behavior; test artifact is compiled Runtime output",
+      "mechanism": "Workbench Local Graph sends limit 180; loadGraphPages requests at most MAX_GRAPH_NODES=180 per page; Runtime forwards args.limit into the graph inspection instead of replacing it with its default. Runtime still applies its configured maxTreeResults ceiling.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx", "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8", "ranges": [[2390, 2395]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts", "sha256": "64b5453aed371b29ecd8020986c8fd326f99d4cb6199e761882dd3dcad870510", "ranges": [[3, 5], [26, 33]] },
+        { "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts", "sha256": "dd2237183855a86092ee77aadbcf16dd5766a1be394dfbf0ed4021239bb03fc1", "ranges": [[5257, 5264]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/loader-composition.test.ts", "sha256": "c455aca89e317c9e449b01f6e132c8366d83baf03346b0b87eed9bd59aa249d2", "testName": "local graph honors the Workbench 180-item limit through Runtime", "ranges": [[2742, 2813]] }
+      ],
+      "missingProof": "The test calls the generated Runtime distribution; the historical report records it passing, but no test/build ran in this slice and current source-to-generated-output parity was not freshly established."
+    },
+    {
+      "id": "graph-10",
+      "disposition": "current deduplication and deferred one-request regression present; not rerun in this slice",
+      "mechanism": "openGraphNode records the existing graphResult before selecting a note. Selection already starts Local Graph when Local mode is active; if that changed graphResult for the selected path, the method awaits it instead of starting a duplicate request.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx", "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8", "ranges": [[1724, 1726], [1764, 1770]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-lifecycle.test.tsx", "sha256": "3979dfc06bc7f1fae3a727df10a08bd853717a797a6d5b9778ecf16b379651a2", "testName": "waits for one Local Graph request when opening a node in Local Graph mode", "ranges": [[16, 55]] }
+      ],
+      "proofQualification": "The test holds the target request open, confirms exactly one request is pending, then releases it and confirms the opening action completes from that request."
+    },
+    {
+      "id": "graph-11",
+      "disposition": "current merged-row cap and focused undo regression present; not rerun in this slice",
+      "mechanism": "Undo restores one deleted group into the latest saved groups and refuses to restore when saved plus unsaved rows reach the configured 16-group cap. The button is disabled in that state and its handler repeats the cap check.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx", "sha256": "197b220bf33238fe4d604672ef925f5e36f6ce032d682c3f7558b68c504fe2e0", "ranges": [[45, 52], [114, 123]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-color-groups.test.tsx", "sha256": "06740ee600a9a61f912d6ffeb0818d05929437c3f0a1196739af13de0caaaf86", "testName": "keeps Undo Delete within the sixteen-row limit including unsaved drafts", "ranges": [[132, 162]] }
+      ]
+    },
+    {
+      "id": "reference-01",
+      "disposition": "hook-order mechanism and same-instance invalid/valid/invalid regression present; not rerun in this slice",
+      "mechanism": "ExecutableBaseView runs its hooks and memoized calculations before the early return for an invalid parsed model. The early-return branch therefore does not change the component's hook count across source updates.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-executable-view.tsx", "sha256": "84686047ceb50bf203e649ee5ae846408200084f87be1b296a4201fca32caef9", "ranges": [[374, 414]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/base-executable-view.test.tsx", "sha256": "0126ecab75d4af260d7c282fb23be3d117dcdf5c86e977705e632072db1f8be6", "testName": "recovers from invalid Base source without changing React hook order", "ranges": [[506, 513]] }
+      ]
+    },
+    {
+      "id": "reference-02",
+      "disposition": "validated storage boundary blocks the reported user-flow corruption; exported helper is not independently defensive for raw malformed input",
+      "mechanism": "loadBookmarks reserves IDs across root entries and group children, skipping a duplicate candidate; saveBookmarks rejects duplicates before writing. The route's bookmark list comes from this validated store. removeBookmark itself loops all occurrences and assumes canonical input, so uniqueness enforcement is at the parse/save boundary rather than in that helper.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/bookmarks.ts", "sha256": "b0149a21a65a06053638f2c3d659588901f16e99ac3666a87c6d06c0430cb12c", "ranges": [[87, 110], [116, 128], [145, 178]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/bookmarks.test.ts", "sha256": "56b215e4f966905c78cd41752bd84e06a2a468928c8a6faa51f9c31f24767b51", "testName": "rejects duplicate bookmark IDs across groups before one removal can erase two entries", "ranges": [[65, 76]] }
+      ],
+      "proofQualification": "The test feeds malformed storage, verifies the duplicate top-level record is excluded, removes the remaining child record only, and checks that saves reject duplicate IDs. It does not assert removeBookmark's behavior on raw, unvalidated duplicate arrays; current route storage does not supply such arrays."
+    },
+    {
+      "id": "reference-03",
+      "disposition": "request-identity mechanism and repeated-URL regressions present; no actual webview/browser run in this slice",
+      "mechanism": "A link bookmark is routed to the isolated Web Viewer. Each external open increments an externalUrlRequestId even when the URL string is unchanged; the Web Viewer effect depends on both URL and request ID, so the same URL can be requested again after another navigation.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx", "sha256": "3d3bc565bcd13d405ad417fc3b551b4874230c14e954ebf72221832c9647ccd8", "ranges": [[6561, 6569], [7937, 7938], [8127, 8130], [8196, 8205]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/web-viewer-panel.ts", "sha256": "d55c499d32b56a989f3fa763803ea9b8bad4056124fac70721990a0e8be75053", "ranges": [[1, 14]] },
+        { "path": "plugins/tocktutor/packages/tockbot-web-clip/src/client.tsx", "sha256": "2c2db524d5dec9bc0f48fbd4c2ca6fc8f7f6eabe772297b4345351263c44d431", "ranges": [[224, 230]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx", "sha256": "4c4ac52788a8a2afeb5fa0a1887ad908b8c20efce2f97cefefa470ece78e0b43", "testName": "sends each Web Viewer bookmark activation as a distinct viewer request", "ranges": [[2005, 2031]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/web-clip-lifecycle.test.tsx", "sha256": "68337b3f2488290a53261d39af8d9069ff4fe93e36b33f5b0b83350e38232e60", "testName": "reopens the same saved URL after navigating elsewhere in the viewer", "ranges": [[169, 188]] }
+      ],
+      "proofQualification": "The Workbench test verifies distinct repeated requests, and the client test verifies navigation through its controlled webview seam. No real webview or browser process was launched."
+    },
+    {
+      "id": "reference-04",
+      "disposition": "current visible-child mechanism and click regression present; not rerun in this slice",
+      "mechanism": "A group heading is rendered as static text and its children are rendered immediately beneath it as bookmark rows. The group heading itself is not presented as a dead button.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx", "sha256": "560f311de4481adafc4efa4bce5afd0f686d29a8f5d730f602aab08b697f965a", "ranges": [[47, 66]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx", "sha256": "4c4ac52788a8a2afeb5fa0a1887ad908b8c20efce2f97cefefa470ece78e0b43", "testName": "keeps a grouped bookmark visible and openable without a dead group button", "ranges": [[2033, 2042]] }
+      ]
+    },
+    {
+      "id": "reference-05",
+      "disposition": "the exposed control was removed; a legacy settings field remains and its inertness is not directly tested",
+      "mechanism": "The Workspaces and Panes settings section now exposes Backlinks in Document and Default Editing Mode only; there is no Page Preview control. The schema still retains pagePreview with default true and compatibility parsing, so this is a UI removal rather than deletion of the persisted legacy key.",
+      "sourceEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx", "sha256": "560f311de4481adafc4efa4bce5afd0f686d29a8f5d730f602aab08b697f965a", "ranges": [[185, 198]] },
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts", "sha256": "df2c5da78680e3055184d204407d594cfc9818b9ec8bd148922e9a504f69a179", "ranges": [[58, 70], [89, 110], [153, 165]] }
+      ],
+      "regressionEvidence": [
+        { "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx", "sha256": "4c4ac52788a8a2afeb5fa0a1887ad908b8c20efce2f97cefefa470ece78e0b43", "testName": "does not offer a Page Preview switch without a preview feature", "ranges": [[2044, 2052]] }
+      ],
+      "missingProof": "The regression proves the control is absent and an unrelated control still works. The legacy pagePreview property remains accepted/defaulted by settings.ts; no focused assertion checks that arbitrary persisted values have no downstream consumer."
+    }
+  ],
+  "priorChecksFromInputReport": [
+    { "checkId": "graph-suite", "recordedResult": "7 files passed; 101/101 tests passed", "notRerun": true },
+    { "checkId": "linked-panes", "recordedResult": "1 file passed; 37/37 tests passed", "notRerun": true },
+    { "checkId": "runtime-graph-limit", "recordedResult": "1/1 passed using compiled Runtime output", "notRerun": true },
+    { "checkId": "base-components", "recordedResult": "3 files passed; 170/170 tests passed", "notRerun": true },
+    { "checkId": "bookmarks-node", "recordedResult": "6/6 passed using generated Workbench dist", "notRerun": true },
+    { "checkId": "panel-controls", "recordedResult": "Assertions passed within the prior base-components run", "notRerun": true },
+    { "checkId": "web-clip-lifecycle", "recordedResult": "Same URL reopen with a fresh request ID passed within the prior base-components run", "notRerun": true }
+  ],
+  "verification": {
+    "method": "Read only targeted current source and regression-test ranges; recomputed current source/test hashes and line counts; compared mechanisms with the stable-ID summaries in the input report.",
+    "testsExecuted": [],
+    "buildsExecuted": [],
+    "appBrowserOrNativeExecution": false,
+    "sourceEdits": false,
+    "historicalReportModified": false
+  },
+  "qualifiedCases": [
+    { "id": "graph-05", "qualification": "Workspace opens and loads Global Graph; the palette regression is for note-bound Local Graph, not a separate Global Graph palette request." },
+    { "id": "graph-06", "qualification": "Current guards include pane focus/lifetime, but cited tests exercise navigation and blank-tab changes, not a focus-only transition." },
+    { "id": "graph-09", "qualification": "The Runtime regression imports generated output; current source pass-through was read, but compiled-output parity was not tested here." },
+    { "id": "reference-02", "qualification": "Persisted bookmark collections are ID-validated, while the exported remove helper assumes validated input and would remove every duplicate if called directly with malformed raw data." },
+    { "id": "reference-05", "qualification": "The unused control is absent, but pagePreview is still a compatible persisted setting field; inertness has no dedicated regression assertion." }
+  ],
+  "confirmedCurrentFindings": [],
+  "gaps": [
+    "No tests were rerun, so prior pass counts are quoted only as recorded in the input claim report and are not fresh verification for source revision 07bcf1504acf1c785edba70d49ffaf50e140336c.",
+    "No generated output, browser, Electron, native UI, vault, or user data was accessed or executed."
+  ]
+}
