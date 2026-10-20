@@ -6,22 +6,6 @@ namespace UserRaycastMenuSVGStrokeArcs {
 using Point=UserRaycastMenuSVGStrokeClip::Point;
 using Endpoint=UserRaycastMenuSVGStrokeEndpoint::Endpoint;
 struct Join { UserRaycastMenuSVGStrokeClip::Contour contour{}; std::array<double,4> radii{}; };
-inline bool withinBounds(const UserRaycastMenuSVGStrokeClip::Edge& item) {
-  if (!item.curved) return true;
-  // The conic denominator is positive. Each signed coordinate stays below
-  // the limit iff its numerator minus limit*denominator stays nonpositive.
-  // With nonpositive endpoint coefficients and a positive middle coefficient,
-  // that quadratic's maximum has the sign of f1^2-f0*f2.
-  for (size_t axis=0;axis<2;++axis) for (double sign:{-1.0,1.0}) {
-    std::array<double,3> f{};
-    for (size_t i=0;i<3;++i) f[i]=std::fma(-UserRaycastMenuSVGGeometry::coordinateLimit,item.points[i][2],sign*item.points[i][axis]);
-    if (f[0]>0 || f[2]>0) return false;
-    if (f[1]<=0) continue;
-    auto determinant=UserRaycastMenuSVGStrokeEndpoint::scaledCross({f[1],f[0]},{f[2],f[1]});
-    if (determinant.value>0) return false;
-  }
-  return true;
-}
 inline bool valid(Endpoint value) {
   return UserRaycastMenuSVGStrokeClip::finite(value.tangent) && std::isfinite(value.bend) && std::abs(value.bend)<=1;
 }
@@ -253,7 +237,7 @@ template<class Reserve> std::optional<Join> joined(Point at, Endpoint incoming, 
       p={std::fma(x,u[0],std::fma(y,n[0],at[0]*p[2])),std::fma(x,u[1],std::fma(y,n[1],at[1]*p[2])),p[2]};
       if (!UserRaycastMenuSVGGeometry::bounded(p[0]) || !UserRaycastMenuSVGGeometry::bounded(p[1])) return {};
     }
-    if (!withinBounds(result.contour.edges[i])) return {};
+    if (!UserRaycastMenuSVGStrokeClip::withinBounds(result.contour.edges[i])) return {};
   }
   return result;
 }

@@ -144,6 +144,22 @@ inline bool valid(const Edge& item) {
   auto line=edge(endpoint(item,0),endpoint(item,2),0);
   return line && line->points==item.points;
 }
+inline bool withinBounds(const Edge& item) {
+  if (!item.curved) return true;
+  // For a valid conic the denominator is positive. A signed coordinate is
+  // bounded iff numerator-limit*denominator stays nonpositive. With negative
+  // endpoint coefficients and a positive middle one, its maximum has the
+  // sign of f1^2-f0*f2. Equality retains an exact boundary tangency.
+  for (size_t axis=0;axis<2;++axis) for (double sign:{-1.0,1.0}) {
+    std::array<double,3> f{};
+    for (size_t i=0;i<3;++i) f[i]=std::fma(-UserRaycastMenuSVGGeometry::coordinateLimit,item.points[i][2],sign*item.points[i][axis]);
+    if (f[0]>0 || f[2]>0) return false;
+    if (f[1]<=0) continue;
+    auto determinant=UserRaycastMenuSVGStrokeEndpoint::scaledCross({f[1],f[0]},{f[2],f[1]});
+    if (determinant.value>0) return false;
+  }
+  return true;
+}
 template<class Reserve> std::optional<Contour> clipped(const Corner& corner, Plane plane, Reserve& reserve) {
   // Reserve the entire fixed output before inspecting/subdividing inputs.
   // Four edges and six cuts give at most ten intervals and ten connectors.
