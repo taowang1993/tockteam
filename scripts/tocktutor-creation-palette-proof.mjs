@@ -227,6 +227,8 @@ export function publishCreationProof(plan, proof, cleanup, destination) {
   assert.ok(proof.checksPassed && cleanup.stopped && cleanup.id === plan.owned.id && cleanup.rootPid === plan.owned.rootPid)
   assert.deepEqual(cleanup.remaining, []); assert.deepEqual(proof.captures.map(capture => capture.file), creationScreenshots); pins(plan)
   const root = join(repo, '.beads/reports'); assert.ok(inside(root, resolve(destination)) && !existsSync(destination))
+  const parent = realpathSync(dirname(destination)), reports = realpathSync(root)
+  assert.ok(parent === reports || inside(reports, parent), 'Proof destination escapes the reports directory')
   const pending = destination + `.pending-${process.pid}`; assert.ok(!existsSync(pending)); mkdirSync(pending, { mode: 0o700 })
   try {
     for (const capture of proof.captures) { const bytes = readFileSync(capture.path); assert.equal(sha(bytes), capture.sha256); assert.deepEqual(pngDimensions(bytes), [3024, 1898]); writeFileSync(join(pending, capture.file), bytes, { mode: 0o600, flag: 'wx' }) }

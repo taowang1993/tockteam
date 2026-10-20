@@ -2,7 +2,7 @@
 // Reuses the frozen creation preparer and shared capture validators, not a user vault.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
@@ -429,6 +429,8 @@ export function publishWritingProof(plan, proof, cleanup, destination) {
   assert.deepEqual(cleanup.remaining, []); assert.deepEqual(proof.captures.map(capture => capture.file), plan.approvedSurfaces?.includes('support') ? supportScreenshots : plan.approvedSurfaces?.includes('editor-tools') ? editorToolsScreenshots : writingScreenshots); pins(plan)
   for (const [file, hash] of Object.entries(proof.finalFiles)) assert.equal(sha(readFileSync(join(plan.fixtureRoot, file))), hash)
   const root = join(repo, '.beads/reports'); assert.ok(inside(root, resolve(destination)) && !existsSync(destination))
+  const parent = realpathSync(dirname(destination)), reports = realpathSync(root)
+  assert.ok(parent === reports || inside(reports, parent), 'Proof destination escapes the reports directory')
   const pending = destination + `.pending-${process.pid}`; assert.ok(!existsSync(pending)); mkdirSync(pending, { mode: 0o700 })
   try {
     for (const capture of proof.captures) { const bytes = readFileSync(capture.path); assert.equal(sha(bytes), capture.sha256); assert.deepEqual(pngDimensions(bytes), [3024, 1898]); writeFileSync(join(pending, capture.file), bytes, { mode: 0o600, flag: 'wx' }) }

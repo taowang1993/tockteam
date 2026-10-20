@@ -1,0 +1,889 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Capture and Proof Tooling Review",
+  "createdAt": "2026-10-20",
+  "reviewer": "/root/historical_context",
+  "sourceRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+  "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+  "scope": {
+    "description": "Full-file review of assigned capture/proof scripts and related tests, followed by narrow TDD fixes for the two confirmed tooling hazards.",
+    "fileCount": 50,
+    "scriptAndHelperCount": 31,
+    "relatedTestCount": 19,
+    "lineCount": 6342,
+    "files": [
+      {
+        "path": "scripts/capture-tocktutor.mjs",
+        "purpose": "capture/proof script or shared helper: capture-tocktutor.mjs",
+        "sha256": "7ec49cd5268afb8f9c228cd7d7e68e45ea85e92f2a07fc658c37e1320e2f3895",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 583,
+        "reviewedRanges": [
+          "1-583"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/check-graph-ready-publication.mjs",
+        "purpose": "capture/proof script or shared helper: check-graph-ready-publication.mjs",
+        "sha256": "2fd6b8a8e8ea2f3475e12b124b38b83d428684e35536ce6a01b60ab9c1b56411",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 104,
+        "reviewedRanges": [
+          "1-104"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/note-vault-event-forwarding.d.mts",
+        "purpose": "capture/proof script or shared helper: note-vault-event-forwarding.d.mts",
+        "sha256": "9644da9131bdb8ed3c3a28df86ecbe5623bba9afcad24f8e91d6b22644bb6a57",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 2,
+        "reviewedRanges": [
+          "1-2"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/note-vault-event-forwarding.mjs",
+        "purpose": "capture/proof script or shared helper: note-vault-event-forwarding.mjs",
+        "sha256": "02259b7a5d49cdad475ff0df8e8b59e8626fdc407456bb6e8b23d7feafe0cda4",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 55,
+        "reviewedRanges": [
+          "1-55"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/path-identity.mjs",
+        "purpose": "capture/proof script or shared helper: path-identity.mjs",
+        "sha256": "23947905e6d1b4cece50b9a0bd3d7cefa2f9b85eb713862fc1a5cf60f710945e",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 73,
+        "reviewedRanges": [
+          "1-73"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-creation-palette-proof.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-creation-palette-proof.mjs",
+        "sha256": "f36e330b19804ae5d9b4e1d0b1b4c8ee572081bfb2c4a89de9a20b9c98888a3c",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 249,
+        "reviewedRanges": [
+          "1-247"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "modified",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "postChangeReviewRanges": [
+          "226-238"
+        ]
+      },
+      {
+        "path": "scripts/tocktutor-graph-capture-handoff.d.mts",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-capture-handoff.d.mts",
+        "sha256": "31b1ea281fbcd322657eecd10a6605043581c4f4d45ff0e424973adfe1f037ca",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 18,
+        "reviewedRanges": [
+          "1-18"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-graph-capture-handoff.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-capture-handoff.mjs",
+        "sha256": "6ec7aadc0df2458722bf4f4805f2ec6239e9c192fd33eb0e7b45bcc5fe7d79d8",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 41,
+        "reviewedRanges": [
+          "1-41"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-graph-filters-proof.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-filters-proof.mjs",
+        "sha256": "aae09079c5e261a5e1bd7f0122d412475f413bad1642a60eedc3dd10a300e96c",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 288,
+        "reviewedRanges": [
+          "1-288"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-graph-prepare-copy.d.mts",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-prepare-copy.d.mts",
+        "sha256": "e5621b73fdc750cc19fd56471e3519da5db0801e802edf65d692571de5dc5f0b",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 26,
+        "reviewedRanges": [
+          "1-26"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-graph-prepare-copy.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-prepare-copy.mjs",
+        "sha256": "a7e5d0e59a5b792f5030cabe0d046502075d3dd422f8cbbcdac8ec462c055cdd",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 81,
+        "reviewedRanges": [
+          "1-81"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-graph-proof.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-proof.mjs",
+        "sha256": "b7b0284d90dbf60660a743921b92e4b1243d2bb5737a3e47e855ef2ecd769dd3",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 256,
+        "reviewedRanges": [
+          "1-256"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-graph-queries-proof.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-queries-proof.mjs",
+        "sha256": "9c1f64d4bc9d0aaefeb407bd224db55bb500fa62000de7975c89aed8bec653cb",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 303,
+        "reviewedRanges": [
+          "1-303"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-graph-review-proof.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-review-proof.mjs",
+        "sha256": "67b83fbd65ca971313e85467b50d19180a1ea08c41178e0c655c8786398a6510",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 254,
+        "reviewedRanges": [
+          "1-252"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "modified",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "postChangeReviewRanges": [
+          "1-15",
+          "48-53",
+          "216-218",
+          "230-235"
+        ]
+      },
+      {
+        "path": "scripts/tocktutor-graph-runtime-copy.d.mts",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-runtime-copy.d.mts",
+        "sha256": "51de526eacec05d8acb8cc2d6750a734531c707da38710b4d4b98b33c1594287",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 12,
+        "reviewedRanges": [
+          "1-12"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-graph-runtime-copy.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-graph-runtime-copy.mjs",
+        "sha256": "b88d3a95ac6ca45c5f9ad7e7e01aa650c2accb1a9e854145a8c292d86d3c6b3a",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 31,
+        "reviewedRanges": [
+          "1-31"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-heading-layout-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-heading-layout-checks.js",
+        "sha256": "743581ac09945954f1463f482bdfa7bca11a90840a29ab7a3c980e6e05d4f4d0",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 56,
+        "reviewedRanges": [
+          "1-56"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-image-layout-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-image-layout-checks.js",
+        "sha256": "9801822a84c2a046aed80858664b402436edf64052634e81983344629089fced",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 30,
+        "reviewedRanges": [
+          "1-30"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-markdown-slash-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-markdown-slash-checks.js",
+        "sha256": "a153788bae56c65a1569bb93063b2e175979f617c286cb0b9e003f0dadc60737",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 104,
+        "reviewedRanges": [
+          "1-104"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-markdown-slash-theme-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-markdown-slash-theme-checks.js",
+        "sha256": "73a05ea38d526159ace4ee36d16a6a02746fd93bc0be2c41f12a9bf6c944173e",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 75,
+        "reviewedRanges": [
+          "1-75"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-note-actions-checks.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-note-actions-checks.mjs",
+        "sha256": "cc138712afa7e28097005ca238c5dc64308e2f0093fa69a90631a222479f499e",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 83,
+        "reviewedRanges": [
+          "1-83"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-pane-divider-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-pane-divider-checks.js",
+        "sha256": "d5ef41ee39ceafc23a89a9fa2ac3162fa51daf94bd71f6dee8757698424c347e",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 133,
+        "reviewedRanges": [
+          "1-133"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-search-layout-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-search-layout-checks.js",
+        "sha256": "1751e915f98814913d538db684613b2d559a493c94b80d6c1e922759f6f71046",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 46,
+        "reviewedRanges": [
+          "1-46"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-sidebar-hover-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-sidebar-hover-checks.js",
+        "sha256": "961914f3ec489507c41d3ec12701c4c9b488ac19596240baff9bb8b5ef5bf567",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 60,
+        "reviewedRanges": [
+          "1-60"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-sidebar-menu-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-sidebar-menu-checks.js",
+        "sha256": "2c1fd2bb7f2e697d93847e35e3728a4add6197e25761957477c3900c91a3401d",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 73,
+        "reviewedRanges": [
+          "1-73"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-slash-menu-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-slash-menu-checks.js",
+        "sha256": "ba41d7f860b03b08d49dc149f60b2039dbe25d6ad8d9a0201a50949213270438",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 148,
+        "reviewedRanges": [
+          "1-148"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-tab-hover-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-tab-hover-checks.js",
+        "sha256": "085b0eabb429ab4c683c975bd2cfbb29641e06cf9f6f617d9f6b47062b0ffc22",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 60,
+        "reviewedRanges": [
+          "1-60"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-tab-seam-checks.js",
+        "purpose": "capture/proof script or shared helper: tocktutor-tab-seam-checks.js",
+        "sha256": "26ebdca8a178ccf75cf85dd97222d2ca7e0cb3c95b2b3fe622999303fce393f9",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 54,
+        "reviewedRanges": [
+          "1-54"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-writing-palette-proof.mjs",
+        "purpose": "capture/proof script or shared helper: tocktutor-writing-palette-proof.mjs",
+        "sha256": "bcb2fb303a1ec7f93630c38023d6ec1470ad24aa493837bbe115ca1098465da6",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 450,
+        "reviewedRanges": [
+          "1-448"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "modified",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "postChangeReviewRanges": [
+          "1-6",
+          "427-440"
+        ]
+      },
+      {
+        "path": "tests/note-vault-event-forwarding.test.ts",
+        "purpose": "related focused test: note-vault-event-forwarding.test.ts",
+        "sha256": "bd5563f2423eff38a026baabda15091d1fdcbfa8706cb0627621d0537ce36233",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 105,
+        "reviewedRanges": [
+          "1-105"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-capture.test.ts",
+        "purpose": "related focused test: tocktutor-capture.test.ts",
+        "sha256": "1aca3e963f330d9b2af2edc6d977c1240f991efa4ce42009a426a9872789e926",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 148,
+        "reviewedRanges": [
+          "1-148"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-content-alignment.test.ts",
+        "purpose": "related focused test: tocktutor-content-alignment.test.ts",
+        "sha256": "073de8d4ad7e6b210456bfd096888e8c4d597254059db2eff0fad4f9c295f87a",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 69,
+        "reviewedRanges": [
+          "1-69"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-creation-palette-proof.test.ts",
+        "purpose": "related focused test: tocktutor-creation-palette-proof.test.ts",
+        "sha256": "1c79b98b54aedb3a47e254c14bb837f3800c517cf93dc77d94f87a3e5f4141aa",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 19,
+        "reviewedRanges": [
+          "1-19"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-editor-tools-proof.test.ts",
+        "purpose": "related focused test: tocktutor-editor-tools-proof.test.ts",
+        "sha256": "359b53ebb75d6af553e925c2bb3009d4e6c565eef44aa81ecf406cd7f5260516",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 33,
+        "reviewedRanges": [
+          "1-33"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-gallery-palette-proof.test.ts",
+        "purpose": "related focused test: tocktutor-gallery-palette-proof.test.ts",
+        "sha256": "415fb9e2cad077b1b549f5bfd5da64670417dd7895ba91f5739f159c592e1a0d",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 60,
+        "reviewedRanges": [
+          "1-60"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-gallery.test.ts",
+        "purpose": "related focused test: tocktutor-gallery.test.ts",
+        "sha256": "95ee5e68fca70cb515d01feb55be4fbed7ce312284861908f11f1049457ea949",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 1123,
+        "reviewedRanges": [
+          "1-1123"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-graph-capture-handoff.test.ts",
+        "purpose": "related focused test: tocktutor-graph-capture-handoff.test.ts",
+        "sha256": "cab8e17b306384214d226056e1c5b27b85e8f58c295bb874a48f652e870c8172",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 119,
+        "reviewedRanges": [
+          "1-119"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-graph-filters-proof.test.ts",
+        "purpose": "related focused test: tocktutor-graph-filters-proof.test.ts",
+        "sha256": "1913c83e0296ca71001eccb16985824c136fb4cd1758e89372ff6d5b401f5c08",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 38,
+        "reviewedRanges": [
+          "1-38"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-graph-gallery.test.ts",
+        "purpose": "related focused test: tocktutor-graph-gallery.test.ts",
+        "sha256": "ca307d32fb9d6c1a38974d6126cb119ddd94ae430b2f7c793d2b145dbfb026d8",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 64,
+        "reviewedRanges": [
+          "1-64"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-graph-prepare-copy.test.ts",
+        "purpose": "related focused test: tocktutor-graph-prepare-copy.test.ts",
+        "sha256": "bd7b14a797358740ee0f9508cea60fb9aa40491fd1fc16c553af8e25855be0e3",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 56,
+        "reviewedRanges": [
+          "1-56"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-graph-queries-proof.test.ts",
+        "purpose": "related focused test: tocktutor-graph-queries-proof.test.ts",
+        "sha256": "b0f8034c92e6d6c67bc503f9bcf3bebad00150bf6979f8f37fa09b795666e0a4",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 219,
+        "reviewedRanges": [
+          "1-219"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-graph-runtime-copy.test.ts",
+        "purpose": "related focused test: tocktutor-graph-runtime-copy.test.ts",
+        "sha256": "817b83b5b2a73876bd92325c21ccc2d2c84ec8f67a3d4d7350b5dfd8718f1f5c",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 74,
+        "reviewedRanges": [
+          "1-74"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-graph-validation-contrast.test.ts",
+        "purpose": "related focused test: tocktutor-graph-validation-contrast.test.ts",
+        "sha256": "ee6bc1cfca1a537ed83c0baad54bc5ee2764c2f044a4e9835410ed502fdeb37b",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 66,
+        "reviewedRanges": [
+          "1-66"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-route.test.ts",
+        "purpose": "related focused test: tocktutor-route.test.ts",
+        "sha256": "58f9efb4f644f6d9d0913e83a3aa2826109bc61621651e87642412d1bc14f9ae",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 133,
+        "reviewedRanges": [
+          "1-133"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-support-proof.test.ts",
+        "purpose": "related focused test: tocktutor-support-proof.test.ts",
+        "sha256": "bc968052273629ddda529ff6b52985de91d9ed48d7a6b960b8be41553e5f4f01",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 28,
+        "reviewedRanges": [
+          "1-28"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "tests/tocktutor-writing-palette-proof.test.ts",
+        "purpose": "related focused test: tocktutor-writing-palette-proof.test.ts",
+        "sha256": "f979db17299a37f3fa79c68c351f5dc97ac850150844b73484b59453ebd38e01",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 29,
+        "reviewedRanges": [
+          "1-29"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "unchanged-at-git-head",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+      },
+      {
+        "path": "scripts/tocktutor-graph-review-processes.mjs",
+        "purpose": "Dedicated Graph Review process census, identity selection, and injected signalling helper.",
+        "sha256": "38622b6689fe3d98af1032493b5b2847504915298151edb9c4445f322eafe448",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 40,
+        "reviewedRanges": [
+          "1-40"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "untracked",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "postChangeReviewRanges": [
+          "1-40"
+        ]
+      },
+      {
+        "path": "tests/tocktutor-graph-review-processes.test.ts",
+        "purpose": "Focused process identity, census parsing, and fake-signal regression tests.",
+        "sha256": "df31978edf9fb5a5128cb221357db12e33c1ee13cc1ed3568af19d4210ebccb9",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 49,
+        "reviewedRanges": [
+          "1-50"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "untracked",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "postChangeReviewRanges": [
+          "1-50"
+        ]
+      },
+      {
+        "path": "tests/tocktutor-proof-publication.test.ts",
+        "purpose": "Isolated publisher integration regressions for symlinked report parents.",
+        "sha256": "87587280fcb641fb2178f23cc9c4304404c77e63d1179dbabd39fd9f6bccd1d1",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 96,
+        "reviewedRanges": [
+          "1-81"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "untracked",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "postChangeReviewRanges": [
+          "1-95"
+        ]
+      },
+      {
+        "path": "scripts/tocktutor-graph-review-processes.d.mts",
+        "purpose": "Type contract for the dedicated Graph Review process helper.",
+        "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "lineCount": 26,
+        "reviewedRanges": [
+          "1-26"
+        ],
+        "status": "fully-reviewed",
+        "sha256": "d4d4e869e83e0aa5cbc77f35eeb82845636507646c9c4ba51e249d8dfe0f9d88",
+        "workingTreeState": "untracked",
+        "readStartRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+        "postChangeReviewRanges": [
+          "1-26"
+        ]
+      }
+    ],
+    "modifiedPaths": [
+      "scripts/tocktutor-creation-palette-proof.mjs",
+      "scripts/tocktutor-writing-palette-proof.mjs",
+      "scripts/tocktutor-graph-review-proof.mjs",
+      "tests/tocktutor-proof-publication.test.ts",
+      "scripts/tocktutor-graph-review-processes.mjs",
+      "scripts/tocktutor-graph-review-processes.d.mts",
+      "tests/tocktutor-graph-review-processes.test.ts",
+      "tests/tocktutor-proof-publication.test.ts"
+    ],
+    "generatedOutputChanged": false,
+    "excluded": [
+      "No generated outputs were read as implementation evidence.",
+      "No app/browser/native launch, proof capture, staging, installation, or build was performed."
+    ]
+  },
+  "referencesApplied": [
+    "AGENTS.md",
+    ".agents/references/architecture.md",
+    ".agents/references/self-evolving.md",
+    ".agents/references/tocktutor.md",
+    "/Users/taowang/.agents/skills/review/SKILL.md",
+    "/Users/taowang/.agents/skills/beads/SKILL.md"
+  ],
+  "findings": [
+    {
+      "id": "CAP-01",
+      "severity": "P2",
+      "title": "Graph Review cleanup may signal an unrelated process after PID reuse",
+      "status": "Confirmed conditional hazard by deterministic fake-snapshot/fake-signal reproduction; no live PID reuse or real signal was induced.",
+      "impact": "The script records process rows in a Map keyed only by pid, then treats any later row with that numeric pid as owned and sends SIGTERM. If the observed child exits and the PID is reused before cleanup, a different process can be selected for termination.",
+      "affected": [
+        {
+          "path": "scripts/tocktutor-graph-review-proof.mjs",
+          "lines": "48-53,216-218,230-235"
+        },
+        {
+          "path": "scripts/tocktutor-graph-review-processes.mjs",
+          "lines": "7-39"
+        },
+        {
+          "path": "scripts/tocktutor-graph-review-processes.d.mts",
+          "lines": "1-26"
+        },
+        {
+          "path": "tests/tocktutor-graph-review-processes.test.ts",
+          "lines": "18-50"
+        }
+      ],
+      "reproduction": {
+        "command": "node /tmp/tocktutor-capture-repros.mjs",
+        "scriptSha256": "e85c9a7cd25e2c3b71cb0e75b66613892a834962bc1abeb00b5b4d1ef871d01b",
+        "outcome": "A fake snapshot first recorded pid 4123 as owned-browser-session then replaced it with unrelated-process at the same pid; the exact pid-only selection chose it for a fake SIGTERM callback. No real signal was sent. pid:pgid:lstart matching, following the independent Web Viewer helper identity pattern, excluded it.",
+        "identityReference": "scripts/tocktutor-web-viewer-proof.mjs:165-175, 548-561 reads lstart and matches pid:pgid:lstart before selecting cleanup rows."
+      },
+      "fixStatus": "Fixed with a dedicated parser/selector that captures PID, PGID, and ps lstart, keys observations by that composite identity, and injects signal dispatch. The proof now hashes the helper. Tests prove reused identities are not selected and the exact observed identity still receives SIGTERM through a fake callback. A process snapshot and subsequent kill are not atomic; the remaining TOCTOU limit is explicit.",
+      "number": 1,
+      "verification": {
+        "redCommand": "node --test tests/tocktutor-graph-review-processes.test.ts",
+        "redExitCode": 1,
+        "redExpectedFailure": "PID-only selector emitted the fake SIGTERM for pid 4123 after PGID/start time changed.",
+        "greenCommand": "node --test tests/tocktutor-graph-review-processes.test.ts",
+        "greenExitCode": 0,
+        "greenTests": "3/3"
+      }
+    },
+    {
+      "id": "CAP-02",
+      "severity": "P2",
+      "title": "Creation and Writing proof publication can escape the reports directory through a symlink parent",
+      "status": "Confirmed in isolated fixture; post-fix regression verifies rejection and no outside write.",
+      "impact": "Both publishers validate only the lexical resolved destination. If a directory beneath .beads/reports is a symlink to an external directory, the pending directory creation and final rename follow it; proof.json and screenshot files are published outside the intended reports root.",
+      "affected": [
+        {
+          "path": "scripts/tocktutor-creation-palette-proof.mjs",
+          "lines": "226-238"
+        },
+        {
+          "path": "scripts/tocktutor-writing-palette-proof.mjs",
+          "lines": "427-440"
+        },
+        {
+          "path": "tests/tocktutor-proof-publication.test.ts",
+          "lines": "27-95"
+        }
+      ],
+      "reproduction": {
+        "command": "node /tmp/tocktutor-capture-repros.mjs",
+        "scriptSha256": "e85c9a7cd25e2c3b71cb0e75b66613892a834962bc1abeb00b5b4d1ef871d01b",
+        "outcome": "Both publishers accepted reports/linked-outside -> outside and wrote proof.json in the outside directory. The harness copied current helpers into a disposable repo analog and removed its temp fixture in finally.",
+        "baseline": "scripts/tocktutor-graph-queries-proof.mjs:286-288 includes realpathSync(dirname(destination)) containment and rejects a symlinked parent escaping the canonical reports root."
+      },
+      "fixStatus": "Fixed by canonicalizing the destination parent and reports root and requiring the parent to remain inside the canonical reports root before creating the pending directory. Creation and Writing tests reject symlinked parents without outside writes, and each still publishes its proof and screenshots under the real reports directory. The symlink fixture uses a Windows junction on win32. Parent-path replacement between realpath validation and file creation remains a TOCTOU limit if an actor can mutate the reports tree concurrently.",
+      "number": 2,
+      "verification": {
+        "redCommand": "node --test tests/tocktutor-proof-publication.test.ts",
+        "redExitCode": 1,
+        "redExpectedFailure": "Both symlinked-parent publisher scenarios reported Missing expected exception.",
+        "greenCommand": "node --test tests/tocktutor-proof-publication.test.ts",
+        "greenExitCode": 0,
+        "greenTests": "4/4 including both accepted in-reports publication cases"
+      }
+    }
+  ],
+  "reviewNotes": [
+    "The original 46 assigned scripts/helpers and tests were fully read at git revision 0d1dfa9619caf075b7912915a3860c24318942e3. After TDD edits, changed sections and new files are reread and listed in postChangeReviewRanges; all current file hashes and line counts are recorded.",
+    "The pre-fix reproduction script and source revision pins are preserved in .beads/reports/2026-10-20-tocktutor-capture-tooling-repro-baseline.json for repeatability after source changes.",
+    "The initial temp-copy harness failed before publication because macOS /var and /private/var aliases made fixture/module paths lexically inconsistent; it wrote no output. Canonicalizing the temp root corrected the harness.",
+    "The PID-reuse scenario used controlled process rows and an injected fake signal callback. No real signal, browser, app, or native process was performed.",
+    "The existing historical gallery/proof assertions were read, not executed; screenshots/receipts were not freshly revalidated.",
+    "Only the three proof scripts, one process helper and declaration, two new focused test files, and the two requested report artifacts were written by this task. No generated files were modified.",
+    "Parent independently completed final source review and reran the four focused Node tests (14/14) plus strict targeted noEmit (exit 0)."
+  ],
+  "verification": {
+    "preFixReproduction": {
+      "command": "node /tmp/tocktutor-capture-repros.mjs",
+      "exitCode": 0,
+      "scriptSha256": "e85c9a7cd25e2c3b71cb0e75b66613892a834962bc1abeb00b5b4d1ef871d01b",
+      "baseline": "See .beads/reports/2026-10-20-tocktutor-capture-tooling-repro-baseline.json."
+    },
+    "redCommands": [
+      {
+        "command": "node --test tests/tocktutor-proof-publication.test.ts",
+        "exitCode": 1,
+        "selected": 2,
+        "outcome": "Both expected failures were Missing expected exception."
+      },
+      {
+        "command": "node --test tests/tocktutor-graph-review-processes.test.ts",
+        "exitCode": 1,
+        "selected": 3,
+        "outcome": "The reused-PID case emitted a fake SIGTERM for PID 4123."
+      }
+    ],
+    "greenCommand": "node --test tests/tocktutor-proof-publication.test.ts tests/tocktutor-graph-review-processes.test.ts tests/tocktutor-creation-palette-proof.test.ts tests/tocktutor-writing-palette-proof.test.ts",
+    "greenExitCode": 0,
+    "greenTests": "14/14",
+    "targetedNoEmit": {
+      "command": "node_modules/typescript/bin/tsc --noEmit --ignoreConfig --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2024 --module NodeNext --moduleResolution NodeNext --lib ES2024,DOM --types node --allowImportingTsExtensions --skipLibCheck tests/tocktutor-graph-review-processes.test.ts tests/tocktutor-proof-publication.test.ts",
+      "exitCode": 0
+    },
+    "earlierCompilerAttempts": [
+      {
+        "command": "pnpm exec tsc --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2024 --module NodeNext --moduleResolution NodeNext --lib ES2024,DOM --types node --allowImportingTsExtensions --skipLibCheck tests/tocktutor-graph-review-processes.test.ts tests/tocktutor-proof-publication.test.ts",
+        "outcome": "Entered pnpm workspace lockfile verification and spawned an unrelated upstream/dsh-TUI TypeScript command. The pnpm parent was terminated; subsequent process snapshots verified both processes were gone."
+      },
+      {
+        "command": "node_modules/.bin/tsc --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2024 --module NodeNext --moduleResolution NodeNext --lib ES2024,DOM --types node --allowImportingTsExtensions --skipLibCheck tests/tocktutor-graph-review-processes.test.ts tests/tocktutor-proof-publication.test.ts",
+        "exitCode": 1,
+        "outcome": "TypeScript 6 required --ignoreConfig when explicit file paths were supplied."
+      },
+      {
+        "command": "node_modules/.bin/tsc --noEmit --ignoreConfig --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2024 --module NodeNext --moduleResolution NodeNext --lib ES2024,DOM --types node --allowImportingTsExtensions --skipLibCheck tests/tocktutor-graph-review-processes.test.ts tests/tocktutor-proof-publication.test.ts",
+        "exitCode": 2,
+        "outcome": "Found and fixed an unchecked captures[0] access in the success regression."
+      }
+    ],
+    "syntaxCommands": [
+      {
+        "command": "node --check scripts/tocktutor-graph-review-proof.mjs",
+        "exitCode": 0
+      },
+      {
+        "command": "node --check scripts/tocktutor-graph-review-processes.mjs",
+        "exitCode": 0
+      }
+    ],
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    "focusedTestsRun": true,
+    "applicationOrBrowserLaunched": false,
+    "realProcessSignalsSent": false,
+    "generatedBuildRun": false,
+    "parentIndependentlyReproducedPrefixedBehavior": true,
+    "finalParentReviewPending": false,
+    "parentIndependentFinalChecks": {
+      "nodeTests": {
+        "command": "node --test tests/tocktutor-proof-publication.test.ts tests/tocktutor-graph-review-processes.test.ts tests/tocktutor-creation-palette-proof.test.ts tests/tocktutor-writing-palette-proof.test.ts",
+        "exitCode": 0,
+        "passed": 14,
+        "total": 14
+      },
+      "targetedNoEmit": {
+        "command": "node_modules/typescript/bin/tsc --noEmit --ignoreConfig --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2024 --module NodeNext --moduleResolution NodeNext --lib ES2024,DOM --types node --allowImportingTsExtensions --skipLibCheck tests/tocktutor-graph-review-processes.test.ts tests/tocktutor-proof-publication.test.ts",
+        "exitCode": 0
+      },
+      "sourceReview": "Parent completed a final read of all modified source, helper, declaration, tests, and report findings."
+    }
+  },
+  "confirmedFindingCount": 2,
+  "conditionalFindingCount": 0,
+  "openGaps": [
+    "The PID/PGID/lstart snapshot comparison reduces stale-PID selection but cannot make the subsequent process.kill syscall atomic; parent accepts this TOCTOU limit for this tool.",
+    "The symlink regressions cover a stable symlink/junction parent. They do not make realpath validation and directory creation atomic against concurrent replacement of the reports parent.",
+    "No live process reuse or real signaling was induced; no app/browser/native proof or full packaging/build suite ran."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Capture Tooling Pre-Fix Reproduction Baseline",
+  "createdAt": "2026-10-20",
+  "sourceRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+  "purpose": "Durable, pinned reproduction record for the symlinked report-publication behavior and PID-only cleanup selection observed before TDD fixes. No application was launched and no real process was signaled.",
+  "sourcePins": [
+    {
+      "file": "scripts/capture-tocktutor.mjs",
+      "role": "supporting PNG validation/import",
+      "sourceRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+      "sha256": "7ec49cd5268afb8f9c228cd7d7e68e45ea85e92f2a07fc658c37e1320e2f3895",
+      "lineCount": 583
+    },
+    {
+      "file": "scripts/tocktutor-graph-proof.mjs",
+      "role": "supporting current-main and helper SHA pin checks",
+      "sourceRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+      "sha256": "b7b0284d90dbf60660a743921b92e4b1243d2bb5737a3e47e855ef2ecd769dd3",
+      "lineCount": 256
+    },
+    {
+      "file": "scripts/tocktutor-creation-palette-proof.mjs",
+      "role": "publisher pre-fix source",
+      "sourceRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+      "sha256": "33442e23ac7c6bbcd517981ecef8f7a89595eea774e790dd68d599c643cf4f20",
+      "lineCount": 247
+    },
+    {
+      "file": "scripts/tocktutor-writing-palette-proof.mjs",
+      "role": "publisher pre-fix source",
+      "sourceRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+      "sha256": "08e9ad8d0e516b9be272482a963df6529ec247ad820e8ba7fd7d0f7091456c78",
+      "lineCount": 448
+    },
+    {
+      "file": "scripts/tocktutor-graph-review-proof.mjs",
+      "role": "process cleanup pre-fix source",
+      "sourceRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+      "sha256": "be0f75437528c4ef747e46832145089bbac7c4aca1763f3074115ecf5fde6950",
+      "lineCount": 252
+    },
+    {
+      "file": "scripts/tocktutor-graph-queries-proof.mjs",
+      "role": "canonical realpath-parent reference",
+      "sourceRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+      "sha256": "9c1f64d4bc9d0aaefeb407bd224db55bb500fa62000de7975c89aed8bec653cb",
+      "lineCount": 303
+    },
+    {
+      "file": "scripts/tocktutor-web-viewer-proof.mjs",
+      "role": "PID/PGID/start-time comparison reference",
+      "sourceRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+      "sha256": "08c64e25f7db2c9892c93a76722ede83fc9f9d4849bad525fab402447c7b0daa",
+      "lineCount": 652
+    }
+  ],
+  "reproductionScript": {
+    "sha256": "e85c9a7cd25e2c3b71cb0e75b66613892a834962bc1abeb00b5b4d1ef871d01b",
+    "source": "import assert from 'node:assert/strict'\nimport { createHash } from 'node:crypto'\nimport { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'\nimport { tmpdir } from 'node:os'\nimport { join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\nconst repoRoot = process.cwd()\nconst temp = realpathSync(mkdtempSync(join(tmpdir(), 'tocktutor-publication-probe-')))\ntry {\n  const fixtureRepo = join(temp, 'repo'), scripts = join(fixtureRepo, 'scripts')\n  mkdirSync(scripts, { recursive: true })\n  for (const name of ['capture-tocktutor.mjs', 'tocktutor-graph-proof.mjs', 'tocktutor-creation-palette-proof.mjs', 'tocktutor-writing-palette-proof.mjs']) copyFileSync(join(repoRoot, 'scripts', name), join(scripts, name))\n  const outside = join(temp, 'outside'), reports = join(fixtureRepo, '.beads', 'reports')\n  mkdirSync(outside, { recursive: true }); mkdirSync(reports, { recursive: true }); symlinkSync(outside, join(reports, 'linked-outside'), 'dir')\n  const run = join(temp, 'run'), artifact = join(run, 'artifact'), dist = join(artifact, 'desktop', 'dist')\n  mkdirSync(dist, { recursive: true }); mkdirSync(run, { recursive: true }); writeFileSync(join(dist, 'main.js'), 'fixture main')\n  const png = Buffer.alloc(33); Buffer.from('89504e470d0a1a0a', 'hex').copy(png); png.writeUInt32BE(13, 8); png.write('IHDR', 12, 4, 'ascii'); png.writeUInt32BE(3024, 16); png.writeUInt32BE(1898, 20)\n  const sha = bytes => createHash('sha256').update(bytes).digest('hex')\n  const makePlan = () => ({ privateRoot: run, fixtureRoot: run, files: {}, clients: [], sourcePins: {}, runtimePins: {}, artifact,\n    immutableGraphHelperSha256: sha(readFileSync(join(scripts, 'tocktutor-graph-proof.mjs'))),\n    currentMainSha256: sha(readFileSync(join(dist, 'main.js'))), owned: { id: 'owned-fixture', rootPid: 4242 } })\n  const cleanup = { stopped: true, id: 'owned-fixture', rootPid: 4242, remaining: [] }\n  const { creationScreenshots, publishCreationProof } = await import(pathToFileURL(join(scripts, 'tocktutor-creation-palette-proof.mjs')))\n  const { writingScreenshots, publishWritingProof } = await import(pathToFileURL(join(scripts, 'tocktutor-writing-palette-proof.mjs')))\n  for (const [kind, names, publish] of [['creation', creationScreenshots, publishCreationProof], ['writing', writingScreenshots, publishWritingProof]]) {\n    const captures = names.map((file, index) => { const path = join(run, `${kind}-${index}.png`); writeFileSync(path, png); return { file, path, sha256: sha(png) } })\n    const destination = join(reports, 'linked-outside', `${kind}-published`)\n    publish(makePlan(), { checksPassed: true, captures, finalFiles: {}, fixtureRoot: run }, cleanup, destination)\n    assert.ok(existsSync(join(outside, `${kind}-published`, 'proof.json')))\n    process.stdout.write(`${kind}: accepted symlinked reports parent and wrote outside reports root\\n`)\n  }\n} finally { rmSync(temp, { recursive: true, force: true }) }\nconst observed = new Map([[4123, { pid: 4123, ppid: 1, pgid: 4000, command: 'owned-browser-session', startedAt: 'Mon Oct 19 12:00:00 2026' }]])\nconst rowsAfter = [{ pid: 4123, ppid: 1, pgid: 4100, command: 'unrelated-process', startedAt: 'Mon Oct 19 12:05:00 2026' }]\nconst fakeSignals = []\nfor (const row of rowsAfter.filter(row => observed.has(row.pid))) fakeSignals.push({ pid: row.pid, signal: 'SIGTERM', command: row.command })\nassert.deepEqual(fakeSignals, [{ pid: 4123, signal: 'SIGTERM', command: 'unrelated-process' }])\nconst identity = row => `${row.pid}:${row.pgid}:${row.startedAt}`\nconst observedWithIdentity = new Map([[identity(observed.get(4123)), observed.get(4123)]])\nassert.equal(rowsAfter.some(row => observedWithIdentity.has(identity(row))), false)\nassert.equal(fakeSignals.length, 1)\nprocess.stdout.write('graph-review selection: pid-only selected unrelated reused PID; pid/pgid/lstart identity excluded it; fake callback only, no real signals\\n')\n",
+    "command": "node repro.mjs",
+    "replayInstructions": [
+      "Create a disposable temporary repo root and its scripts/ directory.",
+      "Populate the seven pinned source paths from sourceRevision using git show <sourceRevision>:<file> into the same relative paths under the temp root. The runner only needs the first four modules to execute; the remaining pins preserve the review comparison context.",
+      "Write reproductionScript.source as repro.mjs under the temp root, run node repro.mjs with that temp root as the working directory, then remove the entire temp root.",
+      "The runner creates and removes its own isolated repo/outside fixture, uses a synthetic minimal PNG header and fake proof receipt, and sends zero real process signals."
+    ],
+    "outcome": [
+      "creation: accepted symlinked reports parent and wrote outside reports root",
+      "writing: accepted symlinked reports parent and wrote outside reports root",
+      "graph-review selection: pid-only selected unrelated reused PID; pid/pgid/lstart identity excluded it; fake callback only, no real signals"
+    ]
+  },
+  "sourceNotes": [
+    {
+      "path": "scripts/tocktutor-creation-palette-proof.mjs",
+      "range": "226-235",
+      "note": "Checks lexical inside(root, resolve(destination)); then creates pending and renames through destination."
+    },
+    {
+      "path": "scripts/tocktutor-writing-palette-proof.mjs",
+      "range": "427-436",
+      "note": "Same lexical destination check and pending/rename flow."
+    },
+    {
+      "path": "scripts/tocktutor-graph-review-proof.mjs",
+      "range": "47-50,229-233",
+      "note": "Observed process rows are keyed by numeric PID and later snapshots filter by Map.has(pid) before SIGTERM."
+    },
+    {
+      "path": "scripts/tocktutor-graph-queries-proof.mjs",
+      "range": "283-288",
+      "note": "Comparison implementation canonicalizes the destination parent and reports root with realpathSync before writing."
+    },
+    {
+      "path": "scripts/tocktutor-web-viewer-proof.mjs",
+      "range": "165-175,548-561",
+      "note": "Comparison implementation parses lstart and uses pid:pgid:lstart matching before selecting cleanup rows."
+    },
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "range": "14-15,27-36",
+      "note": "Parent-owned helper process rows carry pid/ppid/pgid/command only; it does not provide a process birth field. This file is not changed by the fix."
+    }
+  ],
+  "harnessNotes": [
+    "The first temp-copy attempt failed before publication because macOS /var and /private/var aliases made its fixture and module paths lexically inconsistent; no output was written. realpathSync on the temporary root corrected the harness.",
+    "The successful runner used exact copied source bytes at sourceRevision and a test-only fake signal callback. No browser, app, native process, or actual process signaling occurred."
+  ]
+}

@@ -10,7 +10,8 @@ import { parseArgs, promisify } from 'node:util'
 import { build, stop } from 'esbuild'
 import { buildTailwindCss } from './tailwind.mjs'
 import { pngDimensions } from './capture-tocktutor.mjs'
-import { focusProofDescendants, readFocusProofProcessSnapshot } from './trusted-raycast-focus-proof-client.ts'
+import { focusProofDescendants } from './trusted-raycast-focus-proof-client.ts'
+import { graphReviewProcessIdentity, readGraphReviewProcessSnapshot, selectObservedGraphReviewProcesses, signalObservedGraphReviewProcesses } from './tocktutor-graph-review-processes.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const workbench = join(repo, 'plugins/tocktutor/packages/tockteam-tocktutor-workbench')
@@ -45,9 +46,9 @@ let proof
 let browserOpened = false
 
 async function observe() {
-  const rows = await readFocusProofProcessSnapshot()
+  const rows = await readGraphReviewProcessSnapshot()
   for (const row of rows.filter(item => item.command.includes(session) || item.command.includes(root))) {
-    for (const owned of [row, ...focusProofDescendants(rows, row.pid)]) observed.set(owned.pid, owned)
+    for (const owned of [row, ...focusProofDescendants(rows, row.pid)]) observed.set(graphReviewProcessIdentity(owned), owned)
   }
 }
 
@@ -213,7 +214,7 @@ await controller.syncLocation('/tocktutor/One.md');await controller.loadGraph('g
   }
   await cli('run-code', 'async page => await page.evaluate(() => window.proof.controller.dispose())')
   proof = { kind: 'isolated component fixture; no real Desktop or gallery parity claim', rootPid: process.pid, session, sourceHashes: {}, facts: resultData, captures, cleanup: null }
-  for (const file of ['scripts/sidebar-settings-browser-proof.mjs', 'scripts/tailwind.mjs', 'scripts/capture-tocktutor.mjs', 'scripts/trusted-raycast-focus-proof-client.ts', 'plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx', 'plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx', 'plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts', 'plugins/tocktutor/packages/tockbot-note-vault/inspection.js']) proof.sourceHashes[file] = sha(await readFile(join(repo, file)))
+  for (const file of ['scripts/sidebar-settings-browser-proof.mjs', 'scripts/tailwind.mjs', 'scripts/capture-tocktutor.mjs', 'scripts/trusted-raycast-focus-proof-client.ts', 'scripts/tocktutor-graph-review-processes.mjs', 'plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx', 'plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx', 'plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts', 'plugins/tocktutor/packages/tockbot-note-vault/inspection.js']) proof.sourceHashes[file] = sha(await readFile(join(repo, file)))
   proof.sourceHashes['scripts/tocktutor-graph-review-proof.mjs'] = sha(await readFile(new URL(import.meta.url)))
   proof.sourceHashes.compiledComponentBundle = sha(js)
   proof.sourceHashes.compiledTailwindCss = sha(css)
@@ -226,10 +227,11 @@ await controller.syncLocation('/tocktutor/One.md');await controller.loadGraph('g
   if (server) await new Promise(resolveClose => server.close(resolveClose))
   stop()
   await new Promise(resolveDelay => setTimeout(resolveDelay, 300))
-  const remaining = (await readFocusProofProcessSnapshot()).filter(row => observed.has(row.pid))
-  for (const row of remaining) { try { process.kill(row.pid, 'SIGTERM') } catch {} }
+  const observedRows = [...observed.values()]
+  const remaining = selectObservedGraphReviewProcesses(observedRows, await readGraphReviewProcessSnapshot())
+  signalObservedGraphReviewProcesses(observedRows, remaining, (pid, signal) => { try { process.kill(pid, signal) } catch {} })
   await new Promise(resolveDelay => setTimeout(resolveDelay, 200))
-  const residue = (await readFocusProofProcessSnapshot()).filter(row => observed.has(row.pid))
+  const residue = selectObservedGraphReviewProcesses(observedRows, await readGraphReviewProcessSnapshot())
   assert.deepEqual(residue, [], 'Owned browser process tree must stop')
   if (proof) {
     proof.cleanup = { browserSessionClosed: true, serverClosed: true, bundlerStopped: true, ownedResidue: residue }
