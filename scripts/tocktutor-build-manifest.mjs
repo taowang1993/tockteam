@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const workspace = join(root, 'plugins', 'tocktutor')
+const sharedUi = join(root, 'plugins', 'ui')
 const manifestPath = join(workspace, 'build-manifest.json')
 const excludedDirectories = new Set(['.fallow', 'node_modules', 'test', 'tests', 'THIRD_PARTY_NOTICES'])
 const excludedFiles = new Set(['build-manifest.json', 'test-utils.ts'])
@@ -24,7 +25,7 @@ function filesIn(directory) {
 }
 
 export function createTockTutorBuildManifest() {
-  const files = filesIn(workspace)
+  const files = [workspace, sharedUi].flatMap(filesIn)
     .map(path => ({
       path: relative(workspace, path).split(sep).join('/'),
       sha256: createHash('sha256').update(readFileSync(path)).digest('hex'),

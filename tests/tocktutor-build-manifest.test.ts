@@ -37,6 +37,41 @@ test('TockTutor build manifest ignores local analysis caches', () => {
   )
 })
 
+test('TockTutor staging rejects changed shared UI build inputs and outputs', t => {
+  const fixture = realpathSync(mkdtempSync(join(tmpdir(), 'tocktutor-shared-ui-manifest.noindex-')))
+  t.after(() => rmSync(fixture, { recursive: true, force: true }))
+  const script = join(fixture, 'scripts/tocktutor-build-manifest.mjs')
+  mkdirSync(dirname(script), { recursive: true })
+  copyFileSync(join(root, 'scripts/tocktutor-build-manifest.mjs'), script)
+  const inputs = new Map([
+    ['plugins/tocktutor/package.json', '{"name":"fixture"}\n'],
+    ['plugins/ui/package.json', '{"name":"@tockteam/ui","version":"0.1.0"}\n'],
+    ['plugins/ui/tsconfig.json', '{"compilerOptions":{"strict":true}}\n'],
+    ['plugins/ui/scripts/build.mjs', 'export const target = "browser"\n'],
+    ['plugins/ui/src/button.tsx', 'export const label = "Before"\n'],
+    ['plugins/ui/lib/index.js', 'export const label = "Before"\n'],
+  ])
+  for (const [path, content] of inputs) {
+    mkdirSync(dirname(join(fixture, path)), { recursive: true })
+    writeFileSync(join(fixture, path), content, { flag: 'wx' })
+  }
+  const run = (...args: string[]) => spawnSync(process.execPath, [script, ...args], {
+    cwd: fixture, encoding: 'utf8', timeout: 10000, maxBuffer: 65536,
+  })
+  const written = run('--write')
+  assert.equal(written.status, 0, written.stderr)
+  assert.equal(run().status, 0)
+  for (const [path, original] of inputs) {
+    if (!path.startsWith('plugins/ui/')) continue
+    writeFileSync(join(fixture, path), `${original}\n`)
+    const stale = run()
+    assert.notEqual(stale.status, 0, `${path} must withdraw the previous build proof`)
+    assert.match(stale.stderr, /source or outputs changed without a successful build/u)
+    writeFileSync(join(fixture, path), original)
+    assert.equal(run().status, 0, `${path} restored to its recorded bytes`)
+  }
+})
+
 test('Desktop packaging disables AppleDouble only in child environments', () => {
   const parent = { COPYFILE_DISABLE: '0', TOCKTEAM_PACK_TEST: 'present' }
   const child = packagingEnvironment(parent)
