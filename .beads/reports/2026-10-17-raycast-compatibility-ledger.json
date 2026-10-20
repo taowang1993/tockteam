@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source c3a86cfc590fcb351c5390067ae9b17f0c2ff533 prepares an uncalled native curved outline helper. Existing436 data rows/noEmit0, production and independently forced-body universal compilation0; no helper/native execution or behavioral RED proof.680 pins/37 requirements/192 prior verification entries retained. Both completion flags false; actual contour/native/whole acceptance remain open.",
+  "checkpoint": "Source 8ca60295002854c94684caca3304309c7b46e21a adds approved opt-in native curved-stroke checks:40 fixed shapes/62 boundary calls pass parent+independent, noEmit0/defaultskip, actual controls/counts/finite area captured; no product caller change or universal simplicity/winding proof.681 pins/37 requirements/193 prior entries retained; both completion flags false.",
   "goal": {
     "active": true,
     "id": null,
@@ -2736,6 +2736,10 @@
     {
       "path": "tests/user-raycast-svg-outline-bounds-native.test.ts",
       "sha256": "f66bd0f1e70c944970809807343fc8dc3252074be3ddee96b212d1c348834f85"
+    },
+    {
+      "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "sha256": "51b171df3a96808265a40764b5d8475ee1eee1d2c71847ab26e854937c8f5088"
     }
   ],
   "verification": {
@@ -11074,6 +11078,37 @@
       ],
       "activeArcsAdmissionChanged": false,
       "fullAcceptance": false
+    },
+    "nativeMenuSVGCurvedOutlineNative": {
+      "sourceCheckpoint": "8ca60295002854c94684caca3304309c7b46e21a",
+      "issue": "tockteam-qwzg.8.14.13.6.20.5.5",
+      "report": ".beads/reports/2026-10-20-raycast-svg-curved-outline-native.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-curved-outline-native.json",
+      "proofSha256": "09ebfc4002efb9dc4d0926df53ce9c0d2cf667b8b0a22591227de765220051ca",
+      "nativeFixedGeometryRows": 40,
+      "acceptedRows": 32,
+      "rejectedRows": 8,
+      "boundaryCalls": 62,
+      "exactBudgetAccepted": 31,
+      "oneLessBudgetRejected": 31,
+      "suppliedSupplementContours": 51,
+      "parentNativeExit": 0,
+      "independentNativeExit": 0,
+      "typecheckExit": 0,
+      "defaultNativeSkipped": true,
+      "compiledArchitectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "executedArchitecture": "arm64",
+      "productSourceBehaviorChanged": false,
+      "activeArcsAdmissionChanged": false,
+      "universalSimplicityAndCommonWindingEstablished": false,
+      "behavioralRedVerified": false,
+      "fullAcceptance": false,
+      "sourcePaths": [
+        "tests/user-raycast-svg-curved-outline-native.test.ts"
+      ]
     }
   },
   "requirements": [
