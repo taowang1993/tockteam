@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 01892272a64ddeb545de53eef0241f52ac3a4b10 connects bounded SVG mask group composition. Parent10/10,434 Host vectors plus11 synthetic arrays (445 cases), noEmit0; independent final3/3,225 Host vectors plus11 arrays (236 cases), zero findings. Universal production bridge compile-only 650752bytes; not loaded/drawn. All632 saved pins match; full/native/GUI/installed/human/37-group acceptance stays open.",
+  "checkpoint": "Source9f6d79c72344759aa8141f3ab376e0fdfa153438 adds pure SVG font-context metric resolution with50 Host vectors. Parent17/17 including108 Foundation data vectors and15 JavaScript tests, noEmit0; independent final2/108 vectors, zero findings. All634 saved pins match. Production font/text/native/GUI/installed/human and37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2544,6 +2544,14 @@
     {
       "path": "tests/user-raycast-svg-mask-native.test.ts",
       "sha256": "564ffe8adc54db471dfe8bac2e9542c9c4cc12c32850944fc9f0997520f400cc"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-font.h",
+      "sha256": "d3240b4b9e407b96721774f569c7f39b34aef70312335c37257a76d42ac9db7b"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-native.test.ts",
+      "sha256": "06caa64914b16c3c8414edb949ed9238cd31e5b511e63f8cb1bc70a11bc6a970"
     }
   ],
   "verification": {
@@ -9821,6 +9829,30 @@
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 632
+    },
+    "nativeMenuSVGFontContext": {
+      "sourceCommit": "9f6d79c72344759aa8141f3ab376e0fdfa153438",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-context.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-context.json",
+      "proofSha256": "b32a66b45f7bcab8a3ece5b5f52f628118667914ca48f4e15aafe5312c516e3b",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.1"
+      ],
+      "parentPassed": 17,
+      "fontHostVectors": 50,
+      "presentationVectors": 58,
+      "foundationDataVectors": 108,
+      "javascriptTestsWithinPassedCount": 15,
+      "typecheckExit": 0,
+      "independentPassed": 2,
+      "independentFoundationDataVectors": 108,
+      "fixedFindings": 1,
+      "currentConfirmedFindings": 0,
+      "productionFontIntegrated": false,
+      "productionBridgeIncludesHelper": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 634
     }
   },
   "requirements": [
