@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-20",
+  "sourceLedger": ".beads/reports/2026-10-20-tocktutor-coverage-ledger.json",
+  "ledgerAssetCount": 78,
+  "scope": "Asset metadata and visual index only; no source-code review, fresh runtime proof, or visual parity acceptance.",
+  "assets": [
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-06/command-palette.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "90650bc0fdc23429e67f836047f7d36ca86cc4d22b591ea1938d77bc639e3002",
+      "bytes": 158616,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-06/empty-tab.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "82afbffae966c9fb45e34110397310aa24cbe419c99276e243e84ad18fe9aee9",
+      "bytes": 94462,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-06/obsidian-empty-tab.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "8a7dc9a1f4f730a849d3a3af82cdfb3e153b4acc17befd19d4d0a79f81bf6a68",
+      "bytes": 73264,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-note-wording/tocktutor-note-actions-menu.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "51e668e30d5c6561dfd55bfebd76b95f4fde00691553c50b2ea2fc9cb5c23f6f",
+      "bytes": 309747,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-trash/tocktutor-note-actions-menu.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "6a1b543fa42ccf59a7778f6545d60f08885ebb6b302f6bbf63764a7234c6c0ea",
+      "bytes": 308120,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-attachments-embeds.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "c6eb477a063f16af0e1a2a58cf688a1b5580014f43eb89c3027c4227b5c8c022",
+      "bytes": 237633,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-backlinks-unlinked-expanded.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "c2bea3b2948f32a375c0d44e8e3df3c0469925dbcf70694abc3ff10f9b5e25e5",
+      "bytes": 313265,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-file-recovery.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "0dd6cf8c2fc8397ea528fb28e4cd6fd3be3dd323e68bf1d922f58ec55bc857b8",
+      "bytes": 294632,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph-global.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "1d6d2528ac71a03c1a4080334c4a1032a647f7bf5b8dbff15dd829e87f3f421d",
+      "bytes": 144535,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "e7fe1068d854172da4c166bc85fec7f8492948382633dab0857969871bde14a0",
+      "bytes": 155585,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-properties.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "31af942090f026968d12132e6fa3459d42783bee261d075f7ab54ebf703a02c5",
+      "bytes": 328681,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-search.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "29001d9adc902611a0dbde1322158c45fba23032ebdb44c31b99524fde3bdedc",
+      "bytes": 303963,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/migration-fixtures/Attachments/Potala_palace23.jpg",
+      "purpose": "TockTutor migration/sample-vault fixture input",
+      "sha256": "03a1438d5f989ccb6b4f79420771a52ab0d7c2a1abc958ed683b564a752e3efc",
+      "bytes": 2774362,
+      "format": "JPEG image data, Exif standard: [TIFF image data, little-endian, direntries=8, manufacturer=SAMSUNG TECHWIN Co., model=SAMSUNG GX10, xresolution=144, yresolution=152, resolutionunit=2, software=GX10 Ver 1.20, datetime=2009:09:12 17:25:08], baseline, precision 8, 3872x2592, components 3",
+      "dimensions": {
+        "width": 3872,
+        "height": 2592
+      },
+      "category": "migration-fixture-image",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "asset-visually-inspected",
+      "coordinatorReviewer": "/root",
+      "visualInspection": true,
+      "coordinatorNotes": "Parent inspected current image pixels using view_image; fixture/reference content and dimensions match metadata. No application behavior or parity credit."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/migration-fixtures/Attachments/tockteam.png",
+      "purpose": "TockTutor migration/sample-vault fixture input",
+      "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69",
+      "bytes": 23740,
+      "format": "PNG image data, 512 x 512, 8-bit gray+alpha, non-interlaced",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "category": "migration-fixture-image",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "asset-visually-inspected",
+      "coordinatorReviewer": "/root",
+      "visualInspection": true,
+      "coordinatorNotes": "Parent inspected current image pixels using view_image; fixture/reference content and dimensions match metadata. No application behavior or parity credit."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-assistant.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "0d8b6b156c77089f93773f73d30e1e2ed947bdfc7d7003f433baa30287888f73",
+      "bytes": 278488,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-attachments-embeds.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "9a80e504c2ebf66df4a91bddc235dae1b4c371ed2fc2ed136a1576887662ac89",
+      "bytes": 213938,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-backlinks-unlinked-expanded.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "c77977cf403b7fd611a9e10fe3cb4d9e65459bd6e4ce19adfcc0eb8f3d92744e",
+      "bytes": 269533,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-base.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "59e539ec93ba1973ff059fb43d034e219cb9b213d7fa66d8bbb51c72b333e6f5",
+      "bytes": 124153,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-bookmarks.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "990830e335903258b8048ae4b4f2fe89046069ebf44cb70b3a5d270dc509311e",
+      "bytes": 195228,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-canvas.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "ad64a2546cee12b440e23dc5e237217cae74354f2fac9e29c61aa9199308f2f5",
+      "bytes": 138459,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-command-palette.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "8833e31f6b3885f750029f2ae8ce162c90a35ffbc6de0eca24f1691c949b7498",
+      "bytes": 262245,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-file-recovery.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "ae8f9cbc5023cf36dd88e9188577fd30464e6569bf8f8dde25b8295fa5982d3a",
+      "bytes": 295558,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-graph-global.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "204c7ee69315270c1e93ba2ca8a67800c6452d196f71be96fd9b41a92ec84baa",
+      "bytes": 121556,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-graph-local.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "a24817e90019ff20308b67ee084f0bd48975c6fc570e0adc1bb31bb0d1928df4",
+      "bytes": 113472,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-image-resizing.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "0f6facd1f69a7de6a9b9b6c3bc003122fb8982c200a11ddea028eae289136a35",
+      "bytes": 552773,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-image-viewer.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "ff17a09d1b236882acc3b233427e608540821a937cc05390c2e901f59d9bc945",
+      "bytes": 7188759,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-imported-properties.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "22c5efa5ffe4dfa97c1a0f29b23dca62f3757c1dc0b9e1c64e3799c7044fa236",
+      "bytes": 244264,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-live-preview-lower.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "4231cf9d02613e731e9000cb2459359c240e3c909f9d8126db79e6612a4c623c",
+      "bytes": 214381,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-main-editor.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "daa9eb94e4651602736e27ac3be3fd3cffed7370401a8ea3c697fe4915fffa36",
+      "bytes": 209920,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-mermaid-editing.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "15c5292142e21b2f09e83247e77dcc897868039c846b2c288c7c0b38f4028975",
+      "bytes": 123849,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-new-note.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "347c50dd184b1ef28ac9c0466e6aee4348788b85c39ca07f2c55629742b8235b",
+      "bytes": 90164,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-note-actions.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "905955a1f28a5695eab6b6652912950fdb3cee26fe13c8d66c533a8160201288",
+      "bytes": 309979,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-note-tools.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "3f30581007db3b17733ba39d95c23387153a0625b6ecf6a7ab5ec265d1d64114",
+      "bytes": 231979,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-properties.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "fa987f76a48797f19707f33734398bf305eda53c8c24691e449bacf952d894bb",
+      "bytes": 256984,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-reading-view.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "4d4f8565f983eadfcc238af3851092c9a14bc28da6186d8b51484f3f07a0e543",
+      "bytes": 253000,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-search.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "b7a1f61049b6fb005354b12d2eabc56f4e0c47972307cbeff48a0345adf12eaf",
+      "bytes": 245603,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-settings-community-plugins.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "ea2785f94ac4731a40b6f22502f85520530b93ff175b603789ee56ea82181132",
+      "bytes": 229780,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-settings-general.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "8a656a2c352a02df037db235bcb84a5448a8f96be1eb2300eced6de5401ba0a0",
+      "bytes": 260965,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-source-mode.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "aba333f988d0abcb156a856237a67dfabaf55becbb14fa2dc9f8b953625d2ac9",
+      "bytes": 264471,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-tags.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "73e231f020aaad3a24ad13f8759ae0ce22bff9a95de7cbc0553b8549f50163ab",
+      "bytes": 243192,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-vault-switcher.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "f58cde64836f5b5e91142949b97a49f5caf21c394423d5467fbab64d8520764b",
+      "bytes": 105630,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-web-viewer.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "e7e1f12317d33479aef00a2e25647665887fd0195c44e37133d21d3ccbf33b34",
+      "bytes": 116458,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/obsidian-workspaces-panes.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "c7550e8bf635f0e15b3d8e72b2936788f7c4e62e0bb4daab734268c14deb3007",
+      "bytes": 247568,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-assistant.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "82b205274a1e9d9c438e47f48098a4a63ee75363b48e64660ff337d33cea7b74",
+      "bytes": 329740,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-attachments-embeds.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "7e4eb93c3a9eeede4c640da19d31df39fc45133518f4f0f46dcf1a542dd10d60",
+      "bytes": 246881,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-backlinks-unlinked-expanded.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "44e5478a22ff1fe566741a63a74f40e012e7c3ab0ba6fda2e0669d636bbd39a4",
+      "bytes": 328762,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-base.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "aa1a09fa8a160134e86de5df9d93460378197d0d05d8f6afa749ec9926849c3a",
+      "bytes": 145716,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-bookmarks.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "912750f81fb131d4d20a594ee7db80a37f54be31a3b242afb629470d61808308",
+      "bytes": 251458,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-canvas.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "517a66cfafcebb3f18cfd0162627ee56cc1d702fbf5a04ecc6850c74a644b30b",
+      "bytes": 156658,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-command-palette.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "c6060837ff5f479727bdcfd4bc6dd8d4efbcd0e6533eae94fc267b53edc746c3",
+      "bytes": 258060,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-editor-live-preview.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "d4205d92ce8403f59edd0d09e39ab0dc608d870bbfb3454331a8c4420dc99b5a",
+      "bytes": 254787,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-editor-reading.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "47255c478d6213a99737ef96b931bed778b135c2ae5438ce21fa2bde2414f393",
+      "bytes": 279328,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-editor-source.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "1e0a417297857eada8f3ad7bfbbfcef872ba522cedb24e3ad16ffbd50441e21a",
+      "bytes": 297661,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-file-recovery.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "426943cacf546d803c70de81fd464b7956daa4f0d97ec2864df630aba057ab0b",
+      "bytes": 301499,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-graph-global.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "16a70566b334b07928b039a3aa90f9c0ee30332dbfc820b1aea67e6b8bd5277b",
+      "bytes": 155273,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-graph.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "d50ed238381bb1d82598e64583fc97724073843bfa0f26b987c03ec5c0668242",
+      "bytes": 160668,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-image-resizing.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "acc4efe65a531110d23a460c1862b524270e78e9affe0f78646c15d6cd8ec185",
+      "bytes": 619775,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-image-viewer.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "bd11c7edb1699a25c1fb9e507f6fa8b6b044ba0ceb4be622b585e034416a8344",
+      "bytes": 5689840,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-imported-properties.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "b1f542750c1afee4590789f33c742b991aa1e16c59814bcd6d1a032959542a74",
+      "bytes": 346289,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-live-preview-lower.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "152985b89ed20a6075317850b198ab86949d112e403dc711f469190598afab1f",
+      "bytes": 269628,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-marketplace.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "8b484c040870bdd84f133ce29fecb93fd0d1577bd182e2ae5b2fa7efe4155e9e",
+      "bytes": 197745,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-mermaid-editing.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "5aed671e0747503d9b250c90879e7131448f768aaa696738880f543f62f9ad0e",
+      "bytes": 186699,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-mermaid-live-preview.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "c4ff04da3ffccf5e7bdd1cb0e1c957da90fbede5e1057c8400c58582a5dc0959",
+      "bytes": 170414,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-mermaid-reading.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "5bb406e545ccffd84b93eaaea08c0882c01921b67b94f2350e3a89e02137c47b",
+      "bytes": 164571,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-new-note.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "4de9656493ceaf666ffb7276579c324dd8e190a090a9c4af3f2e30a67c666792",
+      "bytes": 109153,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-note-actions-menu.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "2007b45be79f0ad0c1c10ef0c95efc6c407fc2fef9c813c90fe5e5e558cadd5d",
+      "bytes": 337316,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-note-tools.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "4e88d634c2d76e88d7b88028321a4fa06ec8b464adf361488598be8c6ccfa51e",
+      "bytes": 344400,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-properties.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "d8178a57f87a7d1ae83d5268ed1fb8cf06d1af4a25ac7fd483158ef95cbb7b61",
+      "bytes": 327205,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-reviews-actions.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "e539b83a2ba50708d11b8c5b31b3477abcd7d17c9cb2672226ecf967aced2a9b",
+      "bytes": 429551,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-search.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "eda3d9970d0213f55a791ff3cb96fd686d3dcf83d035ded41ea7a3cf1188e243",
+      "bytes": 276618,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-settings.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "12db4040f69bd91ddfff8065781af2ff81423ccff5280e58fc50e839e191ad10",
+      "bytes": 201175,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-tags.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "71e604ce56f3c6c53a4548fdec8368591aff5404b1b78e3bf8a02d0e1f2003a7",
+      "bytes": 309554,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-vault-switcher.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "46fe52165c64d8fa5f9f7b0e3d6512151f7c3ee4c07d497556f03bd1a893d10e",
+      "bytes": 271154,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-web-viewer-reader.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "a65a7849dbc3b9be9480ff34194f63720f97900b6cbe96d16d31ee3f6caa512e",
+      "bytes": 406017,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-web-viewer.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "a4a083772f9cc333dd78ecf88bb6e5eb2cc4af04ad7f6c673216675e6b0a88f7",
+      "bytes": 329323,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/screenshots/tocktutor-workspaces-panes.png",
+      "purpose": "TockTutor or Obsidian UI comparison screenshot/evidence asset",
+      "sha256": "65d784a11ebf9097cc4d1af5f7caf62f13fc8bdc301e96221f362532cbef32b2",
+      "bytes": 339555,
+      "format": "PNG image data, 3024 x 1898, 8-bit/color RGB, non-interlaced",
+      "dimensions": {
+        "width": 3024,
+        "height": 1898
+      },
+      "category": "historical-ui-reference-or-comparison-screenshot",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "historical-evidence-metadata-inventoried",
+      "coordinatorNotes": "Preserved historical comparison/reference evidence. Hash, format and dimensions inventoried; individual image content not newly visually reviewed. Grants no implementation or fresh visual parity acceptance."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/fonts/FiraCode-VF.woff2",
+      "purpose": "binary-asset: FiraCode-VF.woff2",
+      "sha256": "408e876a202f15ea6ee307a70a65cf40ceb222c589a0b17e0a3a371db96dd49f",
+      "bytes": 113088,
+      "format": "WOFF2 (font)",
+      "category": "runtime-font",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "third-party-asset-metadata-inventoried",
+      "coordinatorNotes": "Fira Code variable WOFF2 font, paired with reviewed OFL 1.1 license and build-copy contract. Binary font internals and glyph rendering are not independently reviewed."
+    },
+    {
+      "path": "plugins/tocktutor/parity/fixtures/vault/Attachments/pixel.png",
+      "purpose": "binary-asset: pixel.png",
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "bytes": 68,
+      "format": "PNG image data, 1 x 1, 8-bit gray+alpha, non-interlaced",
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "category": "parity-fixture-image",
+      "status": "metadata inventory only; no implementation review or fresh parity acceptance",
+      "coordinatorDisposition": "asset-visually-inspected",
+      "coordinatorReviewer": "/root",
+      "visualInspection": true,
+      "coordinatorNotes": "Parent inspected current image pixels using view_image; fixture/reference content and dimensions match metadata. No application behavior or parity credit."
+    }
+  ],
+  "groups": {
+    "historicalReferenceScreenshots": {
+      "count": 74,
+      "interpretation": "Historical UI comparison/reference captures. The gallery and proof references document historical capture claims; these images alone do not establish fresh app capture, current behavior, or human visual acceptance.",
+      "owningReferences": [
+        ".agents/uiux/tocktutor/tocktutor.html",
+        ".agents/uiux/tocktutor/comparison.md",
+        ".agents/uiux/tocktutor/content-alignment.md",
+        ".agents/uiux/tocktutor/content-alignment.json",
+        ".agents/uiux/tocktutor/latest-captures/2026-10-06/proof.json",
+        ".agents/uiux/tocktutor/utility-proof.json"
+      ],
+      "contactSheet": ".beads/reports/2026-10-20-tocktutor-assets-contact-sheet.html"
+    },
+    "migrationFixtureImages": {
+      "count": 2,
+      "owningReferences": [
+        ".agents/uiux/tocktutor/migration-fixtures/",
+        ".agents/uiux/tocktutor/content-alignment.md",
+        ".agents/uiux/tocktutor/content-alignment.json"
+      ],
+      "interpretation": "Sample vault inputs, not UI proof."
+    },
+    "parityFixtureImages": {
+      "count": 1,
+      "owningReferences": [
+        "plugins/tocktutor/parity/fixtures/manifest.json",
+        ".agents/uiux/tocktutor/utility-proof.json"
+      ],
+      "interpretation": "Tiny deterministic test fixture, not product artwork or UI proof."
+    },
+    "runtimeFont": {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/fonts/FiraCode-VF.woff2",
+      "sha256": "408e876a202f15ea6ee307a70a65cf40ceb222c589a0b17e0a3a371db96dd49f",
+      "format": "WOFF2; TrueType outlines",
+      "bytes": 113088,
+      "metadata": "Fira Code,Fira Code Light\nFira Code Light\nFiraCode-Light\n393347\n50\nFalse\nFira Code,Fira Code Light\nFira Code Regular\nFiraCodeRoman-Regular\n393347\n80\nFalse\nFira Code,Fira Code Light\nFira Code Medium\nFiraCodeRoman-Medium\n393347\n100\nFalse\nFira Code,Fira Code Light\nFira Code SemiBold\nFiraCodeRoman-SemiBold\n393347\n180\nFalse\nFira Code,Fira Code Light\nFira Code Bold\nFiraCodeRoman-Bold\n393347\n200\nFalse\nFira Code,Fira Code Light\n\n\n393347\n[50 200]\nTrue",
+      "owningReferences": [
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/fonts/LICENSE.txt",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/scripts/build-client.mjs",
+        "plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json"
+      ],
+      "license": {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/fonts/LICENSE.txt",
+        "sha256": "1d41e10031ab125302780a05ec4c91d218e47db0c7e37cf315cce5e608cdc25c",
+        "identified": "SIL Open Font License 1.1, copyright 2014 The Fira Code Project Authors",
+        "coverage": "The source fonts directory includes LICENSE.txt; Workbench build copies both FiraCode-VF.woff2 and LICENSE.txt into dist/fonts for package distribution. This is reported from the read license text and build script; no external upstream artifact comparison was performed."
+      }
+    }
+  },
+  "visualIndex": {
+    "path": ".beads/reports/2026-10-20-tocktutor-assets-contact-sheet.html",
+    "contains": [
+      ".agents/uiux/tocktutor/latest-captures/2026-10-06/command-palette.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-06/empty-tab.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-06/obsidian-empty-tab.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-note-wording/tocktutor-note-actions-menu.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-trash/tocktutor-note-actions-menu.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-attachments-embeds.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-backlinks-unlinked-expanded.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-file-recovery.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph-global.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-properties.png",
+      ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-search.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-assistant.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-attachments-embeds.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-backlinks-unlinked-expanded.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-base.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-bookmarks.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-canvas.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-command-palette.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-file-recovery.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-graph-global.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-graph-local.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-image-resizing.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-image-viewer.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-imported-properties.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-live-preview-lower.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-main-editor.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-mermaid-editing.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-new-note.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-note-actions.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-note-tools.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-properties.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-reading-view.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-search.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-settings-community-plugins.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-settings-general.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-source-mode.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-tags.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-vault-switcher.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-web-viewer.png",
+      ".agents/uiux/tocktutor/screenshots/obsidian-workspaces-panes.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-assistant.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-attachments-embeds.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-backlinks-unlinked-expanded.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-base.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-bookmarks.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-canvas.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-command-palette.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-editor-live-preview.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-editor-reading.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-editor-source.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-file-recovery.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-graph-global.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-graph.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-image-resizing.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-image-viewer.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-imported-properties.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-live-preview-lower.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-marketplace.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-mermaid-editing.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-mermaid-live-preview.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-mermaid-reading.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-new-note.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-note-actions-menu.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-note-tools.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-properties.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-reviews-actions.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-search.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-settings.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-tags.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-vault-switcher.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-web-viewer-reader.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-web-viewer.png",
+      ".agents/uiux/tocktutor/screenshots/tocktutor-workspaces-panes.png"
+    ],
+    "originalsChanged": false
+  },
+  "limitations": [
+    "Hashes and dimensions describe current checkout bytes; they do not validate provenance, authenticity, capture conditions, or current app state.",
+    "The contact sheet is a convenience index only. Parent decides whether historical screenshots should remain in asset-uninspected status or be dispositioned as historical evidence.",
+    "Font metadata is from local fc-scan; no independent upstream checksum comparison."
+  ],
+  "coordinatorAttestation": {
+    "reviewer": "/root",
+    "at": "2026-10-20T01:15:55.759Z",
+    "currentHashesVerified": 78,
+    "visuallyInspected": [
+      ".agents/uiux/tocktutor/migration-fixtures/Attachments/Potala_palace23.jpg",
+      ".agents/uiux/tocktutor/migration-fixtures/Attachments/tockteam.png",
+      "plugins/tocktutor/parity/fixtures/vault/Attachments/pixel.png"
+    ],
+    "limitations": "Historical screenshots and third-party font receive metadata disposition only, never source-reading or fresh parity credit."
+  }
+}

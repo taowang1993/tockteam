@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "objective": "Read-only review of first-party Sidebar, Skins, and shared browser-contract files, with emphasis on TockTutor route mounting, appearance state, persisted preferences, and cross-surface contracts.",
+  "reviewer": "root/historical_context",
+  "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+  "sourceRevisionNote": "Files were read at 3eaf05962887dedba00137e699383c6ba8817381; git diff 3eaf05962887dedba00137e699383c6ba8817381..d8e755fd8d2e81554dea203321786d634f732a3f for plugins/sidebar, plugins/skins, and plugins/shared was empty, so the recorded current hashes describe the reviewed contents.",
+  "review": {
+    "fileCount": 51,
+    "sourceAndConfigFileCount": 51,
+    "testFileCount": 0,
+    "lineCount": 10417,
+    "executedTests": false,
+    "sourceModifications": false
+  },
+  "files": [
+    {
+      "path": "plugins/shared/branding.ts",
+      "purpose": "Shared branding utilities and labels.",
+      "sha256": "16e9633168a063d075b2d3c2ac68d64785bdc68e6c33c5084a09dabf7075fbe3",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 40,
+      "reviewedRanges": [
+        "1-40"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/shared/button-hints.ts",
+      "purpose": "Shared button-hover hint policy.",
+      "sha256": "9590401cfe75987fd0574e9faf264e96eebf732bf8458db34a8f02a00f8216aa",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 90,
+      "reviewedRanges": [
+        "1-90"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/shared/chrome-layer.ts",
+      "purpose": "Shared portal layer for application chrome.",
+      "sha256": "aab20e9e480d356252b37b4a709dae09de54f2d631f8cd9bad155ccb183d9367",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 25,
+      "reviewedRanges": [
+        "1-25"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/shared/guarded-system.ts",
+      "purpose": "Bounded guarded-system request contract.",
+      "sha256": "11b53c34b5db593b8497ada5978021890d3a417615f55e966fa7eb4d76c312c0",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 70,
+      "reviewedRanges": [
+        "1-70"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/shared/i18n.ts",
+      "purpose": "Shared locale and translator interfaces.",
+      "sha256": "4c5a7b513dacd34d767899946407eb76d3f3cacc6fa35a57f87c30b1882fdd0a",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 32,
+      "reviewedRanges": [
+        "1-32"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/shared/request-trust.ts",
+      "purpose": "Trusted browser request and Host-origin policy.",
+      "sha256": "c6931412767c085d91a827722d0c8c141e25e51adec6b702c8361f741750b7b1",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 54,
+      "reviewedRanges": [
+        "1-54"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/shared/tocktutor-palette.ts",
+      "purpose": "Shared contribution for TockTutor palette commands.",
+      "sha256": "148c7ea7d191199fe158848b0e911013b26498a367694c1cfe1b5d635e18ac7a",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 8,
+      "reviewedRanges": [
+        "1-8"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/shared/use-i18n.ts",
+      "purpose": "Shared localized client hook.",
+      "sha256": "53212f346548cafb8e6cf374689eb39ed91800b1b0fbb266d72f42d54284379a",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 19,
+      "reviewedRanges": [
+        "1-19"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/package.json",
+      "purpose": "Sidebar package manifest and browser-client injection metadata.",
+      "sha256": "c25f098d6e31436540b378ae26c7a75139ee9bc6377bfebcf1dff7ef0fb9570d",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 43,
+      "reviewedRanges": [
+        "1-43"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client.ts",
+      "purpose": "Sidebar browser-client entry and public exports.",
+      "sha256": "36fc6d9e845253af186f690fe238fdf3e1460443dd25a045f984124286908c36",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 34,
+      "reviewedRanges": [
+        "1-34"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/SideToolsPanel.tsx",
+      "purpose": "Desktop side-tools panel and browser-view UI.",
+      "sha256": "28518455da3a56be5eac89fa6944a0d92a3bf337c858262979f56632bf556979",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 633,
+      "reviewedRanges": [
+        "1-633"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/better-sidebar-api.ts",
+      "purpose": "Typed client mapping for Better Sidebar Host APIs.",
+      "sha256": "48d350e9a87d841b1603c3db26628620d8a974bac7a9e7991e93778f9f03a495",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 294,
+      "reviewedRanges": [
+        "1-294"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/browser-url.ts",
+      "purpose": "Browser URL validation helper.",
+      "sha256": "a8627e7efb01a69a3e9bd750ae951d393b0cf4408f98b139ad31246acd1d45e1",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 32,
+      "reviewedRanges": [
+        "1-32"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/composer-history-bridge.ts",
+      "purpose": "Composer history event bridge.",
+      "sha256": "93eafe1fbe5039f494ff34e31c272fab62a2aeff3119fd3fb79be893dac23866",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 59,
+      "reviewedRanges": [
+        "1-59"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/composer-history-dom.ts",
+      "purpose": "DOM helpers for composer history controls.",
+      "sha256": "0baf7288b17de348a559d6373e35265169d6b2a73edadc6ce1c76e6afb311d87",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 74,
+      "reviewedRanges": [
+        "1-74"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/composer-history-keyboard.ts",
+      "purpose": "Keyboard behavior for composer history.",
+      "sha256": "5b0fc616b55cc66a9959934bc3daf09c1d0228ba65b8f9f03c3a5b1365fce3a2",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 46,
+      "reviewedRanges": [
+        "1-46"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/composer-input-history.ts",
+      "purpose": "Composer input-history state and serialization.",
+      "sha256": "8dfcfb37ff8b5a305549a74c81f6fb6cd16de5bd0dd6e79146f40bfe5da0a836",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 203,
+      "reviewedRanges": [
+        "1-203"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/desktop-launcher-fallback.tsx",
+      "purpose": "Desktop launcher fallback view.",
+      "sha256": "611c31048eef77ac21f8b042c8f746f6a98318a47c607be77c4a5085e096b54b",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 63,
+      "reviewedRanges": [
+        "1-63"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/i18n.ts",
+      "purpose": "Sidebar and related browser UI dictionaries.",
+      "sha256": "7da59753f497b549bdaf3c0d14175aff1a9df89d54045c6c6a4d63c57c522e41",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 355,
+      "reviewedRanges": [
+        "1-355"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/input-history.ts",
+      "purpose": "Input-history model and reducers.",
+      "sha256": "686d8b45ddb0b1bb22750c390cb7ebfa506d978854599779a2e4cfbb4ce58596",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 137,
+      "reviewedRanges": [
+        "1-137"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/plugin.tsx",
+      "purpose": "Sidebar client composition, Desktop shell, TockTutor route host, and related UI.",
+      "sha256": "41fd0edc9b9ce5d147e6193b43c9316e8d14cd0e50b67c5abca6042ec50b5aeb",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 2686,
+      "reviewedRanges": [
+        "1-2686"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/review-comments.ts",
+      "purpose": "Git review comment persistence and composer bridge.",
+      "sha256": "0e2a00bfca2751f261eb1aa64d579bceceb10f73bc6229c52bb52da16e1b3126",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 531,
+      "reviewedRanges": [
+        "1-531"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/review-diff.ts",
+      "purpose": "Git review diff parsing and projection.",
+      "sha256": "510c1e6415442203140cb8388ec15445307fa4b5ed6c1e7b1e8c4323e6d804e0",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 205,
+      "reviewedRanges": [
+        "1-205"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/review-types.ts",
+      "purpose": "Git review data contracts.",
+      "sha256": "e5458317bea613b2a296d32ab40afa6bc2492bd27783dc3d3a3050cd8513b5e3",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 38,
+      "reviewedRanges": [
+        "1-38"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/runtime-settings.ts",
+      "purpose": "Browser client runtime-settings state and persistence.",
+      "sha256": "1d06d3603711e391a6d575f77eab56d0e802294f9da9e2acc87337c9e278f207",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 145,
+      "reviewedRanges": [
+        "1-145"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/sidebar-service.ts",
+      "purpose": "Sidebar client service, tabs, preferences, and lifecycle.",
+      "sha256": "745a3c5650b2ab89d07a5d8054a7240e3fb671fa1f00f20e41b1b4bc1244e904",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 534,
+      "reviewedRanges": [
+        "1-534"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/sidebar-storage.ts",
+      "purpose": "Sidebar browser storage adapter.",
+      "sha256": "d33423e6c168cd9b40095f1fc8e4c45bccba377dab7870e4ab991d4487bee9ba",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 53,
+      "reviewedRanges": [
+        "1-53"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/tocktutor-route.ts",
+      "purpose": "TockTutor route registration, navigation, and palette-slot contract.",
+      "sha256": "5d6843c35b6ad78a989ff79956ce3fc38cb806995f308ea70d78f9456a9c69c6",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 146,
+      "reviewedRanges": [
+        "1-146"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/client/update-indicator.ts",
+      "purpose": "Desktop update-indicator state and bridge observer.",
+      "sha256": "b7861850842df110461d465db6ae0d588417fdf17591eef6a33457bfc199e461",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 59,
+      "reviewedRanges": [
+        "1-59"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/git-workspace.ts",
+      "purpose": "Host-side workspace inspection and Git mutation adapter.",
+      "sha256": "4348a047ec51e2393a6349fb7bad16542e6b7ca48256f198fb881807e40d01b0",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 156,
+      "reviewedRanges": [
+        "1-156"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/index.ts",
+      "purpose": "Sidebar Host plugin and workspace endpoint.",
+      "sha256": "04be01cd35e15ee529ad08d961109cd37b5eb31d7a80d9c99b0f2480989eb9cf",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 138,
+      "reviewedRanges": [
+        "1-138"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/preferences-server.ts",
+      "purpose": "Host-side durable sidebar-preferences HTTP API.",
+      "sha256": "a93d302054f790f864c61f11bc7b99f4f6d67e2ca2b399937bcd92689fadee44",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 153,
+      "reviewedRanges": [
+        "1-153"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/protocol.ts",
+      "purpose": "Workspace and Git protocol types.",
+      "sha256": "cbf8df358dccd70934ac2025d4e17c27d6f2c5b42f285b6c528b65859bc3a512",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 75,
+      "reviewedRanges": [
+        "1-75"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/sidebar-preferences.ts",
+      "purpose": "Persisted sidebar-preferences schema and validation.",
+      "sha256": "9f8420500a7a00bd3ea90f3178685351e0468141efe67a57c068e46f7063271d",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 149,
+      "reviewedRanges": [
+        "1-149"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/sidebar/src/style.d.ts",
+      "purpose": "CSS module declaration for sidebar client imports.",
+      "sha256": "eb66b55ca47925d8d06866d28db9b1107e8747c36893d86f944174026b635952",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 4,
+      "reviewedRanges": [
+        "1-4"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/package.json",
+      "purpose": "Skins package manifest and client injection metadata.",
+      "sha256": "bcea02242b3b14357dc7b398ecc0329eb2c4b2b2cfdc4eca5d630dd10b0a6fe5",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 44,
+      "reviewedRanges": [
+        "1-44"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/client.ts",
+      "purpose": "Skins browser-client public entry and exports.",
+      "sha256": "d54e047d0193ea68214d94b9699ddd8047df8f15b16d0c21e9c1814a8b603f20",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 2,
+      "reviewedRanges": [
+        "1-2"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/client/i18n.ts",
+      "purpose": "Skin settings UI translations.",
+      "sha256": "092300f31f7d53c138d79c7b870b1bafd909dc4a474fdfb2b8112b45dc1f9ece",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 32,
+      "reviewedRanges": [
+        "1-32"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/client/plugin.tsx",
+      "purpose": "Skin settings, DSH Appearance integration, palette commands, and controller lifecycle.",
+      "sha256": "659c864da9d4a6fb036ee7366855b51adda51ccd1c89cf053f767e8642bf3d8e",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 336,
+      "reviewedRanges": [
+        "1-336"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/client/preferences-storage.ts",
+      "purpose": "Client adapter for persisted skin preferences.",
+      "sha256": "aeb0055e2dc1a43ef2839186e2c6b8c23bef6e4c1fcd6bd96e73917ad686df85",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 114,
+      "reviewedRanges": [
+        "1-114"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/client/skin-controller.ts",
+      "purpose": "Skin selection, DSH Appearance synchronization, and lifecycle.",
+      "sha256": "62379af494d9e6d8fa046dc55b068f13c064f55c5a1cea4dc5d7d78107e1c6c9",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 234,
+      "reviewedRanges": [
+        "1-234"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/client/skin-dom.ts",
+      "purpose": "DOM ownership for active skin markers and atmosphere CSS.",
+      "sha256": "f1661ec9b629938921ffa67737a0cc91b7357232abec9fcc0c4d5b3fcb6cbae8",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 43,
+      "reviewedRanges": [
+        "1-43"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/client/skins.ts",
+      "purpose": "Browser exports for shared skin catalog types and selectors.",
+      "sha256": "dd30652afb7daf373ce2daacdcc599ef9f85d84381632ed0c224064c3075cb7f",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 14,
+      "reviewedRanges": [
+        "1-14"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/client/tailwind.css",
+      "purpose": "Shared browser utility CSS, semantic theme projection, and TockTutor shell/editor appearance.",
+      "sha256": "6ccde226620e24390b600423c8f222e0e24cb456a0a0c70d5161bf8b12aad4d6",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 1370,
+      "reviewedRanges": [
+        "1-1370"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/index.ts",
+      "purpose": "Host plugin wiring for browser preferences and TUI skin adapter.",
+      "sha256": "e1e22d332df5ffd49c44a1c9dc40ce266dcfba27841bcc629dfcd74d84a72de2",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 71,
+      "reviewedRanges": [
+        "1-71"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/preferences-server.ts",
+      "purpose": "Host-side durable skin-preferences HTTP API.",
+      "sha256": "90303cf88387b596e572c07487e4f309f8be1e2f2b30fcd6d407fe43b8eb207e",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 157,
+      "reviewedRanges": [
+        "1-157"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/preferences.ts",
+      "purpose": "Skin preference schema, keys, defaults, and validation.",
+      "sha256": "98376559fc8d91cd4c3fa348397bc0300153bd74703c91ecf78d71403e2be579",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 57,
+      "reviewedRanges": [
+        "1-57"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/skin-ids.ts",
+      "purpose": "Stable built-in and legacy skin identifiers.",
+      "sha256": "78728216bda182e075c43c11729d1893c8cf920aa37fe190c1cd568a451de08e",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 10,
+      "reviewedRanges": [
+        "1-10"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/skins.ts",
+      "purpose": "Shared skin palettes, semantic tokens, and TUI color mapping.",
+      "sha256": "db9ced9112ff1688bac68f3d0f1e40cf0f6152787118aaf4f5ff8a70af49b4be",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 349,
+      "reviewedRanges": [
+        "1-349"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/tailwind.d.ts",
+      "purpose": "Generated Tailwind stylesheet declaration.",
+      "sha256": "1151d31b7faa94c904006f906d287a11093d0d84ae700a8d624b5a3a1b0bbcfa",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 1,
+      "reviewedRanges": [
+        "1-1"
+      ],
+      "status": "fully-reviewed"
+    },
+    {
+      "path": "plugins/skins/src/tui-adapter.ts",
+      "purpose": "TUI skin-file generation and shared preference/native-theme reconciliation.",
+      "sha256": "cd04f2865a4df76a3ede1c0c13d30be5c26b231e8ecaa19146f5ebb9b61535d8",
+      "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+      "reviewer": "root/historical_context",
+      "lineCount": 200,
+      "reviewedRanges": [
+        "1-200"
+      ],
+      "status": "fully-reviewed"
+    }
+  ],
+  "supportingReads": [
+    {
+      "path": "src/client.ts",
+      "reviewedRanges": [
+        "380-499"
+      ],
+      "purpose": "Cross-trace of the Desktop client theme/skin bridge and launcher appearance projection; this was a partial read for this report."
+    },
+    {
+      "path": ".agents/references/tocktutor.md",
+      "reviewedRanges": [
+        "120-184"
+      ],
+      "purpose": "Workbench route and appearance context, including the dark/no-skin gallery reference; partial read for this report."
+    },
+    {
+      "path": ".agents/uiux/tocktutor/tocktutor.html",
+      "reviewedRanges": [
+        "1-26"
+      ],
+      "purpose": "Canonical comparison-capture requirements; partial read for this report."
+    },
+    {
+      "path": "tests/skins.test.ts",
+      "reviewedRanges": [
+        "395-575",
+        "675-710"
+      ],
+      "purpose": "Static assertions for Appearance selection, fallback, skin hydration, deselection, and preference writes; tests were not executed."
+    },
+    {
+      "path": "tests/tocktutor-gallery.test.ts",
+      "reviewedRanges": [
+        "40-60"
+      ],
+      "purpose": "Static assertions that published canonical gallery captures use dark Appearance and no active skin; tests were not executed."
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "historicalClaims": [
+    {
+      "claim": "The skin client keeps DSH Appearance as the active light/dark choice, layers paired semantic skin tokens over that mode, and persists the fallback separately; the default skin option follows Appearance.",
+      "evidence": [
+        "plugins/skins/src/client/skin-controller.ts",
+        "plugins/skins/src/client/plugin.tsx",
+        "plugins/skins/src/skins.ts",
+        "tests/skins.test.ts"
+      ],
+      "status": "source and test assertions read only; no fresh test or runtime verification"
+    },
+    {
+      "claim": "The documented dark/no-skin rule applies to canonical TockTutor comparison captures and their published gallery assertions.",
+      "evidence": [
+        ".agents/uiux/tocktutor/tocktutor.html",
+        "tests/tocktutor-gallery.test.ts"
+      ],
+      "status": "documentation and test assertions read only; not interpreted as a general route-theme requirement"
+    }
+  ],
+  "openGaps": [
+    "No tests, builds, browser launches, or native runtime launches were performed; this report makes no fresh behavior-verification claim.",
+    "The parent-observed src/main.ts setTockTutorThemeActive nativeTheme light override was not independently reviewed because Desktop Host ownership is outside this slice. The source/docs read here do not establish whether that override changes DSH system Appearance while TockTutor is active; treat the interaction as an integration question, not a confirmed defect.",
+    "Generated bundles, package dist outputs, and other generated files remain outside this review and unverified.",
+    "The root Desktop client theme bridge was only read in the recorded supporting range; this slice does not validate main/preload/provider wiring or the full route-to-nativeTheme lifecycle."
+  ],
+  "verification": {
+    "performed": [
+      "Read all assigned 51 Sidebar, Skins, and shared source/configuration files completely in bounded ranges.",
+      "Captured exact current SHA256 hashes and line counts for every assigned file; the assigned paths had no changes between the starting and current source revisions.",
+      "Read targeted cross-component source, reference, and test ranges to distinguish the canonical screenshot baseline from the general Appearance/fallback contract."
+    ],
+    "notPerformed": [
+      "No tests, builds, packaging, browser, Electron, or native runtime were run.",
+      "No product source or generated file was modified."
+    ],
+    "suggestedSafeFocusedCommand": "node --test --test-concurrency=1 tests/skins.test.ts tests/tocktutor-route.test.ts"
+  }
+}

@@ -1,0 +1,3685 @@
+{
+  "schemaVersion": 1,
+  "report": ".beads/reports/2026-10-20-tocktutor-workbench-residual-review.json",
+  "beadsIssue": "tockteam-sri5.21",
+  "scope": {
+    "pathPrefix": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/",
+    "frozenUnreadPathCount": 61,
+    "fullyReviewedCount": 61,
+    "freezeSource": ".beads/reports/2026-10-20-tocktutor-coverage-ledger.json",
+    "freezeRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+    "freezeRule": "The exact 61 paths marked unread under the Workbench package at slice start; this set was rechecked and remained unchanged before report generation.",
+    "excluded": [
+      "Parent/main/preload",
+      "shared sidebar and skins",
+      "all paths already reviewed in prior slices"
+    ]
+  },
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/.npmrc",
+      "purpose": "configuration-or-asset: .npmrc",
+      "kind": "configuration-or-asset",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 2,
+      "reviewedRanges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sha256": "b15d349f40829137f47d3ea2e00d35c88cb5db5e561d40022617ca028a0420c0",
+      "frozenSha256": "b15d349f40829137f47d3ea2e00d35c88cb5db5e561d40022617ca028a0420c0",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/cordis.patch.yml",
+      "purpose": "configuration-or-asset: cordis.patch.yml",
+      "kind": "configuration-or-asset",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 3,
+      "reviewedRanges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sha256": "d64fe3fe75632984fe2c64472af065f840dced4c90b141891b915d3fe5498e05",
+      "frozenSha256": "d64fe3fe75632984fe2c64472af065f840dced4c90b141891b915d3fe5498e05",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/scripts/generate-typert.mjs",
+      "purpose": "first-party-source: generate-typert.mjs",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 116,
+      "reviewedRanges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "sha256": "73ab9366bff26551aa1cafe718ef49ac34112c17fc81d971671373fea507eeaa",
+      "frozenSha256": "73ab9366bff26551aa1cafe718ef49ac34112c17fc81d971671373fea507eeaa",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:fs/promises",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:os",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:path",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "node:url",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "@deepseek-ai/dsh-typert-generator",
+          "to": null
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/scripts/mermaid-frame.mjs",
+      "purpose": "first-party-source: mermaid-frame.mjs",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 37,
+      "reviewedRanges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "sha256": "9a23809c8b66bc73f96f619401fc5cc570bf32c6ffe2770c6a17b26784a5c443",
+      "frozenSha256": "9a23809c8b66bc73f96f619401fc5cc570bf32c6ffe2770c6a17b26784a5c443",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "mermaid",
+          "to": null
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/assets.d.ts",
+      "purpose": "first-party-source: assets.d.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 4,
+      "reviewedRanges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sha256": "67e8ca5f62ffaba4e5679d7a655710842b976e9ef2f8e733e4326ff0e3a57358",
+      "frozenSha256": "67e8ca5f62ffaba4e5679d7a655710842b976e9ef2f8e733e4326ff0e3a57358",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/assistant-panel.ts",
+      "purpose": "first-party-source: assistant-panel.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 21,
+      "reviewedRanges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "sha256": "2aa19cfdc562cbe3cbd4225910d4dada1b4e65e857c455d355b08a160f93f732",
+      "frozenSha256": "2aa19cfdc562cbe3cbd4225910d4dada1b4e65e857c455d355b08a160f93f732",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 9,
+          "specifier": "./assistant-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 103,
+          "specifier": "./assistant-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 79,
+          "specifier": "./assistant-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/assistant-panel.test.ts",
+          "line": 9,
+          "specifier": "../src/assistant-panel.ts"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachment-download-dialog.tsx",
+      "purpose": "first-party-source: attachment-download-dialog.tsx",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 72,
+      "reviewedRanges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "sha256": "1081cd7b391f0cf27c4c436ace7ed263d1dbd0bdcffe052e5e9070193ce3538d",
+      "frozenSha256": "1081cd7b391f0cf27c4c436ace7ed263d1dbd0bdcffe052e5e9070193ce3538d",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@tockteam/ui/alert",
+          "to": "plugins/ui/src/alert.tsx"
+        },
+        {
+          "line": 2,
+          "specifier": "@tockteam/ui/button",
+          "to": "plugins/ui/src/button.tsx"
+        },
+        {
+          "line": 3,
+          "specifier": "@tockteam/ui/dialog",
+          "to": "plugins/ui/src/dialog.tsx"
+        },
+        {
+          "line": 4,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "./remote-attachments.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/remote-attachments.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 108,
+          "specifier": "./attachment-download-dialog.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/attachment-download-dialog.test.tsx",
+          "line": 3,
+          "specifier": "../src/attachment-download-dialog.tsx"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachment-preview.tsx",
+      "purpose": "first-party-source: attachment-preview.tsx",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 75,
+      "reviewedRanges": [
+        [
+          1,
+          75
+        ]
+      ],
+      "sha256": "0476d1f17b674ab8cd891f27d4fa96fc7668ada359a25a855cd2fa8b0ec8229c",
+      "frozenSha256": "0476d1f17b674ab8cd891f27d4fa96fc7668ada359a25a855cd2fa8b0ec8229c",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@tockteam/ui/alert",
+          "to": "plugins/ui/src/alert.tsx"
+        },
+        {
+          "line": 2,
+          "specifier": "@tockteam/ui/dialog",
+          "to": "plugins/ui/src/dialog.tsx"
+        },
+        {
+          "line": 3,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "./image-viewer.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/image-viewer.tsx"
+        },
+        {
+          "line": 5,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 107,
+          "specifier": "./attachment-preview.tsx"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
+          "line": 9,
+          "specifier": "./attachment-preview.tsx"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachments.ts",
+      "purpose": "first-party-source: attachments.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 29,
+      "reviewedRanges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "sha256": "18ba26fd66a865770255a8c1dff660904d75faeebadfa4917af0c2f073b64281",
+      "frozenSha256": "18ba26fd66a865770255a8c1dff660904d75faeebadfa4917af0c2f073b64281",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 130,
+          "specifier": "./attachments.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 61,
+          "specifier": "./attachments.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/remote-attachments.ts",
+          "line": 3,
+          "specifier": "./attachments.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 137,
+          "specifier": "./attachments.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/slash-link-dialog.tsx",
+          "line": 9,
+          "specifier": "./attachments.ts"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base64.ts",
+      "purpose": "first-party-source: base64.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 6,
+      "reviewedRanges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sha256": "1e145438926701d6d31c2bb84859d96aac5cf9ccbf74bd3a7cbd563d1470cd8d",
+      "frozenSha256": "1e145438926701d6d31c2bb84859d96aac5cf9ccbf74bd3a7cbd563d1470cd8d",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts",
+          "line": 2,
+          "specifier": "./base64.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts",
+          "line": 5,
+          "specifier": "./base64.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/remote-attachments.ts",
+          "line": 4,
+          "specifier": "./base64.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts",
+          "line": 8,
+          "specifier": "./base64.ts"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/file-recovery-dialog.tsx",
+      "purpose": "first-party-source: file-recovery-dialog.tsx",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 132,
+      "reviewedRanges": [
+        [
+          1,
+          132
+        ]
+      ],
+      "sha256": "ad5fac1856b518407830d4491eb2755f611f438083bcf02a4671f7090de965bc",
+      "frozenSha256": "ad5fac1856b518407830d4491eb2755f611f438083bcf02a4671f7090de965bc",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@tockteam/ui/alert",
+          "to": "plugins/ui/src/alert.tsx"
+        },
+        {
+          "line": 2,
+          "specifier": "@tockteam/ui/button",
+          "to": "plugins/ui/src/button.tsx"
+        },
+        {
+          "line": 3,
+          "specifier": "@tockteam/ui/dialog",
+          "to": "plugins/ui/src/dialog.tsx"
+        },
+        {
+          "line": 4,
+          "specifier": "@tockteam/ui/empty",
+          "to": "plugins/ui/src/empty.tsx"
+        },
+        {
+          "line": 5,
+          "specifier": "@tockteam/ui/tooltip",
+          "to": "plugins/ui/src/tooltip.tsx"
+        },
+        {
+          "line": 6,
+          "specifier": "lucide-react",
+          "to": null
+        },
+        {
+          "line": 7,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 8,
+          "specifier": "./route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 111,
+          "specifier": "./file-recovery-dialog.tsx"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/fonts/LICENSE.txt",
+      "purpose": "documentation: LICENSE.txt",
+      "kind": "documentation",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 93,
+      "reviewedRanges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "sha256": "1d41e10031ab125302780a05ec4c91d218e47db0c7e37cf315cce5e608cdc25c",
+      "frozenSha256": "1d41e10031ab125302780a05ec4c91d218e47db0c7e37cf315cce5e608cdc25c",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts",
+      "purpose": "first-party-source: host-read.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 763,
+      "reviewedRanges": [
+        [
+          1,
+          763
+        ]
+      ],
+      "sha256": "2c3490250518fd48a366bceacee757992f71bc35d85c6a0d78d95c4347b9442b",
+      "frozenSha256": "2c3490250518fd48a366bceacee757992f71bc35d85c6a0d78d95c4347b9442b",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@deepseek-ai/cordis",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "@deepseek-ai/dsh-typert-protocol",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "tockbot-note-runtime",
+          "to": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts"
+        },
+        {
+          "line": 4,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        },
+        {
+          "line": 5,
+          "specifier": "./base64.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base64.ts"
+        },
+        {
+          "line": 61,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        },
+        {
+          "line": 63,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 3,
+          "specifier": "./host-read.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 22,
+          "specifier": "./host-read.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-events.test.ts",
+          "line": 10,
+          "specifier": "../src/host-read.ts"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+      "purpose": "first-party-source: index.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 65,
+      "reviewedRanges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "sha256": "5235136d596069574af4c1d8c5023bf612d7f67e72a8a2584e2a6dca1a59a891",
+      "frozenSha256": "5235136d596069574af4c1d8c5023bf612d7f67e72a8a2584e2a6dca1a59a891",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@deepseek-ai/cordis",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:http",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "./host-read.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts"
+        },
+        {
+          "line": 4,
+          "specifier": "./mermaid-asset.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/mermaid-asset.ts"
+        },
+        {
+          "line": 22,
+          "specifier": "./host-read.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts"
+        },
+        {
+          "line": 23,
+          "specifier": "./vault-events.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-events.ts"
+        },
+        {
+          "line": 24,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        },
+        {
+          "line": 25,
+          "specifier": "./canvas.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas.ts"
+        },
+        {
+          "line": 26,
+          "specifier": "./canvas-change.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-change.ts"
+        },
+        {
+          "line": 27,
+          "specifier": "./canvas-edges.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-edges.ts"
+        },
+        {
+          "line": 28,
+          "specifier": "./canvas-geometry.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-geometry.ts"
+        },
+        {
+          "line": 29,
+          "specifier": "./canvas-identity.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-identity.ts"
+        },
+        {
+          "line": 30,
+          "specifier": "./canvas-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-links.ts"
+        },
+        {
+          "line": 31,
+          "specifier": "./canvas-nodes.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-nodes.ts"
+        },
+        {
+          "line": 32,
+          "specifier": "./canvas-provenance.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas-provenance.ts"
+        },
+        {
+          "line": 33,
+          "specifier": "./base.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base.ts"
+        },
+        {
+          "line": 34,
+          "specifier": "./base-edit.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-edit.ts"
+        },
+        {
+          "line": 35,
+          "specifier": "./base-evaluator-provenance.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-evaluator-provenance.ts"
+        },
+        {
+          "line": 36,
+          "specifier": "./base-parser.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-parser.ts"
+        },
+        {
+          "line": 37,
+          "specifier": "./base-query.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-query.ts"
+        },
+        {
+          "line": 38,
+          "specifier": "./base-spreadsheet.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-spreadsheet.ts"
+        },
+        {
+          "line": 39,
+          "specifier": "./base-view-model.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-view-model.ts"
+        },
+        {
+          "line": 40,
+          "specifier": "./base-view-provenance.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base-view-provenance.ts"
+        },
+        {
+          "line": 41,
+          "specifier": "./NotesBaseFilterTree.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFilterTree.ts"
+        },
+        {
+          "line": 42,
+          "specifier": "./NotesBaseFormula.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormula.ts"
+        },
+        {
+          "line": 43,
+          "specifier": "./NotesBaseFormulaHtml.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaHtml.ts"
+        },
+        {
+          "line": 44,
+          "specifier": "./NotesBaseFormulaIcon.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaIcon.ts"
+        },
+        {
+          "line": 45,
+          "specifier": "./NotesBaseFormulaImage.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaImage.ts"
+        },
+        {
+          "line": 46,
+          "specifier": "./NotesBaseFormulaLink.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaLink.ts"
+        },
+        {
+          "line": 47,
+          "specifier": "./NotesBaseFormulaObject.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaObject.ts"
+        },
+        {
+          "line": 48,
+          "specifier": "./NotesBaseFormulaPath.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaPath.ts"
+        },
+        {
+          "line": 49,
+          "specifier": "./NotesBaseFormulaValue.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/NotesBaseFormulaValue.ts"
+        },
+        {
+          "line": 50,
+          "specifier": "./markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown.ts"
+        },
+        {
+          "line": 51,
+          "specifier": "./live-preview.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts"
+        },
+        {
+          "line": 52,
+          "specifier": "./rich-markdown.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/rich-markdown.ts"
+        },
+        {
+          "line": 53,
+          "specifier": "./editor-commands.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-commands.ts"
+        },
+        {
+          "line": 54,
+          "specifier": "./settings.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+        },
+        {
+          "line": 55,
+          "specifier": "./properties.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/properties.ts"
+        },
+        {
+          "line": 56,
+          "specifier": "./bookmarks.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/bookmarks.ts"
+        },
+        {
+          "line": 57,
+          "specifier": "./graph.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts"
+        },
+        {
+          "line": 58,
+          "specifier": "./capture.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/capture.ts"
+        },
+        {
+          "line": 59,
+          "specifier": "./organize.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/organize.ts"
+        },
+        {
+          "line": 60,
+          "specifier": "./composer.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/composer.ts"
+        },
+        {
+          "line": 61,
+          "specifier": "./attachments.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachments.ts"
+        },
+        {
+          "line": 62,
+          "specifier": "./embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/embeds.ts"
+        },
+        {
+          "line": 63,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts"
+        },
+        {
+          "line": 64,
+          "specifier": "./search-intelligence.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/search-intelligence.ts"
+        },
+        {
+          "line": 65,
+          "specifier": "./web-viewer-panel.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/web-viewer-panel.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockbot-note-desktop/src/host-actions.ts",
+          "line": 20,
+          "specifier": "@tockteam/tocktutor-workbench"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockbot-note-desktop/tests/host-actions.test.ts",
+          "line": 5,
+          "specifier": "@tockteam/tocktutor-workbench"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts",
+          "line": 5,
+          "specifier": "@tockteam/tocktutor-workbench"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts",
+      "purpose": "first-party-source: native-actions.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 112,
+      "reviewedRanges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "sha256": "c2491f7256d560631056524c24eabd564a28ea0d28cd90acb96a4a67bbedf83b",
+      "frozenSha256": "c2491f7256d560631056524c24eabd564a28ea0d28cd90acb96a4a67bbedf83b",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "@tockteam/desktop/client",
+          "to": "src/client.ts"
+        },
+        {
+          "line": 3,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 10,
+          "specifier": "./native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 134,
+          "specifier": "./native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 98,
+          "specifier": "./native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-dialog.tsx",
+          "line": 22,
+          "specifier": "./native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-actions.test.ts",
+          "line": 13,
+          "specifier": "../src/native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-note-menu.test.tsx",
+          "line": 4,
+          "specifier": "../src/native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-vault-palette.test.tsx",
+          "line": 4,
+          "specifier": "../src/native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-blank-tabs.test.tsx",
+          "line": 5,
+          "specifier": "../src/native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-final-palette.test.tsx",
+          "line": 9,
+          "specifier": "../src/native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx",
+          "line": 5,
+          "specifier": "../src/native-actions.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-next-palette.test.tsx",
+          "line": 5,
+          "specifier": "../src/native-actions.ts"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/remote-attachments.ts",
+      "purpose": "first-party-source: remote-attachments.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 139,
+      "reviewedRanges": [
+        [
+          1,
+          139
+        ]
+      ],
+      "sha256": "818b24c790dbc2abb9d694e641d4765e74017ad27ef4707a7575b5086b23adde",
+      "frozenSha256": "818b24c790dbc2abb9d694e641d4765e74017ad27ef4707a7575b5086b23adde",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@codemirror/lang-markdown",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        },
+        {
+          "line": 3,
+          "specifier": "./attachments.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachments.ts"
+        },
+        {
+          "line": 4,
+          "specifier": "./base64.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/base64.ts"
+        },
+        {
+          "line": 5,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts"
+        },
+        {
+          "line": 6,
+          "specifier": "./live-preview.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview.ts"
+        },
+        {
+          "line": 7,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachment-download-dialog.tsx",
+          "line": 5,
+          "specifier": "./remote-attachments.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 109,
+          "specifier": "./remote-attachments.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/attachment-download-dialog.test.tsx",
+          "line": 4,
+          "specifier": "../src/remote-attachments.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/remote-attachments.test.tsx",
+          "line": 2,
+          "specifier": "../src/remote-attachments.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-attachment-download.test.tsx",
+          "line": 7,
+          "specifier": "../src/remote-attachments.ts"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/review-panel.ts",
+      "purpose": "first-party-source: review-panel.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 20,
+      "reviewedRanges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "sha256": "198be66daf1b9c28e23f026e3170e8da6cb0bb03d4de89e81cb8a58ea36ac7ce",
+      "frozenSha256": "198be66daf1b9c28e23f026e3170e8da6cb0bb03d4de89e81cb8a58ea36ac7ce",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 11,
+          "specifier": "./review-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 135,
+          "specifier": "./review-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 100,
+          "specifier": "./review-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/review-panel.test.ts",
+          "line": 8,
+          "specifier": "../src/review-panel.ts"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/slash-link-dialog.tsx",
+      "purpose": "first-party-source: slash-link-dialog.tsx",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 109,
+      "reviewedRanges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "sha256": "71277439e6f59b7ade68ea9193f9c27678d176cd6f0ad71bda544329b251d793",
+      "frozenSha256": "71277439e6f59b7ade68ea9193f9c27678d176cd6f0ad71bda544329b251d793",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "@tockteam/ui/button",
+          "to": "plugins/ui/src/button.tsx"
+        },
+        {
+          "line": 3,
+          "specifier": "@tockteam/ui/command",
+          "to": "plugins/ui/src/command.tsx"
+        },
+        {
+          "line": 4,
+          "specifier": "@tockteam/ui/dialog",
+          "to": "plugins/ui/src/dialog.tsx"
+        },
+        {
+          "line": 5,
+          "specifier": "@tockteam/ui/field",
+          "to": "plugins/ui/src/field.tsx"
+        },
+        {
+          "line": 6,
+          "specifier": "@tockteam/ui/input",
+          "to": "plugins/ui/src/input.tsx"
+        },
+        {
+          "line": 7,
+          "specifier": "./external-embeds.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/external-embeds.ts"
+        },
+        {
+          "line": 8,
+          "specifier": "@tockteam/ui/toggle-group",
+          "to": "plugins/ui/src/toggle-group.tsx"
+        },
+        {
+          "line": 9,
+          "specifier": "./attachments.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachments.ts"
+        },
+        {
+          "line": 10,
+          "specifier": "@tockteam/ui/native-select",
+          "to": "plugins/ui/src/native-select.tsx"
+        },
+        {
+          "line": 11,
+          "specifier": "./markdown-links.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-links.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
+          "line": 30,
+          "specifier": "./slash-link-dialog.tsx"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/support-dialog.tsx",
+      "purpose": "first-party-source: support-dialog.tsx",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 29,
+      "reviewedRanges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "sha256": "dcd7340e709947e3afc8c6d43c70bd4ca03c00b9baeef21c5d8fd6b06bb7bf8c",
+      "frozenSha256": "dcd7340e709947e3afc8c6d43c70bd4ca03c00b9baeef21c5d8fd6b06bb7bf8c",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@tockteam/ui/button",
+          "to": "plugins/ui/src/button.tsx"
+        },
+        {
+          "line": 2,
+          "specifier": "@tockteam/ui/dialog",
+          "to": "plugins/ui/src/dialog.tsx"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 118,
+          "specifier": "./support-dialog.tsx"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-dialog.tsx",
+      "purpose": "first-party-source: vault-dialog.tsx",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 290,
+      "reviewedRanges": [
+        [
+          1,
+          290
+        ]
+      ],
+      "sha256": "1f64b2ac2da653d68db1371a1977f63ec3d731aa98e4e9d8f71b5560a52e3f06",
+      "frozenSha256": "1f64b2ac2da653d68db1371a1977f63ec3d731aa98e4e9d8f71b5560a52e3f06",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@tockteam/ui/button",
+          "to": "plugins/ui/src/button.tsx"
+        },
+        {
+          "line": 10,
+          "specifier": "@tockteam/ui/dialog",
+          "to": "plugins/ui/src/dialog.tsx"
+        },
+        {
+          "line": 17,
+          "specifier": "@tockteam/ui/dropdown-menu",
+          "to": "plugins/ui/src/dropdown-menu.tsx"
+        },
+        {
+          "line": 18,
+          "specifier": "@tockteam/ui/input",
+          "to": "plugins/ui/src/input.tsx"
+        },
+        {
+          "line": 19,
+          "specifier": "@tockteam/ui/label",
+          "to": "plugins/ui/src/label.tsx"
+        },
+        {
+          "line": 20,
+          "specifier": "lucide-react",
+          "to": null
+        },
+        {
+          "line": 21,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 22,
+          "specifier": "./native-actions.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts"
+        },
+        {
+          "line": 23,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        },
+        {
+          "line": 24,
+          "specifier": "./workbench-glyph.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/workbench-glyph.tsx"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 116,
+          "specifier": "./vault-dialog.tsx"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-events.ts",
+      "purpose": "first-party-source: vault-events.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 86,
+      "reviewedRanges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "sha256": "bb168fed12d05318a7d25041b9e220114c56a938fe4d7518a4329276cfa3e673",
+      "frozenSha256": "bb168fed12d05318a7d25041b9e220114c56a938fe4d7518a4329276cfa3e673",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "./session.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts"
+        },
+        {
+          "line": 2,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        },
+        {
+          "line": 4,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 138,
+          "specifier": "./vault-events.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 23,
+          "specifier": "./vault-events.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 189,
+          "specifier": "./vault-events.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-events-runtime.test.ts",
+          "line": 14,
+          "specifier": "../src/vault-events.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-events.test.ts",
+          "line": 9,
+          "specifier": "../src/vault-events.ts"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/web-viewer-panel.ts",
+      "purpose": "first-party-source: web-viewer-panel.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 23,
+      "reviewedRanges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "sha256": "d55c499d32b56a989f3fa763803ea9b8bad4056124fac70721990a0e8be75053",
+      "frozenSha256": "d55c499d32b56a989f3fa763803ea9b8bad4056124fac70721990a0e8be75053",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "./types.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts"
+        }
+      ],
+      "importedBy": [
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 12,
+          "specifier": "./web-viewer-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts",
+          "line": 133,
+          "specifier": "./web-viewer-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/index.ts",
+          "line": 65,
+          "specifier": "./web-viewer-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+          "line": 101,
+          "specifier": "./web-viewer-panel.ts"
+        },
+        {
+          "from": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+          "line": 13,
+          "specifier": "../src/web-viewer-panel.ts"
+        }
+      ],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/assistant-panel.test.ts",
+      "purpose": "test-or-fixture: assistant-panel.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 122,
+      "reviewedRanges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "sha256": "e96b7a7ef3de19ebe9b3a7e2bb2b1af5d3a1648cfff43c7ec3668aa4d7ac61fc",
+      "frozenSha256": "e96b7a7ef3de19ebe9b3a7e2bb2b1af5d3a1648cfff43c7ec3668aa4d7ac61fc",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:fs/promises",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "react-dom/server",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "@deepseek-ai/dsh-client-ui-slots",
+          "to": null
+        },
+        {
+          "line": 7,
+          "specifier": "@tockteam/desktop/client",
+          "to": "src/client.ts"
+        },
+        {
+          "line": 8,
+          "specifier": "../dist/route.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js"
+        },
+        {
+          "line": 9,
+          "specifier": "../src/assistant-panel.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/assistant-panel.ts"
+        },
+        {
+          "line": 32,
+          "specifier": "../dist/client-api.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.js"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/attachment-download-dialog.test.tsx",
+      "purpose": "test-or-fixture: attachment-download-dialog.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 46,
+      "reviewedRanges": [
+        [
+          1,
+          46
+        ]
+      ],
+      "sha256": "4937f7bd8f93586ab1baf68c416df29a1eab84a41024afa0d48398a669c3705c",
+      "frozenSha256": "4937f7bd8f93586ab1baf68c416df29a1eab84a41024afa0d48398a669c3705c",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "../src/attachment-download-dialog.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachment-download-dialog.tsx"
+        },
+        {
+          "line": 4,
+          "specifier": "../src/remote-attachments.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/remote-attachments.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/attachment-transport.test.ts",
+      "purpose": "test-or-fixture: attachment-transport.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 137,
+      "reviewedRanges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "sha256": "1a6e1b2ac09ef01b5d0fb28756f97715039680bc1926eeca16635618682d0b67",
+      "frozenSha256": "1a6e1b2ac09ef01b5d0fb28756f97715039680bc1926eeca16635618682d0b67",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:crypto",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:fs/promises",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "node:os",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "node:path",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 7,
+          "specifier": "@deepseek-ai/cordis",
+          "to": null
+        },
+        {
+          "line": 8,
+          "specifier": "tockbot-note-runtime",
+          "to": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts"
+        },
+        {
+          "line": 9,
+          "specifier": "../dist/host-read.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js"
+        },
+        {
+          "line": 10,
+          "specifier": "../dist/embeds.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.js"
+        },
+        {
+          "line": 11,
+          "specifier": "../dist/rich-markdown.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/rich-markdown.js"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/attachments.test.ts",
+      "purpose": "test-or-fixture: attachments.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 16,
+      "reviewedRanges": [
+        [
+          1,
+          16
+        ]
+      ],
+      "sha256": "1d9a0822980fded91dbb2b1a60e19893a239c7f0f2bbda54046d02e051992f21",
+      "frozenSha256": "1d9a0822980fded91dbb2b1a60e19893a239c7f0f2bbda54046d02e051992f21",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "../dist/attachments.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/attachments.js"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/button-hints.test.tsx",
+      "purpose": "test-or-fixture: button-hints.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 120,
+      "reviewedRanges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "sha256": "4dd911f0540835e80588c8641e1b4560173eaf1ee117922ae47101ceeaa800c1",
+      "frozenSha256": "4dd911f0540835e80588c8641e1b4560173eaf1ee117922ae47101ceeaa800c1",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:fs",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:path",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "@testing-library/dom",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "../../../../shared/button-hints.ts",
+          "to": "plugins/shared/button-hints.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/desktop-diagnostics.test.tsx",
+      "purpose": "test-or-fixture: desktop-diagnostics.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 85,
+      "reviewedRanges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "sha256": "b867d36f2911ea9d117bb1d70378fb76e1da28104f741267f892739e15779c24",
+      "frozenSha256": "b867d36f2911ea9d117bb1d70378fb76e1da28104f741267f892739e15779c24",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "../../../../../src/tocktutor-diagnostics-command.tsx",
+          "to": "src/tocktutor-diagnostics-command.tsx"
+        },
+        {
+          "line": 4,
+          "specifier": "../../../../../src/contracts.ts",
+          "to": "src/contracts.ts"
+        },
+        {
+          "line": 5,
+          "specifier": "../../../../../plugins/sidebar/src/client/tocktutor-route.ts",
+          "to": "plugins/sidebar/src/client/tocktutor-route.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/folder-transport.test.ts",
+      "purpose": "test-or-fixture: folder-transport.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 32,
+      "reviewedRanges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "sha256": "b5a10fa45145afe37077e6a36c9a8f695d643bf6ac10bd68ad5e80410960046c",
+      "frozenSha256": "b5a10fa45145afe37077e6a36c9a8f695d643bf6ac10bd68ad5e80410960046c",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:fs/promises",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:os",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "node:path",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "@deepseek-ai/cordis",
+          "to": null
+        },
+        {
+          "line": 7,
+          "specifier": "tockbot-note-runtime",
+          "to": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts"
+        },
+        {
+          "line": 8,
+          "specifier": "../dist/index.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/index.js"
+        },
+        {
+          "line": 9,
+          "specifier": "../dist/host-read.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/host-read-transport.test.ts",
+      "purpose": "test-or-fixture: host-read-transport.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 529,
+      "reviewedRanges": [
+        [
+          1,
+          529
+        ]
+      ],
+      "sha256": "a5d2d9ada99eb6b209239cc579bef9a4630e8d16c69043e1efef852dde298c15",
+      "frozenSha256": "a5d2d9ada99eb6b209239cc579bef9a4630e8d16c69043e1efef852dde298c15",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:fs/promises",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:os",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "node:path",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "tockbot-note-runtime",
+          "to": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts"
+        },
+        {
+          "line": 6,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 7,
+          "specifier": "node:url",
+          "to": null
+        },
+        {
+          "line": 8,
+          "specifier": "typescript",
+          "to": null
+        },
+        {
+          "line": 9,
+          "specifier": "@deepseek-ai/cordis",
+          "to": null
+        },
+        {
+          "line": 10,
+          "specifier": "@deepseek-ai/dsh-typert-protocol",
+          "to": null
+        },
+        {
+          "line": 11,
+          "specifier": "../dist/index.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/index.js"
+        },
+        {
+          "line": 38,
+          "specifier": "../dist/host-read.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/host-recovery-transport.test.ts",
+      "purpose": "test-or-fixture: host-recovery-transport.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 305,
+      "reviewedRanges": [
+        [
+          1,
+          305
+        ]
+      ],
+      "sha256": "393ee057a85e4aaed46dca9b42f52a9e5ffa328aef9faa958395c1aeff747944",
+      "frozenSha256": "393ee057a85e4aaed46dca9b42f52a9e5ffa328aef9faa958395c1aeff747944",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "@deepseek-ai/cordis",
+          "to": null
+        },
+        {
+          "line": 7,
+          "specifier": "../dist/host-read.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js"
+        },
+        {
+          "line": 30,
+          "specifier": "../dist/types.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/types.js"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/loader-composition.test.ts",
+      "purpose": "test-or-fixture: loader-composition.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 552,
+      "reviewedRanges": [
+        [
+          1,
+          552
+        ]
+      ],
+      "sha256": "c6c440b97cbb3f11fe4bb00c3ae4b3a8fcbb31bb45d7adf80bbb81a1676c6af2",
+      "frozenSha256": "c6c440b97cbb3f11fe4bb00c3ae4b3a8fcbb31bb45d7adf80bbb81a1676c6af2",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:child_process",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:module",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "node:fs/promises",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "node:os",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "node:path",
+          "to": null
+        },
+        {
+          "line": 7,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 8,
+          "specifier": "node:url",
+          "to": null
+        },
+        {
+          "line": 9,
+          "specifier": "node:util",
+          "to": null
+        },
+        {
+          "line": 10,
+          "specifier": "node:vm",
+          "to": null
+        },
+        {
+          "line": 11,
+          "specifier": "@deepseek-ai/cordis",
+          "to": null
+        },
+        {
+          "line": 12,
+          "specifier": "@deepseek-ai/cordis-plugin-include",
+          "to": null
+        },
+        {
+          "line": 13,
+          "specifier": "@deepseek-ai/cordis-plugin-loader",
+          "to": null
+        },
+        {
+          "line": 14,
+          "specifier": "@deepseek-ai/dsh-client-ui-slots",
+          "to": null
+        },
+        {
+          "line": 21,
+          "specifier": "../../../test-utils.ts",
+          "to": "plugins/tocktutor/test-utils.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-actions.test.ts",
+      "purpose": "test-or-fixture: native-actions.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 227,
+      "reviewedRanges": [
+        [
+          1,
+          227
+        ]
+      ],
+      "sha256": "88d5b6b9dd838253de2be7030b132205314ee1a683bfe18a0ab736434b44d929",
+      "frozenSha256": "88d5b6b9dd838253de2be7030b132205314ee1a683bfe18a0ab736434b44d929",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "react-dom/server",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "@deepseek-ai/dsh-client-ui-slots",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "@tockteam/desktop/client",
+          "to": "src/client.ts"
+        },
+        {
+          "line": 7,
+          "specifier": "../dist/route.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js"
+        },
+        {
+          "line": 13,
+          "specifier": "../src/native-actions.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts"
+        },
+        {
+          "line": 83,
+          "specifier": "../dist/client-api.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.js"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-note-menu.test.tsx",
+      "purpose": "test-or-fixture: native-note-menu.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 146,
+      "reviewedRanges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "sha256": "f60ed1d007c14fdbcbd8bafe3c3cae95b39a12750483a7ace4d69677629ac5b1",
+      "frozenSha256": "f60ed1d007c14fdbcbd8bafe3c3cae95b39a12750483a7ace4d69677629ac5b1",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "../../tockbot-note-desktop/src/client-actions.tsx",
+          "to": "plugins/tocktutor/packages/tockbot-note-desktop/src/client-actions.tsx"
+        },
+        {
+          "line": 4,
+          "specifier": "../src/native-actions.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-recording.test.tsx",
+      "purpose": "test-or-fixture: native-recording.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 67,
+      "reviewedRanges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "sha256": "693d3249d94eb98126ba5ee1f387fb4c5a8682d060df0a6b1279db04d1f8582e",
+      "frozenSha256": "693d3249d94eb98126ba5ee1f387fb4c5a8682d060df0a6b1279db04d1f8582e",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:buffer",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../../tockbot-note-desktop/dist/client-actions.js",
+          "to": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-actions.js"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/native-vault-palette.test.tsx",
+      "purpose": "test-or-fixture: native-vault-palette.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 66,
+      "reviewedRanges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "sha256": "9917882aa9543ef0fc6590aacc5b34f0faf447adb0573eb8c91c21b83c06cecc",
+      "frozenSha256": "9917882aa9543ef0fc6590aacc5b34f0faf447adb0573eb8c91c21b83c06cecc",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "../../tockbot-note-desktop/src/client-actions.tsx",
+          "to": "plugins/tocktutor/packages/tockbot-note-desktop/src/client-actions.tsx"
+        },
+        {
+          "line": 4,
+          "specifier": "../src/native-actions.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/package-boundary.test.ts",
+      "purpose": "test-or-fixture: package-boundary.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 163,
+      "reviewedRanges": [
+        [
+          1,
+          163
+        ]
+      ],
+      "sha256": "88f09ca7cb132b0fccad939946bc8351fabdf39cecc95c673229f44f982180e2",
+      "frozenSha256": "88f09ca7cb132b0fccad939946bc8351fabdf39cecc95c673229f44f982180e2",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:child_process",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:fs",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "node:fs/promises",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "node:os",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "node:path",
+          "to": null
+        },
+        {
+          "line": 7,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 8,
+          "specifier": "node:url",
+          "to": null
+        },
+        {
+          "line": 9,
+          "specifier": "node:util",
+          "to": null
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/react-singleton.test.ts",
+      "purpose": "test-or-fixture: react-singleton.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 11,
+      "reviewedRanges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "sha256": "2ee6d4ddc0283f573a153718c1f7f059e27d5a121f7fc2fbb9835bc35aa5d5fc",
+      "frozenSha256": "2ee6d4ddc0283f573a153718c1f7f059e27d5a121f7fc2fbb9835bc35aa5d5fc",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:module",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:test",
+          "to": null
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/remote-attachments.test.tsx",
+      "purpose": "test-or-fixture: remote-attachments.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 89,
+      "reviewedRanges": [
+        [
+          1,
+          89
+        ]
+      ],
+      "sha256": "9f3635e00aa5e7e19e1f7e9f5b0308732df1604a236705cdebed4b86215bc662",
+      "frozenSha256": "9f3635e00aa5e7e19e1f7e9f5b0308732df1604a236705cdebed4b86215bc662",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "../src/remote-attachments.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/remote-attachments.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/review-panel.test.ts",
+      "purpose": "test-or-fixture: review-panel.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 172,
+      "reviewedRanges": [
+        [
+          1,
+          172
+        ]
+      ],
+      "sha256": "557da5c6125262f780d6bba200ffc44d24e0c70c667b6aa997432094dd50bf5e",
+      "frozenSha256": "557da5c6125262f780d6bba200ffc44d24e0c70c667b6aa997432094dd50bf5e",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "react-dom/server",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "@deepseek-ai/dsh-client-ui-slots",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "@tockteam/desktop/client",
+          "to": "src/client.ts"
+        },
+        {
+          "line": 7,
+          "specifier": "../dist/route.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js"
+        },
+        {
+          "line": 8,
+          "specifier": "../src/review-panel.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/review-panel.ts"
+        },
+        {
+          "line": 38,
+          "specifier": "../dist/client-api.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.js"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-attachment-download.test.tsx",
+      "purpose": "test-or-fixture: route-attachment-download.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 172,
+      "reviewedRanges": [
+        [
+          1,
+          172
+        ]
+      ],
+      "sha256": "9bf7f9e7830c1f1a714d7659ae4abcc80629952023944b3e9620d0818398d076",
+      "frozenSha256": "9bf7f9e7830c1f1a714d7659ae4abcc80629952023944b3e9620d0818398d076",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "@codemirror/view",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/commands",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 7,
+          "specifier": "../src/remote-attachments.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/remote-attachments.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-attachment-files.test.tsx",
+      "purpose": "test-or-fixture: route-attachment-files.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 350,
+      "reviewedRanges": [
+        [
+          1,
+          350
+        ]
+      ],
+      "sha256": "8574c82c376aa018ff953de36b4776082dafa3f62c34d49567d14958b12e4e24",
+      "frozenSha256": "8574c82c376aa018ff953de36b4776082dafa3f62c34d49567d14958b12e4e24",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-editor-readiness.test.tsx",
+      "purpose": "test-or-fixture: route-editor-readiness.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 120,
+      "reviewedRanges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "sha256": "35a6effe50205aa93f65728e9f7f34ef2598ea7a7d6451290a655ce1e2efeb88",
+      "frozenSha256": "35a6effe50205aa93f65728e9f7f34ef2598ea7a7d6451290a655ce1e2efeb88",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 10,
+          "specifier": "react",
+          "to": null
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-editor-tools.test.tsx",
+      "purpose": "test-or-fixture: route-editor-tools.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 247,
+      "reviewedRanges": [
+        [
+          1,
+          247
+        ]
+      ],
+      "sha256": "c18d0dfd250f1ed76f3d4d9ab6e124c1424f7fc1985bcde12e951f5218b24deb",
+      "frozenSha256": "c18d0dfd250f1ed76f3d4d9ab6e124c1424f7fc1985bcde12e951f5218b24deb",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "@codemirror/view",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/commands",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 7,
+          "specifier": "../src/settings.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-gallery-palette.test.tsx",
+      "purpose": "test-or-fixture: route-gallery-palette.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 293,
+      "reviewedRanges": [
+        [
+          1,
+          293
+        ]
+      ],
+      "sha256": "8d43a4aaf23531371cc596cfefc6b5bede816b30ccac3147b39f8d00902b1a0c",
+      "frozenSha256": "8d43a4aaf23531371cc596cfefc6b5bede816b30ccac3147b39f8d00902b1a0c",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "@milkdown/prose/state",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "@milkdown/prose/history",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "../src/live-preview-editor.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx"
+        },
+        {
+          "line": 6,
+          "specifier": "../src/markdown-palette.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts"
+        },
+        {
+          "line": 7,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 8,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-insert-base.test.tsx",
+      "purpose": "test-or-fixture: route-insert-base.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 123,
+      "reviewedRanges": [
+        [
+          1,
+          123
+        ]
+      ],
+      "sha256": "efc0e3e9cc23024559dcbdf1a0f6b1efd94d3637b65c98d21b6fa4cb77fcbcd8",
+      "frozenSha256": "efc0e3e9cc23024559dcbdf1a0f6b1efd94d3637b65c98d21b6fa4cb77fcbcd8",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "@codemirror/view",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "@codemirror/commands",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-next-palette.test.tsx",
+      "purpose": "test-or-fixture: route-next-palette.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 387,
+      "reviewedRanges": [
+        [
+          1,
+          387
+        ]
+      ],
+      "sha256": "2193a3c08f069e4a866bb082c6de70dff2550b4561c15a99232d00399304e9c4",
+      "frozenSha256": "2193a3c08f069e4a866bb082c6de70dff2550b4561c15a99232d00399304e9c4",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 5,
+          "specifier": "../src/native-actions.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-palette-actions.test.tsx",
+      "purpose": "test-or-fixture: route-palette-actions.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 374,
+      "reviewedRanges": [
+        [
+          1,
+          374
+        ]
+      ],
+      "sha256": "b25ba5dd6bb888be8fa2faaff754e895ec8a8b3e3154624d018dcf436bb1f8b2",
+      "frozenSha256": "b25ba5dd6bb888be8fa2faaff754e895ec8a8b3e3154624d018dcf436bb1f8b2",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-palette-workflows.test.tsx",
+      "purpose": "test-or-fixture: route-palette-workflows.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 174,
+      "reviewedRanges": [
+        [
+          1,
+          174
+        ]
+      ],
+      "sha256": "333ff068fa8ff23fc3828b0572cb98db23447f6cb0fb7d7b59d8ad984078b8c2",
+      "frozenSha256": "333ff068fa8ff23fc3828b0572cb98db23447f6cb0fb7d7b59d8ad984078b8c2",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-recovery-dialog.test.tsx",
+      "purpose": "test-or-fixture: route-recovery-dialog.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 204,
+      "reviewedRanges": [
+        [
+          1,
+          204
+        ]
+      ],
+      "sha256": "3e214f6572336a16fc32f9b69fbc4a5d0288768eb696cd6772470be5236a8f90",
+      "frozenSha256": "3e214f6572336a16fc32f9b69fbc4a5d0288768eb696cd6772470be5236a8f90",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-support-commands.test.tsx",
+      "purpose": "test-or-fixture: route-support-commands.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 33,
+      "reviewedRanges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "sha256": "ac6a58adb9593b4ca490b166944b2868c500b4c2ae24056b99eab0f185577b2b",
+      "frozenSha256": "ac6a58adb9593b4ca490b166944b2868c500b4c2ae24056b99eab0f185577b2b",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-theme-palette.test.tsx",
+      "purpose": "test-or-fixture: route-theme-palette.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 209,
+      "reviewedRanges": [
+        [
+          1,
+          209
+        ]
+      ],
+      "sha256": "9731cb67b5fe8e512fcece91882a7ca081b774dd274c5d24baf8d9771edd4227",
+      "frozenSha256": "9731cb67b5fe8e512fcece91882a7ca081b774dd274c5d24baf8d9771edd4227",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../../../../skins/src/client/plugin.tsx",
+          "to": "plugins/skins/src/client/plugin.tsx"
+        },
+        {
+          "line": 5,
+          "specifier": "../../../../skins/src/client/i18n.ts",
+          "to": "plugins/skins/src/client/i18n.ts"
+        },
+        {
+          "line": 6,
+          "specifier": "../../../../skins/src/client/skin-controller.ts",
+          "to": "plugins/skins/src/client/skin-controller.ts"
+        },
+        {
+          "line": 7,
+          "specifier": "../../../../sidebar/src/client/tocktutor-route.ts",
+          "to": "plugins/sidebar/src/client/tocktutor-route.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-writing-palette.test.tsx",
+      "purpose": "test-or-fixture: route-writing-palette.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 227,
+      "reviewedRanges": [
+        [
+          1,
+          227
+        ]
+      ],
+      "sha256": "93882623745ac81064eddb1aba4c6f3aeb861cd1e122e7415125553692e3583f",
+      "frozenSha256": "93882623745ac81064eddb1aba4c6f3aeb861cd1e122e7415125553692e3583f",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 5,
+          "specifier": "../src/settings.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/shared-alert-dialog.test.tsx",
+      "purpose": "test-or-fixture: shared-alert-dialog.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 42,
+      "reviewedRanges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "sha256": "c74b02f070c27c7794e39ecda909e8f20ecf7b240db10178a14c1214435fd00e",
+      "frozenSha256": "c74b02f070c27c7794e39ecda909e8f20ecf7b240db10178a14c1214435fd00e",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 13,
+          "specifier": "@tockteam/ui/alert-dialog",
+          "to": "plugins/ui/src/alert-dialog.tsx"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-events-runtime.test.ts",
+      "purpose": "test-or-fixture: vault-events-runtime.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 357,
+      "reviewedRanges": [
+        [
+          1,
+          357
+        ]
+      ],
+      "sha256": "027266e9bb549c9522fb1ee824533ce183f7e2e275180561683a4935c54f32a7",
+      "frozenSha256": "027266e9bb549c9522fb1ee824533ce183f7e2e275180561683a4935c54f32a7",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:fs/promises",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:os",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "node:path",
+          "to": null
+        },
+        {
+          "line": 5,
+          "specifier": "node:module",
+          "to": null
+        },
+        {
+          "line": 6,
+          "specifier": "node:url",
+          "to": null
+        },
+        {
+          "line": 7,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 8,
+          "specifier": "@deepseek-ai/cordis",
+          "to": null
+        },
+        {
+          "line": 9,
+          "specifier": "../../../../../scripts/note-vault-event-forwarding.mjs",
+          "to": "scripts/note-vault-event-forwarding.mjs"
+        },
+        {
+          "line": 10,
+          "specifier": "tockbot-note-runtime",
+          "to": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts"
+        },
+        {
+          "line": 11,
+          "specifier": "../dist/route.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js"
+        },
+        {
+          "line": 12,
+          "specifier": "../dist/host-read.js",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js"
+        },
+        {
+          "line": 13,
+          "specifier": "../src/route.tsx",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx"
+        },
+        {
+          "line": 14,
+          "specifier": "../src/vault-events.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-events.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-events.test.ts",
+      "purpose": "test-or-fixture: vault-events.test.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 93,
+      "reviewedRanges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "sha256": "94af0d3f280b1c52c0d6f6fb19e812896e5075d581377776bf35ef17c44c6fbc",
+      "frozenSha256": "94af0d3f280b1c52c0d6f6fb19e812896e5075d581377776bf35ef17c44c6fbc",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "node:assert/strict",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "node:fs/promises",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "node:test",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "@deepseek-ai/dsh-typert-protocol",
+          "to": null
+        },
+        {
+          "line": 9,
+          "specifier": "../src/vault-events.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-events.ts"
+        },
+        {
+          "line": 10,
+          "specifier": "../src/host-read.ts",
+          "to": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vitest.setup.ts",
+      "purpose": "test-or-fixture: vitest.setup.ts",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 37,
+      "reviewedRanges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "sha256": "c947eaa9bb383a13d7114a44d138efd06df6998e481ebdf50940eeb819baf407",
+      "frozenSha256": "c947eaa9bb383a13d7114a44d138efd06df6998e481ebdf50940eeb819baf407",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/web-clip-lifecycle.test.tsx",
+      "purpose": "test-or-fixture: web-clip-lifecycle.test.tsx",
+      "kind": "test-or-fixture",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 279,
+      "reviewedRanges": [
+        [
+          1,
+          279
+        ]
+      ],
+      "sha256": "68337b3f2488290a53261d39af8d9069ff4fe93e36b33f5b0b83350e38232e60",
+      "frozenSha256": "68337b3f2488290a53261d39af8d9069ff4fe93e36b33f5b0b83350e38232e60",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "@testing-library/react",
+          "to": null
+        },
+        {
+          "line": 2,
+          "specifier": "react",
+          "to": null
+        },
+        {
+          "line": 3,
+          "specifier": "vitest",
+          "to": null
+        },
+        {
+          "line": 4,
+          "specifier": "../../tockbot-web-clip/src/client.tsx",
+          "to": "plugins/tocktutor/packages/tockbot-web-clip/src/client.tsx"
+        },
+        {
+          "line": 5,
+          "specifier": "../../tockbot-web-clip/src/viewer.ts",
+          "to": "plugins/tocktutor/packages/tockbot-web-clip/src/viewer.ts"
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tsconfig.build.json",
+      "purpose": "configuration-or-asset: tsconfig.build.json",
+      "kind": "configuration-or-asset",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 17,
+      "reviewedRanges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "sha256": "cbf20b4b48cbd3f0a0dd9567789c56e12f24909a53b521278ced52994281ca1a",
+      "frozenSha256": "cbf20b4b48cbd3f0a0dd9567789c56e12f24909a53b521278ced52994281ca1a",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tsconfig.json",
+      "purpose": "configuration-or-asset: tsconfig.json",
+      "kind": "configuration-or-asset",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 27,
+      "reviewedRanges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "sha256": "81c2409c70cb0d784e1661060750ee4a5309081a47637d462983fa2ae6fdd78f",
+      "frozenSha256": "81c2409c70cb0d784e1661060750ee4a5309081a47637d462983fa2ae6fdd78f",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [],
+      "importedBy": [],
+      "findingIds": []
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/vitest.config.ts",
+      "purpose": "first-party-source: vitest.config.ts",
+      "kind": "first-party-source",
+      "inclusionReasons": [
+        "TockTutor workspace",
+        "TockTutor name/service/configuration reference"
+      ],
+      "status": "fully-reviewed",
+      "lineCount": 12,
+      "reviewedRanges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "sha256": "6c76e39879b565d283c60d4ab6e599688a2da4e6266d05b31d7f67a22ce1556e",
+      "frozenSha256": "6c76e39879b565d283c60d4ab6e599688a2da4e6266d05b31d7f67a22ce1556e",
+      "sourceRevision": "3eaf05962887dedba00137e699383c6ba8817381",
+      "dependencies": [
+        {
+          "line": 1,
+          "specifier": "vitest/config",
+          "to": null
+        }
+      ],
+      "importedBy": [],
+      "findingIds": []
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "reviewNotes": [
+    "Reviewed active-vault guards, cancellation, event subscription cleanup, transport validation, and the public route request flow represented by the frozen slice.",
+    "Host read and recovery transports validate bounded inputs, vault identity/generation, revisions, safe paths, cancellation, and response records; focused tests cover the corresponding failures and recovery paths.",
+    "Remote attachment tests cover URL/path validation, response limits, staging and partial failure, owner changes, cancellation, and overwrite behavior.",
+    "Vault event tests cover exact payload shape, current vault identity/generation, subscription teardown, and runtime forwarding.",
+    "Native actions and recording tests cover owner props, authorization boundaries, cancellation, and acquired media cleanup.",
+    "Package boundary and Loader composition tests invoke packing or installation and were read but not run under this slice’s no-pack/no-install constraint."
+  ],
+  "unverifiedConcerns": [
+    {
+      "topic": "Concurrent Desktop vault selection synchronization",
+      "status": "unverified; not a confirmed finding",
+      "evidence": [
+        "NoteVaultRuntime.synchronizeDesktopSelection captures the current runtime state/root, asks the Desktop provider to adopt that same canonical path and identity, and validates that the captured runtime state is still current before recording the returned claim.",
+        "DesktopPickerOwner.adoptVaultSelection binds the supplied current runtime selection into the Desktop owner boundary; it does not change NoteVaultRuntime active selection. DesktopPickerChannel dispatches calls independently, and the owner has no explicit serialized mutation queue around adopt/bind; both operations can await clearSessions before writing the owner boundary.",
+        "Workbench currentVault captures the runtime reference before synchronization and returns that captured reference after the await. The public route then uses that reference for tree reads; runtime expected-vault validation rejects a changed generation before tree content is accepted as ready."
+      ],
+      "lineReferences": {
+        "runtimeSync": [
+          3840,
+          3915
+        ],
+        "runtimeCaptureChecks": [
+          3815,
+          3837
+        ],
+        "runtimeTransitionAbortAndCommit": [
+          4219,
+          4295
+        ],
+        "hostCurrentVault": [
+          397,
+          405
+        ],
+        "routeCurrentVaultAndTreeGate": [
+          2830,
+          2841
+        ],
+        "routeLoadErrorGate": [
+          2894,
+          2897
+        ],
+        "desktopOwnerAdopt": [
+          678,
+          726
+        ],
+        "desktopOwnerBind": [
+          729,
+          770
+        ],
+        "channelDispatch": [
+          219,
+          237,
+          273,
+          294
+        ]
+      },
+      "unresolvedQuestion": "No public-path run in this assignment demonstrated a route-ready stale vault or accepted stale content. A focused interleaving test may be warranted if the owner-boundary mismatch can be shown to cause more than fail-closed rejection or temporary availability loss."
+    },
+    {
+      "topic": "Type coverage for TSX tests",
+      "status": "unverified; not a confirmed finding",
+      "evidence": "The frozen tsconfig includes tests/**/*.ts but not tests/**/*.tsx, while Vitest config does not declare type checking. The package test/typecheck scripts were outside this slice and no typecheck was run.",
+      "followUp": "Confirm the package’s intended CI type-check command and whether TSX test files are included there."
+    }
+  ],
+  "directTestSuggestions": [
+    {
+      "purpose": "Resolve the Desktop selection interleaving concern only if an externally observable stale route state is suspected.",
+      "candidate": "A focused Host gateway/runtime test with delayed Desktop adopt, concurrent activation or close, and the real public currentVault -> tree request path; assert that no stale vault reaches ready state and that owner release does not clear the newer boundary.",
+      "runStatus": "suggested; not run"
+    },
+    {
+      "purpose": "Exercise transport validators and cancellation without invoking packaging.",
+      "candidates": [
+        "tests/host-read-transport.test.ts",
+        "tests/host-recovery-transport.test.ts",
+        "tests/attachment-transport.test.ts",
+        "tests/folder-transport.test.ts",
+        "tests/vault-events.test.ts",
+        "tests/vault-events-runtime.test.ts"
+      ],
+      "runStatus": "suggested; not run"
+    },
+    {
+      "purpose": "Exercise focused dialog, attachment, recovery, palette, and native action flows after the parent’s build checkpoint is stable.",
+      "candidates": [
+        "tests/attachment-download-dialog.test.tsx",
+        "tests/route-attachment-download.test.tsx",
+        "tests/route-attachment-files.test.tsx",
+        "tests/route-recovery-dialog.test.tsx",
+        "tests/native-actions.test.ts",
+        "tests/native-note-menu.test.tsx",
+        "tests/native-recording.test.tsx",
+        "tests/route-palette-actions.test.tsx",
+        "tests/route-palette-workflows.test.tsx"
+      ],
+      "runStatus": "suggested; not run"
+    }
+  ],
+  "verification": {
+    "sourceEdits": [],
+    "generatedOutputEdits": [],
+    "testsRun": [],
+    "buildsRun": [],
+    "packageOrInstallCommandsRun": [],
+    "browserOrNativeRuns": [],
+    "inventoryCheck": {
+      "outcome": "All 61 frozen files match their ledger SHA-256 and line counts.",
+      "exactCommand": "Node.js SHA-256/readline-count comparison against .beads/reports/2026-10-20-tocktutor-coverage-ledger.json"
+    },
+    "readMethod": {
+      "commandTemplate": "nl -ba <path> | sed -n \"<start>,<end>p\"",
+      "outcome": "All 61 frozen paths were read to EOF using line-numbered bounded chunks; reviewedRanges records complete coverage. Initially truncated outputs were re-read in full bounded ranges before review."
+    },
+    "dependencyProvenance": {
+      "source": ".beads/reports/2026-10-20-tocktutor-coverage-ledger.json importEdges",
+      "method": "Recorded each frozen path’s direct outgoing and incoming static AST import/export edges; null targets denote external or unresolved package imports."
+    },
+    "gaps": [
+      "No tests, builds, package packing/installations, browser session, or native application were launched in this review slice.",
+      "The Desktop synchronization concern remains unverified and is not counted as a finding."
+    ]
+  },
+  "supportingPartialReads": [
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts",
+      "ranges": [
+        [
+          3740,
+          3915
+        ],
+        [
+          4215,
+          4295
+        ]
+      ],
+      "status": "partial-context-only",
+      "reviewCredit": false,
+      "purpose": "Trace captured state and activation guards used by the synchronization concern."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts",
+      "ranges": [
+        [
+          380,
+          405
+        ]
+      ],
+      "status": "partial-context-only",
+      "reviewCredit": false,
+      "purpose": "Trace the currentVault synchronization call and captured return value."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+      "ranges": [
+        [
+          2830,
+          2841
+        ],
+        [
+          2894,
+          2897
+        ]
+      ],
+      "status": "partial-context-only",
+      "reviewCredit": false,
+      "purpose": "Trace stale-response and route-ready gates."
+    },
+    {
+      "path": "src/desktop-picker-owner.ts",
+      "ranges": [
+        [
+          678,
+          795
+        ]
+      ],
+      "status": "partial-context-only",
+      "reviewCredit": false,
+      "purpose": "Trace adopt/bind/release ownership only. Parent confirmed the active diff changes only line 1772; full picker review and hash ownership remain with webclip_review."
+    },
+    {
+      "path": "src/desktop-picker-channel.ts",
+      "ranges": [
+        [
+          219,
+          294
+        ]
+      ],
+      "status": "partial-context-only",
+      "reviewCredit": false,
+      "purpose": "Trace independent dispatch and completion handling."
+    },
+    {
+      "path": "src/desktop-picker-provider.ts",
+      "ranges": [
+        [
+          325,
+          423
+        ]
+      ],
+      "status": "partial-context-only",
+      "reviewCredit": false,
+      "purpose": "Trace the Runtime adapter to the Desktop picker owner transport."
+    }
+  ]
+}

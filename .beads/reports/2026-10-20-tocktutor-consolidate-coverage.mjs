@@ -22,6 +22,7 @@ const reports = [
   'editors-review', 'desktop-capabilities-review', 'packaging-review',
   'workbench-navigation-review',
   'surface-runtime-review', 'parent-desktop-review',
+  'shared-browser-review', 'workbench-residual-review',
 ]
 const accepted = []
 const staleAttestations = []
@@ -86,6 +87,17 @@ for (const suffix of reports) {
     for (const [start, end] of ranges) assert.ok(Number.isSafeInteger(start) && Number.isSafeInteger(end) && start >= 1 && end >= start && end <= lineCount, `Invalid partial range: ${entry.path}`)
     if (current.status !== 'fully-reviewed') Object.assign(current, { scope: 'in-scope', status: 'partially-reviewed', purpose: entry.purpose, reviewer: report.reviewer, reviewedRanges: ranges, readingEvidence: { report: path, reportSha256: hash(readFileSync(path)) }, reviewNotes: 'Only the explicitly attested shared code paths have reading credit.' })
   }
+  for (const entry of report.generatedTrace ?? []) {
+    const current = files.get(entry.path)
+    assert.equal(current?.kind, 'generated', `Generated trace needs generated classification: ${entry.path}`)
+    assert.equal(hash(readFileSync(entry.path)), entry.sha256, `Generated trace hash drift: ${entry.path}`)
+    assert.equal(hash(readFileSync(entry.source)), entry.sourceSha256, `Generated source hash drift: ${entry.path}`)
+    assert.equal(hash(readFileSync(entry.generator)), entry.generatorSha256, `Generator hash drift: ${entry.path}`)
+    Object.assign(current, { status: entry.status, reviewer: report.reviewer, reviewedRanges: [], generatedVerification: { ...entry, report: path }, reviewNotes: entry.limitations })
+    const provenance = ledger.generatedProvenance.find(file => file.path === entry.path)
+    assert.ok(provenance, `Generated trace missing inventory provenance: ${entry.path}`)
+    provenance.verifiedBuild = current.generatedVerification
+  }
   const reportFindings = Array.isArray(report.findings) ? report.findings : report.findings?.items ?? []
   for (const rawFinding of reportFindings) {
     const finding = suffix === 'base-formula-review' && rawFinding.id === 1
@@ -96,6 +108,17 @@ for (const suffix of reports) {
     findings.set(finding.id, { ...previous, ...finding, report: path })
   }
   accepted.push({ report: path, sha256: hash(readFileSync(path)), fullFiles })
+}
+
+const assetReportPath = '.beads/reports/2026-10-20-tocktutor-assets-review.json'
+if (existsSync(assetReportPath)) {
+  const report = JSON.parse(readFileSync(assetReportPath, 'utf8'))
+  for (const entry of report.assets) {
+    const current = files.get(entry.path)
+    assert.equal(current?.kind, 'binary-asset', `Asset metadata must not grant code-reading credit: ${entry.path}`)
+    assert.equal(hash(readFileSync(entry.path)), entry.sha256, `Asset metadata hash drift: ${entry.path}`)
+    Object.assign(current, { purpose: entry.purpose, status: entry.coordinatorDisposition ?? 'asset-metadata-inventoried', reviewer: entry.coordinatorReviewer ?? '/root/package_provenance', reviewedRanges: [], assetVerification: { report: assetReportPath, reportSha256: hash(readFileSync(assetReportPath)), category: entry.category, format: entry.format, dimensions: entry.dimensions, bytes: entry.bytes, visualInspection: entry.visualInspection ?? false }, reviewNotes: entry.coordinatorNotes ?? entry.status })
+  }
 }
 
 verifyTockTutorBuildManifest()

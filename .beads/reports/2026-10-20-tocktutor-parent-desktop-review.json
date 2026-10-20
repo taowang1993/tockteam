@@ -18,41 +18,137 @@
         ]
       ],
       "reviewer": "/root"
-    }
-  ],
-  "partialFiles": [
+    },
     {
       "path": "src/main.ts",
-      "purpose": "Main process vault capability ownership, dispatch lease cancellation, isolated print/popout windows, preview environment scrubbing, Web Clip hardening and renderer permission/IPC guards",
+      "purpose": "Complete main-process integration: vault/session/caller capability setup; isolated windows, native IPC, Web Clip, route delivery/readiness, shared Launcher boundaries, appearance and process/resource shutdown. Private provider implementation internals are separately scoped.",
       "sha256": "e9299d5d31ff7886c3ae7630687c1ea1f3fa595c954bff3d4b708b3556a8a291",
       "lineCount": 5225,
-      "status": "partially-reviewed",
+      "status": "fully-reviewed",
       "reviewedRanges": [
         [
           1,
-          270
-        ],
-        [
-          608,
-          1590
-        ],
-        [
-          3850,
           5225
         ]
       ],
-      "reviewer": "/root"
+      "reviewer": "/root",
+      "reviewRevision": "2b19d0e7eaf974cbdfffc700281405ad4e37fa59"
+    },
+    {
+      "path": ".agents/references/tocktutor.md",
+      "purpose": "Complete current product/composition/security/lifecycle/package/verification contract; historical evidence claims require independent revalidation",
+      "sha256": "2881556d00055bc62e48fa8b0b8c876a94aa1b5050b8a05657472d03e1710c35",
+      "lineCount": 455,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          455
+        ]
+      ],
+      "reviewer": "/root",
+      "reviewRevision": "2b19d0e7eaf974cbdfffc700281405ad4e37fa59"
+    },
+    {
+      "path": "client.d.ts",
+      "purpose": "Hand-authored public browser-only Desktop/TockTutor route, dispatch and capability contract",
+      "sha256": "cf100a52d693b6c10f9450d1f3c94eed4629d4abebf7781f9b885e1f9d77d9fe",
+      "lineCount": 91,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          91
+        ]
+      ],
+      "reviewer": "/root",
+      "reviewRevision": "2b19d0e7eaf974cbdfffc700281405ad4e37fa59"
+    },
+    {
+      "path": "dsh-source.json",
+      "purpose": "Exact published DSH and assembly package-manager integrity pins",
+      "sha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+      "lineCount": 9,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          9
+        ]
+      ],
+      "reviewer": "/root",
+      "reviewRevision": "2b19d0e7eaf974cbdfffc700281405ad4e37fa59"
+    },
+    {
+      "path": "tsconfig.json",
+      "purpose": "Root strict no-emit typecheck boundary; nested TockTutor workspace intentionally excluded",
+      "sha256": "2995cae3e6bab644c160010945b68b4fc5533cd0834b17357edb935997f07497",
+      "lineCount": 31,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "reviewer": "/root",
+      "reviewRevision": "2b19d0e7eaf974cbdfffc700281405ad4e37fa59"
+    },
+    {
+      "path": ".gitignore",
+      "purpose": "Generated/runtime/dependency/report ownership exclusions and explicit tracked TockTutor outputs",
+      "sha256": "d327d0027bb041cf4525e7b1d9b779874b941cbc554efff1d958b135742155c0",
+      "lineCount": 24,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          24
+        ]
+      ],
+      "reviewer": "/root",
+      "reviewRevision": "2b19d0e7eaf974cbdfffc700281405ad4e37fa59"
+    },
+    {
+      "path": ".gitmodules",
+      "purpose": "Pinned sidebar and TUI upstream source locations; submodule internals separately inventoried",
+      "sha256": "ba415238407896e06573464a8ce5bcf8854f1f112083c677550247ab2c0b0ff3",
+      "lineCount": 8,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "reviewer": "/root",
+      "reviewRevision": "2b19d0e7eaf974cbdfffc700281405ad4e37fa59"
+    },
+    {
+      "path": ".npmrc",
+      "purpose": "Root dependency install policy disables auto peer installation and defines release-age exception",
+      "sha256": "044c80074d63f2301f24fad70c6261e80984f9ed6035a9f94a34a15902364a0e",
+      "lineCount": 2,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "reviewer": "/root",
+      "reviewRevision": "2b19d0e7eaf974cbdfffc700281405ad4e37fa59"
     }
   ],
-  "scope": "Parent direct Desktop preload and main integration reading; in-progress shared code coverage.",
+  "partialFiles": [],
+  "scope": "Parent complete main/preload integration and current public/root reference/configuration reading. Native execution and other per-file review slices remain separate.",
   "gaps": [
-    "Main remaining surrounding lifecycle/menu/readiness code has not yet all been read.",
-    "No native launch attempted; focused integration tests and root gate still pending."
+    "Shared Launcher/provider implementation internals, residual files, historical claims and required full/native/installed gates remain tracked separately. No Electron launch attempted."
   ],
   "unverifiedConcerns": [
     {
       "path": "src/main.ts:1557",
-      "detail": "TockTutor activation forces nativeTheme to light. Need compare current client theme contracts and actual Desktop appearance before classifying; no confirmed bug."
+      "detail": "Activation sets nativeTheme light, while DSH Appearance remains authoritative in the client and skins follow its semantic tokens. Canonical dark/no-skin comparison requirements do not establish a general nativeTheme contract. No confirmed defect from source; actual native appearance remains unverified."
     }
   ],
   "verification": {
@@ -68,6 +164,37 @@
       "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
       "passed": true,
       "log": "/tmp/tocktutor-root-current-types-20261020.log"
+    },
+    "desktopCapabilities": {
+      "report": ".beads/reports/2026-10-20-tocktutor-desktop-parent-test-gate.json",
+      "passed": 146,
+      "failed": 0,
+      "cleanupVerified": true
+    },
+    "currentRootBuild": {
+      "report": ".beads/reports/2026-10-20-tocktutor-root-build-current.json",
+      "passed": true,
+      "generatedDistOutputs": 205,
+      "cleanupVerified": true,
+      "sourcePinsUnchanged": true,
+      "nativeExecution": false
     }
-  }
+  },
+  "generatedTrace": [
+    {
+      "path": "host.d.ts",
+      "sha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841",
+      "source": "src/host-contract.ts",
+      "sourceSha256": "2d113c9a1be4f1c43d4cb540f15a071b91a3e7d6085edbaef5bc82c336de6ec2",
+      "generator": "scripts/build.mjs",
+      "generatorSha256": "e6c5bff66f3f31842dfeaea0b7d7c79e6731c2783dd3c0b3debaefa972cc8f5c",
+      "receipt": ".beads/reports/2026-10-20-tocktutor-root-build-current.json",
+      "status": "generated-traced-single-build",
+      "limitations": "Declaration-only tsc output copied from the Host contract by the successful root build. No source-reading credit and no two-build reproducibility claim for this root output.",
+      "generatorLines": [
+        393,
+        411
+      ]
+    }
+  ]
 }
