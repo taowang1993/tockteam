@@ -85,6 +85,37 @@ struct Sink {
   };
   bool empty() { CGContextClipToRect(context,CGRectZero); return true; }
   template<class Draw> bool intersect(Draw draw) { return intersectCoverage(context,draw); }
+  template<class Mask, class Target> bool masked(Mask mask, Target target) {
+    // Both child sinks keep the device basis and share the one decoded-image
+    // cache. The walker charged these three fixed surfaces before this call.
+    Owned<CGContextRef> color(CGBitmapContextCreate(nullptr,32,32,8,128,space,kCGImageAlphaPremultipliedLast|kCGBitmapByteOrder32Big));
+    if (!color.value) return false;
+    CGContextClearRect(color.value,CGRectMake(0,0,32,32));
+    Sink coverageSink{color.value,space,images}; if (!mask(coverageSink)) return false;
+    Owned<CGColorSpaceRef> gray(CGColorSpaceCreateDeviceGray()); if (!gray.value) return false;
+    Owned<CGContextRef> monochrome(CGBitmapContextCreate(nullptr,32,32,8,32,gray.value,kCGImageAlphaNone));
+    if (!monochrome.value) return false;
+    const auto *rgba=static_cast<const uint8_t *>(CGBitmapContextGetData(color.value));
+    auto *samples=static_cast<uint8_t *>(CGBitmapContextGetData(monochrome.value));
+    if (!rgba || !samples || CGBitmapContextGetBytesPerRow(color.value)!=128 || CGBitmapContextGetBytesPerRow(monochrome.value)!=32) return false;
+    for (size_t i=0;i<1024;++i) {
+      auto value=UserRaycastMenuSVGMask::luminance({rgba[4*i],rgba[4*i+1],rgba[4*i+2],rgba[4*i+3]});
+      if (!value) return false;
+      samples[i]=*value;
+    }
+    // Snapshots retain their CoreGraphics-owned storage. No provider refers
+    // to a temporary stack/vector after this synchronous operation returns.
+    Owned<CGImageRef> coverage(CGBitmapContextCreateImage(monochrome.value)); if (!coverage.value) return false;
+    Owned<CGContextRef> isolated(CGBitmapContextCreate(nullptr,32,32,8,128,space,kCGImageAlphaPremultipliedLast|kCGBitmapByteOrder32Big));
+    if (!isolated.value) return false;
+    CGContextClearRect(isolated.value,CGRectMake(0,0,32,32));
+    Sink targetSink{isolated.value,space,images}; if (!target(targetSink)) return false;
+    Owned<CGImageRef> image(CGBitmapContextCreateImage(isolated.value)); if (!image.value) return false;
+    State state(context);
+    CGContextClipToMask(context,CGRectMake(0,0,32,32),coverage.value);
+    CGContextDrawImage(context,CGRectMake(0,0,32,32),image.value);
+    return true;
+  }
   bool push(const std::optional<UserRaycastMenuSVGWalk::Clip>& clip, double opacity) {
     CGContextSaveGState(context);
     if (clip) {

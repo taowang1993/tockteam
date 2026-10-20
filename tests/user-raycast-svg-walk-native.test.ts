@@ -84,7 +84,7 @@ struct ClipObserver {
   }
 };
 struct Observer {
-  NSInteger failPush = -1; bool failPaint = false, failImage = false; NSUInteger attempts = 0;
+  NSInteger failPush = -1; bool failPaint = false, failImage = false, failMaskPaint=false, failTargetPaint=false, failComposite=false; NSUInteger attempts = 0;
   NSMutableArray *pushes = [NSMutableArray array];
   NSMutableArray *pops = [NSMutableArray array];
   NSMutableArray *paints = [NSMutableArray array];
@@ -92,6 +92,22 @@ struct Observer {
   NSMutableArray *clips = [NSMutableArray array];
   NSMutableSet *sources = [NSMutableSet set];
   ClipControls control;
+  NSMutableArray *events=[NSMutableArray array];
+  NSMutableArray *timeline=[NSMutableArray array];
+  NSString *role=@"root";
+  template<class Mask, class Target> bool masked(Mask mask, Target target) {
+    [events addObject:@{@"op":@"mask-begin",@"role":role}];
+    NSString *parentRole=role; role=[parentRole stringByAppendingString:@"/mask"];
+    [timeline addObject:@{@"op":@"mask-begin",@"role":parentRole}];
+    bool ok=mask(*this); role=parentRole;
+    [events addObject:@{@"op":@"mask-end",@"role":role}]; [timeline addObject:@{@"op":@"mask-end",@"role":role,@"ok":@(ok)}]; if (!ok) return false;
+    [events addObject:@{@"op":@"target-begin",@"role":role}];
+    [timeline addObject:@{@"op":@"target-begin",@"role":role}]; role=[parentRole stringByAppendingString:@"/target"];
+    ok=target(*this); role=parentRole;
+    [events addObject:@{@"op":@"target-end",@"role":role}]; [timeline addObject:@{@"op":@"target-end",@"role":role,@"ok":@(ok)}]; if (!ok) return false;
+    ok=!failComposite; [events addObject:@{@"op":@"composite",@"role":role}];
+    [timeline addObject:@{@"op":@"composite",@"role":role,@"ok":@(ok)}]; return ok;
+  }
   bool push(const std::optional<Clip>& clip, double opacity) {
     if (NSInteger(attempts++)==failPush) return false;
     id box = NSNull.null, matrix = NSNull.null;
@@ -100,15 +116,18 @@ struct Observer {
       matrix = matrixArray(clip->matrix);
     }
     [pushes addObject:@{ @"clip": box, @"matrix": matrix, @"opacity": @(opacity) }];
+    [timeline addObject:@{@"op":@"push",@"role":role,@"index":@(pushes.count-1)}];
     return true;
   }
-  void pop(bool layer) { [pops addObject:@(layer)]; }
-  bool empty() { [clips addObject:@{@"op":@"empty",@"level":@0}]; return true; }
+  void pop(bool layer) { [pops addObject:@(layer)]; [timeline addObject:@{@"op":@"pop",@"role":role,@"index":@(pops.count-1),@"layer":@(layer)}]; }
+  bool empty() { [clips addObject:@{@"op":@"empty",@"level":@0}]; [timeline addObject:@{@"op":@"empty",@"role":role}]; return true; }
   template<class Draw> bool intersect(Draw draw) {
     if (NSInteger(control.intersects++)==control.failIntersect) return false;
     [clips addObject:@{@"op":@"begin",@"level":@0}];
+    [timeline addObject:@{@"op":@"clip-begin",@"role":role}];
     ClipObserver child{clips,1,&control}; bool ok=draw(child);
-    [clips addObject:@{@"op":@"end",@"level":@0}]; return ok;
+    [clips addObject:@{@"op":@"end",@"level":@0}];
+    [timeline addObject:@{@"op":@"clip-end",@"role":role}]; return ok;
   }
   bool image(const UserRaycastMenuSVGImage::Placement& placement, const Matrix& matrix, NSString *) {
     const auto& b=placement.box; const auto& r=*placement.raster;
@@ -116,18 +135,21 @@ struct Observer {
     [images addObject:@{@"box":@[@(b.x),@(b.y),@(b.width),@(b.height)],@"mapping":matrixArray(placement.matrix),
       @"matrix":matrixArray(matrix),@"width":@(r.width),@"height":@(r.height),@"frames":@(r.frames),
       @"bytes":@(r.bytes.size()),@"orientation":@(placement.orientation)}];
-    return !failPaint && !failImage;
+    [timeline addObject:@{@"op":@"image",@"role":role,@"index":@(images.count-1)}];
+    return !failPaint && !failImage && !( [role hasSuffix:@"/mask"] ? failMaskPaint : [role hasSuffix:@"/target"] ? failTargetPaint : NO );
   }
   bool paint(const Primitive& primitive, const Matrix& matrix, const Paint& fill, const Paint& stroke,
              const Stroke& metrics, bool evenodd) {
     NSMutableArray *dashes = [NSMutableArray arrayWithCapacity:metrics.dashes.size()];
     for (double value : metrics.dashes) [dashes addObject:@(value)];
+    [events addObject:@{@"op":@"paint",@"role":role,@"index":@(paints.count)}];
+    [timeline addObject:@{@"op":@"paint",@"role":role,@"index":@(paints.count)}];
     [paints addObject:@{
       @"kind": kindName(primitive.kind), @"values": valuesArray(primitive.values), @"matrix": matrixArray(matrix),
       @"fill": paintObject(fill), @"stroke": paintObject(stroke), @"strokeWidth": @(metrics.width),
       @"dashes": dashes, @"evenodd": @(evenodd)
     }];
-    return !failPaint;
+    return !failPaint && !( [role hasSuffix:@"/mask"] ? failMaskPaint : [role hasSuffix:@"/target"] ? failTargetPaint : NO );
   }
 };
 int main() {
@@ -142,6 +164,9 @@ int main() {
     if (row[@"failPush"]) observer.failPush=[row[@"failPush"] integerValue];
     observer.failPaint=[row[@"failPaint"] boolValue];
     observer.failImage=[row[@"failImage"] boolValue];
+    observer.failMaskPaint=[row[@"failMaskPaint"] boolValue];
+    observer.failTargetPaint=[row[@"failTargetPaint"] boolValue];
+    observer.failComposite=[row[@"failComposite"] boolValue];
     for (NSString *key in @[@"failClip",@"failMaskPush",@"failMaskShape"]) if (row[key]) {
       NSInteger failure=[row[key] integerValue];
       if ([key isEqual:@"failClip"]) observer.control.failIntersect=failure;
@@ -155,7 +180,8 @@ int main() {
       UserRaycastMenuSVGImage::Resources images(*model);
       if (seed[@"resourceWork"]) resources.work=[seed[@"resourceWork"] unsignedIntegerValue];
       if (seed[@"styles"]) resources.styles=[seed[@"styles"] unsignedIntegerValue];
-      Walker<Observer> walker{model->value[@"nodes"],observer,resources,images,{}};
+      Budget budget; std::array<bool,512> active{};
+      Walker<Observer> walker{model->value[@"nodes"],observer,resources,images,budget,active};
       if (seed[@"nodes"]) walker.budget.nodes=[seed[@"nodes"] unsignedIntegerValue];
       if (seed[@"commands"]) walker.budget.commands=[seed[@"commands"] unsignedIntegerValue];
       if (seed[@"offscreen"]) walker.budget.offscreen=[seed[@"offscreen"] unsignedIntegerValue];
@@ -166,7 +192,7 @@ int main() {
     } else walked=walk(*model,observer);
     NSDictionary *result = @{
       @"read": @YES, @"walked": @(walked), @"pushes": observer.pushes,
-      @"pops": observer.pops, @"paints": observer.paints, @"images": observer.images, @"clips":observer.clips, @"sourceCount":@(observer.sources.count),
+      @"events":observer.events, @"timeline":observer.timeline, @"pops": observer.pops, @"paints": observer.paints, @"images": observer.images, @"clips":observer.clips, @"sourceCount":@(observer.sources.count),
       @"balanced": @(observer.pushes.count == observer.pops.count),@"budget":budgetData
     };
     NSData *output = [NSJSONSerialization dataWithJSONObject:result options:0 error:nil];
@@ -180,8 +206,8 @@ type Color = { none?: boolean; rgba?: number[]; kind?: string; matrix?: number[]
 type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean }
 type ClipEvent = { op: string; level: number; kind?: string; values?: number[]; matrix?: number[]; evenodd?: boolean }
 type Seed = { nodes?: number; commands?: number; offscreen?: number; pixels?: number; resourceWork?: number; styles?: number; depth?: number }
-type Observation = { read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; clips: ClipEvent[]; budget: Seed | null; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[] }
-type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean; failImage?: boolean; failClip?: number; failMaskPush?: number; failMaskShape?: number; budget?: Seed }
+type Observation = { events: { op: string; role: string; index?: number }[]; timeline: { op: string; role: string; index?: number; ok?: boolean; layer?: boolean }[]; read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; clips: ClipEvent[]; budget: Seed | null; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[] }
+type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean; failImage?: boolean; failMaskPaint?: boolean; failTargetPaint?: boolean; failComposite?: boolean; failClip?: number; failMaskPush?: number; failMaskShape?: number; budget?: Seed }
 function dataClose(actual: unknown, expected: unknown): void {
   if (typeof expected === 'number') { assert.ok(typeof actual === 'number' && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`); return }
   if (Array.isArray(expected)) { assert.ok(Array.isArray(actual)); assert.equal(actual.length, expected.length); expected.forEach((value, index) => dataClose(actual[index], value)); return }
@@ -478,7 +504,6 @@ for (const [name, budget] of [
 }, { walked: false, paintCount: 0, budget })
 for (const [name, content] of [
   ['visible text', '<text>pending</text>'],
-  ['mask reference', '<defs><mask id="m"><rect width="1" height="1"/></mask></defs><rect width="1" height="1" mask="url(#m)"/>'],
   ['font metric query', '<rect width="1ex" height="2"/>'], ['special join', '<rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/>'],
   ['non-scaling stroke', '<rect width="1" height="1" stroke="red" vector-effect="non-scaling-stroke"/>'],
   ['degenerate capped line', '<line stroke="red" stroke-linecap="round"/>'], ['transformed endpoint overflow', '<rect width="2" height="2" transform="scale(1000000000)"/>'],
@@ -492,6 +517,143 @@ add('derived intrinsic dimension overflow is rejected', '<svg width="4096%" view
 add('root sink allocation refusal leaves no scope', rectangle, undefined, { walked: false, paintCount: 0, failPush: 0 })
 add('child sink allocation refusal restores root scope', rectangle, actual => dataClose(actual.pops, [false]), { walked: false, paintCount: 0, failPush: 1 })
 add('sink paint refusal restores every entered scope', rectangle, actual => dataClose(actual.pops, [false, false]), { walked: false, paintCount: 1, failPaint: true })
+
+const maskedGroup='<svg><defs><mask id="m"><rect width="8" height="8" fill="white"/></mask></defs><g mask="url(#m)"><rect width="4" height="4" fill="red"/><rect x="2" width="4" height="4" fill="blue"/></g></svg>'
+add('luminance mask paints its coverage then composites the whole target group once',maskedGroup,actual=>{
+  dataClose(actual.events.map(e=>[e.op,e.role]),[['mask-begin','root'],['paint','root/mask'],['mask-end','root'],['target-begin','root'],['paint','root/target'],['paint','root/target'],['target-end','root'],['composite','root']])
+  dataClose(actual.paints.map(p=>p.fill.rgba),[[1,1,1,1],[1,0,0,1],[0,0,1,1]])
+},{paintCount:3})
+add('missing mask is transparent without a target surface','<svg><rect width="4" height="4" mask="url(#absent)"/></svg>',actual=>assert.equal(actual.events.length,0),{paintCount:0})
+add('mask and target scopes run in order on the shared sink', '<svg><defs><mask id="m"><rect width="8" height="8" fill="white"/></mask></defs><g mask="url(#m)" opacity=".5"><rect width="4" height="4"/><rect x="5" width="4" height="4"/></g></svg>', actual => {
+  dataClose(actual.timeline.filter(e => ['mask-begin','mask-end','target-begin','target-end','composite'].includes(e.op)).map(e => [e.op,e.role]),
+    [['mask-begin','root'],['mask-end','root'],['target-begin','root'],['target-end','root'],['composite','root']])
+  dataClose(actual.timeline.filter(e=>e.op==='push'&&e.role==='root').map(e=>actual.pushes[e.index!]!.opacity),[1,.5])
+  assert.ok(actual.timeline.filter(e=>e.op==='push'&&e.role!=='root').every(e=>actual.pushes[e.index!]!.opacity===1))
+  assert.equal(actual.paints.filter(p => p.kind === 'Rectangle').length, 3)
+  assert.equal(actual.paints.length, 3)
+  assert.equal(actual.timeline.filter(e => e.op === 'push').length, actual.timeline.filter(e => e.op === 'pop').length)
+}, { paintCount: 3 })
+add('explicit object-box mask crop expands the target bounds', '<svg viewBox="0 0 32 32"><defs><mask id="m" width="120%" maskContentUnits="objectBoundingBox"><rect width="1" height="1"/></mask></defs><rect x="2" y="3" width="8" height="4" mask="url(#m)"/></svg>', actual => {
+  const maskPush = actual.timeline.find(e => e.op === 'push' && e.role === 'root/mask')!
+  dataClose(actual.pushes[maskPush.index!], { clip: { x: -.1, y: -.1, width: 1.2, height: 1.2 }, matrix: [8,0,0,-4,2,29], opacity: 1 })
+  const maskPaintIndex = actual.timeline.find(e => e.op === 'paint' && e.role === 'root/mask')!.index!
+  const maskPaint = actual.paints[maskPaintIndex]!
+  dataClose(maskPaint.matrix, [8,0,0,-4,2,29])
+}, { paintCount: 2 })
+add('user-space mask crop and children keep caller coordinates', '<svg viewBox="0 0 32 32"><defs><mask id="m" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="4" y="5" width="7" height="9"><rect x="50%" y="25%" width="25%" height="25%"/></mask></defs><rect x="2" y="3" width="8" height="4" mask="url(#m)"/></svg>', actual => {
+  const maskPush = actual.timeline.find(e => e.op === 'push' && e.role === 'root/mask')!
+  dataClose(actual.pushes[maskPush.index!], { clip: { x: 4, y: 5, width: 7, height: 9 }, matrix: [1,0,0,-1,0,32], opacity: 1 })
+  const maskPaintIndex = actual.timeline.find(e => e.op === 'paint' && e.role === 'root/mask')!.index!
+  dataClose(actual.paints[maskPaintIndex]!.values, [16,8,8,8,0,0])
+}, { paintCount: 2 })
+add('mask content object-box coordinates compose through the target box', '<svg viewBox="0 0 32 32"><defs><mask id="m" maskContentUnits="objectBoundingBox"><rect x=".25" y=".5" width=".5" height=".25"/></mask></defs><rect x="4" y="6" width="8" height="4" mask="url(#m)"/></svg>', actual => {
+  const maskPaint = actual.paints[0]!
+  dataClose(maskPaint.values, [.25,.5,.5,.25,0,0]); dataClose(maskPaint.matrix, [8,0,0,-4,4,26])
+}, { paintCount: 2 })
+add('partial explicit mask region defaults missing sides to the standard expansion', '<svg viewBox="0 0 32 32"><defs><mask id="m" maskUnits="userSpaceOnUse" x="3"><rect width="1" height="1"/></mask></defs><rect width="4" height="4" mask="url(#m)"/></svg>', actual => {
+  const maskPush = actual.timeline.find(e => e.op === 'push' && e.role === 'root/mask')!
+  dataClose(actual.pushes[maskPush.index!]!.clip, { x: 3, y: -3.2, width: 38.4, height: 38.4 })
+}, { paintCount: 2 })
+add('mask without explicit crop uses no mask-root clip', '<svg><defs><mask id="m"><rect width="1" height="1"/></mask></defs><rect width="2" height="2" mask="url(#m)"/></svg>', actual => {
+  const maskPush = actual.timeline.find(e => e.op === 'push' && e.role === 'root/mask')!
+  assert.equal(actual.pushes[maskPush.index!]!.clip, null)
+}, { paintCount: 2 })
+add('mask root transform does not move mask content', '<svg><defs><mask id="m" transform="translate(9 11)" maskContentUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="5"/></mask></defs><rect width="8" height="8" mask="url(#m)"/></svg>', actual => {
+  dataClose(actual.paints[0]!.matrix, [1,0,0,-1,0,32]); dataClose(actual.paints[0]!.values, [2,3,4,5,0,0])
+}, { paintCount: 2 })
+add('mask root opacity is ignored while child opacity inheritance remains explicit', '<svg><defs><mask id="m" opacity=".25"><rect width="2" height="2" opacity="inherit"/></mask></defs><rect width="4" height="4" mask="url(#m)"/></svg>', actual => {
+  const maskPush = actual.timeline.find(e => e.op === 'push' && e.role === 'root/mask')!
+  const childPush = actual.timeline.find(e => e.op === 'push' && e.role === 'root/mask' && e.index !== maskPush.index)!
+  dataClose(actual.pushes[maskPush.index!]!.opacity, 1); dataClose(actual.pushes[childPush.index!]!.opacity, .25)
+}, { paintCount: 2 })
+add('empty mask resource still opens the mask and target passes', '<svg><defs><mask id="m"/></defs><rect width="4" height="4" mask="url(#m)"/></svg>', actual => {
+  dataClose(actual.timeline.filter(e => ['mask-begin','empty','mask-end','target-begin','target-end','composite'].includes(e.op)).map(e => e.op), ['mask-begin','mask-end','target-begin','target-end','composite'])
+  assert.equal(actual.paints.length, 1); assert.equal(actual.events.some(e => e.role === 'root/target'), true)
+}, { paintCount: 1 })
+add('mask none leaves the ordinary drawing path untouched', '<svg><rect width="4" height="4" mask="none"/></svg>', actual => {
+  assert.equal(actual.timeline.some(e => e.op.startsWith('mask-') || e.op === 'composite'), false)
+}, { paintCount: 1 })
+add('missing mask records empty coverage and skips target painting', '<svg><rect width="4" height="4" mask="url(#absent)"/></svg>', actual => {
+  assert.equal(actual.timeline.some(e => e.op === 'empty'), true)
+  assert.equal(actual.timeline.some(e => e.op === 'target-begin' || e.op === 'composite'), false)
+}, { paintCount: 0 })
+add('zero explicit mask crop creates no mask or target surface', '<svg><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="0" height="4"><rect width="2" height="2"/></mask></defs><rect width="4" height="4" mask="url(#m)"/></svg>', actual => {
+  assert.equal(actual.timeline.some(e => e.op === 'mask-begin' || e.op === 'target-begin' || e.op === 'composite'), false)
+  assert.equal(actual.timeline.filter(e => e.op === 'push').length, actual.timeline.filter(e => e.op === 'pop').length)
+}, { paintCount: 0 })
+add('mask definition outside a copied group retains its original color ancestry', '<svg color="blue"><defs><mask id="m"><rect width="1" height="1" fill="currentColor"/></mask><g id="icon"><rect width="4" height="4" mask="url(#m)"/></g></defs><use href="#icon" color="red"/></svg>', actual => {
+  dataClose(actual.paints[0]!.fill.rgba, [0,0,1,1]); dataClose(actual.paints[1]!.fill.rgba, [0,0,0,1])
+}, { paintCount: 2 })
+add('mask definition inside a copied group inherits each instance color', '<svg><defs><g id="icon"><defs><mask id="m"><rect width="1" height="1" fill="currentColor"/></mask></defs><rect width="4" height="4" mask="url(#m)"/></g></defs><use href="#icon" color="red"/><use href="#icon" color="blue" x="8"/></svg>', actual => {
+  dataClose(actual.paints.filter((_,i) => i === 0 || i === 2).map(p => p.fill.rgba), [[1,0,0,1],[0,0,1,1]])
+}, { paintCount: 4 })
+add('mask root clip-path scopes its own coverage', '<svg><defs><clipPath id="c"><rect width="3" height="3"/></clipPath><mask id="m" clip-path="url(#c)"><rect width="4" height="4"/></mask></defs><rect width="8" height="8" mask="url(#m)"/></svg>', actual => {
+  assert.ok(actual.clips.some(e => e.op === 'shape' && e.values?.[2] === 3)); assert.equal(actual.timeline.filter(e => e.op === 'push').length, actual.timeline.filter(e => e.op === 'pop').length)
+}, { paintCount: 2 })
+add('clip inside mask content is applied before its coverage paint', '<svg><defs><clipPath id="c"><rect width="2" height="2"/></clipPath><mask id="m"><rect width="4" height="4" clip-path="url(#c)"/></mask></defs><rect width="8" height="8" mask="url(#m)"/></svg>', actual => {
+  assert.equal(actual.clips.filter(e => e.op === 'shape').length, 1)
+  const clipEnd = actual.timeline.findIndex(e => e.op === 'clip-end' && e.role === 'root/mask')
+  const maskPaint = actual.timeline.findIndex(e => e.op === 'paint' && e.role === 'root/mask')
+  assert.ok(clipEnd >= 0 && clipEnd < maskPaint)
+}, { paintCount: 2 })
+add('nested mask resources retain nested callback order', '<svg><defs><mask id="inner"><rect width="2" height="2" fill="white"/></mask><mask id="outer"><rect width="3" height="3" mask="url(#inner)"/></mask></defs><rect width="8" height="8" mask="url(#outer)"/></svg>', actual => {
+  dataClose(actual.timeline.filter(e => ['mask-begin','target-begin','composite'].includes(e.op)).map(e => [e.op,e.role]), [
+    ['mask-begin','root'],['mask-begin','root/mask'],['target-begin','root/mask'],['composite','root/mask'],['target-begin','root'],['composite','root']])
+}, { paintCount: 3 })
+add('mask child gradient uses the same gradient metadata as target paint', `<svg><defs><linearGradient id="g">${gradientStops}</linearGradient><mask id="m"><rect width="2" height="2" fill="url(#g)"/></mask></defs><rect width="4" height="4" fill="url(#g)" mask="url(#m)"/></svg>`, actual => {
+  dataClose(actual.paints.map(p => p.fill.kind), ['Linear','Linear']); dataClose(actual.paints.map(p => p.fill.stops?.map(s => s.rgba)), [[[1,0,0,1],[0,0,1,1]],[[1,0,0,1],[0,0,1,1]]])
+}, { paintCount: 2 })
+add('mask and target image copies share embedded raster metadata', `<svg><defs><image id="p" width="2" height="2" href="${menuJPEG}"/><mask id="m"><use href="#p"/></mask></defs><use href="#p" x="3" mask="url(#m)"/></svg>`, actual => {
+  assert.equal(actual.images.length, 2); assert.equal(actual.sourceCount, 1)
+  dataClose(actual.images.map(i => [i.width,i.height,i.frames,i.orientation]), [[2,2,1,1],[2,2,1,1]])
+}, { paintCount: 0 })
+add('mask paint failure restores mask scopes before returning', '<svg><defs><mask id="m"><rect width="2" height="2"/></mask></defs><g opacity=".5"><rect width="4" height="4" mask="url(#m)"/></g></svg>', actual => {
+  assert.equal(actual.walked, false); assert.equal(actual.timeline.filter(e => e.op === 'push').length, actual.timeline.filter(e => e.op === 'pop').length)
+  assert.equal(actual.timeline.some(e => e.op === 'target-begin'), false)
+}, { paintCount: 1, walked: false, failMaskPaint: true })
+add('target paint failure restores target and outer scopes', '<svg><defs><mask id="m"><rect width="2" height="2"/></mask></defs><g opacity=".5"><rect width="4" height="4" mask="url(#m)"/></g></svg>', actual => {
+  assert.equal(actual.walked, false); assert.equal(actual.timeline.filter(e => e.op === 'push').length, actual.timeline.filter(e => e.op === 'pop').length)
+  assert.equal(actual.timeline.some(e => e.op === 'target-end' && !e.ok), true)
+}, { paintCount: 2, walked: false, failTargetPaint: true })
+add('composite refusal releases both mask and target scopes', '<svg><defs><mask id="m"><rect width="2" height="2"/></mask></defs><g opacity=".5"><rect width="4" height="4" mask="url(#m)"/></g></svg>', actual => {
+  assert.equal(actual.walked, false); assert.equal(actual.timeline.filter(e => e.op === 'push').length, actual.timeline.filter(e => e.op === 'pop').length)
+  assert.equal(actual.timeline.some(e => e.op === 'composite' && !e.ok), true)
+}, { paintCount: 2, walked: false, failComposite: true })
+for (const [name, budget] of [
+  ['three mask surfaces share the offscreen limit', { offscreen: 126 }],
+  ['three mask surfaces share the pixel limit', { pixels: 1024 * 1024 - 2500 }],
+  ['mask content shares cumulative node work', { nodes: 8190 }],
+  ['mask resources share cumulative resource work', { resourceWork: 8190 }],
+  ['mask and target share command work', { commands: 32758 }],
+] as const) add(name, '<svg><defs><mask id="m"><rect width="4" height="4"/></mask></defs><rect width="8" height="8" mask="url(#m)"/></svg>', actual => {
+  assert.equal(actual.walked, false); assert.ok(actual.budget); assert.ok(actual.budget.offscreen! <= 128); assert.ok(actual.budget.pixels! <= 1024 * 1024); assert.ok(actual.budget.commands! <= 32768)
+}, { walked: false, budget })
+
+for(const attributes of ['', 'maskUnits="userSpaceOnUse" maskContentUnits="objectBoundingBox"']) add('zero-axis object units ignore the mask '+attributes, '<svg><defs><mask id="m" '+attributes+'><rect width="1" height="1"/></mask></defs><line x2="10" mask="url(#m)"/></svg>',actual=>assert.equal(actual.events.filter(e=>e.op==='mask-begin').length,0),{paintCount:1})
+add('mask root nested mask applies to its isolated coverage group','<svg><defs><mask id="inner"><rect width="2" height="2" fill="white"/></mask><mask id="outer" mask="url(#inner)"><rect width="4" height="4"/><rect x="2" width="4" height="4"/></mask></defs><rect width="8" height="8" mask="url(#outer)"/></svg>',actual=>{
+  dataClose(actual.events.filter(e=>e.op==='composite').map(e=>e.role),['root/mask','root'])
+  dataClose(actual.events.filter(e=>e.op==='paint').map(e=>e.role),['root/mask/mask','root/mask/target','root/mask/target','root/target'])
+},{paintCount:4})
+add('target clip is established before one mask composite','<svg><defs><clipPath id="c"><rect width="3" height="3"/></clipPath><mask id="m"><rect width="4" height="4"/></mask></defs><rect width="8" height="8" clip-path="url(#c)" mask="url(#m)"/></svg>',actual=>{
+  const clip=actual.timeline.findIndex(e=>e.op==='clip-end'&&e.role==='root'),mask=actual.timeline.findIndex(e=>e.op==='mask-begin')
+  assert.ok(clip>=0&&mask>clip); assert.equal(actual.events.filter(e=>e.op==='composite').length,1)
+},{paintCount:2})
+add('container mask uses transformed child bounds without its own transform twice','<svg viewBox="0 0 32 32"><defs><mask id="m" maskContentUnits="objectBoundingBox"><rect width="1" height="1"/></mask></defs><g mask="url(#m)"><rect width="2" height="3" transform="translate(3 4)"/><rect x="10" y="2" width="1" height="2"/></g></svg>',actual=>dataClose(actual.paints[0]!.matrix,[8,0,0,-5,3,30]),{paintCount:3})
+add('use mask maps its object box after x and y exactly once','<svg viewBox="0 0 32 32"><defs><rect id="r" width="4" height="2"/><mask id="m" maskContentUnits="objectBoundingBox"><rect width="1" height="1"/></mask></defs><use href="#r" x="2" y="3" mask="url(#m)"/></svg>',actual=>dataClose(actual.paints[0]!.matrix,[4,0,0,-2,2,29]),{paintCount:2})
+add('mask root zero opacity does not suppress ordinary child paint','<svg><defs><mask id="m" opacity="0"><rect width="2" height="2" fill="white"/></mask></defs><rect width="4" height="4" mask="url(#m)"/></svg>',actual=>{
+  assert.ok(actual.timeline.filter(e=>e.op==='push'&&e.role==='root/mask').every(e=>actual.pushes[e.index!]!.opacity===1))
+},{paintCount:2})
+add('mask surface root scope refusal does not restore an unentered scope',maskedGroup,actual=>{
+  dataClose(actual.events.map(e=>e.op),['mask-begin','mask-end']); assert.equal(actual.pushes.length,2)
+},{walked:false,paintCount:0,failPush:2})
+add('target child scope refusal releases completed mask and outer scope',maskedGroup,actual=>{
+  dataClose(actual.events.map(e=>e.op),['mask-begin','paint','mask-end','target-begin','target-end']); assert.equal(actual.pushes.length,4)
+},{walked:false,paintCount:1,failPush:4})
+add('visible text within a mask remains a deferred optional-image failure','<svg><defs><mask id="m"><text>pending</text></mask></defs><rect width="4" height="4" mask="url(#m)"/></svg>',actual=>assert.equal(actual.events.some(e=>e.op==='target-begin'),false),{walked:false,paintCount:0})
+add('zero explicit mask crop skips deferred text inside its resource','<svg><defs><mask id="m" width="0"><text>empty</text></mask></defs><rect width="4" height="4" mask="url(#m)"/></svg>',actual=>assert.equal(actual.events.length,0),{paintCount:0})
+add('mask charges every actual fixed surface cumulatively','<svg><defs><mask id="m"><rect width="2" height="2"/></mask></defs><rect width="4" height="4" mask="url(#m)"/></svg>',actual=>{
+  assert.equal(actual.budget!.offscreen,3); assert.equal(actual.budget!.pixels,4096)
+},{paintCount:2,budget:{}})
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
 async function runOwned(child: ChildProcess, input: string, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {
@@ -516,7 +678,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 test('native SVG walker maps validated artwork and restores scopes on omission', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
   const input = vectors.map(vector => {
-    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint, failImage: vector.failImage, failClip: vector.failClip, failMaskPush: vector.failMaskPush, failMaskShape: vector.failMaskShape, budget: vector.budget }) }
+    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint, failImage: vector.failImage, failMaskPaint: vector.failMaskPaint, failTargetPaint: vector.failTargetPaint, failComposite: vector.failComposite, failClip: vector.failClip, failMaskPush: vector.failMaskPush, failMaskShape: vector.failMaskShape, budget: vector.budget }) }
     catch (error) { throw new Error(`Host-model setup failed for ${vector.name}`, { cause: error }) }
   }).join('\n') + '\n'
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-walk-'))

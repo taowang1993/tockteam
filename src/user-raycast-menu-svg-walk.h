@@ -9,6 +9,8 @@
 #include "user-raycast-menu-svg-image.h"
 #include "user-raycast-menu-svg-layout.h"
 #include "user-raycast-menu-svg-clip.h"
+#include "user-raycast-menu-svg-mask.h"
+#include <functional>
 
 // Walk the already validated model directly. The sink is either the native
 // drawing context or a data-only test observer; no second scene is serialized.
@@ -89,15 +91,85 @@ template<class Sink> struct Walker {
   Sink& sink;
   UserRaycastMenuSVGGradient::Resources& resources;
   UserRaycastMenuSVGImage::Resources& images;
-  Budget budget;
-  std::array<bool,512> active{};
+  Budget& budget;
+  std::array<bool,512>& active;
+  using Bounds=UserRaycastMenuSVGBounds::Bounds;
+  using Measure=std::function<std::optional<Bounds>()>;
+  using Draw=std::function<bool(Sink&)>;
+  bool charge() {
+    if (resources.work>8192 || budget.nodes>=8192-resources.work) return false;
+    ++budget.nodes; return true;
+  }
+  bool effects(NSDictionary *style, const Matrix& matrix, double width, double height,
+               UserRaycastMenuSVGGradient::References refs, size_t depth, Measure measure, Draw draw) {
+    std::optional<Bounds> measured;
+    auto box=[&]() -> std::optional<Bounds> {
+      if (!measured) measured=measure();
+      return measured;
+    };
+    if (![style[@"clip-path"] isEqual:@"none"]) {
+      UserRaycastMenuSVGClip::Traversal<Budget> clips{resources,images,budget,silhouetteBounds,{}};
+      auto reference=clips.admit(style[@"clip-path"]); if (!reference) return false;
+      auto bounds=reference->object ? box() : std::optional<Bounds>{Bounds{}};
+      if (!bounds || !clips.apply(*reference,bounds->box,matrix,width,height,refs.clip,sink,depth)) return false;
+    }
+    id value=style[@"mask"];
+    if ([value isEqual:@"none"]) return draw(sink);
+    NSInteger index=[value[@"ref"] integerValue];
+    bool object=false;
+    if (index>=0) {
+      NSDictionary *mask=nodes[NSUInteger(index)];
+      object=[mask[@"units"] isEqual:@"objectBoundingBox"] || [mask[@"contentUnits"] isEqual:@"objectBoundingBox"];
+    }
+    auto bounds=object ? box() : std::optional<Bounds>{Bounds{}};
+    if (!bounds || resources.work>8192 || budget.nodes>=8192-resources.work) return false;
+    auto region=UserRaycastMenuSVGMask::resolve(resources,value,bounds->box,width,height,refs.mask);
+    if (!region || resources.work>8192 || budget.nodes>8192-resources.work) return false;
+    using UserRaycastMenuSVGMask::Kind;
+    if (region->kind==Kind::None) return draw(sink);
+    if (region->kind==Kind::Empty) return sink.empty();
+    if (depth>=64 || active[region->index] || !charge()) return false;
+    active[region->index]=true; Active masking{active,region->index};
+    // Three fixed surfaces: premultiplied mask color, monochrome coverage,
+    // and the isolated target. Charge all of them before entering the sink.
+    for (size_t i=0;i<3;++i) if (!budget.layer()) return false;
+    auto mapped=UserRaycastMenuSVGGeometry::multiply(matrix,region->content); if (!mapped) return false;
+    std::optional<Clip> area=region->area;
+    if (area) {
+      auto crop=UserRaycastMenuSVGGeometry::multiply(matrix,area->matrix); if (!crop) return false;
+      area->matrix=*crop; if (!boundary(*area)) return false;
+    }
+    auto inherited=resources.referencesAt(region->index,region->scope,0,8192-budget.nodes);
+    if (!inherited || budget.nodes>8192-resources.work) return false;
+    return sink.masked([&](Sink& coverage) {
+      Walker<Sink> child{nodes,coverage,resources,images,budget,active};
+      if (!coverage.push(area,1)) return false;
+      Scope<Sink> cropped{coverage,false};
+      Measure contentBox=[&]() -> std::optional<Bounds> {
+        UserRaycastMenuSVGContainer::Collector<Budget> collector{nodes,budget,resources,images,{}};
+        UserRaycastMenuSVGBounds::detail::Accumulator unionBox;
+        for (NSNumber *item in nodes[region->index][@"children"])
+          if (!collector.visit(item.unsignedIntegerValue,region->style,Matrix{1,0,0,1,0,0},width,height,depth+2,unionBox,true)) return {};
+        return unionBox.finish();
+      };
+      // A mask root's own opacity does not apply. Keep its computed value as
+      // the parent style, so an explicit child opacity:inherit still works.
+      Draw content=[&](Sink& target) {
+        Walker<Sink> painted{nodes,target,resources,images,budget,active};
+        for (NSNumber *item in nodes[region->index][@"children"])
+          if (!painted.visit(item.unsignedIntegerValue,region->style,*mapped,width,height,depth+2,false,{},region->scope,*inherited)) return false;
+        return true;
+      };
+      return child.effects(region->style,*mapped,width,height,*inherited,depth+1,contentBox,content);
+    },draw);
+  }
   bool visit(NSUInteger index, NSDictionary *parent, Matrix matrix, double width, double height, size_t depth,
              bool instanced=false, InstanceSize overrideSize={}, UserRaycastMenuSVGGradient::Scope *tree=nullptr,
              UserRaycastMenuSVGGradient::References inheritedRefs={}) {
     using namespace UserRaycastMenuSVGGeometry;
     NSDictionary *node = nodes[index]; NSString *kind = node[@"kind"];
     if (([kind isEqual:@"symbol"] && !instanced) || UserRaycastMenuSVG::one(kind,@[@"defs",@"title",@"desc",@"linearGradient",@"radialGradient",@"stop",@"clipPath",@"mask"])) return true;
-    if (depth>64 || active[index] || ++budget.nodes>8192-resources.work) return false;
+    if (depth>64 || active[index] || !charge()) return false;
     active[index]=true; Active visiting{active,index};
     NSDictionary *cascaded = UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent);
     // Actual x-height queries belong to the later font renderer slice.
@@ -111,7 +183,6 @@ template<class Sink> struct Walker {
     clone.refs=refs;
     double em = [style[@"font-size"][0] doubleValue], opacity = [style[@"opacity"] doubleValue];
     if (opacity==0) return true;
-    if (![style[@"mask"] isEqual:@"none"]) return false;
     auto layout=UserRaycastMenuSVGLayout::resolve(nodes,index,matrix,width,height,em,instanced,overrideSize);
     if (!layout) return false;
     matrix=layout->matrix; auto clip=layout->clip; width=layout->width; height=layout->height;
@@ -152,24 +223,25 @@ template<class Sink> struct Walker {
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;
     Scope<Sink> scope{sink,opacity<1};
-    if (![style[@"clip-path"] isEqual:@"none"]) {
-      UserRaycastMenuSVGClip::Traversal<Budget> clips{resources,images,budget,silhouetteBounds,{}};
-      auto reference=clips.admit(style[@"clip-path"]); if (!reference) return false;
-      std::optional<UserRaycastMenuSVGBounds::Bounds> measured=UserRaycastMenuSVGBounds::Bounds{};
-      if (reference->object && container) {
+    Measure measure=[&]() -> std::optional<Bounds> {
+      if (container) {
         UserRaycastMenuSVGContainer::Collector<Budget> collector{nodes,budget,resources,images,{}};
-        measured=collector.content(index,style,*layout,depth);
-      } else if (reference->object && image) measured=UserRaycastMenuSVGBounds::Bounds{false,picture->box};
-      else if (reference->object) measured=UserRaycastMenuSVGBounds::resolve(*primitive);
-      if (!measured || !clips.apply(*reference,measured->box,matrix,width,height,refs.clip,sink,depth)) return false;
-    }
-    if (instance) return visit(NSUInteger(target),style,matrix,width,height,depth+1,true,instanceSize,tree,refs);
-    if (container) {
-      for (NSNumber *child in node[@"children"]) if (!visit(child.unsignedIntegerValue,style,matrix,width,height,depth+1,false,{},tree,refs)) return false;
-      return true;
-    }
-    if (image) return sink.image(*picture,matrix,node[@"image"][@"encoded"]);
-    return sink.paint(*primitive,matrix,*fill,*stroke,*metrics,[style[@"fill-rule"] isEqual:@"evenodd"]);
+        return collector.content(index,style,*layout,depth);
+      }
+      if (image) return Bounds{false,picture->box};
+      return UserRaycastMenuSVGBounds::resolve(*primitive);
+    };
+    Draw content=[&](Sink& destination) {
+      Walker<Sink> child{nodes,destination,resources,images,budget,active};
+      if (instance) return child.visit(NSUInteger(target),style,matrix,width,height,depth+1,true,instanceSize,tree,refs);
+      if (container) {
+        for (NSNumber *item in node[@"children"]) if (!child.visit(item.unsignedIntegerValue,style,matrix,width,height,depth+1,false,{},tree,refs)) return false;
+        return true;
+      }
+      if (image) return destination.image(*picture,matrix,node[@"image"][@"encoded"]);
+      return destination.paint(*primitive,matrix,*fill,*stroke,*metrics,[style[@"fill-rule"] isEqual:@"evenodd"]);
+    };
+    return effects(style,matrix,width,height,refs,depth,measure,content);
   }
 };
 template<class Sink> bool walk(const UserRaycastMenuSVG::Model& model, Sink& sink) {
@@ -177,7 +249,8 @@ template<class Sink> bool walk(const UserRaycastMenuSVG::Model& model, Sink& sin
   // production and the data-only test fixture use that same admission gate.
   UserRaycastMenuSVGGradient::Resources resources(model);
   UserRaycastMenuSVGImage::Resources images(model);
-  Walker<Sink> walker{model.value[@"nodes"],sink,resources,images,{}};
+  Budget budget; std::array<bool,512> active{};
+  Walker<Sink> walker{model.value[@"nodes"],sink,resources,images,budget,active};
   return walker.visit(0,UserRaycastMenuSVGStyle::initial(),Matrix{1,0,0,-1,0,32},32,32,0);
 }
 }
