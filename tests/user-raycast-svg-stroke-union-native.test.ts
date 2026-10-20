@@ -51,7 +51,7 @@ int main() {
     if ([row[@"seedWindingNearMax"] boolValue]) outline.winding=std::numeric_limits<size_t>::max()-1;
     const size_t capCount=[row[@"capCountMax"] boolValue] ? std::numeric_limits<size_t>::max() : [row[@"capCount"] unsignedIntegerValue];
     const unsigned cap=[row[@"cap"] unsignedIntValue];
-    auto plan=prepare(outline,capCount,cap,reserve);
+    auto plan=row[@"supplementCommands"] ? prepareCommands(outline,[row[@"supplementCommands"] unsignedIntegerValue],reserve) : prepare(outline,capCount,cap,reserve);
     id planValue=plan ? (id)@[sizeString(plan->copies),sizeString(plan->commands)] : (id)NSNull.null;
     NSDictionary *output=@{@"observed":observed,@"valid":@(outline.valid),
       @"elements":sizeString(outline.elements),@"winding":sizeString(outline.winding),
@@ -73,10 +73,36 @@ type Vector = Readonly<{
   beforeElementsMax?: boolean; beforeWindingNearMax?: boolean
   seedElementsMax?: boolean; seedElementsLimit?: boolean
   seedWindingMax?: boolean; seedWindingNearMax?: boolean; capCountMax?: boolean
+  supplementCommands?: number
   expected: Expected
 }>
 type Observation = Expected
 const vectors: readonly Vector[] = [
+  {
+    name: 'round cap and triangle commands share one exact union plan',
+    degrees: [1,3], capCount: 0, cap: 0, supplementCommands: 10, budget: 54,
+    expected: {observed:[true,true],valid:true,elements:'2',winding:'4',plan:['5','52'],work:'54',calls:['1','1','52']},
+  },
+  {
+    name: 'mixed supplement plan refuses one less remaining unit',
+    degrees: [1,3], capCount: 0, cap: 0, supplementCommands: 10, budget: 53,
+    expected: {observed:[true,true],valid:true,elements:'2',winding:'4',plan:null,work:'2',calls:['1','1','52']},
+  },
+  {
+    name: 'zero supplement commands bypass an invalid unused outline',
+    capCount: 0, cap: 99, supplementCommands: 0, initialValid: false, budget: 0,
+    expected: {observed:[],valid:false,elements:'0',winding:'0',plan:['0','0'],work:'0',calls:[]},
+  },
+  {
+    name: 'empty base admits exactly the supplement ceiling',
+    capCount: 0, cap: 0, supplementCommands: 32768, budget: 32768,
+    expected: {observed:[],valid:true,elements:'0',winding:'0',plan:['1','32768'],work:'32768',calls:['32768']},
+  },
+  {
+    name: 'supplement commands above the ceiling reject before multiplication',
+    capCount: 0, cap: 0, supplementCommands: 32769, budget: 100000,
+    expected: {observed:[],valid:true,elements:'0',winding:'0',plan:null,work:'0',calls:[]},
+  },
   {
     name: 'Move Line Close Quadratic and Cubic charge one item with degree winding',
     degrees: [1,1,1,2,3], capCount: 0, cap: 1, budget: 5,
@@ -258,6 +284,7 @@ test('native SVG stroke-union accounting is overflow-safe and bounded', { skip: 
       ...(vector.seedWindingMax ? { seedWindingMax: true } : {}),
       ...(vector.seedWindingNearMax ? { seedWindingNearMax: true } : {}),
       ...(vector.capCountMax ? { capCountMax: true } : {}),
+      ...(vector.supplementCommands===undefined ? {} : {supplementCommands:vector.supplementCommands}),
     })}\n`).join('')
     const result = await runOwned(reader, input, 15_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `Foundation native reader failed (${result.signal ?? result.code}): ${result.stderr}`)
@@ -272,7 +299,7 @@ test('native SVG stroke-union accounting is overflow-safe and bounded', { skip: 
     // A finite witness bound models the winding-dominance use of independent
     // cap contours: copies=bound+1 prevents any input winding from cancelling
     // at least one positive or negative cap contribution.
-    const bound = Number(actual[1]!.winding), copies = Number(actual[1]!.plan![0])
+    const bound = Number(actual[0]!.winding), copies = Number(actual[0]!.plan![0])
     assert.equal(bound, 4); assert.equal(copies, 5)
     for (let winding = -bound; winding <= bound; winding++) for (let overlap = 0; overlap <= 4; overlap++) for (const sign of [-1, 1] as const) {
       const unionNonzero: boolean = winding + overlap * copies * sign !== 0

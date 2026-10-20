@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
 import { menuJPEG } from './fixtures/user-raycast-menu-rasters.ts'
 import { userRaycastSVGStrokeVectors } from './fixtures/user-raycast-svg-stroke-vectors.ts'
+import { userRaycastSVGJoinVectors } from './fixtures/user-raycast-svg-join-vectors.ts'
 import { userRaycastSVGWalkNativeSource as nativeSource } from './fixtures/user-raycast-svg-walk-reader.ts'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
@@ -684,6 +685,7 @@ add('mask charges every actual fixed surface cumulatively','<svg><defs><mask id=
 },{paintCount:2,budget:{}})
 
 vectors.push(...userRaycastSVGStrokeVectors(dataClose))
+vectors.push(...userRaycastSVGJoinVectors(dataClose))
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
 async function runOwned(child: ChildProcess, input: string, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {
@@ -726,7 +728,8 @@ test('native SVG walker maps validated artwork and restores scopes on omission',
     assert.equal(built.stderr, '')
 
     const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
-    const result = await runOwned(reader, input, 15_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
+    // This cap covers the whole growing diagnostic corpus, not one artwork.
+    const result = await runOwned(reader, input, 15_000, 4 * 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `Foundation native reader failed (${result.signal ?? result.code}): ${result.stderr}`)
     assert.equal(result.stderr, '')
     const observations = result.stdout.trimEnd().split('\n').map(line => JSON.parse(line))
@@ -744,6 +747,7 @@ test('native SVG walker maps validated artwork and restores scopes on omission',
     } catch (error) { failures.push(new Error(vector.name, { cause: error })) } })
     if (failures.length) throw new AggregateError(failures, `${failures.length} SVG walk vector failures`)
     t.diagnostic(`${vectors.length} Host-model vectors through Foundation and a data-only Sink; no CoreGraphics, AppKit, font, image, or drawing APIs`)
+    t.diagnostic(`${Buffer.byteLength(result.stdout)} JSON output bytes within the fixture's 4 MiB aggregate cap; product limits unchanged`)
   } finally {
     const after = lstatSync(root)
     assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')

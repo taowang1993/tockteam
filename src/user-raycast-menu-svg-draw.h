@@ -4,6 +4,7 @@
 #include "user-raycast-menu-svg-walk.h"
 #include "user-raycast-menu-svg-font-native.h"
 #include "user-raycast-menu-svg-stroke-union.h"
+#include "user-raycast-menu-svg-stroke-join.h"
 
 namespace UserRaycastMenuSVGDraw {
 // All native resources belong to one optional, fixed-size artwork render.
@@ -45,12 +46,18 @@ inline CGMutablePathRef path(const UserRaycastMenuSVGPrimitives::Primitive& prim
   }
   return result;
 }
-inline void appendCaps(CGMutablePathRef outline, const UserRaycastMenuSVGPaint::Stroke& metrics, size_t copies) {
+inline void appendCaps(CGMutablePathRef outline, const UserRaycastMenuSVGPaint::Stroke& metrics, size_t copies, bool clockwiseSquare=false) {
   for (const auto& center:metrics.capDots) {
     CGRect box=CGRectMake(center[0]-metrics.width/2,center[1]-metrics.width/2,metrics.width,metrics.width);
     for (size_t i=0;i<copies;++i) {
       if (metrics.cap==1) CGPathAddEllipseInRect(outline,nullptr,box);
-      else CGPathAddRect(outline,nullptr,box);
+      else if (clockwiseSquare) {
+        CGPathMoveToPoint(outline,nullptr,box.origin.x,box.origin.y);
+        CGPathAddLineToPoint(outline,nullptr,box.origin.x,box.origin.y+box.size.height);
+        CGPathAddLineToPoint(outline,nullptr,box.origin.x+box.size.width,box.origin.y+box.size.height);
+        CGPathAddLineToPoint(outline,nullptr,box.origin.x+box.size.width,box.origin.y);
+        CGPathCloseSubpath(outline);
+      } else CGPathAddRect(outline,nullptr,box);
     }
   }
 }
@@ -68,6 +75,49 @@ inline void countOutline(void *info, const CGPathElement *element) {
     case kCGPathElementAddCurveToPoint: degree=3; break;
   }
   counter.outline.observe(degree,[&](size_t count) { return counter.budget.shape(count); });
+}
+struct JoinBuilder {
+  UserRaycastMenuSVGStrokeJoin::Stream stream;
+  std::vector<UserRaycastMenuSVGStrokeJoin::Polygon> polygons;
+  size_t commands=0;
+  UserRaycastMenuSVGWalk::Budget& budget;
+  UserRaycastMenuSVGGeometry::Matrix output;
+  JoinBuilder(const UserRaycastMenuSVGPaint::Stroke& metrics, UserRaycastMenuSVGWalk::Budget& shared)
+    :stream(metrics.width,metrics.miter),budget(shared),output(metrics.space.output) {}
+};
+inline void collectJoins(void *info, const CGPathElement *element) {
+  auto& builder=*static_cast<JoinBuilder *>(info);
+  if (!builder.stream.valid) return;
+  try {
+    if (!builder.budget.shape(1) || !element) { builder.stream.valid=false; return; }
+    using UserRaycastMenuSVGStrokeJoin::Command;
+    Command kind; size_t count;
+    switch (element->type) {
+      case kCGPathElementMoveToPoint: kind=Command::Move; count=1; break;
+      case kCGPathElementAddLineToPoint: kind=Command::Line; count=1; break;
+      case kCGPathElementAddQuadCurveToPoint: kind=Command::Quadratic; count=2; break;
+      case kCGPathElementAddCurveToPoint: kind=Command::Cubic; count=3; break;
+      case kCGPathElementCloseSubpath: kind=Command::Close; count=0; break;
+      default: builder.stream.valid=false; return;
+    }
+    if (count && !element->points) { builder.stream.valid=false; return; }
+    UserRaycastMenuSVGStrokeJoin::Point points[3]{};
+    for (size_t i=0;i<count;++i) points[i]={element->points[i].x,element->points[i].y};
+    builder.stream.accept(kind,points,count,[&](size_t n) { return builder.budget.shape(n); },[&](const auto& polygon) {
+      for (size_t i=0;i<polygon.count;++i)
+        if (!UserRaycastMenuSVGLayout::point(builder.output,polygon.points[i][0],polygon.points[i][1])) return false;
+      size_t cost=polygon.count+1;
+      if (cost>32768-builder.commands) return false;
+      builder.commands+=cost; builder.polygons.push_back(polygon); return true;
+    });
+  } catch (...) { builder.stream.valid=false; }
+}
+inline void appendJoins(CGMutablePathRef path, const JoinBuilder& builder, size_t copies) {
+  for (const auto& polygon:builder.polygons) for (size_t copy=0;copy<copies;++copy) {
+    CGPathMoveToPoint(path,nullptr,polygon.points[0][0],polygon.points[0][1]);
+    for (size_t i=1;i<polygon.count;++i) CGPathAddLineToPoint(path,nullptr,polygon.points[i][0],polygon.points[i][1]);
+    CGPathCloseSubpath(path);
+  }
 }
 template<class Draw> bool intersectCoverage(CGContextRef context, Draw draw);
 struct MaskSink {
@@ -262,9 +312,10 @@ struct Sink {
     CGContextSetLineWidth(context, metrics.width);
     const CGLineCap caps[] = {kCGLineCapButt, kCGLineCapRound, kCGLineCapSquare};
     const CGLineJoin joins[] = {kCGLineJoinMiter, kCGLineJoinRound, kCGLineJoinBevel};
-    CGContextSetLineCap(context, caps[metrics.cap]); CGContextSetLineJoin(context, joins[metrics.join]);
+    CGLineJoin join=metrics.join==3 ? kCGLineJoinBevel : joins[metrics.join];
+    CGContextSetLineCap(context, caps[metrics.cap]); CGContextSetLineJoin(context, join);
     CGContextSetMiterLimit(context, metrics.miter);
-    if (stroke.kind==Kind::Solid && metrics.capDots.empty()) {
+    if (stroke.kind==Kind::Solid && metrics.capDots.empty() && metrics.join!=3) {
       const auto& s=stroke.color.rgba; CGContextSetRGBStrokeColor(context,s[0],s[1],s[2],s[3]);
       CGContextSetLineDash(context,metrics.phase,metrics.dashes.data(),metrics.dashes.size());
       CGContextBeginPath(context); CGContextAddPath(context,stroked); CGContextStrokePath(context); return true;
@@ -273,18 +324,31 @@ struct Sink {
     // native path copy. Work is cumulative across all instances in the image.
     Owned<CGPathRef> dashed(metrics.dashes.empty() ? nullptr : CGPathCreateCopyByDashingPath(stroked,nullptr,metrics.phase,metrics.dashes.data(),metrics.dashes.size()));
     if (!metrics.dashes.empty() && !dashed.value) return false;
-    Owned<CGPathRef> outline(CGPathCreateCopyByStrokingPath(dashed.value ?: stroked,nullptr,metrics.width,caps[metrics.cap],joins[metrics.join],metrics.miter));
+    JoinBuilder corners{metrics,budget};
+    if (metrics.join==3) {
+      // Preserve every returned Move/Close boundary. Native dash topology,
+      // especially zero gaps and closed seams, still needs native acceptance.
+      CGPathApply(dashed.value ?: stroked,&corners,collectJoins);
+      if (!corners.stream.valid) return false;
+    }
+    Owned<CGPathRef> outline(CGPathCreateCopyByStrokingPath(dashed.value ?: stroked,nullptr,metrics.width,caps[metrics.cap],join,metrics.miter));
     if (!outline.value) return false;
-    if (!metrics.capDots.empty()) {
+    if (!metrics.capDots.empty() || !corners.polygons.empty()) {
       // Native outline generation/iteration is opaque, like the existing
       // stroke expansion. Apply has no early stop: overflow latches without
       // storing elements, and rejects before any extra copy/cap growth.
       OutlineCounter count{{},budget}; CGPathApply(outline.value,&count,countOutline);
-      auto plan=UserRaycastMenuSVGStrokeUnion::prepare(count.outline,metrics.capDots.size(),metrics.cap,
+      size_t cost=metrics.cap==1 ? 6 : 10,supplements=corners.commands;
+      if (metrics.capDots.size()>(32768-supplements)/cost) return false;
+      supplements+=metrics.capDots.size()*cost;
+      auto plan=UserRaycastMenuSVGStrokeUnion::prepareCommands(count.outline,supplements,
         [&](size_t commands) { return budget.shape(commands); });
       if (!plan) return false;
       Owned<CGMutablePathRef> combined(CGPathCreateMutable()); if (!combined.value) return false;
-      CGPathAddPath(combined.value,nullptr,outline.value); appendCaps(combined.value,metrics,plan->copies);
+      CGPathAddPath(combined.value,nullptr,outline.value); appendJoins(combined.value,corners,plan->copies);
+      // Ellipses are clockwise; explicit square vertices share that direction
+      // with the normalized join polygons in this special-join union.
+      appendCaps(combined.value,metrics,plan->copies,metrics.join==3);
       return fillPath(combined.value,stroke,false,metrics.nonScaling ? &metrics.space.path : nullptr);
     }
     return fillPath(outline.value,stroke,false,metrics.nonScaling ? &metrics.space.path : nullptr);

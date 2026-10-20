@@ -735,11 +735,10 @@ for (const join of ['miter-clip', 'arcs'] as const) {
     }, { paintCount: 1 })
 }
 
-// These controls have actual multi-segment junctions, so support remains
-// fail-closed for each special join instead of globally relaxing join policy.
+// Actual multi-segment junctions distinguish clipped miters from pending arcs.
 for (const join of ['miter-clip', 'arcs'] as const) {
-  add(`${join} join on a cornered path remains unhandled`,
-    `<svg><path d="M0 0L10 0L10 10" stroke="red" stroke-width="2" stroke-linejoin="${join}"/></svg>`, undefined, { walked: false, paintCount: 0 })
+  add(`${join} join on a cornered path ${join==='arcs' ? 'remains unhandled' : 'keeps its policy'}`,
+    `<svg><path d="M0 0L10 0L10 10" stroke="red" stroke-width="2" stroke-linejoin="${join}"/></svg>`, undefined, { walked: join==='miter-clip', paintCount: join==='miter-clip' ? 1 : 0 })
 }
 
 // These mix supported point subpaths with ordinary drawn geometry. A default

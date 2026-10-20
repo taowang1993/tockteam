@@ -30,8 +30,8 @@ inline std::optional<Solid> solid(id value, NSString *currentColor, double opaci
   return result;
 }
 // Standard cap/join numbers map explicitly to public CG constants in the
-// consumer. Special joins remain pending there. Metrics stay in the nearest
-// viewport's units; the consumer chooses the space in which to stroke.
+// consumer. Clipped miters use adapter supplements; curvature arcs are pending.
+// Metrics stay in the nearest viewport's units; the consumer chooses the space.
 inline std::optional<Stroke> stroke(NSDictionary *style, double width, double height, double em, double ex, bool hasJoins=true) {
   using namespace UserRaycastMenuSVGGeometry;
   if (!bounded(width)||!bounded(height)||width<=0||height<=0||width>4096||height>4096||width*height>8*1024*1024
@@ -46,8 +46,9 @@ inline std::optional<Stroke> stroke(NSDictionary *style, double width, double he
   NSArray *caps=@[@"butt",@"round",@"square"], *joins=@[@"miter",@"round",@"bevel"];
   NSUInteger cap=[caps indexOfObject:style[@"stroke-linecap"]], join=[joins indexOfObject:style[@"stroke-linejoin"]];
   // A standalone Line has no junction, including after dashing. Keep the
-  // closed special values inert there; actual joins remain unsupported.
+  // closed special values inert there. The native adapter owns clipped joins.
   if (join==NSNotFound && !hasJoins && UserRaycastMenuSVG::one(style[@"stroke-linejoin"],@[@"miter-clip",@"arcs"])) join=0;
+  if (join==NSNotFound && [style[@"stroke-linejoin"] isEqual:@"miter-clip"]) join=3;
   if (cap==NSNotFound||join==NSNotFound||!UserRaycastMenuSVG::array(style[@"stroke-dasharray"],512)||[style[@"stroke-dasharray"] count]%2) return {};
   Stroke result{*size,*phase,[style[@"stroke-miterlimit"] doubleValue],unsigned(cap),unsigned(join),{}};
   result.nonScaling=[style[@"vector-effect"] isEqual:@"non-scaling-stroke"];
