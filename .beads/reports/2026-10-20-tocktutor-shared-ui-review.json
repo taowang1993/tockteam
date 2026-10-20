@@ -6,11 +6,23 @@
   "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
   "scope": {
     "files": 33,
-    "lines": 1521,
-    "generated": "plugins/ui/lib/index.js separately traced to scripts/build.mjs; existing680-output reproducibility checkpoint predates newest pending UI fixes"
+    "lines": 1547,
+    "generated": "Previous680-output reproduction checkpoint predates the ref fix; fresh rebuild required."
   },
-  "confirmedFindingCount": 0,
-  "findings": [],
+  "confirmedFindingCount": 1,
+  "findings": [
+    {
+      "id": "UI-01",
+      "number": 1,
+      "severity": "P3",
+      "title": "Sidebar toggle item drops the tooltip trigger ref",
+      "path": "plugins/ui/src/toggle-group.tsx",
+      "impact": "The real Workbench right sidebar wraps ToggleGroupItem in TooltipTrigger asChild. Its function wrapper accepted but dropped the React18 ref, leaving the actual button unavailable to the composed trigger and producing a runtime warning.",
+      "status": "Fixed in source; composed-control DOM regression RED(null ref) then GREEN2/2, UI noEmit and strict real-slot browser rerun pass with zero warnings. Fresh generated build still required.",
+      "reproduction": ".beads/reports/2026-10-20-tocktutor-assistant-workbench-browser-proof.json",
+      "browserProof": ".beads/reports/2026-10-20-tocktutor-assistant-workbench-browser-proof-ref-fixed.json"
+    }
+  ],
   "files": [
     {
       "path": "plugins/ui/components.json",
@@ -440,19 +452,21 @@
     {
       "path": "plugins/ui/src/toggle-group.tsx",
       "purpose": "Shared browser UI primitive, composition wrapper or exports",
-      "sha256": "4fcefe133b22d2dd8b10f59b08f19e1629f45f70aa2f3b385082ba30c7b86633",
+      "sha256": "2969c1ad040a2a1d15c84196ef61d965d29ea6e952dd41eb636db31e10292227",
       "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
-      "lineCount": 41,
+      "lineCount": 45,
       "reviewer": "/root",
       "reviewedRanges": [
         [
           1,
-          41
+          45
         ]
       ],
       "status": "fully-reviewed",
-      "findings": [],
-      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+      "findings": [
+        "UI-01"
+      ],
+      "reviewNotes": "Complete original and current file reading plus focused composed-control RED/GREEN review. Real Workbench sidebar revealed dropped React18 ref. No unrelated UI wrappers changed."
     },
     {
       "path": "plugins/ui/src/toggle.tsx",
@@ -559,19 +573,21 @@
     {
       "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/shared-ui-ref-forwarding.test.tsx",
       "purpose": "Shared UI adoption or real React ref regression",
-      "sha256": "1e27a979110740393165a683ebe340079fac4a82d8cc406fc295604db648ad3a",
+      "sha256": "5b57194729dc5df1cc52cf80049dd04201763d1352876d43a49e4e0d2d3b33be",
       "sourceRevision": "f43d8c2417d41dcd87d61ac4897438fba10f7e32",
-      "lineCount": 31,
+      "lineCount": 53,
       "reviewer": "/root",
       "reviewedRanges": [
         [
           1,
-          31
+          53
         ]
       ],
       "status": "fully-reviewed",
-      "findings": [],
-      "reviewNotes": "Complete current file read; React18 ref/prop composition, native semantics, unstyled contract, accessible naming/focus ownership and package bundling reviewed. No source edits."
+      "findings": [
+        "UI-01"
+      ],
+      "reviewNotes": "Complete original and current file reading plus focused composed-control RED/GREEN review. Real Workbench sidebar revealed dropped React18 ref. No unrelated UI wrappers changed."
     }
   ],
   "checks": [
@@ -597,6 +613,21 @@
       "command": "pnpm dlx shadcn@latest docs accordion slider switch button dialog popover",
       "cwd": "plugins/ui",
       "outcome": "Official documentation URLs returned and fetched for convention/API review"
+    },
+    {
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node node_modules/vitest/vitest.mjs run tests/shared-ui-ref-forwarding.test.tsx --environment jsdom",
+      "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-workbench",
+      "red": "1 passed,1 failed: expected HTMLButtonElement but received null; log/tmp/tocktutor-toggle-ref-red-20261020.log",
+      "green": "2 passed,0 failed; log/tmp/tocktutor-toggle-ref-green-20261020.log"
+    },
+    {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit -p plugins/ui/tsconfig.json --pretty false",
+      "outcome": "exit0 after fix"
+    },
+    {
+      "command": "react-doctor . --scope changed --base 6a988135 --verbose --max-duration 60",
+      "cwd": "plugins/ui",
+      "outcome": "exit0;1file scanned;0new diagnostics; score82/100. No before-score claim."
     }
   ],
   "referenceUrls": [

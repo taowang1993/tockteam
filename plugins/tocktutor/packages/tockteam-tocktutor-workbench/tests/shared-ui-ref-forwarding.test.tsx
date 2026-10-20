@@ -3,6 +3,8 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { createRef } from 'react'
 import { Dialog, DialogOverlay, DialogPortal } from '@tockteam/ui/dialog'
 import { Input } from '@tockteam/ui/input'
+import { ToggleGroup, ToggleGroupItem } from '@tockteam/ui/toggle-group'
+import { Tooltip, TooltipProvider, TooltipTrigger } from '@tockteam/ui/tooltip'
 
 afterEach(() => {
   cleanup()
@@ -27,5 +29,25 @@ it('mounts shared UI refs through the browser source export without React warnin
 
   expect(inputRef.current).toBeInstanceOf(HTMLInputElement)
   expect(overlayRef.current).toBeInstanceOf(HTMLDivElement)
+  expect(errors.mock.calls.some(([message]) => String(message).includes('Function components cannot be given refs'))).toBe(false)
+})
+
+it('keeps the sidebar toggle item ref when composed as a tooltip trigger', () => {
+  const itemRef = createRef<HTMLButtonElement>()
+  const errors = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+  render(
+    <TooltipProvider>
+      <ToggleGroup type="single" defaultValue="outline">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <ToggleGroupItem ref={itemRef} value="outline">Outline</ToggleGroupItem>
+          </TooltipTrigger>
+        </Tooltip>
+      </ToggleGroup>
+    </TooltipProvider>,
+  )
+
+  expect(itemRef.current).toBeInstanceOf(HTMLButtonElement)
   expect(errors.mock.calls.some(([message]) => String(message).includes('Function components cannot be given refs'))).toBe(false)
 })

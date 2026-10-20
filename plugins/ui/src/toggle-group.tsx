@@ -24,10 +24,14 @@ function ToggleGroup({ children, className, size, unstyled = false, variant, ...
 
 type ToggleGroupItemProps = React.ComponentProps<typeof ToggleGroupPrimitive.Item> & VariantProps<typeof toggleVariants> & { unstyled?: boolean }
 
-function ToggleGroupItem({ className, size = 'default', unstyled = false, variant = 'default', ...props }: ToggleGroupItemProps): React.ReactElement {
+const ToggleGroupItem = React.forwardRef<
+  React.ElementRef<typeof ToggleGroupPrimitive.Item>,
+  ToggleGroupItemProps
+>(function ToggleGroupItem({ className, size = 'default', unstyled = false, variant = 'default', ...props }, ref) {
   const context = React.useContext(ToggleGroupContext)
   return (
     <ToggleGroupPrimitive.Item
+      ref={ref}
       data-slot="toggle-group-item"
       data-size={context.size ?? size}
       data-variant={context.variant ?? variant}
@@ -35,7 +39,7 @@ function ToggleGroupItem({ className, size = 'default', unstyled = false, varian
       {...props}
     />
   )
-}
+})
 
 export { ToggleGroup, ToggleGroupItem }
 export type { ToggleGroupItemProps, ToggleGroupProps }
