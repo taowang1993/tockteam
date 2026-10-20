@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "task": "tockteam-sri5.37",
+  "title": "Review TockTutor Gallery and Watcher Regression Tests",
+  "scope": {
+    "revision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+    "files": [
+      {
+        "path": "tests/tocktutor-latest-captures.test.ts",
+        "sha256": "d954b2cdb1c65789413209021a817df81cd4a77aca39cec29df5cb49b08ff3f6",
+        "lines": 101,
+        "readRanges": [
+          [
+            1,
+            101
+          ]
+        ],
+        "purpose": "Checks gallery replacement and New Tab/New Note distinction, hashes and metadata for dated screenshot assets, fixed PNG geometry, and recorded cleanup/partial status.",
+        "status": "fully-reviewed",
+        "lineCount": 101,
+        "reviewedRanges": [
+          [
+            1,
+            101
+          ]
+        ],
+        "reviewer": "/root/gallery_regression_review",
+        "reviewRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "sourceRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "tests/tocktutor-new-note-gallery.test.ts",
+        "sha256": "c7a955ee7bf5d6ab2264b7aa209ebae6e750136030542cac89d6b80fd99f419c",
+        "lines": 44,
+        "readRanges": [
+          [
+            1,
+            44
+          ]
+        ],
+        "purpose": "Checks New Note gallery publication against its recorded proof, screenshot bytes/hash/geometry, empty-note and visible-state metadata, cleanup metadata, and preservation of the previous capture.",
+        "status": "fully-reviewed",
+        "lineCount": 44,
+        "reviewedRanges": [
+          [
+            1,
+            44
+          ]
+        ],
+        "reviewer": "/root/gallery_regression_review",
+        "reviewRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "sourceRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "tests/tocktutor-parity-ledger.test.ts",
+        "sha256": "75cdea68cacefa4d36a4102c76fddf16f00db294946d874651b011527b3d4190",
+        "lines": 101,
+        "readRanges": [
+          [
+            1,
+            101
+          ]
+        ],
+        "purpose": "Validates parity ledger schema and structural constraints against a pinned Tockbot commit, and exercises validator rejection for missing fields, wrong oracle, and an unresolved aggregate child.",
+        "status": "fully-reviewed",
+        "lineCount": 101,
+        "reviewedRanges": [
+          [
+            1,
+            101
+          ]
+        ],
+        "reviewer": "/root/gallery_regression_review",
+        "reviewRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "sourceRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "tests/tocktutor-trash-color-gallery.test.ts",
+        "sha256": "d9d128cdbd63fbbc59245aeb6c512004ee1febcd84997156a0681dc6ae020b14",
+        "lines": 40,
+        "readRanges": [
+          [
+            1,
+            40
+          ]
+        ],
+        "purpose": "Checks a Trash menu screenshot/proof record, exact colors and contrast metadata, errors and cleanup fields, reference preservation, and gallery wiring.",
+        "status": "fully-reviewed",
+        "lineCount": 40,
+        "reviewedRanges": [
+          [
+            1,
+            40
+          ]
+        ],
+        "reviewer": "/root/gallery_regression_review",
+        "reviewRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "sourceRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "tests/tocktutor-watcher.test.ts",
+        "sha256": "f89a407fe372e9a5a4722eed34edc388a80cf1f9649f4e2547512192038bcdc0",
+        "lines": 85,
+        "readRanges": [
+          [
+            1,
+            85
+          ]
+        ],
+        "purpose": "Runs the packaged note-vault runtime against a temporary real filesystem, covering external in-place and atomic-replacement edits, native watcher errors, root spelling, and pending-stat cancellation/disposal.",
+        "status": "fully-reviewed",
+        "lineCount": 85,
+        "reviewedRanges": [
+          [
+            1,
+            85
+          ]
+        ],
+        "reviewer": "/root/gallery_regression_review",
+        "reviewRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "sourceRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "tests/tailwind-observer.test.ts",
+        "sha256": "0c30f969b36ca529ed4bd089b09804c0492c0a2458a844a57919dadce31972f7",
+        "lines": 31,
+        "readRanges": [
+          [
+            1,
+            31
+          ]
+        ],
+        "purpose": "Runs Tailwind CSS generation in memory to verify observer data is detached from scanner inputs and that observer refusal rejects the build.",
+        "status": "fully-reviewed",
+        "lineCount": 31,
+        "reviewedRanges": [
+          [
+            1,
+            31
+          ]
+        ],
+        "reviewer": "/root/gallery_regression_review",
+        "reviewRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "sourceRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "tests/skin-card-preview.test.ts",
+        "sha256": "c06a2d4b572e060f463c130d27ee53eed6492a01d68bf53d5f459b73ba5a69d5",
+        "lines": 62,
+        "readRanges": [
+          [
+            1,
+            62
+          ]
+        ],
+        "purpose": "Bundles the skins client plugin in memory, renders its card row to static markup, and checks each skin's diagonal two-color preview in both appearance modes.",
+        "status": "fully-reviewed",
+        "lineCount": 62,
+        "reviewedRanges": [
+          [
+            1,
+            62
+          ]
+        ],
+        "reviewer": "/root/gallery_regression_review",
+        "reviewRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "sourceRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "tests/skins-gallery.test.ts",
+        "sha256": "f9fe245d96ea41256a34e3e699e0c1ce8fb1430bdb9064e1f5d46685a807cb87",
+        "lines": 73,
+        "readRanges": [
+          [
+            1,
+            73
+          ]
+        ],
+        "purpose": "Checks static skins gallery structure and links plus recorded screenshot hashes, geometry, appearance, preview colors, contrast, and error/cleanup metadata.",
+        "status": "fully-reviewed",
+        "lineCount": 73,
+        "reviewedRanges": [
+          [
+            1,
+            73
+          ]
+        ],
+        "reviewer": "/root/gallery_regression_review",
+        "reviewRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "sourceRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      }
+    ],
+    "allFilesMatchedHead": true,
+    "allFilesUnmodifiedAtReview": true
+  },
+  "reviewSetup": {
+    "repositoryInstructions": "User supplied root and project AGENTS.md instructions in the task context; relevant read-only, report, test, and no-worktree constraints followed.",
+    "skillsRead": [
+      "/Users/taowang/.agents/skills/review/SKILL.md",
+      "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "/Users/taowang/.agents/skills/beads/SKILL.md"
+    ],
+    "beadsParent": "tockteam-sri5",
+    "beadsChild": "tockteam-sri5.37"
+  },
+  "verification": {
+    "command": "node --test tests/tocktutor-latest-captures.test.ts tests/tocktutor-new-note-gallery.test.ts tests/tocktutor-parity-ledger.test.ts tests/tocktutor-trash-color-gallery.test.ts tests/tocktutor-watcher.test.ts tests/tailwind-observer.test.ts tests/skin-card-preview.test.ts tests/skins-gallery.test.ts",
+    "nodeVersion": "v24.22.0",
+    "exitCode": 0,
+    "result": "15 tests passed, 0 failed, 0 skipped.",
+    "safetyInspection": "The gallery and proof tests read fixtures and image files. Parity validation was called as an imported function against in-memory clones; its error/summary output did not create files. Tailwind builds CSS in memory. The skin preview test uses esbuild write:false and React server rendering. The watcher test creates one temporary directory under tmpdir and removes it in finally; test output completed successfully.",
+    "cleanupEvidence": "After execution, find /tmp -maxdepth 1 -type d -name 'tocktutor-watcher-*' -print returned no paths. Assigned tests and requested report were the only paths inspected for status; assigned tests had no diff. No browser, Electron, native helper, install, build, or packaging command was run."
+  },
+  "findings": [],
+  "unverifiedTestQualityConcerns": [
+    {
+      "concern": "The gallery tests verify archived screenshots by matching file digests, PNG dimensions, and recorded proof fields. They do not independently establish that the pixels depict the stated route, mode, or visible state, nor do they prove the recorded process cleanup happened during this test run. These are historical capture records rather than fresh runtime proofs.",
+      "files": [
+        "tests/tocktutor-latest-captures.test.ts",
+        "tests/tocktutor-new-note-gallery.test.ts",
+        "tests/tocktutor-trash-color-gallery.test.ts",
+        "tests/skins-gallery.test.ts"
+      ],
+      "classification": "Unverified proof-strength limitation; no product defect confirmed."
+    },
+    {
+      "concern": "The watcher test asserts pending write waits are cleared after disposal, but does not directly assert the underlying native FSWatcher is closed. This is a coverage opportunity only; this review did not establish a runtime leak.",
+      "files": [
+        "tests/tocktutor-watcher.test.ts"
+      ],
+      "classification": "Unverified test-coverage concern; no product defect confirmed."
+    }
+  ],
+  "limitations": [
+    "No browser, Electron, native helper, build, install, or packaging verification was performed.",
+    "Shared UI and skin implementation were outside this delegated scope and were already reviewed in parent reports.",
+    "This report covers only the eight assigned tests and does not complete the broader TockTutor audit."
+  ],
+  "parentVerification": {
+    "reviewer": "/root",
+    "command": ".stage/node-runtime/bin/node --test tests/tocktutor-latest-captures.test.ts tests/tocktutor-new-note-gallery.test.ts tests/tocktutor-parity-ledger.test.ts tests/tocktutor-trash-color-gallery.test.ts tests/tocktutor-watcher.test.ts tests/tailwind-observer.test.ts tests/skin-card-preview.test.ts tests/skins-gallery.test.ts",
+    "exitCode": 0,
+    "tests": 15,
+    "pass": 15,
+    "fail": 0,
+    "meaning": "Stored gallery/proof/schema and controlled watcher checks only; not fresh screenshot/native parity acceptance."
+  }
+}

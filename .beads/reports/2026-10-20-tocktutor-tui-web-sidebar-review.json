@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Shared TUI, Web and Sidebar Adaptation Review",
+  "reviewer": "/root",
+  "sourceRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836",
+  "beadsIssue": "tockteam-sri5.34",
+  "reviewMethod": "Complete bounded source outputs, including both halves of long tests. Source discovery and passing tests do not grant reading credit.",
+  "files": [
+    {
+      "path": "src/marketplace-tools.ts",
+      "purpose": "Agent tools use the same isolated Marketplace transaction gateway and explicit preview/apply approval boundary",
+      "sha256": "b9b6b2e3571a2406b6e4b95b2ed7dcaf0a30d20fed14c7754a1967e4754383aa",
+      "lineCount": 387,
+      "reviewedRanges": [
+        [
+          1,
+          387
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "plugins/tui/cordis.patch.yml",
+      "purpose": "TUI bundle composition and environment-driven renderer defaults",
+      "sha256": "a03b8b2eaa36b90991e73dcfb14eff1bf88e20e9cb81abfaf62d1a6223291faf",
+      "lineCount": 32,
+      "reviewedRanges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "plugins/tui/package.json",
+      "purpose": "TUI adapter export and packaging metadata",
+      "sha256": "817bbf9e4e3a174ce8bf911edce0d9d3ca3290c2795d3b0616990fae8751d006",
+      "lineCount": 29,
+      "reviewedRanges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "plugins/tui/src/index.ts",
+      "purpose": "TUI Host surface identity and prompt registration",
+      "sha256": "99e2e777141d8bf57d195634358eee0852f90b138e47b5c3bc77ef129a0d9531",
+      "lineCount": 53,
+      "reviewedRanges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "purpose": "Workspace membership, trusted build allowlist and pinned runtime/dependency overrides",
+      "sha256": "d1cb540ff23f5a3d70e860fe1800cb5266c10fb9d3fc1aef4fa7c8b8f4a0e6e9",
+      "lineCount": 103,
+      "reviewedRanges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "scripts/better-sidebar-upstream-adapter.mjs",
+      "purpose": "Pinned upstream adaptation for exact Git paths, workspace authority, atomic saves and binary PTY frames",
+      "sha256": "58e5008214b272cd10e7f304edf80477cc55d6f9a160f650b2283be82fa0cd76",
+      "lineCount": 210,
+      "reviewedRanges": [
+        [
+          1,
+          210
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "tests/tui.test.ts",
+      "purpose": "TUI flags, packaged composition, adapter and temporary profile fixtures",
+      "sha256": "5a9fe385d28552a1b6c567325eec76c5f8d7938cac2a3d1eee3b7b232d20b55e",
+      "lineCount": 375,
+      "reviewedRanges": [
+        [
+          1,
+          375
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "tests/better-sidebar-session-scope.test.mjs",
+      "purpose": "Adapted real Host temporary filesystem and authoritative session scope regressions",
+      "sha256": "16bfc8e05b8ffcd5aff9d909a30dd35660312e301029b823c6aad72d6d4c536f",
+      "lineCount": 295,
+      "reviewedRanges": [
+        [
+          1,
+          295
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "tests/better-sidebar-git-actions.test.mjs",
+      "purpose": "Temporary Git histories test revisions, stale branches and sequencer options",
+      "sha256": "935b1d5e22406a9d15a1551937042b4c07d3765412353bbc6d72235011e60c24",
+      "lineCount": 236,
+      "reviewedRanges": [
+        [
+          1,
+          236
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "tests/better-sidebar-git-paths.test.mjs",
+      "purpose": "Exact literal filenames, workspace whitespace and POSIX backslash regressions",
+      "sha256": "0ec5173d18df56703e9fb212c509d8edbc75682846f70b5d47cd968676e1b4cc",
+      "lineCount": 132,
+      "reviewedRanges": [
+        [
+          1,
+          132
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "tests/terminal-input.test.mjs",
+      "purpose": "Real loopback WebSocket flow with mocked PTY for paste/control and pending disconnect",
+      "sha256": "6dda7d1bc1ef12f3923a01c6be745f64a416ba466554d385cdee5f4bf05cc77d",
+      "lineCount": 157,
+      "reviewedRanges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "tests/terminal-protocol.test.ts",
+      "purpose": "Wire control framing, platform newline transforms and view disposal regressions",
+      "sha256": "03ef465195d15c2b8fac64c9048057381c7b85c12c921f9847e46a352b0f2f41",
+      "lineCount": 158,
+      "reviewedRanges": [
+        [
+          1,
+          158
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "web/package.json",
+      "purpose": "Web-only exports and browser-client injection boundaries",
+      "sha256": "6e15e4f87f92dbe0c0a7d4ca4c8ca8a7f16cc59d3fd479ab98d8ccb8f50faeed",
+      "lineCount": 38,
+      "reviewedRanges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "web/src/client.ts",
+      "purpose": "Browser surface registration and scoped title/hero identity effects",
+      "sha256": "70dd74b107efb4c6fd3369ae5ff2bbd046e1bf0838565894ff7e34649a24b89c",
+      "lineCount": 82,
+      "reviewedRanges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    },
+    {
+      "path": "web/src/index.ts",
+      "purpose": "Web Host surface, prompt and environment service registration",
+      "sha256": "8f0e1fe846efa8008deced99f7e5b8cf25f22a6fde9f678bd600958df0d79eca",
+      "lineCount": 96,
+      "reviewedRanges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836"
+    }
+  ],
+  "confirmedFindingCount": 0,
+  "findings": [],
+  "reviewResults": [
+    "TUI/Web composition uses the shared surface contract and preserves DSH ownership of ctx.web. TockTutor note capabilities are not mounted onto TUI.",
+    "Marketplace tools consume and clear internal gateway credentials from the Host environment, use loopback HTTP and share the transaction owner. Preview/apply/recover permission hooks and pinned identities remain distinct.",
+    "The upstream adapter fails closed when the expected pinned source seams change. It adds literal Git paths, option termination, exact workspace spelling, private per-save directories, permission retention and session-authoritative workspaces.",
+    "Terminal input/control separation and the pre-spawn socket-liveness guard are exercised through the actual adapted handler; no live PTY process is started."
+  ],
+  "verification": {
+    "createdAt": "2026-10-20T01:37:07.956Z",
+    "reviewer": "/root",
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/tui.test.ts tests/better-sidebar-session-scope.test.mjs tests/better-sidebar-git-actions.test.mjs tests/better-sidebar-git-paths.test.mjs tests/terminal-input.test.mjs tests/terminal-protocol.test.ts",
+    "rootPid": 87807,
+    "pgid": 87807,
+    "result": {
+      "code": 0,
+      "signal": null
+    },
+    "log": "/tmp/tocktutor-tui-sidebar-parent-tests-20261020.log",
+    "cleanup": {
+      "processGroupRemaining": "",
+      "verified": true
+    },
+    "limitations": [
+      "Controlled temporary Git repositories, adapted Host and WebSocket server plus mocked PTY. No browser, Electron or real terminal process launched.",
+      "TUI adapter fixtures copy and modify only temporary output; no live Profile or generated repository output changed."
+    ],
+    "tests": 62,
+    "pass": 62,
+    "fail": 0
+  },
+  "thirdPartyCoverage": {
+    "upstreams": [
+      "upstream/DSH-better-sidebar",
+      "upstream/dsh-TUI"
+    ],
+    "coverage": "First-party adapter implementation and test fixtures fully reviewed. Tests load the pinned upstream implementation and inspect/execute narrow adapted seams. No complete line-reading credit is given to upstream internals; the separate third-party inventory remains authoritative."
+  },
+  "limitations": [
+    "No actual TUI interactive render, Electron, native picker, installed package or public Marketplace network operation was performed.",
+    "No source modification was needed in this slice. Full distribution/composition and native gates remain on the active parent review."
+  ]
+}

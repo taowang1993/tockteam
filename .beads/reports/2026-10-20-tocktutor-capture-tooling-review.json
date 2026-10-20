@@ -84,7 +84,7 @@
         "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
         "lineCount": 249,
         "reviewedRanges": [
-          "1-247"
+          "1-249"
         ],
         "status": "fully-reviewed",
         "workingTreeState": "modified",
@@ -191,7 +191,7 @@
         "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
         "lineCount": 254,
         "reviewedRanges": [
-          "1-252"
+          "1-254"
         ],
         "status": "fully-reviewed",
         "workingTreeState": "modified",
@@ -392,7 +392,7 @@
         "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
         "lineCount": 450,
         "reviewedRanges": [
-          "1-448"
+          "1-450"
         ],
         "status": "fully-reviewed",
         "workingTreeState": "modified",
@@ -646,7 +646,7 @@
         "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
         "lineCount": 49,
         "reviewedRanges": [
-          "1-50"
+          "1-49"
         ],
         "status": "fully-reviewed",
         "workingTreeState": "untracked",
@@ -662,7 +662,7 @@
         "revision": "0d1dfa9619caf075b7912915a3860c24318942e3",
         "lineCount": 96,
         "reviewedRanges": [
-          "1-81"
+          "1-96"
         ],
         "status": "fully-reviewed",
         "workingTreeState": "untracked",
@@ -799,7 +799,8 @@
     "The PID-reuse scenario used controlled process rows and an injected fake signal callback. No real signal, browser, app, or native process was performed.",
     "The existing historical gallery/proof assertions were read, not executed; screenshots/receipts were not freshly revalidated.",
     "Only the three proof scripts, one process helper and declaration, two new focused test files, and the two requested report artifacts were written by this task. No generated files were modified.",
-    "Parent independently completed final source review and reran the four focused Node tests (14/14) plus strict targeted noEmit (exit 0)."
+    "Parent independently completed final source review and reran the four focused Node tests (14/14) plus strict targeted noEmit (exit 0).",
+    "For final current full-read ranges, modified tracked sources were reviewed in full at readStartRevision and the complete current diff was inspected; unchanged lines retain that full-read coverage, and postChangeReviewRanges identify final changed sections. New helper/declaration/test files were reviewed in full at their current contents. Current ranges now cover each file line count exactly."
   ],
   "verification": {
     "preFixReproduction": {

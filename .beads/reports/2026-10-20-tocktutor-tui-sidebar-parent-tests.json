@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-10-20T01:37:07.956Z",
+  "reviewer": "/root",
+  "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/tui.test.ts tests/better-sidebar-session-scope.test.mjs tests/better-sidebar-git-actions.test.mjs tests/better-sidebar-git-paths.test.mjs tests/terminal-input.test.mjs tests/terminal-protocol.test.ts",
+  "rootPid": 87807,
+  "pgid": 87807,
+  "result": {
+    "code": 0,
+    "signal": null
+  },
+  "log": "/tmp/tocktutor-tui-sidebar-parent-tests-20261020.log",
+  "cleanup": {
+    "processGroupRemaining": "",
+    "verified": true
+  },
+  "limitations": [
+    "Controlled temporary Git repositories, adapted Host and WebSocket server plus mocked PTY. No browser, Electron or real terminal process launched.",
+    "TUI adapter fixtures copy and modify only temporary output; no live Profile or generated repository output changed."
+  ]
+}

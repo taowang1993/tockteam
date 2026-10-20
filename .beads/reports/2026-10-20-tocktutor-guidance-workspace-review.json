@@ -169,6 +169,38 @@
       "status": "fully-reviewed",
       "reviewer": "/root",
       "reviewRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": ".agents/skills/pennivo-update/SKILL.md",
+      "purpose": "Pennivo baseline and TockTutor upstream-audit workflow contracts; fully read for scope context only, no dependency update",
+      "sha256": "0d2979ddd1e6d284947669c477698c0b0e970aaa3184499a21628aedd36ab82c",
+      "lineCount": 187,
+      "reviewedRanges": [
+        [
+          1,
+          187
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "2090f489ed2c36c4317d264ffc5af9495f7185f9",
+      "reviewNotes": "Entire file read in the preceding parent turn; no release audit, remote lookup, dependency update or installation was performed."
+    },
+    {
+      "path": ".agents/skills/pennivo-update/references/file-mapping.md",
+      "purpose": "Pennivo-to-TockTutor owning-file and tool contract mapping; fully read for review coverage context",
+      "sha256": "63f3b1abd6ade4e8af628a19df54b1052d36c4072ed23826e0398504cb280b22",
+      "lineCount": 70,
+      "reviewedRanges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "2090f489ed2c36c4317d264ffc5af9495f7185f9",
+      "reviewNotes": "Entire file read in the preceding parent turn; no release audit, remote lookup, dependency update or installation was performed."
     }
   ],
   "confirmedFindingCount": 2,

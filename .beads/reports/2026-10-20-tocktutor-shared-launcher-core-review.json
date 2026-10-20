@@ -1,0 +1,2833 @@
+{
+  "schemaVersion": 1,
+  "report": "2026-10-20-tocktutor-shared-launcher-core-review",
+  "reviewType": "implementation-review",
+  "scope": {
+    "sourceFiles": 11,
+    "testFiles": 30,
+    "totalFiles": 41,
+    "totalLines": 9472,
+    "frozenAtCommit": "8d866be4c13f3707f511c637059b5df40724c1d8",
+    "finalVerificationHead": "152b47963a1dc411c57be3ec0d31d044e8a782a7",
+    "sourceAndInitialTestHashesMatchFrozenInventory": true,
+    "sourceBoundaries": [
+      "The 11 assigned shared launcher-core renderer/search/persistence/ranking/command-form/icon/localization/proof modules.",
+      "The 29 initially frozen direct tests plus tests/user-raycast-clipboard-quit.test.ts, added after literal-callsite audit found the direct installLauncherFocusProof AST reference at line 18."
+    ],
+    "excludedBoundaries": [
+      "Desktop main/preload/IPC, launcher window/security/lifecycle owners, packaging, and private provider implementations remain assigned to the parent or their separate reviewers; this slice records only callsite provenance for them.",
+      "Private-provider-only renderer/main tests (user-raycast renderer, command-owner renderer, window launcher/proof) were not included; their shared renderer import edges are recorded only where relevant.",
+      "Type-only OAuth persistence and command-fallback imports, command-owner fixtures, the separate focus-proof client channel test, and unrelated URL/comment/rules/package/window/security tests are listed in excludedTestEdges.",
+      "No full Electron/native Host execution, search-index helper launch, installed/packaged build, root build, generated output, or source modification was performed."
+    ]
+  },
+  "method": {
+    "fullRead": true,
+    "fullReadCriterion": "Every file in files has status fully-reviewed and reviewedRanges covering line 1 through its recorded lineCount. CodeGraph source excerpts count only for displayed lines; missing source ranges and every test file were read directly in bounded consecutive ranges.",
+    "inventoryProvenance": "Frozen source list was assigned by the parent. Direct tests were discovered through imports and literal callsites/renderer entry references, then frozen as 29 paths; one exact focus-proof AST callsite was found in a later literal audit and the complete test was added.",
+    "dependencyProvenance": "TypeScript AST imports, exports, dynamic imports, and require calls were resolved across src/, tests/, and scripts/. Browser/build entrypoint and direct AST/source-text references are recorded explicitly where not represented as module imports.",
+    "codeGraph": "Existing checkout index was used once for the shared launcher search/result flow and a second exact-name query for application-icons, i18n, proof-mode, and focus-proof. Excerpts were treated as read evidence only for their returned line ranges; all remaining lines were read directly. No repeated CodeGraph discovery query was run.",
+    "hashMethod": "SHA-256 and line counts were recomputed from current working-tree bytes after reads. All 11 sources and initial 29 frozen tests match their freeze hashes; the later-added clipboard-quit test is hashed at final read.",
+    "executedCommands": [
+      "bd prime",
+      "bd update tockteam-sri5.39 --claim",
+      "git rev-parse HEAD",
+      "rg -n <assigned import/export names> src/main.ts src/launcher.ts scripts tests",
+      "rg -l <assigned module names and exported identifiers> tests scripts",
+      "rg -n \"launcher.ts|launcher.html|launcher-renderer\" tests",
+      "nl -ba <assigned file> | sed -n <consecutive line range>",
+      "shasum -a 256 <all frozen source/test paths>"
+    ],
+    "testsRun": [],
+    "testsNotRunReason": "Read-only review; no candidate required reproduction. Avoided renderer build tests, worker-spawning Clipboard quit test, native/Electron/search-index/packaging suites, and any output-producing command."
+  },
+  "files": [
+    {
+      "path": "src/launcher.ts",
+      "role": "source",
+      "purpose": "Browser launcher renderer: root search/results, selection, invocation, active tool/view lifecycle, command input integration, keyboard behavior, status and result rendering.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "01b99e4a0c0b8c620f9f9e5c827672d6cb1dbf902edbcbaafde5f8d366e5bd19",
+      "lineCount": 1475,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          1475
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./launcher-extension-settings.ts",
+          "target": "src/launcher-extension-settings.ts"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "./launcher-calculator-caption.ts",
+          "target": "src/launcher-calculator-caption.ts"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "./trusted-raycast-renderer.ts",
+          "target": "src/trusted-raycast-renderer.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "./user-raycast-renderer.ts",
+          "target": "src/user-raycast-renderer.ts"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "./launcher-user-raycast-preferences.ts",
+          "target": "src/launcher-user-raycast-preferences.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "./launcher-command-inputs.ts",
+          "target": "src/launcher-command-inputs.ts"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "./user-raycast-contract.ts",
+          "target": "src/user-raycast-contract.ts"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "./trusted-raycast-trust-view.ts",
+          "target": "src/trusted-raycast-trust-view.ts"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "./trusted-raycast-catalog.ts",
+          "target": "src/trusted-raycast-catalog.ts"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "lucide"
+        },
+        {
+          "line": 21,
+          "kind": "import",
+          "specifier": "lucide",
+          "typeOnly": true
+        },
+        {
+          "line": 22,
+          "kind": "import",
+          "specifier": "./launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 23,
+          "kind": "import",
+          "specifier": "./launcher-contract.ts",
+          "target": "src/launcher-contract.ts"
+        },
+        {
+          "line": 34,
+          "kind": "import",
+          "specifier": "./launcher-preload-bridge.ts",
+          "target": "src/launcher-preload-bridge.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 35,
+          "kind": "import",
+          "specifier": "./launcher-theme.ts",
+          "target": "src/launcher-theme.ts"
+        },
+        {
+          "line": 36,
+          "kind": "import",
+          "specifier": "./launcher-os-assets.ts",
+          "target": "src/launcher-os-assets.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 37,
+          "kind": "import",
+          "specifier": "./launcher-local-tools.ts",
+          "target": "src/launcher-local-tools.ts"
+        },
+        {
+          "line": 38,
+          "kind": "import",
+          "specifier": "./launcher-file-search-tool.ts",
+          "target": "src/launcher-file-search-tool.ts"
+        },
+        {
+          "line": 39,
+          "kind": "import",
+          "specifier": "./launcher-network-extension-tool.ts",
+          "target": "src/launcher-network-extension-tool.ts"
+        },
+        {
+          "line": 40,
+          "kind": "import",
+          "specifier": "./launcher-local-extension-assets.ts",
+          "target": "src/launcher-local-extension-assets.ts"
+        },
+        {
+          "line": 41,
+          "kind": "import",
+          "specifier": "./launcher-discovery-assets.ts",
+          "target": "src/launcher-discovery-assets.ts"
+        },
+        {
+          "line": 42,
+          "kind": "import",
+          "specifier": "./launcher-file-search-assets.ts",
+          "target": "src/launcher-file-search-assets.ts"
+        },
+        {
+          "line": 43,
+          "kind": "import",
+          "specifier": "./launcher-network-assets.ts",
+          "target": "src/launcher-network-assets.ts"
+        },
+        {
+          "line": 44,
+          "kind": "import",
+          "specifier": "./launcher-os-assets.ts",
+          "target": "src/launcher-os-assets.ts"
+        },
+        {
+          "line": 45,
+          "kind": "import",
+          "specifier": "./launcher-terminal-assets.ts",
+          "target": "src/launcher-terminal-assets.ts"
+        },
+        {
+          "line": 46,
+          "kind": "import",
+          "specifier": "./launcher-workflow-assets.ts",
+          "target": "src/launcher-workflow-assets.ts"
+        },
+        {
+          "line": 47,
+          "kind": "import",
+          "specifier": "./launcher-image-url.ts",
+          "target": "src/launcher-image-url.ts"
+        },
+        {
+          "line": 48,
+          "kind": "import",
+          "specifier": "./launcher-local-extension-contract.ts",
+          "target": "src/launcher-local-extension-contract.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 49,
+          "kind": "import",
+          "specifier": "../plugins/skins/src/skins.ts",
+          "target": "plugins/skins/src/skins.ts"
+        },
+        {
+          "line": 50,
+          "kind": "import",
+          "specifier": "../plugins/shared/button-hints.ts",
+          "target": "plugins/shared/button-hints.ts"
+        }
+      ],
+      "incomingDependencyEdges": []
+    },
+    {
+      "path": "src/launcher-core-search.ts",
+      "role": "source",
+      "purpose": "Shared search coordinator: indexed/instant/fallback result composition, ranking, result leases, action handlers, rescan and invalidation lifecycle.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "c2c0e20271f0a30758c8d535601447762eee4ba1b24372010122cf3d6fd81d8e",
+      "lineCount": 561,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          561
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "fuse.js"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "fuzzysort"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "./launcher-contract.ts",
+          "target": "src/launcher-contract.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "./launcher-actions.ts",
+          "target": "src/launcher-actions.ts"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "./launcher-ranking.ts",
+          "target": "src/launcher-ranking.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "src/launcher-contract.ts",
+          "line": 7,
+          "kind": "import",
+          "specifier": "./launcher-core-search.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "src/launcher-file-search-tool.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "./launcher-core-search.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "src/launcher-ipc.ts",
+          "line": 12,
+          "kind": "import",
+          "specifier": "./launcher-core-search.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "src/launcher-network-extension-tool.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "./launcher-core-search.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "src/launcher-preload-bridge.ts",
+          "line": 22,
+          "kind": "import",
+          "specifier": "./launcher-core-search.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "src/launcher-settings-model.ts",
+          "line": 1,
+          "kind": "import",
+          "specifier": "./launcher-core-search.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "src/main.ts",
+          "line": 214,
+          "kind": "import",
+          "specifier": "./launcher-core-search.ts"
+        },
+        {
+          "from": "tests/launcher-actions.test.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts"
+        },
+        {
+          "from": "tests/launcher-core-search.test.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts"
+        },
+        {
+          "from": "tests/launcher-fallback-results.test.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts"
+        },
+        {
+          "from": "tests/launcher-favorite-search.test.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts"
+        },
+        {
+          "from": "tests/launcher-settings-operations.test.ts",
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts"
+        },
+        {
+          "from": "tests/launcher-workflow.test.ts",
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts"
+        },
+        {
+          "from": "tests/user-raycast-root-search-main.test.ts",
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts"
+        }
+      ]
+    },
+    {
+      "path": "src/launcher-persistence.ts",
+      "role": "source",
+      "purpose": "Shared bounded persistence repository for settings, index, ranking/history, external-file custody and secret codec operations.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "9f8c780671d9ddd69f7a1ed13b7818871070db2a5ce98d3918259d7574d926f3",
+      "lineCount": 889,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          889
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:crypto"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:util"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "./launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "./launcher-ranking.ts",
+          "target": "src/launcher-ranking.ts"
+        },
+        {
+          "line": 14,
+          "kind": "import",
+          "specifier": "./launcher-settings-contract.ts",
+          "target": "src/launcher-settings-contract.ts"
+        },
+        {
+          "line": 28,
+          "kind": "import",
+          "specifier": "./launcher-setting-keys.ts",
+          "target": "src/launcher-setting-keys.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "scripts/launcher-extension-settings-proof.mts",
+          "line": 11,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts"
+        },
+        {
+          "from": "src/main.ts",
+          "line": 208,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts"
+        },
+        {
+          "from": "src/trusted-raycast-can-i-use-preference-store.ts",
+          "line": 2,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts"
+        },
+        {
+          "from": "src/trusted-raycast-compat-utils.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts"
+        },
+        {
+          "from": "src/trusted-raycast-kaomoji-preferences.ts",
+          "line": 2,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts"
+        },
+        {
+          "from": "src/trusted-raycast-kaomoji-state.ts",
+          "line": 2,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts"
+        },
+        {
+          "from": "src/trusted-raycast-preferences.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts"
+        },
+        {
+          "from": "src/trusted-raycast-translate-state.ts",
+          "line": 2,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts"
+        },
+        {
+          "from": "src/user-raycast-catalog.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts"
+        },
+        {
+          "from": "src/user-raycast-install.ts",
+          "line": 22,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "src/user-raycast-oauth-credentials.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "./launcher-persistence.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "tests/fixtures/user-raycast-command-owner.ts",
+          "line": 33,
+          "kind": "import",
+          "specifier": "../../src/launcher-persistence.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "tests/launcher-external-transactions.test.ts",
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts"
+        },
+        {
+          "from": "tests/launcher-fallback-persistence.test.ts",
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts"
+        },
+        {
+          "from": "tests/launcher-file-custody.test.ts",
+          "line": 9,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts"
+        },
+        {
+          "from": "tests/launcher-persistence.test.ts",
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts"
+        },
+        {
+          "from": "tests/launcher-reset-failure.test.ts",
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts"
+        },
+        {
+          "from": "tests/user-raycast-oauth-credential-capacity.test.ts",
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "tests/user-raycast-oauth-credentials-install.test.ts",
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "tests/user-raycast-oauth-credentials.test.ts",
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts",
+          "typeOnly": true
+        },
+        {
+          "from": "tests/user-raycast-oauth-persistence-runtime.test.ts",
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "src/launcher-ranking.ts",
+      "role": "source",
+      "purpose": "Bounded launcher usage-ranking schema, decay/pruning, persistence validation and item ordering.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "e994aad74043ecd352761e7d385aba556b13527ed858c1c816cdd92f37f5cff2",
+      "lineCount": 142,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          142
+        ]
+      ],
+      "dependencyEdges": [],
+      "incomingDependencyEdges": [
+        {
+          "from": "src/launcher-core-search.ts",
+          "line": 10,
+          "kind": "import",
+          "specifier": "./launcher-ranking.ts"
+        },
+        {
+          "from": "src/launcher-persistence.ts",
+          "line": 7,
+          "kind": "import",
+          "specifier": "./launcher-ranking.ts"
+        },
+        {
+          "from": "tests/launcher-ranking.test.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-ranking.ts"
+        }
+      ]
+    },
+    {
+      "path": "src/launcher-command-inputs.ts",
+      "role": "source",
+      "purpose": "Transient selected-command input UI and state, metadata fencing, validation, navigation and submission.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "e7120e7059e4cdd87b8e4af76e2f402828563a30bbb84ecaa2ef0105c1362c8f",
+      "lineCount": 185,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./user-raycast-contract.ts",
+          "target": "src/user-raycast-contract.ts"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "./launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "./launcher-preload-bridge.ts",
+          "target": "src/launcher-preload-bridge.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "./launcher-user-raycast-arguments.ts",
+          "target": "src/launcher-user-raycast-arguments.ts"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "src/launcher.ts",
+          "line": 6,
+          "kind": "import",
+          "specifier": "./launcher-command-inputs.ts"
+        },
+        {
+          "from": "tests/launcher-command-inputs.test.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-command-inputs.ts"
+        }
+      ]
+    },
+    {
+      "path": "src/launcher-command-fallbacks.ts",
+      "role": "source",
+      "purpose": "Validation and bounded snapshotting for enabled command-fallback settings.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "7cf304f3debb7d6f6be3029982cbe7ccbf9ce4b8ae852b9dd966f45e36254913",
+      "lineCount": 29,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "dependencyEdges": [],
+      "incomingDependencyEdges": [
+        {
+          "from": "src/launcher-setting-keys.ts",
+          "line": 2,
+          "kind": "import",
+          "specifier": "./launcher-command-fallbacks.ts"
+        },
+        {
+          "from": "src/launcher-settings-contract.ts",
+          "line": 7,
+          "kind": "import",
+          "specifier": "./launcher-command-fallbacks.ts"
+        },
+        {
+          "from": "src/launcher-settings-defaults.ts",
+          "line": 7,
+          "kind": "import",
+          "specifier": "./launcher-command-fallbacks.ts"
+        },
+        {
+          "from": "src/main.ts",
+          "line": 222,
+          "kind": "import",
+          "specifier": "./launcher-command-fallbacks.ts"
+        },
+        {
+          "from": "src/user-raycast-launcher-search.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "./launcher-command-fallbacks.ts"
+        },
+        {
+          "from": "tests/launcher-command-fallbacks.test.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-command-fallbacks.ts"
+        },
+        {
+          "from": "tests/launcher-fallback-persistence.test.ts",
+          "line": 9,
+          "kind": "import",
+          "specifier": "../src/launcher-command-fallbacks.ts"
+        },
+        {
+          "from": "tests/user-raycast-fallback-main.test.ts",
+          "line": 13,
+          "kind": "import",
+          "specifier": "../src/launcher-command-fallbacks.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "src/launcher-calculator-caption.ts",
+      "role": "source",
+      "purpose": "Localized calculator answer display and operation-caption helpers.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "d1d8adf442705eaa993a0353368242a7749a8fce969f083fdb5f38cc1e364e3c",
+      "lineCount": 31,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "dependencyEdges": [],
+      "incomingDependencyEdges": [
+        {
+          "from": "src/launcher.ts",
+          "line": 2,
+          "kind": "import",
+          "specifier": "./launcher-calculator-caption.ts"
+        },
+        {
+          "from": "tests/launcher-calculator-caption.test.ts",
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-calculator-caption.ts"
+        }
+      ]
+    },
+    {
+      "path": "src/launcher-application-icons.ts",
+      "role": "source",
+      "purpose": "Validated macOS application icon path lookup and cache management.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "78cc95e2d8a972d327b5880af6348ebe38209e4c5514d5937b7f83c6c33a5016",
+      "lineCount": 70,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:crypto"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:path"
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "src/main.ts",
+          "line": 164,
+          "kind": "import",
+          "specifier": "./launcher-application-icons.ts"
+        },
+        {
+          "from": "tests/launcher-application-icons.test.ts",
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-application-icons.ts"
+        }
+      ]
+    },
+    {
+      "path": "src/launcher-i18n.ts",
+      "role": "source",
+      "purpose": "Shared fixed-string and count-based localization dictionaries/helpers used across launcher tools and settings.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "96c7504983fc947c979842cca8ea412aee1f26da94ecb1a9c2cc4a95c8b4d6af",
+      "lineCount": 667,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          667
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "./launcher-contract.ts",
+          "target": "src/launcher-contract.ts",
+          "typeOnly": true
+        }
+      ],
+      "incomingDependencyEdges": [
+        {
+          "from": "src/launcher-discovery-settings.tsx",
+          "line": 9,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-extension-settings.tsx",
+          "line": 4,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-file-search-settings.tsx",
+          "line": 7,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-file-search-tool.ts",
+          "line": 5,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-local-settings.tsx",
+          "line": 8,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-local-tools.ts",
+          "line": 5,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-network-extension-tool.ts",
+          "line": 10,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-network-extensions.ts",
+          "line": 6,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-network-settings.tsx",
+          "line": 12,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-setting-field.tsx",
+          "line": 11,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-settings-draft-boundary.tsx",
+          "line": 4,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-settings-navigation.tsx",
+          "line": 6,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-settings.tsx",
+          "line": 30,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-surface-settings.tsx",
+          "line": 13,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-terminal-settings.tsx",
+          "line": 7,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-trusted-extension-settings.tsx",
+          "line": 12,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "src/launcher-workflow-settings.tsx",
+          "line": 20,
+          "kind": "import",
+          "specifier": "./launcher-i18n.ts"
+        },
+        {
+          "from": "tests/launcher-settings-i18n.test.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-i18n.ts"
+        },
+        {
+          "from": "tests/settings-title-case.test.ts",
+          "line": 11,
+          "kind": "import",
+          "specifier": "../src/launcher-i18n.ts"
+        }
+      ]
+    },
+    {
+      "path": "src/launcher-proof-mode.ts",
+      "role": "source",
+      "purpose": "Resolution of bounded installed-first-use proof mode flags.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "65b4f88eef2bccff81c8401ca8d6d097e01e57764d7e1ee9a82ed349decf084d",
+      "lineCount": 24,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          24
+        ]
+      ],
+      "dependencyEdges": [],
+      "incomingDependencyEdges": [
+        {
+          "from": "scripts/launcher-installed-smoke.mjs",
+          "line": 45,
+          "kind": "import",
+          "specifier": "../src/launcher-proof-mode.ts"
+        },
+        {
+          "from": "scripts/launcher-packaged-smoke.mjs",
+          "line": 19,
+          "kind": "import",
+          "specifier": "../src/launcher-proof-mode.ts"
+        },
+        {
+          "from": "src/main.ts",
+          "line": 264,
+          "kind": "import",
+          "specifier": "./launcher-proof-mode.ts"
+        },
+        {
+          "from": "tests/launcher-installed-first-use.test.ts",
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/launcher-proof-mode.ts"
+        }
+      ]
+    },
+    {
+      "path": "src/launcher-focus-proof.ts",
+      "role": "source",
+      "purpose": "Restricted launcher focus-proof message protocol and controller lifecycle.",
+      "inclusionReason": "Explicitly assigned shared launcher-core implementation file; every line was read through CodeGraph excerpts plus bounded direct ranges for all missing portions.",
+      "sha256": "0632c9ae4cf4509905fffb5c3458b9e9e5bb5bc418c9c2ec9ca4afa60fc8188b",
+      "lineCount": 131,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "dependencyEdges": [],
+      "incomingDependencyEdges": [
+        {
+          "from": "scripts/trusted-raycast-focus-proof-client.ts",
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-focus-proof.ts"
+        },
+        {
+          "from": "src/main.ts",
+          "line": 263,
+          "kind": "import",
+          "specifier": "./launcher-focus-proof.ts"
+        },
+        {
+          "from": "tests/launcher-focus-proof.test.ts",
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/launcher-focus-proof.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-actions.test.ts",
+      "role": "test",
+      "purpose": "Core action identity/authorization and mutation-handler behavior.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "5213c7bcf4f5b15d0a1a0ac6b1234fae55d3162b2770bf2e509c26bde8211e1b",
+      "lineCount": 260,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          260
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts",
+          "target": "src/launcher-core-search.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-application-icons.test.ts",
+      "role": "test",
+      "purpose": "macOS application icon path validation and resolution.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "75d4e198e9cbb678b1826e770ef53d4c5221d7c52a4a27d5c4b6117c105a8f4a",
+      "lineCount": 58,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          58
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-application-icons.ts",
+          "target": "src/launcher-application-icons.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-calculator-caption.test.ts",
+      "role": "test",
+      "purpose": "Calculator answer display and localized captions.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "1052a2206b7cb791362c66400efe134bbfd0b7f328f4608c67f11802382a63c8",
+      "lineCount": 37,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-calculator-caption.ts",
+          "target": "src/launcher-calculator-caption.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-command-fallbacks.test.ts",
+      "role": "test",
+      "purpose": "Validation, normalization and bounds for command fallback settings.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "568d093ce38852a6369f8c25d45146c1e2a23a04eb5cb4704dfc88e2f8468c87",
+      "lineCount": 40,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-command-fallbacks.ts",
+          "target": "src/launcher-command-fallbacks.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-settings-contract.ts",
+          "target": "src/launcher-settings-contract.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-command-inputs.test.ts",
+      "role": "test",
+      "purpose": "Transient command form behavior, metadata races, validation, navigation and draft handling.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "cf543115bd2fded1ae2e67cce2e42bf598d8b806b7432b5b2506a0d6a80d5f3c",
+      "lineCount": 221,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          221
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:module"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-command-inputs.ts",
+          "target": "src/launcher-command-inputs.ts"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-preload-bridge.ts",
+          "target": "src/launcher-preload-bridge.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/user-raycast-contract.ts",
+          "target": "src/user-raycast-contract.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-core-search.test.ts",
+      "role": "test",
+      "purpose": "Core search rescan, ranking, result-set, supersession and action behavior.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "f63d9e9f00e6e9494e30acc4280eee398acd00d3091d13aabc64fd89f6226480",
+      "lineCount": 674,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          674
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts",
+          "target": "src/launcher-core-search.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-external-transactions.test.ts",
+      "role": "test",
+      "purpose": "External file replacement transaction/recovery and custody behavior in persistence.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "4958fc9e072b6cea1cf7f0522b0919d3a741977a6caa6d2856c802fac28ba835",
+      "lineCount": 185,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:crypto"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:module"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts",
+          "target": "src/launcher-persistence.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-fallback-persistence.test.ts",
+      "role": "test",
+      "purpose": "Persistence of validated command fallback state.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "7f50eb9d10f3fcc8022b4f8e2104f499e24a671a75edbd3563bdb547e008b65a",
+      "lineCount": 116,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:vm"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts",
+          "target": "src/launcher-persistence.ts"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "../src/launcher-command-fallbacks.ts",
+          "target": "src/launcher-command-fallbacks.ts"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/user-raycast-launcher-search.ts",
+          "target": "src/user-raycast-launcher-search.ts"
+        },
+        {
+          "line": 11,
+          "kind": "import",
+          "specifier": "../src/user-raycast-catalog.ts",
+          "target": "src/user-raycast-catalog.ts"
+        },
+        {
+          "line": 13,
+          "kind": "import",
+          "specifier": "../scripts/user-raycast-root-search-proof.mjs",
+          "target": "scripts/user-raycast-root-search-proof.mjs"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-fallback-results.test.ts",
+      "role": "test",
+      "purpose": "Fallback result composition, limits and interaction with ordinary results.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "61fca16b2480d2b5e2e22d58d55721d13fabb253eddcdc824f2faf9cbec34b86",
+      "lineCount": 150,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          150
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-contract.ts",
+          "target": "src/launcher-contract.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts",
+          "target": "src/launcher-core-search.ts"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-favorite-search.test.ts",
+      "role": "test",
+      "purpose": "Favorites, opening-screen ordering and search result behavior.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "b400f5242be8aa9a5a8ab7421565a19cfeb6a76789f94fb32cc747c555fc1c07",
+      "lineCount": 63,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          63
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts",
+          "target": "src/launcher-core-search.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-file-custody.test.ts",
+      "role": "test",
+      "purpose": "Private-directory and external-file custody invariants for persistence.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "90fcba1b01004fa9b0ea0d3bf017881949571c4d1ddc40412ca87b89e5e8fc80",
+      "lineCount": 279,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          279
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:child_process"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "node:module"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts",
+          "target": "src/launcher-persistence.ts"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/launcher-settings-contract.ts",
+          "target": "src/launcher-settings-contract.ts"
+        },
+        {
+          "line": 11,
+          "kind": "import",
+          "specifier": "../src/trusted-raycast-bounded-file.ts",
+          "target": "src/trusted-raycast-bounded-file.ts"
+        },
+        {
+          "line": 12,
+          "kind": "import",
+          "specifier": "../src/trusted-raycast-artifact-admission.ts",
+          "target": "src/trusted-raycast-artifact-admission.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-focus-proof.test.ts",
+      "role": "test",
+      "purpose": "Focus-proof controller protocol, bounds, sequence/nonce validation and failure behavior.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "75d99ff6cef1c9a0928b4447fe10766f2e105264665a2421dd59140b931a9739",
+      "lineCount": 125,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:events"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/launcher-focus-proof.ts",
+          "target": "src/launcher-focus-proof.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-installed-first-use.test.ts",
+      "role": "test",
+      "purpose": "Installed-first-use proof mode flag resolution.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "89ca58a562f1b0f66baa5a3f28b4c525f9d11f5cb6f38cd3b031f3f17853bc51",
+      "lineCount": 116,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/launcher-proof-mode.ts",
+          "target": "src/launcher-proof-mode.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../scripts/trusted-raycast-focus-proof-client.ts",
+          "target": "scripts/trusted-raycast-focus-proof-client.ts"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../scripts/launcher-installed-smoke.mjs",
+          "target": "scripts/launcher-installed-smoke.mjs"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-persistence.test.ts",
+      "role": "test",
+      "purpose": "Persistence record validation, settings/index/ranking writes, locking and recovery.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "ed61ba39933f64bda2d69b7fe44d9326777cad116d6b7268c638c912dc1fed2d",
+      "lineCount": 560,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          560
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts",
+          "target": "src/launcher-persistence.ts"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/launcher-settings-contract.ts",
+          "target": "src/launcher-settings-contract.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-ranking.test.ts",
+      "role": "test",
+      "purpose": "Ranking parse/prune/decay and ordering behavior.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "c9d8cf385b58b093eb8dcc3afbb8c9c1e36ed80530e5a69f018bf45330f09ce3",
+      "lineCount": 42,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-ranking.ts",
+          "target": "src/launcher-ranking.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-reset-failure.test.ts",
+      "role": "test",
+      "purpose": "Persistence reset behavior under interrupted/failing operations.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "6dac6c823c6a60deca3b104d6230d7684a53268b94c1ec7a1dc54a115d27779c",
+      "lineCount": 113,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          113
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-persistence.ts",
+          "target": "src/launcher-persistence.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-settings-i18n.test.ts",
+      "role": "test",
+      "purpose": "Launcher settings localization coverage.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "6fd7a13f3fdc94986f426fb1bb8bb8e54a33764ad9ee2254e81ac1772d8fd0a8",
+      "lineCount": 54,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-i18n.ts",
+          "target": "src/launcher-i18n.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-settings-operations.test.ts",
+      "role": "test",
+      "purpose": "Shared settings operations and core action handlers.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "dbc3ad9b2d0913debf6400fc61a410743e7df42d6e192d3462633ebbeb8656b9",
+      "lineCount": 136,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          136
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "../src/launcher-settings-operations.ts",
+          "target": "src/launcher-settings-operations.ts"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-setting-keys.ts",
+          "target": "src/launcher-setting-keys.ts"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/launcher-lifecycle.ts",
+          "target": "src/launcher-lifecycle.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts",
+          "target": "src/launcher-core-search.ts"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-workflow.test.ts",
+      "role": "test",
+      "purpose": "Workflow invocation/search integration and bounded command lifecycle.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "37babcc49fb7a254fa3659a15a505f3dd06b5982bf898c2c8b5d7172f5715c56",
+      "lineCount": 370,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          370
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs/promises"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "node:events"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "node:stream"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/launcher-workflow.ts",
+          "target": "src/launcher-workflow.ts"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts",
+          "target": "src/launcher-core-search.ts"
+        },
+        {
+          "line": 11,
+          "kind": "import",
+          "specifier": "../src/launcher-workflow-process.ts",
+          "target": "src/launcher-workflow-process.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/settings-title-case.test.ts",
+      "role": "test",
+      "purpose": "Translation consistency and title-case contract checks.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "52e222a92679a8f53e9a33736a503fd6046f3f027d9b12926a4bad49b042b56c",
+      "lineCount": 128,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          128
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../scripts/settings-title-case.mjs",
+          "target": "scripts/settings-title-case.mjs"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../plugins/sidebar/src/client/i18n.ts",
+          "target": "plugins/sidebar/src/client/i18n.ts"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../plugins/skins/src/client/i18n.ts",
+          "target": "plugins/skins/src/client/i18n.ts"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "../plugins/panel-controls/src/terminal/i18n.ts",
+          "target": "plugins/panel-controls/src/terminal/i18n.ts"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "../plugins/plugin-marketplace/src/client/i18n.ts",
+          "target": "plugins/plugin-marketplace/src/client/i18n.ts"
+        },
+        {
+          "line": 11,
+          "kind": "import",
+          "specifier": "../src/launcher-i18n.ts",
+          "target": "src/launcher-i18n.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-integration.test.ts",
+      "role": "test",
+      "purpose": "Shared launcher renderer integration contract and source-flow assertions.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "82fd3056dfeb387717ac10b148923e47c9f1e21f8ed77ce9e66d032ebf0f1f55",
+      "lineCount": 212,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          212
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:test"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-network-ui.test.ts",
+      "role": "test",
+      "purpose": "Launcher renderer network-tool integration and UI interaction checks.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "85324ebaf100132211131cbd8e9d924420c1b6f02ce64e02827be97417f87bb0",
+      "lineCount": 209,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          209
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-network-extension-tool.ts",
+          "target": "src/launcher-network-extension-tool.ts"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../src/launcher-preload-bridge.ts",
+          "target": "src/launcher-preload-bridge.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-renderer-build.test.ts",
+      "role": "test",
+      "purpose": "Renderer build input contract and source inclusion checks.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "5b74520686340c4ff3b9a1e699f4d4cb30eeee1bb8191dc23bd957307e12f4d8",
+      "lineCount": 283,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          283
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:crypto"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "../plugins/skins/src/skins.ts",
+          "target": "plugins/skins/src/skins.ts"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../plugins/skins/src/skin-ids.ts",
+          "target": "plugins/skins/src/skin-ids.ts"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/launcher-local-extension-assets.ts",
+          "target": "src/launcher-local-extension-assets.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-renderer-contract.test.ts",
+      "role": "test",
+      "purpose": "Renderer search, invocation and UI contract checks.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "1c242cfca931c41e52788534394b5554c02b3fa1632353d86a668ebda7ea82f1",
+      "lineCount": 208,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          208
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "../src/launcher-contract.ts",
+          "target": "src/launcher-contract.ts"
+        },
+        {
+          "line": 15,
+          "kind": "import",
+          "specifier": "../src/launcher-settings-model.ts",
+          "target": "src/launcher-settings-model.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-root-refresh-renderer.test.ts",
+      "role": "test",
+      "purpose": "Root renderer refresh action and visible status behavior.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "e8e25160f56898ce1ebcea74bfabf06a34978307bca266fdf06576a9da73a797",
+      "lineCount": 99,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:module"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "esbuild"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-contract.ts",
+          "target": "src/launcher-contract.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-installed-command-renderer.test.ts",
+      "role": "test",
+      "purpose": "Installed command form, fallback, invocation and view lifecycle behavior.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "704972e6d291dfd81d23d066af5f80db0a3c03f31fa6414c0736fc311292d29b",
+      "lineCount": 222,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          222
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:module"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "esbuild"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-contract.ts",
+          "target": "src/launcher-contract.ts"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/user-raycast-manager.ts",
+          "target": "src/user-raycast-manager.ts",
+          "typeOnly": true
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/user-raycast-contract.ts",
+          "target": "src/user-raycast-contract.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-renderer-invocation.test.ts",
+      "role": "test",
+      "purpose": "Renderer invocation, cancellation and action result handling.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "02eee319525b52cf0f469641384d062c57d45a58b01d4bcf922e9d2dd282cee3",
+      "lineCount": 55,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:module"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "esbuild"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-contract.ts",
+          "target": "src/launcher-contract.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/launcher-refresh-now-renderer.test.ts",
+      "role": "test",
+      "purpose": "Renderer rescan/refresh-now interaction behavior.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "d5fb255ac807851759260224f20e1358e846a7e9d36b4a16a873c286b818d0d3",
+      "lineCount": 78,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:module"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "esbuild"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "../src/launcher-actions.ts",
+          "target": "src/launcher-actions.ts"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "../src/launcher-contract.ts",
+          "target": "src/launcher-contract.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/user-raycast-root-search-main.test.ts",
+      "role": "test",
+      "purpose": "Main search binding exposes approved installed root commands without loading their code.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "66ecb0933d7ad5838a79224ec57bc37e76b8a98a997739b65608378f30e8da33",
+      "lineCount": 38,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "node:vm"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "typescript"
+        },
+        {
+          "line": 9,
+          "kind": "import",
+          "specifier": "../scripts/user-raycast-root-search-proof.mjs",
+          "target": "scripts/user-raycast-root-search-proof.mjs"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "../src/launcher-core-search.ts",
+          "target": "src/launcher-core-search.ts"
+        },
+        {
+          "line": 11,
+          "kind": "import",
+          "specifier": "../src/user-raycast-install.ts",
+          "target": "src/user-raycast-install.ts"
+        },
+        {
+          "line": 12,
+          "kind": "import",
+          "specifier": "../src/user-raycast-catalog.ts",
+          "target": "src/user-raycast-catalog.ts"
+        },
+        {
+          "line": 13,
+          "kind": "import",
+          "specifier": "../src/user-raycast-launcher-search.ts",
+          "target": "src/user-raycast-launcher-search.ts"
+        }
+      ]
+    },
+    {
+      "path": "tests/user-raycast-clipboard-quit.test.ts",
+      "role": "test",
+      "purpose": "Direct AST-level focus-proof emergency-exit wiring coverage plus Clipboard-owned worker retirement gates; included for the direct installLauncherFocusProof reference, but not executed in this read-only slice.",
+      "inclusionReason": "Direct import, renderer entrypoint/source reference, or literal AST callsite to an assigned launcher-core module/flow; frozen before source review. The final test was added after a literal-callsite audit found its direct focus-proof hook.",
+      "sha256": "6eff3714e23b46d1e88f6a13835663635baa04f0de554df36e82a165cf9f3c0b",
+      "lineCount": 137,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "dependencyEdges": [
+        {
+          "line": 1,
+          "kind": "import",
+          "specifier": "node:assert/strict"
+        },
+        {
+          "line": 2,
+          "kind": "import",
+          "specifier": "node:fs"
+        },
+        {
+          "line": 3,
+          "kind": "import",
+          "specifier": "node:path"
+        },
+        {
+          "line": 4,
+          "kind": "import",
+          "specifier": "node:os"
+        },
+        {
+          "line": 5,
+          "kind": "import",
+          "specifier": "node:vm"
+        },
+        {
+          "line": 6,
+          "kind": "import",
+          "specifier": "node:test"
+        },
+        {
+          "line": 7,
+          "kind": "import",
+          "specifier": "typescript"
+        },
+        {
+          "line": 8,
+          "kind": "import",
+          "specifier": "../src/user-raycast-clipboard-preparer.ts",
+          "target": "src/user-raycast-clipboard-preparer.ts"
+        },
+        {
+          "line": 10,
+          "kind": "import",
+          "specifier": "../scripts/user-raycast-deep-link-proof.mjs",
+          "target": "scripts/user-raycast-deep-link-proof.mjs"
+        },
+        {
+          "line": 49,
+          "kind": "dynamic-import",
+          "specifier": "../scripts/trusted-raycast-process.mjs",
+          "target": "scripts/trusted-raycast-process.mjs"
+        }
+      ]
+    }
+  ],
+  "entrypointProvenance": [
+    {
+      "from": "src/launcher.html",
+      "line": 9,
+      "kind": "browser-entry",
+      "specifier": "./launcher.js",
+      "target": "dist/launcher.js",
+      "explanation": "Built launcher renderer entry is loaded by the launcher document."
+    },
+    {
+      "from": "scripts/build.mjs",
+      "line": 176,
+      "kind": "build-entry",
+      "specifier": "src/launcher.ts",
+      "target": "src/launcher.ts",
+      "explanation": "Renderer bundling entrypoint; line 177 emits dist/launcher.js."
+    },
+    {
+      "from": "scripts/build.mjs",
+      "line": 177,
+      "kind": "build-output",
+      "specifier": "dist/launcher.js",
+      "target": "dist/launcher.js",
+      "explanation": "Output corresponding to the launcher document script."
+    },
+    {
+      "from": "src/main.ts",
+      "line": 214,
+      "kind": "import",
+      "specifier": "./launcher-core-search.ts",
+      "target": "src/launcher-core-search.ts",
+      "explanation": "Desktop Host owns the shared core-search instance, created at src/main.ts:2960."
+    },
+    {
+      "from": "src/main.ts",
+      "line": 208,
+      "kind": "import",
+      "specifier": "./launcher-persistence.ts",
+      "target": "src/launcher-persistence.ts",
+      "explanation": "Desktop Host constructs persistence and secret codec."
+    },
+    {
+      "from": "src/main.ts",
+      "line": 164,
+      "kind": "import",
+      "specifier": "./launcher-application-icons.ts",
+      "target": "src/launcher-application-icons.ts",
+      "explanation": "Desktop Host resolves validated macOS app icon paths."
+    },
+    {
+      "from": "src/main.ts",
+      "line": 222,
+      "kind": "import",
+      "specifier": "./launcher-command-fallbacks.ts",
+      "target": "src/launcher-command-fallbacks.ts",
+      "explanation": "Desktop Host owns the command-fallback settings key."
+    },
+    {
+      "from": "src/main.ts",
+      "line": 263,
+      "kind": "import",
+      "specifier": "./launcher-focus-proof.ts",
+      "target": "src/launcher-focus-proof.ts",
+      "explanation": "Desktop Host installs the focus-proof controller."
+    },
+    {
+      "from": "src/main.ts",
+      "line": 264,
+      "kind": "import",
+      "specifier": "./launcher-proof-mode.ts",
+      "target": "src/launcher-proof-mode.ts",
+      "explanation": "Desktop Host resolves launch proof mode."
+    },
+    {
+      "from": "src/launcher.ts",
+      "line": 2,
+      "kind": "import",
+      "specifier": "./launcher-calculator-caption.ts",
+      "target": "src/launcher-calculator-caption.ts",
+      "explanation": "Renderer formats calculator results."
+    },
+    {
+      "from": "src/launcher.ts",
+      "line": 6,
+      "kind": "import",
+      "specifier": "./launcher-command-inputs.ts",
+      "target": "src/launcher-command-inputs.ts",
+      "explanation": "Renderer owns transient selected-command input UI."
+    }
+  ],
+  "excludedTestEdges": [
+    {
+      "path": "tests/user-raycast-fallback-main.test.ts",
+      "reason": "Type-only import of LauncherCommandFallback; behavior belongs to the private user-RayCast fallback Main slice, not this shared parser module."
+    },
+    {
+      "path": "tests/user-raycast-oauth-credential-capacity.test.ts",
+      "reason": "Type-only LauncherSecretCodec edge; provider-specific OAuth capacity behavior."
+    },
+    {
+      "path": "tests/user-raycast-oauth-credentials-install.test.ts",
+      "reason": "Type-only LauncherSecretCodec edge; provider-specific installation flow."
+    },
+    {
+      "path": "tests/user-raycast-oauth-credentials.test.ts",
+      "reason": "Type-only LauncherSecretCodec edge; provider-specific credential flow."
+    },
+    {
+      "path": "tests/user-raycast-oauth-persistence-runtime.test.ts",
+      "reason": "Type-only LauncherSecretCodec edge; provider-specific runtime persistence."
+    },
+    {
+      "path": "tests/fixtures/user-raycast-command-owner.ts",
+      "reason": "Type-only LauncherSecretCodec fixture import for a separately owned private provider fixture; no direct persistence implementation behavior."
+    },
+    {
+      "path": "tests/trusted-raycast-focus-proof-client.test.ts",
+      "reason": "Exercises the separate scripts/trusted-raycast-focus-proof-client.ts child-process peer; channel literal is protocol-adjacent but does not exercise installLauncherFocusProof."
+    },
+    {
+      "path": "tests/user-raycast-renderer.test.ts",
+      "reason": "Private renderer behavior; reads launcher document/entrypoint only to assert private provider view mounting."
+    },
+    {
+      "path": "tests/user-raycast-command-owner-renderer.test.ts",
+      "reason": "Private command-owner renderer behavior; parent-owned provider lifecycle."
+    },
+    {
+      "path": "tests/user-raycast-window-launcher.test.ts",
+      "reason": "Private provider window rendering; unrelated to shared search/result core."
+    },
+    {
+      "path": "tests/user-raycast-window-proof.test.ts",
+      "reason": "Private provider/window proof scenarios; parent-owned proof and browser behavior."
+    },
+    {
+      "path": "tests/launcher-packaged.test.ts",
+      "reason": "Only checks packaged dist resource names; packaging ownership and no source-core behavior."
+    },
+    {
+      "path": "tests/launcher-security.test.ts",
+      "reason": "CSP/origin/window security contract owned by Desktop launcher security reviewer."
+    },
+    {
+      "path": "tests/launcher-window-controller.test.ts",
+      "reason": "Native launcher window controller behavior owned by parent; launcher.html appears only as a URL."
+    },
+    {
+      "path": "tests/launcher-window-registry.test.ts",
+      "reason": "Native window registry behavior; launcher.html appears only as a URL fixture."
+    },
+    {
+      "path": "tests/landlock-launcher.test.ts",
+      "reason": "Tests separate src/landlock-launcher.ts confinement policy, not src/launcher.ts renderer."
+    },
+    {
+      "path": "tests/trusted-raycast-keyboard.test.ts",
+      "reason": "Only comments about the src/launcher.ts Escape handler; no executable source or behavioral edge."
+    },
+    {
+      "path": "tests/pi-web-rules.test.ts",
+      "reason": "Uses launcher paths as static editing-rule fixtures; does not test launcher core."
+    },
+    {
+      "path": "tests/trusted-raycast-proof-pages.test.ts",
+      "reason": "Uses launcher.html in URL fixtures to test trusted page selection, not launcher renderer behavior."
+    },
+    {
+      "path": "tests/user-raycast-command-owner-main.test.ts",
+      "reason": "Private provider Main invocation ownership; parent/private-provider slice."
+    },
+    {
+      "path": "tests/user-raycast-hud-launcher.test.ts",
+      "reason": "Private provider HUD integration builds the renderer; private-provider coverage is separately owned."
+    }
+  ],
+  "reviewNotes": [
+    "No confirmed findings (0).",
+    "A possible obsolete async search response was checked directly: core search uses search tokens and index-generation fences around instant/fallback providers (src/launcher-core-search.ts:306-396,443-446), and the renderer applies results only when its revision remains current (src/launcher.ts:1215-1252). This was not confirmed as a defect.",
+    "The focus-proof protocol’s matching child-process client is an adjacent but separately implemented peer; its client test is excluded, while server/controller behavior and the Main quit wiring test are included by direct callsite."
+  ],
+  "findings": [],
+  "findingCount": 0,
+  "unresolvedConcerns": [],
+  "gaps": [
+    "No tests were executed in this read-only review, so findings are based on full source/test inspection only.",
+    "Parent-owned main/preload/window/security/lifecycle implementations and separate private-provider modules were not source-reviewed here; direct callsite boundaries are recorded above."
+  ],
+  "reviewer": "/root/outside_inventory",
+  "sourceRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+  "coordinatorMetadataNormalization": "Added explicit reviewer/revision from the assigned reviewer and the report’s existing frozen revision fields; no hashes/ranges or coverage expanded."
+}

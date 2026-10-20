@@ -25,6 +25,14 @@ const reports = [
   'shared-browser-review', 'workbench-residual-review',
   'desktop-path-navigation-review', 'parent-root-contract-review',
   'parity-dependency-provenance-review', 'launcher-boundary-tests-review',
+  'related-documentation-review', 'capture-tooling-review',
+  'shared-plugin-integration-review', 'onboarding-lifecycle-review',
+  'tui-web-sidebar-review',
+  'marketplace-contrast-review', 'shared-settings-review',
+  'gallery-regression-review', 'guidance-workspace-review',
+  'launcher-smoke-review',
+  'shared-launcher-core-review',
+  'notices-gallery-review',
 ]
 const accepted = []
 const staleAttestations = []
@@ -41,7 +49,7 @@ for (const suffix of reports) {
   if (!existsSync(path)) continue
   const report = JSON.parse(readFileSync(path, 'utf8'))
   let fullFiles = 0
-  for (const rawEntry of [...(report.files ?? report.sourceReview ?? report.readScope ?? []), ...(report.supportingChanges ?? [])]) {
+  for (const rawEntry of [...(report.files ?? report.sourceReview ?? report.readScope ?? report.scope?.files ?? []), ...(report.supportingChanges ?? []), ...(report.changedFiles ?? [])]) {
     const entry = { ...rawEntry, status: rawEntry.status === 'fully_read' ? 'fully-reviewed' : rawEntry.status ?? rawEntry.read_coverage?.status, lineCount: rawEntry.lineCount ?? rawEntry.line_count, reviewedRanges: rawEntry.reviewedRanges ?? rawEntry.read_coverage?.ranges, unreadRanges: rawEntry.unreadRanges ?? rawEntry.read_coverage?.unread_ranges }
     if (!(entry.status === 'fully-reviewed' || entry.status === 'full' || entry.complete === true)) continue
     const current = files.get(entry.path)
@@ -70,9 +78,9 @@ for (const suffix of reports) {
       scope: 'in-scope',
       purpose: entry.purpose ?? current.purpose,
       sha256, lineCount, status: 'fully-reviewed',
-      reviewer: entry.reviewer ?? report.reviewer ?? (['workbench-core-review', 'editors-review'].includes(suffix) ? '/root/outside_inventory' : '/root'),
+      reviewer: entry.reviewer ?? report.reviewer ?? (['workbench-core-review', 'editors-review', 'shared-settings-review'].includes(suffix) ? '/root/outside_inventory' : '/root'),
       reviewedRanges: lineCount === 0 ? [] : [[1, lineCount]],
-      reviewRevision: entry.reviewRevision ?? entry.reviewedHead ?? entry.revision ?? entry.sourceRevision ?? report.sourceRevision ?? report.reviewRevision ?? report.head_revision ?? report.repository?.head,
+      reviewRevision: entry.reviewRevision ?? entry.reviewedHead ?? entry.revision ?? entry.sourceRevision ?? entry.sourceRevisionAtFreeze ?? report.sourceRevision ?? report.reviewRevision ?? report.reviewedRevision ?? report.revision ?? report.baseRevision ?? report.head_revision ?? report.repository?.head,
       readingEvidence: { report: path, reportSha256: hash(readFileSync(path)), originalRanges: entry.reviewedRanges ?? entry.readRanges ?? entry.reviewed_ranges, completeAttestation: entry.complete ?? null },
       findings: entry.findingIds ?? entry.findings ?? current.findings,
       reviewNotes: entry.reviewNotes ?? entry.notes ?? entry.disposition ?? 'Complete file reading attested in the linked report; current bytes independently checked by the coordinator.',

@@ -1,0 +1,696 @@
+{
+  "report": "TockTutor shared settings review",
+  "generatedAt": "2026-10-20T01:44:24.297Z",
+  "reviewedRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836",
+  "verificationRevision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+  "verificationNote": "All frozen paths were unchanged between the full-read revision and the verification revision; hashes below are from the current working tree. The experimental test hunks were removed and the 34 frozen paths are clean.",
+  "scope": {
+    "requestedFileCount": 34,
+    "fullyReviewedFileCount": 34,
+    "files": [
+      {
+        "path": "src/launcher-settings.tsx",
+        "purpose": "Shared Launcher Settings page, settings.section registration, and draft/write integration.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 547,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 547
+          }
+        ],
+        "sha256": "a66a5940bab35a1911125e81238434de57758d6d3b16a673fcac44531c0e414b"
+      },
+      {
+        "path": "src/launcher-settings-contract.ts",
+        "purpose": "Canonical settings snapshot, key and value validation contract.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 365,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 365
+          }
+        ],
+        "sha256": "51becd0dd813398d2cc5a803564c7c73b737ff5ead7ee0fbe44c89e8335264ff"
+      },
+      {
+        "path": "src/launcher-settings-defaults.ts",
+        "purpose": "Canonical defaults for launcher-owned settings.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 68,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 68
+          }
+        ],
+        "sha256": "8ad8cba7969517cd5a76993afdd6ca35ba830b329fe4a6c807d00ecb6f3e6a00"
+      },
+      {
+        "path": "src/launcher-settings-dirty.ts",
+        "purpose": "Shared draft dirty-state context and tracker.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 16,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 16
+          }
+        ],
+        "sha256": "98240b75a5241d4bf36479887f97cd7f71e0c3f966de55350197b49120c3199e"
+      },
+      {
+        "path": "src/launcher-settings-draft-boundary.tsx",
+        "purpose": "Draft boundary and leave-confirmation lifecycle.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 52,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 52
+          }
+        ],
+        "sha256": "3d4897406d42c559fdf982922759ce1d92ee5e4767ed0d63eff7364ff6338e4a"
+      },
+      {
+        "path": "src/launcher-settings-draft-value.ts",
+        "purpose": "Draft equality helpers for JSON and scalar values.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 12,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 12
+          }
+        ],
+        "sha256": "bce2a4adfea554cc90a023b75bcbfebe572265244b39443add74710c7a6f85c6"
+      },
+      {
+        "path": "src/launcher-settings-drafts.ts",
+        "purpose": "Shared hooks for synchronized settings drafts.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 40,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 40
+          }
+        ],
+        "sha256": "6b43a33e4aa32573ff7533e88e9deae84f9d9fa35ffc212e164e97b415529844"
+      },
+      {
+        "path": "src/launcher-settings-drafts.tsx",
+        "purpose": "Shared synchronized input/select/textarea controls.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 24,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 24
+          }
+        ],
+        "sha256": "d69d334da10f322263a96fdd85349bec08818381c5bfdd62528192695a079110"
+      },
+      {
+        "path": "src/launcher-settings-model.ts",
+        "purpose": "Settings disposition, persisted state, and dirty-value merge model.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 128,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 128
+          }
+        ],
+        "sha256": "2c3244ae6c36fdc8e069c8eb382fb65ddec5a5f9eeb1667e9ead2c68ca834d21"
+      },
+      {
+        "path": "src/launcher-settings-navigation.tsx",
+        "purpose": "Shared settings sidebar/category navigation and supported destinations.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 130,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 130
+          }
+        ],
+        "sha256": "cc2648116d537ab2efc0003da7fde639dde68694170184bdfed15b1bd5bb2901"
+      },
+      {
+        "path": "src/launcher-settings-operations.ts",
+        "purpose": "Main-process settings operation orchestration.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 52,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 52
+          }
+        ],
+        "sha256": "642d6ed4571c3a61c58c7ce12a15455fcb425c6039255ae1789d42aa7de53b9e"
+      },
+      {
+        "path": "src/launcher-settings-write-queue.ts",
+        "purpose": "Serialized settings write queue and revision handling.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 46,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 46
+          }
+        ],
+        "sha256": "d25a38ead5178267c3d3d250a1525afa94c7bcefc24212441012faad64575e1d"
+      },
+      {
+        "path": "src/launcher-setting-catalog.ts",
+        "purpose": "Canonical settings catalog and entry metadata.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 121,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 121
+          }
+        ],
+        "sha256": "71890278aad7dd97f8056f912600cffc79688e9e6fa8ea4d0d766ce1daed84d2"
+      },
+      {
+        "path": "src/launcher-setting-field.tsx",
+        "purpose": "Reusable compact and standard settings field presentation.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 47,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 47
+          }
+        ],
+        "sha256": "97d07da304b175034cf90da1e6a76feb106ce0a79e315e47e7aa5f573b2bcd82"
+      },
+      {
+        "path": "src/launcher-setting-keys.ts",
+        "purpose": "Ownership and classification of launcher setting keys.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 53,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 53
+          }
+        ],
+        "sha256": "dfcd4add15602ee5a55b53d14ed27cc211efe9eeccdb23b747ac7c36ae958a44"
+      },
+      {
+        "path": "src/launcher-surface-settings.tsx",
+        "purpose": "Shared surface-specific settings section backed by the common catalog/model.",
+        "inclusionReason": "Shared launcher-settings implementation directly used by the TockLauncher Settings surface or its persistence/validation boundary.",
+        "status": "fully-reviewed",
+        "lineCount": 245,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 245
+          }
+        ],
+        "sha256": "f24847369319277caac47f5802a9c23fec02cfa75bca7ccffdfafb23daa744e6"
+      },
+      {
+        "path": "tests/launcher-command-fallbacks.test.ts",
+        "purpose": "Settings value contract coverage through command fallback settings.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 40,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 40
+          }
+        ],
+        "sha256": "568d093ce38852a6369f8c25d45146c1e2a23a04eb5cb4704dfc88e2f8468c87"
+      },
+      {
+        "path": "tests/launcher-extension-settings.test.ts",
+        "purpose": "Catalog identity, owner and extension settings coverage.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 87,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 87
+          }
+        ],
+        "sha256": "78ed45939e6e672ac44c185efdf0bb326b97bef2fbc6be70fec4de0be3eb79d4"
+      },
+      {
+        "path": "tests/launcher-file-custody.test.ts",
+        "purpose": "Persistence/custody limits and settings snapshot byte contract.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 279,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 279
+          }
+        ],
+        "sha256": "90fcba1b01004fa9b0ea0d3bf017881949571c4d1ddc40412ca87b89e5e8fc80"
+      },
+      {
+        "path": "tests/launcher-network-policy.test.ts",
+        "purpose": "Settings value validation coverage for network policy.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 65,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 65
+          }
+        ],
+        "sha256": "a4730b60007bb1f0ea0e0a8bd09838058ad1902b2fd5b9a806bb520f9308ed25"
+      },
+      {
+        "path": "tests/launcher-network-ui.test.ts",
+        "purpose": "Network settings UI and draft interaction coverage.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 209,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 209
+          }
+        ],
+        "sha256": "85324ebaf100132211131cbd8e9d924420c1b6f02ce64e02827be97417f87bb0"
+      },
+      {
+        "path": "tests/launcher-persistence.test.ts",
+        "purpose": "Settings snapshot persistence, parsing, bounds and custody coverage.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 560,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 560
+          }
+        ],
+        "sha256": "ed61ba39933f64bda2d69b7fe44d9326777cad116d6b7268c638c912dc1fed2d"
+      },
+      {
+        "path": "tests/launcher-renderer-build.test.ts",
+        "purpose": "Renderer composition/build contract checks involving settings.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 283,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 283
+          }
+        ],
+        "sha256": "5b74520686340c4ff3b9a1e699f4d4cb30eeee1bb8191dc23bd957307e12f4d8"
+      },
+      {
+        "path": "tests/launcher-renderer-contract.test.ts",
+        "purpose": "Renderer settings disposition and contract checks.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 208,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 208
+          }
+        ],
+        "sha256": "1c242cfca931c41e52788534394b5554c02b3fa1632353d86a668ebda7ea82f1"
+      },
+      {
+        "path": "tests/launcher-settings-contract.test.ts",
+        "purpose": "Settings catalog/default/snapshot contract tests.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 215,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 215
+          }
+        ],
+        "sha256": "e2a216b5ec9dc6c74740645e52ea529d4445779f90537fb889720225eddf6bd9"
+      },
+      {
+        "path": "tests/launcher-settings-drafts.test.ts",
+        "purpose": "Draft value equality tests.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 17,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 17
+          }
+        ],
+        "sha256": "9dc605cc4c2ea8a1a415f7410b6a9028c2025d9b5cfc00d903cf3be3b390d13f"
+      },
+      {
+        "path": "tests/launcher-settings-i18n.test.ts",
+        "purpose": "Settings-related localization checks.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 54,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 54
+          }
+        ],
+        "sha256": "6fd7a13f3fdc94986f426fb1bb8bb8e54a33764ad9ee2254e81ac1772d8fd0a8"
+      },
+      {
+        "path": "tests/launcher-settings-interactions.test.ts",
+        "purpose": "Actual settings interaction and workflow confirmation component tests.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 127,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 127
+          }
+        ],
+        "sha256": "4c222b4da9c293d3450bb581d4451dc1378cd31132099359c8b82b014f080f2e"
+      },
+      {
+        "path": "tests/launcher-settings-model.test.ts",
+        "purpose": "Persisted state and dirty-value merge model tests.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 59,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 59
+          }
+        ],
+        "sha256": "24dbf58baae92d23fa7fc5f8aa3bff3790dd3ed1e6ffe2f6cc7eddb6762cd0c6"
+      },
+      {
+        "path": "tests/launcher-settings-operations.test.ts",
+        "purpose": "Settings operation orchestration tests.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 136,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 136
+          }
+        ],
+        "sha256": "dbc3ad9b2d0913debf6400fc61a410743e7df42d6e192d3462633ebbeb8656b9"
+      },
+      {
+        "path": "tests/launcher-settings-write-queue.test.ts",
+        "purpose": "Serialized settings write queue tests.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 73,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 73
+          }
+        ],
+        "sha256": "c4c0f424c6f62c818c29b588e6f9acc13ad72cc12f40e2903667f97e246c4601"
+      },
+      {
+        "path": "tests/launcher-workflow-settings.test.ts",
+        "purpose": "Workflow settings interactions and draft confirmation tests.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 81,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 81
+          }
+        ],
+        "sha256": "49db78fa4da0e14a1e4cedfd05db414a1b333fa36fe6e6beb28bf1b811db0ba7"
+      },
+      {
+        "path": "tests/shadcn-migration.test.ts",
+        "purpose": "Settings UI component migration/contract checks.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 137,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 137
+          }
+        ],
+        "sha256": "c9d26a666e9b907844dc63b7a6bad02a00a4322408af641bd2792adf8b9ceb20"
+      },
+      {
+        "path": "tests/fixtures/settings-design.tsx",
+        "purpose": "Actual Launcher Settings page fixture used for design/UI verification.",
+        "inclusionReason": "Direct regression, contract, renderer, or fixture coverage for the shared launcher settings surface and its owning integration.",
+        "status": "fully-reviewed",
+        "lineCount": 40,
+        "reviewedRanges": [
+          {
+            "start": 1,
+            "end": 40
+          }
+        ],
+        "sha256": "6ceb003870877f26e823a19e04d81a29493f98e32cce1d80cdaffb4a93158f30"
+      }
+    ],
+    "explicitExclusions": [
+      "Deep internals of src/main.ts and src/preload.ts; only settings import-edge metadata was recorded.",
+      "Private Raycast preference/provider implementation; only literal settings-contract import edges were recorded.",
+      "Adjacent settings providers/pages and lifecycle behavior not in the frozen 34-path inventory.",
+      "Generated, staged, packaged, and browser outputs; no build or browser/native launch was performed."
+    ]
+  },
+  "dependencyProvenance": {
+    "edges": [
+      {
+        "from": "src/client.ts",
+        "to": "src/launcher-settings.tsx",
+        "provenance": "src/client.ts:12 imports apply/inject; launcher settings exports apply/inject at src/launcher-settings.tsx:517-545."
+      },
+      {
+        "from": "src/main.ts",
+        "to": "src/launcher-settings-defaults.ts",
+        "provenance": "src/main.ts:210 imports resolveLauncherSettingDefault."
+      },
+      {
+        "from": "src/main.ts",
+        "to": "src/launcher-settings-operations.ts",
+        "provenance": "src/main.ts:211 imports createLauncherSettingsOperations."
+      },
+      {
+        "from": "src/main.ts",
+        "to": "src/launcher-setting-keys.ts",
+        "provenance": "src/main.ts:212 imports launcherSettingRequiresProviderRescan."
+      },
+      {
+        "from": "src/main.ts",
+        "to": "src/launcher-settings-contract.ts",
+        "provenance": "src/main.ts:218 imports isLauncherRendererSettingValue."
+      },
+      {
+        "from": "src/preload.ts",
+        "to": "src/launcher-settings-contract.ts",
+        "provenance": "src/preload.ts:41-42 imports settings contract parsers/types; preload internals excluded from this review."
+      },
+      {
+        "from": "src/launcher-persistence.ts",
+        "to": "src/launcher-settings-contract.ts",
+        "provenance": "src/launcher-persistence.ts:27 imports snapshot parsing/validation contract."
+      },
+      {
+        "from": "src/launcher-persistence.ts",
+        "to": "src/launcher-setting-keys.ts",
+        "provenance": "src/launcher-persistence.ts:28 imports runtime key ownership classification."
+      },
+      {
+        "from": "src/launcher-settings.tsx",
+        "to": "src/launcher-settings-draft-boundary.tsx",
+        "provenance": "src/launcher-settings.tsx:15; page wraps its contents in the draft boundary at lines 174-175."
+      },
+      {
+        "from": "src/launcher-settings.tsx",
+        "to": "src/launcher-settings-dirty.ts",
+        "provenance": "src/launcher-settings.tsx:16; shared dirty state is consumed by page and draft boundary."
+      },
+      {
+        "from": "src/launcher-settings.tsx",
+        "to": "src/launcher-settings-model.ts",
+        "provenance": "src/launcher-settings.tsx:34 imports persisted-state reconciliation."
+      },
+      {
+        "from": "src/launcher-settings.tsx",
+        "to": "src/launcher-settings-drafts.ts",
+        "provenance": "src/launcher-settings.tsx:35 imports shared draft hook."
+      },
+      {
+        "from": "src/launcher-settings.tsx",
+        "to": "src/launcher-settings-write-queue.ts",
+        "provenance": "src/launcher-settings.tsx:37 imports serialized write queue."
+      },
+      {
+        "from": "src/launcher-settings.tsx",
+        "to": "src/launcher-settings-navigation.tsx",
+        "provenance": "src/launcher-settings.tsx:21 imports category navigation and sidebar."
+      },
+      {
+        "from": "src/launcher-settings.tsx",
+        "to": "src/launcher-surface-settings.tsx",
+        "provenance": "src/launcher-settings.tsx:28 imports surface settings section; that module imports catalog/model/contract/field/drafts at lines 9-15."
+      },
+      {
+        "from": "src/launcher-settings-draft-boundary.tsx",
+        "to": "src/launcher-settings-dirty.ts",
+        "provenance": "src/launcher-settings-draft-boundary.tsx:3 imports shared draft tracker/context."
+      },
+      {
+        "from": "src/launcher-settings-drafts.ts",
+        "to": "src/launcher-settings-dirty.ts",
+        "provenance": "src/launcher-settings-drafts.ts:2 imports dirty-state hook."
+      },
+      {
+        "from": "src/launcher-settings-drafts.ts",
+        "to": "src/launcher-settings-draft-value.ts",
+        "provenance": "src/launcher-settings-drafts.ts:3 imports equality helper."
+      },
+      {
+        "from": "src/launcher-settings-model.ts",
+        "to": "src/launcher-setting-keys.ts",
+        "provenance": "src/launcher-settings-model.ts:4 imports key ownership classes."
+      },
+      {
+        "from": "src/launcher-settings-model.ts",
+        "to": "src/launcher-setting-catalog.ts",
+        "provenance": "src/launcher-settings-model.ts:5 imports catalog lookup."
+      },
+      {
+        "from": "src/launcher-settings-defaults.ts",
+        "to": "src/launcher-setting-catalog.ts",
+        "provenance": "src/launcher-settings-defaults.ts:5 imports catalog/default resolution."
+      },
+      {
+        "from": "tests/fixtures/settings-design.tsx",
+        "to": "src/launcher-settings.tsx",
+        "provenance": "tests/fixtures/settings-design.tsx:3 imports actual apply and LauncherSettingsPage."
+      },
+      {
+        "from": "tests/launcher-settings-contract.test.ts",
+        "to": "src/launcher-setting-catalog.ts",
+        "provenance": "tests/launcher-settings-contract.test.ts:4."
+      },
+      {
+        "from": "tests/launcher-settings-model.test.ts",
+        "to": "src/launcher-settings-model.ts",
+        "provenance": "tests/launcher-settings-model.test.ts:3."
+      },
+      {
+        "from": "tests/launcher-settings-write-queue.test.ts",
+        "to": "src/launcher-settings-write-queue.ts",
+        "provenance": "tests/launcher-settings-write-queue.test.ts:3."
+      },
+      {
+        "from": "tests/launcher-settings-interactions.test.ts",
+        "to": "src/launcher-settings.tsx",
+        "provenance": "Actual component is compiled and mounted by its test harness; the test covers normalized saves, workflow confirmation, UUID format switching, and terminal platform toggles."
+      }
+    ],
+    "scopeNote": "These are recorded import/call edges, not an exhaustive review of every importer. `rg` confirmed additional direct settings-contract/draft consumers in launcher-network-settings, launcher-file-search-settings, launcher-local-settings, launcher-terminal-settings, launcher-workflow-settings, launcher-discovery-settings, launcher-trusted-extension-settings, launcher-discovery-extensions, launcher-file-search-scanners, launcher-network-extensions, launcher-local-extensions, launcher-window-ipc, launcher-workflow-contract, contracts, and renderer tests."
+  },
+  "externalLifecycleEvidence": [
+    {
+      "path": ".agents/references/tocklauncher.md",
+      "lines": "375",
+      "evidence": "The settings contract says editors stay mounted across internal extension/General category navigation, while leaving Settings prompts to Keep Editing or Discard and Leave."
+    },
+    {
+      "path": "src/launcher-settings.tsx",
+      "lines": "174-175",
+      "evidence": "The registered page wraps its contents in LauncherSettingsDraftBoundary."
+    },
+    {
+      "path": "src/launcher-settings.tsx",
+      "lines": "517-544",
+      "evidence": "apply registers the page as the `settings.section` slot."
+    },
+    {
+      "path": ".stage/dsh-runtime/node_modules/.pnpm/node_modules/@deepseek-ai/dsh-client-ui-settings-general/lib/client.js",
+      "lines": "165-168",
+      "evidence": "The pinned Settings shell renders only `settings.section` for the active top-level section; changing the active section removes the previous section component, unmounting its draft boundary."
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "lines": "67-70",
+      "evidence": "The existing actual-root proof harness supplies renderSlot filtering by the active slot ID and mounts the real Settings sidebar root."
+    }
+  ],
+  "findings": [],
+  "candidateDisposition": {
+    "id": "tockteam-sri5.35",
+    "status": "not-reproduced-expected-lifecycle",
+    "countAsFinding": false,
+    "conclusion": "Unsaved component-local Secret/folder draft values do not survive leaving the top-level settings section because the active slot unmounts the TockLauncher page and its draft boundary. Internal category navigation deliberately preserves editor state, as documented.",
+    "invalidSetupAttempts": [
+      "A JSDOM attempt navigated through internal TockLauncher settings categories and expected the top-level leave confirmation/discard path. This exercised documented draft-preserving navigation, not leaving Settings, so it was an invalid reproduction setup.",
+      "A synthetic boundary/page test kept the settings page mounted while simulating an external section change as a view-state update. That lifetime conflicts with the pinned host slot behavior, which replaces the active top-level section and unmounts the page; results from that setup would be a fixture false positive."
+    ],
+    "retainedArtifacts": "No experimental test hunks remain; no product source changes were made."
+  },
+  "validation": [
+    {
+      "command": "node --test tests/launcher-settings-interactions.test.ts",
+      "result": "PASS: 4 tests, 4 passed, 0 failed; the existing Radix AlertDialog ref warning appeared during the workflow dialog test."
+    },
+    {
+      "command": "git diff --check 81fbad82a4eec5e839c64e66f1a09f805fef3836 -- <all 34 frozen paths>",
+      "result": "PASS: no whitespace errors."
+    },
+    {
+      "command": "git diff --name-status 81fbad82a4eec5e839c64e66f1a09f805fef3836..HEAD -- <all 34 frozen paths>",
+      "result": "PASS: no source/test changes in the frozen scope."
+    },
+    {
+      "command": "git status --short -- <all 34 frozen paths>",
+      "result": "PASS: all frozen scope paths clean."
+    }
+  ],
+  "validationGaps": [
+    "No root build, packaging, browser, native, or installed-app test was run; this was a read-only shared settings review and the candidate did not reproduce under the actual pinned settings lifetime.",
+    "The focused existing interaction suite passed, but it does not include an explicit leave-Settings discard test. The discard concern was closed from the production slot lifecycle trace rather than a retained new regression."
+  ],
+  "sourceChanges": 0,
+  "generatedChanges": 0,
+  "reviewer": "/root/outside_inventory",
+  "sourceRevision": "81fbad82a4eec5e839c64e66f1a09f805fef3836",
+  "coordinatorMetadataNormalization": "Added explicit reviewer/revision from the assigned reviewer and the report’s existing frozen revision fields; no hashes/ranges or coverage expanded."
+}

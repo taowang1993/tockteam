@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "task": "tockteam-sri5.43",
+  "title": "Review Third-Party Notices and TockTutor Gallery",
+  "review": {
+    "reviewer": "/root/gallery_regression_review",
+    "reviewRevision": "152b47963a1dc411c57be3ec0d31d044e8a782a7",
+    "sourceRevision": "152b47963a1dc411c57be3ec0d31d044e8a782a7",
+    "finalWorkspaceHead": "2090f489ed2c36c4317d264ffc5af9495f7185f9",
+    "files": [
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "9b733996af844ca7a7df0bd270f9b379b0dcd8045a38b6d5a3f59f59598c93fe",
+        "lineCount": 500,
+        "reviewedRanges": [
+          [
+            1,
+            500
+          ]
+        ],
+        "status": "fully-reviewed",
+        "purpose": "Records TockTeam/third-party attribution scope, upstream and package pins, descriptions of product adaptations, and applicable license notice text."
+      },
+      {
+        "path": ".agents/uiux/tocktutor/tocktutor.html",
+        "sha256": "3f661b13786e6efe6d7690322e80381cbaab37813466cdd07128da08255a7662",
+        "lineCount": 455,
+        "reviewedRanges": [
+          [
+            1,
+            455
+          ]
+        ],
+        "status": "fully-reviewed",
+        "purpose": "Static TockTutor-versus-Obsidian gallery, with 29 surface sections, capture paths, dated fixture/capture descriptions, comparison labels, and an in-page capture runbook."
+      }
+    ],
+    "skillsApplied": [
+      ".agents/skills/oh-dsh/SKILL.md (used only to check the notice's stated immutable Oh-DSH baseline; no release audit or upstream fetch was in scope)"
+    ]
+  },
+  "checks": {
+    "packageAndPinCrossChecks": [
+      "Lucide 0.473.0, Tailwind CSS 4.3.3, html-to-image 1.11.13, CommonMark/table parser versions, and the listed color package graph versions are present in local manifests and/or pnpm lockfiles at the notice's stated versions.",
+      "The DSH-better-sidebar submodule is at 9e1a03452794532cda1f6ac677b72579dff48dfc, its local package version is 0.18.0, and the v0.18.0 tag points at HEAD; these match the notice.",
+      "The dsh-TUI submodule is at 8f1444a2627fab01682e679a0e44de8989b66f77, the local package is @deepseek-harness-tui/dsh-tui@0.10.0-beta.5, and v0.10.0-beta.5 points at HEAD; these match the notice.",
+      "The Oh-DSH notice baseline v0.2.0 / c6fdd2705f70a077755ce64315ce5265c632f475 matches the local Oh-DSH skill baseline. No newer release was checked.",
+      "The notice's Raycast Translate archive SHA-256 7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac matches the local plugins/trusted-raycast/vendor/google-translate.tar bytes and the local descriptor/reporting references."
+    ],
+    "galleryReferences": {
+      "hrefAndSrcAttributes": 209,
+      "uniqueLocalPaths": 98,
+      "missingLocalPaths": [],
+      "internalAnchors": 31,
+      "brokenInternalAnchors": [],
+      "surfaceCount": 29,
+      "duplicateSurfaceIds": [],
+      "imageSources": 67,
+      "uniqueImageSources": 67,
+      "fixtureReferences": "The linked comparison.md, migration-fixtures files, parity fixtures directory, proof/report references, and image files resolve locally. The current comparison.md linked from this gallery is 1,413 bytes. Generated capture JSON and Playwright metadata were left to the parent agent's inventory scope."
+    },
+    "thirdPartyAttributionScope": "The notice distinguishes proprietary TockTeam code from third-party components, identifies copied or adapted upstream work and pinned sources, and includes selected upstream license text or points to packaged license inventories. This records the document's attribution coverage only; no legal conclusion or completeness opinion is made."
+  },
+  "historicalCaptureEvidence": {
+    "description": "The HTML contains dated statements about prior capture sessions, copied fixture hashes, screenshot dimensions, runtime errors, cleanup, and verification outcomes. Those statements are documented historical evidence and links to stored proof. The gallery's Current badges describe its presentation; this review did not rerun the app or independently establish a current runtime state.",
+    "acceptanceStateShownInHtml": "The page itself states that user visual acceptance, and some native, installed, SDK, broader-release, full-flow, or shared-build checks remain pending, depending on the surface. Older Obsidian references and historical interactions are explicitly labeled in multiple captions.",
+    "freshRuntimeEvidenceProduced": false
+  },
+  "findings": [],
+  "unverifiedConcerns": [],
+  "limitations": [
+    "No browser, Electron, native helper, package install, build, or test was run.",
+    "Generated capture JSON and .playwright metadata were not reviewed because they belong to the outside_inventory agent's assigned scope.",
+    "No external source pages were fetched; upstream license/legal correctness was not assessed.",
+    "No product, package, source, HTML, or screenshot changes were made."
+  ],
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "152b47963a1dc411c57be3ec0d31d044e8a782a7",
+  "files": [
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "purpose": "Records TockTeam/third-party attribution scope, upstream and package pins, descriptions of product adaptations, and applicable license notice text.",
+      "sha256": "9b733996af844ca7a7df0bd270f9b379b0dcd8045a38b6d5a3f59f59598c93fe",
+      "lineCount": 500,
+      "reviewedRanges": [
+        [
+          1,
+          500
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": null
+    },
+    {
+      "path": ".agents/uiux/tocktutor/tocktutor.html",
+      "purpose": "Static TockTutor-versus-Obsidian gallery, with 29 surface sections, capture paths, dated fixture/capture descriptions, comparison labels, and an in-page capture runbook.",
+      "sha256": "3f661b13786e6efe6d7690322e80381cbaab37813466cdd07128da08255a7662",
+      "lineCount": 455,
+      "reviewedRanges": [
+        [
+          1,
+          455
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": null
+    }
+  ]
+}

@@ -15,7 +15,7 @@ const prior = new Map(previous?.files.map(file => [file.path, file]) ?? [])
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
 const revision = git('rev-parse', 'HEAD')
 const trackedPaths = git('ls-files', '-z').split('\0').filter(Boolean)
-const ownedUntrackedPaths = git('ls-files', '--others', '--exclude-standard', '-z', 'scripts').split('\0').filter(path => /^scripts\/tocktutor-(?:web-viewer|import-review|assistant-approval)-proof\.mjs$/u.test(path))
+const ownedUntrackedPaths = git('ls-files', '--others', '--exclude-standard', '-z', 'scripts').split('\0').filter(path => /^scripts\/tocktutor-(?:web-viewer|import-review|assistant-approval|marketplace-metadata)-proof\.mjs$/u.test(path))
 const paths = [...new Set([...trackedPaths, ...ownedUntrackedPaths])]
 const pathSet = new Set(paths)
 const entries = new Map()

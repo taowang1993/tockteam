@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "reviewType": "bounded-related-documentation-review",
+  "reviewer": "/root/package_provenance",
+  "reviewRevision": "0d1dfa9619caf075b7912915a3860c24318942e3",
+  "createdAt": "2026-10-20",
+  "scope": "Read-only documentation review: adjacent product references, TockTutor comparison note and capture-history documentation, and current AGENTS.md. No commands found in documentation were executed.",
+  "confirmedFindingCount": 1,
+  "findings": [
+    {
+      "severity": "P3",
+      "impact": "The repository agent reference names DSH 0.1.1-rc.2, while current dsh-source.json, root package dependency pins, and plugins/tocktutor workspace pins identify 0.1.2-rc.1. Agents could follow the stale runtime contract when selecting API declarations or interpreting a build.",
+      "affectedPath": "AGENTS.md:19",
+      "evidence": {
+        "documented": "DSH 0.1.1-rc.2 + Cordis",
+        "dshSource": "dsh-source.json pins @deepseek-ai/dsh 0.1.2-rc.1",
+        "rootManifest": "Root dsh-client-store is 0.1.2-rc.1; Electron product version is 0.1.14",
+        "tocktutorManifest": "plugins/tocktutor/package.json pins dsh-app-boot and dsh-client-modules at 0.1.2-rc.1"
+      },
+      "status": "Confirmed stale runtime documentation. Exact one-line patch prepared and git apply --check passed. Awaiting explicit user permission required by AGENTS.md:107; file unchanged.",
+      "id": "DOC-01"
+    }
+  ],
+  "documentationConcerns": [
+    {
+      "severity": "unverified",
+      "path": ".agents/uiux/tocktutor/content-alignment.md",
+      "concern": "The document is a dated history with a current 2026-10-02 divider section followed by explicitly historical entries, and it links to a large machine-readable content-alignment.json proof. Its assertions are documentation of prior capture/checkpoint activity, not fresh UI or parity verification in this review. The JSON file is generated evidence and was not line-read or independently validated here. The gallery metadata identifies it as the current capture proof; historic sections explicitly distinguish old capture state and retained claims."
+    },
+    {
+      "severity": "unverified",
+      "path": ".agents/uiux/tocktutor/comparison.md",
+      "concern": "This is the canonical Markdown content fixture linked by the gallery, not a product behavior specification. Its unusual frontmatter values are authored comparison inputs; this review makes no claim about renderer behavior or parity."
+    },
+    {
+      "severity": "unverified",
+      "path": ".agents/references/tocklauncher.md",
+      "concern": "The reference is broad and its sections cite dated reports/checkpoints. Those claims were not re-executed. Current TockTutor route statements are consistent with the stated Desktop launcher-to-workbench boundary, but this documentation read is not implementation review or route verification."
+    }
+  ],
+  "contractComparison": {
+    "aligned": [
+      "tockcoder.md and tocklauncher.md identify DSH 0.1.2-rc.1, matching dsh-source.json and the inspected root/TockTutor package pins.",
+      "usage.md describes build:tocktutor as the package build plus manifest generation, and separates source build/staging/packaging commands; current root scripts and TockTutor workspace scripts are consistent with those names and roles.",
+      "tockcoder.md and tocklauncher.md describe Desktop-only TockTutor route ownership and shared route coordination; this aligns with the provided product contract's Desktop authority boundary.",
+      "The dated content-alignment.md prose consistently treats comparisons as controlled captures and marks older records as historical; it also preserves explicit limitations and capture setup rather than representing the full gallery as a single fresh run."
+    ],
+    "limitations": [
+      "The root manifest does not declare packageManager; this review did not infer a package-manager version from that field.",
+      "No commands or procedures printed in the documents were executed.",
+      "Package manifests were inspected only for version/script/pin comparison; this is not a source-review credit for those manifests or their build scripts.",
+      "No screenshot, capture metadata JSON, historical report, installed application, or current runtime was independently verified."
+    ]
+  },
+  "metadataInputs": [
+    {
+      "path": "dsh-source.json",
+      "purpose": "Current exact DSH package/version and package-manager pins used to compare documentation",
+      "sha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+      "status": "metadata-only; not source-reviewed"
+    },
+    {
+      "path": "package.json",
+      "purpose": "Current root product version, dependency pins, and script names used to compare documentation",
+      "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500",
+      "status": "metadata-only; not source-reviewed"
+    },
+    {
+      "path": "plugins/tocktutor/package.json",
+      "purpose": "Current TockTutor workspace DSH pins and package script names used to compare documentation",
+      "sha256": "27e9104eb38eb8da5545db4762c7ec1c0d9bc17821abdf8432c358fbad867265",
+      "status": "metadata-only; not source-reviewed"
+    },
+    {
+      "path": ".agents/uiux/tocktutor/content-alignment.json",
+      "purpose": "Referenced machine-generated screenshot/capture evidence; inspected only as a referenced artifact's existence and producer/reference metadata, not read as source",
+      "status": "historical generated evidence; not source-reviewed or fresh parity proof"
+    }
+  ],
+  "sourceReview": [
+    {
+      "path": ".agents/references/tockcoder.md",
+      "purpose": "TockCoder ownership, pinned runtime, route/surface boundaries and verification guidance relevant to TockTutor",
+      "sha256": "254601f54249d2edf8c11c31073e01de63f83216a012efd80831a0f1384558eb",
+      "lineCount": 120,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+    },
+    {
+      "path": ".agents/references/tocklauncher.md",
+      "purpose": "TockLauncher-to-TockTutor route contract, Desktop lifecycle/security boundary, packaging and verification documentation",
+      "sha256": "4c9b2cfd361f6a190fdf341d58fb5c6a9480655b7a95904c3c310092396d83ae",
+      "lineCount": 544,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          544
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+    },
+    {
+      "path": ".agents/references/usage.md",
+      "purpose": "Install, build, runtime update and package command documentation; historical evidence caveats",
+      "sha256": "ec8405e582b27479b4c532a520d9a9e5e5f8de25418a093900237d9f9725efc3",
+      "lineCount": 295,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          295
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+    },
+    {
+      "path": ".agents/uiux/tocktutor/comparison.md",
+      "purpose": "Canonical authored Markdown comparison fixture referenced by the TockTutor gallery",
+      "sha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2",
+      "lineCount": 61,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          61
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+    },
+    {
+      "path": ".agents/uiux/tocktutor/content-alignment.md",
+      "purpose": "Dated narrative documenting TockTutor and Obsidian screenshot capture history, changes, and evidence limitations",
+      "sha256": "4edc0a10151df09fe03c2c4ff15f5cf039080b278eec61b77cf29b4967993e87",
+      "lineCount": 299,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          299
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+    },
+    {
+      "path": "AGENTS.md",
+      "purpose": "Current repository product contract and agent rules; documentation drift noted without modification",
+      "sha256": "55f125379ad79111ef44da5e30850829bb4184b36324056b9760c75e377b6e2a",
+      "lineCount": 188,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          188
+        ]
+      ],
+      "reviewer": "/root/package_provenance",
+      "reviewRevision": "0d1dfa9619caf075b7912915a3860c24318942e3"
+    }
+  ],
+  "verification": {
+    "commandsRun": [],
+    "note": "Documentation-specified build, test, install, launch, and capture commands were not run. JSON parse validation and repository status check only."
+  },
+  "beadsIssue": "tockteam-sri5.28",
+  "parentVerification": {
+    "reviewer": "/root",
+    "compared": "Current AGENTS.md:19 versus dsh-source.json and independently read scripts/dsh-source.mjs/version contract tests.",
+    "proposedPatch": ".beads/reports/2026-10-20-tocktutor-agents-runtime-pin.patch",
+    "approvalRequested": true,
+    "applied": false
+  }
+}
