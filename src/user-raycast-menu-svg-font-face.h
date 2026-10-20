@@ -1,6 +1,7 @@
 #pragma once
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <tuple>
 #include <utility>
@@ -14,6 +15,7 @@ enum class Style { Normal, Oblique, Italic };
 // only Oblique uses angle ranges. Descriptor/axis normalization is upstream.
 struct Face { Range weight,width; Style style; Range angle; };
 struct Selected { size_t index; double weight,width,angle; bool italic; };
+struct TableTraits { double weight,width; bool italic,oblique; };
 inline std::optional<Match> weight(const std::vector<Range>& faces, double requested, size_t& work) {
   if (!std::isfinite(requested) || requested<1 || requested>1000 || faces.empty() || faces.size()>256
     || work>8192 || faces.size()>8192-work) return {};
@@ -77,5 +79,20 @@ inline std::optional<Selected> normal(const std::vector<Face>& faces, double req
   size_t index=indices[matched->index]; const auto& face=faces[index];
   work=tentative;
   return Selected{index,matched->weight,coordinate(100,face.width),face.style==Style::Oblique ? coordinate(0,face.angle) : 0,face.style==Style::Italic};
+}
+inline std::optional<TableTraits> os2(const uint8_t *data, size_t size) {
+  if (!data || size<2 || size>65536) return {};
+  auto word=[&](size_t offset) { return (unsigned(data[offset])<<8)|unsigned(data[offset+1]); };
+  unsigned version=word(0);
+  // Version 0 also has Apple's documented 68-byte legacy form. These fields
+  // are all present there; none of the later metric fields are read.
+  constexpr size_t minimum[]={68,86,96,96,96,100};
+  if (version>5 || size<minimum[version]) return {};
+  unsigned weightClass=word(4),widthClass=word(6),selection=word(62);
+  if (!weightClass || weightClass>1000 || !widthClass || widthClass>9) return {};
+  constexpr double widths[]={50,62.5,75,87.5,100,112.5,125,150,200};
+  // Report the declared data only. The platform adapter must reconcile
+  // unreliable or legacy table values before constructing canonical faces.
+  return TableTraits{double(weightClass),widths[widthClass-1],bool(selection&1),version>=4 && bool(selection&(1u<<9))};
 }
 }
