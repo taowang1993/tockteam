@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 3630e31cfd89e809d08b7986dd64f0de2908c408 removes blanket reused-SVG vector-effect rejection through the existing cascade; final3/3 independent3/3 noEmit0/defaultskip,516model58style16pixelrows.683pins/37requirements/199priorverification entries retained;200current. Full goal/nativeGUI/installed/human acceptance open.",
+  "checkpoint": "Source 518cd809a3fa514e8b869bb1bc45912e63827f6e connects bounded plain macOS SVG text outlines with approved normal font matching.19synthetic/22native rows,11regression+2final followup tests,independent3,noEmit0,universalcompile-only/defaultskip.687sourcepins/37requirements/201verification entries. Full text/SVG/goal and guarded/installed/human acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2439,7 +2439,8 @@
     },
     {
       "path": "src/user-raycast-menu-svg-style.h",
-      "sha256": "455bef09a3f78cca5e120d289984086a6c74aaedacc1b4dbf6010b7eb106e13e"
+      "sha256": "0578e307a1737144414ef7cad8535f73da61bb268e1a1984db0296a710c8cbc3",
+      "bytes": 5617
     },
     {
       "path": "tests/user-raycast-svg-style-native.test.ts",
@@ -2455,7 +2456,8 @@
     },
     {
       "path": "src/user-raycast-menu-svg-primitives.h",
-      "sha256": "99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42"
+      "sha256": "3d240c77fc15f13c6550300c697613c60e9502319c72ff7efa9a0ec6d94e1536",
+      "bytes": 7323
     },
     {
       "path": "src/user-raycast-menu-svg-paint.h",
@@ -2471,11 +2473,13 @@
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "13c51719f1c8fab6ef9b7009d02849be618b8f24bbdd981a70dc881e5c39a36d"
+      "sha256": "89aea87c1bf6ae2408bf96991ab0bd37ab676abd9d00b8158b9f0dcc50605f3e",
+      "bytes": 19743
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "be6c08a5869f5c455a34deed6d2a4c404eadf99a4bee7168359f8b5a00385645"
+      "sha256": "8d2531082af925de2f613ed031114bf8cdbc50bcea6a1907f8ec2d8ed53ebc41",
+      "bytes": 37691
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
@@ -2491,7 +2495,8 @@
     },
     {
       "path": "src/user-raycast-menu-svg-gradient.h",
-      "sha256": "700108248dd70e973392ae2e01fdf6ac6d2dfe3a9a0468127480515609160dc5"
+      "sha256": "e6d009bddd9a88f38f39bf00a5e194fc8df9de188db28e2d0bbc39df7f0258c3",
+      "bytes": 15098
     },
     {
       "path": "tests/user-raycast-svg-gradient-native.test.ts",
@@ -2515,7 +2520,8 @@
     },
     {
       "path": "src/user-raycast-menu-svg-clip.h",
-      "sha256": "f3e390e7e00b1ecc4c42e12cf93e555eec37be808f55f954d5c6fb600e986422"
+      "sha256": "d6cd538a151c74897ac7f2790ea1ef7c3dcbdd92553a858ace8c5007bfee915e",
+      "bytes": 9995
     },
     {
       "path": "tests/user-raycast-svg-clip-native.test.ts",
@@ -2531,7 +2537,8 @@
     },
     {
       "path": "src/user-raycast-menu-svg-container.h",
-      "sha256": "e7c18bec6f96da4582f8ddffa5aecaf5fe67a59b1057e3fe48714262ec5150e2"
+      "sha256": "e9afb4dc3356a8c821184599d493025de5e3f316422f9a04b8cad09329798fa1",
+      "bytes": 5863
     },
     {
       "path": "tests/user-raycast-svg-container-native.test.ts",
@@ -2547,7 +2554,8 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font.h",
-      "sha256": "06f85e4d414a2faa8b38cf98ae10ada5928610e0173e7e8ee2d10b3b1f7f7224"
+      "sha256": "dff51f9645d555aa262818ec6b8a58eaf5ccf65378625f40da88a0d8cdc8cee5",
+      "bytes": 4377
     },
     {
       "path": "tests/user-raycast-svg-font-native.test.ts",
@@ -2599,7 +2607,8 @@
     },
     {
       "path": "tests/user-raycast-svg-font-provider-native.test.ts",
-      "sha256": "8ec87d963944f6efa0d1686e470c677e1ff04007ecadcedcd6fec26a6745af6b"
+      "sha256": "70ca5ef8f94af19656d7e07b815244bd296ca66e8870fcae1ffa0c5f84365c06",
+      "bytes": 34855
     },
     {
       "path": "src/user-raycast-menu-svg-font-catalog.h",
@@ -2615,7 +2624,8 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font-native.h",
-      "sha256": "79c1ce10d16b880848d5e12c10bcd5839fa24b5ae016ed031a9864345c62aa6e"
+      "sha256": "4228cbd84292085cf92ea886b911129be699d3a6a2bca6cd4b9d756ef0f27a3b",
+      "bytes": 13537
     },
     {
       "path": "src/user-raycast-menu-svg-font-container.h",
@@ -2748,6 +2758,26 @@
     {
       "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
       "sha256": "49b4570629a34179f877372002c50149b3cbca3ad2019b100f9d3be02639e863"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-native.h",
+      "bytes": 7050,
+      "sha256": "1b058d6ff08e9560814241a2bfce8fb61f1ccb508c22fad7a51d4fe3f004e466"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-outline.h",
+      "bytes": 6245,
+      "sha256": "b6f32e66693ac89f45900230a028af83d49b2634d62521adae24362afb1436f4"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-outline-native.test.ts",
+      "bytes": 17440,
+      "sha256": "c509ff3e12b94dedd133ebf4e89b44d4e3b49e202b0ee72168021ce8cf877ed7"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "bytes": 18647,
+      "sha256": "b427d832852cdea3bbdf97d0aef8fac7fb278427eb06154e80f67d894ce0cfe5"
     }
   ],
   "verification": {
@@ -11273,6 +11303,39 @@
         "tests/fixtures/user-raycast-svg-stroke-vectors.ts",
         "tests/user-raycast-svg-arcs-coverage-native.test.ts"
       ]
+    },
+    "nativeMenuSVGTextOutlines": {
+      "sourceCheckpoint": "518cd809a3fa514e8b869bb1bc45912e63827f6e",
+      "issue": "tockteam-qwzg.8.14.13.6.10.18",
+      "report": ".beads/reports/2026-10-21-raycast-svg-text-outlines.md",
+      "proof": ".beads/reports/2026-10-21-raycast-svg-text-outlines.json",
+      "proofSha256": "8b7d45ec211df99acc42b5cae9ada8a67bcdef69e19b146a2db2fe61e9b99045",
+      "parentRegressionTestsPassed": 11,
+      "parentFinalFollowupTestsPassed": 2,
+      "independentTestsPassed": 3,
+      "syntheticRows": 19,
+      "nativeRows": 22,
+      "typecheckExit": 0,
+      "defaultNativeSkipped": true,
+      "allThreeReviewReferencesApplied": true,
+      "confirmedRemainingFindings": 0,
+      "fullAcceptance": false,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-clip.h",
+        "src/user-raycast-menu-svg-container.h",
+        "src/user-raycast-menu-svg-draw.h",
+        "src/user-raycast-menu-svg-font-native.h",
+        "src/user-raycast-menu-svg-font.h",
+        "src/user-raycast-menu-svg-gradient.h",
+        "src/user-raycast-menu-svg-primitives.h",
+        "src/user-raycast-menu-svg-style.h",
+        "src/user-raycast-menu-svg-walk.h",
+        "src/user-raycast-menu-svg-text-native.h",
+        "src/user-raycast-menu-svg-text-outline.h",
+        "tests/user-raycast-svg-text-outline-native.test.ts",
+        "tests/user-raycast-svg-text-render-native.test.ts",
+        "tests/user-raycast-svg-font-provider-native.test.ts"
+      ]
     }
   },
   "requirements": [
@@ -11430,10 +11493,11 @@
         "nativeMenuSVGSolidDrawing": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md",
         "nativeMenuSVGUse": ".beads/reports/2026-10-20-raycast-svg-native-use.md",
         "nativeMenuSVGGradients": ".beads/reports/2026-10-20-raycast-svg-native-gradients.md",
-        "nativeMenuSVGMaskConsumer": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md"
+        "nativeMenuSVGMaskConsumer": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md",
+        "nativeMenuSVGTextOutlines": ".beads/reports/2026-10-21-raycast-svg-text-outlines.md"
       },
       "beads": "tockteam-qwzg.8.7",
-      "limitations": "Current bounded approved asset/data/built-in/emoji sources, independent per-theme template/fallback, live closed-nine SVG palettes, custom Grid image tint and live Grid swatch contrast have source/DOM/actual first-party-child evidence. Admitted literal families retain native notation for opt-out; shared automatic contrast uses independent clipped sRGB conversions. Full Color formats/ImageLike, pixel parity and actual painting/theme/native/installed matrix remain open. Grid.Item optional icon/tooltip accessory and its conditional footer now have bounded source/DOM/offline first-party-child evidence. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Actual SVG/raster decode/drawing/appearance/tracking/accessibility, Finder queries, guarded Desktop/installed/human and full 37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Text/tspan transport and pure font/text helpers exist, but production text layout/shaping and ex metrics remain unavailable pending the explicit font-fallback policy decision and complete integration. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active nonzero arcs joins, USE-level non-scaling-stroke and other unsupported stroke cases remain fail-closed. Actual font queries, image decode, CoreGraphics paths/drawing/pixels, AppKit appearance/fallback/tracking/accessibility, guarded GUI, Electron/signed/installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed.",
+      "limitations": "Current bounded approved asset/data/built-in/emoji sources, independent per-theme template/fallback, live closed-nine SVG palettes, custom Grid image tint and live Grid swatch contrast have source/DOM/actual first-party-child evidence. Admitted literal families retain native notation for opt-out; shared automatic contrast uses independent clipped sRGB conversions. Full Color formats/ImageLike, pixel parity and actual painting/theme/native/installed matrix remain open. Grid.Item optional icon/tooltip accessory and its conditional footer now have bounded source/DOM/offline first-party-child evidence. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Actual SVG/raster decode/drawing/appearance/tracking/accessibility, Finder queries, guarded Desktop/installed/human and full 37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Normal Mac font matching was explicitly approved on2026-10-21. Plain horizontal text and real ex-font selection now have bounded source plus fixed first-party private shaping/path/bitmap evidence in2026-10-21-raycast-svg-text-outlines.md. Styled Tspan, other baselines, bidi/soft-hyphen addressability, color glyph rendering and full typography remain open; later CSS per-glyph family precedence is unverified under normal CoreText fallback. Guarded app appearance/tracking/accessibility, real image decode, installed and human/full acceptance remain open. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Finite arcs and reused-stroke connections are now saved in2026-10-21-raycast-svg-arcs-coverage.md and2026-10-21-raycast-svg-use-stroke.md; unsupported cases still fail the optional artwork. Fixed first-party private path/pixel and font examples are verified in the2026-10-21 reports; real app/image-decode/appearance/tracking/accessibility, guarded GUI, installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -12648,10 +12712,11 @@
         "nativeMenuSVGSolidDrawing": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md",
         "nativeMenuSVGUse": ".beads/reports/2026-10-20-raycast-svg-native-use.md",
         "nativeMenuSVGGradients": ".beads/reports/2026-10-20-raycast-svg-native-gradients.md",
-        "nativeMenuSVGMaskConsumer": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md"
+        "nativeMenuSVGMaskConsumer": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md",
+        "nativeMenuSVGTextOutlines": ".beads/reports/2026-10-21-raycast-svg-text-outlines.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. Full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Actual SVG/raster decode/drawing/appearance/tracking/accessibility, Finder queries, guarded Desktop/installed/human and full 37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Text/tspan transport and pure font/text helpers exist, but production text layout/shaping and ex metrics remain unavailable pending the explicit font-fallback policy decision and complete integration. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active arcs joins now have connected source and fixed first-party background path/bitmap evidence via8x binary coverage (2026-10-21-raycast-svg-arcs-coverage.md). This finite sampled evidence does not establish general curved geometry, direct Quartz AA parity, actual menu/GUI or full acceptance. Reused shapes now follow the normal noninherited vector-effect cascade, including explicit inherit/reset chains, with fixed first-party model/Walker/Sink bitmap evidence (2026-10-21-raycast-svg-use-stroke.md). No implicit subtree override, distinct intrinsic use-container effect or live browser interoperability is claimed. Other unsupported stroke cases remain fail-closed. Actual font queries, image decode, CoreGraphics paths/drawing/pixels, AppKit appearance/fallback/tracking/accessibility, guarded GUI, Electron/signed/installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed.",
+      "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. Full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Actual SVG/raster decode/drawing/appearance/tracking/accessibility, Finder queries, guarded Desktop/installed/human and full 37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Normal Mac font matching was explicitly approved on2026-10-21. Plain horizontal text and real ex-font selection now have bounded source plus fixed first-party private shaping/path/bitmap evidence in2026-10-21-raycast-svg-text-outlines.md. Styled Tspan, other baselines, bidi/soft-hyphen addressability, color glyph rendering and full typography remain open; later CSS per-glyph family precedence is unverified under normal CoreText fallback. Guarded app appearance/tracking/accessibility, real image decode, installed and human/full acceptance remain open. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active arcs joins now have connected source and fixed first-party background path/bitmap evidence via8x binary coverage (2026-10-21-raycast-svg-arcs-coverage.md). This finite sampled evidence does not establish general curved geometry, direct Quartz AA parity, actual menu/GUI or full acceptance. Reused shapes now follow the normal noninherited vector-effect cascade, including explicit inherit/reset chains, with fixed first-party model/Walker/Sink bitmap evidence (2026-10-21-raycast-svg-use-stroke.md). No implicit subtree override, distinct intrinsic use-container effect or live browser interoperability is claimed. Other unsupported stroke cases remain fail-closed. Fixed first-party private path/pixel and font examples are verified in the2026-10-21 reports; real app/image-decode/appearance/tracking/accessibility, guarded GUI, installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed.",
       "completedMembers": [
         "Explicit activation remains separate from install/enablement; current transient menu ownership, accepted callback serialization, null removal and Disable cleanup have first-party source/runtime evidence",
         "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified",
@@ -12904,10 +12969,11 @@
         "nativeMenuSVGSolidDrawing": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md",
         "nativeMenuSVGUse": ".beads/reports/2026-10-20-raycast-svg-native-use.md",
         "nativeMenuSVGGradients": ".beads/reports/2026-10-20-raycast-svg-native-gradients.md",
-        "nativeMenuSVGMaskConsumer": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md"
+        "nativeMenuSVGMaskConsumer": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md",
+        "nativeMenuSVGTextOutlines": ".beads/reports/2026-10-21-raycast-svg-text-outlines.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Exact477Icon/9Color metadata and458 independently sourced glyph entries have bounded source/DOM/first-party-child evidence with retained provenance and notices. Current literal tint support, Grid swatch contrast and the deprecated Color.Brown namespace have source proofs; native semantic/color/artwork fidelity remains unverified. Brown source is recorded in2026-10-20-raycast-dynamic-brown.md. Collection filters, Form choices, EmptyView, browser HTTP(S)/Finder resources and confirmation artwork use their existing shared pipelines with finite source/DOM/owned-loopback/fake-native proofs. Finder and confirmation source reports are2026-10-19-raycast-file-icon-images.md and2026-10-19-raycast-alert-image-sources.md. Native menu HTTP/Finder/PNG and JPEG/GIF/WebP source uses the shared pool and public-AppKit module with bounded container/work/metadata/orientation handling; see2026-10-19-raycast-menu-png-artwork.md and2026-10-20-raycast-menu-raster-artwork.md. WebP decode remains conditional on direct support. Actual raster decode/drawing, image appearance/tracking/accessibility, Finder queries, guarded browser/Desktop screenshots, signed/installed and human acceptance remain open. Earlier missing-Brown/remote/Finder/confirmation/menu-raster statements describe historical checkpoints; their reports are unchanged. No Finder-backed Markdown syntax or exact native artwork/color parity is claimed. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Text/tspan transport and pure font/text helpers exist, but production text layout/shaping and ex metrics remain unavailable pending the explicit font-fallback policy decision and complete integration. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active arcs joins now have connected source and fixed first-party background path/bitmap evidence via8x binary coverage (2026-10-21-raycast-svg-arcs-coverage.md). This finite sampled evidence does not establish general curved geometry, direct Quartz AA parity, actual menu/GUI or full acceptance. Reused shapes now follow the normal noninherited vector-effect cascade, including explicit inherit/reset chains, with fixed first-party model/Walker/Sink bitmap evidence (2026-10-21-raycast-svg-use-stroke.md). No implicit subtree override, distinct intrinsic use-container effect or live browser interoperability is claimed. Other unsupported stroke cases remain fail-closed. Actual font queries, image decode, CoreGraphics paths/drawing/pixels, AppKit appearance/fallback/tracking/accessibility, guarded GUI, Electron/signed/installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed.",
+      "limitations": "Exact477Icon/9Color metadata and458 independently sourced glyph entries have bounded source/DOM/first-party-child evidence with retained provenance and notices. Current literal tint support, Grid swatch contrast and the deprecated Color.Brown namespace have source proofs; native semantic/color/artwork fidelity remains unverified. Brown source is recorded in2026-10-20-raycast-dynamic-brown.md. Collection filters, Form choices, EmptyView, browser HTTP(S)/Finder resources and confirmation artwork use their existing shared pipelines with finite source/DOM/owned-loopback/fake-native proofs. Finder and confirmation source reports are2026-10-19-raycast-file-icon-images.md and2026-10-19-raycast-alert-image-sources.md. Native menu HTTP/Finder/PNG and JPEG/GIF/WebP source uses the shared pool and public-AppKit module with bounded container/work/metadata/orientation handling; see2026-10-19-raycast-menu-png-artwork.md and2026-10-20-raycast-menu-raster-artwork.md. WebP decode remains conditional on direct support. Actual raster decode/drawing, image appearance/tracking/accessibility, Finder queries, guarded browser/Desktop screenshots, signed/installed and human acceptance remain open. Earlier missing-Brown/remote/Finder/confirmation/menu-raster statements describe historical checkpoints; their reports are unchanged. No Finder-backed Markdown syntax or exact native artwork/color parity is claimed. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Normal Mac font matching was explicitly approved on2026-10-21. Plain horizontal text and real ex-font selection now have bounded source plus fixed first-party private shaping/path/bitmap evidence in2026-10-21-raycast-svg-text-outlines.md. Styled Tspan, other baselines, bidi/soft-hyphen addressability, color glyph rendering and full typography remain open; later CSS per-glyph family precedence is unverified under normal CoreText fallback. Guarded app appearance/tracking/accessibility, real image decode, installed and human/full acceptance remain open. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active arcs joins now have connected source and fixed first-party background path/bitmap evidence via8x binary coverage (2026-10-21-raycast-svg-arcs-coverage.md). This finite sampled evidence does not establish general curved geometry, direct Quartz AA parity, actual menu/GUI or full acceptance. Reused shapes now follow the normal noninherited vector-effect cascade, including explicit inherit/reset chains, with fixed first-party model/Walker/Sink bitmap evidence (2026-10-21-raycast-svg-use-stroke.md). No implicit subtree override, distinct intrinsic use-container effect or live browser interoperability is claimed. Other unsupported stroke cases remain fail-closed. Fixed first-party private path/pixel and font examples are verified in the2026-10-21 reports; real app/image-decode/appearance/tracking/accessibility, guarded GUI, installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
