@@ -305,6 +305,8 @@ ledger.finalVerification = {
 }
 ledger.finalVerification.currentSourceContinuation = ['main-oauth-current-checks', 'current-root-second-build', 'current-root-reproducibility', 'current-root-output-provenance'].map(name => `.beads/reports/2026-10-21-tocktutor-${name}.json`).filter(existsSync).map(path => ({ path, sha256: hash(readFileSync(path)) }))
 ledger.finalVerification.historicalGateQualification = 'October20 gates stay pinned to their recorded inputs. October21 focused checks/types and root reproduction cover the shared Main change and test-only fixture corrections; previous packaged/native acceptance is not promoted.'
+const environmentBlockerPath = '.beads/reports/2026-10-21-tocktutor-dependency-blocker.json'
+if (existsSync(environmentBlockerPath)) ledger.finalVerification.environmentBlocker = { report: environmentBlockerPath, sha256: hash(readFileSync(environmentBlockerPath)), status: 'Local dependency files missing; owner investigation/repair approval pending', passingChecksQualification: 'Earlier source/types/build/test results retain their recorded source and environment; no passing current dependency/package/installed gate is claimed.' }
 const supersededPath = '.beads/reports/2026-10-20-tocktutor-superseded-attempt-evidence.json'
 if (existsSync(supersededPath)) {
   const report = JSON.parse(readFileSync(supersededPath, 'utf8'))

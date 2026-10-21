@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "at": "2026-10-21T01:31:26.008Z",
+  "sourceRevision": "64e3030451ae438f91a6d5a9b1de0a2213e91642",
+  "sourceReading": {
+    "fullyReadFiles": 1170,
+    "fullyReadLines": 285319,
+    "currentHashesMatched": 1170,
+    "additionalSourceReadingCredit": 0
+  },
+  "preservedArtifacts": {
+    "currentRootOutputHashesAndModesMatched": 206,
+    "nestedOutputHashesMatched": 680,
+    "stagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "failedPackagingEvidence": {
+    "ownerIssue": "tockteam-qwzg.7.8",
+    "sourceCheckpoint": "cdb7bdc6541543696864f0eb56e5b12ef32024f2",
+    "proofs": [
+      {
+        "path": ".beads/reports/2026-10-21-raycast-private-package-failure.json",
+        "sha256": "e3726e2315202b2172c962fa64e17a7ef0e4b6f4c1eb4b69ba8f5ffb5566da1e"
+      },
+      {
+        "path": ".beads/reports/2026-10-21-raycast-private-package-evidence-review.json",
+        "sha256": "5c87fc9c804ac705e16d7ba211143120c73aba6c10946a78e9f23a0e4e839cff"
+      },
+      {
+        "path": ".beads/reports/2026-10-21-raycast-private-package-failure.md",
+        "sha256": "88443a8d890db2ad7d5ed14f20bee7b075d82a0fe6a435ab987fc776cb4a04f3"
+      }
+    ],
+    "embeddedArtifactHashAndByteChecks": 19,
+    "packageAccepted": false,
+    "staticAuditorExecuted": false,
+    "processReceiptStopped": true,
+    "freshProcessProbes": false,
+    "fullStageCensus": "Owner-reported complete unchanged stage digest retained in the pinned report; not repeated here.",
+    "scope": "Metadata/hash integrity and current source/output preservation only. Embedded third-party source and worker code were not independently fully read or executed here."
+  },
+  "environment": {
+    "missingSelectedDependencies": [
+      {
+        "path": "node_modules/.modules.yaml",
+        "bytes": 111006,
+        "mode": 33188,
+        "sha256": "f39fe34e0645ccdad4a96d151c108406d1eb55a45da758d724f9ff1316267ab9"
+      },
+      {
+        "path": "node_modules/pnpm/package.json",
+        "bytes": 2349,
+        "mode": 33188,
+        "sha256": "d0ffe394c8507f627cca00d09c690467efd8138e78474330631c3b200aa2c56f"
+      }
+    ],
+    "localElectronMissing": true,
+    "ownershipUnattributed": true,
+    "repairApprovalPending": true,
+    "repairPerformed": false,
+    "rootDependencyCommandsRun": false
+  },
+  "tocktutorConfirmedFindings": 28,
+  "newTocktutorFindings": 0,
+  "separateOwnerHarnessFinding": {
+    "severity": "P2",
+    "count": 1,
+    "scope": "Private Raycast packaging verification controls, tracked by owning issue; no new product defect or exact dependency-mutation attribution established."
+  },
+  "remaining": [
+    "Dependency repair approval and restored verification tools",
+    "Guarded Desktop/native/installed behavior and screenshots",
+    "Actual credential IPC/native flows",
+    "Human visual acceptance",
+    "DOC-01 permission"
+  ],
+  "overallStatus": "incomplete; previous passing checks remain pinned to the earlier intact environment"
+}
