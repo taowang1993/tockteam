@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 8c31837812019c487ed03299edd36cc46c752f76 connects generic independent OAuth registration/presentation in Desktop Main.31focused/367affected/31independent tests (overlapping),2staticmatrix,noEmit0.691sourcepins/37requirements/203verification entries. Real provider, guarded Desktop/installed/command/human and full goal acceptance remain open.",
+  "checkpoint": "At d9ec24d13a62081b09793f8c7759bdcd1d699419, macOS rootbuild/quickstage/staticchecks passed with2430stableinputs,pinnedNodeunchanged,26pairedcopiedfiles/47notices/3bundledarchives/3universalnativeheaders; no modules or extensions executed.691sourcepins/37requirements/204verificationentries. Overall goal and real-provider/guarded/installed/command/human acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -11406,6 +11406,25 @@
         "tests/user-raycast-oauth-host-main.test.ts",
         "tests/user-raycast-oauth-host.test.ts"
       ]
+    },
+    "currentMacBuildAndQuickStage": {
+      "sourceCheckpoint": "d9ec24d13a62081b09793f8c7759bdcd1d699419",
+      "issue": "tockteam-qwzg.7.7",
+      "report": ".beads/reports/2026-10-21-raycast-final-build.md",
+      "proof": ".beads/reports/2026-10-21-raycast-final-build.json",
+      "proofSha256": "8b76443ebf7004d9d7c09685e9c2d51f503db44277dd898b1385f0bfd96c1449",
+      "sourceInputCount": 2430,
+      "rootBuild": true,
+      "quickStage": true,
+      "nodeUnchanged": true,
+      "pairedCopiedFiles": 26,
+      "notices": 47,
+      "admittedBundledArchives": 3,
+      "universalNativeBinaries": 3,
+      "confirmedFindings": 0,
+      "independentMechanicalCheck": true,
+      "installed": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -13299,10 +13318,11 @@
         "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
         "pinnedReviewInputs": ".beads/reports/2026-10-20-raycast-pinned-input-review.md",
-        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md"
+        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
+        "currentMacBuildAndQuickStage": ".beads/reports/2026-10-21-raycast-final-build.md"
       },
       "beads": "tockteam-qwzg.7",
-      "limitations": "Current typecheck passes after the separately recorded repair. Final full-root/build/stage, guarded full Desktop/installed, real-command matrix and human acceptance remain unverified.",
+      "limitations": "At d9ec24d1, the root build and matching quick stage passed with2430stable inputs and unchanged pinnedNode;26copiedpluginpairs/47notices/3bundledarchiveidentities/3universalbinaryheaders have static evidence in2026-10-21-raycast-final-build.md. Final full-root tests, release package/npm/ASAR/installed notice retention, guarded full Desktop/native/accessibility/installed, real-command matrix, real-provider login/cleanup, two pending behavior decisions and human/full acceptance remain unverified.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
