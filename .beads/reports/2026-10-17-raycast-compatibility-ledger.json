@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source ec18d75edbddf359fdfac5ce71e5f673f2c4494f extends bounded macOS SVG text to uniform matching Tspan.31synthetic/31native rows,6parent/3independent files,noEmit0,universalcompile-only/defaultskip.687sourcepins/37requirements/202verification entries. Full typography/SVG/goal and guarded/installed/human acceptance remain open.",
+  "checkpoint": "Source 8c31837812019c487ed03299edd36cc46c752f76 connects generic independent OAuth registration/presentation in Desktop Main.31focused/367affected/31independent tests (overlapping),2staticmatrix,noEmit0.691sourcepins/37requirements/203verification entries. Real provider, guarded Desktop/installed/command/human and full goal acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,8 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "e9299d5d31ff7886c3ae7630687c1ea1f3fa595c954bff3d4b708b3556a8a291"
+      "sha256": "c0b2d6366d620649052eaa377ca95844ff1047a3ad57f7a11699dc93163881a7",
+      "bytes": 277856
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -163,7 +164,8 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "2f74dd2f87d58e4165888fb039610bf35900d9da2146c8feb23924ca4479b916"
+      "sha256": "5c44ffa14fa581aec95df015cf06e99940125489874fabac55f0878da22d8655",
+      "bytes": 23445
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -2778,6 +2780,26 @@
       "path": "tests/user-raycast-svg-text-render-native.test.ts",
       "bytes": 20493,
       "sha256": "f8504986891e76a436963c73f31b91291108979380d247c21b1cbcdc9ce7f66a"
+    },
+    {
+      "path": ".agents/references/tocklauncher.md",
+      "bytes": 112339,
+      "sha256": "78afeb6486b7d1d052e2cf22c8015b67ba707cb56113d9e7081d317e2fdbed64"
+    },
+    {
+      "path": "src/user-raycast-oauth-host.ts",
+      "bytes": 2431,
+      "sha256": "18dd2e08619c2b28b773f948d73f7dd485452a6136b90b795384a5855ab6878d"
+    },
+    {
+      "path": "tests/user-raycast-oauth-host-main.test.ts",
+      "bytes": 8147,
+      "sha256": "5c371cfa1feae08002de5aae73f7e2ecc9044260418a70f0ac09bfa881312605"
+    },
+    {
+      "path": "tests/user-raycast-oauth-host.test.ts",
+      "bytes": 5197,
+      "sha256": "26464f065e1617d33839e865e867ff7ed8e1849d05c32db4f0de1a22383b9ba4"
     }
   ],
   "verification": {
@@ -11360,6 +11382,30 @@
         "tests/user-raycast-svg-text-outline-native.test.ts",
         "tests/user-raycast-svg-text-render-native.test.ts"
       ]
+    },
+    "genericOAuthMainHost": {
+      "sourceCheckpoint": "8c31837812019c487ed03299edd36cc46c752f76",
+      "issue": "tockteam-qwzg.6.7",
+      "report": ".beads/reports/2026-10-21-raycast-oauth-host.md",
+      "proof": ".beads/reports/2026-10-21-raycast-oauth-host.json",
+      "proofSha256": "1477edc3b914ae4b9bdb618ecf7a6114d35e84fb1981218af437ea20d8278f00",
+      "focusedCurrentTestsPassed": 31,
+      "affectedCurrentTestsPassed": 367,
+      "independentTestsPassed": 31,
+      "staticMatrixTestsPassed": 2,
+      "typecheckExit": 0,
+      "allThreeReviewReferencesApplied": true,
+      "confirmedRemainingFindings": 0,
+      "realProviderAcceptance": false,
+      "fullAcceptance": false,
+      "sourcePaths": [
+        ".agents/references/tocklauncher.md",
+        "src/main.ts",
+        "src/user-raycast-oauth-host.ts",
+        "tests/fixtures/user-raycast-command-owner.ts",
+        "tests/user-raycast-oauth-host-main.test.ts",
+        "tests/user-raycast-oauth-host.test.ts"
+      ]
     }
   },
   "requirements": [
@@ -12916,10 +12962,11 @@
         "currentRegistrationRequests": ".beads/reports/2026-10-20-raycast-oauth-registrations.md",
         "currentRegisteredAuthorization": ".beads/reports/2026-10-20-raycast-oauth-authorization.md",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
-        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md"
+        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
+        "currentMainHost": ".beads/reports/2026-10-21-raycast-oauth-host.md"
       },
       "beads": "tockteam-qwzg.6.6",
-      "limitations": "Token/request foundations, encrypted Host SDK persistence, and generic registered Web loopback authorization now have source/real first-party-child/fake-provider evidence. Main still supplies no production generic provider registrations or URL presenter. Provider-approved production registration/presentation, App/AppURI/custom-scheme routes, automatic logout preferences and the historical actual Linear cleanup warning remain incomplete. Actual provider approval/account/Keychain/native/guarded Desktop/installed/human and full37-group acceptance remain unverified.",
+      "limitations": "Main now supplies exact Host-configured independent registrations and a current-owner validated browser presenter; source/real first-party-child/fake-provider proof is in2026-10-21-raycast-oauth-host.md. No real provider registration is supplied or approved by this mechanism. Raycast-only client IDs and App/AppURI/custom-scheme redirects remain unavailable under the approved callback exception. Actual provider onboarding/account/revocation/Keychain, the historical Linear cleanup warning, guarded Desktop/installed/human and full37-group acceptance remain unverified. Earlier no-Main-registration/presenter statements describe their historical checkpoints.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -12945,7 +12992,8 @@
         "Encrypted Host per-installation/extension/provider credentials through UserRaycastInstall: complete metadata/timestamp, separate Node restoration with injected test codec, scoped local removal/uninstall, fail-closed ownership/corruption/publication checks. Private transport, Main codec wiring and public SDK persistence remain incomplete.",
         "Generic public token methods through the existing private child/Manager/Main channel and current installation/digest authority to encrypted Host storage: fresh-client/real first-party-child restoration, provider/default/install isolation, scoped removal/uninstall, sanitized failures and bounded credential capacity; source/fake-codec proof only.",
         "Generic public Web authorizationRequest uses an explicit Host-provided independent loopback registration through the existing private OAuth channel/current Manager origin; captured inputs/owner, exact endpoint/client ID, authentic immutable PKCE state/S256/toURL. Source and real first-party child with fake registration only; Main has no production registration and generic authorize remains unavailable.",
-        "Generic public Web authorize completes authentic own registered loopback requests through the existing private child/Manager channel and an explicitly injected Host presenter. Host rechecks current origin, visibility and exact registration; a bounded lease retains command/cleanup ownership until child listener closure. First-party fake-provider source proof only; Main has no production generic registration/presenter. Earlier request-only completed-member limitations describe their historical checkpoints."
+        "Generic public Web authorize completes authentic own registered loopback requests through the existing private child/Manager channel and an explicitly injected Host presenter. Host rechecks current origin, visibility and exact registration; a bounded lease retains command/cleanup ownership until child listener closure. First-party fake-provider source proof only; Main has no production generic registration/presenter. Earlier request-only completed-member limitations describe their historical checkpoints.",
+        "Desktop Main connects existing generic private registration/presentation hooks to a bounded immutable public Host startup registry, exact installation/extension/digest/provider authority, current interactive ownership, validated S256 URL and existing token custody.31focused/367affected/31independent tests, noEmit0, first-party fake provider/opener only; actual provider and full acceptance remain open."
       ]
     },
     {
