@@ -50,7 +50,7 @@ template<class Budget> struct Collector {
       return bounds.add(b.x,b.y) && bounds.add(b.x+b.width,b.y+b.height);
     }
     auto primitive=resources.primitive(index,*context,frame->width,frame->height,
-      descendant ? UserRaycastMenuSVGPrimitives::Purpose::Paint : UserRaycastMenuSVGPrimitives::Purpose::Geometry);
+      descendant ? UserRaycastMenuSVGPrimitives::Purpose::Paint : UserRaycastMenuSVGPrimitives::Purpose::Geometry,true);
     if (!primitive) return false;
     using UserRaycastMenuSVGPrimitives::Kind;
     if (primitive->kind==Kind::Empty) return true;

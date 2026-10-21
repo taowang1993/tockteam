@@ -12,17 +12,42 @@ using Shaper=std::function<std::optional<Shaped>(NSString *,const UserRaycastMen
 // shaping is synchronous and optional; Foundation observers never query fonts.
 inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *nodes,NSUInteger index,
   const UserRaycastMenuSVGFont::Context& context,double width,double height,const Shaper& shape,
-  const UserRaycastMenuSVGFont::Reserve& reserve) {
+  const UserRaycastMenuSVGFont::Reserve& reserve,UserRaycastMenuSVGFont::Resolver& fonts,bool geometry=false) {
   using namespace UserRaycastMenuSVGGeometry;
   using UserRaycastMenuSVGPrimitives::Primitive;
   if (!shape || !reserve || index>=nodes.count || ![nodes[index][@"kind"] isEqual:@"text"]
     || !UserRaycastMenuSVGPrimitives::detail::finiteViewport(width,height)) return {};
   auto font=UserRaycastMenuSVGFont::request(context.style); if (!font) return {};
   // These baseline aliases all select the horizontal alphabetic baseline.
-  // Other baseline tables and styled Tspan runs remain explicit failures.
+  // Other baseline tables and differently styled runs remain unavailable.
   if (!UserRaycastMenuSVG::one(context.style[@"dominant-baseline"],@[@"auto",@"alphabetic"])) return {};
   auto content=UserRaycastMenuSVGTextContent::collect(nodes,index,reserve);
-  if (!content || content->spans.size()!=1) return {};
+  if (!content) return {};
+  std::array<std::optional<UserRaycastMenuSVGFont::Context>,512> contexts{};
+  contexts[index]=context;
+  for (const auto& span:content->spans) {
+    if (!contexts[span.node] || !reserve(1)) return {};
+    for (id child in nodes[span.node][@"children"]) if ([child isKindOfClass:NSNumber.class]) {
+      NSUInteger next=[child unsignedIntegerValue]; NSDictionary *node=nodes[next];
+      if (![node[@"kind"] isEqual:@"tspan"]) continue;
+      auto current=fonts.resolve(node,*contexts[span.node],geometry ? UserRaycastMenuSVGPrimitives::Purpose::TextGeometry : UserRaycastMenuSVGPrimitives::Purpose::Paint);
+      if (!current || !reserve(0)) return {};
+      NSDictionary *style=current->style;
+      // Uniform descendants share one shaping/paint operation. Flatten only
+      // when doing so preserves every glyph's presentation and group effects.
+      if ([style[@"opacity"] doubleValue]!=1 || ![style[@"clip-path"] isEqual:@"none"] || ![style[@"mask"] isEqual:@"none"]
+        || !UserRaycastMenuSVG::one(style[@"dominant-baseline"],@[@"auto",@"alphabetic"])
+        || (node[@"transform"] && ![node[@"transform"] isEqual:@[@1,@0,@0,@1,@0,@0]])) return {};
+      for (NSString *key in @[@"font-family",@"font-size",@"font-weight",@"letter-spacing",@"text-anchor",@"fill",@"fill-opacity",@"fill-rule",@"clip-rule",@"color",
+          @"stroke",@"stroke-opacity",@"stroke-width",@"stroke-linecap",@"stroke-linejoin",@"stroke-miterlimit",@"stroke-dasharray",@"stroke-dashoffset",@"vector-effect"]) {
+        // Stroke does not affect ink geometry. The ordinary paint visit still
+        // requires matching stroke presentation before publishing the image.
+        if (geometry && ([key hasPrefix:@"stroke"] || [key isEqual:@"vector-effect"])) continue;
+        if (![style[key] isEqual:context.style[key]]) return {};
+      }
+      contexts[next]=*current;
+    }
+  }
   auto characters=UserRaycastMenuSVGTextIndex::characters(content->units.data(),content->units.size(),reserve);
   if (!characters || !reserve(2*characters->size())) return {};
   std::vector<uint32_t> scalars; scalars.reserve(characters->size());
@@ -86,8 +111,10 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
     if ((position.x || position.y) && !flush()) return {};
     auto coordinate=[&](const std::optional<UserRaycastMenuSVGTextPosition::Coordinate>& ref,NSString *axis,double basis,double& target) {
       if (!ref) return true;
+      if (ref->node>=contexts.size() || !contexts[ref->node]) return false;
+      const auto& declared=*contexts[ref->node];
       id tuple=nodes[ref->node][@"lengths"][axis][ref->index];
-      auto value=length([tuple[0] doubleValue],[tuple[1] UTF8String],basis,font->size,context.ex.value_or(0));
+      auto value=length([tuple[0] doubleValue],[tuple[1] UTF8String],basis,[declared.style[@"font-size"][0] doubleValue],declared.ex.value_or(0));
       if (!value) return false; target=*value; return true;
     };
     if (!coordinate(position.x,@"x",width,x) || !coordinate(position.y,@"y",height,y)) return {};

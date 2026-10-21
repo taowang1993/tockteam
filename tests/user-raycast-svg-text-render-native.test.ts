@@ -83,6 +83,15 @@ const vectorSpecs: readonly Vector[] = [
   { name: 'left mask produces the corresponding cropped glyph frame', svg: '<svg><defs><mask id="left" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="12" height="32"><rect x="0" y="0" width="12" height="32" fill="white"/></mask></defs><text mask="url(#left)" x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, cropAt: 12 },
   { name: 'styled Tspan fails closed', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A<tspan fill="red">B</tspan></text></svg>', walked: false },
   { name: 'unsupported baseline fails closed', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="middle">A</text></svg>', walked: false },
+  { name: 'uniform Tspan retains the plain glyph frame', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan>A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'Tspan font relative to the same parent font retains the frame', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20"><tspan font-size="1em">A</tspan></text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'Tspan x-height coordinate uses its declaring font context', svg: '<svg><text y="24" font-family="sans-serif" font-size="20"><tspan x="1ex">A</tspan></text></svg>', walked: true, sameAs: 'direct x-height coordinate' },
+  { name: 'direct x-height coordinate', svg: '<svg><text x="1ex" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true },
+  { name: 'Tspan x coordinate overrides its inherited list slot', svg: '<svg><text x="2 10" y="24" font-family="sans-serif" font-size="20">A<tspan x="16">B</tspan></text></svg>', walked: true, sameAs: 'two explicit position-list entries match separate text elements' },
+  { name: 'uniform Tspan whitespace collapses over the whole text subtree', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12"> A<tspan>  </tspan><tspan>B </tspan></text></svg>', walked: true, sameAs: 'direct spaced text' },
+  { name: 'direct spaced text', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="12">A B</text></svg>', walked: true },
+  { name: 'uniform Tspan uses root opacity once', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" opacity=".5"><tspan>A</tspan></text></svg>', walked: true, sameAs: 'direct root opacity' },
+  { name: 'direct root opacity', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" opacity=".5">A</text></svg>', walked: true },
   { name: 'out-of-range child reference fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'child-index' },
   { name: 'oversized text model fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'oversized' },
 ]
@@ -123,7 +132,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 const mode = process.env.TOCKTEAM_RAYCAST_TEXT_RENDER_MODE
 test('first-party SVG text produces native pixels through the Host walker', { skip: process.platform !== 'darwin' || (mode !== 'compile' && mode !== 'run'), timeout: 120_000 }, async t => {
-  assert.ok(vectors.length >= 12 && vectors.length <= 24, 'fixed text corpus remains bounded and representative')
+  assert.ok(vectors.length >= 12 && vectors.length <= 40, 'fixed text corpus remains bounded and representative')
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-render-'))
   const root = `${temporary}.noindex`
   const temporaryIdentity = lstatSync(temporary)

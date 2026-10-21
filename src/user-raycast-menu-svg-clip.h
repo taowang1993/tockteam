@@ -138,7 +138,7 @@ template<class Budget> struct Traversal {
     if (frame->empty) return true;
     std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive;
     if (!frame->instance) {
-      primitive=resources.primitive(index,*context,width,height); if (!primitive) return false;
+      primitive=resources.primitive(index,*context,width,height,UserRaycastMenuSVGPrimitives::Purpose::Paint,true); if (!primitive) return false;
       using UserRaycastMenuSVGPrimitives::Kind;
       if (primitive->kind==Kind::Empty) return true;
       size_t commands=primitive->kind==Kind::Path ? primitive->path.count : primitive->kind==Kind::Rectangle ? 10 : primitive->kind==Kind::Ellipse ? 6 : 2;

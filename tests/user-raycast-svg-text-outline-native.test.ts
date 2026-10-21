@@ -18,7 +18,7 @@ const nativeSource = String.raw`#import <Foundation/Foundation.h>
 using namespace UserRaycastMenuSVGFont;
 namespace Font=UserRaycastMenuSVGFont;
 struct DataSink {
-  NSMutableArray *paints=[NSMutableArray array], *clips=[NSMutableArray array], *silhouettes=[NSMutableArray array];
+  NSMutableArray *paints=[NSMutableArray array], *clips=[NSMutableArray array], *silhouettes=[NSMutableArray array], *opacities=[NSMutableArray array];
   static NSArray *matrix(const UserRaycastMenuSVGGeometry::Matrix& value) {
     return @[@(value[0]),@(value[1]),@(value[2]),@(value[3]),@(value[4]),@(value[5])];
   }
@@ -28,7 +28,8 @@ struct DataSink {
   static NSArray *path(const UserRaycastMenuSVGPrimitives::Primitive& primitive) {
     return primitive.path ?: @[];
   }
-  bool push(const std::optional<UserRaycastMenuSVGLayout::Clip>& clip,double) {
+  bool push(const std::optional<UserRaycastMenuSVGLayout::Clip>& clip,double opacity) {
+    [opacities addObject:@(opacity)];
     if (clip) [clips addObject:@{@"box":box(clip->box),@"matrix":matrix(clip->matrix)}];
     return true;
   }
@@ -75,7 +76,7 @@ int main() {
     DataSink sink; bool walked=model && UserRaycastMenuSVGWalk::walk(*model,sink,{},shape);
     if (expired) lateReserve=expired(0);
     NSDictionary *output=@{@"read":@(model.has_value()),@"walk":@(walked),@"calls":calls,@"reservations":reservations,@"lateReserve":@(lateReserve),
-      @"paints":sink.paints,@"clips":sink.clips,@"silhouettes":sink.silhouettes};
+      @"paints":sink.paints,@"clips":sink.clips,@"silhouettes":sink.silhouettes,@"opacities":sink.opacities};
     NSData *encoded=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
     if (!encoded) { std::cout << "null\n"; continue; }
     std::cout.write(static_cast<const char *>(encoded.bytes),encoded.length); std::cout << '\n';
@@ -83,8 +84,8 @@ int main() {
   return 0;
 }`
 
-type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; paints?: readonly unknown[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean }>
-type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[] }>
+type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; paints?: readonly unknown[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean }>
+type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[] }>
 const vectors: readonly Vector[] = [
   { name: 'plain text maps its baseline and glyph outline exactly', svg: '<svg><text x="3" y="5">A</text></svg>', read: true, walk: true,
     calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }],
@@ -108,18 +109,47 @@ const vectors: readonly Vector[] = [
   { name: 'normal letter spacing expands ordinary text geometry', svg: '<svg><text y="4" font-size="10" letter-spacing="2">AB</text></svg>', read: true, walk: true,
     calls: [{ text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 2 }],
     paints: [{ path: [[0, 0, 4], [1, 1, 4], [1, 1, 6], [1, 0, 6], [3], [0, 6, 4], [1, 7, 4], [1, 7, 6], [1, 6, 6], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
-  { name: 'inherited spacing gives object-bounds clips the shaped text ink bounds', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)" letter-spacing="2"><text y="4" font-size="10">AB</text></g></svg>', read: true, walk: true, clipWidth: 7, clipHeight: 2, clipY: 4,
+  { name: 'inherited spacing and Tspan runs give object-bounds clips the shaped ink bounds', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)" letter-spacing="2"><text y="4" font-size="10">A<tspan>B</tspan></text></g></svg>', read: true, walk: true, clipWidth: 7, clipHeight: 2, clipY: 4,
     calls: [
       { text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 2 },
       { text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 2 },
     ],
     paints: [{ path: [[0, 0, 4], [1, 1, 4], [1, 1, 6], [1, 0, 6], [3], [0, 6, 4], [1, 7, 4], [1, 7, 6], [1, 6, 6], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
-  { name: 'text used as a clip silhouette keeps inherited letter spacing', svg: '<svg><defs><clipPath id="c" letter-spacing="2" font-size="10"><text y="4">AB</text></clipPath></defs><rect width="8" height="8" clip-path="url(#c)"/></svg>', read: true, walk: true,
+  { name: 'text used as a clip silhouette keeps Tspan letter spacing', svg: '<svg><defs><clipPath id="c" letter-spacing="2" font-size="10"><text y="4">A<tspan>B</tspan></text></clipPath></defs><rect width="8" height="8" clip-path="url(#c)"/></svg>', read: true, walk: true,
     calls: [{ text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 2 }],
     silhouettePath: [[0, 0, 4], [1, 1, 4], [1, 1, 6], [1, 0, 6], [3], [0, 6, 4], [1, 7, 4], [1, 7, 6], [1, 6, 6], [3]] },
   { name: 'empty text does not call the shaper or paint', svg: '<svg><text x="4" y="5">   </text></svg>', read: true, walk: true, calls: [], paints: [] },
+  { name: 'equivalent Tspan stroke lengths do not alter object-box ink geometry', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><text y="4" font-size="10" stroke-width="1em">A<tspan stroke-width="1em">B</tspan></text></g></svg>', read: true, walk: true, clipWidth: 5, clipHeight: 2, clipY: 4,
+    calls: [{ text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 0 }] },
   { name: 'zero font size returns an empty outline', svg: '<svg><text font-size="0">A</text></svg>', read: true, walk: true, calls: [{ text: 'A', size: 0, weight: 400, families: ['serif'], spacing: 0 }], paints: [] },
-  { name: 'tspan text runs are explicitly unsupported', svg: '<svg><text>A<tspan>B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'unstyled Tspan runs flatten into one shaping request', svg: '<svg><text>A<tspan>B</tspan></text></svg>', read: true, walk: true,
+    calls: [{ text: 'AB', size: 16, weight: 400, families: ['serif'], spacing: 0 }],
+    paints: [{ path: [[0, 0, 0], [1, 1, 0], [1, 1, 2], [1, 0, 2], [3], [0, 4, 0], [1, 5, 0], [1, 5, 2], [1, 4, 2], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'equivalent Tspan presentation and computed font remain supported', svg: '<svg><text fill="#ff0000" font-size="10">A<tspan fill="#ff0000" font-size="1em">B</tspan></text></svg>', read: true, walk: true,
+    calls: [{ text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 0 }] },
+  { name: 'nested uniform runs join before whitespace collapses', svg: '<svg><text>A<tspan>   B<tspan>  C</tspan></tspan></text></svg>', read: true, walk: true,
+    calls: [{ text: 'A B C', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
+  { name: 'ancestor coordinates continue across an unstyled Tspan', svg: '<svg><text x="3 20" y="5 6">A<tspan>B</tspan></text></svg>', read: true, walk: true,
+    calls: [
+      { text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 },
+      { text: 'B', size: 16, weight: 400, families: ['serif'], spacing: 0 },
+    ],
+    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3], [0, 20, 6], [1, 21, 6], [1, 21, 8], [1, 20, 8], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'Tspan axis overrides use its font and viewport percentage bases', svg: '<svg><text x="3" y="5" font-size="10">A<tspan x="1em" y="50%">B</tspan></text></svg>', read: true, walk: true,
+    calls: [
+      { text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 },
+      { text: 'B', size: 10, weight: 400, families: ['serif'], spacing: 0 },
+    ],
+    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3], [0, 10, 16], [1, 11, 16], [1, 11, 18], [1, 10, 18], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'root opacity applies once around unstyled Tspan content', svg: '<svg><text opacity="0.5">A<tspan>B</tspan></text></svg>', read: true, walk: true,
+    calls: [{ text: 'AB', size: 16, weight: 400, families: ['serif'], spacing: 0 }], opacities: [1, 0.5] },
+  { name: 'Tspan opacity change is rejected', svg: '<svg><text>A<tspan opacity="0.5">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'Tspan fill change is rejected', svg: '<svg><text fill="#ff0000">A<tspan fill="#0000ff">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'Tspan computed font size change is rejected', svg: '<svg><text font-size="10">A<tspan font-size="2em">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'Tspan effect change is rejected', svg: '<svg><defs><clipPath id="c"><rect width="1" height="1"/></clipPath></defs><text>A<tspan clip-path="url(#c)">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'identity Tspan transform preserves the flattened outline', svg: '<svg><text>A<tspan transform="translate(0)">B</tspan></text></svg>', read: true, walk: true,
+    calls: [{ text: 'AB', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
+  { name: 'nonidentity Tspan transform is rejected', svg: '<svg><text>A<tspan transform="translate(1)">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
   { name: 'non-rendered graphics and metadata inside text are ignored', svg: '<svg><text>A<g><text>hidden</text></g><title>Title</title>B</text></svg>', read: true, walk: true,
     calls: [{ text: 'AB', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
   { name: 'unresolved bidi-control addressability fails the optional artwork', svg: '<svg><text x="1 10">\u200eAB</text></svg>', read: true, walk: false, calls: [], paints: [] },
@@ -176,6 +206,7 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
       if (vector.reserveFailure) { assert.deepEqual(row.reservations, [false, false], `${vector.name}: failure remains latched`); assert.equal(row.lateReserve, false, `${vector.name}: expired lease cannot reserve`) }
       if (vector.calls) assert.deepEqual(row.calls, vector.calls, `${vector.name}: Shaper request and text`)
       if (vector.paints) assert.deepEqual(row.paints, vector.paints, `${vector.name}: exact outline geometry`)
+      if (vector.opacities) assert.deepEqual(row.opacities, vector.opacities, `${vector.name}: opacity layers`)
       if (vector.clipWidth !== undefined) {
         assert.ok(row.clips.length > 0, `${vector.name}: object-box clip was applied`)
         assert.equal(row.silhouettes.length, 1, `${vector.name}: one clip silhouette`)

@@ -113,7 +113,7 @@ struct Resources {
     return text && containsText(index) ? UserRaycastMenuSVGPrimitives::Purpose::TextGeometry : UserRaycastMenuSVGPrimitives::Purpose::Geometry;
   }
   std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive(NSUInteger index,const UserRaycastMenuSVGFont::Context& context,
-      double width,double height,UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint) {
+      double width,double height,UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint,bool geometry=false) {
     if (![nodes[index][@"kind"] isEqual:@"text"])
       return UserRaycastMenuSVGPrimitives::resolve(nodes[index],width,height,[context.style[@"font-size"][0] doubleValue],context.ex.value_or(0),purpose);
     // A reservation lease cannot be retained and reused after this operation.
@@ -123,7 +123,7 @@ struct Resources {
       auto active=weak.lock(); if (!active || active->failed) return false;
       if (!active->owner->charge(count)) { active->failed=true; return false; } return true;
     };
-    auto result=UserRaycastMenuSVGTextOutline::resolve(nodes,index,context,width,height,text,reserve);
+    auto result=UserRaycastMenuSVGTextOutline::resolve(nodes,index,context,width,height,text,reserve,fonts,geometry);
     return lease->failed ? std::nullopt : result;
   }
   Scope *scopeAt(NSUInteger index, Scope *scope) {
