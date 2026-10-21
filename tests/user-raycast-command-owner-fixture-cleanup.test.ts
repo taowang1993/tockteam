@@ -28,7 +28,7 @@ test('a later setup error stays observable',async t=>{
 });
 after(()=>assert.deepEqual(readdirSync(tmpdir()).filter(name=>name.startsWith('tockteam-command-owner-')),[],'Setup errors must retire private fixture roots'));
 `)
-  const childEnv: NodeJS.ProcessEnv = { ...process.env, TMPDIR: temporary }
+  const childEnv: NodeJS.ProcessEnv = { ...process.env, TMPDIR: temporary, TEMP: temporary, TMP: temporary }
   delete childEnv.NODE_TEST_CONTEXT
   const child = spawn(process.execPath, ['--test', script], {
     cwd: fileURLToPath(new URL('..', import.meta.url)),
