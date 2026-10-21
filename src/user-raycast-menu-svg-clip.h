@@ -37,7 +37,7 @@ inline std::optional<Region> resolve(UserRaycastMenuSVGGradient::Resources& reso
   if (!matrix) return {};
   if ((*matrix)[0]*(*matrix)[3]-(*matrix)[1]*(*matrix)[2]==0) { Region empty; empty.kind=Kind::Empty; return empty; }
   scope=resources.scopeAt(index,scope);
-  auto context=resources.contextAt(index,scope,0,UserRaycastMenuSVGPrimitives::Purpose::Geometry); if (!context) return {};
+  auto context=resources.contextAt(index,scope,0,resources.geometryPurpose(index)); if (!context) return {};
   NSDictionary *style=context->style;
   Region result; result.kind=Kind::Resource; result.index=index; result.matrix=*matrix;
   // clipPath changes coordinates but creates no viewport. Child percentages
@@ -127,7 +127,7 @@ template<class Budget> struct Traversal {
     if (UserRaycastMenuSVG::one(kind,@[@"title",@"desc"])) return true;
     if (depth>64 || active[index] || !charge()) return false;
     active[index]=true; UserRaycastMenuSVGContainer::Active visiting{active,index};
-    auto context=resources.fonts.resolve(node,{parent,parentEx},UserRaycastMenuSVGPrimitives::Purpose::Geometry);
+    auto context=resources.fonts.resolve(node,{parent,parentEx},resources.geometryPurpose(index));
     if (!context) return false;
     NSDictionary *style=context->style;
     UserRaycastMenuSVGGradient::Scope clone{index,style,tree}; clone.ex=context->ex; if (instanced) tree=&clone;
@@ -138,7 +138,7 @@ template<class Budget> struct Traversal {
     if (frame->empty) return true;
     std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive;
     if (!frame->instance) {
-      primitive=UserRaycastMenuSVGPrimitives::resolve(node,width,height,em,ex); if (!primitive) return false;
+      primitive=resources.primitive(index,*context,width,height); if (!primitive) return false;
       using UserRaycastMenuSVGPrimitives::Kind;
       if (primitive->kind==Kind::Empty) return true;
       size_t commands=primitive->kind==Kind::Path ? primitive->path.count : primitive->kind==Kind::Rectangle ? 10 : primitive->kind==Kind::Ellipse ? 6 : 2;

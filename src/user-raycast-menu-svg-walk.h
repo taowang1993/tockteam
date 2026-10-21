@@ -223,7 +223,7 @@ template<class Sink> struct Walker {
       for (double x:{0.0,double(picture->raster->width)}) for (double y:{0.0,double(picture->raster->height)}) if (!point(*mapped,x,y)) return false;
       if (!budget.image(picture->raster->width*picture->raster->height*picture->raster->frames) || !budget.shape(6)) return false;
     } else if (!container) {
-      primitive=UserRaycastMenuSVGPrimitives::resolve(node,width,height,em,ex); if (!primitive) return false;
+      primitive=resources.primitive(index,*context,width,height); if (!primitive) return false;
       if (primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Empty) return true;
       auto bounds=UserRaycastMenuSVGBounds::resolve(*primitive); if (!bounds) return false;
       fill=UserRaycastMenuSVGGradient::resolve(resources,style[@"fill"],style[@"color"],[style[@"fill-opacity"] doubleValue],bounds->box,width,height,refs.fill);
@@ -310,10 +310,10 @@ template<class Sink> struct Walker {
     return effects(style,matrix,width,height,refs,depth,measure,content);
   }
 };
-template<class Sink> bool walk(const UserRaycastMenuSVG::Model& model, Sink& sink, UserRaycastMenuSVGFont::Provider provider={}) {
+template<class Sink> bool walk(const UserRaycastMenuSVG::Model& model, Sink& sink, UserRaycastMenuSVGFont::Provider provider={},UserRaycastMenuSVGTextOutline::Shaper text={}) {
   // Only models returned by the strict reader may enter this function. Both
   // production and the data-only test fixture use that same admission gate.
-  UserRaycastMenuSVGGradient::Resources resources(model,provider);
+  UserRaycastMenuSVGGradient::Resources resources(model,provider,std::move(text));
   UserRaycastMenuSVGImage::Resources images(model);
   Budget budget; std::array<bool,512> active{};
   resources.workLimit=[&budget] { return budget.nodes<=8192 ? 8192-budget.nodes : 0; };

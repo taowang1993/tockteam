@@ -1,0 +1,197 @@
+import assert from 'node:assert/strict'
+import { spawn, type ChildProcess } from 'node:child_process'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { test } from 'node:test'
+import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
+// @ts-expect-error First-party compiler resolver is JavaScript-only.
+import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
+// @ts-expect-error First-party cleanup owns the exact detached child/group.
+import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+
+const nativeSource = String.raw`#import <Foundation/Foundation.h>
+#include "user-raycast-menu-svg-walk.h"
+#include <iostream>
+#include <string>
+using namespace UserRaycastMenuSVGFont;
+namespace Font=UserRaycastMenuSVGFont;
+struct DataSink {
+  NSMutableArray *paints=[NSMutableArray array], *clips=[NSMutableArray array], *silhouettes=[NSMutableArray array];
+  static NSArray *matrix(const UserRaycastMenuSVGGeometry::Matrix& value) {
+    return @[@(value[0]),@(value[1]),@(value[2]),@(value[3]),@(value[4]),@(value[5])];
+  }
+  static NSArray *box(const UserRaycastMenuSVGGeometry::Box& value) {
+    return @[@(value.x),@(value.y),@(value.width),@(value.height)];
+  }
+  static NSArray *path(const UserRaycastMenuSVGPrimitives::Primitive& primitive) {
+    return primitive.path ?: @[];
+  }
+  bool push(const std::optional<UserRaycastMenuSVGLayout::Clip>& clip,double) {
+    if (clip) [clips addObject:@{@"box":box(clip->box),@"matrix":matrix(clip->matrix)}];
+    return true;
+  }
+  void pop(bool) {}
+  bool empty() { return true; }
+  bool silhouette(const UserRaycastMenuSVGPrimitives::Primitive& primitive,const UserRaycastMenuSVGGeometry::Matrix& transform,bool stroke) {
+    [silhouettes addObject:@{@"path":path(primitive),@"matrix":matrix(transform),@"stroke":@(stroke)}]; return true;
+  }
+  template<class Draw> bool intersect(Draw draw) { return draw(*this); }
+  template<class Mask,class Target> bool masked(Mask mask,Target target) { return mask(*this) && target(*this); }
+  bool image(const UserRaycastMenuSVGImage::Placement&,const UserRaycastMenuSVGGeometry::Matrix&,NSString *) { return false; }
+  bool paint(const UserRaycastMenuSVGPrimitives::Primitive& primitive,const UserRaycastMenuSVGGeometry::Matrix& transform,
+      const UserRaycastMenuSVGGradient::Paint&,const UserRaycastMenuSVGGradient::Paint&,const UserRaycastMenuSVGPaint::Stroke&,bool,UserRaycastMenuSVGWalk::Budget&) {
+    [paints addObject:@{@"path":path(primitive),@"matrix":matrix(transform)}]; return true;
+  }
+};
+int main() {
+  std::string line;
+  while (std::getline(std::cin,line)) { @autoreleasepool {
+    NSData *data=[NSData dataWithBytes:line.data() length:line.size()];
+    NSDictionary *row=[NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+    NSData *modelData=[NSJSONSerialization dataWithJSONObject:row[@"model"] options:0 error:nil];
+    auto model=UserRaycastMenuSVG::read(modelData);
+    NSMutableArray *calls=[NSMutableArray array], *reservations=[NSMutableArray array];
+    Font::Reserve expired; bool lateReserve=false;
+    UserRaycastMenuSVGTextOutline::Shaper shape=[&](NSString *text,const Font::Request& request,double spacing,const Font::Reserve& reserve) -> std::optional<UserRaycastMenuSVGTextOutline::Shaped> {
+      NSMutableArray *families=[NSMutableArray array]; for (NSDictionary *item in request.family) [families addObject:item[@"name"]];
+      [calls addObject:@{@"text":text.copy,@"size":@(request.size),@"weight":@(request.weight),@"families":families,@"spacing":@(spacing)}];
+      if ([row[@"reserveFailure"] boolValue]) {
+        bool accepted=reserve(9000); [reservations addObject:@(accepted)];
+        bool afterFailure=reserve(0); [reservations addObject:@(afterFailure)];
+        expired=reserve;
+      } else { bool accepted=reserve(1); [reservations addObject:@(accepted)]; }
+      if ([row[@"malformedPath"] boolValue])
+        return UserRaycastMenuSVGTextOutline::Shaped{@[@[@1,@1,@0]],4};
+      if (request.size==0) return UserRaycastMenuSVGTextOutline::Shaped{@[],0};
+      NSMutableArray *path=[NSMutableArray array];
+      for (NSUInteger i=0;i<text.length;i++) {
+        double x=double(i)*(4+spacing);
+        [path addObjectsFromArray:@[@[@0,@(x),@0],@[@1,@(x+1),@0],@[@1,@(x+1),@2],@[@1,@(x),@2],@[@3]]];
+      }
+      return UserRaycastMenuSVGTextOutline::Shaped{path.copy,double(text.length)*(4+spacing)};
+    };
+    DataSink sink; bool walked=model && UserRaycastMenuSVGWalk::walk(*model,sink,{},shape);
+    if (expired) lateReserve=expired(0);
+    NSDictionary *output=@{@"read":@(model.has_value()),@"walk":@(walked),@"calls":calls,@"reservations":reservations,@"lateReserve":@(lateReserve),
+      @"paints":sink.paints,@"clips":sink.clips,@"silhouettes":sink.silhouettes};
+    NSData *encoded=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
+    if (!encoded) { std::cout << "null\n"; continue; }
+    std::cout.write(static_cast<const char *>(encoded.bytes),encoded.length); std::cout << '\n';
+  }}
+  return 0;
+}`
+
+type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; paints?: readonly unknown[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean }>
+type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[] }>
+const vectors: readonly Vector[] = [
+  { name: 'plain text maps its baseline and glyph outline exactly', svg: '<svg><text x="3" y="5">A</text></svg>', read: true, walk: true,
+    calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }],
+    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'middle anchor offsets by half the shaped advance', svg: '<svg><text x="10" y="8" text-anchor="middle">AB</text></svg>', read: true, walk: true,
+    paints: [{ path: [[0, 6, 8], [1, 7, 8], [1, 7, 10], [1, 6, 10], [3], [0, 10, 8], [1, 11, 8], [1, 11, 10], [1, 10, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'end anchor offsets by the full shaped advance', svg: '<svg><text x="10" y="8" text-anchor="end">AB</text></svg>', read: true, walk: true,
+    paints: [{ path: [[0, 2, 8], [1, 3, 8], [1, 3, 10], [1, 2, 10], [3], [0, 6, 8], [1, 7, 8], [1, 7, 10], [1, 6, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'em and viewport percentage positions use font and viewport bases', svg: '<svg><text x="1em" y="50%" font-size="10">A</text></svg>', read: true, walk: true,
+    paints: [{ path: [[0, 10, 16], [1, 11, 16], [1, 11, 18], [1, 10, 18], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'coordinate lists belong to successive source characters', svg: '<svg><text x="3 20" y="5 6">AB</text></svg>', read: true, walk: true,
+    calls: [
+      { text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 },
+      { text: 'B', size: 16, weight: 400, families: ['serif'], spacing: 0 },
+    ],
+    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3], [0, 20, 6], [1, 21, 6], [1, 21, 8], [1, 20, 8], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'normal whitespace collapses and trims before shaping', svg: '<svg><text>  A   B  </text></svg>', read: true, walk: true,
+    calls: [{ text: 'A B', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
+  { name: 'font family size and weight inherit through groups', svg: '<svg><g font-family="Example Sans" font-size="10" font-weight="700"><text y="6">A</text></g></svg>', read: true, walk: true,
+    calls: [{ text: 'A', size: 10, weight: 700, families: ['Example Sans'], spacing: 0 }] },
+  { name: 'normal letter spacing expands ordinary text geometry', svg: '<svg><text y="4" font-size="10" letter-spacing="2">AB</text></svg>', read: true, walk: true,
+    calls: [{ text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 2 }],
+    paints: [{ path: [[0, 0, 4], [1, 1, 4], [1, 1, 6], [1, 0, 6], [3], [0, 6, 4], [1, 7, 4], [1, 7, 6], [1, 6, 6], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'inherited spacing gives object-bounds clips the shaped text ink bounds', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)" letter-spacing="2"><text y="4" font-size="10">AB</text></g></svg>', read: true, walk: true, clipWidth: 7, clipHeight: 2, clipY: 4,
+    calls: [
+      { text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 2 },
+      { text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 2 },
+    ],
+    paints: [{ path: [[0, 0, 4], [1, 1, 4], [1, 1, 6], [1, 0, 6], [3], [0, 6, 4], [1, 7, 4], [1, 7, 6], [1, 6, 6], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'text used as a clip silhouette keeps inherited letter spacing', svg: '<svg><defs><clipPath id="c" letter-spacing="2" font-size="10"><text y="4">AB</text></clipPath></defs><rect width="8" height="8" clip-path="url(#c)"/></svg>', read: true, walk: true,
+    calls: [{ text: 'AB', size: 10, weight: 400, families: ['serif'], spacing: 2 }],
+    silhouettePath: [[0, 0, 4], [1, 1, 4], [1, 1, 6], [1, 0, 6], [3], [0, 6, 4], [1, 7, 4], [1, 7, 6], [1, 6, 6], [3]] },
+  { name: 'empty text does not call the shaper or paint', svg: '<svg><text x="4" y="5">   </text></svg>', read: true, walk: true, calls: [], paints: [] },
+  { name: 'zero font size returns an empty outline', svg: '<svg><text font-size="0">A</text></svg>', read: true, walk: true, calls: [{ text: 'A', size: 0, weight: 400, families: ['serif'], spacing: 0 }], paints: [] },
+  { name: 'tspan text runs are explicitly unsupported', svg: '<svg><text>A<tspan>B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'non-rendered graphics and metadata inside text are ignored', svg: '<svg><text>A<g><text>hidden</text></g><title>Title</title>B</text></svg>', read: true, walk: true,
+    calls: [{ text: 'AB', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
+  { name: 'unresolved bidi-control addressability fails the optional artwork', svg: '<svg><text x="1 10">\u200eAB</text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'unresolved soft-hyphen addressability fails the optional artwork', svg: '<svg><text x="1 10">A\u00adB</text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'non-alphabetic baseline is explicitly unsupported', svg: '<svg><text dominant-baseline="central">A</text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'failed reservation latches and retained leases expire after return', svg: '<svg><text>A</text></svg>', read: true, walk: false, calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }], reserveFailure: true },
+  { name: 'malformed shaper path is rejected before painting', svg: '<svg><text>A</text></svg>', read: true, walk: false, calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }], malformedPath: true },
+]
+
+type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
+async function runOwned(child: ChildProcess, input: string, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {
+  let timer: NodeJS.Timeout | undefined, bytes = 0
+  const stdout: Buffer[] = [], stderr: Buffer[] = []
+  const completed = new Promise<Completed>((resolve, reject) => {
+    const collect = (parts: Buffer[]) => (value: Buffer): void => { bytes += value.length; if (bytes > outputLimit) { reject(Error('Text-outline fixture output exceeded its limit')); return } parts.push(value) }
+    child.stdout?.on('data', collect(stdout)); child.stderr?.on('data', collect(stderr)); child.once('error', reject)
+    child.once('close', (code, signal) => resolve({ code, signal, stdout: Buffer.concat(stdout).toString('utf8'), stderr: Buffer.concat(stderr).toString('utf8') }))
+  })
+  try {
+    assert.ok(child.pid, 'detached native child has a PID'); onProcess(child.pid)
+    child.stdin?.on('error', () => {}); child.stdin?.end(input)
+    return await Promise.race([completed, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Text-outline fixture timed out')), timeoutMs) })])
+  } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+}
+
+const modelFor = (svg: string): unknown => userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`)
+
+test('synthetic SVG text outline shapes strict models through the ordinary walk', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
+  const models = vectors.map(vector => modelFor(vector.svg))
+  const input = `${models.map((model, index) => `${JSON.stringify({ model, reserveFailure: vectors[index]!.reserveFailure ?? false, malformedPath: vectors[index]!.malformedPath ?? false })}\n`).join('')}`
+  const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-outline-')), root = `${temporary}.noindex`
+  renameSync(temporary, root); chmodSync(root, 0o700)
+  const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
+  try {
+    const [clang, sdk] = userRaycastMacToolchain(), modules = join(root, 'modules'), source = join(root, 'text-outline.mm'), binary = join(root, 'text-outline')
+    mkdirSync(modules); writeFileSync(source, nativeSource)
+    const compiler = spawn(join(dirname(clang), 'clang++'), ['-arch', 'arm64', '-arch', 'x86_64', '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, `-I${fileURLToPath(new URL('../src/', import.meta.url))}`, '-framework', 'Foundation', source, '-o', binary], {
+      shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
+    })
+    const built = await runOwned(compiler, '', 60_000, 1024 * 1024, pid => compilerPids.push(pid))
+    assert.equal(built.code, 0, `Foundation-only universal compiler failed (${built.signal ?? built.code}): ${built.stdout}${built.stderr}`)
+    assert.equal(built.stderr, '')
+    const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
+    const result = await runOwned(reader, input, 30_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
+    assert.equal(result.code, 0, `Foundation SVG text-outline reader failed (${result.signal ?? result.code}): ${result.stderr}`)
+    assert.equal(result.stderr, '')
+    const actual = result.stdout.trimEnd().split('\n').map(line => JSON.parse(line) as Observation)
+    assert.equal(actual.length, vectors.length)
+    const failures: Error[] = []
+    vectors.forEach((vector, index) => { try {
+      const row = actual[index]!
+      assert.equal(row.read, vector.read, `${vector.name}: public strict-reader admission`)
+      assert.equal(row.walk, vector.walk, `${vector.name}: ordinary Walk result`)
+      if (vector.reserveFailure) { assert.deepEqual(row.reservations, [false, false], `${vector.name}: failure remains latched`); assert.equal(row.lateReserve, false, `${vector.name}: expired lease cannot reserve`) }
+      if (vector.calls) assert.deepEqual(row.calls, vector.calls, `${vector.name}: Shaper request and text`)
+      if (vector.paints) assert.deepEqual(row.paints, vector.paints, `${vector.name}: exact outline geometry`)
+      if (vector.clipWidth !== undefined) {
+        assert.ok(row.clips.length > 0, `${vector.name}: object-box clip was applied`)
+        assert.equal(row.silhouettes.length, 1, `${vector.name}: one clip silhouette`)
+        const silhouette = row.silhouettes[0]!.matrix as readonly number[]
+        assert.deepEqual(silhouette, [vector.clipWidth, 0, 0, -vector.clipHeight!, 0, 32 - (vector.clipY ?? 0)], `${vector.name}: clip maps the measured text ink bounds`)
+      }
+      if (vector.silhouettePath) assert.deepEqual(row.silhouettes[0]?.path, vector.silhouettePath, `${vector.name}: exact text outline in clip coverage`)
+    } catch (cause) { failures.push(Error(vector.name, { cause })) } })
+    if (failures.length) throw new AggregateError(failures, `${failures.length} text-outline vectors failed`)
+    t.diagnostic(`${vectors.length} strict-reader Walk vectors used fixed synthetic outlines and a data-only sink; no font APIs`)
+  } finally {
+    const after = lstatSync(root)
+    assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')
+    assert.equal(after.ino, identity.ino, 'private root inode identity is unchanged before removal')
+    assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
+    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
+    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) identity-checked then removed; compiler groups [${compilerPids.join(', ')}] and reader groups [${readerPids.join(', ')}] retired by runOwned`)
+  }
+})

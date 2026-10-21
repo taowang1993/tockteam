@@ -3,6 +3,7 @@
 #import <CoreGraphics/CoreGraphics.h>
 #include "user-raycast-menu-svg-walk.h"
 #include "user-raycast-menu-svg-font-native.h"
+#include "user-raycast-menu-svg-text-native.h"
 #include "user-raycast-menu-svg-stroke-union.h"
 #include "user-raycast-menu-svg-stroke-join.h"
 #include "user-raycast-menu-svg-stroke-stream.h"
@@ -636,7 +637,8 @@ inline NSImage *render(NSString *source) {
     if (!context.value) return nil;
     CGContextClearRect(context.value, CGRectMake(0, 0, 32, 32));
     Sink sink{context.value,space.value};
-    if (!UserRaycastMenuSVGWalk::walk(*model, sink, UserRaycastMenuSVGFontNative::provider())) return nil;
+    auto fonts=UserRaycastMenuSVGTextNative::services();
+    if (!UserRaycastMenuSVGWalk::walk(*model, sink,fonts.metrics,fonts.text)) return nil;
     Owned<CGImageRef> image(CGBitmapContextCreateImage(context.value)); if (!image.value) return nil;
     return [[NSImage alloc] initWithCGImage:image.value size:NSMakeSize(16, 16)];
   } @catch (NSException *) { return nil; }

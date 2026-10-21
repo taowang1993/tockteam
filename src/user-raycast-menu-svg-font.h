@@ -63,7 +63,8 @@ public:
     if (parentEx && (!UserRaycastMenuSVGGeometry::bounded(*parentEx) || *parentEx<0 || (!previous->size && *parentEx!=0))) return {};
     if (!previous->size) parentEx=0;
     NSDictionary *cascaded=cascade(node[@"style"] ?: @{},parent.style);
-    if (purpose==UserRaycastMenuSVGPrimitives::Purpose::Geometry) cascaded=geometryContext(cascaded);
+    if (purpose!=UserRaycastMenuSVGPrimitives::Purpose::Paint)
+      cascaded=geometryContext(cascaded,purpose==UserRaycastMenuSVGPrimitives::Purpose::TextGeometry);
     // font-* relative lengths use parent metrics. Other ex lengths use the
     // newly computed family/size/weight; neither path shapes or draws text.
     if (needsExMetric(cascaded[@"font-size"]) && !parentEx) {

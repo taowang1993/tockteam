@@ -1,0 +1,121 @@
+#pragma once
+#include "user-raycast-menu-svg-font-native.h"
+#include "user-raycast-menu-svg-text-outline.h"
+
+namespace UserRaycastMenuSVGTextNative {
+using UserRaycastMenuSVGFontNative::Owned;
+using UserRaycastMenuSVGFont::Reserve;
+struct Outline {
+  NSMutableArray *commands=[NSMutableArray array];
+  const Reserve& reserve;
+  CGPoint origin{},previous{},start{};
+  bool valid=true,positioned=false;
+};
+inline void append(void *pointer,const CGPathElement *element) {
+  auto& out=*static_cast<Outline *>(pointer);
+  if (!out.valid) return;
+  try {
+    if (!element || !out.reserve(1)) { out.valid=false; return; }
+    auto point=[&](CGPoint p) -> NSArray * {
+      double x=out.origin.x+p.x,y=-out.origin.y-p.y;
+      if (!UserRaycastMenuSVGGeometry::bounded(x) || !UserRaycastMenuSVGGeometry::bounded(y)) { out.valid=false; return nil; }
+      return @[@(x),@(y)];
+    };
+    NSUInteger kind=0; std::vector<CGPoint> points;
+    switch (element->type) {
+      case kCGPathElementMoveToPoint:
+        kind=0; out.start=element->points[0]; out.positioned=true; points={element->points[0]}; break;
+      case kCGPathElementAddLineToPoint: kind=1; points={element->points[0]}; break;
+      case kCGPathElementAddQuadCurveToPoint: {
+        kind=2; CGPoint control=element->points[0],end=element->points[1];
+        points={{out.previous.x+2*(control.x-out.previous.x)/3,out.previous.y+2*(control.y-out.previous.y)/3},
+          {end.x+2*(control.x-end.x)/3,end.y+2*(control.y-end.y)/3},end}; break;
+      }
+      case kCGPathElementAddCurveToPoint: kind=2; points={element->points[0],element->points[1],element->points[2]}; break;
+      case kCGPathElementCloseSubpath: kind=3; break;
+      default: out.valid=false; return;
+    }
+    if (!out.positioned) { out.valid=false; return; }
+    NSMutableArray *command=[NSMutableArray arrayWithObject:@(kind)];
+    for (CGPoint value:points) { NSArray *pair=point(value); if (!pair) return; [command addObjectsFromArray:pair]; }
+    if (!out.valid) return;
+    [out.commands addObject:command.copy];
+    out.previous=kind==3 ? out.start : points.back();
+  } catch (...) { out.valid=false; }
+}
+inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycastMenuSVGFontNative::Context> fonts) {
+  return [fonts](NSString *text,const UserRaycastMenuSVGFont::Request& request,double spacing,const Reserve& reserve)
+      -> std::optional<UserRaycastMenuSVGTextOutline::Shaped> {
+    using UserRaycastMenuSVGGeometry::bounded;
+    if (!text || text.length>65536 || !reserve || !reserve(1+text.length) || !bounded(spacing)) return {};
+    if (!text.length || !request.size) return UserRaycastMenuSVGTextOutline::Shaped{@[],0};
+    auto font=fonts->copyFont(request,reserve); if (!font.value || !reserve(4)) return {};
+    CTWritingDirection direction=kCTWritingDirectionLeftToRight;
+    CTParagraphStyleSetting setting{kCTParagraphStyleSpecifierBaseWritingDirection,sizeof(direction),&direction};
+    Owned<CTParagraphStyleRef> paragraph(CTParagraphStyleCreate(&setting,1)); if (!paragraph.value) return {};
+    NSMutableDictionary *attributes=[@{(__bridge NSString *)kCTFontAttributeName:(__bridge id)font.value,
+      (__bridge NSString *)kCTParagraphStyleAttributeName:(__bridge id)paragraph.value} mutableCopy];
+    if (spacing) attributes[(__bridge NSString *)kCTKernAttributeName]=@(spacing);
+    NSAttributedString *string=[[NSAttributedString alloc] initWithString:text attributes:attributes];
+    Owned<CTLineRef> line(CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)string)); if (!line.value) return {};
+    CFIndex count=CTLineGetGlyphCount(line.value);
+    if (count<0 || count>4096 || !reserve(size_t(count))) return {};
+    double advance=CTLineGetTypographicBounds(line.value,nullptr,nullptr,nullptr);
+    if (!bounded(advance) || advance<0) return {};
+    CFArrayRef runs=CTLineGetGlyphRuns(line.value);
+    if (!runs || CFArrayGetCount(runs)>4096 || !reserve(size_t(CFArrayGetCount(runs)))) return {};
+    Outline outline{{},reserve}; outline.commands=[NSMutableArray array];
+    size_t remaining=size_t(count);
+    for (CFIndex r=0;r<CFArrayGetCount(runs);++r) {
+      auto run=static_cast<CTRunRef>(CFArrayGetValueAtIndex(runs,r));
+      CFIndex length=CTRunGetGlyphCount(run);
+      if (length<0 || size_t(length)>remaining || !CGAffineTransformIsIdentity(CTRunGetTextMatrix(run))
+        || !reserve(3*size_t(length))) return {};
+      remaining-=size_t(length);
+      if (!length) continue;
+      NSDictionary *runAttributes=(__bridge NSDictionary *)CTRunGetAttributes(run);
+      CTFontRef actual=(__bridge CTFontRef)runAttributes[(__bridge NSString *)kCTFontAttributeName];
+      if (!actual || CFGetTypeID(actual)!=CTFontGetTypeID()) return {};
+      // Color fonts may expose a monochrome outline as well as color layers.
+      // The path renderer cannot reproduce that ink, so reject the run even
+      // when CTFontCreatePathForGlyph would return a nonempty path.
+      if (!reserve(1) || (CTFontGetSymbolicTraits(actual)&kCTFontTraitColorGlyphs)) return {};
+      std::vector<CGGlyph> glyphs(size_t(length),0);
+      std::vector<CGPoint> positions(size_t(length),CGPointZero);
+      std::vector<CFIndex> indices(size_t(length),0);
+      CTRunGetGlyphs(run,CFRangeMake(0,length),glyphs.data());
+      CTRunGetPositions(run,CFRangeMake(0,length),positions.data());
+      CTRunGetStringIndices(run,CFRangeMake(0,length),indices.data());
+      for (size_t i=0;i<size_t(length);++i) {
+        if (indices[i]<0 || indices[i]>=CFIndex(text.length) || !bounded(positions[i].x) || !bounded(positions[i].y) || !reserve(1)) return {};
+        Owned<CGPathRef> path(CTFontCreatePathForGlyph(actual,glyphs[i],nullptr));
+        if (!path.value) {
+          CGRect box=CTFontGetBoundingRectsForGlyphs(actual,kCTFontOrientationHorizontal,&glyphs[i],nullptr,1);
+          // Space/control glyphs may have no ink. A color/bitmap glyph with
+          // visible bounds cannot be silently discarded by an outline route.
+          if (!CGRectIsEmpty(box)) return {};
+          continue;
+        }
+        outline.origin=positions[i]; outline.positioned=false;
+        CGPathApply(path.value,&outline,append);
+        if (!outline.valid) return {};
+      }
+    }
+    if (remaining || !reserve(outline.commands.count)) return {};
+    return UserRaycastMenuSVGTextOutline::Shaped{outline.commands.copy,advance};
+  };
+}
+struct Services {
+  UserRaycastMenuSVGFont::Provider metrics;
+  UserRaycastMenuSVGTextOutline::Shaper text;
+};
+inline Services services() {
+  auto context=std::make_shared<UserRaycastMenuSVGFontNative::Context>();
+  auto metrics=UserRaycastMenuSVGFontProvider::provider(
+    [context](NSDictionary *family,const Reserve& reserve) { return context->lookup(family,reserve); },
+    [context](NSDictionary *family,const UserRaycastMenuSVGFontFace::StyledSelected& face,const UserRaycastMenuSVGFont::Request& font,const Reserve& reserve) {
+      return context->measure(family,face,font,reserve);
+    });
+  return {std::move(metrics),provider(context)};
+}
+}

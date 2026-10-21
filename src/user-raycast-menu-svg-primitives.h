@@ -11,7 +11,7 @@
 namespace UserRaycastMenuSVGPrimitives {
 enum class Kind { Empty, Path, Rectangle, Ellipse, Line };
 // Bounds retain positioned zero-size geometry even when painting skips it.
-enum class Purpose { Paint, Geometry };
+enum class Purpose { Paint, Geometry, TextGeometry };
 struct Primitive {
   Kind kind = Kind::Empty;
   std::array<double, 6> values{};

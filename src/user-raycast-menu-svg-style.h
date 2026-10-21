@@ -34,12 +34,13 @@ inline NSDictionary *cascade(NSDictionary *specified, NSDictionary *parent) {
   }
   return result.copy;
 }
-inline NSDictionary *geometryContext(NSDictionary *cascaded) {
+inline NSDictionary *geometryContext(NSDictionary *cascaded,bool text=false) {
   // Stroke and text spacing do not affect the supported basic shapes. Their
   // relative units must not require font queries or overflow shape bounds.
   NSMutableDictionary *result=cascaded.mutableCopy;
-  for (NSString *key in @[@"stroke-width",@"stroke-dashoffset",@"stroke-dasharray",@"letter-spacing"])
+  for (NSString *key in @[@"stroke-width",@"stroke-dashoffset",@"stroke-dasharray"])
     result[key]=initial()[key];
+  if (!text) result[@"letter-spacing"]=initial()[@"letter-spacing"];
   return result.copy;
 }
 inline bool exLength(id value) {

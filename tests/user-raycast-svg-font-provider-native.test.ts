@@ -53,7 +53,7 @@ struct DataSink {
   template<class Mask,class Target> bool masked(Mask mask,Target target) { return mask(*this) && target(*this); }
   bool image(const UserRaycastMenuSVGImage::Placement&,const UserRaycastMenuSVGGeometry::Matrix&,NSString *) { return false; }
   bool paint(const UserRaycastMenuSVGPrimitives::Primitive& primitive,const UserRaycastMenuSVGGeometry::Matrix&,
-      const UserRaycastMenuSVGGradient::Paint&,const UserRaycastMenuSVGGradient::Paint&,const UserRaycastMenuSVGPaint::Stroke&,bool) {
+      const UserRaycastMenuSVGGradient::Paint&,const UserRaycastMenuSVGGradient::Paint&,const UserRaycastMenuSVGPaint::Stroke&,bool,UserRaycastMenuSVGWalk::Budget&) {
     NSMutableArray *values=[NSMutableArray array]; for (double value:primitive.values) [values addObject:@(value)];
     [paints addObject:values]; return true;
   }

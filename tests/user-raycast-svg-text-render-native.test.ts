@@ -1,0 +1,227 @@
+// Opt-in first-party macOS SVG text rendering through the native Host path.
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { spawn, type ChildProcess } from 'node:child_process'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { test } from 'node:test'
+import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
+// @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
+import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
+// @ts-expect-error First-party cleanup owns the exact detached child process group.
+import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+
+const nativeSource = String.raw`#import <Foundation/Foundation.h>
+#import <AppKit/AppKit.h>
+#import <CoreGraphics/CoreGraphics.h>
+#import <CoreText/CoreText.h>
+#include "user-raycast-menu-svg-draw.h"
+#include <cstdint>
+#include <iostream>
+#include <string>
+using namespace UserRaycastMenuSVGDraw;
+int main() {
+  std::string line;
+  while (std::getline(std::cin,line)) { @autoreleasepool {
+    NSData *wire=[NSData dataWithBytes:line.data() length:line.size()];
+    NSDictionary *input=[NSJSONSerialization JSONObjectWithData:wire options:0 error:nil];
+    NSData *modelBytes=[NSJSONSerialization dataWithJSONObject:input[@"model"] options:0 error:nil];
+    auto model=UserRaycastMenuSVG::read(modelBytes);
+    bool walked=false; size_t alphaPixels=0; NSMutableData *pixels=nil;
+    Owned<CGColorSpaceRef> color(CGColorSpaceCreateWithName(kCGColorSpaceSRGB));
+    Owned<CGContextRef> context(color.value ? CGBitmapContextCreate(nullptr,32,32,8,128,color.value,kCGImageAlphaPremultipliedLast|kCGBitmapByteOrder32Big) : nullptr);
+    if (context.value) {
+      CGContextClearRect(context.value,CGRectMake(0,0,32,32));
+      if (model) {
+        Sink sink{context.value,color.value};
+        auto fonts=UserRaycastMenuSVGTextNative::services();
+        walked=UserRaycastMenuSVGWalk::walk(*model,sink,fonts.metrics,fonts.text);
+      }
+      CGContextFlush(context.value);
+      const auto *bytes=static_cast<const uint8_t *>(CGBitmapContextGetData(context.value));
+      if (bytes && CGBitmapContextGetBytesPerRow(context.value)==128) {
+        pixels=[NSMutableData dataWithBytes:bytes length:32*32*4];
+        for (size_t i=3;i<32*32*4;i+=4) if (bytes[i]) ++alphaPixels;
+      }
+    }
+    NSDictionary *output=@{
+      @"name":input[@"name"] ?: @"", @"read":@(model.has_value()), @"walked":@(walked), @"width":@32, @"height":@32,
+      @"stride":@128, @"alphaPixels":@(alphaPixels),
+      @"pixels":pixels ? [pixels base64EncodedStringWithOptions:0] : @""
+    };
+    NSData *result=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
+    if (!result) { std::cout << "null\n"; continue; }
+    std::cout.write(static_cast<const char *>(result.bytes),result.length); std::cout << '\n';
+  }}
+  return 0;
+}`
+
+type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
+type Observation = Readonly<{ name: string; read: boolean; walked: boolean; width: number; height: number; stride: number; alphaPixels: number; pixels: string }>
+type Vector = Readonly<{ name: string; svg: string; read?: boolean; walked: boolean; sameAs?: string; tolerance?: number; cropAt?: number; corrupt?: 'child-index' | 'oversized' }>
+const fixedSVG = '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>'
+const vectorSpecs: readonly Vector[] = [
+  { name: 'single visible ASCII glyph', svg: fixedSVG, walked: true },
+  { name: 'leading and trailing XML spaces collapse and trim to the same glyph', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">  A  </text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'inherited family and size match direct text style', svg: '<svg><g font-family="sans-serif" font-size="20"><text x="2" y="24">A</text></g></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'direct family and size match inherited text style', svg: fixedSVG, walked: true, sameAs: 'inherited family and size match direct text style' },
+  { name: 'referenced text plus use translation matches inline x position', svg: '<svg><defs><text id="glyph" x="2" y="24" font-family="sans-serif" font-size="20">A</text></defs><use href="#glyph" x="4"/></svg>', walked: true, sameAs: 'inline translated glyph' },
+  { name: 'inline translated glyph', svg: '<svg><text x="6" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true },
+  { name: 'automatic baseline alias matches alphabetic', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="auto">A</text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'alphabetic baseline alias', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="alphabetic">A</text></svg>', walked: true, sameAs: 'automatic baseline alias matches alphabetic' },
+  { name: 'two explicit position-list entries match separate text elements', svg: '<svg><text x="2 16" y="24 24" font-family="sans-serif" font-size="20">AB</text></svg>', walked: true, sameAs: 'two separately positioned glyphs', tolerance: 1 },
+  { name: 'two separately positioned glyphs', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A</text><text x="16" y="24" font-family="sans-serif" font-size="20">B</text></svg>', walked: true },
+  { name: 'percentage text coordinates match pixel coordinates', svg: '<svg><text x="6.25%" y="75%" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'em text coordinates match pixel coordinates', svg: '<svg><text x=".1em" y="1.2em" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'missing named family falls back to generic sans-serif', svg: '<svg><text x="2" y="24" font-family="TockTeamMissingTextFixture, sans-serif" font-size="20">A</text></svg>', walked: true, sameAs: 'single visible ASCII glyph' },
+  { name: 'mixed-script text with a ligature candidate paints', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">office AéΩ</text></svg>', walked: true },
+  { name: 'letter-spaced text used as a clip matches its white glyph fill', svg: '<svg><defs><clipPath id="lettered"><text x="2" y="24" font-family="sans-serif" font-size="20" letter-spacing="2px">AA</text></clipPath></defs><rect width="32" height="32" fill="white" clip-path="url(#lettered)"/></svg>', walked: true, sameAs: 'letter-spaced white text fill' },
+  { name: 'letter-spaced white text fill', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" letter-spacing="2px" fill="white">AA</text></svg>', walked: true },
+  { name: 'left clip produces the corresponding cropped glyph frame', svg: '<svg><defs><clipPath id="left"><rect x="0" y="0" width="12" height="32"/></clipPath></defs><text clip-path="url(#left)" x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, cropAt: 12 },
+  { name: 'left mask produces the corresponding cropped glyph frame', svg: '<svg><defs><mask id="left" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="12" height="32"><rect x="0" y="0" width="12" height="32" fill="white"/></mask></defs><text mask="url(#left)" x="2" y="24" font-family="sans-serif" font-size="20">A</text></svg>', walked: true, cropAt: 12 },
+  { name: 'styled Tspan fails closed', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20">A<tspan fill="red">B</tspan></text></svg>', walked: false },
+  { name: 'unsupported baseline fails closed', svg: '<svg><text x="2" y="24" font-family="sans-serif" font-size="20" dominant-baseline="middle">A</text></svg>', walked: false },
+  { name: 'out-of-range child reference fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'child-index' },
+  { name: 'oversized text model fails strict model admission', svg: fixedSVG, read: false, walked: false, corrupt: 'oversized' },
+]
+const vectors = vectorSpecs.map(vector => {
+  const model = userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`)
+  assert.ok(model, vector.name + ': fixed SVG normalizes to a bounded model')
+  let wireModel: unknown = model
+  if (vector.corrupt) {
+    const copy = JSON.parse(JSON.stringify(model)) as { nodes: Array<{ kind: string; children: unknown[] }> }
+    const textNode = copy.nodes.find(node => node.kind === 'text')
+    assert.ok(textNode, vector.name + ': normalized model has its text node')
+    if (vector.corrupt === 'child-index') textNode.children[0] = 9999
+    else textNode.children[0] = 'A'.repeat(65537)
+    wireModel = copy
+  }
+  return { ...vector, model: wireModel }
+})
+
+async function runOwned(child: ChildProcess, input: string, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {
+  let timer: NodeJS.Timeout | undefined, bytes = 0
+  const stdout: Buffer[] = [], stderr: Buffer[] = []
+  const completed = new Promise<Completed>((resolve, reject) => {
+    const collect = (parts: Buffer[]) => (value: Buffer): void => {
+      bytes += value.length
+      if (bytes > outputLimit) { reject(Error('Native SVG text-render fixture exceeded its output bound')); return }
+      parts.push(value)
+    }
+    child.stdout?.on('data', collect(stdout)); child.stderr?.on('data', collect(stderr))
+    child.once('error', reject)
+    child.once('close', (code, signal) => resolve({ code, signal, stdout: Buffer.concat(stdout).toString('utf8'), stderr: Buffer.concat(stderr).toString('utf8') }))
+  })
+  try {
+    assert.ok(child.pid, 'detached native child has a PID'); onProcess(child.pid)
+    child.stdin?.on('error', () => {}); child.stdin?.end(input)
+    return await Promise.race([completed, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Native SVG text-render fixture timed out')), timeoutMs) })])
+  } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+}
+
+const mode = process.env.TOCKTEAM_RAYCAST_TEXT_RENDER_MODE
+test('first-party SVG text produces native pixels through the Host walker', { skip: process.platform !== 'darwin' || (mode !== 'compile' && mode !== 'run'), timeout: 120_000 }, async t => {
+  assert.ok(vectors.length >= 12 && vectors.length <= 24, 'fixed text corpus remains bounded and representative')
+  const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-render-'))
+  const root = `${temporary}.noindex`
+  const temporaryIdentity = lstatSync(temporary)
+  renameSync(temporary, root); chmodSync(root, 0o700)
+  const identity = lstatSync(root), modules = join(root, 'modules'), compilerPids: number[] = [], readerPids: number[] = []
+  try {
+    const [clang, sdk] = userRaycastMacToolchain(), source = join(root, 'text-render.mm'), binary = join(root, 'text-render')
+    mkdirSync(modules); writeFileSync(source, nativeSource)
+    const compiler = spawn(join(dirname(clang), 'clang++'), [
+      '-arch', 'arm64', '-arch', 'x86_64', '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc',
+      '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, `-I${fileURLToPath(new URL('../src/', import.meta.url))}`,
+      '-framework', 'Foundation', '-framework', 'CoreGraphics', '-framework', 'AppKit', '-framework', 'CoreText', source, '-o', binary,
+    ], {
+      shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'],
+      env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', ...(process.env.HOME ? { HOME: process.env.HOME } : {}), TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
+    })
+    const built = await runOwned(compiler, '', 60_000, 1024 * 1024, pid => compilerPids.push(pid))
+    assert.equal(built.code, 0, `universal macOS 12 native fixture compilation failed: ${built.stdout}${built.stderr}`)
+    assert.equal(built.stderr, '')
+    const binaryBytes = readFileSync(binary)
+    assert.equal(binaryBytes.readUInt32BE(0), 0xcafebabe, 'compiler output is a universal Mach-O binary')
+    assert.equal(binaryBytes.readUInt32BE(4), 2, 'compiler output contains exactly two architecture slices')
+    assert.deepEqual([binaryBytes.readUInt32BE(8), binaryBytes.readUInt32BE(28)].sort(), [0x01000007, 0x0100000c], 'arm64 and x86_64 slices are present')
+    t.diagnostic('compiled fixture provenance: ' + JSON.stringify({
+      bytes: binaryBytes.length, sha256: createHash('sha256').update(binaryBytes).digest('hex'),
+      architectures: ['arm64', 'x86_64'], minimumOS: '12.0', mode,
+    }))
+    if (mode === 'compile') { t.diagnostic('compile-only mode; native rendering was not run'); return }
+
+    assert.equal(mode, 'run', 'TOCKTEAM_RAYCAST_TEXT_RENDER_MODE selects the native run')
+    const reader = spawn(binary, ['--fixed-first-party-text-render'], {
+      shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'],
+      env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', ...(process.env.HOME ? { HOME: process.env.HOME } : {}), TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
+    })
+    const input = vectors.map(({ name, model }) => JSON.stringify({ name, model })).join('\n') + '\n'
+    assert.ok(Buffer.byteLength(input) < 512 * 1024, 'fixed model corpus input is bounded')
+    const result = await runOwned(reader, input, 60_000, 1024 * 1024, pid => readerPids.push(pid))
+    assert.equal(result.code, 0, `native first-party text render failed (${result.signal ?? result.code}): ${result.stderr}`)
+    assert.equal(result.stderr, '')
+    const lines = result.stdout.trimEnd().split('\n')
+    assert.equal(lines.length, vectors.length, 'native fixture emits one bounded observation per fixed case')
+    const actual = lines.map(line => JSON.parse(line) as Observation)
+    t.diagnostic('native Host-walk observations: ' + JSON.stringify(actual.map(({ name, read, walked, width, height, stride, alphaPixels, pixels }) => ({ name, read, walked, width, height, stride, alphaPixels, pixels }))))
+    const byName = new Map(actual.map(row => [row.name, row]))
+    assert.equal(byName.size, vectors.length, 'every observation name is unique')
+    const pixelsByName = new Map<string, Buffer>()
+    for (const vector of vectors) {
+      const row = byName.get(vector.name)
+      assert.ok(row, vector.name + ': native observation exists')
+      assert.equal(row.read, vector.read ?? true, vector.name + ': strict native reader admission')
+      assert.equal(row.walked, vector.walked, vector.name + ': Host walker result')
+      assert.equal(row.width, 32); assert.equal(row.height, 32); assert.equal(row.stride, 128)
+      const pixels = Buffer.from(row.pixels, 'base64')
+      assert.equal(pixels.length, 32 * 32 * 4, vector.name + ': private context returns exactly 32x32 RGBA')
+      let observedAlpha = 0
+      for (let offset = 3; offset < pixels.length; offset += 4) if (pixels[offset] !== 0) observedAlpha++
+      assert.equal(observedAlpha, row.alphaPixels, vector.name + ': reported coverage matches the returned pixel buffer')
+      if (vector.walked) assert.ok(row.alphaPixels > 0, vector.name + ': visible text paints nontransparent pixels')
+      else { assert.equal(row.alphaPixels, 0); assert.ok(pixels.every((value, offset) => offset % 4 === 3 ? value === 0 : true), vector.name + ': rejected text leaves the fresh context transparent') }
+      pixelsByName.set(vector.name, pixels)
+    }
+    for (const vector of vectors) if (vector.sameAs) {
+      const actualPixels = pixelsByName.get(vector.name)!, referencePixels = pixelsByName.get(vector.sameAs)
+      assert.ok(referencePixels, vector.name + ': comparison frame exists')
+      if (vector.tolerance) {
+        // Quartz rounds a batched outline fill and separate glyph fills by
+        // one alpha unit on this fixture. Exact placement is checked with the
+        // independent synthetic geometry test; allow only that per-byte step.
+        for (let i=0;i<actualPixels.length;++i) assert.ok(Math.abs(actualPixels[i]! - referencePixels[i]!)<=vector.tolerance,
+          `${vector.name}: byte ${i} remains within ${vector.tolerance} rounding unit`)
+        assert.equal(byName.get(vector.name)!.alphaPixels,byName.get(vector.sameAs)!.alphaPixels)
+      } else assert.deepEqual(actualPixels, referencePixels, `${vector.name}: equivalent SVG inputs produce identical full pixel frames`)
+    }
+    const baseline = pixelsByName.get('single visible ASCII glyph')!
+    for (const vector of vectors) if (vector.cropAt !== undefined) {
+      const cropped = pixelsByName.get(vector.name)!, edge = vector.cropAt
+      let retained = 0, removed = 0
+      for (let y = 0; y < 32; ++y) for (let x = 0; x < 32; ++x) {
+        const offset = (y * 32 + x) * 4
+        if (x < edge - 1) {
+          assert.deepEqual(cropped.subarray(offset, offset + 4), baseline.subarray(offset, offset + 4), `${vector.name}: unaffected interior pixel ${x},${y}`)
+          if (cropped[offset + 3]) retained++
+        } else if (x > edge + 1) {
+          assert.equal(cropped[offset + 3], 0, `${vector.name}: outside pixel ${x},${y}`)
+          if (baseline[offset + 3]) removed++
+        }
+      }
+      assert.ok(retained > 0, vector.name + ': clipped region retains glyph coverage')
+      assert.ok(removed > 0, vector.name + ': crop removes glyph coverage present in the un-clipped reference')
+    }
+    t.diagnostic(`selected opt-in run completed: ${vectors.length} fixed ASCII text cases through the strict reader, Walk::walk and fresh TextNative services; equivalence frames compare identical SVG semantics, crop checks use the un-clipped frame; no Draw::render call`)
+  } finally {
+    const after = lstatSync(root)
+    assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')
+    assert.equal(after.ino, identity.ino, 'private root inode identity is unchanged before removal')
+    assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
+    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
+    assert.ok(temporaryIdentity.isDirectory() && !temporaryIdentity.isSymbolicLink())
+    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) identity-checked then removed; compiler groups [${compilerPids.join(', ')}] and reader groups [${readerPids.join(', ')}] retired by runOwned`)
+  }
+})

@@ -3,6 +3,7 @@
 #include "user-raycast-menu-svg-style.h"
 #include "user-raycast-menu-svg-primitives.h"
 #include "user-raycast-menu-svg-font.h"
+#include "user-raycast-menu-svg-text-outline.h"
 #include <memory>
 
 namespace UserRaycastMenuSVGGradient {
@@ -29,6 +30,7 @@ struct Scope {
   NSMutableDictionary *geometryComputed=nil;
   References refs{};
   std::optional<double> ex={};
+  NSMutableDictionary *textGeometryComputed=nil;
 };
 inline References references(NSDictionary *specified, References inherited, Scope *scope) {
   for (NSString *key in @[@"fill",@"stroke"]) {
@@ -48,10 +50,13 @@ struct Resources {
   std::array<NSUInteger,512> ends{};
   NSMutableArray *computed;
   NSMutableArray *geometryComputed;
+  NSMutableArray *textGeometryComputed;
+  std::array<uint8_t,512> textSubtrees{};
   size_t work=0, styles=0;
   UserRaycastMenuSVGFont::Resolver fonts;
+  UserRaycastMenuSVGTextOutline::Shaper text;
   std::function<size_t()> workLimit;
-  explicit Resources(const UserRaycastMenuSVG::Model& model, UserRaycastMenuSVGFont::Provider provider={}) : nodes(model.value[@"nodes"]), computed([NSMutableArray arrayWithCapacity:nodes.count]), geometryComputed([NSMutableArray arrayWithCapacity:nodes.count]) {
+  explicit Resources(const UserRaycastMenuSVG::Model& model, UserRaycastMenuSVGFont::Provider provider={},UserRaycastMenuSVGTextOutline::Shaper shaper={}) : nodes(model.value[@"nodes"]), computed([NSMutableArray arrayWithCapacity:nodes.count]), geometryComputed([NSMutableArray arrayWithCapacity:nodes.count]),textGeometryComputed([NSMutableArray arrayWithCapacity:nodes.count]),text(std::move(shaper)) {
     if (provider) fonts.query=[this,provider](const UserRaycastMenuSVGFont::Request& font) -> std::optional<double> {
       if (!charge(1)) return {};
       struct Lease { Resources *owner; bool failed; };
@@ -73,6 +78,7 @@ struct Resources {
     for (NSUInteger i=0;i<nodes.count;++i) {
       [computed addObject:NSNull.null];
       [geometryComputed addObject:NSNull.null];
+      [textGeometryComputed addObject:NSNull.null];
       ends[i]=i+1;
       for (id child in nodes[i][@"children"]) if ([child isKindOfClass:NSNumber.class]) parents[[child unsignedIntegerValue]]=NSInteger(i);
     }
@@ -86,6 +92,39 @@ struct Resources {
     size_t limit=std::min(size_t(8192),workLimit ? workLimit() : size_t(8192));
     if (work>limit || count>limit-work) return false;
     work+=count; return true;
+  }
+  bool containsText(NSUInteger index) {
+    // A fixed 512-slot annotation of the admitted source graph. Reuse edges
+    // are included, definition-only children are excluded. A source cycle
+    // conservatively retains spacing; the ordinary active-node guard rejects it.
+    if (textSubtrees[index]) return textSubtrees[index]!=2;
+    textSubtrees[index]=1;
+    NSDictionary *node=nodes[index]; bool found=UserRaycastMenuSVG::one(node[@"kind"],@[@"text",@"tspan"]);
+    if ([node[@"kind"] isEqual:@"use"] && [node[@"link"] integerValue]>=0)
+      found=containsText([node[@"link"] unsignedIntegerValue]) || found;
+    for (id child in node[@"children"]) if ([child isKindOfClass:NSNumber.class]) {
+      NSUInteger next=[child unsignedIntegerValue];
+      if (!UserRaycastMenuSVG::one(nodes[next][@"kind"],@[@"defs",@"title",@"desc",@"linearGradient",@"radialGradient",@"stop",@"clipPath",@"mask",@"symbol"]))
+        found=containsText(next) || found;
+    }
+    textSubtrees[index]=found ? 3 : 2; return found;
+  }
+  UserRaycastMenuSVGPrimitives::Purpose geometryPurpose(NSUInteger index) {
+    return text && containsText(index) ? UserRaycastMenuSVGPrimitives::Purpose::TextGeometry : UserRaycastMenuSVGPrimitives::Purpose::Geometry;
+  }
+  std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive(NSUInteger index,const UserRaycastMenuSVGFont::Context& context,
+      double width,double height,UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint) {
+    if (![nodes[index][@"kind"] isEqual:@"text"])
+      return UserRaycastMenuSVGPrimitives::resolve(nodes[index],width,height,[context.style[@"font-size"][0] doubleValue],context.ex.value_or(0),purpose);
+    // A reservation lease cannot be retained and reused after this operation.
+    struct Lease { Resources *owner; bool failed=false; };
+    auto lease=std::make_shared<Lease>(); lease->owner=this;
+    UserRaycastMenuSVGFont::Reserve reserve=[weak=std::weak_ptr<Lease>(lease)](size_t count) {
+      auto active=weak.lock(); if (!active || active->failed) return false;
+      if (!active->owner->charge(count)) { active->failed=true; return false; } return true;
+    };
+    auto result=UserRaycastMenuSVGTextOutline::resolve(nodes,index,context,width,height,text,reserve);
+    return lease->failed ? std::nullopt : result;
   }
   Scope *scopeAt(NSUInteger index, Scope *scope) {
     while (scope && !(scope->root<=index && index<ends[scope->root])) scope=scope->parent;
@@ -108,8 +147,9 @@ struct Resources {
     scope=scopeAt(index,scope);
     if (scope && index==scope->root) return UserRaycastMenuSVGFont::Context{scope->style,scope->ex};
     bool geometry=purpose==UserRaycastMenuSVGPrimitives::Purpose::Geometry;
-    NSMutableArray *cache=geometry ? geometryComputed : computed;
-    NSMutableDictionary *scopeCache=scope ? (geometry ? scope->geometryComputed : scope->computed) : nil;
+    bool textGeometry=purpose==UserRaycastMenuSVGPrimitives::Purpose::TextGeometry;
+    NSMutableArray *cache=textGeometry ? textGeometryComputed : geometry ? geometryComputed : computed;
+    NSMutableDictionary *scopeCache=scope ? (textGeometry ? scope->textGeometryComputed : geometry ? scope->geometryComputed : scope->computed) : nil;
     id cached=scope ? scopeCache[@(index)] : cache[index];
     if (cached && cached!=NSNull.null)
       return UserRaycastMenuSVGFont::Context{cached[@"style"],cached[@"ex"]==NSNull.null ? std::nullopt : std::optional<double>([cached[@"ex"] doubleValue])};
@@ -122,7 +162,8 @@ struct Resources {
     if (scope) {
       if (!scopeCache) {
         scopeCache=[NSMutableDictionary dictionary];
-        if (geometry) scope->geometryComputed=scopeCache;
+        if (textGeometry) scope->textGeometryComputed=scopeCache;
+        else if (geometry) scope->geometryComputed=scopeCache;
         else scope->computed=scopeCache;
       }
       scopeCache[@(index)]=entry;

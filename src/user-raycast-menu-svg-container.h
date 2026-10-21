@@ -23,7 +23,7 @@ template<class Budget> struct Collector {
     if (([kind isEqual:@"symbol"] && !instanced) || UserRaycastMenuSVG::one(kind,@[@"defs",@"title",@"desc",@"linearGradient",@"radialGradient",@"stop",@"clipPath",@"mask"])) return true;
     if (depth>64 || active[index] || resources.work>8192 || budget.nodes>=8192-resources.work) return false;
     ++budget.nodes; active[index]=true; Active visiting{active,index};
-    auto context=resources.fonts.resolve(node,{parent,parentEx},UserRaycastMenuSVGPrimitives::Purpose::Geometry);
+    auto context=resources.fonts.resolve(node,{parent,parentEx},resources.geometryPurpose(index));
     if (!context) return false;
     NSDictionary *style=context->style;
     double em=[style[@"font-size"][0] doubleValue], ex=context->ex.value_or(0);
@@ -49,7 +49,7 @@ template<class Budget> struct Collector {
       const auto& b=measured->box;
       return bounds.add(b.x,b.y) && bounds.add(b.x+b.width,b.y+b.height);
     }
-    auto primitive=UserRaycastMenuSVGPrimitives::resolve(node,frame->width,frame->height,em,ex,
+    auto primitive=resources.primitive(index,*context,frame->width,frame->height,
       descendant ? UserRaycastMenuSVGPrimitives::Purpose::Paint : UserRaycastMenuSVGPrimitives::Purpose::Geometry);
     if (!primitive) return false;
     using UserRaycastMenuSVGPrimitives::Kind;
