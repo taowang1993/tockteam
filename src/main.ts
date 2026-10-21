@@ -27,7 +27,10 @@ import { pasteUserRaycastMacClipboard } from './user-raycast-paste.ts'
 import { USER_RAYCAST_PREFERENCE_IPC } from './user-raycast-preference-contract.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
-import { UserRaycastManager } from './user-raycast-manager.ts'
+import { UserRaycastManager, type UserRaycastCommandLaunchOrigin } from './user-raycast-manager.ts'
+import { createUserRaycastOAuthRegistrations } from './user-raycast-oauth-host.ts'
+import { isUserRaycastPkceAuthorizationUrl } from './user-raycast-oauth.ts'
+import type { UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'
 import { UserRaycastCommandOwner } from './user-raycast-command-owner.ts'
 import { UserRaycastMenuRefreshScheduler, type UserRaycastRefreshCommand } from './user-raycast-menu-refresh-scheduler.ts'
 import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
@@ -633,6 +636,7 @@ let userRaycastColorTracking: Menu | undefined
 let userRaycastDesktopMenu: ReturnType<typeof createUserRaycastDesktopMenus> | undefined
 let userRaycastRefresh: UserRaycastMenuRefreshScheduler | undefined
 let userRaycastCatalog: UserRaycastInstallCatalog | undefined
+const userRaycastOAuthRegistrations = createUserRaycastOAuthRegistrations(process.env.TOCKTEAM_RAYCAST_OAUTH_REGISTRATIONS)
 let userRaycastSelection: UserRaycastInstallSelection | undefined
 let userRaycastRegistry: UserRaycastRegistry | undefined
 let userRaycastSourceBusy = false
@@ -2667,8 +2671,27 @@ function initializeLauncher(): void {
       createManager: (command, callbacks, install) => {
       const credentialCatalog = userRaycastCatalog
       let credentialInstallationId: string | undefined
+      const oauthRegistration = (origin: UserRaycastCommandLaunchOrigin, query: UserRaycastOAuthRegistrationQuery, isCurrent: () => boolean) => {
+        try {
+          const catalog = credentialCatalog
+          if (!catalog || userRaycastCatalog !== catalog || quitting || userRaycastSourceBusy || trustedRaycastDenyEffectsProofEnabled || !isCurrent()) return undefined
+          const installationId = credentialInstallationId ??= catalog.idOf(install)
+          return userRaycastOAuthRegistrations.get({ installationId, extensionId: origin.extensionId, digest: origin.digest }, query,
+            () => !quitting && !userRaycastSourceBusy && !trustedRaycastDenyEffectsProofEnabled && isCurrent() && userRaycastCatalog === catalog && catalog.installation(installationId).sameInstallation(install))
+        } catch { return undefined }
+      }
       return new UserRaycastManager({
       install,
+      oauthRegistration,
+      presentOAuth: async (owner, query, isCurrent, signal) => {
+        const current = () => !quitting && !userRaycastSourceBusy && !trustedRaycastDenyEffectsProofEnabled && !signal.aborted && isCurrent()
+          && (query.origin.mode === 'menu-bar' || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+            && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'))
+        const registration = oauthRegistration(query.origin, query, current)
+        if (!registration || !isUserRaycastPkceAuthorizationUrl(query.url, registration) || !current()) throw Error('OAuth authorization is unavailable')
+        await shell.openExternal(query.url, { activate: true })
+        if (!current()) throw Error('OAuth authorization is unavailable')
+      },
       oauthCredentials: (origin, providerId, isCurrent) => {
         const catalog = credentialCatalog
         if (!catalog || userRaycastCatalog !== catalog || quitting || trustedRaycastDenyEffectsProofEnabled || !isCurrent()) throw Error('OAuth credentials are unavailable')
