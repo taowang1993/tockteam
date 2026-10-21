@@ -164,7 +164,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "5c44ffa14fa581aec95df015cf06e99940125489874fabac55f0878da22d8655",
+      "sha256": "3b6d8d7195bf90dc7838bb7495df882f1d4d1d68bb8421abb20f03928f2ac6c9",
       "bytes": 23445
     },
     {
@@ -2800,6 +2800,10 @@
       "path": "tests/user-raycast-oauth-host.test.ts",
       "bytes": 5197,
       "sha256": "26464f065e1617d33839e865e867ff7ed8e1849d05c32db4f0de1a22383b9ba4"
+    },
+    {
+      "path": "tests/user-raycast-command-owner-fixture-cleanup.test.ts",
+      "sha256": "47889b76a0beb5600c7d72a3bc4ab18f0403e41f484d46eaaf3ea407b165b0f3"
     }
   ],
   "verification": {
@@ -11425,6 +11429,34 @@
       "independentMechanicalCheck": true,
       "installed": false,
       "fullAcceptance": false
+    },
+    "currentCommandOwnerSetupCleanup": {
+      "sourceCommit": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "report": ".beads/reports/2026-10-21-tocktutor-main-oauth-boundary-review.json",
+      "reportSha256": "a265c838f832a5ef9d3f463f4fd5ac2a67a41844ba296d0d2f4e90fea10984b7",
+      "fixture": {
+        "path": "tests/fixtures/user-raycast-command-owner.ts",
+        "sha256": "3b6d8d7195bf90dc7838bb7495df882f1d4d1d68bb8421abb20f03928f2ac6c9"
+      },
+      "regression": {
+        "path": "tests/user-raycast-command-owner-fixture-cleanup.test.ts",
+        "sha256": "47889b76a0beb5600c7d72a3bc4ab18f0403e41f484d46eaaf3ea407b165b0f3"
+      },
+      "redExit": 1,
+      "greenExit": 0,
+      "finalFocusedTests": 32,
+      "rootNoEmitExit": 0,
+      "qualification": "Test-only resource cleanup. Actual early/later nested Node tests run; old full runtime teardown preserved. No production/native/installed/real-account claim.",
+      "isolationCorrectionCommit": "1730b1dbf107af3ebbe29a363e2d93297ba9efcd",
+      "finalVerification": {
+        "path": ".beads/reports/2026-10-21-tocktutor-main-oauth-current-checks.json",
+        "sha256": "826e7300cc00c0495bc8d87bc6f9ed7bf7812a791673d2f45d21f2d054f9315b"
+      },
+      "tempConventions": [
+        "TMPDIR",
+        "TEMP",
+        "TMP"
+      ]
     }
   },
   "requirements": [

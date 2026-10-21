@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "1730b1dbf107af3ebbe29a363e2d93297ba9efcd",
+  "sourceCommit": "a7906f7592b2e057989941c74caa4f45702033b7",
+  "relatedPeerSourceCommit": "8c31837812019c487ed03299edd36cc46c752f76",
+  "scope": "Independent shared Main OAuth boundary review and complete newly relevant supporting source/test reading. Unrelated native SVG/menu source remains peer-owned and excluded.",
+  "files": [
+    {
+      "path": "src/main.ts",
+      "purpose": "Shared Desktop Main startup and authority boundary",
+      "sha256": "c0b2d6366d620649052eaa377ca95844ff1047a3ad57f7a11699dc93163881a7",
+      "lineCount": 5248,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          5248
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Composite prior full-file reading plus exact unchanged-byte inheritance and full new diff/context reading; unchanged lines were not reread.",
+      "compositeEvidence": {
+        "path": "src/main.ts",
+        "priorSourceSha256": "e9299d5d31ff7886c3ae7630687c1ea1f3fa595c954bff3d4b708b3556a8a291",
+        "priorSourceCommit": "8c318378^",
+        "priorFullReading": {
+          "report": ".beads/reports/2026-10-20-tocktutor-parent-desktop-review.json",
+          "reportSha256": "58d7144d3a6500c3e5781d6f0ce21a5dec53ad2598ea50612e992e1909f2b2a6",
+          "originalRanges": [
+            [
+              1,
+              5225
+            ]
+          ],
+          "completeAttestation": null
+        },
+        "currentSha256": "c0b2d6366d620649052eaa377ca95844ff1047a3ad57f7a11699dc93163881a7",
+        "lineCount": 5248,
+        "independentlyReadNewRanges": [
+          [
+            30,
+            33
+          ],
+          [
+            639,
+            639
+          ],
+          [
+            2674,
+            2682
+          ],
+          [
+            2685,
+            2694
+          ]
+        ],
+        "inheritedUnchangedRanges": [
+          [
+            1,
+            29
+          ],
+          [
+            34,
+            638
+          ],
+          [
+            640,
+            2673
+          ],
+          [
+            2683,
+            2684
+          ],
+          [
+            2695,
+            5248
+          ]
+        ],
+        "independentlyReadSurroundingRanges": [
+          [
+            612,
+            657
+          ],
+          [
+            2618,
+            2740
+          ]
+        ],
+        "compositeLineCoverage": 5248
+      }
+    },
+    {
+      "path": ".agents/references/tocklauncher.md",
+      "purpose": "Shared launcher integration documentation",
+      "sha256": "78afeb6486b7d1d052e2cf22c8015b67ba707cb56113d9e7081d317e2fdbed64",
+      "lineCount": 548,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          548
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Composite prior full-file reading plus exact unchanged-byte inheritance and full new diff/context reading; unchanged lines were not reread.",
+      "compositeEvidence": {
+        "path": ".agents/references/tocklauncher.md",
+        "priorSourceSha256": "4c9b2cfd361f6a190fdf341d58fb5c6a9480655b7a95904c3c310092396d83ae",
+        "priorSourceCommit": "8c318378^",
+        "priorFullReading": {
+          "report": ".beads/reports/2026-10-20-tocktutor-related-documentation-review.json",
+          "reportSha256": "abe581f5276d40a2b6a65bc6c8dc901eb5d84c07c68937885d8b168eea39aadd",
+          "originalRanges": [
+            [
+              1,
+              544
+            ]
+          ],
+          "completeAttestation": null
+        },
+        "currentSha256": "78afeb6486b7d1d052e2cf22c8015b67ba707cb56113d9e7081d317e2fdbed64",
+        "lineCount": 548,
+        "independentlyReadNewRanges": [
+          [
+            367,
+            370
+          ]
+        ],
+        "inheritedUnchangedRanges": [
+          [
+            1,
+            366
+          ],
+          [
+            371,
+            548
+          ]
+        ],
+        "independentlyReadSurroundingRanges": [
+          [
+            360,
+            375
+          ]
+        ],
+        "compositeLineCoverage": 548
+      }
+    },
+    {
+      "path": "src/user-raycast-oauth-host.ts",
+      "purpose": "Bounded Main-owned public OAuth startup configuration parser; pure initialization and fail-closed registry",
+      "sha256": "18dd2e08619c2b28b773f948d73f7dd485452a6136b90b795384a5855ab6878d",
+      "lineCount": 37,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "tests/user-raycast-oauth-host.test.ts",
+      "purpose": "Full startup registry boundary cases",
+      "sha256": "26464f065e1617d33839e865e867ff7ed8e1849d05c32db4f0de1a22383b9ba4",
+      "lineCount": 106,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "tests/user-raycast-oauth-host-main.test.ts",
+      "purpose": "Main wiring/authority/environment contract regressions",
+      "sha256": "5c371cfa1feae08002de5aae73f7e2ecc9044260418a70f0ac09bfa881312605",
+      "lineCount": 103,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "src/user-raycast-oauth.ts",
+      "purpose": "Provider registry, exact URL validation and permission context boundary",
+      "sha256": "e7b0cc727a2269cbe7d774f4fa075554831575adddf030faefeef26d322080b7",
+      "lineCount": 203,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          203
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "src/user-raycast-oauth-credentials.ts",
+      "purpose": "Provider/session-bound authorization-code listener lifecycle",
+      "sha256": "16aa6b4d00d88ae9f2bba27c8320f699a74d97c7ff2034fb61c16d0f4054c9fd",
+      "lineCount": 128,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          128
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "src/user-raycast-oauth-credential-contract.ts",
+      "purpose": "Strict PKCE registration and token identity contract",
+      "sha256": "7dc754c78f47b9a703516441b25c5bc12f11d4ba501741d5ce45f183f68582dd",
+      "lineCount": 70,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "tests/fixtures/user-raycast-command-owner.ts",
+      "purpose": "Public command owner fixture, full setup and child/group teardown",
+      "sha256": "3b6d8d7195bf90dc7838bb7495df882f1d4d1d68bb8421abb20f03928f2ac6c9",
+      "lineCount": 159,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          159
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": [
+        "TST-OWNER-01"
+      ]
+    },
+    {
+      "path": "src/trusted-raycast-artifact-admission.ts",
+      "purpose": "Pinned artifact identity used by public command fixture",
+      "sha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+      "lineCount": 126,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "src/user-raycast-owned-directory.ts",
+      "purpose": "Identity-bound private directory removal used by fixture",
+      "sha256": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+      "lineCount": 43,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "src/user-raycast-oauth-tokens.ts",
+      "purpose": "Token identity validation and encrypted custodian contract",
+      "sha256": "12b4da84cdf1e7d7ebd7fc00b2c214bd349632e95c36279017ed3fa5e7bad943",
+      "lineCount": 55,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "tests/user-raycast-oauth-registration-runtime.test.ts",
+      "purpose": "Public Main-style registration, presentation, child environment and cancellation tests",
+      "sha256": "196b5135bf3c10c1b9f7964fdf8519afd431fa0d80d35c0ce865cf221bd2e71d",
+      "lineCount": 209,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          209
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": []
+    },
+    {
+      "path": "tests/user-raycast-command-owner-fixture-cleanup.test.ts",
+      "purpose": "Actual nested Node runner regression for early and late setup cleanup",
+      "sha256": "47889b76a0beb5600c7d72a3bc4ab18f0403e41f484d46eaaf3ea407b165b0f3",
+      "lineCount": 59,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "1730b1dbf107af3ebbe29a363e2d93297ba9efcd",
+      "readingMethod": "Complete file reading; fixture current coverage includes the reviewed five-line fallback change.",
+      "findingIds": [],
+      "reviewNotes": "Independent review correction sets TMPDIR, TEMP and TMP to one private root; both actual child cases rerun. No Windows execution claim."
+    }
+  ],
+  "findings": [
+    {
+      "id": "TST-OWNER-01",
+      "severity": "P3",
+      "title": "Command-owner fixture setup failures leaked private roots",
+      "impact": "Invalid fixture assets or a throwing OAuth configuration callback rejected before runtime teardown registration, leaving private temporary directories. This affects test resource hygiene; no production behavior defect was confirmed.",
+      "path": "tests/fixtures/user-raycast-command-owner.ts",
+      "affectedPaths": [
+        "tests/fixtures/user-raycast-command-owner.ts",
+        "tests/user-raycast-command-owner-fixture-cleanup.test.ts"
+      ],
+      "fixStatus": "fixed",
+      "status": "fixed",
+      "fixCommit": "a7906f7592b2e057989941c74caa4f45702033b7",
+      "verificationStatus": "Actual early/later nested node:test failures reproduced before fix and pass after fix; final32/32 focused regressions and root noEmit pass.",
+      "fix": "Register a root-only fallback immediately; retire it only after the existing runtime/child/process-group hook is registered. Existing full runtime teardown body remains unchanged.",
+      "verificationReports": [
+        {
+          "path": ".beads/reports/2026-10-21-tocktutor-owner-cleanup-red-probe.json",
+          "sha256": "4b4907bada355ed1040f1fd9ed8ceba48cc6b207f530d6ecc8ddfbc8249483a3"
+        },
+        {
+          "path": ".beads/reports/2026-10-21-tocktutor-owner-cleanup-red-regression.json",
+          "sha256": "f410a0e3668468160f6750ae305862a88e5dc713085767ef71ec7a1751eb1db9"
+        },
+        {
+          "path": ".beads/reports/2026-10-21-tocktutor-owner-cleanup-green-regression.json",
+          "sha256": "2ae9b04071a184bf36c65d02594b71dca514e6a90d7f728ab954227360f7b24f"
+        },
+        {
+          "path": ".beads/reports/2026-10-21-tocktutor-main-oauth-final-checks.json",
+          "sha256": "246ad4e5a0ddbc735e299ed44ff282a6692989cfe6b0feaf9d18ee21bb6ce49a"
+        },
+        {
+          "path": ".beads/reports/2026-10-21-tocktutor-main-oauth-current-checks.json",
+          "sha256": "826e7300cc00c0495bc8d87bc6f9ed7bf7812a791673d2f45d21f2d054f9315b"
+        }
+      ]
+    }
+  ],
+  "confirmedFindings": 1,
+  "confirmedProductFindings": 0,
+  "observations": [
+    "Missing, malformed, oversized, duplicate or invalid configuration disables the public registration set without throwing Desktop startup.",
+    "Main owns the configuration and only exposes matching public registrations. Exact endpoint/client/callback/S256 and current catalog/session/presenter ownership checks remain in place before and after opening.",
+    "A valid fake public Host configuration sentinel was deliberately present during final runtime tests; child assertions verify the Host configuration is absent. No real provider was opened.",
+    "Independent owner review accepted fallback handoff and required TEMP/TMP isolation for the nested runner. The one-line test-only guard is saved in1730b1db."
+  ],
+  "verification": [
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-owner-cleanup-red-probe.json",
+      "sha256": "4b4907bada355ed1040f1fd9ed8ceba48cc6b207f530d6ecc8ddfbc8249483a3",
+      "jobs": [
+        {
+          "name": "Original Fixture Early-Setup Failure Probe",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "/tmp/tocktutor-owner-cleanup-probe-20261021.mjs",
+            "/tmp/tocktutor-owner-cleanup-original-20261021.json"
+          ],
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "rootPidAndGroup": 6811,
+          "observedCount": 3,
+          "fullTreeStopped": true
+        }
+      ],
+      "qualification": "Raw result retained; original probe wrapper0 contains an independently failing inner cleanup assertion."
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-owner-cleanup-red-runner-attempt.json",
+      "sha256": "c17edc7cb644db17f955e15158506d92116d695efe25f25c4db7343281153851",
+      "jobs": [
+        {
+          "name": "Fixture Setup Cleanup Regression RED",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/user-raycast-command-owner-fixture-cleanup.test.ts"
+          ],
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "rootPidAndGroup": 6962,
+          "observedCount": 1,
+          "fullTreeStopped": true
+        }
+      ],
+      "qualification": "Setup-only false pass: inherited NODE_TEST_CONTEXT prevented execution of the inner suite; corrected regression explicitly clears it and asserts both inner names. No behavioral RED/GREEN credit."
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-owner-cleanup-red-regression.json",
+      "sha256": "f410a0e3668468160f6750ae305862a88e5dc713085767ef71ec7a1751eb1db9",
+      "jobs": [
+        {
+          "name": "Fixture Setup Cleanup Regression RED",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/user-raycast-command-owner-fixture-cleanup.test.ts"
+          ],
+          "exit": {
+            "code": 1,
+            "signal": null
+          },
+          "rootPidAndGroup": 7080,
+          "observedCount": 4,
+          "fullTreeStopped": true
+        }
+      ],
+      "qualification": "Raw result retained; original probe wrapper0 contains an independently failing inner cleanup assertion."
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-owner-cleanup-green-regression.json",
+      "sha256": "2ae9b04071a184bf36c65d02594b71dca514e6a90d7f728ab954227360f7b24f",
+      "jobs": [
+        {
+          "name": "Fixture Setup Cleanup Regression GREEN",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/user-raycast-command-owner-fixture-cleanup.test.ts"
+          ],
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "rootPidAndGroup": 7180,
+          "observedCount": 4,
+          "fullTreeStopped": true
+        }
+      ],
+      "qualification": "Raw result retained; original probe wrapper0 contains an independently failing inner cleanup assertion."
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-main-oauth-type-attempt.json",
+      "sha256": "a458f467bf49f3d49074d584d646ee9bf89691286b49e0d90d8c024c5ebfa847",
+      "jobs": [
+        {
+          "name": "Main OAuth and Fixture Lifecycle Regressions",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/user-raycast-oauth-host.test.ts",
+            "tests/user-raycast-oauth-host-main.test.ts",
+            "tests/user-raycast-oauth-registration-runtime.test.ts",
+            "tests/user-raycast-command-owner-fixture-cleanup.test.ts"
+          ],
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "rootPidAndGroup": 7287,
+          "observedCount": 25,
+          "fullTreeStopped": true
+        },
+        {
+          "name": "Root Type Check After Fixture Correction",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.json",
+            "--noEmit"
+          ],
+          "exit": {
+            "code": 2,
+            "signal": null
+          },
+          "rootPidAndGroup": 7405,
+          "observedCount": 1,
+          "fullTreeStopped": true
+        }
+      ],
+      "qualification": "The32 tests passed, but an unnecessary ts-expect-error failed types. Corrected final32 tests and noEmit rerun both pass. Setup-only correction."
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-main-oauth-final-checks.json",
+      "sha256": "246ad4e5a0ddbc735e299ed44ff282a6692989cfe6b0feaf9d18ee21bb6ce49a",
+      "jobs": [
+        {
+          "name": "Main OAuth and Fixture Lifecycle Regressions",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/user-raycast-oauth-host.test.ts",
+            "tests/user-raycast-oauth-host-main.test.ts",
+            "tests/user-raycast-oauth-registration-runtime.test.ts",
+            "tests/user-raycast-command-owner-fixture-cleanup.test.ts"
+          ],
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "rootPidAndGroup": 7536,
+          "observedCount": 24,
+          "fullTreeStopped": true
+        },
+        {
+          "name": "Root Type Check After Fixture Correction",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.json",
+            "--noEmit"
+          ],
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "rootPidAndGroup": 7746,
+          "observedCount": 1,
+          "fullTreeStopped": true
+        }
+      ],
+      "qualification": "Raw result retained; original probe wrapper0 contains an independently failing inner cleanup assertion."
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-main-oauth-current-checks.json",
+      "sha256": "826e7300cc00c0495bc8d87bc6f9ed7bf7812a791673d2f45d21f2d054f9315b",
+      "jobs": [
+        {
+          "name": "Main OAuth and Fixture Lifecycle Regressions",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/user-raycast-oauth-host.test.ts",
+            "tests/user-raycast-oauth-host-main.test.ts",
+            "tests/user-raycast-oauth-registration-runtime.test.ts",
+            "tests/user-raycast-command-owner-fixture-cleanup.test.ts"
+          ],
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "rootPidAndGroup": 8364,
+          "observedCount": 26,
+          "fullTreeStopped": true
+        },
+        {
+          "name": "Root Type Check After Fixture Correction",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.json",
+            "--noEmit"
+          ],
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "rootPidAndGroup": 8482,
+          "observedCount": 1,
+          "fullTreeStopped": true
+        }
+      ],
+      "qualification": "Final current source: all three temp conventions isolated;32/32 focused tests and root noEmit pass on macOS. No Windows execution claim."
+    }
+  ],
+  "originalProbe": {
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--test",
+      "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-owner-cleanup.noindex-Q3Iqkn/setup-failure.test.mjs"
+    ],
+    "fixtureSha256": "5c44ffa14fa581aec95df015cf06e99940125489874fabac55f0878da22d8655",
+    "exitCode": 1,
+    "signal": null,
+    "error": null,
+    "stdout": "✔ early fixture setup rejection remains observable (4.114333ms)\nℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-owner-cleanup.noindex-Q3Iqkn/tmp/tockteam-command-owner-7ugx7J dev=16777234 ino=481743925\n✖ /private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-owner-cleanup.noindex-Q3Iqkn/setup-failure.test.mjs (0.450917ms)\nℹ tests 2\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 227.602\n\n✖ failing tests:\n\ntest at ../../../../private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-owner-cleanup.noindex-Q3Iqkn/setup-failure.test.mjs:9:1\n✖ /private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-owner-cleanup.noindex-Q3Iqkn/setup-failure.test.mjs (0.450917ms)\n  AssertionError [ERR_ASSERTION]: Setup rejection must retire the private fixture root\n  + actual - expected\n  \n  + [\n  +   'tockteam-command-owner-7ugx7J'\n  + ]\n  - []\n  \n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-owner-cleanup.noindex-Q3Iqkn/setup-failure.test.mjs:9:18)\n      at TestHook.runInAsyncScope (node:async_hooks:227:14)\n      at TestHook.run (node:internal/test_runner/test:1397:25)\n      at TestHook.run (node:internal/test_runner/test:1741:18)\n      at TestHook.run (node:internal/util:581:20)\n      at Test.runHook (node:internal/test_runner/test:1284:20)\n      at after (node:internal/test_runner/test:1337:20)\n      at Test.run (node:internal/test_runner/test:1423:13) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ 'tockteam-command-owner-7ugx7J' ],\n    expected: [],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n",
+    "stderr": "",
+    "leftoverCount": 1,
+    "privateRootRemoved": true
+  },
+  "limitations": [
+    "Static source and controlled public-API fixture verification only. No native module/app/browser load, real account, Keychain or installed behavior acceptance.",
+    "Manager environment construction was inspected only at the relevant allowlist boundary; no complete Manager reading credit is granted.",
+    "Main and reference document reuse exact prior full reading plus independently read new lines/context; this does not claim a second full reread.",
+    "Required guarded extended-display Desktop/native/installed verification and human visual acceptance remain unfinished."
+  ],
+  "isolationCorrectionCommit": "1730b1dbf107af3ebbe29a363e2d93297ba9efcd"
+}

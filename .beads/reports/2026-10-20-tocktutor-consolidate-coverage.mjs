@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { verifyTockTutorBuildManifest } from '../../scripts/tocktutor-build-manifest.mjs'
 
@@ -42,6 +42,7 @@ const reports = [
   'provider-boundary-tests-review', 'discovery-file-search-source-review',
   'shared-provider-source-review',
   'terminal-workflow-source-review', 'content-alignment-review',
+  '.beads/reports/2026-10-21-tocktutor-main-oauth-boundary-review.json',
 ]
 const accepted = []
 const staleAttestations = []
@@ -54,7 +55,7 @@ for (const entry of files.values()) {
 }
 const findings = new Map((ledger.findings ?? []).map(finding => [finding.id, finding]))
 for (const suffix of reports) {
-  const path = `.beads/reports/2026-10-20-tocktutor-${suffix}.json`
+  const path = suffix.startsWith('.beads/') ? suffix : `.beads/reports/2026-10-20-tocktutor-${suffix}.json`
   if (!existsSync(path)) continue
   const report = JSON.parse(readFileSync(path, 'utf8'))
   let fullFiles = 0
@@ -243,7 +244,8 @@ for (const output of buildReport.reproducible.files) {
 }
 const rootBuildPath = '.beads/reports/2026-10-20-tocktutor-final-root-build.json'
 const rootPackPath = '.beads/reports/2026-10-20-tocktutor-final-desktop-pack.json'
-if (existsSync(rootBuildPath) && existsSync(rootPackPath)) {
+const currentRootPath = '.beads/reports/2026-10-21-tocktutor-current-root-reproducibility.json'
+if (!existsSync(currentRootPath) && existsSync(rootBuildPath) && existsSync(rootPackPath)) {
   const built = JSON.parse(readFileSync(rootBuildPath, 'utf8'))
   const packed = JSON.parse(readFileSync(rootPackPath, 'utf8'))
   assert.equal(built.exit.code, 0)
@@ -263,7 +265,27 @@ if (existsSync(rootBuildPath) && existsSync(rootPackPath)) {
   declaration.reviewNotes = 'Root declaration traced to reviewed source/generator and byte-identical across the explicit root build and required packaging lifecycle rebuild. Native/app acceptance remains separate.'
   ledger.generatedProvenance.find(entry => entry.path === declaration.path).verifiedBuild = declaration.generatedVerification
 }
-const rootProvenancePath = '.beads/reports/2026-10-20-tocktutor-root-output-provenance.json'
+const historicalRootProvenancePath = '.beads/reports/2026-10-20-tocktutor-root-output-provenance.json'
+if (existsSync(currentRootPath)) {
+  const built = JSON.parse(readFileSync(currentRootPath, 'utf8'))
+  assert.equal(built.reproducible.byteIdentical, true)
+  assert.equal(built.reproducible.modesIdentical, true)
+  assert.equal(built.reproducible.exactFileSet, true)
+  assert.equal(built.outputs.length, 206)
+  for (const proof of built.pairedProofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
+  for (const output of built.outputs) {
+    assert.equal(hash(readFileSync(output.path)), output.sha256, `Current root reproduction drift: ${output.path}`)
+    assert.equal(statSync(output.path).mode, output.mode)
+  }
+  const declaration = files.get('host.d.ts')
+  const output = built.outputs.find(output => output.path === declaration.path)
+  declaration.status = 'generated-reproduced-at-checkpoint'
+  declaration.generatedVerification = { status: declaration.status, report: currentRootPath, reportSha256: hash(readFileSync(currentRootPath)), sha256: output.sha256, rootOutputCount: 206, noImplementationReadingCredit: true }
+  declaration.reviewNotes = 'Exact bytes and modes reproduced by two current root builds; test-only cleanup/isolation changes are separately pinned. No app/native acceptance.'
+  ledger.generatedProvenance.find(entry => entry.path === declaration.path).verifiedBuild = declaration.generatedVerification
+  ledger.historicalRootDistributionProvenance = { report: historicalRootProvenancePath, sha256: hash(readFileSync(historicalRootProvenancePath)), proofs: [rootBuildPath, rootPackPath].map(path => ({ path, sha256: hash(readFileSync(path)) })), disposition: 'Archived prior source/output checkpoint; no current output equality or current package acceptance claim.' }
+}
+const rootProvenancePath = existsSync(currentRootPath) ? '.beads/reports/2026-10-21-tocktutor-current-root-output-provenance.json' : historicalRootProvenancePath
 if (existsSync(rootProvenancePath)) {
   const report = JSON.parse(readFileSync(rootProvenancePath, 'utf8'))
   for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
@@ -281,6 +303,8 @@ ledger.finalVerification = {
   unresolvedGates: ['Guarded extended-display Electron/Desktop behavior and screenshots', 'Installed/packaged application smoke under approved display isolation', 'Actual credential IPC and native picker/pop-out/print/export/microphone flows', 'Human visual acceptance'],
   permissionPending: { finding: 'DOC-01', path: 'AGENTS.md', applied: false },
 }
+ledger.finalVerification.currentSourceContinuation = ['main-oauth-current-checks', 'current-root-second-build', 'current-root-reproducibility', 'current-root-output-provenance'].map(name => `.beads/reports/2026-10-21-tocktutor-${name}.json`).filter(existsSync).map(path => ({ path, sha256: hash(readFileSync(path)) }))
+ledger.finalVerification.historicalGateQualification = 'October20 gates stay pinned to their recorded inputs. October21 focused checks/types and root reproduction cover the shared Main change and test-only fixture corrections; previous packaged/native acceptance is not promoted.'
 const supersededPath = '.beads/reports/2026-10-20-tocktutor-superseded-attempt-evidence.json'
 if (existsSync(supersededPath)) {
   const report = JSON.parse(readFileSync(supersededPath, 'utf8'))

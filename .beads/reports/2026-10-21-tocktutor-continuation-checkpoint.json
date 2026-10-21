@@ -1,0 +1,63 @@
+{
+  "reviewer": "/root",
+  "at": "2026-10-21T01:12:31.467Z",
+  "sourceRevision": "1730b1dbf107af3ebbe29a363e2d93297ba9efcd",
+  "scope": {
+    "fullyReadFiles": 1170,
+    "fullyReadLines": 285319,
+    "unreadOrPartialFirstParty": 0,
+    "confirmedFindings": 28,
+    "fixedFindings": 27
+  },
+  "proofs": [
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-main-oauth-boundary-review.json",
+      "sha256": "a265c838f832a5ef9d3f463f4fd5ac2a67a41844ba296d0d2f4e90fea10984b7"
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-main-oauth-current-checks.json",
+      "sha256": "826e7300cc00c0495bc8d87bc6f9ed7bf7812a791673d2f45d21f2d054f9315b"
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-current-root-reproducibility.json",
+      "sha256": "aa91eac6353eb8f9604748ebfcd1ce6609417a8a1cda1bddbf40cddd847c10d3"
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-current-root-output-provenance.json",
+      "sha256": "d9f7c0fef7348bfd74bbb6a0ae69fa624194d7e0cfc5c04cac82a35948606906"
+    }
+  ],
+  "compatibilityLedger": {
+    "path": ".beads/reports/2026-10-17-raycast-compatibility-ledger.json",
+    "pinsBefore": 691,
+    "pinsAfter": 692,
+    "old690OtherPinsUnchanged": true,
+    "requirementsUnchanged": 37,
+    "preexistingVerificationHistoryUnchanged": true,
+    "goalFlagsRemainFalse": true
+  },
+  "guardedDisplay": {
+    "toolNamesDiscovered": [],
+    "enabledToolMetadataInspected": 257,
+    "rule": ".pi/rules/web.md:306",
+    "missingCapability": "extended_display launch/stop with owned CDP on a non-main display",
+    "appBrowserOrNativeLoadPerformed": false
+  },
+  "documentation": {
+    "finding": "DOC-01",
+    "path": "AGENTS.md",
+    "unchanged": true,
+    "patch": ".beads/reports/2026-10-20-tocktutor-agents-runtime-pin.patch",
+    "patchSha256": "c08153e788278f429621d09a00b0290972e486d2a72400f936674b095c73e865",
+    "applyCheckExit": 0,
+    "explicitPermissionPending": true
+  },
+  "remaining": [
+    "Guarded Desktop/native/installed verification and canonical screenshots",
+    "Actual credential IPC/native picker/pop-out/print/export/microphone flows",
+    "Human visual acceptance",
+    "Explicit permission for DOC-01 AGENTS.md correction"
+  ],
+  "overallStatus": "incomplete; no completion claim",
+  "pushPerformed": false
+}
