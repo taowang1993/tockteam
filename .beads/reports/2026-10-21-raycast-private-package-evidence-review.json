@@ -1,0 +1,51 @@
+{
+  "receipt": "raycast-private-package-evidence-review-20261021-c",
+  "scope": "Independent read-only validation of private-package failure report, proof JSON, and compatibility-ledger diff. No product, runtime, CLI, package, helper, or process-probe execution.",
+  "report": {
+    "jsonPath": ".beads/reports/2026-10-21-raycast-private-package-failure.json",
+    "jsonSha256": "e3726e2315202b2172c962fa64e17a7ef0e4b6f4c1eb4b69ba8f5ffb5566da1e",
+    "markdownPath": ".beads/reports/2026-10-21-raycast-private-package-failure.md",
+    "markdownSha256": "88443a8d890db2ad7d5ed14f20bee7b075d82a0fe6a435ab987fc776cb4a04f3",
+    "embeddedArtifacts": 19,
+    "embeddedArtifactIntegrityFailures": 0,
+    "externalArchives": [
+      {"name":"app-builder-lib@26.15.3","bytes":1310397,"sha256":"6dac5ca3c9b5d4437889fd70575254e7bee6ad13b91c89a7f7874e9ccdd08308","sha512PinMatches":true,"embedded":false},
+      {"name":"pnpm@11.21.0","bytes":8799855,"sha256":"87237d37eadb79dc626a0576eb3a52d23d70422c323ae5e00fc05c91f4323780","sha512PinMatches":true,"embedded":false}
+    ],
+    "selectedSourceEntries": 5,
+    "selectedSourceHashAndByteChecksPassed": 5,
+    "sourceEvidenceReceiptMatches": true,
+    "scopeChecks": {
+      "acceptedPackageFalse": true,
+      "staticAuditorExecutedFalse": true,
+      "dependencyLifecycleDisablementEstablishedFalse": true,
+      "exactDependencyMutationAttributionEstablishedFalse": true,
+      "fullRootTestsFalse": true,
+      "fullAcceptanceFalse": true,
+      "fullGoalFalse": true,
+      "reportExplicitlyQualifiesMutationAsUntraced": true,
+      "reportCorrectlyNotesPriorModulesYamlWasJSONParsed": true,
+      "reportDoesNotClaimUniversalAbsenceOfDependencyScriptExecution": true
+    }
+  },
+  "ledger": {
+    "path": ".beads/reports/2026-10-17-raycast-compatibility-ledger.json",
+    "sourcePins": 692,
+    "requirements": 37,
+    "verificationEntriesAfterAppend": 206,
+    "privateAttemptPreviousOutputPinsMatched": 206,
+    "outputSplit": {"distFiles":205,"additionalGeneratedOutput":"host.d.ts"},
+    "proofShaMatchesLedger": true,
+    "normalizedDiffEqualsOriginal": true,
+    "onlyChanges": [
+      {"kind":"fixture byte-count update","path":"tests/fixtures/user-raycast-command-owner.ts","from":23445,"to":23701},
+      {"kind":"verification entry append","key":"privateMacPackageAttempt"}
+    ]
+  },
+  "findings": [],
+  "notes": [
+    "The two public archives and five selected source entries match their recorded sizes and digests; archive SHA-512 values match the recorded pins.",
+    "The report keeps source-proven pnpm auto-install capability separate from the untraced cause of the observed dependency mutation.",
+    "The report marks package acceptance, static auditing, lifecycle-disablement proof, and full-goal completion as false; no contrary claim was found."
+  ]
+}

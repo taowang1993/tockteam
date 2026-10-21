@@ -165,7 +165,7 @@
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
       "sha256": "3b6d8d7195bf90dc7838bb7495df882f1d4d1d68bb8421abb20f03928f2ac6c9",
-      "bytes": 23445
+      "bytes": 23701
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -11457,6 +11457,33 @@
         "TEMP",
         "TMP"
       ]
+    },
+    "privateMacPackageAttempt": {
+      "sourceCheckpoint": "cdb7bdc6541543696864f0eb56e5b12ef32024f2",
+      "issue": "tockteam-qwzg.7.8",
+      "report": ".beads/reports/2026-10-21-raycast-private-package-failure.md",
+      "proof": ".beads/reports/2026-10-21-raycast-private-package-failure.json",
+      "proofSha256": "e3726e2315202b2172c962fa64e17a7ef0e4b6f4c1eb4b69ba8f5ffb5566da1e",
+      "status": "Failed; dependency repair approval pending",
+      "sourcePinsMatched": 692,
+      "sourceInputCount": 2434,
+      "previousOutputPinsMatched": 206,
+      "originalCompleteDistAndStageUnchanged": true,
+      "stagedNodeUnchanged": true,
+      "acceptedPackage": false,
+      "staticAuditorExecuted": false,
+      "ownedProcessTreeStopped": true,
+      "dependencyLifecycleDisablementEstablished": false,
+      "dependencyMutationAttribution": "Source-proven possible auto-install path; observed mutation attribution remains untraced",
+      "confirmedVerificationControlFindings": 1,
+      "confirmedProductFindings": 0,
+      "installed": false,
+      "fullAcceptance": false,
+      "independentEvidenceReview": {
+        "proof": ".beads/reports/2026-10-21-raycast-private-package-evidence-review.json",
+        "sha256": "5c87fc9c804ac705e16d7ba211143120c73aba6c10946a78e9f23a0e4e839cff",
+        "confirmedFindings": 0
+      }
     }
   },
   "requirements": [
