@@ -144,6 +144,7 @@ const smokeOverrideKeys = Object.freeze([
   'NODE_PATH',
 ])
 const disposableEnvironmentKeys = Object.freeze(['HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME', 'XDG_DATA_HOME', 'XDG_DATA_DIRS', 'XDG_STATE_HOME', 'TMPDIR', 'TEMP', 'TMP', 'PATH'])
+const pnpmLookupEnvironmentKeys = Object.freeze(['pnpm_config_verify_deps_before_run', 'PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN'])
 
 export function trustedPathEntries({
   platform = process.platform,
@@ -203,6 +204,9 @@ export function smokeEnvironment(overrides = {}, disposableRoot = undefined, tem
   const environment = { ...process.env, ...overrides }
   for (const key of smokeOverrideKeys) delete environment[key]
   delete environment.ELECTRON_RUN_AS_NODE
+  // pnpm exec is used for package-manager discovery. A temporary profile must
+  // never turn that lookup into an implicit install of the source checkout.
+  for (const key of pnpmLookupEnvironmentKeys) environment[key] = 'false'
   environment.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY = '1'
   if (process.env.CI) delete environment.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY
   else environment.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY = '1'
@@ -214,11 +218,12 @@ export function smokeEnvironment(overrides = {}, disposableRoot = undefined, tem
 }
 
 export async function withSmokeEnvironment(operation, disposableRoot = undefined) {
-  const keys = disposableRoot === undefined ? smokeOverrideKeys : [...smokeOverrideKeys, ...disposableEnvironmentKeys]
+  const keys = [...smokeOverrideKeys, ...pnpmLookupEnvironmentKeys, ...(disposableRoot === undefined ? [] : disposableEnvironmentKeys)]
   const previous = new Map(keys.map(key => [key, process.env[key]]))
   const bounded = disposableRoot === undefined ? undefined : smokeEnvironment({}, disposableRoot)
   if (disposableRoot !== undefined) await prepareSmokeEnvironmentRoots(disposableRoot)
   for (const key of smokeOverrideKeys) delete process.env[key]
+  for (const key of pnpmLookupEnvironmentKeys) process.env[key] = 'false'
   if (bounded !== undefined) {
     for (const key of disposableEnvironmentKeys) {
       const value = bounded[key]
