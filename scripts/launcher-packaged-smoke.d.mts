@@ -77,7 +77,7 @@ export function inspectExtraResources(asarPath: string): Promise<Readonly<{
   }>
 }>>
 
-export function inspectPackage(outputDir: string, target: unknown, options?: Readonly<{ executable?: string }>): Promise<unknown>
+export function inspectPackage(outputDir: string, target: unknown, options?: Readonly<{ executable?: string; staticOnly?: boolean }>): Promise<unknown>
 
 export function preparePackagedArtifact(options?: unknown): Promise<unknown>
 

@@ -853,14 +853,19 @@ async function assertArchiveInventory(files, asar, asarText, asarPath) {
     } else assert.ok(fileSet.has(expected), `ASAR is missing ${expected}`)
   }
   const launcherAssets = files.filter(file => file.startsWith('dist/launcher-assets/'))
-  const expectedAssets = contract.foundation.launcherAssets.map(asset => asset.path)
+  const ownedAssets = [{ path: 'dist/launcher-assets/tockteam-logo.svg', source: 'assets/tockteam-logo.svg' }]
+  const expectedAssets = [...contract.foundation.launcherAssets.map(asset => asset.path), ...ownedAssets.map(asset => asset.path)]
   assert.equal(launcherAssets.length, expectedAssets.length, 'ASAR launcher asset count drifted')
   assert.deepEqual([...launcherAssets].sort(), [...expectedAssets].sort(), 'ASAR launcher asset inventory drifted')
-  assert.equal(expectedAssets.length, 65, 'launcher asset contract must remain exactly 65 assets')
+  assert.equal(contract.foundation.launcherAssets.length, 65, 'launcher reference asset contract must remain exactly 65 assets')
   assertNoticeRows(asarText)
   for (const asset of contract.foundation.launcherAssets) {
     const content = await readAsarBuffer(asarPath, asar, asset.path)
     assert.equal(sha256(content), asset.sha256, `ASAR launcher asset hash drifted: ${asset.path}`)
+  }
+  for (const asset of ownedAssets) {
+    const content = await readAsarBuffer(asarPath, asar, asset.path)
+    assert.equal(sha256(content), sha256(await readFile(join(root, asset.source))), `ASAR owned launcher asset hash drifted: ${asset.path}`)
   }
   for (const directory of ['trusted-raycast', 'trusted-raycast-kaomoji', 'trusted-raycast-can-i-use']) {
     for (const name of ['artifact.tar', 'build.json', 'child.mjs', 'resolution.mjs']) {
@@ -958,10 +963,14 @@ export async function inspectPackage(outputDir, target, options = {}) {
     assert.match(infoPlist, new RegExp(contract.identity.appId.replaceAll('.', '\\.'), 'u'))
     assert.match(infoPlist, new RegExp(contract.identity.productName.replaceAll(' ', '\\s+'), 'u'))
   }
-  const bundledNode = join(dirname(asarPath), 'node-runtime', process.platform === 'win32' ? 'node.exe' : join('bin', 'node'))
-  const nodeVersion = spawnSync(bundledNode, ['--version'], { encoding: 'utf8' })
-  assert.equal(nodeVersion.status, 0, `bundled Node runtime must execute for ${process.platform}-${process.arch}`)
-  assert.match(nodeVersion.stdout.trim(), /^v(?:2[4-9]|[3-9][0-9])\./u, 'staged Node runtime does not satisfy Node >=24')
+  let node = { executed: false }
+  if (options.staticOnly !== true) {
+    const bundledNode = join(dirname(asarPath), 'node-runtime', process.platform === 'win32' ? 'node.exe' : join('bin', 'node'))
+    const nodeVersion = spawnSync(bundledNode, ['--version'], { encoding: 'utf8' })
+    assert.equal(nodeVersion.status, 0, `bundled Node runtime must execute for ${process.platform}-${process.arch}`)
+    assert.match(nodeVersion.stdout.trim(), /^v(?:2[4-9]|[3-9][0-9])\./u, 'staged Node runtime does not satisfy Node >=24')
+    node = { executed: true, architecture: process.arch, version: nodeVersion.stdout.trim() }
+  }
   return Object.freeze({
     appId: contract.identity.appId,
     appPath: canonicalAsarPath,
@@ -970,7 +979,7 @@ export async function inspectPackage(outputDir, target, options = {}) {
     assetCount: files.filter(file => file.startsWith('dist/launcher-assets/')).length,
     executable,
     electron: { architecture: process.arch, version: electronPackage.version },
-    node: { architecture: process.arch, version: nodeVersion.stdout.trim() },
+    node,
     productName: contract.identity.productName,
     assetsVerified: archiveInventory.assetsVerified,
     noticesVerified: archiveInventory.noticesVerified,
