@@ -11484,6 +11484,25 @@
         "sha256": "5c87fc9c804ac705e16d7ba211143120c73aba6c10946a78e9f23a0e4e839cff",
         "confirmedFindings": 0
       }
+    },
+    "approvedMacDependencyRecovery": {
+      "issue": "tockteam-qwzg.7.8.1",
+      "sourceCheckpoint": "ad153e27992926a9af0f94da24739bc17b387502",
+      "report": ".beads/reports/2026-10-23-raycast-dependency-recovery.md",
+      "proof": ".beads/reports/2026-10-23-raycast-dependency-recovery.json",
+      "proofSha256": "5130ea51ec86a92eb2dfa2cd3d5eeac59403e0066fa0e9e8039d94abdee027e6",
+      "humanRepairApprovalResolved": true,
+      "recoveryPassed": true,
+      "sourcePinsMatched": 692,
+      "selectedInputsUnchanged": 2433,
+      "previousOutputsMatched": 206,
+      "originalDistAndCompleteStageUnchanged": true,
+      "electronEntireTreeMatchesPreLoss": true,
+      "installScriptsDisabled": true,
+      "automaticExecInstallsDisabled": true,
+      "typecheckNoEmit": true,
+      "packageAccepted": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
