@@ -16,7 +16,7 @@ Preserve these boundaries:
 
 | Layer      | Technology                                          |
 | ---------- | --------------------------------------------------- |
-| Runtime    | DSH `0.1.1-rc.2` + Cordis                           |
+| Runtime    | DSH `0.1.2-rc.1` + Cordis                           |
 | Language   | TypeScript NodeNext / ES2024 on Node >=24           |
 | Desktop    | Electron 42 + the DSH Web UI                        |
 | Web        | DSH Web App over HTTP, bound to loopback by default |
