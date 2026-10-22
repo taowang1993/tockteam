@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-qwzg.7.8.2",
+  "baseCommit": "338fa2728af5fb2fc3c16595053dd40b78d557b1",
+  "testChange": "Snapshot caller state after assigning case aliases; restore exactly what the platform actually retained. Mac values remain distinct; no Windows runtime verification claimed.",
+  "source": {
+    "path": "tests/launcher-package-dependencies.test.ts",
+    "bytes": 4539,
+    "sha256": "7629b37d4c1166755d26b8d6d95d00869691961642640301ac6a4532863c7bea"
+  },
+  "runs": [
+    {
+      "label": "guard-final-c",
+      "phase": "guard-final-c",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--test",
+        "--test-name-pattern",
+        "Mac package discovery|packaging restores|package metadata|native product surfaces|package contract|programmatic electron-builder|packaged builder|packaged smoke is actual|packaged dependency|launched smoke environments|packaged smoke creates every disposable",
+        "tests/launcher-package-dependencies.test.ts",
+        "tests/launcher-packaged.test.ts",
+        "tests/launcher-installed.test.ts"
+      ],
+      "startedAt": "2026-10-22T22:11:18.114Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 91429,
+        "processGroup": 91429,
+        "observed": [
+          {
+            "pid": 91429,
+            "ppid": 91427,
+            "pgid": 91429,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "✔ launched smoke environments use disposable user roots and bounded tools (0.752834ms)\n✔ packaged smoke creates every disposable environment root before a launch (3.440542ms)\n✔ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (257.51775ms)\n✔ packaging restores caller package-manager settings after an operation fails (0.257958ms)\n✔ package metadata exposes the canonical homepage for packaged inputs (0.317375ms)\n✔ native product surfaces identify the app as TockTeam (0.106917ms)\n✔ package contract admits the complete launcher resource inventory (0.395083ms)\n✔ programmatic electron-builder config leaves publishing unset (0.168125ms)\n✔ packaged builder configs isolate nested mutations from later builds and source metadata (0.249083ms)\n✔ packaged smoke is actual TockTeam ASAR execution, not a source fixture (1.557541ms)\n✔ packaged dependency contract has no unreviewed Ueli runtime closure (0.105667ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 472.691333\n"
+    },
+    {
+      "label": "guard-noemit-c",
+      "phase": "guard-noemit-c",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "startedAt": "2026-10-22T22:11:18.694Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 91442,
+        "processGroup": 91442,
+        "observed": [
+          {
+            "pid": 91442,
+            "ppid": 91439,
+            "pgid": 91442,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": ""
+    }
+  ],
+  "focusedTests": 11,
+  "typecheckNoEmit": true,
+  "productSourceChanged": false,
+  "packageAccepted": false,
+  "fullGoal": false
+}

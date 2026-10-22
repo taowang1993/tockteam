@@ -2812,8 +2812,8 @@
     },
     {
       "path": "tests/launcher-package-dependencies.test.ts",
-      "bytes": 4506,
-      "sha256": "c4e9ea1eb76b1ec466e8a79f64485ab00a32295d0333134e3be5d0a4139deea8"
+      "bytes": 4539,
+      "sha256": "7629b37d4c1166755d26b8d6d95d00869691961642640301ac6a4532863c7bea"
     }
   ],
   "verification": {
@@ -11525,7 +11525,14 @@
       "focusedTests": 11,
       "typecheckNoEmit": true,
       "packageAccepted": false,
-      "fullAcceptance": false
+      "fullAcceptance": false,
+      "finalCallerStateProof": {
+        "proof": ".beads/reports/2026-10-23-raycast-package-discovery-followup.json",
+        "sha256": "90b5d2056c5a9a0090cf06c4dc392b224df526af97250b41e77149af2b3aacdf",
+        "focusedTests": 11,
+        "typecheckNoEmit": true,
+        "windowsRuntimeVerified": false
+      }
     }
   },
   "requirements": [

@@ -66,14 +66,14 @@ test('packaging restores caller package-manager settings after an operation fail
   const previous = keys.map(key => process.env[key])
   process.env[keys[0]] = 'install'
   process.env[keys[1]] = 'error'
+  const caller = keys.map(key => process.env[key])
   const failure = new Error('owned packaging failure')
   try {
     await assert.rejects(withSmokeEnvironment(async () => {
       for (const key of keys) assert.equal(process.env[key], 'false')
       throw failure
     }), error => error === failure)
-    assert.equal(process.env[keys[0]], 'install')
-    assert.equal(process.env[keys[1]], 'error')
+    keys.forEach((key, index) => assert.equal(process.env[key], caller[index]))
   } finally {
     keys.forEach((key, index) => {
       if (previous[index] === undefined) delete process.env[key]
