@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+  "createdAt": "2026-10-22T23:04:43.273Z",
+  "overallStatus": "incomplete; static package and source/report verification passed, guarded Desktop/native/installed acceptance pending",
+  "reading": {
+    "fullyReadFiles": 1173,
+    "fullyReadLines": 285700,
+    "unreadOrPartialScopedText": 0,
+    "newScopeFiles": [
+      "tests/launcher-packaged-brand.test.ts",
+      "assets/tockteam-logo.svg"
+    ]
+  },
+  "findings": {
+    "confirmed": 31,
+    "fixed": 31
+  },
+  "checks": {
+    "focusedTests": 45,
+    "rootNoEmitPassed": true,
+    "reportCliCases": 7,
+    "independentTrustCases": 9,
+    "historicalCatalogValidButNotFresh": true,
+    "rootOutputHashesModesAndExactSetMatched": 206,
+    "nestedOutputHashesMatched": 680,
+    "stagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "allObservedOwnedVerificationProcessesStopped": true
+  },
+  "sources": [
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "sha256": "f8620f1fb697ec83432604774ed78b3c834db6c927debc1e585411490038e8a1",
+      "lineCount": 1349
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "sha256": "9b8e90a791629acffa712eafb207b32f67fabdfedda3a3a7d9650402f341f900",
+      "lineCount": 103
+    },
+    {
+      "path": "tests/launcher-packaged-brand.test.ts",
+      "sha256": "796e9a7f833940569bfd98726516e20c5809c510543a312f568bd82517ae9c2f",
+      "lineCount": 185
+    },
+    {
+      "path": "assets/tockteam-logo.svg",
+      "sha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+      "lineCount": 66
+    },
+    {
+      "path": "scripts/check-installed-report.mjs",
+      "sha256": "0658d8482f42c36a7b43bf555da3464be441524fd0143d87802d26ae240ac52f",
+      "lineCount": 224
+    },
+    {
+      "path": "scripts/check-installed-report.d.mts",
+      "sha256": "e7f9e609f6c9ba30184cff50055e62eeeef30d29dac2817819436d9de2684246",
+      "lineCount": 6
+    },
+    {
+      "path": "scripts/ueli/installed-evidence.mjs",
+      "sha256": "c33778a9084e37dcf30b2ee9feb1d905fe84a8b154e1d2c65abcf1b703459fa4",
+      "lineCount": 324
+    },
+    {
+      "path": "tests/launcher-installed.test.ts",
+      "sha256": "6b1878c0742e6f1c8906a4d3a71290447c373a875c2bffc25d6ade9445afad1d",
+      "lineCount": 1007
+    }
+  ],
+  "staticPackage": {
+    "ownerCheckpoint": "a17cd42dbb95ca07a95a02aec322a70340bb3acc",
+    "buildCheckpoint": "3988eceebfe16c015da5d5dd52e786480b0391b6",
+    "acceptedScope": "Private uninstalled macOS arm64 directory package and static checks only",
+    "archive": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-package-20261023-a.noindex/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "bytes": 36056660,
+      "mode": 33188,
+      "sha256": "ce01d3f2c78f831ae2c5f28da2fe274a48a650022dd63a73828df210ce27f686"
+    },
+    "archiveFiles": 3893,
+    "allowlistedFirstPartyPayloads": 147,
+    "pinnedReferenceAssets": 65,
+    "ownedLogoAssets": 1,
+    "notices": 47,
+    "explicitStagePairs": 26,
+    "extraResourceCopies": 5,
+    "productionPackages": 83,
+    "requiredDependencyPeerEdges": 164,
+    "optionalPackagesOmitted": [
+      "supports-color@7.2.0",
+      "has-flag@4.0.0"
+    ],
+    "signature": "codesign deep strict passed; ad-hoc, not notarized",
+    "wholePackagedRuntimeCompared": false,
+    "bundledNodeExecuted": false,
+    "appInstalledOrLaunched": false,
+    "nativeModulesLoaded": false,
+    "scopeQualification": "Pinned owner static proof checked. Actual ASAR and source/output pins independently revalidated here; complete packaged DSH/runtime and all dependency trees were not independently compared by this follow-up."
+  },
+  "proofs": [
+    {
+      "path": ".beads/reports/tocktutor-package-and-installed-review.json",
+      "sha256": "d01cdf9811ace5198775712f3ffecb81a276ce82a096b7d4929d5cdd66d28f82"
+    },
+    {
+      "path": ".beads/reports/tocktutor-package-assets-original-check.json",
+      "sha256": "fe9e68831a2dddf8e9adf221695f2183533be47e55fddddb4ff957054f0bcccb"
+    },
+    {
+      "path": ".beads/reports/tocktutor-package-assets-current-check.json",
+      "sha256": "e2a69acbe83070f696e22e257912e485f49240b28843c208d0cb2c8a6e7ef7fe"
+    },
+    {
+      "path": ".beads/reports/tocktutor-package-assets-independent-review.json",
+      "sha256": "60260f82f0ff6f727bf1aa72567a4dcc8c43c39ad1fd2fde7dbe7b3696108afb"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-assets-red.json",
+      "sha256": "3bc821d0a032681fb9b9db25c8223469e9e2ad358e9c08bcd0645967221c6b30"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-assets-green.json",
+      "sha256": "9fad7f14df12f9a06a1c1b4b29e915e240183b9ebee744795eb6f34957d6b306"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-assets-final.json",
+      "sha256": "b24ae802cd928ab88389eccbcca21daec80c6e83a6e3a6bfc9ab540c84401a0c"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-csp-red.json",
+      "sha256": "ac6ed684524f0a35be66d45caaf5c25e59006c033a95e6c026259dc1aeb381ba"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-csp-green.json",
+      "sha256": "cad7fb48580ccabf9b98a5414019c5c671b0bf48c62e6e825ca764cddd982a97"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-current-final.json",
+      "sha256": "72a974e003d5a21765cf1bb116b5d1335d918f40720ec7460c3d0c8cc038c249"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-cli-verification.json",
+      "sha256": "291d73e59d0b337f4b09847f784009ccc36c1e2885b3c923aa32462c79bf7398"
+    },
+    {
+      "path": ".beads/reports/tocktutor-historical-report-freshness-verification.json",
+      "sha256": "772f9910dfaa512ebee7aa1f248f3f1d08290407441451ac6bd57b9e94889ae5"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-independent-review.json",
+      "sha256": "31ae793c8ec9502b01bd1aa7fad276999cd6b64667ecf202fa6f72ffcfc4b79b"
+    },
+    {
+      "path": ".beads/reports/2026-10-23-raycast-private-mac-package.json",
+      "sha256": "85bedc491b6e13da1e2014a48abc21637df70e26a8a5b8a62d6c1efd2b2bcb7c"
+    },
+    {
+      "path": ".beads/reports/2026-10-23-raycast-private-mac-package.md",
+      "sha256": "b9a3769f1a4bd523a53a206ee1b20e0c5e59f39f647eb70548d54d8aaffdfcda"
+    },
+    {
+      "path": ".beads/reports/2026-10-21-tocktutor-current-root-reproducibility.json",
+      "sha256": "aa91eac6353eb8f9604748ebfcd1ce6609417a8a1cda1bddbf40cddd847c10d3"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-tocktutor-final-nested-rebuild.json",
+      "sha256": "d13250a688e726d455d886f092572c4a2fea51a096ef0d4dff4f7a90fdfab7ba"
+    }
+  ],
+  "remaining": [
+    "Guarded extended-display Electron/Desktop behavior and canonical screenshots",
+    "Installed application smoke under required display isolation",
+    "Actual credential IPC, native picker/pop-out/print/export/microphone flows",
+    "Human visual acceptance"
+  ],
+  "displayCapability": {
+    "required": "extended_display launch/owned CDP/non-main display/stop",
+    "availableInThisSession": false,
+    "qualification": "Direct enabled-tool metadata and prior catalog searches found no matching capability; catalog search is not exhaustive."
+  },
+  "rebuildRequiredForTheseChanges": false,
+  "rebuildReason": "Only verification helper, tests, report consumers and report metadata changed after the byte-identical production outputs. No packaged product bytes were changed.",
+  "pushPerformed": false
+}

@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-qwzg.7.9",
+  "sourceCheckpoint": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+  "comparedFrom": "a17cd42dbb95ca07a95a02aec322a70340bb3acc",
+  "sources": [
+    {
+      "path": "scripts/check-installed-report.d.mts",
+      "bytes": 300,
+      "sha256": "e7f9e609f6c9ba30184cff50055e62eeeef30d29dac2817819436d9de2684246"
+    },
+    {
+      "path": "scripts/check-installed-report.mjs",
+      "bytes": 17147,
+      "sha256": "0658d8482f42c36a7b43bf555da3464be441524fd0143d87802d26ae240ac52f"
+    },
+    {
+      "path": "scripts/ueli/installed-evidence.mjs",
+      "bytes": 24047,
+      "sha256": "c33778a9084e37dcf30b2ee9feb1d905fe84a8b154e1d2c65abcf1b703459fa4"
+    },
+    {
+      "path": "tests/launcher-installed.test.ts",
+      "bytes": 67080,
+      "sha256": "6b1878c0742e6f1c8906a4d3a71290447c373a875c2bffc25d6ade9445afad1d"
+    }
+  ],
+  "review": {
+    "verdict": "correct",
+    "confirmedIntroducedFindings": 0,
+    "coverage": "Complete four-path diff; complete current checker/declaration/catalog implementation, test changed lines and surrounding setup/rejection cases, all production inspector callers.",
+    "referencesApplied": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "trustBoundary": "Untrusted report JSON and catalog provenance to validation evidence. Only trusted expected policy may select a historical contract; current CLI constructs its own strict expectations.",
+    "abuseCases": [
+      "Unknown declared digest must not select old image/CSP policy",
+      "Wrong producer commit must not select old policy",
+      "Body-supplied expected overrides must not downgrade current validation",
+      "Old report bytes must not pass the current CLI"
+    ],
+    "historicalPolicyBoundBy": [
+      "platform",
+      "exact producer sourceCommit",
+      "hard-coded platform SHA",
+      "catalog declared SHA",
+      "actual report-byte SHA"
+    ],
+    "policyTyping": "Optional number/string fields are trusted caller policy, matching the existing expected-identity API. All production callers construct policy explicitly; no untrusted report fields enter it. No material typing finding.",
+    "freshness": "Historical catalog validation remains separate from unchanged freshness enforcement; no fresh installed proof implied."
+  },
+  "ownChecks": [
+    {
+      "phase": "installed-contract-review-a",
+      "receiptPin": {
+        "path": ".cache/raycast-recovery-20261023.noindex/installed-contract-review-a-result.json",
+        "bytes": 966,
+        "sha256": "b334316fd23f941b787d7be3dd267da5871670f898e71a3ecbc5fd3066b6a06d"
+      },
+      "receipt": {
+        "phase": "installed-contract-review-a",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          "--test",
+          "--test-name-pattern",
+          "installed evidence catalog owns|installed evidence freshness|installed report validation",
+          "tests/launcher-installed.test.ts"
+        ],
+        "startedAt": "2026-10-22T22:56:44.693Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 95939,
+          "processGroup": 95939,
+          "observed": [
+            {
+              "pid": 95939,
+              "ppid": 95937,
+              "pgid": 95939,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      },
+      "log": "✔ installed evidence catalog owns validated hosted proof on every platform (36.616916ms)\n✔ installed evidence freshness rejects runtime drift after a report commit (0.229625ms)\n✔ installed report validation requires complete platform lifecycle evidence (1.541875ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 233.127208\n"
+    },
+    {
+      "phase": "installed-contract-noemit-a",
+      "receiptPin": {
+        "path": ".cache/raycast-recovery-20261023.noindex/installed-contract-noemit-a-result.json",
+        "bytes": 844,
+        "sha256": "54de24fd76d8915176b79bf259d7160e1ca2a7f25a3d64bffe1dbac83d272c91"
+      },
+      "receipt": {
+        "phase": "installed-contract-noemit-a",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ],
+        "startedAt": "2026-10-22T22:57:00.734Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 95964,
+          "processGroup": 95964,
+          "observed": [
+            {
+              "pid": 95964,
+              "ppid": 95962,
+              "pgid": 95964,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      },
+      "log": ""
+    },
+    {
+      "phase": "installed-contract-trust-a",
+      "receiptPin": {
+        "path": ".cache/raycast-recovery-20261023.noindex/installed-contract-trust-a-result.json",
+        "bytes": 855,
+        "sha256": "59b5fd34427aeb49c966df6ca40485ad2be91dbb4e66fc8d8a1a0345f43eea7f"
+      },
+      "receipt": {
+        "phase": "installed-contract-trust-a",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          "/tmp/raycast-installed-contract-trust-review-20261023-a.mjs"
+        ],
+        "startedAt": "2026-10-22T22:57:40.445Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 95993,
+          "processGroup": 95993,
+          "observed": [
+            {
+              "pid": 95993,
+              "ppid": 95990,
+              "pgid": 95993,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      },
+      "log": "{\"baselineCatalogPassed\":true,\"securityCases\":[{\"platform\":\"macOS\",\"kind\":\"unknown-digest\",\"rejected\":true},{\"platform\":\"macOS\",\"kind\":\"wrong-producer\",\"rejected\":true},{\"platform\":\"macOS\",\"kind\":\"untrusted-body-cannot-select-historical-policy\",\"rejected\":true},{\"platform\":\"Windows\",\"kind\":\"unknown-digest\",\"rejected\":true},{\"platform\":\"Windows\",\"kind\":\"wrong-producer\",\"rejected\":true},{\"platform\":\"Windows\",\"kind\":\"untrusted-body-cannot-select-historical-policy\",\"rejected\":true},{\"platform\":\"Linux\",\"kind\":\"unknown-digest\",\"rejected\":true},{\"platform\":\"Linux\",\"kind\":\"wrong-producer\",\"rejected\":true},{\"platform\":\"Linux\",\"kind\":\"untrusted-body-cannot-select-historical-policy\",\"rejected\":true}],\"sourceEdited\":false,\"historicalBytesWritten\":false,\"appOrNativeExecution\":false}\n"
+    }
+  ],
+  "peerEvidenceReviewed": [
+    {
+      "pin": {
+        "path": ".beads/reports/tocktutor-installed-report-current-final.json",
+        "bytes": 727122,
+        "sha256": "72a974e003d5a21765cf1bb116b5d1335d918f40720ec7460c3d0c8cc038c249"
+      },
+      "jobs": [
+        {
+          "name": "Installed Evidence, Brand, Dependency and Security Unit Gates",
+          "cwd": ".",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/launcher-installed.test.ts",
+            "tests/launcher-packaged-brand.test.ts",
+            "tests/launcher-package-dependencies.test.ts",
+            "tests/launcher-security.test.ts"
+          ],
+          "startedAt": "2026-10-22T22:51:50.458Z",
+          "stdout": "✔ installed commands honor an operation-specific timeout (39.838709ms)\n✔ TockTeam exposes an executable installed-artifact smoke and audit (0.830041ms)\n✔ installed smoke selects only the loopback descriptor and atomically replaces portable archives (8.455416ms)\n✔ Windows portable install rejects symlinked marker, root, ancestors, and cyclic targets (5.461625ms)\n✔ Windows source-build installer parses safe destinations and bounded extraction args (0.478292ms)\n✔ temporary macOS smoke launches put mock keychain before every app argument set (0.137166ms)\n✔ macOS installed smoke uses Launch Services and observes one persistent app process (0.154625ms)\n✔ macOS installed smoke balances temporary Launch Services registration (0.120084ms)\n✔ Linux deb recovery reinstalls and validates the preserved prior artifact (0.099833ms)\n✔ installed session cleanup preserves primary and cleanup failures (0.107208ms)\n✔ failed installed smoke diagnostics are bounded and retain nested assertion and cleanup errors (1.601ms)\n✔ packaged smoke resolves Windows git safely and prepares fresh workspaces in dependency order (0.141416ms)\n✔ Windows first install creates its parent and recreates absolute runtime links after promotion (13.113041ms)\n✔ Windows portable archive restores relocated runtime links and rejects malicious metadata (8.349709ms)\n✔ packaged polling retains bounded structured failure state (252.390458ms)\n✔ packaged smoke reports child exit while polling CDP (12.716167ms)\n✔ packaged smoke live timeout includes launch args and process state before cleanup (254.4365ms)\n✔ Windows portable manifests are finite and skip symlink cycles (3.074958ms)\n✔ Windows installer uses one multi-format build plan without publishing (0.168583ms)\n✔ installed parity allows bounded observational vendor-scan count differences (0.621334ms)\n✔ Windows portable archive uses a bounded relative manifest (0.044083ms)\n✔ launched smoke environments use disposable user roots and bounded tools (0.349958ms)\n✔ packaged smoke creates every disposable environment root before a launch (2.215875ms)\n✔ canonical path helpers resolve aliases and fail closed for invalid paths (1.457333ms)\n✔ package smoke is hermetic and verifies resources plus process ownership (0.204959ms)\n✔ extra-resource inspection is bounded and never follows symlink cycles (378.764417ms)\n✔ installed evidence catalog owns validated hosted proof on every platform (49.200167ms)\n✔ installed evidence freshness rejects runtime drift after a report commit (0.315292ms)\n✔ installed report validation requires complete platform lifecycle evidence (1.809125ms)\n✔ installed evidence can explicitly bootstrap a missing Linux baseline without claiming rollback proof (0.206875ms)\n✔ Linux baseline selection rejects missing, conflicting, and injected run IDs (12.666ms)\n✔ release and platform workflows retain ordered package and installed gates (2.178875ms)\n✔ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (264.571542ms)\n✔ packaging restores caller package-manager settings after an operation fails (0.261541ms)\n✔ packaged Mac verifier accepts all first-party launcher assets without executing bundled Node (87.314833ms)\n✔ packaged Mac verifier rejects an unknown extra launcher asset (63.450917ms)\n✔ packaged Mac verifier rejects a missing first-party brand logo (55.275083ms)\n✔ packaged Mac verifier rejects a renamed first-party brand logo with the same asset count (54.352916ms)\n✔ packaged Mac verifier rejects changed first-party brand logo bytes (59.799708ms)\n✔ packaged Mac verifier rejects changed bytes for a pinned launcher reference asset (55.879375ms)\n✔ launcher preferences and permissions are isolated and deny all capabilities (0.553ms)\n✔ launcher URL policy accepts only the exact canonical generated file URL (0.086042ms)\n✔ launcher IPC guard rejects identity, frame, URL, role, and session drift before side effects (0.258125ms)\n✔ launcher CSP permits only bundled local and data fonts (0.21875ms)\n✔ launcher CSP is strict and contains no unsafe or network sources (0.088708ms)\nℹ tests 45\nℹ suites 0\nℹ pass 45\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2384.058792\n",
+          "stderr": "",
+          "observedProcessTree": [
+            {
+              "pid": 95432,
+              "ppid": 95421,
+              "pgid": 95432,
+              "startedAt": "Fri Oct 23 06:51:50 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=1 tests/launcher-installed.test.ts tests/launcher-packaged-brand.test.ts tests/launcher-package-dependencies.test.ts tests/launcher-security.test.ts"
+            },
+            {
+              "pid": 95434,
+              "ppid": 95432,
+              "pgid": 95432,
+              "startedAt": "Fri Oct 23 06:51:50 2026",
+              "command": "(node)"
+            },
+            {
+              "pid": 95435,
+              "ppid": 95434,
+              "pgid": 95435,
+              "startedAt": "Fri Oct 23 06:51:50 2026",
+              "command": "(node)"
+            },
+            {
+              "pid": 95511,
+              "ppid": 95432,
+              "pgid": 95432,
+              "startedAt": "Fri Oct 23 06:51:51 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test-concurrency=1 --heap-prof-interval=524288 --stack-trace-limit=10 --report-signal=SIGUSR2 --max-http-header-size=16384 --heapsnapshot-near-heap-limit=0 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --watch-kill-signal=SIGTERM --inspect-publish-uid=stderr,http --test-isolation=process --cpu-prof-interval=1000 --test-coverage-functions=0 --test-timeout=0 --test-coverage-lines=0 --inspect-port=127.0.0.1:9229 --use-largepages=off --test-coverage-branches=0 --experimental-addon-modules --network-family-autoselection-attempt-timeout=250 --secure-heap-min=2 --v8-pool-size=4 --secure-heap=0 --node-snapshot --trace-event-file-pattern=node_trace.${rotation}.log tests/launcher-package-dependencies.test.ts"
+            },
+            {
+              "pid": 95528,
+              "ppid": 95511,
+              "pgid": 95528,
+              "startedAt": "Fri Oct 23 06:51:51 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/pnpm/bin/pnpm.mjs --workspace-root exec /bin/pwd"
+            },
+            {
+              "pid": 95532,
+              "ppid": 95432,
+              "pgid": 95432,
+              "startedAt": "Fri Oct 23 06:51:52 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test-concurrency=1 --heap-prof-interval=524288 --stack-trace-limit=10 --report-signal=SIGUSR2 --max-http-header-size=16384 --heapsnapshot-near-heap-limit=0 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --watch-kill-signal=SIGTERM --inspect-publish-uid=stderr,http --test-isolation=process --cpu-prof-interval=1000 --test-coverage-functions=0 --test-timeout=0 --test-coverage-lines=0 --inspect-port=127.0.0.1:9229 --use-largepages=off --test-coverage-branches=0 --experimental-addon-modules --network-family-autoselection-attempt-timeout=250 --secure-heap-min=2 --v8-pool-size=4 --secure-heap=0 --node-snapshot --trace-event-file-pattern=node_trace.${rotation}.log tests/launcher-packaged-brand.test.ts"
+            }
+          ],
+          "timedOut": false,
+          "rootPidAndGroup": 95432,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "processGroupAfterCleanup": [],
+          "observedTreeAfterCleanup": [],
+          "completedAt": "2026-10-22T22:51:53.012Z"
+        },
+        {
+          "name": "Root NoEmit After Current Report Policy Contract Fix",
+          "cwd": ".",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.json",
+            "--noEmit"
+          ],
+          "startedAt": "2026-10-22T22:51:53.014Z",
+          "stdout": "",
+          "stderr": "",
+          "observedProcessTree": [
+            {
+              "pid": 95542,
+              "ppid": 95421,
+              "pgid": 95542,
+              "startedAt": "Fri Oct 23 06:51:53 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+            }
+          ],
+          "timedOut": false,
+          "rootPidAndGroup": 95542,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "processGroupAfterCleanup": [],
+          "observedTreeAfterCleanup": [],
+          "completedAt": "2026-10-22T22:51:59.633Z"
+        }
+      ],
+      "sourceRevision": "ec25380614383e840ccf670514f72bc93b30ae34",
+      "changedInputs": [],
+      "changedOutputs": [],
+      "nodeUnchanged": true,
+      "outputsSha256": "aecfb936393260e9ace145ec8669c22d889e07ce52316494698ada1744987438",
+      "outputCount": 886
+    },
+    {
+      "pin": {
+        "path": ".beads/reports/tocktutor-installed-report-cli-verification.json",
+        "bytes": 718705,
+        "sha256": "291d73e59d0b337f4b09847f784009ccc36c1e2885b3c923aa32462c79bf7398"
+      },
+      "jobs": [
+        {
+          "name": "Actual Report CLI Current Policy, Inventory and Override Boundaries",
+          "cwd": ".",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "/tmp/tocktutor-installed-report-cli-check.mjs"
+          ],
+          "startedAt": "2026-10-22T22:53:54.229Z",
+          "stdout": "{\"synthetic\":true,\"results\":[{\"name\":\"current\",\"exit\":0,\"expected\":0},{\"name\":\"asset-65\",\"exit\":1,\"expected\":1},{\"name\":\"asset-67\",\"exit\":1,\"expected\":1},{\"name\":\"stale\",\"exit\":1,\"expected\":1},{\"name\":\"weakened\",\"exit\":1,\"expected\":1},{\"name\":\"json-cannot-override\",\"exit\":1,\"expected\":1},{\"name\":\"historical-is-not-current\",\"exit\":1,\"expected\":1}],\"privateRoot\":\"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-report-cli.noindex-Y9JK3I\",\"originalHistoricalReportWritten\":false,\"installedAppOrNativeExecution\":false}\n",
+          "stderr": "",
+          "observedProcessTree": [
+            {
+              "pid": 95676,
+              "ppid": 95666,
+              "pgid": 95676,
+              "startedAt": "Fri Oct 23 06:53:54 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tocktutor-installed-report-cli-check.mjs"
+            },
+            {
+              "pid": 95682,
+              "ppid": 95676,
+              "pgid": 95676,
+              "startedAt": "Fri Oct 23 06:53:54 2026",
+              "command": "(node)"
+            }
+          ],
+          "timedOut": false,
+          "rootPidAndGroup": 95676,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "processGroupAfterCleanup": [],
+          "observedTreeAfterCleanup": [],
+          "completedAt": "2026-10-22T22:53:54.712Z"
+        }
+      ],
+      "sourceRevision": "ec25380614383e840ccf670514f72bc93b30ae34",
+      "changedInputs": [],
+      "changedOutputs": [],
+      "nodeUnchanged": true,
+      "outputsSha256": "aecfb936393260e9ace145ec8669c22d889e07ce52316494698ada1744987438",
+      "outputCount": 886
+    }
+  ],
+  "trustProbe": {
+    "path": "/tmp/raycast-installed-contract-trust-review-20261023-a.mjs",
+    "bytes": 2287,
+    "sha256": "cf08a6e8b77853b6af9eb46f68dd0c19c77bd8b3a297f54e9bf1616bb42a347b",
+    "source": "import assert from 'node:assert/strict'\nimport fs from 'node:fs'\nimport {createHash} from 'node:crypto'\nimport {inspectInstalledEvidenceCatalog} from '/Users/taowang/projects/tockteam/scripts/ueli/installed-evidence.mjs'\nimport {inspectInstalledReport} from '/Users/taowang/projects/tockteam/scripts/check-installed-report.mjs'\nconst root='/Users/taowang/projects/tockteam',read=p=>JSON.parse(fs.readFileSync(root+'/'+p,'utf8')),sha=b=>createHash('sha256').update(b).digest('hex')\nconst catalog=read('scripts/ueli/installed-evidence-catalog.json')\nassert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures,[])\nconst cases=[]\nfor(const platform of ['macOS','Windows','Linux']){\n const index=catalog.rows.findIndex(r=>r.platform===platform),evidence=catalog.rows[index].evidence,bytes=fs.readFileSync(root+'/'+evidence.reference),historical=JSON.parse(bytes)\n assert.equal(sha(bytes),evidence.reportSha256)\n for(const kind of ['unknown-digest','wrong-producer']){\n  const invalid=structuredClone(catalog),row=invalid.rows[index]\n  if(kind==='unknown-digest')row.evidence.reportSha256='b'.repeat(64)\n  else row.evidence.commit='b'.repeat(40)\n  const failures=inspectInstalledEvidenceCatalog(invalid).failures\n  assert.ok(failures.some(f=>f.includes('launcher asset inventory is incomplete')),platform+kind)\n  assert.ok(failures.some(f=>f.includes('renderer security boundary differs')),platform+kind)\n  assert.ok(failures.some(f=>f.includes(kind==='unknown-digest'?'report hash differs':'report commit differs')),platform+kind)\n  cases.push({platform,kind,rejected:true})\n }\n const spoofed={...historical,expected:{assetCount:65,launcherCsp:historical.installed?.renderer?.launcher?.csp}}\n const failures=inspectInstalledReport(spoofed,{appId:'ai.deepseek.tockteam-desktop',platform:historical.platform,productName:'TockTeam Desktop',version:historical.version}).failures\n assert.ok(failures.some(f=>f.includes('launcher asset inventory is incomplete')))\n assert.ok(failures.some(f=>f.includes('renderer security boundary differs')))\n cases.push({platform,kind:'untrusted-body-cannot-select-historical-policy',rejected:true})\n}\nconsole.log(JSON.stringify({baselineCatalogPassed:true,securityCases:cases,sourceEdited:false,historicalBytesWritten:false,appOrNativeExecution:false}))\n"
+  },
+  "preserved": {
+    "raycastSourcePins": 697,
+    "rootOutputPins": 206,
+    "archive": {
+      "path": ".cache/raycast-private-package-20261023-a.noindex/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "bytes": 36056660,
+      "sha256": "ce01d3f2c78f831ae2c5f28da2fe274a48a650022dd63a73828df210ce27f686"
+    }
+  },
+  "scope": {
+    "sharedSourceEdits": false,
+    "appLaunched": false,
+    "installedSmokeRun": false,
+    "packagedNodeExecuted": false,
+    "nativeModulesLoaded": false,
+    "realAccountsUsed": false,
+    "push": false,
+    "fullGoalComplete": false,
+    "retiredProcessIdsReprobed": false
+  }
+}

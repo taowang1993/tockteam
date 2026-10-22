@@ -1,0 +1,59 @@
+{
+  "sourceCheckpoint": "f187bf98",
+  "reading": [
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "sha256": "f8620f1fb697ec83432604774ed78b3c834db6c927debc1e585411490038e8a1",
+      "lineCount": 1349
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "sha256": "9b8e90a791629acffa712eafb207b32f67fabdfedda3a3a7d9650402f341f900",
+      "lineCount": 103
+    },
+    {
+      "path": "tests/launcher-packaged-brand.test.ts",
+      "sha256": "796e9a7f833940569bfd98726516e20c5809c510543a312f568bd82517ae9c2f",
+      "lineCount": 185
+    },
+    {
+      "path": "assets/tockteam-logo.svg",
+      "sha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+      "lineCount": 66
+    }
+  ],
+  "old": {
+    "report": "/tmp/tocktutor-assets-original-result.json",
+    "sha256": "fe9e68831a2dddf8e9adf221695f2183533be47e55fddddb4ff957054f0bcccb",
+    "exit": 1,
+    "reason": "Actual signed archive has66assets; original validator requires65"
+  },
+  "current": {
+    "report": "/tmp/tocktutor-assets-current-result.json",
+    "sha256": "e2a69acbe83070f696e22e257912e485f49240b28843c208d0cb2c8a6e7ef7fe",
+    "exit": 0,
+    "evidence": {
+      "acceptedAssets": 66,
+      "referenceAssets": 65,
+      "ownedAssets": 1,
+      "actualArchiveValidated": true,
+      "rejected": [
+        "unknown additional asset",
+        "missing owned logo",
+        "unknown replacement logo",
+        "missing reference asset",
+        "wrong owned logo bytes",
+        "wrong reference asset bytes"
+      ],
+      "mutations": "in-memory lists/offsets only; archive bytes were not changed",
+      "appOrBundledRuntimeExecuted": false
+    }
+  },
+  "archive": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-package-20261023-a.noindex/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sha256": "ce01d3f2c78f831ae2c5f28da2fe274a48a650022dd63a73828df210ce27f686",
+    "beforeAfterUnchanged": true
+  },
+  "sourceReviewFindingsRemaining": 0,
+  "scope": "Read-only current/original exact validator bodies exposed through an added test-only export. No package/archive/source/index writes, app, bundled-runtime, native-module, extension, account or Keychain execution."
+}

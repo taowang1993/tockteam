@@ -45,6 +45,7 @@ const reports = [
   '.beads/reports/2026-10-21-tocktutor-main-oauth-boundary-review.json',
   '.beads/reports/tocktutor-doc01-approved-review.json',
   '.beads/reports/tocktutor-package-guard-review.json',
+  '.beads/reports/tocktutor-package-and-installed-review.json',
 ]
 const accepted = []
 const staleAttestations = []
@@ -104,7 +105,11 @@ for (const suffix of reports) {
     const current = files.get(entry.path)
     assert.ok(current, `Partial review file missing from inventory: ${entry.path}`)
     const bytes = readFileSync(entry.path)
-    assert.equal(hash(bytes), entry.sha256, `Partial review hash drift: ${entry.path}`)
+    const sha256 = hash(bytes)
+    if (sha256 !== entry.sha256) {
+      staleAttestations.push({ report: path, path: entry.path, attestedSha256: entry.sha256, currentSha256: sha256, disposition: 'Historical partial attestation retained; grants no current reading credit.' })
+      continue
+    }
     const lineCount = bytes.toString('utf8').split('\n').length - (bytes.at(-1) === 10 ? 1 : 0)
     const ranges = rangePairs(entry.reviewedRanges)
     for (const [start, end] of ranges) assert.ok(Number.isSafeInteger(start) && Number.isSafeInteger(end) && start >= 1 && end >= start && end <= lineCount, `Invalid partial range: ${entry.path}`)
@@ -327,6 +332,18 @@ if (existsSync(postRepairPath)) {
   ledger.finalVerification.historicalEnvironmentBlocker = ledger.finalVerification.environmentBlocker
   ledger.finalVerification.environmentBlocker = null
   ledger.finalVerification.environmentRecovery = { report: postRepairPath, sha256: hash(readFileSync(postRepairPath)), sourceRevision: report.sourceRevision, checks: report.checks, limitations: report.remaining }
+}
+const staticPackagePath = '.beads/reports/tocktutor-static-package-acceptance.json'
+if (existsSync(staticPackagePath)) {
+  const report = JSON.parse(readFileSync(staticPackagePath, 'utf8'))
+  for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
+  for (const source of report.sources) assert.equal(hash(readFileSync(source.path)), source.sha256)
+  assert.equal(report.checks.focusedTests, 45)
+  assert.equal(report.checks.rootNoEmitPassed, true)
+  assert.equal(report.staticPackage.appInstalledOrLaunched, false)
+  assert.equal(report.staticPackage.wholePackagedRuntimeCompared, false)
+  assert.equal(hash(readFileSync(report.staticPackage.archive.path)), report.staticPackage.archive.sha256)
+  ledger.finalVerification.staticPackaging = { report: staticPackagePath, sha256: hash(readFileSync(staticPackagePath)), sourceRevision: report.sourceRevision, checks: report.checks, acceptedScope: report.staticPackage.acceptedScope, archive: report.staticPackage.archive, limitations: report.remaining, installedOrNativeAcceptance: false }
 }
 const supersededPath = '.beads/reports/2026-10-20-tocktutor-superseded-attempt-evidence.json'
 if (existsSync(supersededPath)) {

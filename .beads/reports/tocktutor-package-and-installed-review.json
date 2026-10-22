@@ -1,0 +1,775 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+  "files": [
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "purpose": "Shared package verifier; exact pinned reference assets plus explicitly owned brand asset; static inspection execution boundary",
+      "status": "fully-reviewed",
+      "sha256": "f8620f1fb697ec83432604774ed78b3c834db6c927debc1e585411490038e8a1",
+      "lineCount": 1349,
+      "reviewedRanges": [
+        [
+          1,
+          1349
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "findingIds": [
+        "PKG-DEPENDENCIES-01",
+        "PKG-BRAND-01"
+      ],
+      "priorReading": {
+        "sourceRevision": "3988eceebfe16c015da5d5dd52e786480b0391b6",
+        "sourceSha256": "2897954f64e66f4027da28471601d33ca3e7542a285931355d831a857d3aa70b",
+        "lineCount": 1340,
+        "report": ".beads/reports/tocktutor-package-guard-review.json",
+        "reportSha256": "ae179d70b739bfe24046089e74ac47b047d672d1b238ce3d0b7727272328d887",
+        "originalRanges": [
+          [
+            1,
+            1340
+          ]
+        ],
+        "completeAttestation": null
+      },
+      "inheritance": {
+        "inheritedUnchangedRanges": [
+          [
+            1,
+            855
+          ],
+          [
+            858,
+            859
+          ],
+          [
+            861,
+            865
+          ],
+          [
+            870,
+            965
+          ],
+          [
+            974,
+            981
+          ],
+          [
+            983,
+            1349
+          ]
+        ],
+        "independentlyReadNewRanges": [
+          [
+            856,
+            857
+          ],
+          [
+            860,
+            860
+          ],
+          [
+            866,
+            869
+          ],
+          [
+            966,
+            973
+          ],
+          [
+            982,
+            982
+          ]
+        ],
+        "reviewedCurrentContextRanges": [
+          [
+            853,
+            872
+          ],
+          [
+            963,
+            976
+          ],
+          [
+            979,
+            985
+          ]
+        ],
+        "fullCurrentCoverage": 1349
+      },
+      "readingMethod": "Prior complete source reading plus exact unchanged-line inheritance and independently read complete new diff/context. Unchanged lines were not reread."
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "purpose": "Public package inspection declaration including opt-in static-only inspection",
+      "status": "fully-reviewed",
+      "sha256": "9b8e90a791629acffa712eafb207b32f67fabdfedda3a3a7d9650402f341f900",
+      "lineCount": 103,
+      "reviewedRanges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "findingIds": [],
+      "priorReading": {
+        "sourceRevision": "3988eceebfe16c015da5d5dd52e786480b0391b6",
+        "sourceSha256": "8e645eb21452e6e494623af36d2dfbeebffe1a7fb3209f9f045174ce939b7910",
+        "lineCount": 103,
+        "report": ".beads/reports/2026-10-20-tocktutor-launcher-smoke-review.json",
+        "reportSha256": "2f5869847b78b9c9a68da5b64ff79e45a39d96c51eb0c52a4b7db8c51f3a9fe3",
+        "originalRanges": [
+          "1-103"
+        ],
+        "completeAttestation": null
+      },
+      "inheritance": {
+        "inheritedUnchangedRanges": [
+          [
+            1,
+            79
+          ],
+          [
+            81,
+            103
+          ]
+        ],
+        "independentlyReadNewRanges": [
+          [
+            80,
+            80
+          ]
+        ],
+        "reviewedCurrentContextRanges": [
+          [
+            77,
+            83
+          ]
+        ],
+        "fullCurrentCoverage": 103
+      },
+      "readingMethod": "Complete current declaration reread, with independently checked prior-byte/diff provenance."
+    },
+    {
+      "path": "tests/launcher-packaged-brand.test.ts",
+      "purpose": "Inert Mac package fixture and positive/five negative asset validation cases",
+      "status": "fully-reviewed",
+      "sha256": "796e9a7f833940569bfd98726516e20c5809c510543a312f568bd82517ae9c2f",
+      "lineCount": 185,
+      "reviewedRanges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "findingIds": [
+        "PKG-BRAND-01"
+      ],
+      "readingMethod": "Complete current file read. No source reading inferred from tests, enumeration or hash equality."
+    },
+    {
+      "path": "assets/tockteam-logo.svg",
+      "purpose": "Explicit supporting packaging asset; local SVG paths/styles read as text, no visual acceptance",
+      "status": "fully-reviewed",
+      "sha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+      "lineCount": 66,
+      "reviewedRanges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "findingIds": [],
+      "readingMethod": "Complete current file read. No source reading inferred from tests, enumeration or hash equality."
+    },
+    {
+      "path": "scripts/check-installed-report.mjs",
+      "purpose": "Current installed evidence validation of package inventory and authoritative renderer security policy",
+      "status": "fully-reviewed",
+      "sha256": "0658d8482f42c36a7b43bf555da3464be441524fd0143d87802d26ae240ac52f",
+      "lineCount": 224,
+      "reviewedRanges": [
+        [
+          1,
+          224
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "findingIds": [
+        "PKG-BRAND-01",
+        "PKG-CSP-01"
+      ],
+      "priorReading": {
+        "sourceRevision": "a17cd42dbb95ca07a95a02aec322a70340bb3acc",
+        "sourceSha256": "e7a64ba2f907a03ff4233c909bd96531bbd38e637e902699d62b9105ad3ad421",
+        "lineCount": 223,
+        "report": ".beads/reports/2026-10-20-tocktutor-launcher-smoke-review.json",
+        "reportSha256": "2f5869847b78b9c9a68da5b64ff79e45a39d96c51eb0c52a4b7db8c51f3a9fe3",
+        "originalRanges": [
+          "1-223"
+        ],
+        "completeAttestation": null
+      },
+      "inheritance": {
+        "inheritedUnchangedRanges": [
+          [
+            1,
+            7
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            13,
+            39
+          ],
+          [
+            42,
+            66
+          ],
+          [
+            68,
+            224
+          ]
+        ],
+        "independentlyReadNewRanges": [
+          [
+            8,
+            8
+          ],
+          [
+            40,
+            41
+          ],
+          [
+            67,
+            67
+          ]
+        ],
+        "reviewedCurrentContextRanges": [
+          [
+            5,
+            15
+          ],
+          [
+            37,
+            44
+          ],
+          [
+            64,
+            70
+          ]
+        ],
+        "fullCurrentCoverage": 224
+      },
+      "readingMethod": "Prior complete source reading plus exact unchanged-line inheritance and independently read complete new diff/context. Unchanged lines were not reread."
+    },
+    {
+      "path": "scripts/check-installed-report.d.mts",
+      "purpose": "Trusted expected-policy arguments for installed report validation",
+      "status": "fully-reviewed",
+      "sha256": "e7f9e609f6c9ba30184cff50055e62eeeef30d29dac2817819436d9de2684246",
+      "lineCount": 6,
+      "reviewedRanges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "findingIds": [],
+      "priorReading": {
+        "sourceRevision": "a17cd42dbb95ca07a95a02aec322a70340bb3acc",
+        "sourceSha256": "d0131fd9bff5e128152cca23fedd881ad07ac700f986c08fc731d7bd0a764ab8",
+        "lineCount": 6,
+        "report": ".beads/reports/2026-10-20-tocktutor-launcher-smoke-review.json",
+        "reportSha256": "2f5869847b78b9c9a68da5b64ff79e45a39d96c51eb0c52a4b7db8c51f3a9fe3",
+        "originalRanges": [
+          "1-6"
+        ],
+        "completeAttestation": null
+      },
+      "inheritance": {
+        "inheritedUnchangedRanges": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "independentlyReadNewRanges": [
+          [
+            3,
+            3
+          ]
+        ],
+        "reviewedCurrentContextRanges": [
+          [
+            1,
+            6
+          ]
+        ],
+        "fullCurrentCoverage": 6
+      },
+      "readingMethod": "Complete current declaration reread, with independently checked prior-byte/diff provenance."
+    },
+    {
+      "path": "scripts/ueli/installed-evidence.mjs",
+      "purpose": "Immutable historical report-byte validation separate from unchanged current freshness enforcement",
+      "status": "fully-reviewed",
+      "sha256": "c33778a9084e37dcf30b2ee9feb1d905fe84a8b154e1d2c65abcf1b703459fa4",
+      "lineCount": 324,
+      "reviewedRanges": [
+        [
+          1,
+          324
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "findingIds": [
+        "PKG-BRAND-01",
+        "PKG-CSP-01"
+      ],
+      "priorReading": {
+        "sourceRevision": "a17cd42dbb95ca07a95a02aec322a70340bb3acc",
+        "sourceSha256": "5a55edf71619a83b20a817ac9c707d79b2a7b0a44317e4fb7823e79eb6db3435",
+        "lineCount": 310,
+        "report": ".beads/reports/2026-10-20-tocktutor-launcher-smoke-review.json",
+        "reportSha256": "2f5869847b78b9c9a68da5b64ff79e45a39d96c51eb0c52a4b7db8c51f3a9fe3",
+        "originalRanges": [
+          "1-310"
+        ],
+        "completeAttestation": null
+      },
+      "inheritance": {
+        "inheritedUnchangedRanges": [
+          [
+            1,
+            15
+          ],
+          [
+            25,
+            99
+          ],
+          [
+            102,
+            102
+          ],
+          [
+            104,
+            113
+          ],
+          [
+            118,
+            127
+          ],
+          [
+            128,
+            324
+          ]
+        ],
+        "independentlyReadNewRanges": [
+          [
+            16,
+            24
+          ],
+          [
+            100,
+            101
+          ],
+          [
+            103,
+            103
+          ],
+          [
+            114,
+            117
+          ]
+        ],
+        "reviewedCurrentContextRanges": [
+          [
+            13,
+            27
+          ],
+          [
+            97,
+            106
+          ],
+          [
+            111,
+            120
+          ],
+          [
+            125,
+            130
+          ]
+        ],
+        "fullCurrentCoverage": 324
+      },
+      "readingMethod": "Prior complete source reading plus exact unchanged-line inheritance and independently read complete new diff/context. Unchanged lines were not reread."
+    },
+    {
+      "path": "tests/launcher-installed.test.ts",
+      "purpose": "Installed report lifecycle, strict current asset/policy rejection and historical digest boundaries",
+      "status": "fully-reviewed",
+      "sha256": "6b1878c0742e6f1c8906a4d3a71290447c373a875c2bffc25d6ade9445afad1d",
+      "lineCount": 1007,
+      "reviewedRanges": [
+        [
+          1,
+          1007
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "findingIds": [
+        "PKG-BRAND-01",
+        "PKG-CSP-01"
+      ],
+      "priorReading": {
+        "sourceRevision": "a17cd42dbb95ca07a95a02aec322a70340bb3acc",
+        "sourceSha256": "3b9967d3e34c90fffe688545fa6caa40b6a614cb8b9dd6249321297be4e36ecf",
+        "lineCount": 989,
+        "report": ".beads/reports/2026-10-20-tocktutor-launcher-smoke-review.json",
+        "reportSha256": "2f5869847b78b9c9a68da5b64ff79e45a39d96c51eb0c52a4b7db8c51f3a9fe3",
+        "originalRanges": [
+          "1-989"
+        ],
+        "completeAttestation": null
+      },
+      "inheritance": {
+        "inheritedUnchangedRanges": [
+          [
+            1,
+            14
+          ],
+          [
+            16,
+            773
+          ],
+          [
+            780,
+            820
+          ],
+          [
+            822,
+            822
+          ],
+          [
+            824,
+            840
+          ],
+          [
+            853,
+            1007
+          ]
+        ],
+        "independentlyReadNewRanges": [
+          [
+            15,
+            15
+          ],
+          [
+            774,
+            779
+          ],
+          [
+            821,
+            821
+          ],
+          [
+            823,
+            823
+          ],
+          [
+            841,
+            852
+          ]
+        ],
+        "reviewedCurrentContextRanges": [
+          [
+            12,
+            18
+          ],
+          [
+            771,
+            782
+          ],
+          [
+            818,
+            826
+          ],
+          [
+            838,
+            855
+          ]
+        ],
+        "fullCurrentCoverage": 1007
+      },
+      "readingMethod": "Prior complete source reading plus exact unchanged-line inheritance and independently read complete new diff/context. Unchanged lines were not reread."
+    }
+  ],
+  "findings": [
+    {
+      "id": "PKG-BRAND-01",
+      "severity": "P2",
+      "title": "Package and installed-report validators rejected the current branded inventory",
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "affectedPaths": [
+        "scripts/launcher-packaged-smoke.mjs",
+        "scripts/check-installed-report.mjs",
+        "scripts/ueli/installed-evidence.mjs",
+        "tests/launcher-packaged-brand.test.ts",
+        "tests/launcher-installed.test.ts"
+      ],
+      "impact": "The valid package contains65 pinned reference images plus the owned logo. Validators still required65 total, failing package acceptance and both initial/reinstalled current reports.",
+      "fixStatus": "fixed",
+      "status": "fixed; original/current package and report failures independently reproduced",
+      "fixCommits": [
+        "f187bf98c16883300248c020ef407a453fed7cc4",
+        "ec25380614383e840ccf670514f72bc93b30ae34"
+      ],
+      "fix": "Require the exact65 pinned reference paths/hashes plus the explicit owned logo/source hash; current reports require66 total. Only exact immutable historical producer bytes retain their original65 contract.",
+      "verificationStatus": "Actual signed ASAR old validator fails66!=65; current validator passes and rejects six in-memory inventory/content variants. Current report count65/67 rejection covers initial and reinstalled stages.45 focused tests and root noEmit pass, with seven CLI boundary cases and independent trust review.",
+      "counting": "One stale-count defect across multiple consumers; downstream report repair is not counted as a second finding.",
+      "reviewIssue": "tockteam-sri5.72",
+      "proofs": [
+        {
+          "path": ".beads/reports/tocktutor-package-assets-original-check.json",
+          "sha256": "fe9e68831a2dddf8e9adf221695f2183533be47e55fddddb4ff957054f0bcccb"
+        },
+        {
+          "path": ".beads/reports/tocktutor-package-assets-current-check.json",
+          "sha256": "e2a69acbe83070f696e22e257912e485f49240b28843c208d0cb2c8a6e7ef7fe"
+        },
+        {
+          "path": ".beads/reports/tocktutor-package-assets-independent-review.json",
+          "sha256": "60260f82f0ff6f727bf1aa72567a4dcc8c43c39ad1fd2fde7dbe7b3696108afb"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-assets-red.json",
+          "sha256": "3bc821d0a032681fb9b9db25c8223469e9e2ad358e9c08bcd0645967221c6b30"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-assets-green.json",
+          "sha256": "9fad7f14df12f9a06a1c1b4b29e915e240183b9ebee744795eb6f34957d6b306"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-assets-final.json",
+          "sha256": "b24ae802cd928ab88389eccbcca21daec80c6e83a6e3a6bfc9ab540c84401a0c"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-current-final.json",
+          "sha256": "72a974e003d5a21765cf1bb116b5d1335d918f40720ec7460c3d0c8cc038c249"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-cli-verification.json",
+          "sha256": "291d73e59d0b337f4b09847f784009ccc36c1e2885b3c923aa32462c79bf7398"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-independent-review.json",
+          "sha256": "31ae793c8ec9502b01bd1aa7fad276999cd6b64667ecf202fa6f72ffcfc4b79b"
+        }
+      ]
+    },
+    {
+      "id": "PKG-CSP-01",
+      "severity": "P2",
+      "title": "Installed-report validation rejected the actual current launcher security policy",
+      "path": "scripts/check-installed-report.mjs",
+      "affectedPaths": [
+        "scripts/check-installed-report.mjs",
+        "scripts/check-installed-report.d.mts",
+        "scripts/ueli/installed-evidence.mjs",
+        "tests/launcher-installed.test.ts"
+      ],
+      "impact": "The report consumer duplicated an old CSP without the current local/data font directive, so a correct current renderer failed the exact-policy check.",
+      "fixStatus": "fixed",
+      "status": "fixed; public-API RED/GREEN and current CLI verified",
+      "fixCommit": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "fix": "Use the authoritative LAUNCHER_CSP for current reports. Exact platform/source-commit/declared-hash/actual-byte-hash pinned archives retain their old policy only in historical catalog validation. Report JSON cannot override trusted expected policy.",
+      "verificationStatus": "The exact stale-policy assertion fails before the fix and passes afterward. Stale/weakened current policies and forged/body overrides are rejected; historical catalog remains valid but current Git freshness fails.45 tests, root noEmit, seven CLI checks and independent three-platform nine-case trust review pass.",
+      "runtimePolicyChanged": false,
+      "reviewIssue": "tockteam-sri5.74",
+      "proofs": [
+        {
+          "path": ".beads/reports/tocktutor-installed-report-csp-red.json",
+          "sha256": "ac6ed684524f0a35be66d45caaf5c25e59006c033a95e6c026259dc1aeb381ba"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-csp-green.json",
+          "sha256": "cad7fb48580ccabf9b98a5414019c5c671b0bf48c62e6e825ca764cddd982a97"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-current-final.json",
+          "sha256": "72a974e003d5a21765cf1bb116b5d1335d918f40720ec7460c3d0c8cc038c249"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-cli-verification.json",
+          "sha256": "291d73e59d0b337f4b09847f784009ccc36c1e2885b3c923aa32462c79bf7398"
+        },
+        {
+          "path": ".beads/reports/tocktutor-historical-report-freshness-verification.json",
+          "sha256": "772f9910dfaa512ebee7aa1f248f3f1d08290407441451ac6bd57b9e94889ae5"
+        },
+        {
+          "path": ".beads/reports/tocktutor-installed-report-independent-review.json",
+          "sha256": "31ae793c8ec9502b01bd1aa7fad276999cd6b64667ecf202fa6f72ffcfc4b79b"
+        }
+      ]
+    }
+  ],
+  "confirmedFindingCount": 2,
+  "overallConfirmedFindingCount": 31,
+  "overallFixedFindingCount": 31,
+  "sourceReviewFindingsRemaining": 0,
+  "reading": {
+    "fullyReadFiles": 1173,
+    "fullyReadLines": 285700,
+    "unreadOrPartialScopedText": 0,
+    "newScopeFiles": [
+      "tests/launcher-packaged-brand.test.ts",
+      "assets/tockteam-logo.svg"
+    ]
+  },
+  "proofs": [
+    {
+      "path": ".beads/reports/tocktutor-package-assets-original-check.json",
+      "sha256": "fe9e68831a2dddf8e9adf221695f2183533be47e55fddddb4ff957054f0bcccb"
+    },
+    {
+      "path": ".beads/reports/tocktutor-package-assets-current-check.json",
+      "sha256": "e2a69acbe83070f696e22e257912e485f49240b28843c208d0cb2c8a6e7ef7fe"
+    },
+    {
+      "path": ".beads/reports/tocktutor-package-assets-independent-review.json",
+      "sha256": "60260f82f0ff6f727bf1aa72567a4dcc8c43c39ad1fd2fde7dbe7b3696108afb"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-assets-red.json",
+      "sha256": "3bc821d0a032681fb9b9db25c8223469e9e2ad358e9c08bcd0645967221c6b30"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-assets-green.json",
+      "sha256": "9fad7f14df12f9a06a1c1b4b29e915e240183b9ebee744795eb6f34957d6b306"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-assets-final.json",
+      "sha256": "b24ae802cd928ab88389eccbcca21daec80c6e83a6e3a6bfc9ab540c84401a0c"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-csp-red.json",
+      "sha256": "ac6ed684524f0a35be66d45caaf5c25e59006c033a95e6c026259dc1aeb381ba"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-csp-green.json",
+      "sha256": "cad7fb48580ccabf9b98a5414019c5c671b0bf48c62e6e825ca764cddd982a97"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-current-final.json",
+      "sha256": "72a974e003d5a21765cf1bb116b5d1335d918f40720ec7460c3d0c8cc038c249"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-cli-verification.json",
+      "sha256": "291d73e59d0b337f4b09847f784009ccc36c1e2885b3c923aa32462c79bf7398"
+    },
+    {
+      "path": ".beads/reports/tocktutor-historical-report-freshness-verification.json",
+      "sha256": "772f9910dfaa512ebee7aa1f248f3f1d08290407441451ac6bd57b9e94889ae5"
+    },
+    {
+      "path": ".beads/reports/tocktutor-installed-report-independent-review.json",
+      "sha256": "31ae793c8ec9502b01bd1aa7fad276999cd6b64667ecf202fa6f72ffcfc4b79b"
+    }
+  ],
+  "independentReview": {
+    "report": {
+      "path": ".beads/reports/tocktutor-installed-report-independent-review.json",
+      "sha256": "31ae793c8ec9502b01bd1aa7fad276999cd6b64667ecf202fa6f72ffcfc4b79b"
+    },
+    "verdict": "PASS",
+    "confirmedIntroducedFindings": 0,
+    "additionalFocusedTests": 3,
+    "additionalTrustCases": 9,
+    "rootNoEmitPassed": true
+  },
+  "verification": {
+    "focusedTests": 45,
+    "focusedFailures": 0,
+    "focusedSkips": 0,
+    "rootNoEmitPassed": true,
+    "realReportCliCases": 7,
+    "historicalCatalogRows": 27,
+    "historicalValidityDoesNotConferFreshness": true,
+    "allObservedOwnedProcessTreesStopped": true,
+    "sharedSourceAndOutputsUnchangedDuringChecks": true,
+    "retiredIdsReprobed": false
+  },
+  "privateReproductionSources": [
+    {
+      "path": "/tmp/tocktutor-package-asset-probe.mjs",
+      "sha256": "361971899073ec6cba29d24c7337c0bd88321ba58f272da24f21ae263530bca7",
+      "contents": "import assert from 'node:assert/strict';\nimport { readFileSync } from 'node:fs';\nimport { __tocktutorAssetProbe as probe } from '/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs';\nconst asarPath = process.argv[2];\nassert.equal(typeof asarPath, 'string');\nconst asar = await probe.readAsarHeader(asarPath);\nconst files = probe.listAsarFiles(asar.header).sort();\nconst notices = await probe.readAsarText(asarPath, asar, 'THIRD_PARTY_NOTICES.md');\nconst baseline = await probe.assertArchiveInventory(files, asar, notices, asarPath);\nassert.equal(baseline.assetCount, 66);\nconst contract = JSON.parse(readFileSync('/Users/taowang/projects/tockteam/scripts/ueli/desktop-release-contract.json', 'utf8'));\nassert.equal(contract.foundation.launcherAssets.length, 65);\nconst owned = 'dist/launcher-assets/tockteam-logo.svg';\nconst reference = contract.foundation.launcherAssets[0].path;\nconst rejected = [];\nasync function reject(name, changedFiles, changedAsar = asar) {\n  await assert.rejects(probe.assertArchiveInventory(changedFiles, changedAsar, notices, asarPath), /asset|launcher|brand|hash/iu);\n  rejected.push(name);\n}\nawait reject('unknown additional asset', [...files, 'dist/launcher-assets/unexpected-fixture.svg']);\nawait reject('missing owned logo', files.filter(path => path !== owned));\nawait reject('unknown replacement logo', files.map(path => path === owned ? 'dist/launcher-assets/unexpected-logo.svg' : path));\nawait reject('missing reference asset', files.filter(path => path !== reference));\nconst corruptedOwned = structuredClone(asar);\nObject.assign(probe.asarEntry(corruptedOwned.header, owned), { offset: probe.asarEntry(asar.header, reference).offset, size: probe.asarEntry(asar.header, reference).size });\nawait reject('wrong owned logo bytes', files, corruptedOwned);\nconst corruptedReference = structuredClone(asar);\nObject.assign(probe.asarEntry(corruptedReference.header, reference), { offset: probe.asarEntry(asar.header, owned).offset, size: probe.asarEntry(asar.header, owned).size });\nawait reject('wrong reference asset bytes', files, corruptedReference);\nconsole.log(JSON.stringify({ acceptedAssets: baseline.assetCount, referenceAssets: 65, ownedAssets: 1, actualArchiveValidated: true, rejected, mutations: 'in-memory lists/offsets only; archive bytes were not changed', appOrBundledRuntimeExecuted: false }));\n"
+    },
+    {
+      "path": "/tmp/tocktutor-package-assets-original-loader.mjs",
+      "sha256": "23722846ec74575b197b5b846c3bab33d7bdf7ec790e96ef900e27b056b8ec56",
+      "contents": "import{readFileSync}from'node:fs';const target='file:///Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs';export async function load(url,context,nextLoad){if(url===target)return{format:'module',source:readFileSync(\"/tmp/tocktutor-package-assets-original.mjs\",'utf8')+'\\nexport const __tocktutorAssetProbe={readAsarHeader,listAsarFiles,readAsarText,assertArchiveInventory,asarEntry};\\n',shortCircuit:true};return nextLoad(url,context);}\n"
+    },
+    {
+      "path": "/tmp/tocktutor-package-assets-original-register.mjs",
+      "sha256": "f1ea9d8da6bc5a283d7cb820ac9cc23f2fd07aa82207ada46f1f0d0e2b194b51",
+      "contents": "import{register}from'node:module';register('./tocktutor-package-assets-original-loader.mjs',import.meta.url);\n"
+    },
+    {
+      "path": "/tmp/tocktutor-package-assets-current-loader.mjs",
+      "sha256": "9bd592a9f2d6f2805f222975ec08e71b3efce7304c405d1d53382b6e25e543ff",
+      "contents": "import{readFileSync}from'node:fs';const target='file:///Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs';export async function load(url,context,nextLoad){if(url===target)return{format:'module',source:readFileSync(\"/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs\",'utf8')+'\\nexport const __tocktutorAssetProbe={readAsarHeader,listAsarFiles,readAsarText,assertArchiveInventory,asarEntry};\\n',shortCircuit:true};return nextLoad(url,context);}\n"
+    },
+    {
+      "path": "/tmp/tocktutor-package-assets-current-register.mjs",
+      "sha256": "4d92dcff10ccd69b0497dc9027cad430b72676c6e575bd322f97d806edf54e21",
+      "contents": "import{register}from'node:module';register('./tocktutor-package-assets-current-loader.mjs',import.meta.url);\n"
+    },
+    {
+      "path": "/tmp/tocktutor-installed-report-cli-check.mjs",
+      "sha256": "6cd7a61d27d3a1976f27155dd4f9c6f7b993c23a97b68ab10d04921b088eedf2",
+      "contents": "import assert from 'node:assert/strict';\nimport { spawnSync } from 'node:child_process';\nimport { readFileSync, writeFileSync, mkdtempSync, lstatSync } from 'node:fs';\nimport { tmpdir } from 'node:os';\nimport { join } from 'node:path';\nimport { LAUNCHER_CSP } from '/Users/taowang/projects/tockteam/src/launcher-security.ts';\nconst root = '/Users/taowang/projects/tockteam';\nconst historicalPath = join(root, 'scripts/ueli/evidence/installed-macos.json');\nconst historical = JSON.parse(readFileSync(historicalPath));\nconst current = structuredClone(historical);\nconst version = JSON.parse(readFileSync(join(root, 'package.json'))).version;\nfunction refresh(value) {\n  if (value === null || typeof value !== 'object') return;\n  if (Object.hasOwn(value, 'assetCount')) value.assetCount = 66;\n  if (Object.hasOwn(value, 'version')) value.version = version;\n  for (const child of Object.values(value)) refresh(child);\n}\nrefresh(current);\ncurrent.sourceCommit = 'a'.repeat(40);\ncurrent.installed.renderer.launcher.csp = LAUNCHER_CSP;\nconst temporary = mkdtempSync(join(tmpdir(), 'tocktutor-report-cli.noindex-'));\nconst identity = lstatSync(temporary);\nwriteFileSync('/tmp/tocktutor-report-cli-owned.json', JSON.stringify({ path: temporary, dev: identity.dev, ino: identity.ino, uid: identity.uid }) + '\\n');\nconst results = [];\nfunction run(name, report, status, messages = [], source = undefined) {\n  const path = source ?? join(temporary, name + '.json');\n  if (source === undefined) writeFileSync(path, JSON.stringify(report, null, 2) + '\\n');\n  const environment = { ...process.env, GITHUB_SHA: report.sourceCommit, NODE_DISABLE_COMPILE_CACHE: '1' };\n  delete environment.NODE_OPTIONS;\n  delete environment.NODE_PATH;\n  const result = spawnSync(process.execPath, [join(root, 'scripts/check-installed-report.mjs'), path], { cwd: root, env: environment, encoding: 'utf8', timeout: 5_000, maxBuffer: 256 * 1024 });\n  assert.ifError(result.error);\n  assert.equal(result.signal, null);\n  assert.equal(result.status, status, `${name}: ${result.stdout}\\n${result.stderr}`);\n  for (const message of messages) assert.ok(result.stderr.includes(message), `${name}: ${result.stderr}`);\n  results.push({ name, exit: result.status, expected: status });\n}\nrun('current', current, 0);\nfor (const count of [65, 67]) {\n  const invalid = structuredClone(current);\n  invalid.installed.package.assetCount = count;\n  run('asset-' + count, invalid, 1, ['launcher asset inventory is incomplete']);\n}\nconst stale = LAUNCHER_CSP.replace(\"font-src 'self' data:; \", '');\nfor (const [name, csp] of [['stale', stale], ['weakened', LAUNCHER_CSP.replace(\"connect-src 'none'\", 'connect-src *')]]) {\n  const invalid = structuredClone(current);\n  invalid.installed.renderer.launcher.csp = csp;\n  run(name, invalid, 1, ['renderer security boundary differs']);\n}\nconst spoofed = structuredClone(current);\nspoofed.installed.package.assetCount = 65;\nspoofed.installed.renderer.launcher.csp = stale;\nspoofed.expected = { assetCount: 65, launcherCsp: stale };\nrun('json-cannot-override', spoofed, 1, ['launcher asset inventory is incomplete', 'renderer security boundary differs']);\nrun('historical-is-not-current', historical, 1, ['launcher asset inventory is incomplete', 'renderer security boundary differs'], historicalPath);\nconsole.log(JSON.stringify({ synthetic: true, results, privateRoot: temporary, originalHistoricalReportWritten: false, installedAppOrNativeExecution: false }));\n"
+    },
+    {
+      "path": "/tmp/tocktutor-historical-proof-freshness.mjs",
+      "sha256": "0f145260bd2a5fb55d892bc37f2ee83f3c05bd817813f964f1d5d12acb14b5fb",
+      "contents": "import assert from 'node:assert/strict';\nimport { readFileSync } from 'node:fs';\nimport { createHash } from 'node:crypto';\nimport { inspectInstalledEvidenceCatalog, inspectInstalledEvidenceFreshness } from '/Users/taowang/projects/tockteam/scripts/ueli/installed-evidence.mjs';\nconst catalog = JSON.parse(readFileSync('/Users/taowang/projects/tockteam/scripts/ueli/installed-evidence-catalog.json'));\nconst shape = inspectInstalledEvidenceCatalog(catalog);\nassert.deepEqual(shape.failures, []);\nconst freshness = inspectInstalledEvidenceFreshness(catalog);\nassert.ok(freshness.failures.length > 0);\nassert.ok(freshness.failures.every(message => message.startsWith('installed evidence commit has later runtime changes:')));\nconsole.log(JSON.stringify({ historicalCatalogValid: true, rows: shape.summary.rows, currentFreshness: false, freshnessFailures: freshness.failures.map(message => ({ reason: 'Later changes after immutable producer', producer: message.split(': ')[1], fullMessageSha256: createHash('sha256').update(message).digest('hex') })), runtimeOrInstalledChecksPerformed: false }));\n"
+    }
+  ],
+  "limitations": [
+    "Verification helpers and report consumers only; no product UX or runtime policy was changed.",
+    "Static package inspection does not execute the app, bundled Node, native modules, extensions, accounts or Keychain.",
+    "Historical reports/catalog bytes were preserved unchanged; legacy validity is separate from current freshness.",
+    "Guarded Desktop/native/installed flows, canonical captures and human visual acceptance remain open."
+  ]
+}
