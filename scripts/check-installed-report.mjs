@@ -37,7 +37,8 @@ function inspectPackageInventory(failures, packageInventory, installRoot, expect
   failure(failures, packageInventory.version === expected.version, 'post-install package version differs from the report')
   failure(failures, packageInventory.appId === expected.appId, 'post-install package identity is missing')
   failure(failures, packageInventory.productName === expected.productName, 'post-install package product identity is missing')
-  failure(failures, packageInventory.assetCount === 65, 'post-install launcher asset inventory is incomplete')
+  // Current packages contain 65 pinned reference images and the owned logo.
+  failure(failures, packageInventory.assetCount === (expected.assetCount ?? 66), 'post-install launcher asset inventory is incomplete')
   failure(failures, packageInventory.assetsVerified === true, 'post-install launcher asset hashes were not verified')
   failure(failures, packageInventory.noticesVerified === true, 'post-install notices were not verified')
   failure(failures, packageInventory.appPathUsesAsar === true && /(?:^|[\\/])app\.asar$/u.test(packageInventory.appPath ?? ''), 'post-install package ASAR identity is missing')
