@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-qwzg.7.8.2",
+  "sourceCheckpoint": "f3009f80",
+  "source": [
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "bytes": 65227,
+      "sha256": "2897954f64e66f4027da28471601d33ca3e7542a285931355d831a857d3aa70b"
+    },
+    {
+      "path": "tests/launcher-package-dependencies.test.ts",
+      "bytes": 4506,
+      "sha256": "c4e9ea1eb76b1ec466e8a79f64485ab00a32295d0333134e3be5d0a4139deea8"
+    }
+  ],
+  "verification": {
+    "actualPnpmLookupMutationRED": true,
+    "wrapperFailureRollbackRED": true,
+    "finalFocusedTests": 11,
+    "typecheckNoEmit": true,
+    "ownedGroupsStopped": true
+  },
+  "runs": [
+    {
+      "label": "guard-red",
+      "phase": "guard-red",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--test",
+        "tests/launcher-package-dependencies.test.ts"
+      ],
+      "startedAt": "2026-10-22T22:05:30.005Z",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 90861,
+        "processGroup": 90861,
+        "observed": [
+          {
+            "pid": 90861,
+            "ppid": 90858,
+            "pgid": 90861,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "✖ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (1.673917ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 401.9045\n\n✖ failing tests:\n\ntest at tests/launcher-package-dependencies.test.ts:10:1\n✖ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (1.673917ms)\n  Error: ENOENT: no such file or directory, mkdir '/Users/taowang/projects/tockteam/.cache/raycast-recovery-20261023.noindex/tmp/tockteam-package-dependencies-4OkQ6n/project/fixture-tool'\n      at mkdir (node:internal/fs/promises:1564:10)\n      at async Promise.all (index 1)\n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-package-dependencies.test.ts:21:3)\n      at Test.run (node:internal/test_runner/test:1404:7)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    errno: -2,\n    code: 'ENOENT',\n    syscall: 'mkdir',\n    path: '/Users/taowang/projects/tockteam/.cache/raycast-recovery-20261023.noindex/tmp/tockteam-package-dependencies-4OkQ6n/project/fixture-tool'\n  }\n"
+    },
+    {
+      "label": "guard-red-b",
+      "phase": "guard-red-b",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--test",
+        "tests/launcher-package-dependencies.test.ts"
+      ],
+      "startedAt": "2026-10-22T22:05:39.985Z",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 90875,
+        "processGroup": 90875,
+        "observed": [
+          {
+            "pid": 90875,
+            "ppid": 90873,
+            "pgid": 90875,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "✖ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (527.088166ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 726.2615\n\n✖ failing tests:\n\ntest at tests/launcher-package-dependencies.test.ts:10:1\n✖ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (527.088166ms)\n  AssertionError [ERR_ASSERTION]: [ERROR] Failed to resolve pnpm@11.21.0 in package mirror /Users/taowang/projects/tockteam/.cache/raycast-recovery-20261023.noindex/tmp/tockteam-package-dependencies-z5Aem3/profile/xdg/cache/pnpm/v11/metadata/registry.npmjs.org/pnpm.jsonl\n  For help, run: pnpm help install\n  [ERROR] Command failed with exit code 1: pnpm install\n  \n  pnpm: Command failed with exit code 1: pnpm install\n      at getFinalError (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:89024:14)\n      at makeError (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:91331:21)\n      at getSyncResult (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:93175:10)\n      at spawnSubprocessSync (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:93135:14)\n      at execaCoreSync (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:93065:23)\n      at callBoundExeca (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:95593:23)\n      at boundExeca (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:95570:49)\n      at sync2 (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:95725:14)\n      at runPnpmCli (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:269874:5)\n      at runDepsStatusCheck (file:///Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/dist/pnpm.mjs:271638:7)\n  \n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-package-dependencies.test.ts:56:10)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at Test.run (node:internal/test_runner/test:1404:7)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "label": "guard-red-c",
+      "phase": "guard-red-c",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--test",
+        "tests/launcher-package-dependencies.test.ts"
+      ],
+      "startedAt": "2026-10-22T22:06:42.615Z",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 90941,
+        "processGroup": 90941,
+        "observed": [
+          {
+            "pid": 90941,
+            "ppid": 90939,
+            "pgid": 90941,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "✖ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (549.123958ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 760.749459\n\n✖ failing tests:\n\ntest at tests/launcher-package-dependencies.test.ts:10:1\n✖ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (549.123958ms)\n  AssertionError [ERR_ASSERTION]: A folder lookup must not install or replace dependencies\n  + actual - expected\n  \n    [\n  +   '.modules.yaml',\n  +   '.package-map.json',\n  +   '.pnpm',\n  +   '.pnpm-workspace-state-v1.json',\n  +   'owned-fixture-tool',\n      'owner.txt'\n    ]\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-package-dependencies.test.ts:58:10)\n      at Test.run (node:internal/test_runner/test:1404:7)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ '.modules.yaml', '.package-map.json', '.pnpm', '.pnpm-workspace-state-v1.json', 'owned-fixture-tool', 'owner.txt' ],\n    expected: [ 'owner.txt' ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "label": "guard-green-a",
+      "phase": "guard-green-a",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--test",
+        "tests/launcher-package-dependencies.test.ts"
+      ],
+      "startedAt": "2026-10-22T22:07:26.277Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 91042,
+        "processGroup": 91042,
+        "observed": [
+          {
+            "pid": 91042,
+            "ppid": 91040,
+            "pgid": 91042,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "✔ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (239.137208ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 433.776917\n"
+    },
+    {
+      "label": "guard-wrapper-red",
+      "phase": "guard-wrapper-red",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--test",
+        "tests/launcher-package-dependencies.test.ts"
+      ],
+      "startedAt": "2026-10-22T22:07:37.580Z",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 91113,
+        "processGroup": 91113,
+        "observed": [
+          {
+            "pid": 91113,
+            "ppid": 91111,
+            "pgid": 91113,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "✔ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (239.916083ms)\n✖ packaging restores caller package-manager settings after an operation fails (0.998584ms)\nℹ tests 2\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 442.591916\n\n✖ failing tests:\n\ntest at tests/launcher-package-dependencies.test.ts:64:1\n✖ packaging restores caller package-manager settings after an operation fails (0.998584ms)\n  AssertionError [ERR_ASSERTION]: The validation function is expected to return \"true\". Received false\n  \n  Caught error:\n  \n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  'install' !== 'false'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-package-dependencies.test.ts:71:5)\n      at Test.run (node:internal/test_runner/test:1404:7)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n    \n    'install' !== 'false'\n    \n        at file:///Users/taowang/projects/tockteam/tests/launcher-package-dependencies.test.ts:72:38\n        at withSmokeEnvironment (file:///Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs:234:18)\n        at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-package-dependencies.test.ts:71:26)\n        at Test.runInAsyncScope (node:async_hooks:227:14)\n        at Test.run (node:internal/test_runner/test:1397:25)\n        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n        at Test.postRun (node:internal/test_runner/test:1537:19)\n        at Test.run (node:internal/test_runner/test:1462:12)\n        at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3),\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "label": "guard-green-b",
+      "phase": "guard-green-b",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--test",
+        "tests/launcher-package-dependencies.test.ts",
+        "tests/launcher-packaged.test.ts"
+      ],
+      "startedAt": "2026-10-22T22:07:58.520Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 91157,
+        "processGroup": 91157,
+        "observed": [
+          {
+            "pid": 91157,
+            "ppid": 91155,
+            "pgid": 91157,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "✔ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (241.373917ms)\n✔ packaging restores caller package-manager settings after an operation fails (0.257917ms)\n✔ package metadata exposes the canonical homepage for packaged inputs (0.283875ms)\n✔ native product surfaces identify the app as TockTeam (0.094792ms)\n✔ package contract admits the complete launcher resource inventory (0.856083ms)\n✔ programmatic electron-builder config leaves publishing unset (0.137959ms)\n✔ packaged builder configs isolate nested mutations from later builds and source metadata (0.202958ms)\n✔ packaged smoke is actual TockTeam ASAR execution, not a source fixture (1.398167ms)\n✔ packaged dependency contract has no unreviewed Ueli runtime closure (0.070917ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 439.0435\n"
+    },
+    {
+      "label": "guard-final",
+      "phase": "guard-final",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--test",
+        "--test-name-pattern",
+        "Mac package discovery|packaging restores|package metadata|native product surfaces|package contract|programmatic electron-builder|packaged builder|packaged smoke is actual|packaged dependency|launched smoke environments|packaged smoke creates every disposable",
+        "tests/launcher-package-dependencies.test.ts",
+        "tests/launcher-packaged.test.ts",
+        "tests/launcher-installed.test.ts"
+      ],
+      "startedAt": "2026-10-22T22:08:35.146Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 91196,
+        "processGroup": 91196,
+        "observed": [
+          {
+            "pid": 91196,
+            "ppid": 91194,
+            "pgid": 91196,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "✔ launched smoke environments use disposable user roots and bounded tools (0.697792ms)\n✔ packaged smoke creates every disposable environment root before a launch (2.97525ms)\n✔ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (231.63ms)\n✔ packaging restores caller package-manager settings after an operation fails (0.240667ms)\n✔ package metadata exposes the canonical homepage for packaged inputs (0.298917ms)\n✔ native product surfaces identify the app as TockTeam (0.106625ms)\n✔ package contract admits the complete launcher resource inventory (0.369709ms)\n✔ programmatic electron-builder config leaves publishing unset (0.154541ms)\n✔ packaged builder configs isolate nested mutations from later builds and source metadata (0.260375ms)\n✔ packaged smoke is actual TockTeam ASAR execution, not a source fixture (1.397166ms)\n✔ packaged dependency contract has no unreviewed Ueli runtime closure (0.085583ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 447.773666\n"
+    },
+    {
+      "label": "guard-final-b",
+      "phase": "guard-final-b",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "--test",
+        "--test-name-pattern",
+        "Mac package discovery|packaging restores|package metadata|native product surfaces|package contract|programmatic electron-builder|packaged builder|packaged smoke is actual|packaged dependency|launched smoke environments|packaged smoke creates every disposable",
+        "tests/launcher-package-dependencies.test.ts",
+        "tests/launcher-packaged.test.ts",
+        "tests/launcher-installed.test.ts"
+      ],
+      "startedAt": "2026-10-22T22:08:54.914Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 91237,
+        "processGroup": 91237,
+        "observed": [
+          {
+            "pid": 91237,
+            "ppid": 91234,
+            "pgid": 91237,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "✔ launched smoke environments use disposable user roots and bounded tools (0.735167ms)\n✔ packaged smoke creates every disposable environment root before a launch (4.412833ms)\n✔ Mac package discovery leaves existing dependencies untouched despite automatic-install settings (261.312167ms)\n✔ packaging restores caller package-manager settings after an operation fails (0.285709ms)\n✔ package metadata exposes the canonical homepage for packaged inputs (0.303916ms)\n✔ native product surfaces identify the app as TockTeam (0.117583ms)\n✔ package contract admits the complete launcher resource inventory (0.447875ms)\n✔ programmatic electron-builder config leaves publishing unset (0.175834ms)\n✔ packaged builder configs isolate nested mutations from later builds and source metadata (0.239708ms)\n✔ packaged smoke is actual TockTeam ASAR execution, not a source fixture (1.609042ms)\n✔ packaged dependency contract has no unreviewed Ueli runtime closure (0.188375ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 478.411334\n"
+    },
+    {
+      "label": "guard-noemit",
+      "phase": "guard-noemit",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "startedAt": "2026-10-22T22:08:17.941Z",
+      "terminal": {
+        "code": 2,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 91175,
+        "processGroup": 91175,
+        "observed": [
+          {
+            "pid": 91175,
+            "ppid": 91170,
+            "pgid": 91175,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": "tests/launcher-package-dependencies.test.ts(8,32): error TS7016: Could not find a declaration file for module '../scripts/trusted-raycast-process.mjs'. '/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs' implicitly has an 'any' type.\n"
+    },
+    {
+      "label": "guard-noemit-final",
+      "phase": "guard-noemit-final",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "args": [
+        "/Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "startedAt": "2026-10-22T22:08:54.914Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "timedOut": false,
+      "monitorError": null,
+      "cleanup": {
+        "rootPid": 91238,
+        "processGroup": 91238,
+        "observed": [
+          {
+            "pid": 91238,
+            "ppid": 91233,
+            "pgid": 91238,
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+          }
+        ],
+        "liveObserved": [],
+        "stopped": true,
+        "terminalIdsRetired": true,
+        "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+      },
+      "homePreserved": true,
+      "approvedRepair": true,
+      "log": ""
+    }
+  ],
+  "setupLimitations": [
+    "guard-red failed fixture mkdir ordering, not behavioral RED",
+    "guard-red-b reached implicit install but hit a pnpm bootstrap metadata error; not used as mutation RED",
+    "guard-noemit initially found an untyped cleanup import; final test uses existing typed stopChildProcess helper"
+  ],
+  "scope": {
+    "sharedDependencyRepairDuringRegression": false,
+    "privateFirstPartyFixtureOnly": true,
+    "productAppLaunched": false,
+    "productNativeModulesLoaded": false,
+    "extensionExecution": false,
+    "installedSmoke": false,
+    "privatePackageAcceptance": false,
+    "fullGoal": false
+  }
+}

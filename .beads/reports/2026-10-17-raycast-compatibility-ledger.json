@@ -2804,6 +2804,16 @@
     {
       "path": "tests/user-raycast-command-owner-fixture-cleanup.test.ts",
       "sha256": "47889b76a0beb5600c7d72a3bc4ab18f0403e41f484d46eaaf3ea407b165b0f3"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "bytes": 65227,
+      "sha256": "2897954f64e66f4027da28471601d33ca3e7542a285931355d831a857d3aa70b"
+    },
+    {
+      "path": "tests/launcher-package-dependencies.test.ts",
+      "bytes": 4506,
+      "sha256": "c4e9ea1eb76b1ec466e8a79f64485ab00a32295d0333134e3be5d0a4139deea8"
     }
   ],
   "verification": {
@@ -11500,6 +11510,19 @@
       "electronEntireTreeMatchesPreLoss": true,
       "installScriptsDisabled": true,
       "automaticExecInstallsDisabled": true,
+      "typecheckNoEmit": true,
+      "packageAccepted": false,
+      "fullAcceptance": false
+    },
+    "packageDiscoveryAutomaticInstallGuard": {
+      "issue": "tockteam-qwzg.7.8.2",
+      "sourceCheckpoint": "f3009f80",
+      "report": ".beads/reports/2026-10-23-raycast-package-discovery-guard.md",
+      "proof": ".beads/reports/2026-10-23-raycast-package-discovery-guard.json",
+      "proofSha256": "16ff2dce9f6484db8193e96e412ee2eba709b53fc31da55db0e081cba4533b6b",
+      "actualLookupMutationRED": true,
+      "wrapperRollbackRED": true,
+      "focusedTests": 11,
       "typecheckNoEmit": true,
       "packageAccepted": false,
       "fullAcceptance": false
