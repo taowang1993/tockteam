@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At d9ec24d13a62081b09793f8c7759bdcd1d699419, macOS rootbuild/quickstage/staticchecks passed with2430stableinputs,pinnedNodeunchanged,26pairedcopiedfiles/47notices/3bundledarchives/3universalnativeheaders; no modules or extensions executed.691sourcepins/37requirements/204verificationentries. Overall goal and real-provider/guarded/installed/command/human acceptance remain open.",
+  "checkpoint": "At f187bf98, the private uninstalled macOS arm64 package built at3988ecee passed static contents and ad-hoc signature checks.19focused tests/noEmit passed; independent actual-ASAR RED/GREEN and6 rejection cases passed; complete original dist/stage/Electron/18dependency trees preserved.697sourcepins/37requirements/210verificationentries. Full goal remains blocked on guarded/installed/native, provider, command and human acceptance.",
   "goal": {
     "active": true,
     "id": null,
     "lastActiveId": "4b0dc34e-1afa-4ef6-9578-ffae55d250f1",
     "objective": "Read '/Users/taowang/research/handoff.md' and finish the implementation.",
     "complete": false,
-    "requirementAuditComplete": false
+    "requirementAuditComplete": false,
+    "toolStatus": "blocked"
   },
   "reference": {
     "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
@@ -2807,13 +2808,28 @@
     },
     {
       "path": "scripts/launcher-packaged-smoke.mjs",
-      "bytes": 65227,
-      "sha256": "2897954f64e66f4027da28471601d33ca3e7542a285931355d831a857d3aa70b"
+      "bytes": 65773,
+      "sha256": "f8620f1fb697ec83432604774ed78b3c834db6c927debc1e585411490038e8a1"
     },
     {
       "path": "tests/launcher-package-dependencies.test.ts",
       "bytes": 4539,
       "sha256": "7629b37d4c1166755d26b8d6d95d00869691961642640301ac6a4532863c7bea"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "bytes": 3524,
+      "sha256": "9b8e90a791629acffa712eafb207b32f67fabdfedda3a3a7d9650402f341f900"
+    },
+    {
+      "path": "tests/launcher-packaged-brand.test.ts",
+      "bytes": 8517,
+      "sha256": "796e9a7f833940569bfd98726516e20c5809c510543a312f568bd82517ae9c2f"
+    },
+    {
+      "path": "assets/tockteam-logo.svg",
+      "bytes": 2580,
+      "sha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb"
     }
   ],
   "verification": {
@@ -11532,7 +11548,74 @@
         "focusedTests": 11,
         "typecheckNoEmit": true,
         "windowsRuntimeVerified": false
+      },
+      "privatePackageAcceptance": {
+        "sourceCheckpoint": "f187bf98c16883300248c020ef407a453fed7cc4",
+        "buildCheckpoint": "3988eceebfe16c015da5d5dd52e786480b0391b6",
+        "report": ".beads/reports/2026-10-23-raycast-private-mac-package.md",
+        "proof": ".beads/reports/2026-10-23-raycast-private-mac-package.json",
+        "proofSha256": "85bedc491b6e13da1e2014a48abc21637df70e26a8a5b8a62d6c1efd2b2bcb7c",
+        "privatePackageAccepted": true,
+        "installed": false,
+        "fullAcceptance": false,
+        "sharedDependencyTreesPreserved": 18,
+        "automaticExecInstallsDisabled": true,
+        "lifecycleScriptsDisabled": true
       }
+    },
+    "privateMacPackageCurrent": {
+      "issue": "tockteam-qwzg.7.8",
+      "sourceCheckpoint": "f187bf98c16883300248c020ef407a453fed7cc4",
+      "buildCheckpoint": "3988eceebfe16c015da5d5dd52e786480b0391b6",
+      "report": ".beads/reports/2026-10-23-raycast-private-mac-package.md",
+      "proof": ".beads/reports/2026-10-23-raycast-private-mac-package.json",
+      "proofSha256": "85bedc491b6e13da1e2014a48abc21637df70e26a8a5b8a62d6c1efd2b2bcb7c",
+      "privatePackageAccepted": true,
+      "installed": false,
+      "fullAcceptance": false,
+      "archiveSha256": "ce01d3f2c78f831ae2c5f28da2fe274a48a650022dd63a73828df210ce27f686",
+      "archiveFiles": 3893,
+      "firstPartyDistFiles": 147,
+      "assets": {
+        "reference": 65,
+        "owned": 1
+      },
+      "runtimeNotices": 47,
+      "productionDependencies": 83,
+      "requiredEdges": 164,
+      "explicitOptionalOmissions": [
+        "supports-color@7.2.0",
+        "has-flag@4.0.0"
+      ],
+      "stagePairs": 26,
+      "extraCopies": 5,
+      "originalNativeHashesPreserved": true,
+      "originalNodeHashPreserved": true,
+      "signatureVerified": true,
+      "adHoc": true,
+      "notarized": false,
+      "allOwnedProcessesStopped": true,
+      "independentAssetReview": true
+    },
+    "packagedOwnedBrandInventory": {
+      "issue": "tockteam-qwzg.7.8.3",
+      "sourceCheckpoint": "f187bf98c16883300248c020ef407a453fed7cc4",
+      "buildCheckpoint": "3988eceebfe16c015da5d5dd52e786480b0391b6",
+      "report": ".beads/reports/2026-10-23-raycast-private-mac-package.md",
+      "proof": ".beads/reports/2026-10-23-raycast-private-mac-package.json",
+      "proofSha256": "85bedc491b6e13da1e2014a48abc21637df70e26a8a5b8a62d6c1efd2b2bcb7c",
+      "privatePackageAccepted": true,
+      "installed": false,
+      "fullAcceptance": false,
+      "actualCountRED": true,
+      "focusedTests": 19,
+      "typecheckNoEmit": true,
+      "positiveAndFiveFixtureRejections": true,
+      "independentActualArchiveSixRejections": true,
+      "referenceHashesPreserved": 65,
+      "ownedLogoHash": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+      "defaultRuntimeSmokePreserved": true,
+      "staticInspectionDoesNotExecuteNode": true
     }
   },
   "requirements": [
