@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At f187bf98, the private uninstalled macOS arm64 package built at3988ecee passed static contents and ad-hoc signature checks.19focused tests/noEmit passed; independent actual-ASAR RED/GREEN and6 rejection cases passed; complete original dist/stage/Electron/18dependency trees preserved.697sourcepins/37requirements/210verificationentries. Full goal remains blocked on guarded/installed/native, provider, command and human acceptance.",
+  "checkpoint": "At27572c70 (peer releasebfabe7ff), current installed-report count/CSP consumers are fixed and independently reviewed;45owner tests/noEmit/7CLI cases plus3independent tests/noEmit/9trust cases pass.701sourcepins/37requirements/211verificationentries. Sealed private Mac artifact proof unchanged; guarded/native/installed/provider/command/human full acceptance remains open and goal tool blocked.",
   "goal": {
     "active": true,
     "id": null,
@@ -2830,6 +2830,26 @@
       "path": "assets/tockteam-logo.svg",
       "bytes": 2580,
       "sha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb"
+    },
+    {
+      "path": "scripts/check-installed-report.mjs",
+      "bytes": 17147,
+      "sha256": "0658d8482f42c36a7b43bf555da3464be441524fd0143d87802d26ae240ac52f"
+    },
+    {
+      "path": "scripts/check-installed-report.d.mts",
+      "bytes": 300,
+      "sha256": "e7f9e609f6c9ba30184cff50055e62eeeef30d29dac2817819436d9de2684246"
+    },
+    {
+      "path": "scripts/ueli/installed-evidence.mjs",
+      "bytes": 24047,
+      "sha256": "c33778a9084e37dcf30b2ee9feb1d905fe84a8b154e1d2c65abcf1b703459fa4"
+    },
+    {
+      "path": "tests/launcher-installed.test.ts",
+      "bytes": 67080,
+      "sha256": "6b1878c0742e6f1c8906a4d3a71290447c373a875c2bffc25d6ade9445afad1d"
     }
   ],
   "verification": {
@@ -11616,6 +11636,59 @@
       "ownedLogoHash": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
       "defaultRuntimeSmokePreserved": true,
       "staticInspectionDoesNotExecuteNode": true
+    },
+    "installedReportConsumerFollowup": {
+      "issue": "tockteam-qwzg.7.10",
+      "independentReviewIssue": "tockteam-qwzg.7.9",
+      "sourceCheckpoint": "27572c70cc0c50f609e2dde17e551fe4f926f8ef",
+      "peerReleaseCheckpoint": "bfabe7ff39a146e6440d3b8588ecf0f8ed584041",
+      "fixCommits": [
+        "ec25380614383e840ccf670514f72bc93b30ae34",
+        "27572c70cc0c50f609e2dde17e551fe4f926f8ef"
+      ],
+      "report": ".beads/reports/2026-10-23-raycast-installed-report-followup.md",
+      "reportSha256": "f35cba00f050cab63516b5c357b196ac2f701d9c6bce089cde912ef29606008f",
+      "evidence": [
+        {
+          "path": ".beads/reports/tocktutor-installed-report-independent-review.json",
+          "bytes": 24274,
+          "sha256": "31ae793c8ec9502b01bd1aa7fad276999cd6b64667ecf202fa6f72ffcfc4b79b"
+        },
+        {
+          "path": ".beads/reports/tocktutor-package-and-installed-review.json",
+          "bytes": 32956,
+          "sha256": "d01cdf9811ace5198775712f3ffecb81a276ce82a096b7d4929d5cdd66d28f82"
+        },
+        {
+          "path": ".beads/reports/tocktutor-static-package-acceptance.json",
+          "bytes": 7590,
+          "sha256": "8c54dbff1a63afbfd78ff02c6eabe6dbcc0de1fa9722d0a4e3058a0ddecfc2fa"
+        }
+      ],
+      "confirmedDefects": 2,
+      "fixedDefects": 2,
+      "brandDefectSharedWithEarlierPackageFinding": true,
+      "remainingIntroducedReviewFindings": 0,
+      "ownerTests": 45,
+      "ownerNoEmit": true,
+      "ownerCliCases": 7,
+      "independentTests": 3,
+      "independentNoEmit": true,
+      "independentTrustCases": 9,
+      "historicalCatalogDoesNotConferFreshness": true,
+      "originalPrivateProof": {
+        "path": ".beads/reports/2026-10-23-raycast-private-mac-package.json",
+        "bytes": 2382782,
+        "sha256": "85bedc491b6e13da1e2014a48abc21637df70e26a8a5b8a62d6c1efd2b2bcb7c"
+      },
+      "originalPrivateMarkdown": {
+        "path": ".beads/reports/2026-10-23-raycast-private-mac-package.md",
+        "bytes": 9191,
+        "sha256": "b9a3769f1a4bd523a53a206ee1b20e0c5e59f39f647eb70548d54d8aaffdfcda"
+      },
+      "packageRebuildRequired": false,
+      "currentInstalledAcceptance": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
