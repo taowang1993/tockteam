@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "3d807f88ae77568e1571d5d2cd7d06cddc13c321",
+  "humanApproval": {
+    "received": true,
+    "documentationCorrectionApplied": true,
+    "dependencyRepairApproved": true,
+    "source": "Direct human approval in this conversation; Launcher also received direct repair approval."
+  },
+  "checks": {
+    "focusedTests": 34,
+    "focusedFailures": 0,
+    "focusedSkips": 0,
+    "rootNoEmitPassed": true,
+    "originalGuardTests": 2,
+    "originalGuardFailures": 2,
+    "originalPrivateDependencyInstallationObserved": true,
+    "sharedInputsUnchanged": true,
+    "rootOutputHashesAndModesMatched": 206,
+    "nestedOutputHashesMatched": 680,
+    "stagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "allObservedTestProcessTreesStopped": true,
+    "ownedTempAndStoreRootRemoved": true
+  },
+  "reading": {
+    "fullyReadFiles": 1171,
+    "fullyReadLines": 285407,
+    "unreadOrPartialFirstParty": 0,
+    "method": "Prior full-file reading with exact unchanged-byte inheritance for AGENTS.md and the packaging helper; full final new test read. No second reread claim."
+  },
+  "findings": {
+    "confirmed": 29,
+    "fixed": 29,
+    "newConfirmedSourceFinding": "PKG-DEPENDENCIES-01",
+    "documentationFinding": "DOC-01"
+  },
+  "proofs": [
+    {
+      "path": ".beads/reports/tocktutor-doc01-approved-review.json",
+      "sha256": "58f91ff80b2d8e335fbceea95ac896bb423bc379d571d5609d134994594f6d46"
+    },
+    {
+      "path": ".beads/reports/tocktutor-package-guard-review.json",
+      "sha256": "ae179d70b739bfe24046089e74ac47b047d672d1b238ce3d0b7727272328d887"
+    },
+    {
+      "path": ".beads/reports/tocktutor-package-guard-original-check.json",
+      "sha256": "7e8ff4e77483503bffd90ea17bb1c0a0989897e095455e3d6e50018c74a71393"
+    },
+    {
+      "path": ".beads/reports/tocktutor-post-repair-focused-checks.json",
+      "sha256": "12bf81c40d3bd36f86784d0d06d80fbdf3dc9a70413afaeacda2c3ecfb23af66"
+    },
+    {
+      "path": ".beads/reports/2026-10-23-raycast-dependency-recovery.json",
+      "sha256": "5130ea51ec86a92eb2dfa2cd3d5eeac59403e0066fa0e9e8039d94abdee027e6"
+    },
+    {
+      "path": ".beads/reports/2026-10-23-raycast-package-discovery-followup.json",
+      "sha256": "90b5d2056c5a9a0090cf06c4dc392b224df526af97250b41e77149af2b3aacdf"
+    }
+  ],
+  "recovery": {
+    "ownerIssue": "tockteam-qwzg.7.8.1",
+    "checkpoint": "52c34b85",
+    "accepted": true,
+    "embeddedArtifactHashAndByteChecks": 38,
+    "lockedVersionsPreserved": true,
+    "toolMetadataPresent": true,
+    "fullElectronAndStageCensus": "Pinned owner receipts checked; complete tree censuses were not repeated by this follow-up.",
+    "appExecuted": false,
+    "installedAppAcceptance": false
+  },
+  "packageStatus": "Owner continues isolated package retry separately; failed cache-metadata attempt is not accepted package proof.",
+  "remaining": [
+    "Guarded Desktop/native/installed behavior and canonical screenshots",
+    "Actual credential IPC/native picker/pop-out/print/export/microphone flows",
+    "Human visual acceptance"
+  ],
+  "overallStatus": "incomplete; approved repairs and current controlled checks passed",
+  "pushPerformed": false,
+  "displayCapability": {
+    "enabledToolCount": 255,
+    "matches": [],
+    "catalogQueries": [
+      {
+        "query": "extended_display",
+        "returnedNames": [
+          "Similarweb"
+        ],
+        "relevant": false
+      },
+      {
+        "query": "Electron desktop testing",
+        "returnedNames": [
+          "PostHog",
+          "Microsoft Power BI",
+          "Vercel",
+          "Superpowers"
+        ],
+        "relevant": false
+      }
+    ],
+    "catalogExhaustive": false
+  }
+}

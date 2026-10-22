@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "ad153e27992926a9af0f94da24739bc17b387502",
+  "approval": {
+    "source": "Direct human reply in this conversation",
+    "text": "I approve.",
+    "scope": "Previously prepared one-line AGENTS.md runtime correction and coordination of missing-tool repair; no GUI, install, push or completed-review acceptance inferred."
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Current repository product contract and agent rules; runtime documentation corrected with explicit approval",
+      "status": "fully-reviewed",
+      "sha256": "55032999f5aab66b2fa1d39a37c2d952c46803f39b1b3e96872ea9b55ee3f194",
+      "lineCount": 188,
+      "reviewedRanges": [
+        [
+          1,
+          188
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "ad153e27992926a9af0f94da24739bc17b387502",
+      "readingMethod": "Prior complete reading plus independently reviewed exact one-line documentation diff; all other bytes match the prior full-read snapshot.",
+      "priorReadingEvidence": {
+        "report": ".beads/reports/2026-10-20-tocktutor-related-documentation-review.json",
+        "reportSha256": "abe581f5276d40a2b6a65bc6c8dc901eb5d84c07c68937885d8b168eea39aadd",
+        "originalRanges": [
+          [
+            1,
+            188
+          ]
+        ],
+        "completeAttestation": null
+      },
+      "priorSourceSha256": "55f125379ad79111ef44da5e30850829bb4184b36324056b9760c75e377b6e2a",
+      "changedRanges": [
+        [
+          19,
+          19
+        ]
+      ],
+      "inheritedUnchangedRanges": [
+        [
+          1,
+          18
+        ],
+        [
+          20,
+          188
+        ]
+      ],
+      "findingIds": [
+        "DOC-01"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "DOC-01",
+      "severity": "P3",
+      "title": "Project instructions named an obsolete DSH runtime version",
+      "path": "AGENTS.md",
+      "impact": "The Runtime table could direct maintainers toward a different runtime than the exact pinned package contract.",
+      "status": "fixed with explicit human approval",
+      "fixStatus": "fixed",
+      "fixCommit": "ad153e27992926a9af0f94da24739bc17b387502",
+      "verificationStatus": "Exact one-line change verified against unchanged dsh-source.json0.1.2-rc.1; git diff --check passed; all other AGENTS.md bytes match prior full reading.",
+      "permissionPending": false,
+      "permissionGranted": true,
+      "applied": true
+    }
+  ],
+  "verification": {
+    "oneLineOnly": true,
+    "pinnedVersion": "0.1.2-rc.1",
+    "otherReviewedSourceHashesMatched": 1169,
+    "patch": ".beads/reports/2026-10-20-tocktutor-agents-runtime-pin.patch",
+    "patchSha256": "c08153e788278f429621d09a00b0290972e486d2a72400f936674b095c73e865",
+    "docOnly": true,
+    "testsNotRequired": true
+  },
+  "limitations": [
+    "This documentation correction changes no runtime or generated outputs.",
+    "Locked dependency repair is owned by the Launcher session. No concurrent package/install/test/build or repository-report mutation is performed during its exclusive window.",
+    "Required guarded Desktop/native/installed behavior, screenshots and human visual acceptance remain open."
+  ]
+}

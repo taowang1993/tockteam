@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "3d807f88ae77568e1571d5d2cd7d06cddc13c321",
+  "sourceFixCommit": "f3009f80",
+  "testPortabilityCommit": "3d807f88ae77568e1571d5d2cd7d06cddc13c321",
+  "files": [
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "purpose": "Shared packaged verification environment and dependency-discovery controls",
+      "status": "fully-reviewed",
+      "sha256": "2897954f64e66f4027da28471601d33ca3e7542a285931355d831a857d3aa70b",
+      "lineCount": 1340,
+      "reviewedRanges": [
+        [
+          1,
+          1340
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "readingMethod": "Prior complete1335-line reading plus exact unchanged-byte inheritance and independently read six new/changed lines, with190-262 context; not a second reread of unchanged lines.",
+      "priorReading": {
+        "report": ".beads/reports/2026-10-20-tocktutor-launcher-smoke-review.json",
+        "reportSha256": "2f5869847b78b9c9a68da5b64ff79e45a39d96c51eb0c52a4b7db8c51f3a9fe3",
+        "originalRanges": [
+          "1-1335"
+        ],
+        "completeAttestation": null
+      },
+      "priorSourceSha256": "897d50479078738db2a5febfd53a0d93307e5aea319b239330ca0f3fd100952d",
+      "inheritance": {
+        "path": "scripts/launcher-packaged-smoke.mjs",
+        "priorLineCount": 1335,
+        "lineCount": 1340,
+        "sha256": "2897954f64e66f4027da28471601d33ca3e7542a285931355d831a857d3aa70b",
+        "inheritedUnchangedRanges": [
+          [
+            1,
+            146
+          ],
+          [
+            148,
+            206
+          ],
+          [
+            210,
+            220
+          ],
+          [
+            222,
+            225
+          ],
+          [
+            227,
+            1340
+          ]
+        ],
+        "independentlyReadNewRanges": [
+          [
+            147,
+            147
+          ],
+          [
+            207,
+            209
+          ],
+          [
+            221,
+            221
+          ],
+          [
+            226,
+            226
+          ]
+        ],
+        "reviewedContextRanges": [
+          [
+            190,
+            262
+          ]
+        ],
+        "fullCurrentCoverage": 1340,
+        "test": {
+          "path": "tests/launcher-package-dependencies.test.ts",
+          "sha256": "7629b37d4c1166755d26b8d6d95d00869691961642640301ac6a4532863c7bea",
+          "lineCount": 83,
+          "fullRead": true
+        }
+      },
+      "findingIds": [
+        "PKG-DEPENDENCIES-01"
+      ]
+    },
+    {
+      "path": "tests/launcher-package-dependencies.test.ts",
+      "purpose": "Actual pinned pnpm workspace lookup and caller-environment rollback regression",
+      "status": "fully-reviewed",
+      "sha256": "7629b37d4c1166755d26b8d6d95d00869691961642640301ac6a4532863c7bea",
+      "lineCount": 83,
+      "reviewedRanges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewNotes": "Full final file read, including private fixture, disabled install scripts/network, successful child cleanup before root removal and portable caller-state restoration.",
+      "findingIds": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "PKG-DEPENDENCIES-01",
+      "severity": "P2",
+      "title": "A package-manager folder lookup could reinstall existing dependencies",
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "impact": "Temporary smoke profiles left pnpm11.21 dependency verification at its install default. Electron-builder workspace discovery could turn pnpm exec pwd into a dependency installation instead of a read-only lookup, changing build-tool state.",
+      "affectedPaths": [
+        "scripts/launcher-packaged-smoke.mjs",
+        "tests/launcher-package-dependencies.test.ts"
+      ],
+      "fixStatus": "fixed",
+      "status": "fixed; independently reproduced against exact original and current source",
+      "fixCommit": "f3009f80",
+      "fix": "Force both recognized environment-key aliases to disable automatic installs in constructed child environments and scoped package operations, then restore the caller state in finally.",
+      "verificationStatus": "Exact original helper fails both actual pnpm/caller-scope regressions, including a real private dependency installation. Current34/34 focused tests and root noEmit pass; all observed processes stopped; shared inputs/outputs unchanged.",
+      "limitations": "Exact attribution of the earlier checkout dependency loss remains untraced. The controlled first-party fixture, not the original loss, establishes this source defect.",
+      "ownerIssue": "tockteam-qwzg.7.8.2",
+      "reviewIssue": "tockteam-sri5.71",
+      "verificationReports": [
+        {
+          "path": ".beads/reports/tocktutor-package-guard-original-check.json",
+          "sha256": "7e8ff4e77483503bffd90ea17bb1c0a0989897e095455e3d6e50018c74a71393"
+        },
+        {
+          "path": ".beads/reports/tocktutor-post-repair-focused-checks.json",
+          "sha256": "12bf81c40d3bd36f86784d0d06d80fbdf3dc9a70413afaeacda2c3ecfb23af66"
+        }
+      ]
+    }
+  ],
+  "sourceReviewFindingsRemaining": 0,
+  "verification": {
+    "original": {
+      "path": ".beads/reports/tocktutor-package-guard-original-check.json",
+      "sha256": "7e8ff4e77483503bffd90ea17bb1c0a0989897e095455e3d6e50018c74a71393"
+    },
+    "current": {
+      "path": ".beads/reports/tocktutor-post-repair-focused-checks.json",
+      "sha256": "12bf81c40d3bd36f86784d0d06d80fbdf3dc9a70413afaeacda2c3ecfb23af66"
+    },
+    "originalSource": {
+      "commit": "ad153e27992926a9af0f94da24739bc17b387502",
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "sha256": "897d50479078738db2a5febfd53a0d93307e5aea319b239330ca0f3fd100952d"
+    },
+    "method": "A private Node load hook substitutes exact versioned original bytes at the original file URL. The current committed test exercises the public exports; no checkout source is edited.",
+    "loader": {
+      "path": "/tmp/tocktutor-package-guard-loader.mjs",
+      "sha256": "4df4e0295bda7d25c6add9b095aed9a29ba48d137855ab098c3a7293e829d568",
+      "contents": "import{readFileSync}from'node:fs';\nconst target='file:///Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs';\nexport async function load(url,context,nextLoad){if(url===target)return{format:'module',source:readFileSync('/tmp/tocktutor-package-guard-original.mjs','utf8'),shortCircuit:true};return nextLoad(url,context);}\n"
+    },
+    "registration": {
+      "path": "/tmp/tocktutor-package-guard-register.mjs",
+      "sha256": "cf980e763923a34a3d4da4aedf16c58d1727b9990b130b4281dd9159c2f212c1",
+      "contents": "import{register}from'node:module';register('./tocktutor-package-guard-loader.mjs',import.meta.url);\n"
+    },
+    "originalTests": 2,
+    "originalFailures": 2,
+    "currentFocusedPasses": 34,
+    "currentNoEmitExit": 0,
+    "ownedPrivateStoreAndTempRootRemoved": true
+  },
+  "limitations": [
+    "Verification helper and controlled Node/pnpm fixture only; no product app, native module, account, Keychain or installed behavior.",
+    "New test cleanup and Windows environment-alias review points were corrected in the owning source before final acceptance; no Windows execution claim.",
+    "Required guarded Desktop/native/installed behavior, screenshots and human visual acceptance stay open."
+  ]
+}

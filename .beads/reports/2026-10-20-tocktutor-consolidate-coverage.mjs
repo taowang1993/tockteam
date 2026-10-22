@@ -43,6 +43,8 @@ const reports = [
   'shared-provider-source-review',
   'terminal-workflow-source-review', 'content-alignment-review',
   '.beads/reports/2026-10-21-tocktutor-main-oauth-boundary-review.json',
+  '.beads/reports/tocktutor-doc01-approved-review.json',
+  '.beads/reports/tocktutor-package-guard-review.json',
 ]
 const accepted = []
 const staleAttestations = []
@@ -307,6 +309,25 @@ ledger.finalVerification.currentSourceContinuation = ['main-oauth-current-checks
 ledger.finalVerification.historicalGateQualification = 'October20 gates stay pinned to their recorded inputs. October21 focused checks/types and root reproduction cover the shared Main change and test-only fixture corrections; previous packaged/native acceptance is not promoted.'
 const environmentBlockerPath = '.beads/reports/2026-10-21-tocktutor-dependency-blocker.json'
 if (existsSync(environmentBlockerPath)) ledger.finalVerification.environmentBlocker = { report: environmentBlockerPath, sha256: hash(readFileSync(environmentBlockerPath)), status: 'Local dependency files missing; owner investigation/repair approval pending', passingChecksQualification: 'Earlier source/types/build/test results retain their recorded source and environment; no passing current dependency/package/installed gate is claimed.' }
+const approvedDocPath = '.beads/reports/tocktutor-doc01-approved-review.json'
+if (existsSync(approvedDocPath)) {
+  const report = JSON.parse(readFileSync(approvedDocPath, 'utf8'))
+  assert.equal(report.findings.find(finding => finding.id === 'DOC-01').applied, true)
+  assert.equal(hash(readFileSync('AGENTS.md')), report.files[0].sha256)
+  ledger.finalVerification.permissionPending = null
+  ledger.finalVerification.approvedDocumentationCorrection = { report: approvedDocPath, sha256: hash(readFileSync(approvedDocPath)), finding: 'DOC-01', applied: true }
+}
+const postRepairPath = '.beads/reports/tocktutor-post-repair-verification.json'
+if (existsSync(postRepairPath)) {
+  const report = JSON.parse(readFileSync(postRepairPath, 'utf8'))
+  assert.equal(report.checks.rootNoEmitPassed, true)
+  assert.equal(report.checks.focusedTests, 34)
+  assert.equal(report.recovery.accepted, true)
+  for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
+  ledger.finalVerification.historicalEnvironmentBlocker = ledger.finalVerification.environmentBlocker
+  ledger.finalVerification.environmentBlocker = null
+  ledger.finalVerification.environmentRecovery = { report: postRepairPath, sha256: hash(readFileSync(postRepairPath)), sourceRevision: report.sourceRevision, checks: report.checks, limitations: report.remaining }
+}
 const supersededPath = '.beads/reports/2026-10-20-tocktutor-superseded-attempt-evidence.json'
 if (existsSync(supersededPath)) {
   const report = JSON.parse(readFileSync(supersededPath, 'utf8'))
