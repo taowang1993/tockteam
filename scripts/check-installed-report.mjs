@@ -5,11 +5,11 @@ import { readFile } from 'node:fs/promises'
 import { dirname, join, posix, resolve, win32 } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { pathContainedSync } from './path-identity.mjs'
+import { LAUNCHER_CSP } from '../src/launcher-security.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const EXPECTED_ROOTS = Object.freeze(['dsh-runtime', 'node-runtime', 'tockteam-desktop.png', 'lib/tockteam/cli.js', 'lib/tockteam/package.json', 'bin/tockteam', 'bin/tockteam.cmd'])
 const EXPECTED_LAUNCHER_API_KEYS = Object.freeze(['cancelAction', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onLocale', 'onTheme', 'onTrustedRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction'])
-const EXPECTED_LAUNCHER_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'"
 
 function failure(failures, condition, message) {
   if (!condition) failures.push(message)
@@ -64,7 +64,7 @@ function inspectPackage(failures, packageInventory, renderer, installRoot, expec
   const security = renderer.security
   failure(failures, security?.appPath === packageInventory?.appPath && security?.appPathUsesAsar === true && security?.launcherSessionPartition === 'persist:tockteam-launcher' && security?.sessionMatches === true, 'installed renderer security evidence is incomplete')
   failure(failures, JSON.stringify(launcher?.apiKeys) === JSON.stringify(EXPECTED_LAUNCHER_API_KEYS), 'installed renderer bridge differs from the exact contract')
-  failure(failures, launcher?.csp === EXPECTED_LAUNCHER_CSP && launcher?.hasNodeProcess === false && launcher?.hasRequire === false, 'installed renderer security boundary differs from the exact contract')
+  failure(failures, launcher?.csp === (expected.launcherCsp ?? LAUNCHER_CSP) && launcher?.hasNodeProcess === false && launcher?.hasRequire === false, 'installed renderer security boundary differs from the exact contract')
   failure(failures, launcher?.notificationPermission === 'denied' && launcher?.ready === 'true' && launcher?.title === 'TockLauncher', 'installed renderer launcher evidence is incomplete')
   failure(failures, renderer.search?.sourceExtension === 'Base64Conversion', 'installed renderer action evidence is incomplete')
   failure(failures, renderer.settingsRoundTrip?.changed === 0.6 && renderer.settingsRoundTrip?.restored === 0.5, 'installed renderer settings evidence is incomplete')

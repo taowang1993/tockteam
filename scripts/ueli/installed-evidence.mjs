@@ -13,9 +13,10 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const defaultRepoRoot = path.resolve(scriptDir, '../..')
 const PLATFORMS = Object.freeze(['macOS', 'Windows', 'Linux'])
 const REPORT_PLATFORM_BY_CATALOG_PLATFORM = Object.freeze({ macOS: 'darwin', Windows: 'win32', Linux: 'linux' })
-// These exact producer reports retain their original 65-image contract.
+// These exact producer reports retain their original image and CSP contracts.
 // New or modified report bytes must satisfy the current installed contract.
 const HISTORICAL_REPORT_COMMIT = 'a6326d274358413e613c62854c424cabd37b1063'
+const HISTORICAL_REPORT_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'"
 const HISTORICAL_REPORT_HASHES = Object.freeze({
   darwin: '2798be16a4fd3a1a4673723f518d8bd105b99d1f3da5d5fbefd559799d0442d6',
   win32: '68150e98be6c09db8e4023c846607fc0d15e59d5cd63cfe8d68e0a5e1efd4009',
@@ -113,7 +114,7 @@ function validateCheckedInEvidence(failures, row) {
     ...(evidence.commit === HISTORICAL_REPORT_COMMIT
       && report?.sourceCommit === HISTORICAL_REPORT_COMMIT
       && evidence.reportSha256 === HISTORICAL_REPORT_HASHES[expectedPlatform]
-      && reportHash === evidence.reportSha256 ? { assetCount: 65 } : {}),
+      && reportHash === evidence.reportSha256 ? { assetCount: 65, launcherCsp: HISTORICAL_REPORT_CSP } : {}),
   })
   failure(failures, reportResult.failures.length === 0, `verified row report failed full ${String(row.platform)} validation: ${reportResult.failures.join('; ')}`)
   if (row.id === 'macOS:shortcut-second-instance') {

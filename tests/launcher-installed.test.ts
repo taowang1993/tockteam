@@ -12,6 +12,7 @@ import {
   inspectInstalledEvidenceWorkflow,
 } from '../scripts/ueli/installed-evidence.mjs'
 import { inspectInstalledReport } from '../scripts/check-installed-report.mjs'
+import { LAUNCHER_CSP } from '../src/launcher-security.ts'
 import {
   PACKAGED_PREPARATION_PLAN,
   canonicalPath,
@@ -772,7 +773,10 @@ test('installed evidence catalog owns validated hosted proof on every platform',
   assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, [])
   const unknownHistoricalPin = structuredClone(catalog)
   unknownHistoricalPin.rows[0]!.evidence!.reportSha256 = 'b'.repeat(64)
-  assert.ok(inspectInstalledEvidenceCatalog(unknownHistoricalPin).failures.some(failure => failure.includes('launcher asset inventory is incomplete')))
+  const untrustedHistoricalFailures = inspectInstalledEvidenceCatalog(unknownHistoricalPin).failures
+  assert.ok(untrustedHistoricalFailures.some(failure => failure.includes('launcher asset inventory is incomplete')))
+  assert.ok(untrustedHistoricalFailures.some(failure => failure.includes('renderer security boundary differs')))
+  assert.ok(untrustedHistoricalFailures.some(failure => failure.includes('report hash differs')))
   assert.deepEqual(new Set(catalog.rows.map(row => row.platform)), new Set(['macOS', 'Windows', 'Linux']))
   assert.deepEqual(inspectInstalledEvidenceCatalog({ ...catalog, rows: catalog.rows.slice(1) }).failures.filter(failure => failure.includes('required installed evidence row is missing')), ['required installed evidence row is missing: macOS:artifact-build'])
   const invalidPlatform = structuredClone(catalog)
@@ -816,7 +820,7 @@ test('installed report validation requires complete platform lifecycle evidence'
   const roots = ['dsh-runtime', 'node-runtime', 'tockteam-desktop.png', 'lib/tockteam/cli.js', 'lib/tockteam/package.json', 'bin/tockteam', 'bin/tockteam.cmd']
   const packageInventory = { version: '0.1.14', appId: 'ai.deepseek.tockteam-desktop', productName: 'TockTeam Desktop', assetCount: 66, assetsVerified: true, noticesVerified: true, appPathUsesAsar: true, appPath, extraResources: { roots }, vendorScan: { scope: 'bounded-no-follow', maxDepth: 2, maxEntries: 4096, checkedEntries: 114, forbiddenSourceFound: false, launcherSourceAbsent: true } }
   const rendererFor = (rendererAppPath: string) => ({
-    launcher: { apiKeys: ['cancelAction', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onLocale', 'onTheme', 'onTrustedRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction'], csp: "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'", hasNodeProcess: false, hasRequire: false, notificationPermission: 'denied', ready: 'true', title: 'TockLauncher' },
+    launcher: { apiKeys: ['cancelAction', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onLocale', 'onTheme', 'onTrustedRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction'], csp: LAUNCHER_CSP, hasNodeProcess: false, hasRequire: false, notificationPermission: 'denied', ready: 'true', title: 'TockLauncher' },
     runtimeArchitecture: 'x64',
     search: { sourceExtension: 'Base64Conversion' },
     security: { appPath: rendererAppPath, appPathUsesAsar: true, launcherSessionPartition: 'persist:tockteam-launcher', sessionMatches: true },
@@ -834,13 +838,17 @@ test('installed report validation requires complete platform lifecycle evidence'
     },
   }
   const expected = { appId: 'ai.deepseek.tockteam-desktop', platform: 'win32', productName: 'TockTeam Desktop', version: '0.1.14' }
-  assert.equal(inspectInstalledReport(report, expected).failures.length, 0)
+  assert.deepEqual(inspectInstalledReport(report, expected).failures, [])
   for (const assetCount of [65, 67]) {
     const invalidPackage = { ...packageInventory, assetCount }
     const invalidInstall = { ...report, installed: { ...report.installed, package: invalidPackage } }
     assert.deepEqual(inspectInstalledReport(invalidInstall, expected).failures, ['post-install launcher asset inventory is incomplete'])
     const invalidReinstall = { ...report, installed: { ...report.installed, reinstall: { ...report.installed.reinstall, package: invalidPackage } } }
     assert.deepEqual(inspectInstalledReport(invalidReinstall, expected).failures, ['post-install launcher asset inventory is incomplete'])
+  }
+  for (const csp of [LAUNCHER_CSP.replace("font-src 'self' data:; ", ''), LAUNCHER_CSP.replace("connect-src 'none'", 'connect-src *')]) {
+    const invalidPolicy = { ...report, installed: { ...report.installed, renderer: { ...renderer, launcher: { ...renderer.launcher, csp } } } }
+    assert.deepEqual(inspectInstalledReport(invalidPolicy, expected).failures, ['installed renderer security boundary differs from the exact contract'])
   }
   for (const apiKeys of [renderer.launcher.apiKeys.filter(key => key !== 'trustedRaycastFirstUse'), [...renderer.launcher.apiKeys, 'unreviewedHostAccess'].sort()]) {
     const drifted = { ...report, installed: { ...report.installed, renderer: { ...renderer, launcher: { ...renderer.launcher, apiKeys } } } }
