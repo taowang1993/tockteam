@@ -120,7 +120,7 @@ test('a later root build receipt requires an external digest and bounded output 
   const { createHash } = await import('node:crypto')
   const root = mkdtempSync(join(tmpdir(),'tocktutor-output-receipt-'))
   context.after(()=>rmSync(root,{recursive:true,force:true}))
-  const path = join(root,'build.json'), outputs = [{path:'dist/main.js',sha256:'a'.repeat(64)}]
+  const path = join(root,'build.json'), outputs = [{path:'dist/main.js',sha256:'a'.repeat(64)}, {path:'dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE',sha256:'c'.repeat(64)}]
   const put = (value: unknown) => { const bytes=JSON.stringify(value);writeFileSync(path,bytes);return createHash('sha256').update(bytes).digest('hex') }
   const digest = put({outputs})
   assert.deepEqual(readInstalledRootOutputs(path,digest),outputs)

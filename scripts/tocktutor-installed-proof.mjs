@@ -148,7 +148,7 @@ export function readInstalledRootOutputs(path, expectedSha256) {
   assert.ok(Array.isArray(outputs) && outputs.length > 0, 'Root output list is empty')
   const seen = new Set()
   for (const output of outputs) {
-    assert.ok(typeof output.path === 'string' && (output.path === 'host.d.ts' || output.path.startsWith('dist/') && output.path.split('/').every(part => /^[A-Za-z0-9_.-]+$/u.test(part) && part !== '.' && part !== '..')), 'Invalid root output path')
+    assert.ok(typeof output.path === 'string' && (output.path === 'host.d.ts' || output.path.startsWith('dist/') && output.path.split('/').every(part => /^[A-Za-z0-9_.@-]+$/u.test(part) && part !== '.' && part !== '..')), 'Invalid root output path')
     assert.match(output.sha256 ?? '', /^[a-f0-9]{64}$/u, 'Invalid root output digest')
     assert.equal(seen.has(output.path), false, 'Duplicate root output'); seen.add(output.path)
   }
