@@ -197,7 +197,7 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
   await page.keyboard.press('Escape')
   const close = button('Close Utility Panel')
   if (await close.isVisible()) await close.click()
-  const assistant = button('Toggle Assistant Panel')
+  const assistant = button('Open Assistant')
   if (await assistant.isVisible() && await assistant.getAttribute('aria-expanded') === 'true') await assistant.click()
   await openNote(paths.comparison)
   await mode('live-preview')
@@ -353,7 +353,7 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
       await shot(0, { route: new URL(page.url()).pathname, text: [surface.id === 'settings' ? 'Appearance' : 'Marketplace'] }); break
     }
     case 'assistant':
-      await click('Toggle Assistant Panel')
+      await click('Open Assistant')
       await shot(0, { ...note, mode: 'live-preview', text: ['What can I help you with?'] }, { noPromptSent: true }); break
     case 'base': case 'canvas':
       await openNote(paths[surface.id])
