@@ -47,6 +47,7 @@ const reports = [
   '.beads/reports/tocktutor-package-guard-review.json',
   '.beads/reports/tocktutor-package-and-installed-review.json',
   '.beads/reports/tocktutor-main-display-review.json',
+  '.beads/reports/tocktutor-installed-review.json',
 ]
 const accepted = []
 const staleAttestations = []
@@ -335,29 +336,61 @@ if (existsSync(postRepairPath)) {
   ledger.finalVerification.environmentRecovery = { report: postRepairPath, sha256: hash(readFileSync(postRepairPath)), sourceRevision: report.sourceRevision, checks: report.checks, limitations: report.remaining }
 }
 const staticPackagePath = '.beads/reports/tocktutor-static-package-acceptance.json'
+const installedPath = '.beads/reports/tocktutor-installed-review.json'
+function sourceContinuationsFor(sources) {
+  const sourceContinuations = []
+  for (const source of sources) {
+    const currentSha256 = hash(readFileSync(source.path))
+    if (currentSha256 === source.sha256) continue
+    // Preserve the immutable static receipt. Only exact previously read bytes
+    // inherited by the later current verification review may supersede its tools.
+    assert.ok(existsSync(installedPath), `Historical source drift needs a current review: ${source.path}`)
+    const continuation = JSON.parse(readFileSync(installedPath, 'utf8')).files.find(file => file.path === source.path)
+    assert.equal(continuation?.priorReading?.sourceSha256, source.sha256)
+    assert.equal(continuation?.sha256, currentSha256)
+    assert.equal(continuation?.status, 'fully-reviewed')
+    sourceContinuations.push({ path: source.path, historicalSha256: source.sha256, currentSha256, review: installedPath })
+  }
+  return sourceContinuations
+}
 if (existsSync(staticPackagePath)) {
   const report = JSON.parse(readFileSync(staticPackagePath, 'utf8'))
   for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
-  for (const source of report.sources) assert.equal(hash(readFileSync(source.path)), source.sha256)
+  const sourceContinuations = sourceContinuationsFor(report.sources)
   assert.equal(report.checks.focusedTests, 45)
   assert.equal(report.checks.rootNoEmitPassed, true)
   assert.equal(report.staticPackage.appInstalledOrLaunched, false)
   assert.equal(report.staticPackage.wholePackagedRuntimeCompared, false)
   assert.equal(hash(readFileSync(report.staticPackage.archive.path)), report.staticPackage.archive.sha256)
-  ledger.finalVerification.staticPackaging = { report: staticPackagePath, sha256: hash(readFileSync(staticPackagePath)), sourceRevision: report.sourceRevision, checks: report.checks, acceptedScope: report.staticPackage.acceptedScope, archive: report.staticPackage.archive, limitations: report.remaining, installedOrNativeAcceptance: false }
+  ledger.finalVerification.staticPackaging = { report: staticPackagePath, sha256: hash(readFileSync(staticPackagePath)), sourceRevision: report.sourceRevision, checks: report.checks, acceptedScope: report.staticPackage.acceptedScope, archive: report.staticPackage.archive, limitations: report.remaining, sourceContinuations, installedOrNativeAcceptance: false }
 }
 const desktopPath = '.beads/reports/tocktutor-main-display-review.json'
 if (existsSync(desktopPath)) {
   const report = JSON.parse(readFileSync(desktopPath, 'utf8'))
   for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
-  for (const source of report.files) assert.equal(hash(readFileSync(source.path)), source.sha256)
+  const sourceContinuations = sourceContinuationsFor(report.files)
   assert.equal(report.checks.currentFocusedTests, 29)
   assert.equal(report.checks.rootNoEmitPassed, true)
   assert.equal(report.currentGuiEvidence.screenshotCount, 31)
   assert.equal(report.currentGuiEvidence.cleanupPassed, true)
   assert.equal(report.currentGuiEvidence.humanAcceptance, false)
-  ledger.finalVerification.currentDesktop = { report: desktopPath, sha256: hash(readFileSync(desktopPath)), sourceRevision: report.sourceRevision, authorization: report.authorization, helper: report.helper, checks: report.checks, evidence: report.currentGuiEvidence, independentReview: report.independentReview, unverifiedConcerns: report.unverifiedConcerns, nativeOrInstalledAcceptance: false }
+  ledger.finalVerification.currentDesktop = { report: desktopPath, sha256: hash(readFileSync(desktopPath)), sourceRevision: report.sourceRevision, authorization: report.authorization, helper: report.helper, checks: report.checks, evidence: report.currentGuiEvidence, independentReview: report.independentReview, unverifiedConcerns: report.unverifiedConcerns, sourceContinuations, qualification: 'Generic Desktop receipt stays pinned to its original verifier bytes; later current verifier changes have exact prior-reading inheritance and separate tests/private-package proof.', nativeOrInstalledAcceptance: false }
   ledger.finalVerification.overallStatus = 'incomplete;27 approved main-display Desktop fixture scenes pass; native/installed and human acceptance remain pending'
+  ledger.finalVerification.unresolvedGates = report.remaining
+}
+if (existsSync(installedPath)) {
+  const report = JSON.parse(readFileSync(installedPath, 'utf8'))
+  for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
+  for (const source of report.files) assert.equal(hash(readFileSync(source.path)), source.sha256)
+  assert.equal(report.checks.focusedTests, 82)
+  assert.equal(report.checks.rootNoEmitPassed, true)
+  assert.equal(report.privateInstalled.cleanupPassed, true)
+  assert.equal(report.privateInstalled.originalAndCopyAsarUnchanged, true)
+  assert.equal(report.privateInstalled.userApplicationsModified, false)
+  assert.equal(report.privateInstalled.humanAcceptance, false)
+  assert.equal(hash(readFileSync(report.privateInstalled.result.path)), report.privateInstalled.result.sha256)
+  ledger.finalVerification.currentPrivateInstalled = { report: installedPath, sha256: hash(readFileSync(installedPath)), sourceRevision: report.sourceRevision, checks: report.checks, evidence: report.privateInstalled, independentReview: report.independentReview, startupQualification: report.startupQualification, unverifiedConcerns: report.unverifiedConcerns, fullSystemInstalledAcceptance: false }
+  ledger.finalVerification.overallStatus = report.overallStatus
   ledger.finalVerification.unresolvedGates = report.remaining
 }
 const supersededPath = '.beads/reports/2026-10-20-tocktutor-superseded-attempt-evidence.json'
