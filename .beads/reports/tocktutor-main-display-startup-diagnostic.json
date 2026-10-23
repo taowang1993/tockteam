@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-sri5.86",
+  "confirmedSourceFinding": false,
+  "crash": {
+    "sourcePath": "/Users/taowang/Library/Logs/DiagnosticReports/Electron-2026-10-23-092047.ips",
+    "sha256": "8fadbfa39d7828c9626eae1fd5ef39324fe0e90bd1fc8f520f3d0a8ec0e1f507",
+    "pid": 14103,
+    "process": "Electron",
+    "electronVersion": "42.3.0",
+    "osVersion": "macOS 26.6.2 (25G83)",
+    "procLaunch": "2026-10-23 09:20:38.1324 +0800",
+    "captureTime": "2026-10-23 09:20:44.1731 +0800",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000001098",
+      "rawCodes": [
+        1,
+        4248
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000001098"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 14103
+    },
+    "faultingThread": 0,
+    "nearestSymbolFrames": [
+      {
+        "imageOffset": 77797084,
+        "symbol": "_v8_internal_Node_Print(void*)",
+        "symbolLocation": 11029800,
+        "imageIndex": 1
+      },
+      {
+        "imageOffset": 44762880,
+        "symbol": "node::PrincipalRealm::timers_callback_function() const",
+        "symbolLocation": 164748,
+        "imageIndex": 1
+      },
+      {
+        "imageOffset": 44073428,
+        "symbol": "node::sqlite::DatabaseSync::ShouldIgnoreSQLiteError()",
+        "symbolLocation": 365312,
+        "imageIndex": 1
+      },
+      {
+        "imageOffset": 43816876,
+        "symbol": "node::sqlite::DatabaseSync::ShouldIgnoreSQLiteError()",
+        "symbolLocation": 108760,
+        "imageIndex": 1
+      },
+      {
+        "imageOffset": 43816688,
+        "symbol": "node::sqlite::DatabaseSync::ShouldIgnoreSQLiteError()",
+        "symbolLocation": 108572,
+        "imageIndex": 1
+      },
+      {
+        "imageOffset": 44158552,
+        "symbol": "node::sqlite::DatabaseSync::ShouldIgnoreSQLiteError()",
+        "symbolLocation": 450436,
+        "imageIndex": 1
+      },
+      {
+        "imageOffset": 44158252,
+        "symbol": "node::sqlite::DatabaseSync::ShouldIgnoreSQLiteError()",
+        "symbolLocation": 450136,
+        "imageIndex": 1
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "sourceRevision": "f3b638e7169b6a763fb4f5f82762c569ce48597f",
+      "privateRoot": "/private/tmp/tocktutor-main-display.noindex-PCIjRC",
+      "failure": "AssertionError [ERR_ASSERTION]: Error: page.reload: net::ERR_CONNECTION_REFUSED\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n\n\nfalse !== true\n\n    at main (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:156:12)",
+      "exit": {
+        "code": null,
+        "signal": "SIGSEGV"
+      },
+      "cleanupPassed": true,
+      "remainingOwned": [],
+      "changedOutputs": []
+    },
+    {
+      "sourceRevision": "f3b638e7169b6a763fb4f5f82762c569ce48597f",
+      "privateRoot": "/private/tmp/tocktutor-main-display.noindex-SEMXsq",
+      "failure": "AssertionError [ERR_ASSERTION]: Error: page.reload: net::ERR_CONNECTION_REFUSED\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n\n\nfalse !== true\n\n    at main (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:156:12)",
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "cleanupPassed": true,
+      "remainingOwned": [],
+      "changedOutputs": []
+    }
+  ],
+  "observations": [
+    "Two actual early forced-reload attempts failed with connection refused before screenshots.",
+    "The first capture ended2026-10-23T01:20:43.977Z; the owned native crash record time is01:20:44.173Z, approximately0.2s later during teardown. This timing does not identify its cause.",
+    "The readiness-only public-dialog wait before the initial reload was added in cdf98a52. Later attempts reached the app; f25b2f35 completes all27 selected scenes/31 screenshots.",
+    "Nearest symbol names have large offsets and do not establish a SQLite, Node or V8 root cause.",
+    "No retired PID was reprobed and no Keychain prompt was triggered. Raw Desktop log/runtime-token URLs and unrelated crash metadata were not published."
+  ],
+  "status": "unverified native startup/teardown concern; no product source defect attributed and no graceful-quit claim"
+}

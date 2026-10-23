@@ -1,0 +1,86 @@
+{
+  "publication": "New review evidence only; original gallery/baselines unchanged",
+  "authorization": {
+    "source": "Direct human instruction in this conversation on2026-10-23",
+    "text": "You can launch electron in the main display.",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "allObservedOwnedTreesStopped": true,
+  "canonicalTheme": true,
+  "humanAcceptance": false,
+  "screenshots": [
+    {
+      "file": "tocktutor-editor-reading.png",
+      "sha256": "af3a81b4141da35ba1950cf9dde2cfe6511fba652d1358313da2c3c5eefc9846",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "reading",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "dark",
+      "rootSkin": null,
+      "bodySkin": null
+    },
+    {
+      "file": "tocktutor-editor-live-preview.png",
+      "sha256": "41663333d254d389209de088a6d16174231bb0319af1289c852013698104788c",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "dark",
+      "rootSkin": null,
+      "bodySkin": null
+    },
+    {
+      "file": "tocktutor-live-preview-lower.png",
+      "sha256": "fed9b3e823e02df2d222194448a262710d31f92045042a3c559d83f964037066",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "dark",
+      "rootSkin": null,
+      "bodySkin": null
+    },
+    {
+      "file": "tocktutor-editor-source.png",
+      "sha256": "fad48c114e3e66cf197f9ed2380cd18b45f6a51586a86d738ef11f2bebc89ae8",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "source",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "dark",
+      "rootSkin": null,
+      "bodySkin": null
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "startedAt": "2026-10-23T01:23:38.435Z",
+  "privateRoot": "/private/tmp/tocktutor-main-display.noindex-SEMXsq",
+  "sourceRevision": "f3b638e7169b6a763fb4f5f82762c569ce48597f",
+  "authorization": {
+    "source": "Direct human instruction in this conversation on2026-10-23",
+    "text": "You can launch electron in the main display.",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "selected": [
+    "reading",
+    "live-preview",
+    "source",
+    "note-actions",
+    "command-palette",
+    "new-note",
+    "search",
+    "recovery",
+    "properties",
+    "backlinks",
+    "bookmarks",
+    "graph",
+    "attachments",
+    "note-tools",
+    "workspaces",
+    "vault",
+    "settings",
+    "assistant",
+    "reviews",
+    "base",
+    "canvas",
+    "image-viewer",
+    "image-resizing",
+    "mermaid",
+    "mermaid-editing",
+    "imported-properties",
+    "new-tab"
+  ],
+  "launched": true,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "qualifications": [
+    "Real Desktop with isolated fixture; no user app/profile/clipboard/Keychain or Raycast extension/account use.",
+    "Renderer emulation does not prove physical window size or native permission/dialog/installed-app behavior.",
+    "No human visual acceptance is inferred."
+  ],
+  "protectedOutputCount": 886,
+  "launch": {
+    "rootPid": 14785,
+    "executable": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+    "executableSha256": "03e1f18f7d123bab134f38686759010e0f4c76d5d185704714696f0304cf059f",
+    "args": [
+      "--use-mock-keychain",
+      "--user-data-dir=/private/tmp/tocktutor-main-display.noindex-SEMXsq/user-data",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=58110",
+      "/private/tmp/tocktutor-main-display.noindex-SEMXsq/entry.mjs"
+    ],
+    "launchedAt": "2026-10-23T01:24:21.958Z",
+    "preservedHome": "/Users/taowang",
+    "nativeIdentity": {
+      "pid": 14785,
+      "parent": 14765,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:21 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/tocktutor-main-display.noindex-SEMXsq/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=58110 /private/tmp/tocktutor-main-display.noindex-SEMXsq/entry.mjs"
+    }
+  },
+  "display": {
+    "displayId": 1,
+    "primaryDisplayId": 1,
+    "windowId": 1,
+    "bounds": {
+      "x": 0,
+      "y": 33,
+      "width": 1280,
+      "height": 840
+    },
+    "workArea": {
+      "x": 0,
+      "y": 33,
+      "width": 1512,
+      "height": 949
+    },
+    "onMainDisplay": true,
+    "provider": "user-authorized-main-display"
+  },
+  "capture": {
+    "output": "/private/tmp/tocktutor-main-display.noindex-SEMXsq/captures-1792718662650-14765",
+    "proof": "/private/tmp/tocktutor-main-display.noindex-SEMXsq/captures-1792718662650-14765/proof.json",
+    "captureChecksPassed": false,
+    "screenshots": []
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Error: page.reload: net::ERR_CONNECTION_REFUSED\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n\n\nfalse !== true\n\n    at main (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:156:12)",
+  "observedProcessTree": [
+    {
+      "pid": 14785,
+      "parent": 14765,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:21 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/tocktutor-main-display.noindex-SEMXsq/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=58110 /private/tmp/tocktutor-main-display.noindex-SEMXsq/entry.mjs"
+    },
+    {
+      "pid": 14788,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:22 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/tocktutor-main-display.noindex-SEMXsq/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,18053697303449443303,4270113927502564305,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10128528601136129101,827780169436355217,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=32"
+    },
+    {
+      "pid": 14789,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:22 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/tocktutor-main-display.noindex-SEMXsq/user-data --shared-files --field-trial-handle=1718379636,r,18053697303449443303,4270113927502564305,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10128528601136129101,827780169436355217,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=34"
+    },
+    {
+      "pid": 14791,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:22 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-SEMXsq/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-SEMXsq --enable-sandbox --remote-debugging-port=58110 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778315058316 --launch-time-ticks=2940347492608 --shared-files --field-trial-handle=1718379636,r,18053697303449443303,4270113927502564305,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10128528601136129101,827780169436355217,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=68"
+    },
+    {
+      "pid": 14797,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:22 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 14818,
+      "parent": 14797,
+      "group": 14818,
+      "birth": "Fri Oct 23 09:24:25 2026",
+      "command": "/private/tmp/tocktutor-main-display.noindex-SEMXsq/artifact/resources/node-runtime/bin/node /private/tmp/tocktutor-main-display.noindex-SEMXsq/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/search-index-child.js"
+    },
+    {
+      "pid": 14824,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:27 2026",
+      "command": "/usr/bin/mdfind kMDItemKind == 'Application'"
+    },
+    {
+      "pid": 14826,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:27 2026",
+      "command": "(Electron Helper )"
+    },
+    {
+      "pid": 14898,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:27 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-SEMXsq/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-SEMXsq --enable-sandbox --remote-debugging-port=58110 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=6 --time-ticks-at-unix-epoch=-1789778315058316 --launch-time-ticks=2940352140610 --shared-files --field-trial-handle=1718379636,r,18053697303449443303,4270113927502564305,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10128528601136129101,827780169436355217,4 --trace-process-track-uuid=3190708991934122588 --seatbelt-client=71"
+    },
+    {
+      "pid": 14906,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:27 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 14907,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:27 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 14908,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:27 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 14910,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:27 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 14911,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:27 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 14912,
+      "parent": 14785,
+      "group": 14785,
+      "birth": "Fri Oct 23 09:24:27 2026",
+      "command": "(plutil)"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "exit": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "securityAgentAppeared": false,
+  "output": "\nDevTools listening on ws://127.0.0.1:58110/devtools/browser/e64eae7b-6964-4235-b0a7-8a5b6cd0b2de\n(node:14785) electron: Failed to load URL: http://127.0.0.1:58135/ with error: ERR_CONNECTION_REFUSED\n(Use `Electron --trace-warnings ...` to show where the warning was created)\n",
+  "changedOutputs": [],
+  "endedAt": "2026-10-23T01:24:27.465Z"
+}

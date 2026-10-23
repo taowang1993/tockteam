@@ -1,0 +1,1408 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+  "reading": {
+    "files": 1175,
+    "lines": 286117,
+    "unreadOrPartialScopedText": 0
+  },
+  "files": [
+    {
+      "path": "scripts/tocktutor-main-display-proof.mjs",
+      "purpose": "Main-display approval, private Desktop fixtures, native process custody, supervised abort and full owned-tree cleanup",
+      "status": "fully-reviewed",
+      "sha256": "d66c35d6ecc7584d3390b5f8f7efd576cd84b90554c350b41e8a451ca10654d7",
+      "lineCount": 205,
+      "reviewedRanges": [
+        [
+          1,
+          205
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "findingIds": [
+        "CAP-05",
+        "CAP-06"
+      ],
+      "readingMethod": "Complete final current source read, including all post-review safety corrections."
+    },
+    {
+      "path": "scripts/tocktutor-graph-proof.mjs",
+      "purpose": "Existing Desktop preparation/bootstrap; narrow opt-in current-stage source and explicitly authorized Electron adapter",
+      "status": "fully-reviewed",
+      "sha256": "b5cad35b0152086dc2e08726f0108993b3e407153ad31b98117c3fd9bfe5eac7",
+      "lineCount": 257,
+      "reviewedRanges": [
+        [
+          1,
+          257
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "findingIds": [],
+      "priorReading": {
+        "report": ".beads/reports/2026-10-20-tocktutor-capture-tooling-review.json",
+        "reportSha256": "8d4605b30516a4be34d526808d95019634ae704c51cf7e3e7cbe5d1d6fb3b411",
+        "originalRanges": [
+          "1-256"
+        ],
+        "completeAttestation": null,
+        "sourceSha256": "b7b0284d90dbf60660a743921b92e4b1243d2bb5737a3e47e855ef2ecd769dd3",
+        "lineCount": 256
+      },
+      "inheritance": {
+        "unchangedRanges": [
+          [
+            1,
+            20
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            24,
+            75
+          ],
+          [
+            81,
+            99
+          ],
+          [
+            101,
+            257
+          ]
+        ],
+        "independentlyReadChangedRanges": [
+          [
+            21,
+            21
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            76,
+            80
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "fullCurrentCoverage": 257
+      },
+      "readingMethod": "Prior complete source reading plus exact unchanged-line inheritance and all new diff/context independently read. Graph helper and current tests additionally reread in full; no second reread claim for unchanged capture code."
+    },
+    {
+      "path": "scripts/capture-tocktutor.mjs",
+      "purpose": "Current loaded-byte witnessing and exact mode/path/theme/geometry capture; public controls, settled Graph/Mermaid/property content, save/recovery and narrowly accounted navigation cancellation",
+      "status": "fully-reviewed",
+      "sha256": "e739c1eeea6f0e99e22d6c91080ec0733370f9bc25f6cdb0866a4a9593262408",
+      "lineCount": 669,
+      "reviewedRanges": [
+        [
+          1,
+          669
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "findingIds": [
+        "CAP-03",
+        "CAP-04",
+        "CAP-07",
+        "CAP-08",
+        "CAP-09",
+        "CAP-10",
+        "CAP-11",
+        "CAP-12"
+      ],
+      "priorReading": {
+        "report": ".beads/reports/2026-10-20-tocktutor-capture-tooling-review.json",
+        "reportSha256": "8d4605b30516a4be34d526808d95019634ae704c51cf7e3e7cbe5d1d6fb3b411",
+        "originalRanges": [
+          "1-583"
+        ],
+        "completeAttestation": null,
+        "sourceSha256": "7ec49cd5268afb8f9c228cd7d7e68e45ea85e92f2a07fc658c37e1320e2f3895",
+        "lineCount": 583
+      },
+      "inheritance": {
+        "unchangedRanges": [
+          [
+            1,
+            119
+          ],
+          [
+            131,
+            139
+          ],
+          [
+            141,
+            154
+          ],
+          [
+            163,
+            164
+          ],
+          [
+            172,
+            183
+          ],
+          [
+            185,
+            199
+          ],
+          [
+            201,
+            232
+          ],
+          [
+            240,
+            258
+          ],
+          [
+            261,
+            263
+          ],
+          [
+            277,
+            278
+          ],
+          [
+            284,
+            288
+          ],
+          [
+            297,
+            299
+          ],
+          [
+            301,
+            302
+          ],
+          [
+            304,
+            306
+          ],
+          [
+            308,
+            318
+          ],
+          [
+            334,
+            355
+          ],
+          [
+            357,
+            359
+          ],
+          [
+            362,
+            380
+          ],
+          [
+            386,
+            386
+          ],
+          [
+            392,
+            400
+          ],
+          [
+            407,
+            448
+          ],
+          [
+            450,
+            462
+          ],
+          [
+            464,
+            465
+          ],
+          [
+            468,
+            479
+          ],
+          [
+            482,
+            489
+          ],
+          [
+            492,
+            493
+          ],
+          [
+            495,
+            495
+          ],
+          [
+            497,
+            497
+          ],
+          [
+            501,
+            502
+          ],
+          [
+            504,
+            510
+          ],
+          [
+            517,
+            518
+          ],
+          [
+            519,
+            528
+          ],
+          [
+            530,
+            538
+          ],
+          [
+            540,
+            559
+          ],
+          [
+            561,
+            578
+          ],
+          [
+            580,
+            585
+          ],
+          [
+            590,
+            590
+          ],
+          [
+            592,
+            669
+          ]
+        ],
+        "independentlyReadChangedRanges": [
+          [
+            120,
+            130
+          ],
+          [
+            140,
+            140
+          ],
+          [
+            155,
+            162
+          ],
+          [
+            165,
+            171
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            200,
+            200
+          ],
+          [
+            233,
+            239
+          ],
+          [
+            259,
+            260
+          ],
+          [
+            264,
+            276
+          ],
+          [
+            279,
+            283
+          ],
+          [
+            289,
+            296
+          ],
+          [
+            300,
+            300
+          ],
+          [
+            303,
+            303
+          ],
+          [
+            307,
+            307
+          ],
+          [
+            319,
+            333
+          ],
+          [
+            356,
+            356
+          ],
+          [
+            360,
+            361
+          ],
+          [
+            381,
+            385
+          ],
+          [
+            387,
+            391
+          ],
+          [
+            401,
+            406
+          ],
+          [
+            449,
+            449
+          ],
+          [
+            463,
+            463
+          ],
+          [
+            466,
+            467
+          ],
+          [
+            480,
+            481
+          ],
+          [
+            490,
+            491
+          ],
+          [
+            494,
+            494
+          ],
+          [
+            496,
+            496
+          ],
+          [
+            498,
+            500
+          ],
+          [
+            503,
+            503
+          ],
+          [
+            511,
+            516
+          ],
+          [
+            529,
+            529
+          ],
+          [
+            539,
+            539
+          ],
+          [
+            560,
+            560
+          ],
+          [
+            579,
+            579
+          ],
+          [
+            586,
+            589
+          ],
+          [
+            591,
+            591
+          ]
+        ],
+        "fullCurrentCoverage": 669
+      },
+      "readingMethod": "Prior complete source reading plus exact unchanged-line inheritance and all new diff/context independently read. Graph helper and current tests additionally reread in full; no second reread claim for unchanged capture code."
+    },
+    {
+      "path": "tests/tocktutor-main-display-proof.test.ts",
+      "purpose": "Inert process ownership, pending-capture abort/disconnect and main-display admission boundary regressions",
+      "status": "fully-reviewed",
+      "sha256": "459c0cad5d1af27165179f89c7d4ebb1258f30af3d561955a9304642c0ef042d",
+      "lineCount": 90,
+      "reviewedRanges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "findingIds": [
+        "CAP-05",
+        "CAP-06"
+      ],
+      "readingMethod": "Complete final current source read, including all post-review safety corrections."
+    },
+    {
+      "path": "tests/tocktutor-capture.test.ts",
+      "purpose": "Strict gallery base/specialized inventory union and exact navigation-cancellation boundary regressions",
+      "status": "fully-reviewed",
+      "sha256": "446d703c0f3fd7a6927fc9121624aa6b8a36b2b6092db1bd9f4b235c2e1a1684",
+      "lineCount": 183,
+      "reviewedRanges": [
+        [
+          1,
+          183
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "findingIds": [
+        "TST-GALLERY-01",
+        "CAP-04"
+      ],
+      "priorReading": {
+        "report": ".beads/reports/2026-10-20-tocktutor-capture-tooling-review.json",
+        "reportSha256": "8d4605b30516a4be34d526808d95019634ae704c51cf7e3e7cbe5d1d6fb3b411",
+        "originalRanges": [
+          "1-148"
+        ],
+        "completeAttestation": null,
+        "sourceSha256": "1aca3e963f330d9b2af2edc6d977c1240f991efa4ce42009a426a9872789e926",
+        "lineCount": 148
+      },
+      "inheritance": {
+        "unchangedRanges": [
+          [
+            1,
+            6
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            32,
+            45
+          ],
+          [
+            48,
+            143
+          ],
+          [
+            157,
+            168
+          ],
+          [
+            170,
+            183
+          ]
+        ],
+        "independentlyReadChangedRanges": [
+          [
+            7,
+            7
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            12,
+            31
+          ],
+          [
+            46,
+            47
+          ],
+          [
+            144,
+            156
+          ],
+          [
+            169,
+            169
+          ]
+        ],
+        "fullCurrentCoverage": 183
+      },
+      "readingMethod": "Prior complete source reading plus exact unchanged-line inheritance and all new diff/context independently read. Graph helper and current tests additionally reread in full; no second reread claim for unchanged capture code."
+    }
+  ],
+  "authorization": {
+    "source": "Direct human instruction in this conversation on2026-10-23",
+    "exactText": "You can launch electron in the main display.",
+    "overrides": "The non-main extended_display-only launch restriction for this review",
+    "retained": [
+      "App-scoped Playwright/CDP",
+      "Private vault/profile/application-data roots",
+      "Preserved HOME and mock Keychain",
+      "No user app/clipboard/account/Keychain or Raycast extension effects",
+      "Complete owned-process cleanup and transactional allowlisted screenshots"
+    ]
+  },
+  "helper": {
+    "path": "/Users/taowang/.agents/extensions/extended-display",
+    "piLinkedPath": "/Users/taowang/.pi/agent/extensions/extended-display",
+    "provider": "Local Pi extension, not an exposed tool in this Codex session",
+    "missingToolNoLongerBlocksAuthorizedMainDisplay": true
+  },
+  "confirmedFindingCount": 11,
+  "priorConfirmedFindings": 31,
+  "overallConfirmedFindings": 42,
+  "newlyIntroducedHarnessFindings": 2,
+  "proofs": [
+    {
+      "path": ".beads/reports/tocktutor-main-display-gallery-red.json",
+      "sha256": "d37bb49d3fd138cbba6adad3477bc362d899e4923ea2afd87aeb955bddbe344f"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-focused-checks.json",
+      "sha256": "9ee1940ec45b6fdc1d2c2412a280b213ea873bbe4306865eb291d79f9bab7dd6"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-supervisor-red.json",
+      "sha256": "e841ec2622f398c389f88dc3ef1b28d3fe69a4a374e31c30eeaa8bdb695c35dd"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-supervisor-green.json",
+      "sha256": "b5476bf3cbeb03a9a695666b80834691fbed3141483bef46cb8dfd88d5c5fefe"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-broader-red.json",
+      "sha256": "0dcf81d79e60b9f350b17d11b3eddc8b55c88c45afffb828d23a9ff80dbceeef"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-broader-red-capture.json",
+      "sha256": "b110ac7658bb24cbae27fbd7fcf59a60d1fbdc92ffb13e0146980ca4b444e2a3"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-initial-independent-review.json",
+      "sha256": "5c1cff17f49654a3da0caa3d0dd5a4bb704a8a32b0373759573d7db030795eea"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-final-independent-review.json",
+      "sha256": "b9bcf214179558693331fb09cf604d2146ecf893c942a38f566019df9bface69"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-search-red.json",
+      "sha256": "f18da15adbb087f50846b746bf366c14c00f67adee17b0ff65e99cef77e08d6e"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-search-red-capture.json",
+      "sha256": "06dbb1505b6a93b75fd5eb1b1d04abd23e9eb980b6670e5051c7954d260315d8"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-recovery-red.json",
+      "sha256": "315c7218b5e397a1011dbc5eebb15bf33553204e8b0eb927ce4cc4872d59e86d"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-recovery-red-capture.json",
+      "sha256": "6e479793054a61422f904951b5f35ed38eac0f141664faa4cf9f6be0895b6111"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-recovery-wait-attempt.json",
+      "sha256": "72fb51f41dd296bb4a6ded8db3fb71c016f1dd2fdf859593a07f44e1a3b478ee"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-recovery-wait-attempt-capture.json",
+      "sha256": "c3b874353fd6996bec038177c552a90ba9ef5d3c3dfa88ca207096b64358257e"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-properties-red.json",
+      "sha256": "c29884de2dd5953f5daee467cff798980f945da7d3e0c925b820b8d6ca95b21f"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-properties-red-capture.json",
+      "sha256": "fb3b0aead6db9f85fe9a79b935440365954e6c7c80aa5a0ff9dcca145e203aeb"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-graph-attempt.json",
+      "sha256": "d68d264dd8143d0d9c642223bbaf6c319b4b7b58842ad196fd89029187d6fda6"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-graph-attempt-capture.json",
+      "sha256": "7fdb13ca5ea5d58c239c0b1a5806f79178245dbdfbb0be0b8a9463764306278e"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-assistant-red.json",
+      "sha256": "b499eebd7cc78e6973627afb71b41a951a3153739589edcbf4145908298f670b"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-assistant-red-capture.json",
+      "sha256": "e58c74598ce36b3875cdf6c8749a5c8b85bd040d4ceeb7834dee68f373d617b3"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-startup-first-failure.json",
+      "sha256": "baa8b4602162812aa65698ec9580e0710070305cb7a41d138c2b4c481fe4e193"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-startup-first-failure-capture.json",
+      "sha256": "6abd403b64e109840120edfdb5c06bcdbaf512f80db0bdd3c9356060229e1af6"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-startup-repeat-failure.json",
+      "sha256": "31517fef959113c323742aa832f8ffb846845aba0c7f87cfc3cea410c3783a13"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-startup-repeat-failure-capture.json",
+      "sha256": "6ce091cf1858370a9accfb7faa559ae8b850a1d37e9a2676810fe02dea20111a"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-restore-read-attempt.json",
+      "sha256": "1dbe185eb41f8aff35aaa2f3cb59b86bfbb0c48997f6a21bd012db4e288bba26"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-restore-read-attempt-capture.json",
+      "sha256": "f97600c89baf7ed0e3215f43463ca68c6fce1d73a80db27c9c50f6827d57bb29"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-mermaid-attempt.json",
+      "sha256": "97c84fece164e6c82755a707f1f37e37215b339f7f27a95c27a6a62993d086a0"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-mermaid-attempt-capture.json",
+      "sha256": "6494753f6fb685116410725c9469777152e76e1cdc69a354247d2baf3af47ba0"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-file-properties-attempt.json",
+      "sha256": "800dbcd34fde331e9ce136c8cd88a7ddd6be280fcc0c64ecc442664e2989f47c"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-file-properties-attempt-capture.json",
+      "sha256": "e466eb3abc2ee2e6960386f2ecfa5ddfeac1af132234bd0905c4d66f040ca036"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-current-checks.json",
+      "sha256": "f2508515cae72aa3cd17b280bd583e386c36b0289d93ee0019d6dcf654674a93"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-startup-diagnostic.json",
+      "sha256": "45552efd91cfd3c30c6af01576b2a80b8d0fcc1e0d60a417d2fe4dae7911151d"
+    },
+    {
+      "path": ".beads/reports/tocktutor-main-display-recipe-independent-review.json",
+      "sha256": "1b96ac178241907b68aabba43507056467bbb4e98da2e34b25b7fb8761883e8f"
+    },
+    {
+      "path": ".beads/reports/2026-10-23-tocktutor-desktop-evidence/manifest.json",
+      "sha256": "a3110969779f6e85050017c1aa6a1ff360e01edeb3094e1fb87a12b5eb33f279"
+    }
+  ],
+  "findings": [
+    {
+      "id": "CAP-05",
+      "severity": "P1",
+      "title": "The new supervisor did not immediately interrupt capture after a safety-monitor fault",
+      "path": "scripts/tocktutor-main-display-proof.mjs",
+      "impact": "A new SecurityAgent only set a flag during awaited capture; a census interval exception was outside the awaited cleanup path. Further planned UI actions could continue or the supervisor could exit without final cleanup.",
+      "introducedDuringThisHarnessDevelopment": true,
+      "fixStatus": "fixed",
+      "status": "fixed before accepted GUI rerun; independently rereviewed",
+      "fixCommit": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "fix": "Race capture against caught inspection failures, abort the Playwright signal/driver, begin owned-app stop immediately, and preserve cleanup inspection failures as failed acceptance.",
+      "verificationStatus": "Inert extracted-original regressions fail before correction; current29 checks/noEmit and the peer safety-freeze16 checks/noEmit pass, including actual captureRun pending-driver disconnect. No real SecurityAgent/Keychain operation was induced.",
+      "issue": "tockteam-sri5.79"
+    },
+    {
+      "id": "CAP-03",
+      "severity": "P2",
+      "title": "Embedded Live Preview code was misclassified as Source mode",
+      "path": "scripts/capture-tocktutor.mjs",
+      "impact": "An actual valid lower Live Preview capture failed because any visible CodeMirror .cm-content was treated as the whole Source editor.",
+      "fixStatus": "fixed",
+      "status": "fixed; actual Desktop RED/GREEN reproduced",
+      "fixCommit": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "fix": "Require the existing Source-editor surface wrapper in both Source readiness and sampled mode detection; preserve exact mode/path/content/theme/geometry assertions.",
+      "verificationStatus": "Original actual Desktop run passed upper Live Preview then rejected the code-fence area as Source; corrected actual run passes all four Reading/Live Preview upper/lower/Source screenshots.",
+      "issue": "tockteam-sri5.76"
+    },
+    {
+      "id": "CAP-06",
+      "severity": "P2",
+      "title": "The new supervisor adopted processes based only on a temporary-path substring",
+      "path": "scripts/tocktutor-main-display-proof.mjs",
+      "impact": "A user tail/shell mentioning the printed directory could enter the owned set and later be signaled.",
+      "introducedDuringThisHarnessDevelopment": true,
+      "fixStatus": "fixed",
+      "status": "fixed before accepted GUI rerun; independently rereviewed",
+      "fixCommit": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "fix": "Seed the current spawned root from native parent/group identity, adopt only observed native parent edges, and retain exact recorded births after reparenting. Unowned marker hits are never signaled and block acceptance separately.",
+      "verificationStatus": "Inert original collector adopts foreign tail and fails; current collector rejects foreign readers/reused PIDs while retaining the recorded detached runtime. Peer review confirms source and boundary correction. No real unrelated actor was observed or signaled.",
+      "issue": "tockteam-sri5.80"
+    },
+    {
+      "id": "CAP-10",
+      "severity": "P2",
+      "title": "A Graph screenshot was accepted before graph data had loaded",
+      "path": "scripts/capture-tocktutor.mjs",
+      "impact": "The earlier actual Global Graph capture passed while showing Loading Graph and zero nodes, so a screenshot could misrepresent the working graph.",
+      "fixStatus": "fixed",
+      "status": "fixed; actual Desktop RED/GREEN and independent review pass",
+      "fixCommit": "d58e601c",
+      "fix": "Wait for the exact Global or Local Graph canvas, cleared busy state and positive bounded node/edge counts before the screenshot.",
+      "verificationStatus": "Preserved UZ5x9E false acceptance; final current actual Global180 nodes/173 edges and Local7/7 are settled. This verifies the fixture, not Graph query/filter completeness.",
+      "issue": "tockteam-sri5.84"
+    },
+    {
+      "id": "CAP-04",
+      "severity": "P3",
+      "title": "Intentional navigation read cancellations failed gallery captures",
+      "path": "scripts/capture-tocktutor.mjs",
+      "impact": "Creating or restoring a note and switching Graph scope legitimately superseded readonly requests; the proof treated those expected cancellations as fatal.",
+      "fixStatus": "fixed",
+      "status": "source, strict boundary tests, actual Desktop and independent review pass",
+      "fixCommit": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "fix": "Record only exact same-origin ERR_ABORTED events with no query/hash during explicit transitions: document list/attachment reads, restore-only document/inspector reads, or Graph-only graph reads. Other endpoints, writes, errors and unscoped failures remain fatal.",
+      "verificationStatus": "Actual failing runs are retained. Final actual27-scene run records six expected cancellations with exact transitions and zero unexpected request failures.",
+      "issue": "tockteam-sri5.78"
+    },
+    {
+      "id": "CAP-07",
+      "severity": "P3",
+      "title": "Accessible panel names were incorrectly required as visible text",
+      "path": "scripts/capture-tocktutor.mjs",
+      "impact": "Search and Imported Property Controls worked, but their recipes expected Search Results or File Properties command/accessibility names inside body text and falsely failed.",
+      "fixStatus": "fixed",
+      "status": "fixed; actual Desktop RED/GREEN and independent review pass",
+      "fixCommit": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "fix": "Use the exact visible Search Results and Properties Linked View regions, then verify actual query/preview or fixture tag/status values and the active document route.",
+      "verificationStatus": "Search failure3FcxWc and File Properties failureemrL7Y retained; both pass in final actual run. One defect across two consumers, counted once.",
+      "issue": "tockteam-sri5.81"
+    },
+    {
+      "id": "CAP-08",
+      "severity": "P3",
+      "title": "Recovery captures raced save and restoration completion",
+      "path": "scripts/capture-tocktutor.mjs",
+      "impact": "A prior clean state could satisfy an immediate check before the new save or restored bytes and editor content arrived, falsely failing or accepting the wrong state.",
+      "fixStatus": "fixed",
+      "status": "fixed; actual Desktop RED/GREEN and independent review pass",
+      "fixCommit": "039fc100",
+      "fix": "Wait for exact vault bytes and the exact active tab to be clean after save and restoration; verify the selected original snapshot and original rendered text with the edited marker absent.",
+      "verificationStatus": "Actual chOla6/GXc6cr failing attempts retained; final actual recovery verifies exact original bytes and rendered content. Polls are bounded.",
+      "issue": "tockteam-sri5.82"
+    },
+    {
+      "id": "CAP-09",
+      "severity": "P3",
+      "title": "Panel selectors collided with Settings radio controls",
+      "path": "scripts/capture-tocktutor.mjs",
+      "impact": "The Properties/Backlinks recipes matched multiple elements with the same name and failed strict selection despite the intended panel being present.",
+      "fixStatus": "fixed",
+      "status": "fixed; actual Desktop RED/GREEN and independent review pass",
+      "fixCommit": "67e1324f",
+      "fix": "Select the exact named region for each visible panel.",
+      "verificationStatus": "ZhqRCQ strict-mode failure retained; final actual Properties and Backlinks screenshots pass.",
+      "issue": "tockteam-sri5.83"
+    },
+    {
+      "id": "CAP-11",
+      "severity": "P3",
+      "title": "The Assistant recipe used a removed control name",
+      "path": "scripts/capture-tocktutor.mjs",
+      "impact": "The actual Assistant could open, but the proof waited for obsolete Toggle Assistant Panel.",
+      "fixStatus": "fixed",
+      "status": "fixed; actual Desktop RED/GREEN and independent review pass",
+      "fixCommit": "f3b638e7",
+      "fix": "Use the current public Open Assistant control and preserve the no-prompt-sent boundary.",
+      "verificationStatus": "hB2jNq failure retained; final actual Assistant capture passes without sending a prompt.",
+      "issue": "tockteam-sri5.85"
+    },
+    {
+      "id": "CAP-12",
+      "severity": "P3",
+      "title": "Mermaid captures expected obsolete inline SVG output",
+      "path": "scripts/capture-tocktutor.mjs",
+      "impact": "The secure renderer correctly displayed a passive SVG image, but the recipe waited for an inline SVG and timed out.",
+      "fixStatus": "fixed",
+      "status": "fixed; actual Desktop RED/GREEN and independent review pass",
+      "fixCommit": "b74775e5",
+      "fix": "Require the visible decoded passive SVG image with nonzero natural dimensions in Reading and Live Preview; retain actual source-editing verification.",
+      "verificationStatus": "OxCgZq failure retained; final actual Reading, Live Preview and diagram-editing screenshots pass.",
+      "issue": "tockteam-sri5.87"
+    },
+    {
+      "id": "TST-GALLERY-01",
+      "severity": "P3",
+      "title": "The gallery contract test omitted specialized Graph query screenshots",
+      "path": "tests/tocktutor-capture.test.ts",
+      "impact": "The existing test failed despite the intended four extra query captures being covered by their specialized helper.",
+      "fixStatus": "fixed",
+      "status": "fixed; exact original/current Node regression verified",
+      "fixCommit": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+      "fix": "Compare the exact union of base Graph captures and the existing exported four-file query allowlist against the gallery, preserving unknown-file rejection.",
+      "verificationStatus": "Exact versioned original test with Node type stripping fails one of8 cases; current full29-case capture/ownership/query suite passes. Original and current tests launch no app.",
+      "issue": "tockteam-sri5.77"
+    }
+  ],
+  "checks": {
+    "currentFocusedTests": 29,
+    "rootNoEmitPassed": true,
+    "peerSafetyFreezeFocusedTests": 16,
+    "peerSafetyFreezeRootNoEmitPassed": true,
+    "originalSupervisorInertFailures": 3,
+    "originalGalleryFailures": 1,
+    "protectedRootAndNestedOutputs": 886,
+    "productBuildRequired": false,
+    "productBuildReason": "Verification helpers and tests only; all existing production output bytes remain pinned."
+  },
+  "currentGuiEvidence": {
+    "manifest": {
+      "path": ".beads/reports/2026-10-23-tocktutor-desktop-evidence/manifest.json",
+      "sha256": "a3110969779f6e85050017c1aa6a1ff360e01edeb3094e1fb87a12b5eb33f279"
+    },
+    "sourceRevision": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+    "authorization": {
+      "source": "Direct human instruction in this conversation on2026-10-23",
+      "text": "You can launch electron in the main display.",
+      "provider": "user-authorized-main-display",
+      "extendedDisplayGuardUsed": false
+    },
+    "selectedSurfaces": [
+      "reading",
+      "live-preview",
+      "source",
+      "note-actions",
+      "command-palette",
+      "new-note",
+      "search",
+      "recovery",
+      "properties",
+      "backlinks",
+      "bookmarks",
+      "graph",
+      "attachments",
+      "note-tools",
+      "workspaces",
+      "vault",
+      "settings",
+      "assistant",
+      "reviews",
+      "base",
+      "canvas",
+      "image-viewer",
+      "image-resizing",
+      "mermaid",
+      "mermaid-editing",
+      "imported-properties",
+      "new-tab"
+    ],
+    "screenshotCount": 31,
+    "nativeDisplay": {
+      "displayId": 1,
+      "primaryDisplayId": 1,
+      "windowId": 1,
+      "bounds": {
+        "x": 0,
+        "y": 33,
+        "width": 1280,
+        "height": 840
+      },
+      "workArea": {
+        "x": 0,
+        "y": 33,
+        "width": 1512,
+        "height": 949
+      },
+      "onMainDisplay": true,
+      "provider": "user-authorized-main-display"
+    },
+    "rendererGeometry": [
+      1512,
+      949,
+      2
+    ],
+    "pngPixels": [
+      3024,
+      1898
+    ],
+    "canonicalTheme": {
+      "colorScheme": "dark",
+      "skinId": null
+    },
+    "screenshots": [
+      {
+        "file": "tocktutor-editor-reading.png",
+        "sha256": "de84cb40ad7185acdaf2f7b524cc3b19539717633c7373d9afc51d9420d0291b",
+        "bytes": 277121,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "reading"
+      },
+      {
+        "file": "tocktutor-editor-live-preview.png",
+        "sha256": "18ceef67e2ca6c005b8b4f4cc0c514eafc7bb99aa6b262401d908abce6efc179",
+        "bytes": 279550,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "live-preview"
+      },
+      {
+        "file": "tocktutor-live-preview-lower.png",
+        "sha256": "fed9b3e823e02df2d222194448a262710d31f92045042a3c559d83f964037066",
+        "bytes": 253243,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "live-preview"
+      },
+      {
+        "file": "tocktutor-editor-source.png",
+        "sha256": "13a617d66ea0bcd5ce234d4e0f6110c278f151a465bfd0739abe35d2436f2100",
+        "bytes": 243859,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "source"
+      },
+      {
+        "file": "tocktutor-note-actions-menu.png",
+        "sha256": "42ba5e2c1784721c92847b33dde7f1623334a78194aa2997da480aa6823d1829",
+        "bytes": 362590,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "note-actions"
+      },
+      {
+        "file": "command-palette.png",
+        "sha256": "cf753735bfa7ab1457af0e9b41ccc61e25ea2de6ded269c1feb9fc5b55abccf5",
+        "bytes": 257210,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "command-palette"
+      },
+      {
+        "file": "tocktutor-new-note.png",
+        "sha256": "d10ec3056b3f5acf2ce5d31de4d158124a2fece401a804f7c7a6972f1a9a901d",
+        "bytes": 136761,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "new-note"
+      },
+      {
+        "file": "tocktutor-search.png",
+        "sha256": "d5a68aa950bcfdcb16c6de45629e417dbca138e1d14c856fca3b468cfc1b7d0b",
+        "bytes": 293767,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "search"
+      },
+      {
+        "file": "tocktutor-file-recovery.png",
+        "sha256": "fcb4e93d126834acad8e89a3694d7b92d1f1ece7086e4c68ae46ead108a84f0e",
+        "bytes": 334259,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "recovery"
+      },
+      {
+        "file": "tocktutor-properties.png",
+        "sha256": "71eb588f0404f01352ab467dbcaa85ef6ede032f3f4e5c441f6506882dd28f1c",
+        "bytes": 301755,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "properties"
+      },
+      {
+        "file": "tocktutor-backlinks-unlinked-expanded.png",
+        "sha256": "8296ddf7518f95c710ae1157bfab53b7b399b116c92abd2b09efceb0d9d4739a",
+        "bytes": 303708,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "backlinks"
+      },
+      {
+        "file": "tocktutor-bookmarks.png",
+        "sha256": "1221a947858f2dea58edb83fe61e6f4674ba5d3ddf2b69a31b31809cd4201429",
+        "bytes": 243346,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "bookmarks"
+      },
+      {
+        "file": "tocktutor-tags.png",
+        "sha256": "595c649a939aa4d159d5860557a44d37e780750866733c1503935a4c941b0945",
+        "bytes": 238966,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "bookmarks"
+      },
+      {
+        "file": "tocktutor-graph-global.png",
+        "sha256": "b80a37d4a89e087dfd91eb5f976991a7f007161731b67961ae4c4fe7261bdca6",
+        "bytes": 662820,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "graph"
+      },
+      {
+        "file": "tocktutor-graph.png",
+        "sha256": "69b2c9a656b27affbf9b0b501f54cc639e97e46ce255acbbec2f6e06410dc677",
+        "bytes": 175857,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "graph"
+      },
+      {
+        "file": "tocktutor-attachments-embeds.png",
+        "sha256": "7825a836a7d04902573d640d1b6c7c98e483c3c02ffd2305c010bdfb0b006531",
+        "bytes": 152957,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "attachments"
+      },
+      {
+        "file": "tocktutor-note-tools.png",
+        "sha256": "79d4bf82d9b3c7b61aca917ad3dc78630406baf2c347240fa9dcd381346208de",
+        "bytes": 334720,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "note-tools"
+      },
+      {
+        "file": "tocktutor-workspaces-panes.png",
+        "sha256": "de0510e75e95337267b3eec56cccc72232b4f652016a70ea60b717de18422d03",
+        "bytes": 330175,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "workspaces"
+      },
+      {
+        "file": "tocktutor-vault-switcher.png",
+        "sha256": "df8ddbcb12dcda8aea14ec608ba761a3edc6d4c0a9eae5878b53dc550953ce31",
+        "bytes": 257100,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "vault"
+      },
+      {
+        "file": "tocktutor-settings.png",
+        "sha256": "f54a0b4536e8732baa868444cbbf7e8fa3772067c3738b6704b42bb3998c9266",
+        "bytes": 200830,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "settings"
+      },
+      {
+        "file": "tocktutor-assistant.png",
+        "sha256": "4d8f0498b2d05cdf4910f7cfe3611a518c4839a245c79b32f8e33166e0608856",
+        "bytes": 324784,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "assistant"
+      },
+      {
+        "file": "tocktutor-reviews-actions.png",
+        "sha256": "d25349c09d5f32ada21088792734cefff89ff3e0ed959033e6629058975208d6",
+        "bytes": 420053,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "reviews"
+      },
+      {
+        "file": "tocktutor-base.png",
+        "sha256": "86bcb66cb66cf77f7013e8b2686d99daf75e9aa74ee11e1e8061ca10a59cd512",
+        "bytes": 201375,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "base"
+      },
+      {
+        "file": "tocktutor-canvas.png",
+        "sha256": "25066fea61da6cf8537b47508ac9e2c7821d4a129d444eaa364be3ce9df8def6",
+        "bytes": 151092,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "canvas"
+      },
+      {
+        "file": "tocktutor-image-viewer.png",
+        "sha256": "c5100d74d53210fd2ad91d532f89f8a30af5b2f316ac1253d548b6751d41470a",
+        "bytes": 82961,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "image-viewer"
+      },
+      {
+        "file": "tocktutor-image-resizing.png",
+        "sha256": "5ad5889ef8a7956e431536fcb2284c99b6ee9d6789fd017278271cf4bd5484ac",
+        "bytes": 147933,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "image-resizing"
+      },
+      {
+        "file": "tocktutor-mermaid-reading.png",
+        "sha256": "28675a018435f6d0c0c2d39d6a27a2d0107997df0428cb935560ff87d63922c9",
+        "bytes": 152225,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "mermaid"
+      },
+      {
+        "file": "tocktutor-mermaid-live-preview.png",
+        "sha256": "36acab42f37e3241bc904105acc83e17a70e7b68af54f2cf8592d1433fdbdb5d",
+        "bytes": 153298,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "mermaid"
+      },
+      {
+        "file": "tocktutor-mermaid-editing.png",
+        "sha256": "5ef902ad4820970a8d6a5769a825188151ae14cd66d318a392d3dce024a101dd",
+        "bytes": 159520,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "mermaid-editing"
+      },
+      {
+        "file": "tocktutor-imported-properties.png",
+        "sha256": "41cbb70984f63ceafa8585bcb61c4fc06dcc66416fab026517fcd4c6f9c23ccf",
+        "bytes": 304034,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "imported-properties"
+      },
+      {
+        "file": "empty-tab.png",
+        "sha256": "e3285a58fa1c345930ab4bf0b249aceaba903de753d2ed8cf55ab573c33fa8ef",
+        "bytes": 169050,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "new-tab"
+      }
+    ],
+    "proofs": [
+      {
+        "file": "result.json",
+        "sha256": "54c5cec6560ccbe13a5e866b204dfe6d1856b5055b4ec12aa19268761e676eaf",
+        "bytes": 37883
+      },
+      {
+        "file": "capture-proof.json",
+        "sha256": "b9f6f805b842228e278e5ac74ccafd2a4fd9c2aa2fb1817b3b61d81119245982",
+        "bytes": 245984
+      }
+    ],
+    "warnings": [
+      "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+    ],
+    "errors": [],
+    "failedRequests": [],
+    "expectedCancellations": [
+      {
+        "url": "http://127.0.0.1:60262/api/tocktutorWorkbench/listTree",
+        "error": "net::ERR_ABORTED",
+        "classification": "superseded-note-navigation-read",
+        "transition": {
+          "kind": "create-note",
+          "path": "Untitled.md"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:60262/api/tocktutorWorkbench/listTree",
+        "error": "net::ERR_ABORTED",
+        "classification": "superseded-note-navigation-read",
+        "transition": {
+          "kind": "create-note",
+          "path": "Untitled.md"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:60262/api/tocktutorWorkbench/previewAttachment",
+        "error": "net::ERR_ABORTED",
+        "classification": "superseded-note-navigation-read",
+        "transition": {
+          "kind": "create-note",
+          "path": "Untitled.md"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:60262/api/tocktutorWorkbench/listTree",
+        "error": "net::ERR_ABORTED",
+        "classification": "superseded-note-navigation-read",
+        "transition": {
+          "kind": "save-note",
+          "path": "comparison.md"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:60262/api/tocktutorWorkbench/openDocument",
+        "error": "net::ERR_ABORTED",
+        "classification": "superseded-note-navigation-read",
+        "transition": {
+          "kind": "restore-note",
+          "path": "comparison.md"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:60262/api/tocktutorWorkbench/listTree",
+        "error": "net::ERR_ABORTED",
+        "classification": "superseded-note-navigation-read",
+        "transition": {
+          "kind": "restore-note",
+          "path": "comparison.md"
+        }
+      }
+    ],
+    "observedProcessCount": 55,
+    "cleanupPassed": true,
+    "protectedOutputCount": 886,
+    "changedOutputs": [],
+    "publication": true,
+    "humanAcceptance": false,
+    "installedAcceptance": false,
+    "nativeDialogAcceptance": false,
+    "visuallyInspected": [
+      "tocktutor-editor-reading.png",
+      "tocktutor-base.png",
+      "tocktutor-canvas.png",
+      "tocktutor-mermaid-reading.png",
+      "tocktutor-imported-properties.png",
+      "empty-tab.png"
+    ],
+    "limitations": [
+      "Real Desktop with isolated fixture; no user app/profile/clipboard/Keychain or Raycast extension/account use.",
+      "Renderer emulation does not prove physical window size or native permission/dialog/installed-app behavior.",
+      "No human visual acceptance is inferred.",
+      "TockTutor-side renderer captures only; not native/installed/full-flow/Obsidian or human visual acceptance.",
+      "31 PNGs cover27 offline scenes in a real Desktop fixture; Web Viewer/Marketplace, accounts and real native actions are excluded.",
+      "Five retained console warnings: four unpackaged Electron CSP warnings and one upstream Vue compile-time feature-flag warning. No zero-warning claim.",
+      "Native shortcut registration is disabled in the isolated fixture. Native bounds1280x840;1512x949 is renderer-emulated.",
+      "Cleanup used SIGTERM; graceful application quit is not established. Original comparison gallery and reference assets are unchanged."
+    ]
+  },
+  "previousEditorEvidence": {
+    "manifest": {
+      "path": ".beads/reports/2026-10-23-tocktutor-main-display-evidence/manifest.json",
+      "sha256": "ac93d35868aeaea9d0fdfa8c5ec20cb63467b2c94e05309788cb3b4a67ab75d1"
+    },
+    "result": {
+      "path": ".beads/reports/2026-10-23-tocktutor-main-display-evidence/result.json",
+      "sha256": "76cdd9436e7ae6158c77aee5987f9a383f77a646c2286f1148a82192689c74c2"
+    },
+    "scope": "Four actual editor screenshots before final supervisor corrections; no observed safety violation, native ownership empty at shutdown. Does not establish post-fix failure paths or broader acceptance."
+  },
+  "independentReview": {
+    "initial": {
+      "path": ".beads/reports/tocktutor-main-display-initial-independent-review.json",
+      "sha256": "5c1cff17f49654a3da0caa3d0dd5a4bb704a8a32b0373759573d7db030795eea"
+    },
+    "acceptedSafetyFreeze": {
+      "path": ".beads/reports/tocktutor-main-display-final-independent-review.json",
+      "sha256": "b9bcf214179558693331fb09cf604d2146ecf893c942a38f566019df9bface69"
+    },
+    "currentRecipes": {
+      "path": ".beads/reports/tocktutor-main-display-recipe-independent-review.json",
+      "sha256": "1b96ac178241907b68aabba43507056467bbb4e98da2e34b25b7fb8761883e8f"
+    },
+    "rawSafetyFreezeVerdict": "correct at source and inert-boundary scope",
+    "remainingMaterialFindings": 0
+  },
+  "unverifiedConcerns": [
+    {
+      "issue": "tockteam-sri5.86",
+      "report": {
+        "path": ".beads/reports/tocktutor-main-display-startup-diagnostic.json",
+        "sha256": "45552efd91cfd3c30c6af01576b2a80b8d0fcc1e0d60a417d2fe4dae7911151d"
+      },
+      "scope": "Two early forced-reload connection failures; one owned Electron teardown SIGSEGV. Waiting for public readiness before reload reaches the full successful run, but the native crash cause remains unverified. Not counted as another confirmed source defect."
+    }
+  ],
+  "remaining": [
+    "Remaining Desktop/native flows not explicitly covered by passing current evidence",
+    "Installed application lifecycle smoke",
+    "Actual credential IPC/native picker/pop-out/print/export/microphone flows",
+    "Human visual acceptance"
+  ],
+  "overallStatus": "incomplete; required display launch restriction is resolved by direct human authority; evidence scope remains explicit",
+  "pushPerformed": false
+}

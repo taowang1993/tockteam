@@ -1,0 +1,773 @@
+{
+  "startedAt": "2026-10-23T01:44:03.101Z",
+  "privateRoot": "/private/tmp/tocktutor-main-display.noindex-W6jV1j",
+  "sourceRevision": "f25b2f35440577f0c1b71f91f028ac35e63c2167",
+  "authorization": {
+    "source": "Direct human instruction in this conversation on2026-10-23",
+    "text": "You can launch electron in the main display.",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "selected": [
+    "reading",
+    "live-preview",
+    "source",
+    "note-actions",
+    "command-palette",
+    "new-note",
+    "search",
+    "recovery",
+    "properties",
+    "backlinks",
+    "bookmarks",
+    "graph",
+    "attachments",
+    "note-tools",
+    "workspaces",
+    "vault",
+    "settings",
+    "assistant",
+    "reviews",
+    "base",
+    "canvas",
+    "image-viewer",
+    "image-resizing",
+    "mermaid",
+    "mermaid-editing",
+    "imported-properties",
+    "new-tab"
+  ],
+  "launched": true,
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "publication": false,
+  "qualifications": [
+    "Real Desktop with isolated fixture; no user app/profile/clipboard/Keychain or Raycast extension/account use.",
+    "Renderer emulation does not prove physical window size or native permission/dialog/installed-app behavior.",
+    "No human visual acceptance is inferred."
+  ],
+  "protectedOutputCount": 886,
+  "launch": {
+    "rootPid": 18662,
+    "executable": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+    "executableSha256": "03e1f18f7d123bab134f38686759010e0f4c76d5d185704714696f0304cf059f",
+    "args": [
+      "--use-mock-keychain",
+      "--user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=60238",
+      "/private/tmp/tocktutor-main-display.noindex-W6jV1j/entry.mjs"
+    ],
+    "launchedAt": "2026-10-23T01:44:46.517Z",
+    "preservedHome": "/Users/taowang",
+    "nativeIdentity": {
+      "pid": 18662,
+      "parent": 18567,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:46 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=60238 /private/tmp/tocktutor-main-display.noindex-W6jV1j/entry.mjs"
+    }
+  },
+  "display": {
+    "displayId": 1,
+    "primaryDisplayId": 1,
+    "windowId": 1,
+    "bounds": {
+      "x": 0,
+      "y": 33,
+      "width": 1280,
+      "height": 840
+    },
+    "workArea": {
+      "x": 0,
+      "y": 33,
+      "width": 1512,
+      "height": 949
+    },
+    "onMainDisplay": true,
+    "provider": "user-authorized-main-display"
+  },
+  "capture": {
+    "output": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567",
+    "proof": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/proof.json",
+    "captureChecksPassed": true,
+    "screenshots": [
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-editor-reading.png",
+        "sha256": "de84cb40ad7185acdaf2f7b524cc3b19539717633c7373d9afc51d9420d0291b",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "reading"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-editor-live-preview.png",
+        "sha256": "18ceef67e2ca6c005b8b4f4cc0c514eafc7bb99aa6b262401d908abce6efc179",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "live-preview"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-live-preview-lower.png",
+        "sha256": "fed9b3e823e02df2d222194448a262710d31f92045042a3c559d83f964037066",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "live-preview"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-editor-source.png",
+        "sha256": "13a617d66ea0bcd5ce234d4e0f6110c278f151a465bfd0739abe35d2436f2100",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "source"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-note-actions-menu.png",
+        "sha256": "42ba5e2c1784721c92847b33dde7f1623334a78194aa2997da480aa6823d1829",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "note-actions"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/command-palette.png",
+        "sha256": "cf753735bfa7ab1457af0e9b41ccc61e25ea2de6ded269c1feb9fc5b55abccf5",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "command-palette"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-new-note.png",
+        "sha256": "d10ec3056b3f5acf2ce5d31de4d158124a2fece401a804f7c7a6972f1a9a901d",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "new-note"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-search.png",
+        "sha256": "d5a68aa950bcfdcb16c6de45629e417dbca138e1d14c856fca3b468cfc1b7d0b",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "search"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-file-recovery.png",
+        "sha256": "fcb4e93d126834acad8e89a3694d7b92d1f1ece7086e4c68ae46ead108a84f0e",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "recovery"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-properties.png",
+        "sha256": "71eb588f0404f01352ab467dbcaa85ef6ede032f3f4e5c441f6506882dd28f1c",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "properties"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-backlinks-unlinked-expanded.png",
+        "sha256": "8296ddf7518f95c710ae1157bfab53b7b399b116c92abd2b09efceb0d9d4739a",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "backlinks"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-bookmarks.png",
+        "sha256": "1221a947858f2dea58edb83fe61e6f4674ba5d3ddf2b69a31b31809cd4201429",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "bookmarks"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-tags.png",
+        "sha256": "595c649a939aa4d159d5860557a44d37e780750866733c1503935a4c941b0945",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "bookmarks"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-graph-global.png",
+        "sha256": "b80a37d4a89e087dfd91eb5f976991a7f007161731b67961ae4c4fe7261bdca6",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "graph"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-graph.png",
+        "sha256": "69b2c9a656b27affbf9b0b501f54cc639e97e46ce255acbbec2f6e06410dc677",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "graph"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-attachments-embeds.png",
+        "sha256": "7825a836a7d04902573d640d1b6c7c98e483c3c02ffd2305c010bdfb0b006531",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "attachments"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-note-tools.png",
+        "sha256": "79d4bf82d9b3c7b61aca917ad3dc78630406baf2c347240fa9dcd381346208de",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "note-tools"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-workspaces-panes.png",
+        "sha256": "de0510e75e95337267b3eec56cccc72232b4f652016a70ea60b717de18422d03",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "workspaces"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-vault-switcher.png",
+        "sha256": "df8ddbcb12dcda8aea14ec608ba761a3edc6d4c0a9eae5878b53dc550953ce31",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "vault"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-settings.png",
+        "sha256": "f54a0b4536e8732baa868444cbbf7e8fa3772067c3738b6704b42bb3998c9266",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "settings"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-assistant.png",
+        "sha256": "4d8f0498b2d05cdf4910f7cfe3611a518c4839a245c79b32f8e33166e0608856",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "assistant"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-reviews-actions.png",
+        "sha256": "d25349c09d5f32ada21088792734cefff89ff3e0ed959033e6629058975208d6",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "reviews"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-base.png",
+        "sha256": "86bcb66cb66cf77f7013e8b2686d99daf75e9aa74ee11e1e8061ca10a59cd512",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "base"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-canvas.png",
+        "sha256": "25066fea61da6cf8537b47508ac9e2c7821d4a129d444eaa364be3ce9df8def6",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "canvas"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-image-viewer.png",
+        "sha256": "c5100d74d53210fd2ad91d532f89f8a30af5b2f316ac1253d548b6751d41470a",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "image-viewer"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-image-resizing.png",
+        "sha256": "5ad5889ef8a7956e431536fcb2284c99b6ee9d6789fd017278271cf4bd5484ac",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "image-resizing"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-mermaid-reading.png",
+        "sha256": "28675a018435f6d0c0c2d39d6a27a2d0107997df0428cb935560ff87d63922c9",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "mermaid"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-mermaid-live-preview.png",
+        "sha256": "36acab42f37e3241bc904105acc83e17a70e7b68af54f2cf8592d1433fdbdb5d",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "mermaid"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-mermaid-editing.png",
+        "sha256": "5ef902ad4820970a8d6a5769a825188151ae14cd66d318a392d3dce024a101dd",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "mermaid-editing"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/tocktutor-imported-properties.png",
+        "sha256": "41cbb70984f63ceafa8585bcb61c4fc06dcc66416fab026517fcd4c6f9c23ccf",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "imported-properties"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/captures-1792719887105-18567/empty-tab.png",
+        "sha256": "e3285a58fa1c345930ab4bf0b249aceaba903de753d2ed8cf55ab573c33fa8ef",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "new-tab"
+      }
+    ]
+  },
+  "observedProcessTree": [
+    {
+      "pid": 18662,
+      "parent": 18567,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:46 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=60238 /private/tmp/tocktutor-main-display.noindex-W6jV1j/entry.mjs"
+    },
+    {
+      "pid": 18665,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:46 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,9513273721294277416,9410598715074141122,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,828914150598916087,8138163759182634645,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=32"
+    },
+    {
+      "pid": 18666,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:46 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --shared-files --field-trial-handle=1718379636,r,9513273721294277416,9410598715074141122,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,828914150598916087,8138163759182634645,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=34"
+    },
+    {
+      "pid": 18668,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:47 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-W6jV1j --enable-sandbox --remote-debugging-port=60238 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778315070417 --launch-time-ticks=2941571970086 --shared-files --field-trial-handle=1718379636,r,9513273721294277416,9410598715074141122,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,828914150598916087,8138163759182634645,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=68"
+    },
+    {
+      "pid": 18672,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:47 2026",
+      "command": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/artifact/resources/node-runtime/bin/node /private/tmp/tocktutor-main-display.noindex-W6jV1j/artifact/resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 18689,
+      "parent": 18672,
+      "group": 18689,
+      "birth": "Fri Oct 23 09:44:50 2026",
+      "command": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/artifact/resources/node-runtime/bin/node /private/tmp/tocktutor-main-display.noindex-W6jV1j/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/search-index-child.js"
+    },
+    {
+      "pid": 18696,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/usr/bin/mdfind kMDItemKind == 'Application'"
+    },
+    {
+      "pid": 18697,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-W6jV1j --enable-sandbox --remote-debugging-port=60238 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789778315070417 --launch-time-ticks=2941576356503 --shared-files --field-trial-handle=1718379636,r,9513273721294277416,9410598715074141122,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,828914150598916087,8138163759182634645,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=84"
+    },
+    {
+      "pid": 18918,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Chess.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/3d56918d27bc2dc627412ce1f4ddde1e4f932abade7b2540e6e4b5ddf39e8655.png.ea017ff2-af62-4b11-ad88-1be579bc8ad5.tmp"
+    },
+    {
+      "pid": 18919,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Calculator.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/a58c3dcaf497f5c03da2a9e35d400c7c73c31a1c7e6ffd5df476d7671be1987d.png.225c248d-4d9f-465f-9fa6-cc0b934b9e4b.tmp"
+    },
+    {
+      "pid": 18920,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Clock.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/91d2a6cf14cbc737144c46a8f120b53d4eb260e6402892f74f8197e15534d906.png.d65aff61-0839-4fb1-b7cf-5df516ab78c4.tmp"
+    },
+    {
+      "pid": 18921,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Dictionary.app/Contents/Resources/AppIconLoc.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/990ac083d595927f16c3335d22a4312f8464c592c67561b0befab64ab915878f.png.60c31fb7-9bc5-4cbc-bbd2-06300c71fefc.tmp"
+    },
+    {
+      "pid": 18922,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Calendar.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/199acae1270eee58cb75d338f61614f850ee319d287c75498d8d3e0968583868.png.f1bc4763-69eb-46b7-b2c8-7cdc94873310.tmp"
+    },
+    {
+      "pid": 18923,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Contacts.app/Contents/Resources/Contacts.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/6c70a74c39928f47b712a7d93a46b6c5b98f5ab479d5fddc0dae1dbe847529b6.png.6c5ed4e3-93b5-43c7-b30a-1837213144ee.tmp"
+    },
+    {
+      "pid": 18924,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/FindMy.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/19401611aa908b072c43eb1f1682233ac36fd1e73bab4027077a15ef180afbc2.png.f2878d6c-bfd5-40e3-a87f-fab4d5700e5a.tmp"
+    },
+    {
+      "pid": 18925,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/FaceTime.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/95673965bb37d7ee4c76a6411d0446fb4be5cf5afd506c6351b70d2428d859d8.png.0425acc0-827f-441d-a130-93c6877ef4c0.tmp"
+    },
+    {
+      "pid": 18941,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "(Electron Helper )"
+    },
+    {
+      "pid": 18943,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "(Electron Helper )"
+    },
+    {
+      "pid": 18954,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 18956,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 18957,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 18958,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 18960,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 18961,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:51 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 19125,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Calendar.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/199acae1270eee58cb75d338f61614f850ee319d287c75498d8d3e0968583868.png.2d7902b6-acad-48a1-bea4-e2d43b62f6a6.tmp"
+    },
+    {
+      "pid": 19126,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Calculator.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/a58c3dcaf497f5c03da2a9e35d400c7c73c31a1c7e6ffd5df476d7671be1987d.png.8f97c130-ea87-4f90-b5c4-a422598b8bef.tmp"
+    },
+    {
+      "pid": 19127,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Clock.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/91d2a6cf14cbc737144c46a8f120b53d4eb260e6402892f74f8197e15534d906.png.3371ed0b-900f-4ec9-bde4-1a0fc99ed707.tmp"
+    },
+    {
+      "pid": 19128,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/FaceTime.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/95673965bb37d7ee4c76a6411d0446fb4be5cf5afd506c6351b70d2428d859d8.png.74a27569-41fb-434b-abd8-adeaba9120e1.tmp"
+    },
+    {
+      "pid": 19129,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Chess.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/3d56918d27bc2dc627412ce1f4ddde1e4f932abade7b2540e6e4b5ddf39e8655.png.d7c804dd-d12b-4776-b59b-7480665538a9.tmp"
+    },
+    {
+      "pid": 19130,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/FindMy.app/Contents/Resources/AppIcon.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/19401611aa908b072c43eb1f1682233ac36fd1e73bab4027077a15ef180afbc2.png.162409f9-94f1-496f-ae54-de51ee7f8dfe.tmp"
+    },
+    {
+      "pid": 19131,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Dictionary.app/Contents/Resources/AppIconLoc.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/990ac083d595927f16c3335d22a4312f8464c592c67561b0befab64ab915878f.png.4ec3f257-3f2f-4e8f-91ad-77a2af413540.tmp"
+    },
+    {
+      "pid": 19132,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "/usr/bin/sips -z 32 32 -s format png /System/Applications/Contacts.app/Contents/Resources/Contacts.icns -o /private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data/launcher/application-icons/6c70a74c39928f47b712a7d93a46b6c5b98f5ab479d5fddc0dae1dbe847529b6.png.a732db22-dc3a-4f3b-a0aa-643b1204918e.tmp"
+    },
+    {
+      "pid": 19138,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-W6jV1j --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=60238 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=11 --time-ticks-at-unix-epoch=-1789778315070417 --launch-time-ticks=2941577586616 --shared-files --field-trial-handle=1718379636,r,9513273721294277416,9410598715074141122,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,828914150598916087,8138163759182634645,4 --trace-process-track-uuid=3190708996619331833 --tockteam-web-clip-guest --seatbelt-client=68"
+    },
+    {
+      "pid": 19179,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19180,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19181,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19182,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19183,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19184,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19185,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19186,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19276,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19277,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19278,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:52 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19422,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19423,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19424,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19425,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19426,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19427,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19428,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:44:53 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 19564,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:45:12 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-W6jV1j --remote-debugging-port=60238 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=12 --time-ticks-at-unix-epoch=-1789778315070417 --launch-time-ticks=2941597631179 --shared-files --field-trial-handle=1718379636,r,9513273721294277416,9410598715074141122,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,828914150598916087,8138163759182634645,4 --trace-process-track-uuid=3190708997556373682 --seatbelt-client=68"
+    },
+    {
+      "pid": 19566,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:45:12 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-W6jV1j --remote-debugging-port=60238 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=13 --time-ticks-at-unix-epoch=-1789778315070417 --launch-time-ticks=2941597673254 --shared-files --field-trial-handle=1718379636,r,9513273721294277416,9410598715074141122,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,828914150598916087,8138163759182634645,4 --trace-process-track-uuid=3190708998493415531 --seatbelt-client=68"
+    },
+    {
+      "pid": 19568,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:45:12 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-W6jV1j --remote-debugging-port=60238 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=14 --time-ticks-at-unix-epoch=-1789778315070417 --launch-time-ticks=2941597777156 --shared-files --field-trial-handle=1718379636,r,9513273721294277416,9410598715074141122,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,828914150598916087,8138163759182634645,4 --trace-process-track-uuid=3190708999430457380 --seatbelt-client=68"
+    },
+    {
+      "pid": 19572,
+      "parent": 18662,
+      "group": 18662,
+      "birth": "Fri Oct 23 09:45:13 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-W6jV1j/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-W6jV1j --remote-debugging-port=60238 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=16 --time-ticks-at-unix-epoch=-1789778315070417 --launch-time-ticks=2941598202812 --shared-files --field-trial-handle=1718379636,r,9513273721294277416,9410598715074141122,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,828914150598916087,8138163759182634645,4 --trace-process-track-uuid=3190709001304541078 --seatbelt-client=68"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "exit": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "securityAgentAppeared": false,
+  "output": "\nDevTools listening on ws://127.0.0.1:60238/devtools/browser/e5737626-52dc-4b9a-86f7-ee67d16f7aa5\n",
+  "changedOutputs": [],
+  "endedAt": "2026-10-23T01:45:16.161Z"
+}

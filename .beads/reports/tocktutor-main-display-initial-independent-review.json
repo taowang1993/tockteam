@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-qwzg.7.11",
+  "verdict": "needs attention",
+  "confirmedIntroducedFindings": 2,
+  "findings": [
+    {
+      "id": "MAIN-DISPLAY-MONITOR-01",
+      "severity": "P1",
+      "path": "scripts/tocktutor-main-display-proof.mjs",
+      "line": 93,
+      "title": "Interrupt capture on a safety-monitor violation or failure",
+      "impact": "A new SecurityAgent only sets a flag while captureRun is awaited. App-scoped browser actions continue until capture returns, potentially for the six-minute work budget. A census exception in the interval is also outside the awaited try/catch and can terminate the supervisor without its finally cleanup.",
+      "status": "Reported to source owner; fix and inert regression pending",
+      "evidence": "Snapshot lines88-114: only readiness polling checks the flag; captureRun receives no monitor abort and the next check is after it returns. The interval callback has no error containment.",
+      "requiredVerification": "Fake monitored SecurityAgent and census rejection during a pending capture must cancel further app operations and settle via full owned-tree cleanup without launching an app."
+    },
+    {
+      "id": "MAIN-DISPLAY-OWNERSHIP-01",
+      "severity": "P2",
+      "path": "scripts/tocktutor-main-display-proof.mjs",
+      "line": 92,
+      "title": "Do not adopt and signal a process solely from a path substring",
+      "impact": "Any process mentioning privateRoot is inserted into observed, and every matching identity is later signaled. A user tail/shell inspecting the printed temporary run can be terminated despite not descending from Electron.",
+      "status": "Reported to source owner; fix and inert regression pending",
+      "evidence": "Snapshot line92 admits command.includes(privateRoot); lines125-127 terminate every admitted birth-bound identity.",
+      "requiredVerification": "Synthetic unrelated tail/grep/path mentions must never be owned or signaled; detached DSH requires independently proven launch/runtime custody."
+    }
+  ],
+  "sources": [
+    {
+      "path": "scripts/tocktutor-main-display-proof.mjs",
+      "bytes": 12686,
+      "sha256": "0aaf5a4f01704c77ce5de9295d986b4b39fe7a0f9ee3a8afe1336e92081b72cb",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-a/0-tocktutor-main-display-proof.mjs"
+    },
+    {
+      "path": "scripts/tocktutor-graph-proof.mjs",
+      "bytes": 25377,
+      "sha256": "d827bbc5b29ac58117429df2cb321b1ae998712693bb072acfef0d2d7c367a51",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-a/1-tocktutor-graph-proof.mjs"
+    },
+    {
+      "path": "scripts/capture-tocktutor.mjs",
+      "bytes": 40365,
+      "sha256": "4a91c8c63743c1462a045e16ea58ecc5c45d26df516c2e31baf08a4dd06ee9c8",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-a/2-capture-tocktutor.mjs"
+    },
+    {
+      "path": "tests/tocktutor-main-display-proof.test.ts",
+      "bytes": 1774,
+      "sha256": "5a9cf8ad4231fb7bb5af753d08b7bd23109bd983d5eac79fe764371a82064662",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-a/3-tocktutor-main-display-proof.test.ts"
+    },
+    {
+      "path": "tests/tocktutor-capture.test.ts",
+      "bytes": 10744,
+      "sha256": "da47d8be8a07b0ce29d993293eed8063c5cc0cfb4422319c79c63830fa3d3628",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-a/4-tocktutor-capture.test.ts"
+    }
+  ],
+  "coverage": "Complete five current files read (1181lines), complete tracked diff, helper process-cleanup implementation, source-editor wrapper and specialized Graph screenshot allowlist traced. No source edits or GUI runs.",
+  "referencesApplied": [
+    "code-simplification.md",
+    "security-and-hardening.md",
+    "performance-optimization.md"
+  ],
+  "soundChanges": [
+    "Source Mode now requires the actual source-editor wrapper; Live Preview embedded CodeMirror no longer impersonates Source, while exact mode/path/content checks remain.",
+    "Gallery test checks the exact union of base Graph files and four exported specialized query files.",
+    "Default copied-temporary resource restriction preserved; explicit stage exception matches only this checkout.",
+    "Fresh main harness preserves HOME and passes mock-Keychain before data/CDP/entry arguments; owned profile/vault are seeded dark without skin."
+  ],
+  "recordedRun": {
+    "pin": {
+      "path": "/private/tmp/tocktutor-main-display.noindex-XztKDu/result.json",
+      "bytes": 17919,
+      "sha256": "76cdd9436e7ae6158c77aee5987f9a383f77a646c2286f1148a82192689c74c2"
+    },
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "securityAgentAppeared": false,
+    "mainDisplayId": 1,
+    "protectedOutputCount": 886,
+    "captureProof": {
+      "path": "/private/tmp/tocktutor-main-display.noindex-XztKDu/captures-1792716858231-4284/proof.json",
+      "bytes": 33911,
+      "sha256": "fbaa9488d9b29b956a95945f96d42b00e2e8d0dd95f578bf7b149ac998260e1e"
+    },
+    "screenshots": [
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-XztKDu/captures-1792716858231-4284/tocktutor-editor-reading.png",
+        "sha256": "af3a81b4141da35ba1950cf9dde2cfe6511fba652d1358313da2c3c5eefc9846",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "reading"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-XztKDu/captures-1792716858231-4284/tocktutor-editor-live-preview.png",
+        "sha256": "41663333d254d389209de088a6d16174231bb0319af1289c852013698104788c",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "live-preview"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-XztKDu/captures-1792716858231-4284/tocktutor-live-preview-lower.png",
+        "sha256": "fed9b3e823e02df2d222194448a262710d31f92045042a3c559d83f964037066",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "live-preview"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-XztKDu/captures-1792716858231-4284/tocktutor-editor-source.png",
+        "sha256": "fad48c114e3e66cf197f9ed2380cd18b45f6a51586a86d738ef11f2bebc89ae8",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "source"
+      }
+    ],
+    "publication": false,
+    "captureCleanupPendingIsClosedByOuterReceipt": true
+  },
+  "ownerChecks": {
+    "pin": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/tocktutor-main-display-focused-checks.json",
+      "bytes": 723134,
+      "sha256": "9ee1940ec45b6fdc1d2c2412a280b213ea873bbe4306865eb291d79f9bab7dd6"
+    },
+    "jobs": [
+      {
+        "name": "Current Main-Display and Capture Contracts",
+        "cwd": ".",
+        "command": [
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/tocktutor-main-display-proof.test.ts",
+          "tests/tocktutor-capture.test.ts",
+          "tests/tocktutor-graph-filters-proof.test.ts",
+          "tests/tocktutor-graph-queries-proof.test.ts"
+        ],
+        "startedAt": "2026-10-23T00:54:33.629Z",
+        "stdout": "✔ one capture command lists every numbered gallery surface without starting an app (27.169417ms)\n✔ surface selection supports gallery numbers, names and explicit all, without duplicates (0.521042ms)\n✔ capture requires a fresh finite owned run and explicit approval for each selected surface (1.495458ms)\n✔ a screenshot is rejected unless actual geometry, theme, mode, path and visible content agree (0.671291ms)\n✔ current client proof binds full bytes and actual observed owned-origin module framing (0.412792ms)\n✔ Playwright preflight refuses unrelated modules and records exact physical API dependencies (0.336083ms)\n✔ public onboarding waits for a delayed workspace dialog and dismisses it before using the rail (0.15275ms)\n✔ all non-edit/save recipes emit their own gallery allowlist through the browser boundary (2.284625ms)\n✔ graph-filter preparation requires the exact new screenshot allowlist before copying inputs (1.078958ms)\n✔ graph proof records only exact owned read cancellations during explicit graph or note changes (0.13025ms)\n✔ graph-filter proof refuses an unowned browser before connection (0.66475ms)\n✔ graph-filter publication refuses incomplete checks or an unverified app tree (0.234916ms)\n✔ query proof requires the exact new allowlist before copying inputs (1.083542ms)\n✔ appearance verification records low and unmeasured contrast without rounding it into a pass (0.08325ms)\n✔ each Global query case explicitly loads the map and restores its settings independently of inherited state (0.211875ms)\n✔ query proof refuses an unowned app before connection (0.507ms)\n✔ query publication refuses failed checks, wrong ownership and unfinished cleanup (0.191291ms)\n✔ query proof rejects stale or mismatched owned status before touching inputs (3.0465ms)\n✔ shared query proof omits raw ownership receipts without changing the private proof (0.444583ms)\n✔ query capture validation requires the exact editor mode and Graph scope (1.110708ms)\n✔ main-display proof refuses to start without direct human authorization (27.8925ms)\n✔ an alternate Desktop bootstrap rejects a missing authorization before reading app inputs (0.7025ms)\n✔ Desktop preparation keeps its temporary-resource default and restricts the stage exception to this checkout (1.234584ms)\nℹ tests 23\nℹ suites 0\nℹ pass 23\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 282.6965\n",
+        "stderr": "",
+        "observedProcessTree": [
+          {
+            "pid": 5131,
+            "ppid": 5123,
+            "pgid": 5131,
+            "startedAt": "Fri Oct 23 08:54:33 2026",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=1 tests/tocktutor-main-display-proof.test.ts tests/tocktutor-capture.test.ts tests/tocktutor-graph-filters-proof.test.ts tests/tocktutor-graph-queries-proof.test.ts"
+          },
+          {
+            "pid": 5137,
+            "ppid": 5131,
+            "pgid": 5131,
+            "startedAt": "Fri Oct 23 08:54:33 2026",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test-concurrency=1 --heap-prof-interval=524288 --stack-trace-limit=10 --report-signal=SIGUSR2 --max-http-header-size=16384 --heapsnapshot-near-heap-limit=0 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --watch-kill-signal=SIGTERM --inspect-publish-uid=stderr,http --test-isolation=process --cpu-prof-interval=1000 --test-coverage-functions=0 --test-timeout=0 --test-coverage-lines=0 --inspect-port=127.0.0.1:9229 --use-largepages=off --test-coverage-branches=0 --experimental-addon-modules --network-family-autoselection-attempt-timeout=250 --secure-heap-min=2 --v8-pool-size=4 --secure-heap=0 --node-snapshot --trace-event-file-pattern=node_trace.${rotation}.log tests/tocktutor-main-display-proof.test.ts"
+          }
+        ],
+        "timedOut": false,
+        "rootPidAndGroup": 5131,
+        "exit": {
+          "code": 0,
+          "signal": null
+        },
+        "processGroupAfterCleanup": [],
+        "observedTreeAfterCleanup": [],
+        "completedAt": "2026-10-23T00:54:34.078Z"
+      },
+      {
+        "name": "Root NoEmit With Main-Display Harness",
+        "cwd": ".",
+        "command": [
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "-p",
+          "tsconfig.json",
+          "--noEmit"
+        ],
+        "startedAt": "2026-10-23T00:54:34.080Z",
+        "stdout": "",
+        "stderr": "",
+        "observedProcessTree": [
+          {
+            "pid": 5145,
+            "ppid": 5123,
+            "pgid": 5145,
+            "startedAt": "Fri Oct 23 08:54:34 2026",
+            "command": "(node)"
+          }
+        ],
+        "timedOut": false,
+        "rootPidAndGroup": 5145,
+        "exit": {
+          "code": 0,
+          "signal": null
+        },
+        "processGroupAfterCleanup": [],
+        "observedTreeAfterCleanup": [],
+        "completedAt": "2026-10-23T00:54:40.903Z"
+      }
+    ],
+    "nodeUnchanged": true,
+    "outputsUnchanged": true
+  },
+  "scope": {
+    "reviewOnly": true,
+    "appLaunchedByReviewer": false,
+    "sourceEditedByReviewer": false,
+    "processesSignaledByReviewer": false,
+    "retiredPidProbes": false,
+    "actualSecurityAgentTriggered": false,
+    "actualKeychainInteractionClaimed": false,
+    "recordedHappyPathDoesNotProveMonitorFailurePaths": true,
+    "raycastNativeCommandAcceptance": false,
+    "installedAcceptance": false,
+    "fullGoalComplete": false
+  }
+}

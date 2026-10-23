@@ -1,0 +1,92 @@
+{
+  "startedAt": "2026-10-23T00:50:21.023Z",
+  "privateRoot": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-main-display.noindex-OSvl4s",
+  "sourceRevision": "69503b83769c473de3a40a1296220183b286574d",
+  "authorization": {
+    "source": "Direct human instruction in this conversation on2026-10-23",
+    "text": "You can launch electron in the main display.",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "selected": [
+    "reading",
+    "live-preview",
+    "source"
+  ],
+  "launched": true,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "qualifications": [
+    "Real Desktop with isolated fixture; no user app/profile/clipboard/Keychain or Raycast extension/account use.",
+    "Renderer emulation does not prove physical window size or native permission/dialog/installed-app behavior.",
+    "No human visual acceptance is inferred."
+  ],
+  "protectedOutputCount": 886,
+  "launch": {
+    "rootPid": 3236,
+    "executable": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+    "executableSha256": "03e1f18f7d123bab134f38686759010e0f4c76d5d185704714696f0304cf059f",
+    "args": [
+      "--use-mock-keychain",
+      "--user-data-dir=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-main-display.noindex-OSvl4s/user-data",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=54418",
+      "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-main-display.noindex-OSvl4s/entry.mjs"
+    ],
+    "launchedAt": "2026-10-23T00:51:07.679Z",
+    "preservedHome": "/Users/taowang"
+  },
+  "display": {
+    "displayId": 1,
+    "primaryDisplayId": 1,
+    "windowId": 1,
+    "bounds": {
+      "x": 0,
+      "y": 33,
+      "width": 1280,
+      "height": 840
+    },
+    "workArea": {
+      "x": 0,
+      "y": 33,
+      "width": 1512,
+      "height": 949
+    },
+    "onMainDisplay": true,
+    "provider": "user-authorized-main-display"
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Use an isolated temporary privateRoot\n    at validatePlan (file:///Users/taowang/projects/tockteam/scripts/capture-tocktutor.mjs:70:10)\n    at captureRun (file:///Users/taowang/projects/tockteam/scripts/capture-tocktutor.mjs:412:3)\n    at main (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:113:21)",
+  "observedProcessTree": [
+    {
+      "pid": 3236,
+      "parent": 3203,
+      "group": 3236,
+      "birth": "Fri Oct 23 08:51:07 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-main-display.noindex-OSvl4s/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=54418 /private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-main-display.noindex-OSvl4s/entry.mjs"
+    },
+    {
+      "pid": 3249,
+      "parent": 3236,
+      "group": 3236,
+      "birth": "Fri Oct 23 08:51:09 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-main-display.noindex-OSvl4s/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,8001567422671782097,11818065243830013352,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,6985012526804231423,14998164692078856691,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=32"
+    },
+    {
+      "pid": 3250,
+      "parent": 3236,
+      "group": 3236,
+      "birth": "Fri Oct 23 08:51:09 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-main-display.noindex-OSvl4s/user-data --shared-files --field-trial-handle=1718379636,r,8001567422671782097,11818065243830013352,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,6985012526804231423,14998164692078856691,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=35"
+    }
+  ],
+  "remainingOwned": [],
+  "exit": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "securityAgentAppeared": false,
+  "output": "\nDevTools listening on ws://127.0.0.1:54418/devtools/browser/71d3b7ec-afd6-42e1-a8c7-c44eff072576\n",
+  "changedOutputs": [],
+  "endedAt": "2026-10-23T00:51:09.861Z"
+}

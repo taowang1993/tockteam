@@ -1,0 +1,476 @@
+{
+  "startedAt": "2026-10-23T01:27:23.126Z",
+  "privateRoot": "/private/tmp/tocktutor-main-display.noindex-PTsDGA",
+  "sourceRevision": "cdf98a52abd1d9ee05897ed55b371a01637f14bc",
+  "authorization": {
+    "source": "Direct human instruction in this conversation on2026-10-23",
+    "text": "You can launch electron in the main display.",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "selected": [
+    "reading",
+    "live-preview",
+    "source",
+    "note-actions",
+    "command-palette",
+    "new-note",
+    "search",
+    "recovery",
+    "properties",
+    "backlinks",
+    "bookmarks",
+    "graph",
+    "attachments",
+    "note-tools",
+    "workspaces",
+    "vault",
+    "settings",
+    "assistant",
+    "reviews",
+    "base",
+    "canvas",
+    "image-viewer",
+    "image-resizing",
+    "mermaid",
+    "mermaid-editing",
+    "imported-properties",
+    "new-tab"
+  ],
+  "launched": true,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "qualifications": [
+    "Real Desktop with isolated fixture; no user app/profile/clipboard/Keychain or Raycast extension/account use.",
+    "Renderer emulation does not prove physical window size or native permission/dialog/installed-app behavior.",
+    "No human visual acceptance is inferred."
+  ],
+  "protectedOutputCount": 886,
+  "launch": {
+    "rootPid": 15110,
+    "executable": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+    "executableSha256": "03e1f18f7d123bab134f38686759010e0f4c76d5d185704714696f0304cf059f",
+    "args": [
+      "--use-mock-keychain",
+      "--user-data-dir=/private/tmp/tocktutor-main-display.noindex-PTsDGA/user-data",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=58499",
+      "/private/tmp/tocktutor-main-display.noindex-PTsDGA/entry.mjs"
+    ],
+    "launchedAt": "2026-10-23T01:28:06.472Z",
+    "preservedHome": "/Users/taowang",
+    "nativeIdentity": {
+      "pid": 15110,
+      "parent": 15063,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:06 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PTsDGA/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=58499 /private/tmp/tocktutor-main-display.noindex-PTsDGA/entry.mjs"
+    }
+  },
+  "display": {
+    "displayId": 1,
+    "primaryDisplayId": 1,
+    "windowId": 1,
+    "bounds": {
+      "x": 0,
+      "y": 33,
+      "width": 1280,
+      "height": 840
+    },
+    "workArea": {
+      "x": 0,
+      "y": 33,
+      "width": 1512,
+      "height": 949
+    },
+    "onMainDisplay": true,
+    "provider": "user-authorized-main-display"
+  },
+  "capture": {
+    "output": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063",
+    "proof": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063/proof.json",
+    "captureChecksPassed": false,
+    "screenshots": [
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063/tocktutor-editor-reading.png",
+        "sha256": "de84cb40ad7185acdaf2f7b524cc3b19539717633c7373d9afc51d9420d0291b",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "reading"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063/tocktutor-editor-live-preview.png",
+        "sha256": "18ceef67e2ca6c005b8b4f4cc0c514eafc7bb99aa6b262401d908abce6efc179",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "live-preview"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063/tocktutor-live-preview-lower.png",
+        "sha256": "fed9b3e823e02df2d222194448a262710d31f92045042a3c559d83f964037066",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "live-preview"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063/tocktutor-editor-source.png",
+        "sha256": "fad48c114e3e66cf197f9ed2380cd18b45f6a51586a86d738ef11f2bebc89ae8",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "source"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063/tocktutor-note-actions-menu.png",
+        "sha256": "46e21f49816d69877dc4cd69d325f414b49ef9c67d52e6dff25dc073b932d5bb",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "note-actions"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063/command-palette.png",
+        "sha256": "cf753735bfa7ab1457af0e9b41ccc61e25ea2de6ded269c1feb9fc5b55abccf5",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "command-palette"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063/tocktutor-new-note.png",
+        "sha256": "d10ec3056b3f5acf2ce5d31de4d158124a2fece401a804f7c7a6972f1a9a901d",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "new-note"
+      },
+      {
+        "path": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/captures-1792718887173-15063/tocktutor-search.png",
+        "sha256": "d5a68aa950bcfdcb16c6de45629e417dbca138e1d14c856fca3b468cfc1b7d0b",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "surface": "search"
+      }
+    ]
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: AssertionError [ERR_ASSERTION]: Failed requests before capture\n+ actual - expected\n\n+ [\n+   {\n+     error: 'net::ERR_ABORTED',\n+     transition: {\n+       kind: 'restore-note',\n+       path: 'comparison.md'\n+     },\n+     url: 'http://127.0.0.1:58518/api/tocktutorWorkbench/links'\n+   }\n+ ]\n- []\n\n\nfalse !== true\n\n    at main (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:156:12)",
+  "observedProcessTree": [
+    {
+      "pid": 15110,
+      "parent": 15063,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:06 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PTsDGA/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=58499 /private/tmp/tocktutor-main-display.noindex-PTsDGA/entry.mjs"
+    },
+    {
+      "pid": 15113,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:06 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PTsDGA/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,4220215111195893786,5094269374338775606,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,9568263665071971074,6968174190751561608,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=32"
+    },
+    {
+      "pid": 15115,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:06 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PTsDGA/user-data --shared-files --field-trial-handle=1718379636,r,4220215111195893786,5094269374338775606,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,9568263665071971074,6968174190751561608,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=34"
+    },
+    {
+      "pid": 15116,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:07 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PTsDGA/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-PTsDGA --enable-sandbox --remote-debugging-port=58499 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778315060473 --launch-time-ticks=2940572023699 --shared-files --field-trial-handle=1718379636,r,4220215111195893786,5094269374338775606,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,9568263665071971074,6968174190751561608,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=66"
+    },
+    {
+      "pid": 15125,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:07 2026",
+      "command": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/artifact/resources/node-runtime/bin/node /private/tmp/tocktutor-main-display.noindex-PTsDGA/artifact/resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 15145,
+      "parent": 15125,
+      "group": 15145,
+      "birth": "Fri Oct 23 09:28:11 2026",
+      "command": "/private/tmp/tocktutor-main-display.noindex-PTsDGA/artifact/resources/node-runtime/bin/node /private/tmp/tocktutor-main-display.noindex-PTsDGA/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/search-index-child.js"
+    },
+    {
+      "pid": 15151,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 15153,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PTsDGA/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-PTsDGA --enable-sandbox --remote-debugging-port=58499 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789778315060473 --launch-time-ticks=2940577111726 --shared-files --field-trial-handle=1718379636,r,4220215111195893786,5094269374338775606,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,9568263665071971074,6968174190751561608,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=84"
+    },
+    {
+      "pid": 15373,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 15374,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 15375,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 15376,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 15378,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 15379,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 15380,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 15381,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 15446,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15447,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15448,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15449,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15450,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15451,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15452,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15453,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15540,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "(Electron Helper )"
+    },
+    {
+      "pid": 15542,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:12 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PTsDGA/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-PTsDGA --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=58499 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789778315060473 --launch-time-ticks=2940577891287 --shared-files --field-trial-handle=1718379636,r,4220215111195893786,5094269374338775606,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,9568263665071971074,6968174190751561608,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=107"
+    },
+    {
+      "pid": 15731,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15732,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15733,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15799,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15800,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15801,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15802,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15803,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15873,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15874,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15875,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15876,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15877,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15878,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15879,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 15883,
+      "parent": 15110,
+      "group": 15110,
+      "birth": "Fri Oct 23 09:28:13 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PTsDGA/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-PTsDGA --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=58499 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=11 --time-ticks-at-unix-epoch=-1789778315060473 --launch-time-ticks=2940578695023 --shared-files --field-trial-handle=1718379636,r,4220215111195893786,5094269374338775606,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,9568263665071971074,6968174190751561608,4 --trace-process-track-uuid=3190708996619331833 --tockteam-web-clip-guest --seatbelt-client=65"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "exit": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "securityAgentAppeared": false,
+  "output": "\nDevTools listening on ws://127.0.0.1:58499/devtools/browser/b6081c4a-7745-4f91-91ab-42277fc8a6e0\n",
+  "changedOutputs": [],
+  "endedAt": "2026-10-23T01:28:21.612Z"
+}

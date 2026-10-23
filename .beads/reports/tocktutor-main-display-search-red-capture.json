@@ -1,0 +1,664 @@
+{
+  "startedAt": "2026-10-23T01:06:21.916Z",
+  "driverPid": 8187,
+  "ownedId": "main-display-8206",
+  "appRootPid": 8206,
+  "selectedSurfaces": [
+    "reading",
+    "live-preview",
+    "source",
+    "note-actions",
+    "command-palette",
+    "new-note",
+    "search",
+    "recovery",
+    "properties",
+    "backlinks",
+    "bookmarks",
+    "graph",
+    "attachments",
+    "note-tools",
+    "workspaces",
+    "vault",
+    "settings",
+    "assistant",
+    "reviews",
+    "base",
+    "canvas",
+    "image-viewer",
+    "image-resizing",
+    "mermaid",
+    "mermaid-editing",
+    "imported-properties",
+    "new-tab"
+  ],
+  "workDeadline": "2026-10-23T01:12:21.223Z",
+  "cleanupDeadline": "2026-10-23T01:14:21.223Z",
+  "captures": [
+    {
+      "surface": "reading",
+      "file": "tocktutor-editor-reading.png",
+      "path": "/private/tmp/tocktutor-main-display.noindex-3FcxWc/captures-1792717581916-8187/tocktutor-editor-reading.png",
+      "sha256": "de84cb40ad7185acdaf2f7b524cc3b19539717633c7373d9afc51d9420d0291b",
+      "bytes": 277121,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "at": "2026-10-23T01:06:28.276Z",
+      "state": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "reading",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": null,
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\ncomparison\nProperties\ntags\nreview\nmarkdown\nstatus\nReady\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, highlighting, and inline code.\n\nFormatting\nFirst item\nSecond item\n\nA callout for the review.\n\nZ000 Z002 \n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\nName\tStatus\nLesson\tReady\nCode and Notes\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nReading\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "after": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "reading",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": null,
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\ncomparison\nProperties\ntags\nreview\nmarkdown\nstatus\nReady\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, highlighting, and inline code.\n\nFormatting\nFirst item\nSecond item\n\nA callout for the review.\n\nZ000 Z002 \n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\nName\tStatus\nLesson\tReady\nCode and Notes\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nReading\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "rendererGeometryEmulated": true,
+      "nativeAcceptance": false
+    },
+    {
+      "surface": "live-preview",
+      "file": "tocktutor-editor-live-preview.png",
+      "path": "/private/tmp/tocktutor-main-display.noindex-3FcxWc/captures-1792717581916-8187/tocktutor-editor-live-preview.png",
+      "sha256": "18ceef67e2ca6c005b8b4f4cc0c514eafc7bb99aa6b262401d908abce6efc179",
+      "bytes": 279550,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "at": "2026-10-23T01:06:28.810Z",
+      "state": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "Graph reliability: highlighting, and inline code in one paragraph.",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nProperties\ntags\nreview\nmarkdown\nstatus\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, \n\nhighlighting\n\n, and inline code.\n\nFormatting\n\nFirst item\n\nSecond item\n\nA callout for the review.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\n\nName\n\n\t\n\nStatus\n\n\n\n\nLesson\n\n\t\n\nReady\n\nCode and Notes\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nLive Preview\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "after": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "Graph reliability: highlighting, and inline code in one paragraph.",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nProperties\ntags\nreview\nmarkdown\nstatus\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, \n\nhighlighting\n\n, and inline code.\n\nFormatting\n\nFirst item\n\nSecond item\n\nA callout for the review.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\n\nName\n\n\t\n\nStatus\n\n\n\n\nLesson\n\n\t\n\nReady\n\nCode and Notes\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nLive Preview\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "propertiesExpanded": true,
+      "rendererGeometryEmulated": true,
+      "nativeAcceptance": false
+    },
+    {
+      "surface": "live-preview",
+      "file": "tocktutor-live-preview-lower.png",
+      "path": "/private/tmp/tocktutor-main-display.noindex-3FcxWc/captures-1792717581916-8187/tocktutor-live-preview-lower.png",
+      "sha256": "fed9b3e823e02df2d222194448a262710d31f92045042a3c559d83f964037066",
+      "bytes": 253243,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "at": "2026-10-23T01:06:29.027Z",
+      "state": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "Graph reliability: highlighting, and inline code in one paragraph.",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nProperties\ntags\nreview\nmarkdown\nstatus\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, \n\nhighlighting\n\n, and inline code.\n\nFormatting\n\nFirst item\n\nSecond item\n\nA callout for the review.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\n\nName\n\n\t\n\nStatus\n\n\n\n\nLesson\n\n\t\n\nReady\n\nCode and Notes\nCopy Code\n1\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nLive Preview\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "after": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "Graph reliability: highlighting, and inline code in one paragraph.",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nProperties\ntags\nreview\nmarkdown\nstatus\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, \n\nhighlighting\n\n, and inline code.\n\nFormatting\n\nFirst item\n\nSecond item\n\nA callout for the review.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\n\nName\n\n\t\n\nStatus\n\n\n\n\nLesson\n\n\t\n\nReady\n\nCode and Notes\nCopy Code\n1\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nLive Preview\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "propertiesExpanded": true,
+      "rendererGeometryEmulated": true,
+      "nativeAcceptance": false
+    },
+    {
+      "surface": "source",
+      "file": "tocktutor-editor-source.png",
+      "path": "/private/tmp/tocktutor-main-display.noindex-3FcxWc/captures-1792717581916-8187/tocktutor-editor-source.png",
+      "sha256": "fad48c114e3e66cf197f9ed2380cd18b45f6a51586a86d738ef11f2bebc89ae8",
+      "bytes": 243859,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "at": "2026-10-23T01:06:29.727Z",
+      "state": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "source",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": null,
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\n---\ntags: [review, markdown]\nstatus: Ready\n---\n# Markdown Rendering Lab\n\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\n\n**Bold** and *italic*, ==highlighting==, and `inline code`.\n\n\n## Formatting\n\n\n- First item\n- Second item\n\n\n> A callout for the review.\n\n\n[[Z000]] [[Z002]] \npic.png\nView Image\n\n\n### Reading Section 1\n\n\nA complete paragraph for scrolling and editor verification.\n\n\n### Reading Section 2\n\n\nA complete paragraph for scrolling and editor verification.\n\n\n### Reading Section 3\n\n\nA complete paragraph for scrolling and editor verification.\n\n\n### Reading Section 4\ncomparison.md opened.\n1 backlink\nSource\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "after": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "source",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": null,
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\n---\ntags: [review, markdown]\nstatus: Ready\n---\n# Markdown Rendering Lab\n\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\n\n**Bold** and *italic*, ==highlighting==, and `inline code`.\n\n\n## Formatting\n\n\n- First item\n- Second item\n\n\n> A callout for the review.\n\n\n[[Z000]] [[Z002]] \npic.png\nView Image\n\n\n### Reading Section 1\n\n\nA complete paragraph for scrolling and editor verification.\n\n\n### Reading Section 2\n\n\nA complete paragraph for scrolling and editor verification.\n\n\n### Reading Section 3\n\n\nA complete paragraph for scrolling and editor verification.\n\n\n### Reading Section 4\ncomparison.md opened.\n1 backlink\nSource\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "rendererGeometryEmulated": true,
+      "nativeAcceptance": false
+    },
+    {
+      "surface": "note-actions",
+      "file": "tocktutor-note-actions-menu.png",
+      "path": "/private/tmp/tocktutor-main-display.noindex-3FcxWc/captures-1792717581916-8187/tocktutor-note-actions-menu.png",
+      "sha256": "46e21f49816d69877dc4cd69d325f414b49ef9c67d52e6dff25dc073b932d5bb",
+      "bytes": 362590,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "at": "2026-10-23T01:06:30.360Z",
+      "state": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "Graph reliability: highlighting, and inline code in one paragraph.",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nBacklinks in Document\nReading View\nSource Mode\nSplit Right\nSplit Down\nOpen in New Window\nRename Note…\nMove Note…\nBookmark Note…\nMerge Entire Note With…\nAdd Property\nExport PDF…\nFind…\nReplace…\nCopy Path\nOpen Linked View\nReveal in Finder\nReveal Note in Navigation\nMove Note to Trash\nProperties\ntags\nreview\nmarkdown\nstatus\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, \n\nhighlighting\n\n, and inline code.\n\nFormatting\n\nFirst item\n\nSecond item\n\nA callout for the review.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\n\nName\n\n\t\n\nStatus\n\n\n\n\nLesson\n\n\t\n\nReady\n\nCode and Notes\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nLive Preview\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "after": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "Graph reliability: highlighting, and inline code in one paragraph.",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nBacklinks in Document\nReading View\nSource Mode\nSplit Right\nSplit Down\nOpen in New Window\nRename Note…\nMove Note…\nBookmark Note…\nMerge Entire Note With…\nAdd Property\nExport PDF…\nFind…\nReplace…\nCopy Path\nOpen Linked View\nReveal in Finder\nReveal Note in Navigation\nMove Note to Trash\nProperties\ntags\nreview\nmarkdown\nstatus\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, \n\nhighlighting\n\n, and inline code.\n\nFormatting\n\nFirst item\n\nSecond item\n\nA callout for the review.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\n\nName\n\n\t\n\nStatus\n\n\n\n\nLesson\n\n\t\n\nReady\n\nCode and Notes\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nLive Preview\n143 words\n1125 characters",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "rendererGeometryEmulated": true,
+      "nativeAcceptance": false
+    },
+    {
+      "surface": "command-palette",
+      "file": "command-palette.png",
+      "path": "/private/tmp/tocktutor-main-display.noindex-3FcxWc/captures-1792717581916-8187/command-palette.png",
+      "sha256": "cf753735bfa7ab1457af0e9b41ccc61e25ea2de6ded269c1feb9fc5b55abccf5",
+      "bytes": 257210,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "at": "2026-10-23T01:06:30.943Z",
+      "state": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "Graph reliability: highlighting, and inline code in one paragraph.",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nProperties\ntags\nreview\nmarkdown\nstatus\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, \n\nhighlighting\n\n, and inline code.\n\nFormatting\n\nFirst item\n\nSecond item\n\nA callout for the review.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\n\nName\n\n\t\n\nStatus\n\n\n\n\nLesson\n\n\t\n\nReady\n\nCode and Notes\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nLive Preview\n143 words\n1125 characters\nCommand Palette\nSearch Commands\nCommands\nAdd Alias\nAdd Cursor Above\nAdd Cursor Below\nAdd Embed\nAdd Internal Link\nAdd Property\nAdd Tag\nAll Properties\nAssistant\nAttachments and Embeds\nBacklinks\nBold Text\nBookmark All Tabs\nBookmark Block Under Cursor\nBookmark Current Search\nBookmark Heading Under Cursor\nBookmark Note…\nBookmarks\nChange Theme…\nClear Note Properties\nClose Current Tab\nClose Other Tabs\nClose Window\nCopy Absolute Path\nCopy Diagnostics\nCopy Relative Path\nCopy TockTutor Note Link\nDelete Current Line\nDownload Attachments for Current Note\nDuplicate Current Note\nFile Properties\nFile Recovery\nFind in Current Note…\nFocus on Last Note\nGo Back\nGo Forward\nGo to Last Tab\nGo to Next Tab\nGo to Previous Tab\nGo to Tab #1\nGo to Tab #2\nGo to Tab #3\nGraph View\nHighlight Text\nInsert New Base\nInsert Table\nInsert Template\nInsert Tip Callout\nItalic Text\nManage Vaults\nMerge Entire Note With…\nMerge Recovery\nMinimize Window\nMove Note to Trash\nMove Note…\nNew Base\nNew Canvas\nNew Folder\nNew Note\nNew Note in Current Tab\nNew Note to the Right\nNew Tab\nNote Tools\nOpen Backlinks for Current Note\nOpen Current Note in New Window\nOpen Folder as Vault\nOpen Help\nOpen in Default App\nOpen Local Graph\nOpen Outgoing Links for Current Note\nOpen Outline for Current Note\nOpen Sandbox Vault\nOpen Settings\nOpen Today's Daily Note\nOutgoing Links\nOutline\nRename Note…\nReopen Closed Note\nReset Zoom\nReveal Current Note in Navigation\nReveal in Finder\nReviews and Actions\nSearch Notes\nShow File Explorer\nShow Release Notes\nStrikethrough Text\nTags\nToggle Backlinks in Document\nToggle Default Mode for New Tabs\nToggle Focus Mode\nToggle Full Screen\nToggle Left Sidebar\nToggle Line Numbers\nToggle Maximize\nToggle Readable Line Length\nToggle Right Sidebar\nToggle Spellcheck\nToggle Theme\nUse Dark Theme\nUse Light Theme\nUse System Theme\nWeb Viewer\nWorkspaces and Panes\nZoom In\nZoom Out\n↑↓\nto navigate\n↵\nto use\nesc\nto dismiss",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW",
+          "Command PaletteSearch CommandsCommandsAdd AliasAdd Cursor AboveAdd Cursor BelowAdd EmbedAdd Internal"
+        ],
+        "horizontalOverflow": false
+      },
+      "after": {
+        "route": "/tocktutor/comparison.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "Graph reliability: highlighting, and inline code in one paragraph.",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nProperties\ntags\nreview\nmarkdown\nstatus\nAdd Property\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nBold and italic, \n\nhighlighting\n\n, and inline code.\n\nFormatting\n\nFirst item\n\nSecond item\n\nA callout for the review.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\nReading Section 1\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 2\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 3\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 4\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 5\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 6\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 7\n\nA complete paragraph for scrolling and editor verification.\n\nReading Section 8\n\nA complete paragraph for scrolling and editor verification.\n\nData\n\nName\n\n\t\n\nStatus\n\n\n\n\nLesson\n\n\t\n\nReady\n\nCode and Notes\nconst lesson = \"Ready\"\nSmall Heading\n\nA final note.\n\ncomparison.md opened.\n1 backlink\nLive Preview\n143 words\n1125 characters\nCommand Palette\nSearch Commands\nCommands\nAdd Alias\nAdd Cursor Above\nAdd Cursor Below\nAdd Embed\nAdd Internal Link\nAdd Property\nAdd Tag\nAll Properties\nAssistant\nAttachments and Embeds\nBacklinks\nBold Text\nBookmark All Tabs\nBookmark Block Under Cursor\nBookmark Current Search\nBookmark Heading Under Cursor\nBookmark Note…\nBookmarks\nChange Theme…\nClear Note Properties\nClose Current Tab\nClose Other Tabs\nClose Window\nCopy Absolute Path\nCopy Diagnostics\nCopy Relative Path\nCopy TockTutor Note Link\nDelete Current Line\nDownload Attachments for Current Note\nDuplicate Current Note\nFile Properties\nFile Recovery\nFind in Current Note…\nFocus on Last Note\nGo Back\nGo Forward\nGo to Last Tab\nGo to Next Tab\nGo to Previous Tab\nGo to Tab #1\nGo to Tab #2\nGo to Tab #3\nGraph View\nHighlight Text\nInsert New Base\nInsert Table\nInsert Template\nInsert Tip Callout\nItalic Text\nManage Vaults\nMerge Entire Note With…\nMerge Recovery\nMinimize Window\nMove Note to Trash\nMove Note…\nNew Base\nNew Canvas\nNew Folder\nNew Note\nNew Note in Current Tab\nNew Note to the Right\nNew Tab\nNote Tools\nOpen Backlinks for Current Note\nOpen Current Note in New Window\nOpen Folder as Vault\nOpen Help\nOpen in Default App\nOpen Local Graph\nOpen Outgoing Links for Current Note\nOpen Outline for Current Note\nOpen Sandbox Vault\nOpen Settings\nOpen Today's Daily Note\nOutgoing Links\nOutline\nRename Note…\nReopen Closed Note\nReset Zoom\nReveal Current Note in Navigation\nReveal in Finder\nReviews and Actions\nSearch Notes\nShow File Explorer\nShow Release Notes\nStrikethrough Text\nTags\nToggle Backlinks in Document\nToggle Default Mode for New Tabs\nToggle Focus Mode\nToggle Full Screen\nToggle Left Sidebar\nToggle Line Numbers\nToggle Maximize\nToggle Readable Line Length\nToggle Right Sidebar\nToggle Spellcheck\nToggle Theme\nUse Dark Theme\nUse Light Theme\nUse System Theme\nWeb Viewer\nWorkspaces and Panes\nZoom In\nZoom Out\n↑↓\nto navigate\n↵\nto use\nesc\nto dismiss",
+        "activeTabs": [
+          "comparison.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW",
+          "Command PaletteSearch CommandsCommandsAdd AliasAdd Cursor AboveAdd Cursor BelowAdd EmbedAdd Internal"
+        ],
+        "horizontalOverflow": false
+      },
+      "commandLabels": [
+        "Add Alias",
+        "Add Cursor Above",
+        "Add Cursor Below",
+        "Add Embed",
+        "Add Internal Link",
+        "Add Property",
+        "Add Tag",
+        "All Properties",
+        "Assistant",
+        "Attachments and Embeds",
+        "Backlinks",
+        "Bold Text",
+        "Bookmark All Tabs",
+        "Bookmark Block Under Cursor",
+        "Bookmark Current Search",
+        "Bookmark Heading Under Cursor",
+        "Bookmark Note…",
+        "Bookmarks",
+        "Change Theme…",
+        "Clear Note Properties",
+        "Close Current Tab",
+        "Close Other Tabs",
+        "Close Window",
+        "Copy Absolute Path",
+        "Copy Diagnostics",
+        "Copy Relative Path",
+        "Copy TockTutor Note Link",
+        "Delete Current Line",
+        "Download Attachments for Current Note",
+        "Duplicate Current Note",
+        "File Properties",
+        "File Recovery",
+        "Find in Current Note…",
+        "Focus on Last Note",
+        "Go Back",
+        "Go Forward",
+        "Go to Last Tab",
+        "Go to Next Tab",
+        "Go to Previous Tab",
+        "Go to Tab #1",
+        "Go to Tab #2",
+        "Go to Tab #3",
+        "Graph View",
+        "Highlight Text",
+        "Insert New Base",
+        "Insert Table",
+        "Insert Template",
+        "Insert Tip Callout",
+        "Italic Text",
+        "Manage Vaults",
+        "Merge Entire Note With…",
+        "Merge Recovery",
+        "Minimize Window",
+        "Move Note to Trash",
+        "Move Note…",
+        "New Base",
+        "New Canvas",
+        "New Folder",
+        "New Note",
+        "New Note in Current Tab",
+        "New Note to the Right",
+        "New Tab",
+        "Note Tools",
+        "Open Backlinks for Current Note",
+        "Open Current Note in New Window",
+        "Open Folder as Vault",
+        "Open Help",
+        "Open in Default App",
+        "Open Local Graph",
+        "Open Outgoing Links for Current Note",
+        "Open Outline for Current Note",
+        "Open Sandbox Vault",
+        "Open Settings",
+        "Open Today's Daily Note",
+        "Outgoing Links",
+        "Outline",
+        "Rename Note…",
+        "Reopen Closed Note",
+        "Reset Zoom",
+        "Reveal Current Note in Navigation",
+        "Reveal in Finder",
+        "Reviews and Actions",
+        "Search Notes",
+        "Show File Explorer",
+        "Show Release Notes",
+        "Strikethrough Text",
+        "Tags",
+        "Toggle Backlinks in Document",
+        "Toggle Default Mode for New Tabs",
+        "Toggle Focus Mode",
+        "Toggle Full Screen",
+        "Toggle Left Sidebar",
+        "Toggle Line Numbers",
+        "Toggle Maximize",
+        "Toggle Readable Line Length",
+        "Toggle Right Sidebar",
+        "Toggle Spellcheck",
+        "Toggle Theme",
+        "Use Dark Theme",
+        "Use Light Theme",
+        "Use System Theme",
+        "Web Viewer",
+        "Workspaces and Panes",
+        "Zoom In",
+        "Zoom Out"
+      ],
+      "rendererGeometryEmulated": true,
+      "nativeAcceptance": false
+    },
+    {
+      "surface": "new-note",
+      "file": "tocktutor-new-note.png",
+      "path": "/private/tmp/tocktutor-main-display.noindex-3FcxWc/captures-1792717581916-8187/tocktutor-new-note.png",
+      "sha256": "d10ec3056b3f5acf2ce5d31de4d158124a2fece401a804f7c7a6972f1a9a901d",
+      "bytes": 136761,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "at": "2026-10-23T01:06:31.827Z",
+      "state": {
+        "route": "/tocktutor/Untitled.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\nUntitled.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nUntitled\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\nUntitled\n\n\n\n\nUntitled.md opened.\n0 backlinks\nLive Preview\n0 words\n0 characters",
+        "activeTabs": [
+          "Untitled.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "after": {
+        "route": "/tocktutor/Untitled.md",
+        "mode": "live-preview",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "phase": "ready",
+        "fontsReady": true,
+        "firstParagraph": "",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\ntocktutor-main-display.noindex-3FcxWc\nNew Session\nTockCoder\ntocktutor-main-display.noindex-3FcxWc\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\nUntitled.md\nFiles\nBases\nLessons\nBASE\nBoards\nLesson\nCANVAS\nNotes\nWelcome\ncomparison\nDiagrams\nImages\nOrphan\npic.png\nPNG\nUntitled\nViewer\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\nUntitled\n\n\n\n\nUntitled.md opened.\n0 backlinks\nLive Preview\n0 words\n0 characters",
+        "activeTabs": [
+          "Untitled.md"
+        ],
+        "visibleDialogs": [
+          "Pinned Summarytocktutor-main-display.noindex-3FcxWc/private/tmp/tocktutor-main-display.noindex-3FcxW"
+        ],
+        "horizontalOverflow": false
+      },
+      "createdEmptyNote": true,
+      "rendererGeometryEmulated": true,
+      "nativeAcceptance": false
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+    "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ],
+  "failedRequests": [],
+  "expectedCancellations": [
+    {
+      "url": "http://127.0.0.1:56212/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "classification": "superseded-note-navigation-read",
+      "transition": {
+        "kind": "create-note",
+        "path": "Untitled.md"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:56212/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "classification": "superseded-note-navigation-read",
+      "transition": {
+        "kind": "create-note",
+        "path": "Untitled.md"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:56212/api/tocktutorWorkbench/previewAttachment",
+      "error": "net::ERR_ABORTED",
+      "classification": "superseded-note-navigation-read",
+      "transition": {
+        "kind": "create-note",
+        "path": "Untitled.md"
+      }
+    }
+  ],
+  "loadedClients": [
+    {
+      "packageId": "@tockteam/skins",
+      "loadedUrl": "http://127.0.0.1:56212/plugins/",
+      "loadedSha256": "89bf13e7774e0e698d97bb6e020465a7a758a97bf7efe4090715d94346eb3b4c",
+      "loadedBytes": 16646437,
+      "copiedSha256": "904bc01d0a0623f34bb6100a26df75deaed7da147f5faa10ccdb355e586b5d02",
+      "copiedBytes": 1953438,
+      "framedSha256": "79e023da5bfadd62b9970f0a6ecaee11d55039abbbc85eb602f8307b3b155403",
+      "framedOffset": 13030093,
+      "exactFullBytesLoaded": true
+    },
+    {
+      "packageId": "@tockteam/tocktutor-workbench",
+      "loadedUrl": "http://127.0.0.1:56212/plugins/",
+      "loadedSha256": "89bf13e7774e0e698d97bb6e020465a7a758a97bf7efe4090715d94346eb3b4c",
+      "loadedBytes": 16646437,
+      "copiedSha256": "c03ec2560e372fa9502adc7b10f563146955c0d2631cbfd54ef49c26a8402533",
+      "copiedBytes": 6513807,
+      "framedSha256": "1b231ba285c61925fb0b851754ff0898613968407475404cb4d832c9d11fb55c",
+      "framedOffset": 125532,
+      "exactFullBytesLoaded": true
+    }
+  ],
+  "playwrightBinding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "publication": false,
+  "cleanupPending": true,
+  "scope": "TockTutor-side renderer captures only; not native/installed/full-flow/Obsidian or human visual acceptance.",
+  "failure": "AssertionError [ERR_ASSERTION]: Missing visible content: Search Results",
+  "captureChecksPassed": false,
+  "endedAt": "2026-10-23T01:06:32.914Z"
+}

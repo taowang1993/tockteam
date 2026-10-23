@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-10-23T00:49:49.385Z",
+  "privateRoot": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-main-display.noindex-O4ZkWd",
+  "sourceRevision": "69503b83769c473de3a40a1296220183b286574d",
+  "authorization": {
+    "source": "Direct human instruction in this conversation on2026-10-23",
+    "text": "You can launch electron in the main display.",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "selected": [
+    "reading",
+    "live-preview",
+    "source"
+  ],
+  "launched": false,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "qualifications": [
+    "Real Desktop with isolated fixture; no user app/profile/clipboard/Keychain or Raycast extension/account use.",
+    "Renderer emulation does not prove physical window size or native permission/dialog/installed-app behavior.",
+    "No human visual acceptance is inferred."
+  ],
+  "protectedOutputCount": 886,
+  "failure": "AssertionError [ERR_ASSERTION]: Resources must be a copied temporary runtime, not an installed user app\n    at prepareGraphProof (file:///Users/taowang/projects/tockteam/scripts/tocktutor-graph-proof.mjs:23:10)\n    at main (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:57:22)\n    at file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:160:62\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+  "securityAgentAppeared": false,
+  "output": "",
+  "changedOutputs": [],
+  "endedAt": "2026-10-23T00:49:49.554Z"
+}

@@ -46,6 +46,7 @@ const reports = [
   '.beads/reports/tocktutor-doc01-approved-review.json',
   '.beads/reports/tocktutor-package-guard-review.json',
   '.beads/reports/tocktutor-package-and-installed-review.json',
+  '.beads/reports/tocktutor-main-display-review.json',
 ]
 const accepted = []
 const staleAttestations = []
@@ -344,6 +345,20 @@ if (existsSync(staticPackagePath)) {
   assert.equal(report.staticPackage.wholePackagedRuntimeCompared, false)
   assert.equal(hash(readFileSync(report.staticPackage.archive.path)), report.staticPackage.archive.sha256)
   ledger.finalVerification.staticPackaging = { report: staticPackagePath, sha256: hash(readFileSync(staticPackagePath)), sourceRevision: report.sourceRevision, checks: report.checks, acceptedScope: report.staticPackage.acceptedScope, archive: report.staticPackage.archive, limitations: report.remaining, installedOrNativeAcceptance: false }
+}
+const desktopPath = '.beads/reports/tocktutor-main-display-review.json'
+if (existsSync(desktopPath)) {
+  const report = JSON.parse(readFileSync(desktopPath, 'utf8'))
+  for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
+  for (const source of report.files) assert.equal(hash(readFileSync(source.path)), source.sha256)
+  assert.equal(report.checks.currentFocusedTests, 29)
+  assert.equal(report.checks.rootNoEmitPassed, true)
+  assert.equal(report.currentGuiEvidence.screenshotCount, 31)
+  assert.equal(report.currentGuiEvidence.cleanupPassed, true)
+  assert.equal(report.currentGuiEvidence.humanAcceptance, false)
+  ledger.finalVerification.currentDesktop = { report: desktopPath, sha256: hash(readFileSync(desktopPath)), sourceRevision: report.sourceRevision, authorization: report.authorization, helper: report.helper, checks: report.checks, evidence: report.currentGuiEvidence, independentReview: report.independentReview, unverifiedConcerns: report.unverifiedConcerns, nativeOrInstalledAcceptance: false }
+  ledger.finalVerification.overallStatus = 'incomplete;27 approved main-display Desktop fixture scenes pass; native/installed and human acceptance remain pending'
+  ledger.finalVerification.unresolvedGates = report.remaining
 }
 const supersededPath = '.beads/reports/2026-10-20-tocktutor-superseded-attempt-evidence.json'
 if (existsSync(supersededPath)) {

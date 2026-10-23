@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "issue": "tockteam-qwzg.7.11",
+  "verdict": "correct at source and inert-boundary scope",
+  "confirmedIntroducedFindings": 2,
+  "fixedFindings": 2,
+  "remainingMaterialFindings": 0,
+  "initialReview": {
+    "path": "/tmp/raycast-main-display-review-20261023-a/review.json",
+    "bytes": 13146,
+    "sha256": "5c1cff17f49654a3da0caa3d0dd5a4bb704a8a32b0373759573d7db030795eea"
+  },
+  "sources": [
+    {
+      "path": "scripts/tocktutor-main-display-proof.mjs",
+      "bytes": 14530,
+      "sha256": "d66c35d6ecc7584d3390b5f8f7efd576cd84b90554c350b41e8a451ca10654d7",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-b/0-tocktutor-main-display-proof.mjs"
+    },
+    {
+      "path": "scripts/tocktutor-graph-proof.mjs",
+      "bytes": 25407,
+      "sha256": "b5cad35b0152086dc2e08726f0108993b3e407153ad31b98117c3fd9bfe5eac7",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-b/1-tocktutor-graph-proof.mjs"
+    },
+    {
+      "path": "scripts/capture-tocktutor.mjs",
+      "bytes": 42086,
+      "sha256": "697cdd4bcda57db2c9a72281d86bbd68af343a353f1f0d2b37732c3a6ead6825",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-b/2-capture-tocktutor.mjs"
+    },
+    {
+      "path": "tests/tocktutor-main-display-proof.test.ts",
+      "bytes": 5915,
+      "sha256": "459c0cad5d1af27165179f89c7d4ebb1258f30af3d561955a9304642c0ef042d",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-b/3-tocktutor-main-display-proof.test.ts"
+    },
+    {
+      "path": "tests/tocktutor-capture.test.ts",
+      "bytes": 11860,
+      "sha256": "95503d17ce333a77a96179799a355866693b9457835a99c3a4f46f010a2897d2",
+      "snapshot": "/tmp/raycast-main-display-review-20261023-b/4-tocktutor-capture.test.ts"
+    }
+  ],
+  "review": {
+    "referencesApplied": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "coverage": "Complete initial five files plus complete frozen diff/current test changes; process-cleanup, source-editor wrapper and specialized Graph inventory traced. Current files total1332lines.",
+    "monitor": "SecurityAgent and inspection failures throw into a caught supervisor race, abort the capture signal/CDP driver and start stopOnce. Cleanup inspection failures are caught and cannot claim success.",
+    "ownership": "Fresh root requires controller parent and detached group. Selection seeds only current birth-matched recorded actors and follows current parent edges. Reparented recorded births retain custody; PID reuse and path-only readers are excluded. Unowned marker matches are reported and block final success without being signaled.",
+    "cancellation": "Only exact listTree/previewAttachment RPC paths on the owned origin with ERR_ABORTED during explicit open/create-note hooks are classified and recorded. Unknown, mutation, off-origin, query/hash and unscoped cases remain rejected. No broad network-error exclusion.",
+    "strictCapture": "Source mode requires its actual wrapper; exact mode/path/content/geometry/theme and screenshot allowlists are retained. Graph union remains exact."
+  },
+  "ownChecks": [
+    {
+      "phase": "main-supervisor-review-b",
+      "receiptPin": {
+        "path": ".cache/raycast-recovery-20261023.noindex/main-supervisor-review-b-result.json",
+        "bytes": 912,
+        "sha256": "7a16ada88f975c1bb1e76746faed7ee4e03d276d07e10cabee3c5023738a7dd5"
+      },
+      "receipt": {
+        "phase": "main-supervisor-review-b",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "tests/tocktutor-main-display-proof.test.ts",
+          "tests/tocktutor-capture.test.ts"
+        ],
+        "startedAt": "2026-10-23T01:02:58.765Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 7925,
+          "processGroup": 7925,
+          "observed": [
+            {
+              "pid": 7925,
+              "ppid": 7920,
+              "pgid": 7925,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      },
+      "log": "✔ capture accounts only for owned readonly cancellations during explicit note navigation (0.357583ms)\n✔ one capture command lists every numbered gallery surface without starting an app (26.856916ms)\n✔ surface selection supports gallery numbers, names and explicit all, without duplicates (0.517875ms)\n✔ capture requires a fresh finite owned run and explicit approval for each selected surface (1.617916ms)\n✔ a screenshot is rejected unless actual geometry, theme, mode, path and visible content agree (0.723042ms)\n✔ current client proof binds full bytes and actual observed owned-origin module framing (0.395375ms)\n✔ Playwright preflight refuses unrelated modules and records exact physical API dependencies (0.327ms)\n✔ public onboarding waits for a delayed workspace dialog and dismisses it before using the rail (0.148584ms)\n✔ all non-edit/save recipes emit their own gallery allowlist through the browser boundary (2.727958ms)\n✔ main-display cleanup adopts descendants and retains detached births without claiming a path-matching reader (0.567875ms)\n✔ capture stops before further checks when SecurityAgent appeared (1.16025ms)\n✔ capture stops before further checks when Process inspection failed (1.535333ms)\n✔ capture abort disconnects a pending driver and cannot accept screenshots (105.2195ms)\n✔ main-display proof refuses to start without direct human authorization (30.936458ms)\n✔ an alternate Desktop bootstrap rejects a missing authorization before reading app inputs (0.691208ms)\n✔ Desktop preparation keeps its temporary-resource default and restricts the stage exception to this checkout (0.884333ms)\nℹ tests 16\nℹ suites 0\nℹ pass 16\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 282.586292\n"
+    },
+    {
+      "phase": "main-supervisor-noemit-b",
+      "receiptPin": {
+        "path": ".cache/raycast-recovery-20261023.noindex/main-supervisor-noemit-b-result.json",
+        "bytes": 836,
+        "sha256": "b9932f50a9c26bbf410c1cc37d7368929094b9cf2fd35518206a5783ea305c33"
+      },
+      "receipt": {
+        "phase": "main-supervisor-noemit-b",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ],
+        "startedAt": "2026-10-23T01:02:58.765Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 7924,
+          "processGroup": 7924,
+          "observed": [
+            {
+              "pid": 7924,
+              "ppid": 7921,
+              "pgid": 7924,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      },
+      "log": ""
+    }
+  ],
+  "ownerChecks": [
+    {
+      "which": "red",
+      "pin": {
+        "path": ".beads/reports/tocktutor-main-display-supervisor-red.json",
+        "bytes": 721577,
+        "sha256": "e841ec2622f398c389f88dc3ef1b28d3fe69a4a374e31c30eeaa8bdb695c35dd"
+      },
+      "jobs": [
+        {
+          "name": "Supervisor Ownership and Immediate Abort RED",
+          "cwd": ".",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "--test",
+            "tests/tocktutor-main-display-proof.test.ts"
+          ],
+          "startedAt": "2026-10-23T00:59:33.989Z",
+          "stdout": "✖ main-display cleanup adopts descendants and retains detached births without claiming a path-matching reader (0.769625ms)\n✖ capture stops before further checks when SecurityAgent appeared (31.296666ms)\n✖ capture stops before further checks when Process inspection failed (30.231041ms)\n✔ main-display proof refuses to start without direct human authorization (29.603541ms)\n✔ an alternate Desktop bootstrap rejects a missing authorization before reading app inputs (0.3545ms)\n✔ Desktop preparation keeps its temporary-resource default and restricts the stage exception to this checkout (1.031042ms)\nℹ tests 6\nℹ suites 0\nℹ pass 3\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 141.87975\n\n✖ failing tests:\n\ntest at tests/tocktutor-main-display-proof.test.ts:11:1\n✖ main-display cleanup adopts descendants and retains detached births without claiming a path-matching reader (0.769625ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n    [\n      100,\n      101,\n  +   200\n    ]\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/tocktutor-main-display-proof.test.ts:18:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [ 100, 101, 200 ],\n    expected: [ 100, 101 ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/tocktutor-main-display-proof.test.ts:25:80\n✖ capture stops before further checks when SecurityAgent appeared (31.296666ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/tocktutor-main-display-proof.test.ts:34:10)\n      at runNextTicks (node:internal/process/task_queues:65:5)\n      at process.processTimers (node:internal/timers:615:9)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/tocktutor-main-display-proof.test.ts:25:80\n✖ capture stops before further checks when Process inspection failed (30.231041ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/tocktutor-main-display-proof.test.ts:34:10)\n      at runNextTicks (node:internal/process/task_queues:65:5)\n      at process.processTimers (node:internal/timers:615:9)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+          "stderr": "",
+          "observedProcessTree": [
+            {
+              "pid": 7102,
+              "ppid": 7094,
+              "pgid": 7102,
+              "startedAt": "Fri Oct 23 08:59:33 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test tests/tocktutor-main-display-proof.test.ts"
+            }
+          ],
+          "timedOut": false,
+          "rootPidAndGroup": 7102,
+          "exit": {
+            "code": 1,
+            "signal": null
+          },
+          "processGroupAfterCleanup": [],
+          "observedTreeAfterCleanup": [],
+          "completedAt": "2026-10-23T00:59:34.292Z"
+        }
+      ],
+      "outputCount": 886,
+      "outputInventorySha256": "aecfb936393260e9ace145ec8669c22d889e07ce52316494698ada1744987438",
+      "nodeUnchanged": true
+    },
+    {
+      "which": "green",
+      "pin": {
+        "path": ".beads/reports/tocktutor-main-display-supervisor-green.json",
+        "bytes": 723759,
+        "sha256": "b5476bf3cbeb03a9a695666b80834691fbed3141483bef46cb8dfd88d5c5fefe"
+      },
+      "jobs": [
+        {
+          "name": "Current Main-Display and Capture Contracts",
+          "cwd": ".",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/tocktutor-main-display-proof.test.ts",
+            "tests/tocktutor-capture.test.ts",
+            "tests/tocktutor-graph-filters-proof.test.ts",
+            "tests/tocktutor-graph-queries-proof.test.ts"
+          ],
+          "startedAt": "2026-10-23T01:01:06.609Z",
+          "stdout": "✔ capture accounts only for owned readonly cancellations during explicit note navigation (0.374334ms)\n✔ one capture command lists every numbered gallery surface without starting an app (28.513584ms)\n✔ surface selection supports gallery numbers, names and explicit all, without duplicates (0.537834ms)\n✔ capture requires a fresh finite owned run and explicit approval for each selected surface (1.545792ms)\n✔ a screenshot is rejected unless actual geometry, theme, mode, path and visible content agree (0.683041ms)\n✔ current client proof binds full bytes and actual observed owned-origin module framing (0.40175ms)\n✔ Playwright preflight refuses unrelated modules and records exact physical API dependencies (0.323333ms)\n✔ public onboarding waits for a delayed workspace dialog and dismisses it before using the rail (0.156125ms)\n✔ all non-edit/save recipes emit their own gallery allowlist through the browser boundary (2.406541ms)\n✔ graph-filter preparation requires the exact new screenshot allowlist before copying inputs (1.061584ms)\n✔ graph proof records only exact owned read cancellations during explicit graph or note changes (0.122167ms)\n✔ graph-filter proof refuses an unowned browser before connection (0.525125ms)\n✔ graph-filter publication refuses incomplete checks or an unverified app tree (0.189ms)\n✔ query proof requires the exact new allowlist before copying inputs (1.034958ms)\n✔ appearance verification records low and unmeasured contrast without rounding it into a pass (0.079167ms)\n✔ each Global query case explicitly loads the map and restores its settings independently of inherited state (0.207041ms)\n✔ query proof refuses an unowned app before connection (0.488625ms)\n✔ query publication refuses failed checks, wrong ownership and unfinished cleanup (0.180958ms)\n✔ query proof rejects stale or mismatched owned status before touching inputs (2.869375ms)\n✔ shared query proof omits raw ownership receipts without changing the private proof (0.424291ms)\n✔ query capture validation requires the exact editor mode and Graph scope (1.039083ms)\n✔ main-display cleanup adopts descendants and retains detached births without claiming a path-matching reader (0.555ms)\n✔ capture stops before further checks when SecurityAgent appeared (1.116667ms)\n✔ capture stops before further checks when Process inspection failed (1.575125ms)\n✔ capture abort disconnects a pending driver and cannot accept screenshots (105.207416ms)\n✔ main-display proof refuses to start without direct human authorization (28.536583ms)\n✔ an alternate Desktop bootstrap rejects a missing authorization before reading app inputs (0.619166ms)\n✔ Desktop preparation keeps its temporary-resource default and restricts the stage exception to this checkout (0.866625ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 393.329291\n",
+          "stderr": "",
+          "observedProcessTree": [
+            {
+              "pid": 7568,
+              "ppid": 7559,
+              "pgid": 7568,
+              "startedAt": "Fri Oct 23 09:01:06 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=1 tests/tocktutor-main-display-proof.test.ts tests/tocktutor-capture.test.ts tests/tocktutor-graph-filters-proof.test.ts tests/tocktutor-graph-queries-proof.test.ts"
+            },
+            {
+              "pid": 7574,
+              "ppid": 7568,
+              "pgid": 7568,
+              "startedAt": "Fri Oct 23 09:01:06 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test-concurrency=1 --heap-prof-interval=524288 --stack-trace-limit=10 --report-signal=SIGUSR2 --max-http-header-size=16384 --heapsnapshot-near-heap-limit=0 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --watch-kill-signal=SIGTERM --inspect-publish-uid=stderr,http --test-isolation=process --cpu-prof-interval=1000 --test-coverage-functions=0 --test-timeout=0 --test-coverage-lines=0 --inspect-port=127.0.0.1:9229 --use-largepages=off --test-coverage-branches=0 --experimental-addon-modules --network-family-autoselection-attempt-timeout=250 --secure-heap-min=2 --v8-pool-size=4 --secure-heap=0 --node-snapshot --trace-event-file-pattern=node_trace.${rotation}.log tests/tocktutor-main-display-proof.test.ts"
+            }
+          ],
+          "timedOut": false,
+          "rootPidAndGroup": 7568,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "processGroupAfterCleanup": [],
+          "observedTreeAfterCleanup": [],
+          "completedAt": "2026-10-23T01:01:07.172Z"
+        },
+        {
+          "name": "Root NoEmit With Main-Display Harness",
+          "cwd": ".",
+          "command": [
+            "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "node_modules/typescript/bin/tsc",
+            "-p",
+            "tsconfig.json",
+            "--noEmit"
+          ],
+          "startedAt": "2026-10-23T01:01:07.174Z",
+          "stdout": "",
+          "stderr": "",
+          "observedProcessTree": [
+            {
+              "pid": 7583,
+              "ppid": 7559,
+              "pgid": 7583,
+              "startedAt": "Fri Oct 23 09:01:07 2026",
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+            }
+          ],
+          "timedOut": false,
+          "rootPidAndGroup": 7583,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "processGroupAfterCleanup": [],
+          "observedTreeAfterCleanup": [],
+          "completedAt": "2026-10-23T01:01:13.952Z"
+        }
+      ],
+      "outputCount": 886,
+      "outputInventorySha256": "aecfb936393260e9ace145ec8669c22d889e07ce52316494698ada1744987438",
+      "nodeUnchanged": true
+    }
+  ],
+  "preserved": {
+    "raycastSourcePins": 701,
+    "rootOutputPins": 206
+  },
+  "scope": {
+    "sourceReviewAndInertTestsOnly": true,
+    "appLaunchedByReviewer": false,
+    "sharedSourceEditedByReviewer": false,
+    "actualSignalsSentByInertTests": false,
+    "actualSecurityAgentTriggered": false,
+    "retiredProcessIdsReprobed": false,
+    "postFixGuiProofNotClaimed": true,
+    "installedOrNativeAcceptance": false,
+    "raycastCommandAcceptance": false,
+    "fullGoalComplete": false,
+    "pushed": false
+  }
+}

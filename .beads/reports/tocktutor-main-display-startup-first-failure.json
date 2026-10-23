@@ -1,0 +1,228 @@
+{
+  "startedAt": "2026-10-23T01:19:54.220Z",
+  "privateRoot": "/private/tmp/tocktutor-main-display.noindex-PCIjRC",
+  "sourceRevision": "f3b638e7169b6a763fb4f5f82762c569ce48597f",
+  "authorization": {
+    "source": "Direct human instruction in this conversation on2026-10-23",
+    "text": "You can launch electron in the main display.",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "selected": [
+    "reading",
+    "live-preview",
+    "source",
+    "note-actions",
+    "command-palette",
+    "new-note",
+    "search",
+    "recovery",
+    "properties",
+    "backlinks",
+    "bookmarks",
+    "graph",
+    "attachments",
+    "note-tools",
+    "workspaces",
+    "vault",
+    "settings",
+    "assistant",
+    "reviews",
+    "base",
+    "canvas",
+    "image-viewer",
+    "image-resizing",
+    "mermaid",
+    "mermaid-editing",
+    "imported-properties",
+    "new-tab"
+  ],
+  "launched": true,
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "qualifications": [
+    "Real Desktop with isolated fixture; no user app/profile/clipboard/Keychain or Raycast extension/account use.",
+    "Renderer emulation does not prove physical window size or native permission/dialog/installed-app behavior.",
+    "No human visual acceptance is inferred."
+  ],
+  "protectedOutputCount": 886,
+  "launch": {
+    "rootPid": 14103,
+    "executable": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+    "executableSha256": "03e1f18f7d123bab134f38686759010e0f4c76d5d185704714696f0304cf059f",
+    "args": [
+      "--use-mock-keychain",
+      "--user-data-dir=/private/tmp/tocktutor-main-display.noindex-PCIjRC/user-data",
+      "--remote-debugging-address=127.0.0.1",
+      "--remote-debugging-port=57620",
+      "/private/tmp/tocktutor-main-display.noindex-PCIjRC/entry.mjs"
+    ],
+    "launchedAt": "2026-10-23T01:20:38.132Z",
+    "preservedHome": "/Users/taowang",
+    "nativeIdentity": {
+      "pid": 14103,
+      "parent": 14036,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:38 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PCIjRC/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=57620 /private/tmp/tocktutor-main-display.noindex-PCIjRC/entry.mjs"
+    }
+  },
+  "display": {
+    "displayId": 1,
+    "primaryDisplayId": 1,
+    "windowId": 1,
+    "bounds": {
+      "x": 0,
+      "y": 33,
+      "width": 1280,
+      "height": 840
+    },
+    "workArea": {
+      "x": 0,
+      "y": 33,
+      "width": 1512,
+      "height": 949
+    },
+    "onMainDisplay": true,
+    "provider": "user-authorized-main-display"
+  },
+  "capture": {
+    "output": "/private/tmp/tocktutor-main-display.noindex-PCIjRC/captures-1792718438832-14036",
+    "proof": "/private/tmp/tocktutor-main-display.noindex-PCIjRC/captures-1792718438832-14036/proof.json",
+    "captureChecksPassed": false,
+    "screenshots": []
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Error: page.reload: net::ERR_CONNECTION_REFUSED\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n\n\nfalse !== true\n\n    at main (file:///Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs:156:12)",
+  "observedProcessTree": [
+    {
+      "pid": 14103,
+      "parent": 14036,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:38 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PCIjRC/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=57620 /private/tmp/tocktutor-main-display.noindex-PCIjRC/entry.mjs"
+    },
+    {
+      "pid": 14107,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:38 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PCIjRC/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,12476836833345497240,12133032770543058134,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,17768633255721086984,9401013339065802090,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=32"
+    },
+    {
+      "pid": 14109,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:38 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PCIjRC/user-data --shared-files --field-trial-handle=1718379636,r,12476836833345497240,12133032770543058134,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,17768633255721086984,9401013339065802090,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=34"
+    },
+    {
+      "pid": 14110,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:38 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PCIjRC/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-PCIjRC --enable-sandbox --remote-debugging-port=57620 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778315055998 --launch-time-ticks=2940123679018 --shared-files --field-trial-handle=1718379636,r,12476836833345497240,12133032770543058134,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,17768633255721086984,9401013339065802090,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=66"
+    },
+    {
+      "pid": 14120,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:39 2026",
+      "command": "/private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/resources/node-runtime/bin/node /private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 14138,
+      "parent": 14120,
+      "group": 14138,
+      "birth": "Fri Oct 23 09:20:42 2026",
+      "command": "/private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/resources/node-runtime/bin/node /private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/search-index-child.js"
+    },
+    {
+      "pid": 14151,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 14153,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-main-display.noindex-PCIjRC/user-data --app-path=/private/tmp/tocktutor-main-display.noindex-PCIjRC --enable-sandbox --remote-debugging-port=57620 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789778315055998 --launch-time-ticks=2940128389668 --shared-files --field-trial-handle=1718379636,r,12476836833345497240,12133032770543058134,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,17768633255721086984,9401013339065802090,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=83"
+    },
+    {
+      "pid": 14320,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 14411,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 14412,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 14413,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 14414,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 14415,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 14416,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 14417,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 14418,
+      "parent": 14103,
+      "group": 14103,
+      "birth": "Fri Oct 23 09:20:43 2026",
+      "command": "(sips)"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "exit": {
+    "code": null,
+    "signal": "SIGSEGV"
+  },
+  "securityAgentAppeared": false,
+  "output": "\nDevTools listening on ws://127.0.0.1:57620/devtools/browser/89aa4b92-ce26-484a-8bc9-a4d053e88697\n[14107:1023/092043.488865:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:361] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[14107:1023/092043.489186:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[14107:1023/092043.489192:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:361] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[14107:1023/092043.489194:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\n[14107:1023/092043.489196:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:361] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n[14107:1023/092043.489198:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:258] Invalid mailbox.\nError occurred in handler for 'desktop:app-update:get-state': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:103394:13)\n    at file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:103441:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\nError occurred in handler for 'launcher:theme-sync': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:103394:13)\n    at Object.assertTrustedMainIpc (file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:102077:7)\n    at file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:11114:12\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n(node:14103) electron: Failed to load URL: http://127.0.0.1:57658/tockcoder with error: ERR_CONNECTION_REFUSED\n(Use `Electron --trace-warnings ...` to show where the warning was created)\nError occurred in handler for 'launcher-window:getState': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:103394:13)\n    at Object.assertTrustedMainIpc (file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:102077:7)\n    at file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:11079:14\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\nError occurred in handler for 'desktop:window-commands:list': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:103394:13)\n    at file:///private/tmp/tocktutor-main-display.noindex-PCIjRC/artifact/desktop/dist/main.js:103398:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+  "changedOutputs": [],
+  "endedAt": "2026-10-23T01:20:44.343Z"
+}
