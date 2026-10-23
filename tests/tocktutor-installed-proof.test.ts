@@ -115,6 +115,22 @@ test('online scenes require a separate explicit opt-in and use only the selected
   assert.throws(() => selectInstalledTockTutorSurfaces('web-viewer', { allowOnline: false }), /offline/u)
 })
 
+test('a later root build receipt requires an external digest and bounded output paths', async context => {
+  const { readInstalledRootOutputs } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const { createHash } = await import('node:crypto')
+  const root = mkdtempSync(join(tmpdir(),'tocktutor-output-receipt-'))
+  context.after(()=>rmSync(root,{recursive:true,force:true}))
+  const path = join(root,'build.json'), outputs = [{path:'dist/main.js',sha256:'a'.repeat(64)}]
+  const put = (value: unknown) => { const bytes=JSON.stringify(value);writeFileSync(path,bytes);return createHash('sha256').update(bytes).digest('hex') }
+  const digest = put({outputs})
+  assert.deepEqual(readInstalledRootOutputs(path,digest),outputs)
+  assert.throws(()=>readInstalledRootOutputs(path),/digest/u)
+  assert.throws(()=>readInstalledRootOutputs(path,'b'.repeat(64)),/changed/u)
+  for(const entry of [{path:'../private',sha256:'a'.repeat(64)},{path:'dist/../private',sha256:'a'.repeat(64)},{path:'dist/main.js',sha256:'invalid'}]) {
+    const digest=put({outputs:[entry]});assert.throws(()=>readInstalledRootOutputs(path,digest),/output/u)
+  }
+})
+
 test('a private installed copy preserves Framework-relative links and independent file contents', async context => {
   const { copyInstalledTockTutorBundle } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const root = mkdtempSync(join(tmpdir(),'tocktutor-installed-copy-'))

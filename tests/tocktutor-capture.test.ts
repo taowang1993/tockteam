@@ -214,11 +214,12 @@ test('all non-edit/save recipes emit their own gallery allowlist through the bro
   // real isolated files and remain for the separately coordinated Desktop check.
   for (const surface of surfaces.filter((surface: Surface) => !['new-note', 'recovery', 'new-tab'].includes(surface.id))) {
     let route = '/tocktutor/comparison.md'
+    let catalogSettled = surface.id !== 'marketplace'
     const locator = (name = ''): any => ({
       filter: () => locator(name), first: () => locator(name), last: () => locator(name),
       getByRole: (_role: string, options: { name: string } = { name: _role }) => locator(options.name),
       getByText: (text: string) => locator(text), locator: (selector: string) => locator(selector),
-      waitFor: async () => {}, isVisible: async () => false, isEnabled: async () => true,
+      waitFor: async (options?: { state: string }) => { if (name === 'Loading the plugin catalog…' && options?.state === 'hidden') catalogSettled = true }, isVisible: async () => false, isEnabled: async () => true,
       getAttribute: async () => null, textContent: async () => '', allTextContents: async () => ['A Command'],
       evaluate: async () => {}, evaluateAll: async () => ['240', '120', '96'], count: async () => 1,
       fill: async () => {}, focus: async () => {}, hover: async () => {}, press: async () => {},
@@ -231,7 +232,7 @@ test('all non-edit/save recipes emit their own gallery allowlist through the bro
     const fixtureNames = ['comparison.md', 'Viewer.md', 'Images.md', 'Diagrams.md', 'Bases/Lessons.base', 'Boards/Lesson.canvas', 'Notes/Welcome.md']
     const run = { ...plan(), files: Object.fromEntries(fixtureNames.map(name => [name, 'a'.repeat(64)])) }
     const files: string[] = []
-    await executeSurface(page, surface, { plan: run, budget: () => {}, capture: async (_surface: unknown, file: string) => { files.push(file) } })
+    await executeSurface(page, surface, { plan: run, budget: () => {}, capture: async (_surface: unknown, file: string) => { assert.equal(catalogSettled, true, 'Marketplace capture must await its catalog result'); files.push(file) } })
     assert.deepEqual(files, surface.files, surface.id)
   }
 })

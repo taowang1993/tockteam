@@ -352,6 +352,9 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
       if (surface.id === 'marketplace') {
         await page.getByRole('button', { name: 'Plugins', exact: true }).or(page.getByRole('tab', { name: 'Plugins', exact: true })).filter({ visible: true }).first().click()
         await page.getByRole('button', { name: 'Marketplace', exact: true }).or(page.getByRole('tab', { name: 'Marketplace', exact: true })).filter({ visible: true }).first().click()
+        const marketplace = page.locator('[data-tockteam-plugin-marketplace-settings]')
+        await marketplace.getByRole('button', { name: 'Refresh', exact: true }).waitFor({ timeout: 30000 })
+        await marketplace.getByText('Loading the plugin catalog…', { exact: true }).waitFor({ state: 'hidden', timeout: 30000 })
       }
       assert.ok(new URL(page.url()).pathname.startsWith('/settings'), 'Expected the real Settings route')
       await shot(0, { route: new URL(page.url()).pathname, text: [surface.id === 'settings' ? 'Appearance' : 'Marketplace'] }); break

@@ -1,7 +1,7 @@
 export const MAX_WEB_CLIP_DOCUMENT_CHARS = 1_000_000
 export const WEB_CLIP_GUEST_ARGUMENT = '--tockteam-web-clip-guest'
 export const WEB_CLIP_PARTITION_PREFIX = 'tockteam-web-clip-'
-export const WEB_CLIP_DOCUMENT_PREFIX = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; base-uri \'none\'; connect-src \'none\'; font-src \'none\'; form-action \'none\'; frame-src \'none\'; img-src data:; media-src \'none\'; navigate-to \'none\'; object-src \'none\'; script-src \'none\'; style-src \'unsafe-inline\'"><meta name="referrer" content="no-referrer">'
+export const WEB_CLIP_DOCUMENT_PREFIX = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; base-uri \'none\'; connect-src \'none\'; font-src \'none\'; form-action \'none\'; frame-src \'none\'; img-src data:; media-src \'none\'; object-src \'none\'; script-src \'none\'; style-src \'unsafe-inline\'"><meta name="referrer" content="no-referrer">'
 
 interface WebClipFrame {
   allowedUrl: string | null

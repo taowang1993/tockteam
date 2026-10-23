@@ -141,6 +141,20 @@ export function selectInstalledTockTutorSurfaces(selection, { allowOnline = fals
   return selected
 }
 
+export function readInstalledRootOutputs(path, expectedSha256) {
+  assert.match(expectedSha256 ?? '', /^[a-f0-9]{64}$/u, 'A later build needs an external digest')
+  assert.equal(hash(readFileSync(path)), expectedSha256, 'Pinned root build receipt changed')
+  const outputs = read(path).outputs
+  assert.ok(Array.isArray(outputs) && outputs.length > 0, 'Root output list is empty')
+  const seen = new Set()
+  for (const output of outputs) {
+    assert.ok(typeof output.path === 'string' && (output.path === 'host.d.ts' || output.path.startsWith('dist/') && output.path.split('/').every(part => /^[A-Za-z0-9_.-]+$/u.test(part) && part !== '.' && part !== '..')), 'Invalid root output path')
+    assert.match(output.sha256 ?? '', /^[a-f0-9]{64}$/u, 'Invalid root output digest')
+    assert.equal(seen.has(output.path), false, 'Duplicate root output'); seen.add(output.path)
+  }
+  return outputs
+}
+
 export async function copyInstalledTockTutorBundle(from, to) {
   assert.equal(existsSync(to), false, 'Never overwrite an existing app copy')
   const verifyLinks = root => {
@@ -191,7 +205,7 @@ export async function stopInstalledChild(child, observed, rows, stopChild) {
 async function main() {
   const { values } = parseArgs({ options: {
     'main-display-authorized': { type: 'boolean' }, 'package-proof': { type: 'string' }, 'package-proof-sha256': { type: 'string' },
-    'fixture-result': { type: 'string' }, 'fixture-result-sha256': { type: 'string' }, 'fixture-plan-sha256': { type: 'string' }, 'playwright-module': { type: 'string' }, 'native-actions':{type:'boolean'}, 'online-scenes':{type:'boolean'}, surface: { type: 'string', default: 'reading,live-preview,source,new-note,recovery' },
+    'fixture-result': { type: 'string' }, 'fixture-result-sha256': { type: 'string' }, 'fixture-plan-sha256': { type: 'string' }, 'root-output-proof':{type:'string'}, 'root-output-proof-sha256':{type:'string'}, 'playwright-module': { type: 'string' }, 'native-actions':{type:'boolean'}, 'online-scenes':{type:'boolean'}, surface: { type: 'string', default: 'reading,live-preview,source,new-note,recovery' },
   } })
   assert.equal(values['main-display-authorized'], true, 'Requires direct human main-display authorization')
   assert.equal(process.platform, 'darwin'); assert.equal(process.arch, 'arm64')
@@ -235,7 +249,9 @@ async function main() {
   save(join(userData, 'skins.json'), { activeId: null, fallbackTheme: 'dark' })
   save(join(userData, 'tocktutor/vault-state/selection.json'), { activeRoot: fixtureRoot, recents: [] })
   save(join(userData, 'launcher/settings.json'), { 'extensions.enabledExtensionIds': [], 'general.hotkey.enabled': false, 'general.tray.showIcon': false, 'appearance.showAppIconInDock': false, 'window.showOnStartup': false, 'window.visibleOnAllWorkspaces': false, 'window.alwaysOnTop': false, 'advanced.rescanExtensionsOnStartup': false })
-  const outputs = [...read(join(repo, '.beads/reports/2026-10-21-tocktutor-current-root-reproducibility.json')).outputs, ...read(join(repo, '.beads/reports/2026-10-20-tocktutor-final-nested-rebuild.json')).reproducible.files]
+  assert.equal(Boolean(values['root-output-proof']), Boolean(values['root-output-proof-sha256']), 'Root output proof and digest must be supplied together')
+  const rootOutputs = values['root-output-proof'] ? readInstalledRootOutputs(values['root-output-proof'], values['root-output-proof-sha256']) : read(join(repo, '.beads/reports/2026-10-21-tocktutor-current-root-reproducibility.json')).outputs
+  const outputs = [...rootOutputs, ...read(join(repo, '.beads/reports/2026-10-20-tocktutor-final-nested-rebuild.json')).reproducible.files]
   for (const output of outputs) assert.equal(hash(readFileSync(join(repo, output.path))), output.sha256)
   const report = { startedAt: new Date().toISOString(), sourceRevision: execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(), privateRoot, cache, sourceApp, app, asarSha256, selected: plan.approvedSurfaces,
     fixtureInputs:{resultPath:values['fixture-result'],resultSha256:values['fixture-result-sha256'],planPath:fixturePlanPath,planSha256:values['fixture-plan-sha256']},

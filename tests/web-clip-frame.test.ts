@@ -14,6 +14,13 @@ import {
 
 const html = '<main>ok</main><script>cannotRun()</script>'
 
+test('the inert document policy has no unsupported navigation directive', () => {
+  assert.doesNotMatch(WEB_CLIP_DOCUMENT_PREFIX, /\bnavigate-to\b/u)
+  for (const directive of ['default-src', 'connect-src', 'form-action', 'frame-src', 'object-src', 'script-src']) {
+    assert.ok(WEB_CLIP_DOCUMENT_PREFIX.includes(`${directive} 'none'`), directive)
+  }
+})
+
 test('recognizes only ephemeral Web Clip partitions', () => {
   assert.equal(isWebClipPartition(`${WEB_CLIP_PARTITION_PREFIX}session-1`), true)
   assert.equal(isWebClipPartition(`persist:${WEB_CLIP_PARTITION_PREFIX}session-1`), false)
