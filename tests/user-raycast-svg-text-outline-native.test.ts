@@ -53,11 +53,14 @@ int main() {
     NSDictionary *row=[NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
     NSData *modelData=[NSJSONSerialization dataWithJSONObject:row[@"model"] options:0 error:nil];
     auto model=UserRaycastMenuSVG::read(modelData);
-    NSMutableArray *calls=[NSMutableArray array], *reservations=[NSMutableArray array];
+    NSMutableArray *calls=[NSMutableArray array], *reservations=[NSMutableArray array], *shapedText=[NSMutableArray array];
     Font::Reserve expired; bool lateReserve=false;
-    UserRaycastMenuSVGTextOutline::Shaper shape=[&](NSString *text,const Font::Request& request,double spacing,const Font::Reserve& reserve) -> std::optional<UserRaycastMenuSVGTextOutline::Shaped> {
-      NSMutableArray *families=[NSMutableArray array]; for (NSDictionary *item in request.family) [families addObject:item[@"name"]];
-      [calls addObject:@{@"text":text.copy,@"size":@(request.size),@"weight":@(request.weight),@"families":families,@"spacing":@(spacing)}];
+    UserRaycastMenuSVGTextOutline::Shaper shape=[&](NSString *text,const std::vector<UserRaycastMenuSVGTextOutline::Run>& styles,const Font::Reserve& reserve) -> std::optional<UserRaycastMenuSVGTextOutline::Shaped> {
+      [shapedText addObject:text.copy];
+      for (const auto& style:styles) {
+        NSMutableArray *families=[NSMutableArray array]; for (NSDictionary *item in style.font.family) [families addObject:item[@"name"]];
+        [calls addObject:@{@"text":[text substringWithRange:style.range],@"size":@(style.font.size),@"weight":@(style.font.weight),@"families":families,@"spacing":@(style.spacing)}];
+      }
       if ([row[@"reserveFailure"] boolValue]) {
         bool accepted=reserve(9000); [reservations addObject:@(accepted)];
         bool afterFailure=reserve(0); [reservations addObject:@(afterFailure)];
@@ -65,17 +68,19 @@ int main() {
       } else { bool accepted=reserve(1); [reservations addObject:@(accepted)]; }
       if ([row[@"malformedPath"] boolValue])
         return UserRaycastMenuSVGTextOutline::Shaped{@[@[@1,@1,@0]],4};
-      if (request.size==0) return UserRaycastMenuSVGTextOutline::Shaped{@[],0};
-      NSMutableArray *path=[NSMutableArray array];
-      for (NSUInteger i=0;i<text.length;i++) {
-        double x=double(i)*(4+spacing);
-        [path addObjectsFromArray:@[@[@0,@(x),@0],@[@1,@(x+1),@0],@[@1,@(x+1),@2],@[@1,@(x),@2],@[@3]]];
+      NSMutableArray *path=[NSMutableArray array]; double x=0;
+      for (const auto& style:styles) {
+        if (!style.font.size) continue;
+        for (NSUInteger i=0;i<style.range.length;i++) {
+          [path addObjectsFromArray:@[@[@0,@(x),@0],@[@1,@(x+1),@0],@[@1,@(x+1),@2],@[@1,@(x),@2],@[@3]]];
+          x+=4+style.spacing;
+        }
       }
-      return UserRaycastMenuSVGTextOutline::Shaped{path.copy,double(text.length)*(4+spacing)};
+      return UserRaycastMenuSVGTextOutline::Shaped{path.copy,x};
     };
     DataSink sink; bool walked=model && UserRaycastMenuSVGWalk::walk(*model,sink,{},shape);
     if (expired) lateReserve=expired(0);
-    NSDictionary *output=@{@"read":@(model.has_value()),@"walk":@(walked),@"calls":calls,@"reservations":reservations,@"lateReserve":@(lateReserve),
+    NSDictionary *output=@{@"read":@(model.has_value()),@"walk":@(walked),@"calls":calls,@"shapedText":shapedText,@"reservations":reservations,@"lateReserve":@(lateReserve),
       @"paints":sink.paints,@"clips":sink.clips,@"silhouettes":sink.silhouettes,@"opacities":sink.opacities};
     NSData *encoded=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
     if (!encoded) { std::cout << "null\n"; continue; }
@@ -84,8 +89,8 @@ int main() {
   return 0;
 }`
 
-type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; paints?: readonly unknown[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean }>
-type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[] }>
+type Vector = Readonly<{ name: string; svg: string; read: boolean; walk: boolean; calls?: readonly unknown[]; shapedText?: readonly string[]; paints?: readonly unknown[]; opacities?: readonly number[]; clipWidth?: number; clipHeight?: number; clipY?: number; silhouettePath?: readonly unknown[]; reserveFailure?: boolean; malformedPath?: boolean }>
+type Observation = Readonly<{ read: boolean; walk: boolean; calls: readonly Record<string, unknown>[]; shapedText: readonly string[]; reservations: readonly boolean[]; lateReserve: boolean; paints: readonly Record<string, unknown>[]; clips: readonly Record<string, unknown>[]; silhouettes: readonly Record<string, unknown>[]; opacities: readonly number[] }>
 const vectors: readonly Vector[] = [
   { name: 'plain text maps its baseline and glyph outline exactly', svg: '<svg><text x="3" y="5">A</text></svg>', read: true, walk: true,
     calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }],
@@ -145,7 +150,29 @@ const vectors: readonly Vector[] = [
     calls: [{ text: 'AB', size: 16, weight: 400, families: ['serif'], spacing: 0 }], opacities: [1, 0.5] },
   { name: 'Tspan opacity change is rejected', svg: '<svg><text>A<tspan opacity="0.5">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
   { name: 'Tspan fill change is rejected', svg: '<svg><text fill="#ff0000">A<tspan fill="#0000ff">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
-  { name: 'Tspan computed font size change is rejected', svg: '<svg><text font-size="10">A<tspan font-size="2em">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'Tspan computed font size keeps the surrounding text fonts', svg: '<svg><text font-size="10">A<tspan font-size="2em">B</tspan>C</text></svg>', read: true, walk: true,
+    calls: [{ text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 20, weight: 400, families: ['serif'], spacing: 0 }, { text: 'C', size: 10, weight: 400, families: ['serif'], spacing: 0 }] },
+  { name: 'middle anchor uses the complete mixed weight chunk advance', svg: '<svg><text x="10" y="8" text-anchor="middle">A<tspan font-weight="700">B</tspan></text></svg>', read: true, walk: true,
+    shapedText: ['AB'],
+    calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 16, weight: 700, families: ['serif'], spacing: 0 }],
+    paints: [{ path: [[0, 6, 8], [1, 7, 8], [1, 7, 10], [1, 6, 10], [3], [0, 10, 8], [1, 11, 8], [1, 11, 10], [1, 10, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'end anchor includes changed Tspan letter spacing', svg: '<svg><text x="20" y="8" text-anchor="end">A<tspan letter-spacing="2">BC</tspan></text></svg>', read: true, walk: true,
+    shapedText: ['ABC'],
+    calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }, { text: 'BC', size: 16, weight: 400, families: ['serif'], spacing: 2 }],
+    paints: [{ path: [[0, 4, 8], [1, 5, 8], [1, 5, 10], [1, 4, 10], [3], [0, 8, 8], [1, 9, 8], [1, 9, 10], [1, 8, 10], [3], [0, 14, 8], [1, 15, 8], [1, 15, 10], [1, 14, 10], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'Tspan coordinates use the changed font while parent list slots continue', svg: '<svg><text x="3 20 28" y="5" font-size="10">A<tspan x="1em" font-size="2em">B</tspan>C</text></svg>', read: true, walk: true,
+    calls: [{ text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 20, weight: 400, families: ['serif'], spacing: 0 }, { text: 'C', size: 10, weight: 400, families: ['serif'], spacing: 0 }],
+    paints: [{ path: [[0, 3, 5], [1, 4, 5], [1, 4, 7], [1, 3, 7], [3], [0, 20, 5], [1, 21, 5], [1, 21, 7], [1, 20, 7], [3], [0, 28, 5], [1, 29, 5], [1, 29, 7], [1, 28, 7], [3]], matrix: [1, 0, 0, -1, 0, 32] }] },
+  { name: 'mixed font family and whitespace keep source ownership in one shaped line', svg: '<svg><text>A<tspan font-family="monospace">  B </tspan>C</text></svg>', read: true, walk: true, shapedText: ['A B C'],
+    calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }, { text: ' B ', size: 16, weight: 400, families: ['monospace'], spacing: 0 }, { text: 'C', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
+  { name: 'Tspan letter spacing uses its computed font size', svg: '<svg><text font-size="10">A<tspan font-size="2em" letter-spacing=".1em">B</tspan></text></svg>', read: true, walk: true, shapedText: ['AB'],
+    calls: [{ text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 20, weight: 400, families: ['serif'], spacing: 2 }] },
+  { name: 'mixed font ranges retain a supplementary scalar and following source ownership', svg: '<svg><text>A<tspan font-size="20">𝄞</tspan>C</text></svg>', read: true, walk: true, shapedText: ['A𝄞C'],
+    calls: [{ text: 'A', size: 16, weight: 400, families: ['serif'], spacing: 0 }, { text: '𝄞', size: 20, weight: 400, families: ['serif'], spacing: 0 }, { text: 'C', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
+  { name: 'changed Tspan spacing gives object-box clips the same ink geometry as painting', svg: '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><text y="4" font-size="10">A<tspan letter-spacing="2">B</tspan></text></g></svg>', read: true, walk: true, clipWidth: 5, clipHeight: 2, clipY: 4,
+    calls: [{ text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 10, weight: 400, families: ['serif'], spacing: 2 }, { text: 'A', size: 10, weight: 400, families: ['serif'], spacing: 0 }, { text: 'B', size: 10, weight: 400, families: ['serif'], spacing: 2 }] },
+  { name: 'mixed font stroke is rejected before shaping', svg: '<svg><text stroke="black">A<tspan font-size="20">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
+  { name: 'mixed zero and nonzero sizes are rejected before shaping', svg: '<svg><text>A<tspan font-size="0">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
   { name: 'Tspan effect change is rejected', svg: '<svg><defs><clipPath id="c"><rect width="1" height="1"/></clipPath></defs><text>A<tspan clip-path="url(#c)">B</tspan></text></svg>', read: true, walk: false, calls: [], paints: [] },
   { name: 'identity Tspan transform preserves the flattened outline', svg: '<svg><text>A<tspan transform="translate(0)">B</tspan></text></svg>', read: true, walk: true,
     calls: [{ text: 'AB', size: 16, weight: 400, families: ['serif'], spacing: 0 }] },
@@ -205,6 +232,7 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
       assert.equal(row.walk, vector.walk, `${vector.name}: ordinary Walk result`)
       if (vector.reserveFailure) { assert.deepEqual(row.reservations, [false, false], `${vector.name}: failure remains latched`); assert.equal(row.lateReserve, false, `${vector.name}: expired lease cannot reserve`) }
       if (vector.calls) assert.deepEqual(row.calls, vector.calls, `${vector.name}: Shaper request and text`)
+      if (vector.shapedText) assert.deepEqual(row.shapedText, vector.shapedText, `${vector.name}: complete positioned chunks share one shaping operation`)
       if (vector.paints) assert.deepEqual(row.paints, vector.paints, `${vector.name}: exact outline geometry`)
       if (vector.opacities) assert.deepEqual(row.opacities, vector.opacities, `${vector.name}: opacity layers`)
       if (vector.clipWidth !== undefined) {

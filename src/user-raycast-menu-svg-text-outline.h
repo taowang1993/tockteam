@@ -6,8 +6,9 @@
 
 namespace UserRaycastMenuSVGTextOutline {
 struct Shaped { NSArray *path; double advance; };
-using Shaper=std::function<std::optional<Shaped>(NSString *,const UserRaycastMenuSVGFont::Request&,
-  double,const UserRaycastMenuSVGFont::Reserve&)>;
+struct Run { NSRange range; UserRaycastMenuSVGFont::Request font; double spacing; };
+using Shaper=std::function<std::optional<Shaped>(NSString *,const std::vector<Run>&,
+  const UserRaycastMenuSVGFont::Reserve&)>;
 // A text outline uses the same path representation as ordinary shapes. Native
 // shaping is synchronous and optional; Foundation observers never query fonts.
 inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *nodes,NSUInteger index,
@@ -19,7 +20,7 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
     || !UserRaycastMenuSVGPrimitives::detail::finiteViewport(width,height)) return {};
   auto font=UserRaycastMenuSVGFont::request(context.style); if (!font) return {};
   // These baseline aliases all select the horizontal alphabetic baseline.
-  // Other baseline tables and differently styled runs remain unavailable.
+  // Other baseline tables remain unavailable.
   if (!UserRaycastMenuSVG::one(context.style[@"dominant-baseline"],@[@"auto",@"alphabetic"])) return {};
   auto content=UserRaycastMenuSVGTextContent::collect(nodes,index,reserve);
   if (!content) return {};
@@ -33,12 +34,12 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       auto current=fonts.resolve(node,*contexts[span.node],geometry ? UserRaycastMenuSVGPrimitives::Purpose::TextGeometry : UserRaycastMenuSVGPrimitives::Purpose::Paint);
       if (!current || !reserve(0)) return {};
       NSDictionary *style=current->style;
-      // Uniform descendants share one shaping/paint operation. Flatten only
-      // when doing so preserves every glyph's presentation and group effects.
+      // Font changes share one attributed shaping operation. Paint and group
+      // effects must still be uniform to publish a single ordinary path.
       if ([style[@"opacity"] doubleValue]!=1 || ![style[@"clip-path"] isEqual:@"none"] || ![style[@"mask"] isEqual:@"none"]
         || !UserRaycastMenuSVG::one(style[@"dominant-baseline"],@[@"auto",@"alphabetic"])
         || (node[@"transform"] && ![node[@"transform"] isEqual:@[@1,@0,@0,@1,@0,@0]])) return {};
-      for (NSString *key in @[@"font-family",@"font-size",@"font-weight",@"letter-spacing",@"text-anchor",@"fill",@"fill-opacity",@"fill-rule",@"clip-rule",@"color",
+      for (NSString *key in @[@"text-anchor",@"fill",@"fill-opacity",@"fill-rule",@"clip-rule",@"color",
           @"stroke",@"stroke-opacity",@"stroke-width",@"stroke-linecap",@"stroke-linejoin",@"stroke-miterlimit",@"stroke-dasharray",@"stroke-dashoffset",@"vector-effect"]) {
         // Stroke does not affect ink geometry. The ordinary paint visit still
         // requires matching stroke presentation before publishing the image.
@@ -48,6 +49,19 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       contexts[next]=*current;
     }
   }
+  std::array<std::optional<Run>,512> styles{};
+  for (const auto& span:content->spans) {
+    if (!contexts[span.node] || !reserve(1)) return {};
+    const auto& current=*contexts[span.node];
+    auto request=UserRaycastMenuSVGFont::request(current.style); if (!request) return {};
+    double spacing=0; id raw=current.style[@"letter-spacing"];
+    if (![raw isEqual:@"normal"]) {
+      auto value=length([raw[0] doubleValue],[raw[1] UTF8String],0,request->size,current.ex.value_or(0));
+      if (!value) return {}; spacing=*value;
+    }
+    styles[span.node]=Run{NSMakeRange(0,0),*request,spacing};
+  }
+  auto same=[](const Run& a,const Run& b) { return UserRaycastMenuSVGFont::same(a.font,b.font) && a.spacing==b.spacing; };
   auto characters=UserRaycastMenuSVGTextIndex::characters(content->units.data(),content->units.size(),reserve);
   if (!characters || !reserve(2*characters->size())) return {};
   std::vector<uint32_t> scalars; scalars.reserve(characters->size());
@@ -72,18 +86,16 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
   std::vector<uint8_t> addressable; addressable.reserve(tokens->size());
   for (const auto& token:*tokens) addressable.push_back(token.kept);
   auto positions=UserRaycastMenuSVGTextPosition::resolve(nodes,*content,addressable,reserve); if (!positions) return {};
-  double spacing=0;
-  id raw=context.style[@"letter-spacing"];
-  if (![raw isEqual:@"normal"]) {
-    auto value=length([raw[0] doubleValue],[raw[1] UTF8String],0,font->size,context.ex.value_or(0));
-    if (!value) return {}; spacing=*value;
-  }
   NSMutableArray *path=[NSMutableArray array];
   NSMutableString *chunk=[NSMutableString string];
+  std::vector<Run> runs;
   double x=0,y=0;
   auto flush=[&]() {
     if (!chunk.length) return true;
-    auto shaped=shape(chunk,*font,spacing,reserve);
+    bool zero=false,visible=false;
+    for (const auto& run:runs) { if (run.font.size==0) zero=true; else visible=true; }
+    if (zero && visible) return false;
+    auto shaped=shape(chunk,runs,reserve);
     if (!reserve(0) || !shaped || !bounded(shaped->advance) || shaped->advance<0
       || !UserRaycastMenuSVG::array(shaped->path,32768)) return false;
     double anchor=[context.style[@"text-anchor"] isEqual:@"middle"] ? .5 : [context.style[@"text-anchor"] isEqual:@"end"] ? 1 : 0;
@@ -103,10 +115,23 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
       }
       [path addObject:mapped.copy];
     }
-    x+=shaped->advance; [chunk setString:@""]; return true;
+    x+=shaped->advance; [chunk setString:@""]; runs.clear(); return true;
+  };
+  size_t sourceChunk=0;
+  auto owner=[&](size_t offset) -> const Run * {
+    while (sourceChunk<content->chunks.size() && offset>=content->chunks[sourceChunk].offset+content->chunks[sourceChunk].length) ++sourceChunk;
+    if (sourceChunk>=content->chunks.size()) return nullptr;
+    const auto& source=content->chunks[sourceChunk];
+    if (offset<source.offset || source.node>=styles.size() || !styles[source.node]) return nullptr;
+    return &*styles[source.node];
   };
   for (size_t i=0;i<tokens->size();++i) {
     if (!addressable[i]) continue;
+    const auto& character=(*characters)[i];
+    const Run *style=owner(character.offset); if (!style) return {};
+    // TextPosition already rejects span boundaries inside a UTF-16 pair;
+    // each retained scalar therefore has one unambiguous source font.
+    if (!geometry && ![context.style[@"stroke"] isEqual:@"none"] && !same(*style,*styles[index])) return {};
     const auto& position=positions->positions[i];
     if ((position.x || position.y) && !flush()) return {};
     auto coordinate=[&](const std::optional<UserRaycastMenuSVGTextPosition::Coordinate>& ref,NSString *axis,double basis,double& target) {
@@ -123,6 +148,8 @@ inline std::optional<UserRaycastMenuSVGPrimitives::Primitive> resolve(NSArray *n
     if (scalar<=0xffff) units[0]=unichar(scalar);
     else { scalar-=0x10000; units[0]=unichar(0xd800+(scalar>>10)); units[1]=unichar(0xdc00+(scalar&1023)); count=2; }
     if (!reserve(count)) return {};
+    if (!runs.empty() && same(runs.back(),*style)) runs.back().range.length+=count;
+    else { if (!reserve(1)) return {}; runs.push_back(Run{NSMakeRange(chunk.length,count),style->font,style->spacing}); }
     [chunk appendString:[NSString stringWithCharacters:units length:count]];
   }
   if (!flush()) return {};

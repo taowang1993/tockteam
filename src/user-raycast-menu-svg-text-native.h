@@ -44,19 +44,33 @@ inline void append(void *pointer,const CGPathElement *element) {
   } catch (...) { out.valid=false; }
 }
 inline UserRaycastMenuSVGTextOutline::Shaper provider(std::shared_ptr<UserRaycastMenuSVGFontNative::Context> fonts) {
-  return [fonts](NSString *text,const UserRaycastMenuSVGFont::Request& request,double spacing,const Reserve& reserve)
+  return [fonts](NSString *text,const std::vector<UserRaycastMenuSVGTextOutline::Run>& styles,const Reserve& reserve)
       -> std::optional<UserRaycastMenuSVGTextOutline::Shaped> {
     using UserRaycastMenuSVGGeometry::bounded;
-    if (!text || text.length>65536 || !reserve || !reserve(1+text.length) || !bounded(spacing)) return {};
-    if (!text.length || !request.size) return UserRaycastMenuSVGTextOutline::Shaped{@[],0};
-    auto font=fonts->copyFont(request,reserve); if (!font.value || !reserve(4)) return {};
+    if (!fonts || !text || text.length>65536 || styles.size()>512 || !reserve || !reserve(1+text.length+styles.size())) return {};
+    NSUInteger covered=0; bool zero=false,visible=false;
+    for (const auto& style:styles) {
+      if (!style.range.length || style.range.location!=covered || style.range.length>text.length-covered || !bounded(style.spacing)) return {};
+      covered+=style.range.length;
+      // Never pass zero size to CoreText, which substitutes a default size.
+      // Mixed zero/nonzero text is unavailable until its shaping is modeled.
+      if (style.font.size==0) zero=true; else visible=true;
+      if (covered<text.length) { unichar next=[text characterAtIndex:covered]; if (next>=0xdc00 && next<=0xdfff) return {}; }
+    }
+    if (covered!=text.length || (zero && visible)) return {};
+    if (!text.length || zero) return UserRaycastMenuSVGTextOutline::Shaped{@[],0};
     CTWritingDirection direction=kCTWritingDirectionLeftToRight;
     CTParagraphStyleSetting setting{kCTParagraphStyleSpecifierBaseWritingDirection,sizeof(direction),&direction};
     Owned<CTParagraphStyleRef> paragraph(CTParagraphStyleCreate(&setting,1)); if (!paragraph.value) return {};
-    NSMutableDictionary *attributes=[@{(__bridge NSString *)kCTFontAttributeName:(__bridge id)font.value,
-      (__bridge NSString *)kCTParagraphStyleAttributeName:(__bridge id)paragraph.value} mutableCopy];
-    if (spacing) attributes[(__bridge NSString *)kCTKernAttributeName]=@(spacing);
-    NSAttributedString *string=[[NSAttributedString alloc] initWithString:text attributes:attributes];
+    NSMutableAttributedString *string=[[NSMutableAttributedString alloc] initWithString:text
+      attributes:@{(__bridge NSString *)kCTParagraphStyleAttributeName:(__bridge id)paragraph.value}];
+    for (const auto& style:styles) {
+      auto font=fonts->copyFont(style.font,reserve); if (!font.value || !reserve(4)) return {};
+      [string addAttribute:(__bridge NSString *)kCTFontAttributeName value:(__bridge id)font.value range:style.range];
+      if (style.spacing) [string addAttribute:(__bridge NSString *)kCTKernAttributeName value:@(style.spacing) range:style.range];
+    }
+    // One attributed line preserves bidi ordering and shaping across spans;
+    // the caller applies text-anchor once to this line's aggregate advance.
     Owned<CTLineRef> line(CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)string)); if (!line.value) return {};
     CFIndex count=CTLineGetGlyphCount(line.value);
     if (count<0 || count>4096 || !reserve(size_t(count))) return {};
