@@ -1,0 +1,58 @@
+{
+  "reviewer": "/root/outside_inventory",
+  "sourceRevision": "2630d300adf4f38e53253d0cac09c301ad3bf773",
+  "verdict": "PASS",
+  "confirmedFindings": 0,
+  "files": [
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "sha256": "270311ef3d68a3292491d26ea9f4bbd08e5c5d0b90fbf07a2692ccfc9203d8e1",
+      "reading": "Prior nine-file independent review; unchanged exact source hash"
+    },
+    {
+      "path": "tests/trusted-raycast-focus-proof-client.test.ts",
+      "sha256": "14964d4b2ea29cdc6a50e63bb1525754c067336c986aac1748ec32ba6e2e36cf",
+      "reading": "Prior nine-file independent review; unchanged exact source hash"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "sha256": "18a6159774bad21137f91bcefd7438dc37c54d963a14726b6006c82610e660ee",
+      "reading": "Prior nine-file independent review; unchanged exact source hash"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "sha256": "1c447892eefcaa5e1d366e9b1b20e6fe084c7cf9e5eb1ae14b8167702eafe8d5",
+      "reading": "Prior nine-file independent review; unchanged exact source hash"
+    },
+    {
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "sha256": "37f820ef0eb601a8b117cf64354d7a702b76ac4741c00f4bf213f692568658ad",
+      "reading": "Fresh independent save-gate delta review"
+    },
+    {
+      "path": "tests/launcher-packaged.test.ts",
+      "sha256": "4c424e57cf626ec4256468939fbbe8b53ff65a4d8f175417b81da86cff4939e7",
+      "reading": "Prior nine-file independent review; unchanged exact source hash"
+    },
+    {
+      "path": "tests/tocktutor-installed-proof.test.ts",
+      "sha256": "5cb568553aea02f31926d7505e6b338716e570193c3a0b9ef6e58e1e70066f32",
+      "reading": "Prior nine-file independent review; unchanged exact source hash"
+    },
+    {
+      "path": "scripts/capture-tocktutor.mjs",
+      "sha256": "edcfd91574dfeecccfc3a1453bfa2ebaa3e5fe5ed8b416ad0e0fae7f8b94d9b3",
+      "reading": "Fresh independent save-gate delta review"
+    },
+    {
+      "path": "tests/tocktutor-capture.test.ts",
+      "sha256": "bc1e7e42cd85c2da52caf74edd0999ab82e0d0bc0cad677476bc8b4c66a491b8",
+      "reading": "Fresh independent save-gate delta review"
+    }
+  ],
+  "priorReview": {
+    "path": ".beads/reports/tocktutor-installed-nine-file-independent-review.json",
+    "sha256": "858fb7ed21bb5335642c5481fc9d8f0c1fa08b83d50375a6f8e181785c864ba0"
+  },
+  "report": "No confirmed issue. Exact selected note path with blank-title metadata fallback, nonempty matching tabs and every marker clean. Save cancellations limited to exact owned-origin links/outline/graph with ERR_ABORTED and no query/fragment; saveDocument/openDocument remain fatal. Tests cover mismatched and dirty duplicate tabs. Source-only review; no tests/apps launched."
+}
