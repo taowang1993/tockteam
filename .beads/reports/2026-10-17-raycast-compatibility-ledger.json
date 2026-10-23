@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At13481267 (tested source09bcc1bd), the sealed private Mac package passes the TockTutor-only offline27-scene/31-PNG save/quit/reopen lifecycle;61actors stopped,886outputs and original/copy ASAR unchanged. Nine source and53proof pins match;82owner focused tests/noEmit pass.703Raycast source pins/37requirements/212verification entries; only shared verification-tool pins refreshed. Raycast native/installed-command/provider/human/full acceptance remains open and goal tool blocked.",
+  "checkpoint": "At07c16cf4 (current source d3a59eef), targeted private Mac TockTutor native/online flows pass;105owner tests/noEmit, two206-output root builds reproduced,680nested outputs unchanged, new private ASAR0a836cf3 and61actors cleaned with886outputs unchanged.705sourcepins/37requirements/213verification entries. Prior sealed package/lifecycle evidence preserved; real Raycast commands/native/provider/system/human/full acceptance remains open and goal tool blocked.",
   "goal": {
     "active": true,
     "id": null,
@@ -2860,6 +2860,16 @@
       "path": "tests/trusted-raycast-focus-proof-client.test.ts",
       "sha256": "14964d4b2ea29cdc6a50e63bb1525754c067336c986aac1748ec32ba6e2e36cf",
       "bytes": 12349
+    },
+    {
+      "path": "src/web-clip-frame.ts",
+      "sha256": "e4d4248936b5b90cce2d42481cf243676b80db2b13cb8aa7845b5cea7a505060",
+      "bytes": 3186
+    },
+    {
+      "path": "tests/web-clip-frame.test.ts",
+      "sha256": "3fb2fae99b9cc7a077530dfc8f59fbdd14be7c5335e0b244ce56bba6d0b88fc4",
+      "bytes": 3691
     }
   ],
   "verification": {
@@ -11807,6 +11817,133 @@
         "Online Marketplace/Web Viewer scenes omitted from the offline batch",
         "Human visual acceptance"
       ]
+    },
+    "currentMacTockTutorNativeOnline": {
+      "issue": "tockteam-qwzg.7.17",
+      "sourceCheckpoint": "d3a59eef7286458c7c82ff6d9ce416d6009b2500",
+      "peerTerminalSave": "07c16cf4731369cc0261980d143cdfd6dd1a1d01",
+      "report": {
+        "path": ".beads/reports/tocktutor-webviewer-readable-review-20261024.json",
+        "sha256": "5449c475e87334ded39ceb706ac9b1d2ba09681088b50d19da8e7324b8079276"
+      },
+      "rootProof": {
+        "path": ".beads/reports/tocktutor-webviewer-readable-root-reproducibility-20261024.json",
+        "sha256": "aaea3fad8159451be96261f30ffdb94faf80633c27e718ad0ad9bcc0b869a635"
+      },
+      "packageProof": {
+        "path": ".beads/reports/tocktutor-webviewer-readable-private-package-20261024.json",
+        "sha256": "cd2463b33657d16acf282e521f7614baea4b32086c363e8da5247b054260a8f7"
+      },
+      "result": {
+        "path": ".beads/reports/tocktutor-readable-installed-result-20261024.json",
+        "sha256": "e25dd449688426dc4031f2689c44a40cb151558576da111c58507ec748189965"
+      },
+      "capture": {
+        "path": ".beads/reports/tocktutor-readable-installed-capture-20261024.json",
+        "sha256": "e4450a9452b682b608b2ddb2b6104ea028bc4248c6987222c10184465fcfdf80"
+      },
+      "screenshotManifest": {
+        "path": ".beads/reports/2026-10-24-tocktutor-readable-viewer-evidence/manifest.json",
+        "sha256": "ab169e554b67db01541e60eccd1999dfdc292016b23fc731c74aaf21caf903b0"
+      },
+      "addedProductSourcePins": [
+        {
+          "path": "src/web-clip-frame.ts",
+          "sha256": "e4d4248936b5b90cce2d42481cf243676b80db2b13cb8aa7845b5cea7a505060"
+        },
+        {
+          "path": "tests/web-clip-frame.test.ts",
+          "sha256": "3fb2fae99b9cc7a077530dfc8f59fbdd14be7c5335e0b244ce56bba6d0b88fc4"
+        }
+      ],
+      "parentSourceReview": "Entire current src/web-clip-frame.ts and tests/web-clip-frame.test.ts plus their product diff read; unchanged Host exact-URL authority remains. Zero new confirmed findings.",
+      "parentVerification": "Read-only source/evidence hashes,206 current output bytes/modes,original-and-copy current ASAR, and exported file hashes. No parent app/build/runtime test, account access or retired-ID probes.",
+      "referencedProofPinsMatched": 11,
+      "ownerFocusedTests": 105,
+      "ownerNoEmit": true,
+      "rootBuilds": 2,
+      "reproducedRootOutputs": 206,
+      "unchangedNestedOutputs": 680,
+      "stagingRepeated": false,
+      "rootMainSha256": "975ca2effe178fdb90c1be1add682ff8e82310fc89179ba36b48294d36e2ec5f",
+      "currentPrivateAsarSha256": "0a836cf35e9bda5ae5fafa9ee57791c62479ee9ec9aaeced02aa0f3b0460e01b",
+      "packageMainMatchesCurrentBuild": true,
+      "priorPackageAndLifecycleProofsRetained": true,
+      "privateTockTutorNativeOnlineAcceptance": true,
+      "raycastInstalledAcceptance": false,
+      "realProviderAcceptance": false,
+      "systemInstallationAcceptance": false,
+      "nativeDialogAcceptance": false,
+      "humanVisualAcceptance": false,
+      "fullAcceptance": false,
+      "webViewerPage": true,
+      "webViewerReader": true,
+      "marketplaceBrowsing": true,
+      "marketplaceLoadedMessage": "Loaded 2105 catalog plugins.",
+      "marketplaceApplyInstall": false,
+      "nativePopoutOpenClose": true,
+      "exports": [
+        {
+          "format": "pdf",
+          "bytes": 70354,
+          "sha256": "6ffe01eff9ce7aba607e51eeeefa2258bd993a43e4a60b27c2a9eb3f71ac5657"
+        },
+        {
+          "format": "html",
+          "bytes": 1974,
+          "sha256": "c577e9e4137517802011660ee5a17cb37f444dd3545a978c5ab3b338be093d3b"
+        }
+      ],
+      "exportDestinationsInjected": true,
+      "credentialIpc": {
+        "deniedOutsideSettings": true,
+        "savedKeyMatched": true,
+        "absentKeyIsNull": true,
+        "invalidReferenceDenied": true,
+        "realCredentialsUsed": false,
+        "keychainUsed": false
+      },
+      "exactSaveAndReopen": true,
+      "twoCleanQuits": true,
+      "screenshots": 4,
+      "geometry": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "png": [
+          3024,
+          1898
+        ],
+        "rendererEmulated": true
+      },
+      "theme": {
+        "colorScheme": "dark",
+        "skinId": null
+      },
+      "allScreenshotHashesMatched": true,
+      "observedNativeActors": 61,
+      "cleanupPassed": true,
+      "remainingOwned": 0,
+      "unownedMarkerMatches": 0,
+      "unownedGroupMatches": 0,
+      "retiredIdsMustNotBeReprobed": true,
+      "securityAgentAppeared": false,
+      "protectedOutputsUnchanged": 886,
+      "currentOriginalAndCopyAsarHashesMatched": true,
+      "pushPerformed": false,
+      "remaining": [
+        "Actual macOS open/save and print panel interaction, printer selection and real microphone permission/hardware recording require a separate manual native pass; private copy retains app identity/TCC principal",
+        "Full system-installed integration, protocol/double-click behavior and real account/Launcher/Raycast flows remain outside this isolated TockTutor gate",
+        "Online Marketplace apply/install/account flow is intentionally not exercised; browsing result is recorded separately",
+        "Human visual acceptance"
+      ],
+      "qualifications": [
+        "Private current sealed package; all windows non-focusable and show mapped to showInactive; native first-show placement on primary display is recorded before renderer emulation.",
+        "Exact1512x949 CSS/DPR2 and3024x1898 PNG, root dark/no skin. The isolated guest document uses paired system document colors rather than inheriting transparent host paint.",
+        "Actual PDF generation, HTML export, pop-out open/close, dummy-only Settings-restricted credential IPC, save/clean quit/reopen and fixed public Web Viewer/Reader/Marketplace browsing pass. Export destination is injected; real dialogs, printer, microphone/TCC, real accounts and system installation remain unverified."
+      ]
     }
   },
   "requirements": [
@@ -13702,10 +13839,11 @@
         "pinnedReviewInputs": ".beads/reports/2026-10-20-raycast-pinned-input-review.md",
         "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
         "currentMacBuildAndQuickStage": ".beads/reports/2026-10-21-raycast-final-build.md",
-        "privateTockTutorInstalledLifecycle": ".beads/reports/tocktutor-installed-review.json"
+        "privateTockTutorInstalledLifecycle": ".beads/reports/tocktutor-installed-review.json",
+        "currentMacTockTutorNativeOnline": ".beads/reports/tocktutor-webviewer-readable-review-20261024.json"
       },
       "beads": "tockteam-qwzg.7",
-      "limitations": "At d9ec24d1, the root build and matching quick stage passed with2430stable inputs and unchanged pinnedNode;26copiedpluginpairs/47notices/3bundledarchiveidentities/3universalbinaryheaders have static evidence in2026-10-21-raycast-final-build.md. Final full-root tests, release package/npm/ASAR/installed notice retention, guarded full Desktop/native/accessibility/installed, real-command matrix, real-provider login/cleanup, two pending behavior decisions and human/full acceptance remain unverified. At13481267, the sealed private Mac package separately passes the TockTutor-only offline27-scene/31-PNG save/quit/reopen lifecycle, with61actors stopped and886outputs/original-and-copy ASAR unchanged. Authenticated first-use suppresses native shortcuts/protocol registration and real account/clipboard/Keychain/Raycast actions; this does not verify the Raycast installed-command matrix, full system installation/native/provider flows or human acceptance. Shared verification helpers are current; see tocktutor-installed-review.json.",
+      "limitations": "At d9ec24d1, the root build and matching quick stage passed with2430stable inputs and unchanged pinnedNode;26copiedpluginpairs/47notices/3bundledarchiveidentities/3universalbinaryheaders have static evidence in2026-10-21-raycast-final-build.md. Final full-root tests, release package/npm/ASAR/installed notice retention, guarded full Desktop/native/accessibility/installed, real-command matrix, real-provider login/cleanup, two pending behavior decisions and human/full acceptance remain unverified. At13481267, the sealed private Mac package separately passes the TockTutor-only offline27-scene/31-PNG save/quit/reopen lifecycle, with61actors stopped and886outputs/original-and-copy ASAR unchanged. Authenticated first-use suppresses native shortcuts/protocol registration and real account/clipboard/Keychain/Raycast actions; this does not verify the Raycast installed-command matrix, full system installation/native/provider flows or human acceptance. Shared verification helpers are current; see tocktutor-installed-review.json. At07c16cf4, current source d3a59eef has a reproduced206-output root build and fresh private Mac ASAR0a836cf3. Targeted TockTutor Page/Reader/settled Marketplace browsing, pop-out, real PDF/HTML export with injected destinations, dummy-only restricted credential IPC and exact save/two-clean-quit/reopen pass;61actors stopped and886outputs unchanged. This adds no Raycast command/provider/system-dialog/system-installation or human acceptance; historical Oct23 package/lifecycle proof remains tied to its original revision.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
