@@ -52,14 +52,18 @@ test('inspector bind failure rejects immediately and requests owned cleanup', as
 
 test('primary placement is installed before windows and moves a hidden window before show', async () => {
   const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
-  const app=new EventEmitter(),bounds={x:1600,y:0,width:1280,height:840},primary={id:1,workArea:{x:0,y:33,width:1512,height:949}},window=Object.assign(new EventEmitter(),{id:7,isVisible:()=>false,setPosition:(x:number,y:number)=>Object.assign(bounds,{x,y}),getBounds:()=>bounds,hide:()=>{},destroy:()=>{}})
+  const app=new EventEmitter(),bounds={x:1600,y:0,width:1280,height:840},primary={id:1,workArea:{x:0,y:33,width:1512,height:949}};let visible=false
+  const window=Object.assign(new EventEmitter(),{id:7,isVisible:()=>visible,setPosition:(x:number,y:number)=>Object.assign(bounds,{x,y}),getBounds:()=>bounds,hide:()=>{visible=false},destroy:()=>{},show:()=>{visible=true},showInactive:()=>{visible=true}})
   const electron={app,BrowserWindow:{getAllWindows:()=>[]},screen:{getPrimaryDisplay:()=>primary,getDisplayMatching:()=>({id:bounds.x===0?1:2})}}
   try {
-    assert.deepEqual(installInstalledPrimaryPlacement(electron),{armedBeforeWindows:true})
+    let proof:any
+    assert.deepEqual(installInstalledPrimaryPlacement(electron,(value:any)=>{proof=structuredClone(value)}),{armedBeforeWindows:true})
     app.emit('browser-window-created',{},window)
     assert.deepEqual(bounds,{x:0,y:33,width:1280,height:840})
     window.emit('ready-to-show')
-    window.emit('show')
+    window.showInactive() // Deliberately emits no show event, as the actual inactive path did.
+    assert.deepEqual(proof.windows[0].firstShow,{displayId:1,bounds:{x:0,y:33,width:1280,height:840}})
+    visible=false
     assert.throws(()=>app.emit('browser-window-created',{}, {...window,isVisible:()=>true}),/visible before/u)
     assert.throws(()=>installInstalledPrimaryPlacement({...electron,BrowserWindow:{getAllWindows:()=>[window]}}),/before any window/u)
     bounds.width=1600;let destroyed=false

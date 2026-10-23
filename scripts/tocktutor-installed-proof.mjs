@@ -91,14 +91,34 @@ export function installInstalledPrimaryPlacement(electron, writeProof) {
       if(!inside(window.getBounds()) || electron.screen.getDisplayMatching(window.getBounds()).id!==primary.id)refuse('Complete window frame does not fit the primary work area')
     }
     place()
-    window.prependOnceListener('ready-to-show',place)
     const record={id:window.id,visibleBeforePlacement:false,primaryDisplayId:primary.id,displayId:primary.id,bounds:window.getBounds()}
+    window.prependOnceListener('ready-to-show',()=>{place();record.readyToShow=true;writeProof?.(proof)})
     proof.windows.push(record);writeProof?.(proof)
-    window.once('show',()=>{
+    let visibilityTimer
+    window.once('closed',()=>clearInterval(visibilityTimer))
+    const observeShown = () => {
+      if(!window.isVisible())return
+      clearInterval(visibilityTimer)
       const shown = electron.screen.getDisplayMatching(window.getBounds())
       record.firstShow={displayId:shown.id,bounds:window.getBounds()};writeProof?.(proof)
       if(shown.id!==primary.id || !inside(window.getBounds()))refuse('First show left the primary display')
-    })
+    }
+    for(const method of ['show','showInactive']) {
+      const show = window[method].bind(window)
+      window[method] = (...args) => {
+        if(!window.isVisible())place()
+        const value=show(...args)
+        record.showAttempt={method,visibleAfterReturn:window.isVisible(),bounds:window.getBounds()};writeProof?.(proof)
+        observeShown()
+        if(!record.firstShow && !visibilityTimer) {
+          const deadline=Date.now()+5000
+          visibilityTimer=setInterval(()=>{if(Date.now()>=deadline)clearInterval(visibilityTimer);else observeShown()},50)
+          visibilityTimer.unref?.()
+        }
+        return value
+      }
+    }
+    window.once('show',observeShown)
   })
   return {armedBeforeWindows:true}
 }
@@ -246,12 +266,14 @@ async function main() {
     const geometry = () => launched.workbench.evaluate('({left:screenX,top:screenY,width:outerWidth,height:outerHeight,screen:{width:screen.width,height:screen.height,availLeft:screen.availLeft,availTop:screen.availTop,availWidth:screen.availWidth,availHeight:screen.availHeight},devicePixelRatio})')
     const placementDeadline = Date.now() + 5000
     let mainPlacement
+    session.placement = { primaryDisplayId: parseInt(primary._spdisplays_displayID,16), primarySize: [+size[1],+size[2]] }
     while(!(mainPlacement=read(placementProofPath)).windows.some(window=>window.firstShow)) {
+      session.placement.mainProcess=mainPlacement
       signal.throwIfAborted();assert.ok(Date.now()<placementDeadline,'Pre-entry window placement has no first-show receipt');await wait(50)
     }
     assert.equal(mainPlacement.armedBeforeWindows,true)
     for(const window of mainPlacement.windows){assert.equal(window.visibleBeforePlacement,false);assert.equal(window.displayId,window.primaryDisplayId);if(window.firstShow)assert.equal(window.firstShow.displayId,window.primaryDisplayId)}
-    session.placement = { primaryDisplayId: parseInt(primary._spdisplays_displayID,16), primarySize: [+size[1],+size[2]], mainProcess:mainPlacement, rendererBeforeEmulation:await geometry() }
+    Object.assign(session.placement,{mainProcess:mainPlacement,rendererBeforeEmulation:await geometry()})
     assert.ok(mainPlacement.windows.every(window=>window.primaryDisplayId===session.placement.primaryDisplayId))
     session.placement.nativeBounds = validateInstalledWindowPlacement(session.placement.rendererBeforeEmulation,session.placement.primarySize)
     session.placement.focus = await launched.focus.checkpoint('before-tocktutor')
