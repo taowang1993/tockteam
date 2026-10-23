@@ -1,0 +1,65 @@
+{
+  "reviewer": "/root/outside_inventory",
+  "scope": "Final nine-file source acceptance: startup resource-witness lifecycle plus current save assertion and test typing, with prior independent read inheritance for unchanged regions",
+  "verdict": "PASS",
+  "newConfirmedFindings": 0,
+  "files": [
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "sha256": "270311ef3d68a3292491d26ea9f4bbd08e5c5d0b90fbf07a2692ccfc9203d8e1"
+    },
+    {
+      "path": "tests/trusted-raycast-focus-proof-client.test.ts",
+      "sha256": "14964d4b2ea29cdc6a50e63bb1525754c067336c986aac1748ec32ba6e2e36cf"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "sha256": "18a6159774bad21137f91bcefd7438dc37c54d963a14726b6006c82610e660ee"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "sha256": "1c447892eefcaa5e1d366e9b1b20e6fe084c7cf9e5eb1ae14b8167702eafe8d5"
+    },
+    {
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "sha256": "f640074a7b9518e51d4688c24820b6cbcfa501b4fe4d54d18fe5524788c18bb8"
+    },
+    {
+      "path": "tests/launcher-packaged.test.ts",
+      "sha256": "4c424e57cf626ec4256468939fbbe8b53ff65a4d8f175417b81da86cff4939e7"
+    },
+    {
+      "path": "tests/tocktutor-installed-proof.test.ts",
+      "sha256": "5cb568553aea02f31926d7505e6b338716e570193c3a0b9ef6e58e1e70066f32"
+    },
+    {
+      "path": "scripts/capture-tocktutor.mjs",
+      "sha256": "8d8d96e981f9293ec06988ebbacb67bba12d395f11d2eb20fa2dfdfb18ba0dc0"
+    },
+    {
+      "path": "tests/tocktutor-capture.test.ts",
+      "sha256": "0d0714c591b1b78817f1ef76082c055c92dd02daaff0b47e908fd647f1ae49a2"
+    }
+  ],
+  "priorFindings": {
+    "ids": [
+      "IPF-01",
+      "IPF-02",
+      "IPF-03",
+      "IPF-04",
+      "IPF-05",
+      "CAP-13"
+    ],
+    "status": "All six source corrections accepted; private installed runtime gate remains separately pending"
+  },
+  "conclusions": [
+    "OS-allocated inspector port, renderer-port exclusion, owned loopback lsof check and immediate bind-error handling replace released-port race.",
+    "Debugger pause observer precedes enable; hook evaluation occurs on initial paused frame before resume.",
+    "Failed unarmed stop retains debugger attachment; rejected-hook stop finishes before disconnect.",
+    "Full native frame containment is checked while hidden and again in a prepended ready-to-show callback before product show; first-show receipt audits it.",
+    "show/showInactive preserve original receiver/return, require actual visibility and full containment, and use a bounded unref poll cleared on close; show event is supplementary.",
+    "Client-body listener stops before scenes and drains admitted startup reads; exact full-byte matching and runtime/request monitors remain enforced.",
+    "Separate startupErrors fixture avoids assertion-induced empty-array typing; every matching selected comparison tab must be clean after exact save bytes."
+  ],
+  "qualification": "Source-only independent review; no tests/apps/probes by reviewer. Parent fresh80-test/noEmit gate is separate. This does not grant installed/native/human acceptance."
+}
