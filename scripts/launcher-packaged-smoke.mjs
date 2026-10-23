@@ -217,6 +217,25 @@ export function smokeEnvironment(overrides = {}, disposableRoot = undefined, tem
   return environment
 }
 
+export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment = {}) {
+  if (launchOptions.onSpawn !== undefined) assert.equal(typeof launchOptions.onSpawn, 'function', 'onSpawn must be a function')
+  const mainDisplayAuthorized = launchOptions.authorization === 'user-approved-main-display'
+  if (launchOptions.workbenchOnly === true) {
+    const flag = launchOptions.flag ?? smokeFlag
+    const requestedEnvironment = launchOptions.env ?? { TOCKTEAM_PACKAGED_SMOKE: '1' }
+    const packagedSmoke = flag === smokeFlag && requestedEnvironment.TOCKTEAM_PACKAGED_SMOKE === '1'
+      || flag === '--tockteam-launcher-installed-smoke' && requestedEnvironment.TOCKTEAM_INSTALLED_SMOKE === '1'
+    assert.ok(mainDisplayAuthorized && launchOptions.inactiveVisualProof === true && packagedSmoke,
+      'Workbench-only launch requires approved main display and authenticated inactive first-use smoke')
+  }
+  const resolved = { ...environment }
+  if (mainDisplayAuthorized) {
+    resolved.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY = '0'
+    resolved.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY = '0'
+  }
+  return resolved
+}
+
 export async function withSmokeEnvironment(operation, disposableRoot = undefined) {
   const keys = [...smokeOverrideKeys, ...pnpmLookupEnvironmentKeys, ...(disposableRoot === undefined ? [] : disposableEnvironmentKeys)]
   const previous = new Map(keys.map(key => [key, process.env[key]]))
@@ -995,6 +1014,7 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
   const childFlag = launchOptions.flag ?? smokeFlag
   const childEnvironment = launchOptions.env ?? { TOCKTEAM_PACKAGED_SMOKE: '1' }
   const inactiveVisualProof = launchOptions.inactiveVisualProof === true
+  const workbenchOnly = launchOptions.workbenchOnly === true
   const focusProofNonce = inactiveVisualProof ? randomBytes(32).toString('hex') : undefined
   const temporaryRoot = process.platform === 'linux' ? await mkdtemp(join(tmpdir(), 'tt-')) : undefined
   await prepareSmokeEnvironmentRoots(userData, temporaryRoot)
@@ -1006,21 +1026,21 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
     `--remote-debugging-port=${String(port)}`,
     `--user-data-dir=${userData}`,
     childFlag,
-    '--toggle',
+    ...(workbenchOnly ? [] : ['--toggle']),
   ]
   let child
   try {
     child = spawnProcess(executable, childArgs, {
       cwd: root,
       detached: true,
-      env: smokeEnvironment({
+      env: resolvePackagedLaunchEnvironment(launchOptions, smokeEnvironment({
         ...childEnvironment,
         ...(inactiveVisualProof ? {
           TOCKTEAM_LAUNCHER_INACTIVE_VISUAL_PROOF: '1',
           TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE: focusProofNonce,
           TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF: '1',
         } : {}),
-      }, userData, temporaryRoot),
+      }, userData, temporaryRoot)),
       stdio: inactiveVisualProof ? ['ignore', 'pipe', 'pipe', 'ipc'] : ['ignore', 'pipe', 'pipe'],
     })
   } catch (error) {
@@ -1043,7 +1063,15 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
     if (debug) process.stderr.write(`[packaged-app stderr] ${value}`)
   })
   try {
-    if (focus !== undefined) await focus.ready()
+    if (launchOptions.onSpawn !== undefined) {
+      // Invoke the supervisor before waiting; observe READY even if its callback
+      // rejects while the child is closing, so no readiness rejection is orphaned.
+      const observing = (async () => launchOptions.onSpawn(child))()
+      const readiness = focus?.ready()
+      void readiness?.catch(() => {})
+      await observing
+      await readiness
+    } else if (focus !== undefined) await focus.ready()
     const debug = process.env.TOCKTEAM_VERBOSE_PACKAGED_SMOKE === '1'
     const step = async (name, operation) => {
       if (debug) console.error(`[packaged-smoke] ${name}`)
@@ -1064,9 +1092,18 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
     const workbenchDescriptor = selectCdpDescriptor(workbenchPages, 'TockCoder', port)
     assert.ok(workbenchDescriptor?.webSocketDebuggerUrl, 'TockCoder CDP page is missing its loopback debugger endpoint')
     const workbench = await step('connect to TockCoder', () => CdpPage.connect(workbenchDescriptor.webSocketDebuggerUrl))
-    await step('clear startup dialogs', () => clearStartupDialogs(workbench, inactiveVisualProof ? clickExactTextInactive : clickExactText))
+    if (!workbenchOnly) await step('clear startup dialogs', () => clearStartupDialogs(workbench, inactiveVisualProof ? clickExactTextInactive : clickExactText))
     await step('wait for runtime ready', () => waitFor(() => workbench.evaluate('(async () => (await window.dshDesktop?.getRuntimeSnapshot())?.status)()'), status => status === 'ready', 120_000))
     await step('wait for Desktop browser client', () => waitFor(() => workbench.evaluate('document.documentElement.dataset.tockteamDesktop'), ready => ready === 'true', 60_000))
+    if (workbenchOnly) return Object.freeze({
+      child,
+      diagnostics: () => collectPackagedProcessDiagnostics({ child, command: executable, args: childArgs, userData, stdout, stderr }),
+      focus,
+      launcher: undefined,
+      temporaryRoot,
+      workbench,
+      output: () => `${stdout}\n${stderr}`,
+    })
     await step('mark and show launcher', () => workbench.evaluate(`(async () => { window.__tockteamPackagedSmoke = { href: location.href, marker: 'workbench-alive' }; return await window.dshDesktop?.launcher?.show() })()`))
     const launcherPages = await step('wait for TockLauncher', () => waitFor(() => listPages(port), pages => selectCdpDescriptor(pages, 'TockLauncher', port) !== undefined))
     const launcherDescriptor = selectCdpDescriptor(launcherPages, 'TockLauncher', port)

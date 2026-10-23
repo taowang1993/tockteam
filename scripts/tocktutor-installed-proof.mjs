@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { constants, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { constants, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { captureRun, classifyCaptureCancellation, executeSurface, resolvePlaywrightBinding, selectSurfaces } from './capture-tocktutor.mjs'
@@ -29,10 +29,57 @@ export function selectInstalledTockTutorSurfaces(selection) {
   return selected
 }
 
+export async function copyInstalledTockTutorBundle(from, to) {
+  assert.equal(existsSync(to), false, 'Never overwrite an existing app copy')
+  const verifyLinks = root => {
+    const visit = path => {
+      const stat = lstatSync(path)
+      if(stat.isSymbolicLink()) {
+        assert.ok(!isAbsolute(readlinkSync(path)) && inside(root, realpathSync(path)), 'App copy link escapes its bundle')
+      } else if(stat.isDirectory()) for(const name of readdirSync(path)) visit(join(path,name))
+      else assert.ok(stat.isFile(), 'Unexpected app bundle entry')
+    }
+    visit(root)
+  }
+  verifyLinks(realpathSync(from))
+  cpSync(from, to, { recursive: true, verbatimSymlinks: true, mode: constants.COPYFILE_FICLONE })
+  verifyLinks(realpathSync(to))
+}
+
+export function validateInstalledFixturePlan(result, plan) {
+  assert.equal(result.checksPassed, true); assert.equal(result.cleanupPassed, true)
+  assert.match(result.privateRoot, /^\/private\/tmp\/tocktutor-main-display\.noindex-/u)
+  const root=realpathSync(result.privateRoot)
+  assert.equal(root,result.privateRoot,'Recorded fixture root escapes its canonical temporary path')
+  assert.equal(plan.privateRoot,root,'Fixture plan belongs to a different run')
+  assert.ok(inside(root,realpathSync(plan.fixtureRoot)),'Fixture directory is outside the recorded run')
+  for(const path of Object.keys(plan.files)) {
+    assert.ok(inside(plan.fixtureRoot,resolve(plan.fixtureRoot,path)) && inside(root,realpathSync(join(plan.fixtureRoot,path))), 'Fixture file escapes the recorded run')
+  }
+  return plan
+}
+
+export function collectInstalledProcesses(rows, observed) {
+  const previousGroups=new Map([...observed].map(([key,row])=>[key,row.group]))
+  const live=collectMainDisplayProcesses(rows,observed)
+  // A birth-matched live actor anchors the lifetime of its kernel process group.
+  // Path text and a group number left over after every known actor exits grant no ownership.
+  const anchoredGroups=new Set(live.filter(row=>row.group===row.pid || previousGroups.get(identity(row))===row.group).map(row=>row.group))
+  for(const row of rows) if(anchoredGroups.has(row.group)) observed.set(identity(row),row)
+  return collectMainDisplayProcesses(rows,observed)
+}
+
+export async function stopInstalledChild(child, observed, rows, stopChild) {
+  if(!child)return
+  const anchored=collectInstalledProcesses(rows,observed).some(row=>row.group===child.pid)
+  if(anchored)await stopChild(child,500,500)
+  else assert.ok(!rows.some(row=>row.group===child.pid),'Unowned process group remains; refusing a stale group signal')
+}
+
 async function main() {
   const { values } = parseArgs({ options: {
     'main-display-authorized': { type: 'boolean' }, 'package-proof': { type: 'string' }, 'package-proof-sha256': { type: 'string' },
-    'fixture-result': { type: 'string' }, 'playwright-module': { type: 'string' }, surface: { type: 'string', default: 'reading,live-preview,source,new-note,recovery' },
+    'fixture-result': { type: 'string' }, 'fixture-result-sha256': { type: 'string' }, 'fixture-plan-sha256': { type: 'string' }, 'playwright-module': { type: 'string' }, surface: { type: 'string', default: 'reading,live-preview,source,new-note,recovery' },
   } })
   assert.equal(values['main-display-authorized'], true, 'Requires direct human main-display authorization')
   assert.equal(process.platform, 'darwin'); assert.equal(process.arch, 'arm64')
@@ -44,10 +91,12 @@ async function main() {
   assert.ok(inside(join(repo, '.cache'), sourceApp), 'Use the sealed private package, never a user installed app')
   const asarPath = join(sourceApp, 'Contents/Resources/app.asar'), asarSha256 = packageProof.inspection.archive.sha256
   assert.equal(hash(readFileSync(asarPath)), asarSha256)
-  const fixtureResult = read(values['fixture-result'])
-  assert.equal(fixtureResult.checksPassed, true); assert.equal(fixtureResult.cleanupPassed, true)
-  assert.match(fixtureResult.privateRoot, /^\/private\/tmp\/tocktutor-main-display\.noindex-/u)
-  const previous = read(join(fixtureResult.privateRoot, 'plan.json'))
+  for(const key of ['fixture-result-sha256','fixture-plan-sha256']) assert.match(values[key]??'',/^[a-f0-9]{64}$/u)
+  assert.equal(hash(readFileSync(values['fixture-result'])),values['fixture-result-sha256'],'Pinned fixture result changed')
+  const fixtureResult = read(values['fixture-result']), fixturePlanPath=join(fixtureResult.privateRoot,'plan.json')
+  assert.equal(hash(readFileSync(fixturePlanPath)),values['fixture-plan-sha256'],'Pinned fixture plan changed')
+  const previous = validateInstalledFixturePlan(fixtureResult, read(fixturePlanPath))
+  assert.deepEqual(previous.clients.map(client=>client.packageId).sort(),['@tockteam/skins','@tockteam/tocktutor-workbench'])
   const privateRoot = realpathSync(mkdtempSync('/tmp/tocktutor-installed-proof.noindex-'))
   const cache = join(privateRoot, 'cache.noindex'), app = join(cache, 'Applications/TockTeam Desktop.app'), userData = join(cache, 'user-data'), fixtureRoot = join(privateRoot, 'vault')
   for (const path of [dirname(app), userData, fixtureRoot]) mkdirSync(path, { recursive: true, mode: 0o700 })
@@ -59,8 +108,9 @@ async function main() {
     mkdirSync(dirname(join(fixtureRoot, path)), { recursive: true }); writeFileSync(join(fixtureRoot, path), value, { mode: 0o600, flag: 'wx' })
   }
   for (const client of previous.clients) {
+    assert.ok(inside(previous.privateRoot, realpathSync(client.path)))
     const path = join(privateRoot, client.packageId.split('/').at(-1) + '.normalized-body.js'), value = readFileSync(client.path)
-    assert.ok(inside(previous.privateRoot, realpathSync(client.path))); assert.equal(hash(value), client.sha256)
+    assert.equal(hash(value), client.sha256)
     writeFileSync(path, value, { mode: 0o600, flag: 'wx' }); plan.clients.push({ ...client, path })
   }
   for (const path of ['tocktutor/vault-state', 'launcher']) mkdirSync(join(userData, path), { recursive: true })
@@ -70,6 +120,7 @@ async function main() {
   const outputs = [...read(join(repo, '.beads/reports/2026-10-21-tocktutor-current-root-reproducibility.json')).outputs, ...read(join(repo, '.beads/reports/2026-10-20-tocktutor-final-nested-rebuild.json')).reproducible.files]
   for (const output of outputs) assert.equal(hash(readFileSync(join(repo, output.path))), output.sha256)
   const report = { startedAt: new Date().toISOString(), sourceRevision: execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(), privateRoot, cache, sourceApp, app, asarSha256, selected: plan.approvedSurfaces,
+    fixtureInputs:{resultPath:values['fixture-result'],resultSha256:values['fixture-result-sha256'],planPath:fixturePlanPath,planSha256:values['fixture-plan-sha256']},
     authorization: 'Direct human: You can launch electron in the main display.', installedInUserApplications: false, launchServicesRegistrationCommandUsed: false, published: false,
     qualifications: ['Private installed package; no user app/profile/account/clipboard/Keychain or extension actions.', 'Existing authenticated first-use fixture mode; mock Keychain precedes private HOME. Native shortcuts/protocol registration are suppressed.', 'Renderer geometry emulated; no native-dialog or human visual acceptance.'], sessions: [], checksPassed: false, cleanupPassed: false }
   const observed = new Map(), knownRoots = new WeakSet(), baselineSecurity = new Set(census().filter(row => /\/SecurityAgent(?:\s|$)/u.test(row.command)).map(identity))
@@ -82,10 +133,10 @@ async function main() {
       const root = rows.find(row => row.pid === child.pid && row.parent === process.pid && row.group === child.pid)
       assert.ok(root, 'Fresh installed Electron parent/group identity was not observed'); observed.set(identity(root), root); knownRoots.add(child)
     }
-    collectMainDisplayProcesses(rows, observed)
+    collectInstalledProcesses(rows, observed)
     if (rows.some(row => /\/SecurityAgent(?:\s|$)/u.test(row.command) && !baselineSecurity.has(identity(row)))) { securityAgentAppeared = true; throw Error('SecurityAgent appeared; stop and inspect the owned tree') }
   }
-  const stop = async () => { if (child && child.exitCode === null && child.signalCode === null) await stopChildProcess(child, 500, 500) }
+  const stop = async () => { await stopInstalledChild(child, observed, census(), stopChildProcess) }
   const executable = join(app, 'Contents/MacOS/TockTeam Desktop')
   const start = async signal => {
     const port = await freePort()
@@ -108,7 +159,7 @@ async function main() {
   const shutdown = async session => {
     launched.workbench.close(); await launched.focus.shutdownAndWait()
     const deadline = Date.now() + 5000
-    while(collectMainDisplayProcesses(census(),observed).length){assert.ok(Date.now()<deadline,'Owned descendants remain after clean quit');await wait(50)}
+    while(collectInstalledProcesses(census(),observed).length){assert.ok(Date.now()<deadline,'Owned descendants remain after clean quit');await wait(50)}
     session.cleanQuit = true; session.exit = { code: child.exitCode, signal: child.signalCode }; launched = undefined
   }
   const browserEvidence = page => {
@@ -125,7 +176,7 @@ async function main() {
   }
   console.log(JSON.stringify({ phase: 'preparing-private-install', privateRoot, app }))
   try {
-    await replaceMacBundle({ source: sourceApp, destination: app, backupDirectory: join(cache, 'backups'), copyBundle: async (from,to) => cpSync(from,to,{recursive:true,mode:constants.COPYFILE_FICLONE}), validateBundle: validateMacBundle })
+    await replaceMacBundle({ source: sourceApp, destination: app, backupDirectory: join(cache, 'backups'), copyBundle: copyInstalledTockTutorBundle, validateBundle: validateMacBundle })
     assert.equal(hash(readFileSync(join(app,'Contents/Resources/app.asar'))),asarSha256)
     report.validatedPrivateInstall = true
     await superviseMainDisplayCapture({ inspect, stop, capture: async signal => {
@@ -176,8 +227,8 @@ async function main() {
   finally {
     try {
       launched?.workbench.close();await stop()
-      for(let phase=0;phase<3;phase++){const rows=collectMainDisplayProcesses(census(),observed);if(!rows.length)break;for(const row of rows){try{process.kill(row.pid,phase<2?'SIGTERM':'SIGKILL')}catch(error){if(error.code!=='ESRCH')throw error}}await wait(phase<2?800:300)}
-      report.observedProcessTree=[...observed.values()];const rows=census();report.remainingOwned=collectMainDisplayProcesses(rows,observed);report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&row.command.includes(privateRoot));report.cleanupPassed=report.remainingOwned.length===0&&report.unownedMarkerMatches.length===0
+      for(let phase=0;phase<3;phase++){const rows=collectInstalledProcesses(census(),observed);if(!rows.length)break;for(const row of rows){try{process.kill(row.pid,phase<2?'SIGTERM':'SIGKILL')}catch(error){if(error.code!=='ESRCH')throw error}}await wait(phase<2?800:300)}
+      report.observedProcessTree=[...observed.values()];const rows=census();report.remainingOwned=collectInstalledProcesses(rows,observed);report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&row.command.includes(privateRoot));const groups=new Set([...observed.values()].map(row=>row.group));report.unownedGroupMatches=rows.filter(row=>!observed.has(identity(row))&&groups.has(row.group));report.cleanupPassed=report.remainingOwned.length===0&&report.unownedMarkerMatches.length===0&&report.unownedGroupMatches.length===0
     } catch(error){report.cleanupFailure=String(error);report.cleanupPassed=false}
     report.securityAgentAppeared=securityAgentAppeared;report.changedOutputs=outputs.filter(output=>hash(readFileSync(join(repo,output.path)))!==output.sha256);report.sourcePackageAsarUnchanged=hash(readFileSync(asarPath))===asarSha256;report.installedPackageAsarUnchanged=existsSync(join(app,'Contents/Resources/app.asar'))&&hash(readFileSync(join(app,'Contents/Resources/app.asar')))===asarSha256;report.endedAt=new Date().toISOString();save(join(privateRoot,'result.json'),report)
     console.log(JSON.stringify({phase:'terminal',report:join(privateRoot,'result.json'),checksPassed:report.checksPassed,cleanupPassed:report.cleanupPassed,failure:report.failure}))

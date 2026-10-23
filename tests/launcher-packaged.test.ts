@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict'
+import childProcess from 'node:child_process'
+import { EventEmitter } from 'node:events'
 import { readFileSync } from 'node:fs'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { syncBuiltinESMExports } from 'node:module'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { LAUNCHER_COMPOSITION } from '../src/launcher-contract.ts'
@@ -11,7 +16,183 @@ import { LAUNCHER_OS_ASSETS } from '../src/launcher-os-assets.ts'
 import { LAUNCHER_TERMINAL_ASSETS } from '../src/launcher-terminal-assets.ts'
 import { LAUNCHER_WORKFLOW_ASSETS } from '../src/launcher-workflow-assets.ts'
 import { LAUNCHER_CSP } from '../src/launcher-security.ts'
-import { currentTarget, packagedBuilderConfig } from '../scripts/launcher-packaged-smoke.mjs'
+import { currentTarget, launchPackaged, packagedBuilderConfig, resolvePackagedLaunchEnvironment, smokeEnvironment } from '../scripts/launcher-packaged-smoke.mjs'
+
+const { CdpPage } = await import(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url).href)
+
+test('approved main-display launches override both display selectors after smoke defaults', () => {
+  const bounded = smokeEnvironment({}, '/tmp/tockteam-private-workbench')
+  const original = { ...bounded }
+  const resolved = resolvePackagedLaunchEnvironment({ authorization: 'user-approved-main-display' }, bounded)
+  assert.equal(resolved.HOME, '/tmp/tockteam-private-workbench/home')
+  assert.equal(resolved.XDG_CONFIG_HOME, '/tmp/tockteam-private-workbench/xdg/config')
+  assert.equal(resolved.TMPDIR, '/tmp/tockteam-private-workbench/tmp')
+  assert.deepEqual(resolved, {
+    ...bounded,
+    TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY: '0',
+    TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY: '0',
+  })
+  assert.deepEqual(bounded, original)
+})
+
+test('unapproved display requests preserve the complete ordinary smoke environment', () => {
+  const bounded = smokeEnvironment({}, '/tmp/tockteam-default-smoke')
+  for (const authorization of [undefined, '', 'main-display', 'user-approved-secondary-display']) {
+    assert.deepEqual(resolvePackagedLaunchEnvironment(authorization === undefined ? {} : { authorization }, bounded), bounded)
+  }
+})
+
+test('workbench-only launches require explicit main-display approval and authenticated first-use options', () => {
+  const approved = { authorization: 'user-approved-main-display', inactiveVisualProof: true, workbenchOnly: true }
+  const bounded = smokeEnvironment({}, '/tmp/tockteam-private-workbench')
+  for (const options of [
+    { ...approved, authorization: undefined },
+    { ...approved, authorization: 'main-display' },
+    { ...approved, inactiveVisualProof: false },
+    { ...approved, inactiveVisualProof: undefined },
+    { ...approved, flag: '--unrecognized-smoke' },
+    { ...approved, env: {} },
+    { ...approved, flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '0' } },
+  ]) assert.throws(() => resolvePackagedLaunchEnvironment(options as never, bounded), /workbench-only/i)
+  assert.equal(resolvePackagedLaunchEnvironment(approved, bounded).TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY, '0')
+  assert.equal(resolvePackagedLaunchEnvironment({
+    ...approved, flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '1' },
+  }, bounded).TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY, '0')
+})
+
+test('packaged launch rejects a supplied non-function startup observer', () => {
+  for (const onSpawn of [null, false, 'callback', {}]) {
+    assert.throws(() => resolvePackagedLaunchEnvironment({ onSpawn: onSpawn as never }, {}), /onSpawn.*function/i)
+  }
+  assert.deepEqual(resolvePackagedLaunchEnvironment({ onSpawn: () => {} }, { HOME: '/private/home' }), { HOME: '/private/home' })
+})
+
+// Inert IPC boundary only: spawn, CDP and OS inspection are replaced in the tests
+// below. No executable, browser, network listener or native process is started.
+function inertPackagedChild(closeBeforeReady = false) {
+  const child = Object.assign(new EventEmitter(), { connected: true, exitCode: null as number | null, signalCode: null,
+    stdout: new EventEmitter(), stderr: new EventEmitter(), disconnect: () => {},
+  })
+  const state = { nonce: '', sequence: 0, shutdowns: 0, readySent: false, closed: false }
+  const originalOn = child.on.bind(child)
+  child.on = ((event: string, listener: (...args: any[]) => void) => {
+    originalOn(event, listener)
+    if (event === 'message') queueMicrotask(() => {
+      if (closeBeforeReady) { state.closed = true; child.exitCode = 0; child.connected = false; child.emit('close', 0); return }
+      state.readySent = true
+      child.emit('message', { channel: 'tockteam-launcher-focus-proof', type: 'READY', nonce: state.nonce,
+        sequence: ++state.sequence, faulted: false, focusInconclusiveCount: 0 })
+    })
+    return child
+  }) as typeof child.on
+  Object.assign(child, { send(message: { command: string; sequence: number }, callback: (error: Error | null) => void) {
+    assert.equal(message.command, 'SHUTDOWN')
+    state.shutdowns += 1
+    callback(null)
+    queueMicrotask(() => {
+      child.emit('message', { channel: 'tockteam-launcher-focus-proof', type: 'SHUTDOWN_ACK', nonce: state.nonce,
+        sequence: ++state.sequence, requestSequence: message.sequence, faulted: false, focusInconclusiveCount: 0 })
+      state.closed = true
+      child.exitCode = 0
+      child.emit('close', 0)
+    })
+    return true
+  } })
+  return { child, state }
+}
+
+for (const failure of ['sync', 'async', 'closed-before-ready']) test(`startup observer failure (${failure}) retains first-use shutdown`, async t => {
+  const privateRoot = await mkdtemp(join(tmpdir(), 'tockteam-packaged-observer-'))
+  const { child, state } = inertPackagedChild(failure === 'closed-before-ready')
+  let observed = false
+  const spawnMock = t.mock.method(childProcess, 'spawn', ((_executable: string, args: string[], options: { env: NodeJS.ProcessEnv; stdio: string[] }) => {
+    if (process.platform === 'darwin') assert.equal(args[0], '--use-mock-keychain')
+    assert.equal(args.includes('--toggle'), false)
+    assert.ok(args.includes('--tockteam-launcher-installed-first-use-smoke'))
+    assert.deepEqual(options.stdio, ['ignore', 'pipe', 'pipe', 'ipc'])
+    assert.equal(options.env.TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF, '1')
+    assert.equal(options.env.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY, '0')
+    assert.equal(options.env.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY, '0')
+    assert.equal(options.env.HOME, join(privateRoot, 'home'))
+    state.nonce = options.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE!
+    assert.match(state.nonce, /^[a-f0-9]{64}$/u)
+    return child
+  }) as unknown as typeof childProcess.spawn)
+  syncBuiltinESMExports()
+  try {
+    await assert.rejects(launchPackaged('/not-an-executable', privateRoot, 43210, [], {
+      authorization: 'user-approved-main-display', inactiveVisualProof: true, workbenchOnly: true,
+      onSpawn: (actual: unknown) => {
+        assert.equal(actual, child)
+        assert.equal(state.readySent, false)
+        assert.equal(child.listenerCount('message'), 1)
+        assert.equal(child.stdout.listenerCount('data'), 1)
+        assert.equal(child.stderr.listenerCount('data'), 1)
+        observed = true
+        if (failure === 'sync') throw new Error('startup observer stopped the launch')
+        return Promise.resolve().then(() => { throw new Error('startup observer stopped the launch') })
+      },
+    }), /startup observer stopped the launch/u)
+    assert.equal(observed, true)
+    assert.equal(state.shutdowns, failure === 'closed-before-ready' ? 0 : 1)
+  } finally {
+    spawnMock.mock.restore()
+    syncBuiltinESMExports()
+    await rm(privateRoot, { recursive: true, force: true })
+  }
+})
+
+test('workbench-only launch returns the current ready Desktop page without onboarding or Launcher work', async t => {
+  const privateRoot = await mkdtemp(join(tmpdir(), 'tockteam-packaged-workbench-'))
+  const { child, state } = inertPackagedChild()
+  // A synthetic PID is consumed only by the mocked OS-inspection boundary.
+  Object.defineProperty(child, 'pid', { get: () => state.closed ? undefined : 424242 })
+  const endpoint = 'ws://127.0.0.1:43210/devtools/page/workbench'
+  const evaluations: string[] = []
+  const workbench = { evaluate: async (expression: string) => {
+    evaluations.push(expression)
+    if (expression.includes('getRuntimeSnapshot')) return 'ready'
+    if (expression === 'document.documentElement.dataset.tockteamDesktop') return 'true'
+    throw new Error(`Unexpected page interaction: ${expression}`)
+  } }
+  t.mock.method(childProcess, 'spawn', ((_executable: string, args: string[], options: { env: NodeJS.ProcessEnv }) => {
+    assert.equal(args.includes('--toggle'), false)
+    state.nonce = options.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE!
+    return child
+  }) as unknown as typeof childProcess.spawn)
+  t.mock.method(childProcess, 'spawnSync', ((_command: string, args: string[]) => {
+    if (process.platform === 'win32') return { status: 0, stdout: 'TCP 127.0.0.1:43210 0.0.0.0:0 LISTENING 424242\n' }
+    assert.deepEqual(args, ['-p', '424242', '-o', 'command='])
+    return { status: 0, stdout: 'inert --remote-debugging-address=127.0.0.1 --remote-debugging-port=43210' }
+  }) as unknown as typeof childProcess.spawnSync)
+  const signalMock = t.mock.method(process, 'kill', () => { throw new Error('Inert launch test must not signal or probe a process') })
+  t.mock.method(globalThis, 'fetch', (async (url: unknown) => {
+    assert.equal(url, 'http://127.0.0.1:43210/json/list')
+    return { ok: true, json: async () => [{ title: 'TockCoder', webSocketDebuggerUrl: endpoint }] }
+  }) as typeof fetch)
+  t.mock.method(CdpPage, 'connect', async (url: string) => { assert.equal(url, endpoint); return workbench })
+  syncBuiltinESMExports()
+  let launched: any
+  try {
+    launched = await launchPackaged('/not-an-executable', privateRoot, 43210, [], {
+      authorization: 'user-approved-main-display', inactiveVisualProof: true, workbenchOnly: true,
+      onSpawn: actual => { assert.equal(actual, child) },
+    })
+    assert.equal(launched.workbench, workbench)
+    assert.equal(launched.launcher, undefined)
+    assert.equal(evaluations.length, 2)
+    assert.equal(signalMock.mock.callCount(), 0)
+    await launched.focus.assertClean()
+  } finally {
+    // Only the inert IPC channel is closed; no PID or group is ever signaled.
+    try { if (launched) await launched.focus.shutdownAndWait() }
+    finally {
+      t.mock.restoreAll()
+      syncBuiltinESMExports()
+      await rm(privateRoot, { recursive: true, force: true })
+    }
+  }
+})
 
 const root = join(import.meta.dirname, '..')
 const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {

@@ -31,6 +31,17 @@ export function withSmokeEnvironment<T>(operation: () => T | Promise<T>, disposa
 
 export function smokeEnvironment(overrides?: NodeJS.ProcessEnv, disposableRoot?: string, temporaryRoot?: string): NodeJS.ProcessEnv
 
+export interface PackagedLaunchOptions {
+  authorization?: string
+  flag?: string
+  env?: NodeJS.ProcessEnv
+  inactiveVisualProof?: boolean
+  workbenchOnly?: boolean
+  onSpawn?: (child: import('node:child_process').ChildProcess) => void | Promise<void>
+}
+
+export function resolvePackagedLaunchEnvironment(options?: PackagedLaunchOptions, environment?: NodeJS.ProcessEnv): NodeJS.ProcessEnv
+
 export function prepareSmokeEnvironmentRoots(disposableRoot: string, temporaryRoot?: string): Promise<readonly string[]>
 
 export function freePort(): Promise<number>
@@ -81,7 +92,7 @@ export function inspectPackage(outputDir: string, target: unknown, options?: Rea
 
 export function preparePackagedArtifact(options?: unknown): Promise<unknown>
 
-export function launchPackaged(...args: readonly unknown[]): Promise<any>
+export function launchPackaged(executable: string, userData: string, port: number, extraArgs?: readonly string[], launchOptions?: PackagedLaunchOptions): Promise<any>
 
 export function runRendererSmoke(...args: readonly unknown[]): Promise<any>
 
