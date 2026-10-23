@@ -3,11 +3,30 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
+import { EventEmitter } from 'node:events'
 // Runtime-loaded JavaScript CLI: no declaration/build artifacts are generated.
-const { surfaces, selectSurfaces, validatePlan, validateState, pngDimensions, witnessClient, bootstrap, executeSurface, resolvePlaywrightBinding, classifyCaptureCancellation }
+const { surfaces, selectSurfaces, validatePlan, validateState, pngDimensions, witnessClient, bootstrap, executeSurface, resolvePlaywrightBinding, classifyCaptureCancellation, collectClientResources }
   = await import(new URL('../scripts/capture-tocktutor.mjs', import.meta.url).href)
 const { graphQueryScreenshots } = await import(new URL('../scripts/tocktutor-graph-queries-proof.mjs', import.meta.url).href)
 type Surface = { id: string; files: string[] }
+
+test('startup byte witnessing drains admitted bodies and detaches before later scene responses', async () => {
+  const page=new EventEmitter(),errors:unknown[]=[],origin='http://127.0.0.1:1234'
+  let release!:(bytes:Buffer)=>void,lateReads=0
+  const response=(body:()=>Promise<Buffer>,url=origin+'/plugins/')=>({url:()=>url,status:()=>200,headers:()=>({'content-type':'application/javascript'}),body})
+  const witness=collectClientResources(page,origin,errors)
+  page.emit('response',response(()=>new Promise<Buffer>(resolve=>{release=resolve})))
+  const finishing=witness.finish()
+  page.emit('response',response(async()=>{lateReads++;throw Error('transient scene target closed')}))
+  release(Buffer.from('full startup bytes'))
+  assert.deepEqual((await finishing).map((r:{bytes:Buffer})=>r.bytes.toString()),['full startup bytes'])
+  assert.equal(lateReads,0);assert.deepEqual(errors,[])
+  const startupErrors:{message:string}[]=[]
+  const failing=collectClientResources(page,origin,startupErrors)
+  page.emit('response',response(async()=>{throw Error('startup body missing')}))
+  await failing.finish()
+  assert.ok(startupErrors[0]);assert.match(startupErrors[0].message,/startup body missing/u)
+})
 
 test('capture accounts only for owned readonly cancellations during explicit note navigation', () => {
   const origin = 'http://127.0.0.1:43210'

@@ -324,7 +324,10 @@ async function main() {
         observer.navigate({kind:'save-note',path:'comparison.md'});await page.keyboard.press('Meta+s')
         const deadline=Date.now()+10000
         while(readFileSync(join(fixtureRoot,'comparison.md'),'utf8')!==intended){signal.throwIfAborted();assert.ok(Date.now()<deadline,'Exact installed save bytes missing');await wait(50)}
-        await page.waitForFunction(()=>[...document.querySelectorAll('[role="tab"][aria-selected="true"]')].some(tab=>(tab.getAttribute('title')??tab.getAttribute('data-tockteam-button-title'))==='comparison.md'&&!tab.innerText.includes('Unsaved')))
+        await page.waitForFunction(()=>{
+          const tabs=[...document.querySelectorAll('[role="tab"][aria-selected="true"]')].filter(tab=>(tab.getAttribute('title')??tab.getAttribute('data-tockteam-button-title'))==='comparison.md')
+          return tabs.length>0 && tabs.every(tab=>!tab.innerText.includes('Unsaved'))
+        })
         await observer.check();observer.navigate(null)
       })
       report.saved = { originalSha256:hash(Buffer.from(original)),intendedSha256:hash(Buffer.from(intended)),exactBytesSaved:true }

@@ -477,6 +477,21 @@ export async function bootstrap(page, { readinessOnly = false } = {}) {
   await page.locator('.tocktutor-workbench[data-phase="ready"]').waitFor()
 }
 
+export function collectClientResources(page, origin, errors) {
+  const resources = [], tasks = []
+  const observe = response => {
+    if(new URL(response.url()).origin!==origin || response.status()!==200 || !/javascript/u.test(response.headers()['content-type']??''))return
+    tasks.push((async()=>{
+      const bytes=await response.body()
+      assert.ok(bytes.length<=64*1024*1024,'Loaded script exceeds capture witness budget')
+      resources.push({url:response.url(),origin,bytes})
+    })().catch(error=>errors.push({type:'resource-body',url:new URL(response.url()).origin+new URL(response.url()).pathname,message:String(error)})))
+  }
+  page.on('response',observe)
+  const stop = () => page.off('response',observe)
+  return {stop,async finish(){stop();await Promise.all(tasks);return resources}}
+}
+
 export async function captureRun(plan, selected, chromium, { signal } = {}) {
   signal?.throwIfAborted()
   validatePlan(plan, selected)
@@ -487,7 +502,7 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
   assert.ok(['/tmp', '/private/tmp', realpathSync(tmpdir())].some(path => inside(path, root)), 'Private root resolves outside temporary storage')
   const output = join(root, `captures-${Date.now()}-${process.pid}`)
   mkdirSync(output, { mode: 0o700 }) // Intentionally exclusive; never overwrite a previous run.
-  const errors = [], warnings = [], requests = [], expectedCancellations = [], captures = [], loadedClients = [], resources = [], resourceTasks = []
+  const errors = [], warnings = [], requests = [], expectedCancellations = [], captures = [], loadedClients = []
   let navigation = null, ownedOrigin
   const proof = { startedAt: new Date().toISOString(), driverPid: process.pid, ownedId: plan.owned.id, appRootPid: plan.owned.rootPid,
     selectedSurfaces: selected.map(surface => surface.id), workDeadline: plan.workDeadline, cleanupDeadline: plan.cleanupDeadline,
@@ -495,7 +510,7 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
     scope: 'TockTutor-side renderer captures only; not native/installed/full-flow/Obsidian or human visual acceptance.' }
   const budget = () => { signal?.throwIfAborted(); assert.ok(Date.now() < Date.parse(plan.workDeadline), 'Approved app-work deadline exceeded') }
   const clean = value => { try { const url = new URL(value); return url.origin + url.pathname } catch { return String(value) } }
-  let browser, cdp, deadline, page
+  let browser, cdp, deadline, page, clientResources
   const abort = () => { errors.push({ type: 'abort', message: String(signal.reason) }); void browser?.close().catch(() => {}) }
   signal?.addEventListener('abort', abort, { once: true })
   try {
@@ -527,20 +542,12 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
     await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
     const origin = new URL(page.url()).origin
     ownedOrigin = origin
-    page.on('response', response => {
-      if (new URL(response.url()).origin !== origin || response.status() !== 200
-        || !/javascript/u.test(response.headers()['content-type'] ?? '')) return
-      resourceTasks.push((async () => {
-        const bytes = await response.body()
-        assert.ok(bytes.length <= 64 * 1024 * 1024, 'Loaded script exceeds capture witness budget')
-        resources.push({ url: response.url(), origin, bytes })
-      })().catch(error => errors.push({ type: 'resource-body', message: String(error) })))
-    })
+    clientResources = collectClientResources(page,origin,errors)
     await bootstrap(page, { readinessOnly: true }) // Do not reload an unfinished initial navigation.
     await page.reload({ waitUntil: 'domcontentloaded' }) // Observe startup, not only events after capture.
     // Wait for public onboarding; never race a delayed modal with the rail click.
     await bootstrap(page)
-    await Promise.all(resourceTasks)
+    const resources = await clientResources.finish() // Byte witnessing ends before transient scene frames/chunks.
     for (const client of plan.clients) {
       const copied = checkedFile(plan, client.path, client.sha256)
       let matched
@@ -590,8 +597,10 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
   } finally {
     signal?.removeEventListener('abort', abort)
     clearTimeout(deadline)
+    clientResources?.stop()
     await cdp?.detach().catch(error => errors.push({ type: 'detach', message: String(error) }))
     await browser?.close().catch(error => errors.push({ type: 'disconnect', message: String(error) }))
+    await clientResources?.finish()
     proof.endedAt = new Date().toISOString()
     proof.captureChecksPassed = proof.captureChecksPassed === true && errors.length === 0 && requests.length === 0
     writeFileSync(join(output, 'proof.json'), JSON.stringify(proof, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
