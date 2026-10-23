@@ -357,7 +357,8 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
       await shot(0, { ...note, mode: 'live-preview', text: ['What can I help you with?'] }, { noPromptSent: true }); break
     case 'base': case 'canvas':
       await openNote(paths[surface.id])
-      await shot(0, { path: paths[surface.id], mode: surface.id, text: ['Lesson'] }); break
+      await page.getByRole('region', { name: surface.id === 'base' ? 'Executable Base' : 'Canvas Board', exact: true }).filter({ visible: true }).waitFor()
+      await shot(0, { path: paths[surface.id], mode: surface.id, text: ['Lesson'] }, { specializedRendererVisible: true }); break
     case 'web-viewer':
       await command('Web Viewer')
       await page.getByRole('textbox', { name: 'URL', exact: true }).fill('https://example.com/')
@@ -377,12 +378,17 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
       await openNote(paths.images); await mode('live-preview')
       await page.getByRole('spinbutton', { name: 'Image Width', exact: true }).first().waitFor()
       await shot(0, { path: paths.images, mode: 'live-preview', text: ['Images in Your Notes'] }, { widths: await page.getByLabel('Image Width', { exact: true }).evaluateAll(inputs => inputs.map(input => input.value)) }); break
-    case 'mermaid':
+    case 'mermaid': {
+      const diagram = async selector => {
+        await page.locator(selector).first().waitFor()
+        await page.waitForFunction(selector => [...document.querySelectorAll(selector)].some(image => image.getClientRects().length > 0 && image.complete && image.naturalWidth > 0 && image.naturalHeight > 0 && image.currentSrc.startsWith('data:image/svg+xml,')), selector)
+      }
       await openNote(paths.diagrams); await mode('reading')
-      await page.locator('[aria-label="Reading View"] svg').first().waitFor()
-      await shot(0, { path: paths.diagrams, mode: 'reading', text: ['Migration Diagrams'] })
-      await mode('live-preview'); await page.locator('.ProseMirror:visible svg').first().waitFor()
-      await shot(1, { path: paths.diagrams, mode: 'live-preview', text: ['Migration Diagrams'] }); break
+      await diagram('[aria-label="Reading View"] img.mermaid-svg')
+      await shot(0, { path: paths.diagrams, mode: 'reading', text: ['Migration Diagrams'] }, { passiveSvgImageLoaded: true })
+      await mode('live-preview'); await diagram('.ProseMirror img.mermaid-svg')
+      await shot(1, { path: paths.diagrams, mode: 'live-preview', text: ['Migration Diagrams'] }, { passiveSvgImageLoaded: true }); break
+    }
     case 'mermaid-editing':
       await openNote(paths.diagrams); await mode('live-preview')
       await page.getByRole('button', { name: 'Edit Mermaid Diagram', exact: true }).first().click()
@@ -484,7 +490,7 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
     scope: 'TockTutor-side renderer captures only; not native/installed/full-flow/Obsidian or human visual acceptance.' }
   const budget = () => { signal?.throwIfAborted(); assert.ok(Date.now() < Date.parse(plan.workDeadline), 'Approved app-work deadline exceeded') }
   const clean = value => { try { const url = new URL(value); return url.origin + url.pathname } catch { return String(value) } }
-  let browser, cdp, deadline
+  let browser, cdp, deadline, page
   const abort = () => { errors.push({ type: 'abort', message: String(signal.reason) }); void browser?.close().catch(() => {}) }
   signal?.addEventListener('abort', abort, { once: true })
   try {
@@ -505,7 +511,6 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
       })
     }
     for (const context of browser.contexts()) { context.on('page', listen); for (const page of context.pages()) listen(page) }
-    let page
     while (!page) {
       budget()
       page = browser.contexts().flatMap(context => context.pages()).find(candidate => /^http:\/\/(127\.0\.0\.1|localhost):\d+\//u.test(candidate.url()))
@@ -573,6 +578,10 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
   } catch (error) {
     proof.failure = String(error)
     proof.captureChecksPassed = false
+    if (page && !page.isClosed() && !signal?.aborted) {
+      try { proof.failureState = await sampleState(page) }
+      catch (stateError) { proof.failureStateUnavailable = String(stateError) }
+    }
   } finally {
     signal?.removeEventListener('abort', abort)
     clearTimeout(deadline)
