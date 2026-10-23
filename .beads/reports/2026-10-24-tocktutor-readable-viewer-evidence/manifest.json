@@ -1,0 +1,86 @@
+{
+  "sourceRevision": "d3a59eef7286458c7c82ff6d9ce416d6009b2500",
+  "authorization": "Direct human: You can launch electron in the main display.",
+  "screenshotCount": 4,
+  "rendererGeometry": [
+    1512,
+    949,
+    2
+  ],
+  "pngPixels": [
+    3024,
+    1898
+  ],
+  "canonicalTheme": {
+    "colorScheme": "dark",
+    "skinId": null
+  },
+  "screenshots": [
+    {
+      "file": "tocktutor-marketplace.png",
+      "sha256": "fd0716ea7958981b2609908b8b014f8ffe5b5e91d7747cfad1b2753984d86d6b",
+      "bytes": 344430,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "surface": "marketplace",
+      "route": "/settings",
+      "mode": "other"
+    },
+    {
+      "file": "tocktutor-web-viewer.png",
+      "sha256": "4d3b377faf27ae6fdde5adfcf219850bbf1c1ddcbb59f6f35fd268a2ce1a03a7",
+      "bytes": 340021,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "surface": "web-viewer",
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview"
+    },
+    {
+      "file": "tocktutor-web-viewer-reader.png",
+      "sha256": "85d158afbfd665eb16fedc5cdecb113c4cd79d198c4c8700711a55db870206ee",
+      "bytes": 396045,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "surface": "web-viewer",
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview"
+    },
+    {
+      "file": "native-popout.png",
+      "sha256": "03b17afad78128e6095b46e7cbe8900fce438b55e5b3630da940177af9ef8ee0",
+      "bytes": 284480,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "surface": "native-popout",
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview"
+    }
+  ],
+  "cleanupPassed": true,
+  "observedProcessCount": 61,
+  "publication": true,
+  "humanAcceptance": false,
+  "nativeDialogAcceptance": false,
+  "systemInstallationAcceptance": false,
+  "limitations": [
+    "Private sealed package; all test windows non-focusable, native show mapped to showInactive, primary-display placement recorded before first show. Renderer geometry is emulated.",
+    "Only fixed public example.com page/Reader View and settled Marketplace screen are exercised; account sign-in and plugin mutations are excluded.",
+    "Native export destination is injected; real save/open/print dialogs, printer and microphone hardware/TCC remain unverified."
+  ],
+  "marketplaceLoadedMessage": "Loaded 2105 catalog plugins.",
+  "warnings": [
+    "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "expectedCancellations": []
+}

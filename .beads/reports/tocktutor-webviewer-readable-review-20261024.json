@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "d3a59eef7286458c7c82ff6d9ce416d6009b2500",
+  "files": [
+    {
+      "path": "src/web-clip-frame.ts",
+      "purpose": "Inert Web Viewer document policy, exact embedder-bound one-use navigation, header filtering and regression coverage",
+      "status": "fully-reviewed",
+      "sha256": "e4d4248936b5b90cce2d42481cf243676b80db2b13cb8aa7845b5cea7a505060",
+      "lineCount": 80,
+      "reviewedRanges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "d3a59eef7286458c7c82ff6d9ce416d6009b2500",
+      "findingIds": [
+        "WCL-02",
+        "WCL-03"
+      ],
+      "priorReading": {
+        "report": ".beads/reports/tocktutor-native-online-review-20261024.json",
+        "reportSha256": "8c3e7671826f1fa853ed924b40c0ee26fd84d856d06e3572e53c6717910324d4",
+        "sourceSha256": "c7c002408eaa9f0f96567962275dba87db583362e3464526baa17fe079240847",
+        "lineCount": 79
+      },
+      "inheritance": {
+        "unchangedRanges": [
+          [
+            1,
+            4
+          ],
+          [
+            6,
+            80
+          ]
+        ],
+        "independentlyReadChangedRanges": [
+          [
+            5,
+            5
+          ]
+        ],
+        "fullCurrentCoverage": 80
+      },
+      "readingMethod": "Pinned prior full-file reading; exact unchanged-line inheritance and all new CSS/test diff/context independently reviewed."
+    },
+    {
+      "path": "tests/web-clip-frame.test.ts",
+      "purpose": "Inert Web Viewer document policy, exact embedder-bound one-use navigation, header filtering and regression coverage",
+      "status": "fully-reviewed",
+      "sha256": "3fb2fae99b9cc7a077530dfc8f59fbdd14be7c5335e0b244ce56bba6d0b88fc4",
+      "lineCount": 90,
+      "reviewedRanges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "unreadRanges": [],
+      "reviewer": "/root",
+      "reviewRevision": "d3a59eef7286458c7c82ff6d9ce416d6009b2500",
+      "findingIds": [
+        "WCL-02",
+        "WCL-03"
+      ],
+      "priorReading": {
+        "report": ".beads/reports/tocktutor-native-online-review-20261024.json",
+        "reportSha256": "8c3e7671826f1fa853ed924b40c0ee26fd84d856d06e3572e53c6717910324d4",
+        "sourceSha256": "24cabe71e856b23b315289f1a238959324d0ca0cb64f59fb55b7540164de8bb6",
+        "lineCount": 85
+      },
+      "inheritance": {
+        "unchangedRanges": [
+          [
+            1,
+            23
+          ],
+          [
+            29,
+            90
+          ]
+        ],
+        "independentlyReadChangedRanges": [
+          [
+            24,
+            28
+          ]
+        ],
+        "fullCurrentCoverage": 90
+      },
+      "readingMethod": "Pinned prior full-file reading; exact unchanged-line inheritance and all new CSS/test diff/context independently reviewed."
+    }
+  ],
+  "reading": {
+    "files": 1179,
+    "lines": 287214,
+    "unreadOrPartialScopedText": 0
+  },
+  "proofs": [
+    {
+      "path": ".beads/reports/tocktutor-webviewer-readable-package-byte-delta-20261024.json",
+      "sha256": "02f410faff938b87ab2872b5b4756898c17689255da7b507194680f7de31c292"
+    },
+    {
+      "path": ".beads/reports/tocktutor-webviewer-readable-source-green-20261024.json",
+      "sha256": "1ccaa1fbc477fee2eb09bed770bff2dd1d94dd79fae91effe3dec82df85b2a41"
+    },
+    {
+      "path": ".beads/reports/tocktutor-native-online-review-20261024.json",
+      "sha256": "8c3e7671826f1fa853ed924b40c0ee26fd84d856d06e3572e53c6717910324d4"
+    },
+    {
+      "path": ".beads/reports/tocktutor-readable-installed-result-20261024.json",
+      "sha256": "e25dd449688426dc4031f2689c44a40cb151558576da111c58507ec748189965"
+    },
+    {
+      "path": ".beads/reports/tocktutor-readable-installed-capture-20261024.json",
+      "sha256": "e4450a9452b682b608b2ddb2b6104ea028bc4248c6987222c10184465fcfdf80"
+    },
+    {
+      "path": ".beads/reports/2026-10-24-tocktutor-readable-viewer-evidence/manifest.json",
+      "sha256": "ab169e554b67db01541e60eccd1999dfdc292016b23fc731c74aaf21caf903b0"
+    },
+    {
+      "path": ".beads/reports/tocktutor-webviewer-readable-root-reproducibility-20261024.json",
+      "sha256": "aaea3fad8159451be96261f30ffdb94faf80633c27e718ad0ad9bcc0b869a635"
+    },
+    {
+      "path": ".beads/reports/tocktutor-webviewer-readable-root-provenance-20261024.json",
+      "sha256": "9b8f83572dad4264948381596370f75697aa287e913f5bd3a7514acd74dc24e0"
+    },
+    {
+      "path": ".beads/reports/tocktutor-webviewer-readable-private-package-20261024.json",
+      "sha256": "cd2463b33657d16acf282e521f7614baea4b32086c363e8da5247b054260a8f7"
+    },
+    {
+      "path": ".beads/reports/tocktutor-webviewer-readable-private-package-processes-20261024.json",
+      "sha256": "aa33fbbd17fb62e81a292af034c8103d36136d24662e6ab8055b7dcec32983de"
+    },
+    {
+      "path": ".beads/reports/tocktutor-webviewer-readable-independent-review-20261024.json",
+      "sha256": "309eac02b7c9723fe42d947d3d61c669302d2d32638f7b9e581db1168aabc6cb"
+    }
+  ],
+  "findings": [
+    {
+      "id": "WCL-03",
+      "severity": "P2",
+      "title": "Isolated Web Viewer page text was low-contrast and did not wrap",
+      "path": "src/web-clip-frame.ts",
+      "impact": "The actual page frame inherited a transparent background over the dark host while using default black text; extracted prose in bare pre overflowed horizontally.",
+      "fix": "Append fixed trusted document CSS with paired Canvas/CanvasText paint, body typography, bounded article and wrapping headings/prose. Keep the existing CSP and every Electron navigation/network/permission guard.",
+      "fixStatus": "fixed",
+      "verificationStatus": "Actual original screenshot and failing regression retained.105 focused tests/noEmit, independent source review, two reproduced root builds, fresh private package and actual corrected screenshots pass.",
+      "fixCommit": "d3a59eef",
+      "issue": "tockteam-sri5.89.4"
+    }
+  ],
+  "confirmedFindingCount": 1,
+  "overallConfirmedFindings": 54,
+  "checks": {
+    "focusedTests": 105,
+    "rootNoEmitPassed": true,
+    "rootBuilds": 2,
+    "reproducedRootOutputs": 206,
+    "unchangedNestedOutputs": 680,
+    "productBuildRequired": true,
+    "stagingRepeated": false
+  },
+  "currentRun": {
+    "sourceRevision": "d3a59eef7286458c7c82ff6d9ce416d6009b2500",
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "result": {
+      "path": ".beads/reports/tocktutor-readable-installed-result-20261024.json",
+      "sha256": "e25dd449688426dc4031f2689c44a40cb151558576da111c58507ec748189965"
+    },
+    "capture": {
+      "path": ".beads/reports/tocktutor-readable-installed-capture-20261024.json",
+      "sha256": "e4450a9452b682b608b2ddb2b6104ea028bc4248c6987222c10184465fcfdf80"
+    },
+    "screenshots": 4,
+    "observedProcessCount": 61,
+    "sessions": [
+      {
+        "rootPid": 82911,
+        "args": [
+          "--use-mock-keychain",
+          "--tockteam-launcher-installed-first-use-smoke",
+          "--inspect-brk=127.0.0.1:0",
+          "--remote-debugging-address=127.0.0.1",
+          "--remote-debugging-port=60727",
+          "--user-data-dir=/private/tmp/tocktutor-installed-proof.noindex-SWLNF8/cache.noindex/user-data",
+          "--tockteam-launcher-installed-smoke"
+        ],
+        "startedAt": "2026-10-23T21:58:07.774Z",
+        "launchTiming": {
+          "spawnedAt": "2026-10-23T21:58:07.774Z",
+          "focusReadyAfterMs": 18729,
+          "requestedReadyTimeoutMs": 60000
+        },
+        "preEntry": {
+          "armedBeforeWindows": true
+        },
+        "placement": {
+          "receiptPath": "/private/tmp/tocktutor-installed-proof.noindex-SWLNF8/pre-entry-placement-1.json",
+          "primaryDisplayId": 1,
+          "primarySize": [
+            1512,
+            982
+          ],
+          "mainProcess": {
+            "armedBeforeWindows": true,
+            "windows": [
+              {
+                "id": 1,
+                "visibleBeforePlacement": false,
+                "focusable": false,
+                "primaryDisplayId": 1,
+                "displayId": 1,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 1280,
+                  "height": 840
+                },
+                "readyToShow": true,
+                "showAttempt": {
+                  "method": "showInactive",
+                  "requestedMethod": "showInactive",
+                  "visibleAfterReturn": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 33,
+                    "width": 1280,
+                    "height": 840
+                  }
+                },
+                "firstShow": {
+                  "displayId": 1,
+                  "bounds": {
+                    "x": 0,
+                    "y": 33,
+                    "width": 1280,
+                    "height": 840
+                  }
+                }
+              },
+              {
+                "id": 2,
+                "visibleBeforePlacement": false,
+                "focusable": false,
+                "primaryDisplayId": 1,
+                "displayId": 1,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 840,
+                  "height": 720
+                },
+                "readyToShow": true,
+                "showAttempt": {
+                  "method": "showInactive",
+                  "requestedMethod": "show",
+                  "visibleAfterReturn": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 33,
+                    "width": 840,
+                    "height": 720
+                  }
+                },
+                "firstShow": {
+                  "displayId": 1,
+                  "bounds": {
+                    "x": 0,
+                    "y": 33,
+                    "width": 840,
+                    "height": 720
+                  }
+                },
+                "closed": true
+              },
+              {
+                "id": 3,
+                "visibleBeforePlacement": false,
+                "focusable": false,
+                "primaryDisplayId": 1,
+                "displayId": 1,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 800,
+                  "height": 600
+                },
+                "readyToShow": true,
+                "closed": true
+              }
+            ]
+          },
+          "rendererBeforeEmulation": {
+            "left": 0,
+            "top": 33,
+            "width": 1280,
+            "height": 840,
+            "screen": {
+              "width": 1512,
+              "height": 982,
+              "availLeft": 0,
+              "availTop": 33,
+              "availWidth": 1512,
+              "availHeight": 949
+            },
+            "devicePixelRatio": 2
+          },
+          "nativeBounds": {
+            "left": 0,
+            "top": 33,
+            "width": 1280,
+            "height": 840
+          },
+          "focus": {
+            "checkpoint": "before-tocktutor",
+            "focusedWindowCount": 0,
+            "windows": [
+              {
+                "focused": false,
+                "id": 1
+              }
+            ]
+          }
+        },
+        "editBrowser": {
+          "errors": [],
+          "warnings": [],
+          "failedRequests": [],
+          "expectedCancellations": [
+            {
+              "url": "http://127.0.0.1:60791/api/tocktutorWorkbench/listTree",
+              "error": "net::ERR_ABORTED",
+              "transition": {
+                "kind": "save-note",
+                "path": "comparison.md"
+              }
+            }
+          ]
+        },
+        "nativeBrowser": {
+          "errors": [],
+          "warnings": [],
+          "failedRequests": [],
+          "expectedCancellations": []
+        },
+        "cleanQuit": true,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      {
+        "rootPid": 83908,
+        "args": [
+          "--use-mock-keychain",
+          "--tockteam-launcher-installed-first-use-smoke",
+          "--inspect-brk=127.0.0.1:0",
+          "--remote-debugging-address=127.0.0.1",
+          "--remote-debugging-port=60865",
+          "--user-data-dir=/private/tmp/tocktutor-installed-proof.noindex-SWLNF8/cache.noindex/user-data",
+          "--tockteam-launcher-installed-smoke"
+        ],
+        "startedAt": "2026-10-23T21:58:47.652Z",
+        "launchTiming": {
+          "spawnedAt": "2026-10-23T21:58:47.652Z",
+          "focusReadyAfterMs": 719,
+          "requestedReadyTimeoutMs": 60000
+        },
+        "preEntry": {
+          "armedBeforeWindows": true
+        },
+        "placement": {
+          "receiptPath": "/private/tmp/tocktutor-installed-proof.noindex-SWLNF8/pre-entry-placement-2.json",
+          "primaryDisplayId": 1,
+          "primarySize": [
+            1512,
+            982
+          ],
+          "mainProcess": {
+            "armedBeforeWindows": true,
+            "windows": [
+              {
+                "id": 1,
+                "visibleBeforePlacement": false,
+                "focusable": false,
+                "primaryDisplayId": 1,
+                "displayId": 1,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 1280,
+                  "height": 840
+                },
+                "readyToShow": true,
+                "showAttempt": {
+                  "method": "showInactive",
+                  "requestedMethod": "showInactive",
+                  "visibleAfterReturn": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 33,
+                    "width": 1280,
+                    "height": 840
+                  }
+                },
+                "firstShow": {
+                  "displayId": 1,
+                  "bounds": {
+                    "x": 0,
+                    "y": 33,
+                    "width": 1280,
+                    "height": 840
+                  }
+                }
+              }
+            ]
+          },
+          "rendererBeforeEmulation": {
+            "left": 0,
+            "top": 33,
+            "width": 1280,
+            "height": 840,
+            "screen": {
+              "width": 1512,
+              "height": 982,
+              "availLeft": 0,
+              "availTop": 33,
+              "availWidth": 1512,
+              "availHeight": 949
+            },
+            "devicePixelRatio": 2
+          },
+          "nativeBounds": {
+            "left": 0,
+            "top": 33,
+            "width": 1280,
+            "height": 840
+          },
+          "focus": {
+            "checkpoint": "before-tocktutor",
+            "focusedWindowCount": 0,
+            "windows": [
+              {
+                "focused": false,
+                "id": 1
+              }
+            ]
+          }
+        },
+        "reopenBrowser": {
+          "errors": [],
+          "warnings": [
+            "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+          ],
+          "failedRequests": [],
+          "expectedCancellations": []
+        },
+        "cleanQuit": true,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      }
+    ],
+    "nativeActions": {
+      "popout": true,
+      "exports": [
+        {
+          "format": "pdf",
+          "path": "/private/tmp/tocktutor-installed-proof.noindex-SWLNF8/native-output/note.pdf",
+          "bytes": 70354,
+          "sha256": "6ffe01eff9ce7aba607e51eeeefa2258bd993a43e4a60b27c2a9eb3f71ac5657"
+        },
+        {
+          "format": "html",
+          "path": "/private/tmp/tocktutor-installed-proof.noindex-SWLNF8/native-output/note.html",
+          "bytes": 1974,
+          "sha256": "c577e9e4137517802011660ee5a17cb37f444dd3545a978c5ab3b338be093d3b"
+        }
+      ],
+      "captures": [
+        {
+          "file": "native-popout.png",
+          "path": "/private/tmp/tocktutor-installed-proof.noindex-SWLNF8/native-captures/native-popout.png",
+          "sha256": "03b17afad78128e6095b46e7cbe8900fce438b55e5b3630da940177af9ef8ee0",
+          "pixels": [
+            3024,
+            1898
+          ],
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "state": {
+            "route": "/tocktutor/comparison.md",
+            "kind": "note-popout",
+            "node": "undefined",
+            "scheme": "dark",
+            "skin": null,
+            "bodySkin": null,
+            "visibility": "visible"
+          },
+          "mode": "live-preview",
+          "rendererGeometryEmulated": true
+        }
+      ],
+      "nativeDialogExercised": false,
+      "nativePopoutWindow": {
+        "id": 2,
+        "visibleBeforePlacement": false,
+        "focusable": false,
+        "primaryDisplayId": 1,
+        "displayId": 1,
+        "bounds": {
+          "x": 0,
+          "y": 33,
+          "width": 840,
+          "height": 720
+        },
+        "readyToShow": true,
+        "showAttempt": {
+          "method": "showInactive",
+          "requestedMethod": "show",
+          "visibleAfterReturn": true,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 840,
+            "height": 720
+          }
+        },
+        "firstShow": {
+          "displayId": 1,
+          "bounds": {
+            "x": 0,
+            "y": 33,
+            "width": 840,
+            "height": 720
+          }
+        }
+      },
+      "popoutBrowser": {
+        "errors": [],
+        "warnings": [
+          "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+        ],
+        "failedRequests": [],
+        "expectedCancellations": []
+      },
+      "credentialIpc": {
+        "deniedOutsideSettings": true,
+        "savedKeyMatched": true,
+        "absentKeyIsNull": true,
+        "invalidReferenceDenied": true,
+        "realCredentialsUsed": false,
+        "keychainUsed": false
+      },
+      "dialogChoices": {
+        "nativeDialogExercised": false,
+        "choices": [
+          {
+            "extension": "pdf",
+            "filePath": "/private/tmp/tocktutor-installed-proof.noindex-SWLNF8/native-output/note.pdf",
+            "choiceInjected": true
+          },
+          {
+            "extension": "html",
+            "filePath": "/private/tmp/tocktutor-installed-proof.noindex-SWLNF8/native-output/note.html",
+            "choiceInjected": true
+          }
+        ]
+      },
+      "focus": {
+        "checkpoint": "after-native-actions",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      }
+    },
+    "saved": {
+      "originalSha256": "4d764d004b1f4b5aaf8f2e52c13b064001457f49a48782b7c8f93d0c2992dbc8",
+      "intendedSha256": "7aacba03914a8593591c879e5a0ef66d7103993d86d1edf8d1aae7dd82df408b",
+      "exactBytesSaved": true
+    },
+    "reopened": {
+      "exactBytes": true,
+      "renderedSavedMarker": true,
+      "sha256": "7aacba03914a8593591c879e5a0ef66d7103993d86d1edf8d1aae7dd82df408b",
+      "focus": {
+        "checkpoint": "after-reopen",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      }
+    },
+    "originalAndCopyAsarUnchanged": true,
+    "changedOutputs": [],
+    "nativeDialogAcceptance": false,
+    "humanAcceptance": false
+  },
+  "supersedes": {
+    "report": {
+      "path": ".beads/reports/tocktutor-native-online-review-20261024.json",
+      "sha256": "8c3e7671826f1fa853ed924b40c0ee26fd84d856d06e3572e53c6717910324d4"
+    },
+    "scope": "Previous functional pass and source reading preserved; its Page View image exposed the readability defect and is not final visual evidence. The new four-image manifest supersedes that viewer appearance."
+  },
+  "remaining": [
+    "Actual macOS open/save and print panel interaction, printer selection and real microphone permission/hardware recording require a separate manual native pass; private copy retains app identity/TCC principal",
+    "Full system-installed integration, protocol/double-click behavior and real account/Launcher/Raycast flows remain outside this isolated TockTutor gate",
+    "Online Marketplace apply/install/account flow is intentionally not exercised; browsing result is recorded separately",
+    "Human visual acceptance"
+  ],
+  "overallStatus": "incomplete; remaining native/system integration and human visual acceptance are explicit",
+  "qualifications": [
+    "Private current sealed package; all windows non-focusable and show mapped to showInactive; native first-show placement on primary display is recorded before renderer emulation.",
+    "Exact1512x949 CSS/DPR2 and3024x1898 PNG, root dark/no skin. The isolated guest document uses paired system document colors rather than inheriting transparent host paint.",
+    "Actual PDF generation, HTML export, pop-out open/close, dummy-only Settings-restricted credential IPC, save/clean quit/reopen and fixed public Web Viewer/Reader/Marketplace browsing pass. Export destination is injected; real dialogs, printer, microphone/TCC, real accounts and system installation remain unverified."
+  ],
+  "pushPerformed": false
+}

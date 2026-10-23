@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/gallery_regression_review",
+  "verdict": "PASS",
+  "scope": "Read-only final metadata integrity; no new source-reading or runtime acceptance credit",
+  "confirmedNewFindings": 0,
+  "verified": {
+    "currentFullyReviewedFiles": 1179,
+    "currentFullyReviewedLines": 287214,
+    "unreadOrPartialScopedText": 0,
+    "uniqueConfirmedFindings": 54,
+    "severityCounts": { "P1": 1, "P2": 21, "P3": 32 },
+    "markdownMatchesFindingIdsAndSeverityOrder": true,
+    "sourceContinuationsAndProofDigestsResolve": true,
+    "latestFocusedTests": 105,
+    "rootNoEmitPassed": true,
+    "rootBuilds": 2,
+    "reproducedRootOutputs": 206,
+    "unchangedNestedOutputs": 680,
+    "rootBytesModesAndExactFileSetMatch": true,
+    "onlyRootChangesSinceOctober21": [ "dist/main.js", "dist/main.js.map" ]
+  },
+  "inspectedCheckpoints": [
+    {
+      "path": ".beads/reports/2026-10-20-tocktutor-coverage-ledger.json",
+      "sha256": "c371fad9e5e416911dbdaa67492a5b6a94f626e2d8975f3be1c5e438899b0676",
+      "qualification": "Audit input before this excluded review-evidence receipt is inventoried; the full ledger digest will change on that inventory refresh."
+    },
+    {
+      "path": ".beads/reports/2026-10-20-tocktutor-file-review.md",
+      "sha256": "2dae4aacb6a24302598517c2eeb2dfcb598e113ce60959a5c0e5275404a3e9ce"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-tocktutor-consolidate-coverage.mjs",
+      "sha256": "4b4af404d21382c70fe9b1c977e4afddc3b47430ff01199fa6b1e3bdc3b0c28a"
+    }
+  ],
+  "parentVerifiedProjection": {
+    "method": "SHA-256 of JSON.stringify({files: fully-reviewed records projected to path/sha256/lineCount/reviewedRanges, findings: id/severity, finalVerification}), preserving ledger order",
+    "sha256": "0bc81e5dfcdd1d3033c3418cd73a80b7fb1f450a4efb470b7af53868f73943b8"
+  },
+  "parentVisualInspection": {
+    "manifest": ".beads/reports/2026-10-24-tocktutor-readable-viewer-evidence/manifest.json",
+    "manifestSha256": "ab169e554b67db01541e60eccd1999dfdc292016b23fc731c74aaf21caf903b0",
+    "files": [ "tocktutor-web-viewer.png", "tocktutor-web-viewer-reader.png", "tocktutor-marketplace.png", "native-popout.png" ],
+    "pageContrastAndWrappingCorrected": true,
+    "humanAcceptance": false
+  },
+  "unresolvedAcceptance": [
+    "Real macOS file and print dialogs",
+    "Microphone hardware and TCC permission",
+    "Printer selection",
+    "Real account and system-installed integration",
+    "Human visual acceptance"
+  ],
+  "runtimeActivityPerformedByReviewer": false,
+  "buildsOrTestsPerformedByReviewer": false,
+  "networkActivityPerformedByReviewer": false
+}

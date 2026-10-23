@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "2053f54845c95b31a59425fc55f74b683ff2c85b",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/tocktutor-webviewer-package-20261024.noindex/output/mac-arm64/TockTeam Desktop.app",
+  "inspection": {
+    "appId": "ai.deepseek.tockteam-desktop",
+    "appPath": "/Users/taowang/projects/tockteam/.cache/tocktutor-webviewer-package-20261024.noindex/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "version": "0.1.14",
+    "appPathUsesAsar": true,
+    "assetCount": 66,
+    "executable": "/Users/taowang/projects/tockteam/.cache/tocktutor-webviewer-package-20261024.noindex/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "electron": {
+      "architecture": "arm64",
+      "version": "42.3.0"
+    },
+    "node": {
+      "executed": false
+    },
+    "productName": "TockTeam Desktop",
+    "assetsVerified": true,
+    "noticesVerified": true,
+    "vendorScan": {
+      "scope": "bounded-no-follow",
+      "maxDepth": 2,
+      "maxEntries": 4096,
+      "checkedEntries": 253,
+      "forbiddenSourceFound": false,
+      "launcherSourceAbsent": true
+    },
+    "extraResources": {
+      "checkedEntries": 253,
+      "roots": [
+        "dsh-runtime",
+        "node-runtime",
+        "tockteam-desktop.png",
+        "lib/tockteam/cli.js",
+        "lib/tockteam/package.json",
+        "bin/tockteam",
+        "bin/tockteam.cmd"
+      ],
+      "vendorScan": {
+        "scope": "bounded-no-follow",
+        "maxDepth": 2,
+        "maxEntries": 4096,
+        "checkedEntries": 253,
+        "forbiddenSourceFound": false
+      }
+    },
+    "archive": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tocktutor-webviewer-package-20261024.noindex/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "sha256": "b111c529755d1a6feafa93ab598150f5549f8b98c247d0f0363009ec0f4adb87",
+      "bytes": 36056640
+    }
+  },
+  "currentRootProof": {
+    "path": ".beads/reports/tocktutor-webviewer-root-reproducibility-20261024.json",
+    "sha256": "5be502c2756269fb795e3c216d81c05da279dd9cd4329d6f95e058d66e9b678f"
+  },
+  "mainMatchesCurrentBuild": true,
+  "archiveDelta": {
+    "previousProof": {
+      "path": ".beads/reports/2026-10-23-raycast-private-mac-package.json",
+      "sha256": "85bedc491b6e13da1e2014a48abc21637df70e26a8a5b8a62d6c1efd2b2bcb7c"
+    },
+    "entryCount": 4277,
+    "fileCount": 3893,
+    "exactEntrySet": true,
+    "differences": [
+      {
+        "path": "/dist/main.js",
+        "before": "912958ea18952f22e68a0913b567f5fe377b0041cb5bb797f05576bf9a1021e7",
+        "after": "7cf8cca3112c4cc648d05cec19e27a07e60965459f5bf0b1639998806a60927e"
+      }
+    ],
+    "sourceMapsIntentionallyNotShipped": true,
+    "dependencyFileBytesUnchanged": true
+  },
+  "signedIdentity": "-",
+  "signatureVerified": true,
+  "notarized": false,
+  "launched": false,
+  "installed": false,
+  "homePreserved": true,
+  "runtimeSource": "Private copy of previously statically inspected staged runtime; root plugin outputs unchanged",
+  "setupCorrection": "Initial metadata check requested main.js.map, which both original/current package intentionally omit. Original failed receipt retained; no package rebuilt or changed in acceptance."
+}

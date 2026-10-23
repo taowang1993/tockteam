@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "d3a59eef7286458c7c82ff6d9ce416d6009b2500",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/tocktutor-webviewer-readable-package-20261024.noindex/output/mac-arm64/TockTeam Desktop.app",
+  "inspection": {
+    "appId": "ai.deepseek.tockteam-desktop",
+    "appPath": "/Users/taowang/projects/tockteam/.cache/tocktutor-webviewer-readable-package-20261024.noindex/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "version": "0.1.14",
+    "appPathUsesAsar": true,
+    "assetCount": 66,
+    "executable": "/Users/taowang/projects/tockteam/.cache/tocktutor-webviewer-readable-package-20261024.noindex/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "electron": {
+      "architecture": "arm64",
+      "version": "42.3.0"
+    },
+    "node": {
+      "executed": false
+    },
+    "productName": "TockTeam Desktop",
+    "assetsVerified": true,
+    "noticesVerified": true,
+    "vendorScan": {
+      "scope": "bounded-no-follow",
+      "maxDepth": 2,
+      "maxEntries": 4096,
+      "checkedEntries": 253,
+      "forbiddenSourceFound": false,
+      "launcherSourceAbsent": true
+    },
+    "extraResources": {
+      "checkedEntries": 253,
+      "roots": [
+        "dsh-runtime",
+        "node-runtime",
+        "tockteam-desktop.png",
+        "lib/tockteam/cli.js",
+        "lib/tockteam/package.json",
+        "bin/tockteam",
+        "bin/tockteam.cmd"
+      ],
+      "vendorScan": {
+        "scope": "bounded-no-follow",
+        "maxDepth": 2,
+        "maxEntries": 4096,
+        "checkedEntries": 253,
+        "forbiddenSourceFound": false
+      }
+    },
+    "archive": {
+      "path": "/Users/taowang/projects/tockteam/.cache/tocktutor-webviewer-readable-package-20261024.noindex/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "sha256": "0a836cf35e9bda5ae5fafa9ee57791c62479ee9ec9aaeced02aa0f3b0460e01b",
+      "bytes": 36056934
+    }
+  },
+  "currentRootProof": {
+    "path": ".beads/reports/tocktutor-webviewer-readable-root-reproducibility-20261024.json",
+    "sha256": "aaea3fad8159451be96261f30ffdb94faf80633c27e718ad0ad9bcc0b869a635"
+  },
+  "mainMatchesCurrentBuild": true,
+  "signedIdentity": "-",
+  "notarized": false,
+  "launched": false,
+  "installed": false,
+  "homePreserved": true,
+  "runtimeSource": "Private copy of previously statically inspected staged runtime; root plugin outputs unchanged"
+}

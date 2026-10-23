@@ -48,6 +48,8 @@ const reports = [
   '.beads/reports/tocktutor-package-and-installed-review.json',
   '.beads/reports/tocktutor-main-display-review.json',
   '.beads/reports/tocktutor-installed-review.json',
+  '.beads/reports/tocktutor-native-online-review-20261024.json',
+  '.beads/reports/tocktutor-webviewer-readable-review-20261024.json',
 ]
 const accepted = []
 const staleAttestations = []
@@ -253,7 +255,9 @@ for (const output of buildReport.reproducible.files) {
 }
 const rootBuildPath = '.beads/reports/2026-10-20-tocktutor-final-root-build.json'
 const rootPackPath = '.beads/reports/2026-10-20-tocktutor-final-desktop-pack.json'
-const currentRootPath = '.beads/reports/2026-10-21-tocktutor-current-root-reproducibility.json'
+const readableRootPath = '.beads/reports/tocktutor-webviewer-readable-root-reproducibility-20261024.json'
+const latestRootPath = existsSync(readableRootPath) ? readableRootPath : '.beads/reports/tocktutor-webviewer-root-reproducibility-20261024.json'
+const currentRootPath = existsSync(latestRootPath) ? latestRootPath : '.beads/reports/2026-10-21-tocktutor-current-root-reproducibility.json'
 if (!existsSync(currentRootPath) && existsSync(rootBuildPath) && existsSync(rootPackPath)) {
   const built = JSON.parse(readFileSync(rootBuildPath, 'utf8'))
   const packed = JSON.parse(readFileSync(rootPackPath, 'utf8'))
@@ -290,11 +294,11 @@ if (existsSync(currentRootPath)) {
   const output = built.outputs.find(output => output.path === declaration.path)
   declaration.status = 'generated-reproduced-at-checkpoint'
   declaration.generatedVerification = { status: declaration.status, report: currentRootPath, reportSha256: hash(readFileSync(currentRootPath)), sha256: output.sha256, rootOutputCount: 206, noImplementationReadingCredit: true }
-  declaration.reviewNotes = 'Exact bytes and modes reproduced by two current root builds; test-only cleanup/isolation changes are separately pinned. No app/native acceptance.'
+  declaration.reviewNotes = 'Exact bytes and modes reproduced by two current root builds; later native acceptance is recorded separately.'
   ledger.generatedProvenance.find(entry => entry.path === declaration.path).verifiedBuild = declaration.generatedVerification
   ledger.historicalRootDistributionProvenance = { report: historicalRootProvenancePath, sha256: hash(readFileSync(historicalRootProvenancePath)), proofs: [rootBuildPath, rootPackPath].map(path => ({ path, sha256: hash(readFileSync(path)) })), disposition: 'Archived prior source/output checkpoint; no current output equality or current package acceptance claim.' }
 }
-const rootProvenancePath = existsSync(currentRootPath) ? '.beads/reports/2026-10-21-tocktutor-current-root-output-provenance.json' : historicalRootProvenancePath
+const rootProvenancePath = existsSync(readableRootPath) ? '.beads/reports/tocktutor-webviewer-readable-root-provenance-20261024.json' : existsSync(latestRootPath) ? '.beads/reports/tocktutor-webviewer-root-provenance-20261024.json' : existsSync(currentRootPath) ? '.beads/reports/2026-10-21-tocktutor-current-root-output-provenance.json' : historicalRootProvenancePath
 if (existsSync(rootProvenancePath)) {
   const report = JSON.parse(readFileSync(rootProvenancePath, 'utf8'))
   for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
@@ -314,6 +318,10 @@ ledger.finalVerification = {
 }
 ledger.finalVerification.currentSourceContinuation = ['main-oauth-current-checks', 'current-root-second-build', 'current-root-reproducibility', 'current-root-output-provenance'].map(name => `.beads/reports/2026-10-21-tocktutor-${name}.json`).filter(existsSync).map(path => ({ path, sha256: hash(readFileSync(path)) }))
 ledger.finalVerification.historicalGateQualification = 'October20 gates stay pinned to their recorded inputs. October21 focused checks/types and root reproduction cover the shared Main change and test-only fixture corrections; previous packaged/native acceptance is not promoted.'
+if (existsSync(latestRootPath)) {
+  ledger.finalVerification.archivedOctober21RootDistribution = ['.beads/reports/2026-10-21-tocktutor-current-root-reproducibility.json', '.beads/reports/2026-10-21-tocktutor-current-root-output-provenance.json'].map(path => ({ path, sha256: hash(readFileSync(path)), disposition: 'Historical exact checkpoint; October24 changes only main.js and its source map, with a new reproduction/provenance pair.' }))
+  ledger.finalVerification.currentSourceContinuation.push(...[latestRootPath, rootProvenancePath].map(path => ({ path, sha256: hash(readFileSync(path)) })))
+}
 const environmentBlockerPath = '.beads/reports/2026-10-21-tocktutor-dependency-blocker.json'
 if (existsSync(environmentBlockerPath)) ledger.finalVerification.environmentBlocker = { report: environmentBlockerPath, sha256: hash(readFileSync(environmentBlockerPath)), status: 'Local dependency files missing; owner investigation/repair approval pending', passingChecksQualification: 'Earlier source/types/build/test results retain their recorded source and environment; no passing current dependency/package/installed gate is claimed.' }
 const approvedDocPath = '.beads/reports/tocktutor-doc01-approved-review.json'
@@ -337,6 +345,8 @@ if (existsSync(postRepairPath)) {
 }
 const staticPackagePath = '.beads/reports/tocktutor-static-package-acceptance.json'
 const installedPath = '.beads/reports/tocktutor-installed-review.json'
+const nativeOnlinePath = '.beads/reports/tocktutor-native-online-review-20261024.json'
+const readablePath = '.beads/reports/tocktutor-webviewer-readable-review-20261024.json'
 function sourceContinuationsFor(sources) {
   const sourceContinuations = []
   for (const source of sources) {
@@ -344,12 +354,18 @@ function sourceContinuationsFor(sources) {
     if (currentSha256 === source.sha256) continue
     // Preserve the immutable static receipt. Only exact previously read bytes
     // inherited by the later current verification review may supersede its tools.
-    assert.ok(existsSync(installedPath), `Historical source drift needs a current review: ${source.path}`)
-    const continuation = JSON.parse(readFileSync(installedPath, 'utf8')).files.find(file => file.path === source.path)
-    assert.equal(continuation?.priorReading?.sourceSha256, source.sha256)
-    assert.equal(continuation?.sha256, currentSha256)
-    assert.equal(continuation?.status, 'fully-reviewed')
-    sourceContinuations.push({ path: source.path, historicalSha256: source.sha256, currentSha256, review: installedPath })
+    let inheritedSha256 = source.sha256
+    const chain = []
+    for (const review of [installedPath, nativeOnlinePath, readablePath].filter(existsSync)) {
+      const continuation = JSON.parse(readFileSync(review, 'utf8')).files.find(file => file.path === source.path)
+      if (continuation?.priorReading?.sourceSha256 !== inheritedSha256) continue
+      assert.equal(continuation.status, 'fully-reviewed')
+      assert.equal(hash(readFileSync(continuation.priorReading.report)), continuation.priorReading.reportSha256)
+      inheritedSha256 = continuation.sha256; chain.push({ review, sha256: hash(readFileSync(review)), sourceSha256: inheritedSha256 })
+      if (inheritedSha256 === currentSha256) break
+    }
+    assert.equal(inheritedSha256, currentSha256, `Historical source drift needs an exact reading chain: ${source.path}`)
+    sourceContinuations.push({ path: source.path, historicalSha256: source.sha256, currentSha256, chain })
   }
   return sourceContinuations
 }
@@ -381,7 +397,7 @@ if (existsSync(desktopPath)) {
 if (existsSync(installedPath)) {
   const report = JSON.parse(readFileSync(installedPath, 'utf8'))
   for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
-  for (const source of report.files) assert.equal(hash(readFileSync(source.path)), source.sha256)
+  const sourceContinuations = sourceContinuationsFor(report.files)
   assert.equal(report.checks.focusedTests, 82)
   assert.equal(report.checks.rootNoEmitPassed, true)
   assert.equal(report.privateInstalled.cleanupPassed, true)
@@ -389,7 +405,28 @@ if (existsSync(installedPath)) {
   assert.equal(report.privateInstalled.userApplicationsModified, false)
   assert.equal(report.privateInstalled.humanAcceptance, false)
   assert.equal(hash(readFileSync(report.privateInstalled.result.path)), report.privateInstalled.result.sha256)
-  ledger.finalVerification.currentPrivateInstalled = { report: installedPath, sha256: hash(readFileSync(installedPath)), sourceRevision: report.sourceRevision, checks: report.checks, evidence: report.privateInstalled, independentReview: report.independentReview, startupQualification: report.startupQualification, unverifiedConcerns: report.unverifiedConcerns, fullSystemInstalledAcceptance: false }
+  ledger.finalVerification.currentPrivateInstalled = { report: installedPath, sha256: hash(readFileSync(installedPath)), sourceRevision: report.sourceRevision, checks: report.checks, evidence: report.privateInstalled, independentReview: report.independentReview, startupQualification: report.startupQualification, unverifiedConcerns: report.unverifiedConcerns, sourceContinuations, fullSystemInstalledAcceptance: false }
+  ledger.finalVerification.overallStatus = report.overallStatus
+  ledger.finalVerification.unresolvedGates = report.remaining
+}
+if (existsSync(nativeOnlinePath)) {
+  const report = JSON.parse(readFileSync(nativeOnlinePath, 'utf8'))
+  for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
+  const sourceContinuations = sourceContinuationsFor(report.files)
+  assert.equal(report.checks.focusedTests, 104)
+  assert.equal(report.checks.rootNoEmitPassed, true)
+  assert.ok(report.runs.every(run => run.cleanupPassed === true))
+  ledger.finalVerification.currentNativeOnline = { report: nativeOnlinePath, sha256: hash(readFileSync(nativeOnlinePath)), sourceRevision: report.sourceRevision, checks: report.checks, evidence: report.runs, sourceContinuations, remaining: report.remaining, nativeQualification: report.nativeQualification, fullSystemInstalledAcceptance: false, humanAcceptance: false }
+  ledger.finalVerification.overallStatus = report.overallStatus
+  ledger.finalVerification.unresolvedGates = report.remaining
+}
+if (existsSync(readablePath)) {
+  const report = JSON.parse(readFileSync(readablePath, 'utf8'))
+  for (const proof of report.proofs) assert.equal(hash(readFileSync(proof.path)), proof.sha256)
+  for (const source of report.files) assert.equal(hash(readFileSync(source.path)), source.sha256)
+  assert.equal(report.checks.focusedTests, 105); assert.equal(report.checks.rootNoEmitPassed, true)
+  assert.equal(report.currentRun.checksPassed, true); assert.equal(report.currentRun.cleanupPassed, true)
+  ledger.finalVerification.currentReadableViewer = { report: readablePath, sha256: hash(readFileSync(readablePath)), sourceRevision: report.sourceRevision, checks: report.checks, evidence: report.currentRun, remaining: report.remaining, fullSystemInstalledAcceptance: false, humanAcceptance: false }
   ledger.finalVerification.overallStatus = report.overallStatus
   ledger.finalVerification.unresolvedGates = report.remaining
 }

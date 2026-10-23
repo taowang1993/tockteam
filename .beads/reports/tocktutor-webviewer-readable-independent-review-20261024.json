@@ -1,0 +1,20 @@
+{
+  "reviewer": "/root/outside_inventory",
+  "verdict": "PASS",
+  "files": [
+    {
+      "path": "src/web-clip-frame.ts",
+      "sha256": "e4d4248936b5b90cce2d42481cf243676b80db2b13cb8aa7845b5cea7a505060"
+    },
+    {
+      "path": "tests/web-clip-frame.test.ts",
+      "sha256": "3fb2fae99b9cc7a077530dfc8f59fbdd14be7c5335e0b244ce56bba6d0b88fc4"
+    }
+  ],
+  "scope": "Read-only source review; no tests/apps/process probes/network by reviewer.",
+  "conclusions": [
+    "Fixed CSS is appended to the trusted generated document and uses the existing inline-style permission. No CSP directive, URL/frame authorization or Main guard changes.",
+    "Canvas/CanvasText supply paired colors; typography and wrapping are limited to the emitted article/h1/pre. No scripts or external resources introduced."
+  ],
+  "runtimeVerification": "Parent-owned105 test/type, root-build/package and actual screenshot receipts are linked separately."
+}

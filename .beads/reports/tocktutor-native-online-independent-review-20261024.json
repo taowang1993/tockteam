@@ -1,0 +1,53 @@
+{
+  "verdict": "PASS",
+  "reviewers": [
+    "/root/outside_inventory",
+    "/root/gallery_regression_review"
+  ],
+  "files": [
+    {
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "sha256": "c9eb4f76fabb66f70f94ead5cff5cf617b0c1b03791245cc746f76c103af72f9"
+    },
+    {
+      "path": "tests/tocktutor-installed-proof.test.ts",
+      "sha256": "48c12e529ce9aabb9f7452ad399b9f381a8ab866669e041c060bb946f4384b5c"
+    },
+    {
+      "path": "scripts/tocktutor-native-flow-proof.mjs",
+      "sha256": "85ada6e7be1dfe866b559be883f9709ffd1df9425bc5f7751ec95ef9849c4028"
+    },
+    {
+      "path": "tests/tocktutor-native-flow-proof.test.ts",
+      "sha256": "2a5d74e3493a9a95629854e82e96111f3ca5328be35ca95019b162f07aa2f11e"
+    },
+    {
+      "path": "scripts/capture-tocktutor.mjs",
+      "sha256": "c5f3af0017c9c79449026175bd47d8874cceef0545eb35b8fbf0dabc74a437a0"
+    },
+    {
+      "path": "tests/tocktutor-capture.test.ts",
+      "sha256": "b0f1f67bf9226aca8acddcde10bfc0b96f6d9ee211fa763a14f90bcc7f6e0bd3"
+    },
+    {
+      "path": "src/web-clip-frame.ts",
+      "sha256": "c7c002408eaa9f0f96567962275dba87db583362e3464526baa17fe079240847"
+    },
+    {
+      "path": "tests/web-clip-frame.test.ts",
+      "sha256": "24cabe71e856b23b315289f1a238959324d0ca0cb64f59fb55b7540164de8bb6"
+    }
+  ],
+  "scope": "Independent source-only checks; no apps/tests/network/process probes by reviewers.",
+  "conclusions": [
+    "Native new module/tests fully read; acceptance requires visible first-show record, exact native route/kind/sandbox/theme and child console/pageerror/request monitoring. Save choice injection explicitly excludes OS dialogs; dummy IPC excludes real credentials/Keychain.",
+    "Web Clip removal affects only unsupported navigate-to. Main still denies guest network/permissions/downloads/popups/auth and unapproved navigations/redirects; exact one-use document authorization retained.",
+    "Marketplace screenshot waits for Refresh and hidden catalog-loading marker, keeping read-only navigation.",
+    "Explicit online opt-in adds exactly the two fixed known recipes to the previously authorized offline allowlist. Earlier scope-interpretation concern withdrawn; no mutating or account recipe admitted.",
+    "Later root receipt requires exact external SHA256, bounded unique dist paths or host.d.ts, valid output digests and actual file verification. Final @ correction admits all206 current names including41 versioned notices; traversal and duplicate rules remain."
+  ],
+  "qualifications": [
+    "Static source review does not constitute actual native/online, full installation, hardware, OS-dialog, real-account or human visual acceptance.",
+    "Marketplace fake recipe test checks hidden-marker ordering; Refresh wait is source-verified."
+  ]
+}

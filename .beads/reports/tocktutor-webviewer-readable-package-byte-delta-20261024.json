@@ -1,0 +1,15 @@
+{
+  "fileCount": 3893,
+  "exactEntrySet": true,
+  "dependencyFileBytesUnchanged": true,
+  "differences": [
+    {
+      "path": "dist/main.js",
+      "before": "912958ea18952f22e68a0913b567f5fe377b0041cb5bb797f05576bf9a1021e7",
+      "after": "975ca2effe178fdb90c1be1add682ff8e82310fc89179ba36b48294d36e2ec5f"
+    }
+  ],
+  "previousAsarSha256": "ce01d3f2c78f831ae2c5f28da2fe274a48a650022dd63a73828df210ce27f686",
+  "currentAsarSha256": "0a836cf35e9bda5ae5fafa9ee57791c62479ee9ec9aaeced02aa0f3b0460e01b",
+  "sourceMapsIntentionallyExcluded": true
+}
