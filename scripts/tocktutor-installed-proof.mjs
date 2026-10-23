@@ -337,7 +337,9 @@ async function main() {
         const observer=browserEvidence(page);reopened.session.reopenBrowser=observer.evidence
         await page.getByRole('button',{name:'TockTutor',exact:true}).click()
         await executeSurface(page,selectSurfaces('source')[0],{plan,budget:()=>signal.throwIfAborted(),capture:async()=>{},onNavigation:observer.navigate})
-        await page.locator('.tocktutor-source-surface .cm-content:visible').getByText('Installed reopen verification.',{exact:false}).waitFor()
+        const reopenedEditor=page.locator('.tocktutor-source-surface .cm-content:visible').first()
+        await reopenedEditor.press('Meta+End')
+        await reopenedEditor.getByText('Installed reopen verification.',{exact:false}).waitFor()
         assert.equal(readFileSync(join(fixtureRoot,'comparison.md'),'utf8'),intended)
         assert.deepEqual(await page.evaluate(()=>({scheme:document.documentElement.style.colorScheme,rootSkin:document.documentElement.dataset.tockteamSkin??null,bodySkin:document.body.dataset.tockteamSkin??null})),{scheme:'dark',rootSkin:null,bodySkin:null})
         await observer.check()

@@ -1,0 +1,58 @@
+{
+  "reviewer": "/root/outside_inventory",
+  "sourceRevision": "9599ddbeb0b881c13323bff6cb46c65a9d9c7820",
+  "verdict": "PASS",
+  "confirmedFindings": 0,
+  "files": [
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "sha256": "270311ef3d68a3292491d26ea9f4bbd08e5c5d0b90fbf07a2692ccfc9203d8e1",
+      "reading": "Prior independent review; exact source unchanged"
+    },
+    {
+      "path": "tests/trusted-raycast-focus-proof-client.test.ts",
+      "sha256": "14964d4b2ea29cdc6a50e63bb1525754c067336c986aac1748ec32ba6e2e36cf",
+      "reading": "Prior independent review; exact source unchanged"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "sha256": "18a6159774bad21137f91bcefd7438dc37c54d963a14726b6006c82610e660ee",
+      "reading": "Prior independent review; exact source unchanged"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "sha256": "1c447892eefcaa5e1d366e9b1b20e6fe084c7cf9e5eb1ae14b8167702eafe8d5",
+      "reading": "Prior independent review; exact source unchanged"
+    },
+    {
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "sha256": "5f0078ce3df966db1dd2b9dfa9cdca90565a484932aca015d01675095cbc71d6",
+      "reading": "Fresh independent delta review: app-scoped Meta+End before retained visible-marker and exact-byte checks"
+    },
+    {
+      "path": "tests/launcher-packaged.test.ts",
+      "sha256": "4c424e57cf626ec4256468939fbbe8b53ff65a4d8f175417b81da86cff4939e7",
+      "reading": "Prior independent review; exact source unchanged"
+    },
+    {
+      "path": "tests/tocktutor-installed-proof.test.ts",
+      "sha256": "5cb568553aea02f31926d7505e6b338716e570193c3a0b9ef6e58e1e70066f32",
+      "reading": "Prior independent review; exact source unchanged"
+    },
+    {
+      "path": "scripts/capture-tocktutor.mjs",
+      "sha256": "edcfd91574dfeecccfc3a1453bfa2ebaa3e5fe5ed8b416ad0e0fae7f8b94d9b3",
+      "reading": "Prior independent review; exact source unchanged"
+    },
+    {
+      "path": "tests/tocktutor-capture.test.ts",
+      "sha256": "bc1e7e42cd85c2da52caf74edd0999ab82e0d0bc0cad677476bc8b4c66a491b8",
+      "reading": "Prior independent review; exact source unchanged"
+    }
+  ],
+  "priorReview": {
+    "path": ".beads/reports/tocktutor-installed-save-independent-review.json",
+    "sha256": "7278fa80cf2c0985965d07258903a32e0401fe511607fee17ee877a7f6bd1d44"
+  },
+  "report": "PASS source-only. First visible Source editor receives Meta+End before exact marker wait; this brings tail into viewport without editing. Existing exact bytes and theme/runtime/cleanup checks remain. IPF-06 only confirmed after successful actual corrected run. No apps/tests/probes/writes."
+}
