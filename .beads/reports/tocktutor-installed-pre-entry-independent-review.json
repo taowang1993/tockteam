@@ -1,0 +1,52 @@
+{
+  "reviewer": "/root/outside_inventory",
+  "scope": "Current pre-entry functions and hidden-window placement, CDP event handling/declaration and relevant tests; unchanged regions inherit the exact prior independent reading",
+  "verdict": "PASS",
+  "newConfirmedFindings": 0,
+  "files": [
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "sha256": "270311ef3d68a3292491d26ea9f4bbd08e5c5d0b90fbf07a2692ccfc9203d8e1"
+    },
+    {
+      "path": "tests/trusted-raycast-focus-proof-client.test.ts",
+      "sha256": "14964d4b2ea29cdc6a50e63bb1525754c067336c986aac1748ec32ba6e2e36cf"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "sha256": "18a6159774bad21137f91bcefd7438dc37c54d963a14726b6006c82610e660ee"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "sha256": "1c447892eefcaa5e1d366e9b1b20e6fe084c7cf9e5eb1ae14b8167702eafe8d5"
+    },
+    {
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "sha256": "dfca49391f66e58f238e8997225ca19d423ce9849599d0def6bb8216497d363c"
+    },
+    {
+      "path": "tests/launcher-packaged.test.ts",
+      "sha256": "4c424e57cf626ec4256468939fbbe8b53ff65a4d8f175417b81da86cff4939e7"
+    },
+    {
+      "path": "tests/tocktutor-installed-proof.test.ts",
+      "sha256": "89ffab165b53b564f0102a2aea4ddd25e2dfe00dcd3a593a544b29c431d1b845"
+    }
+  ],
+  "priorFindings": {
+    "ids": [
+      "IPF-01",
+      "IPF-02",
+      "IPF-03",
+      "IPF-04"
+    ],
+    "status": "Source corrections accepted; actual Electron startup/save/reopen remains unverified"
+  },
+  "conclusions": [
+    "OS-allocated inspector port, renderer-port exclusion, owned loopback lsof check and immediate bind-error handling replace released-port race.",
+    "Debugger pause observer precedes enable; hook evaluation occurs on initial paused frame before resume.",
+    "Failed unarmed stop retains debugger attachment; rejected-hook stop finishes before disconnect.",
+    "Full native frame containment is checked while hidden and again in a prepended ready-to-show callback before product show; first-show receipt audits it."
+  ],
+  "qualification": "Reviewer ran no tests/apps/probes. Parent69-test/noEmit gate and read-only enabled-inspector fuse preflight are separate evidence. Trusted non-hostile local verification only; no atomic same-user filesystem confinement or installed/native/human acceptance inferred."
+}

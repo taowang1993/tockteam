@@ -5,14 +5,13 @@ import test from 'node:test'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { freePort } from '../scripts/launcher-packaged-smoke.mjs'
 import { stopChildProcess } from '../scripts/process-cleanup.mjs'
 
 test('owned inspector arms a real private Node child before its first entry side effect', {timeout:15000}, async context => {
   const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const root=mkdtempSync(join(tmpdir(),'tocktutor-pre-entry-')),entry=join(root,'entry.cjs'),marker=join(root,'marker')
   writeFileSync(entry,`require('node:fs').writeFileSync(${JSON.stringify(marker)},String(globalThis.beforeEntry));`)
-  const port=await freePort(),child=spawn(process.execPath,[`--inspect-brk=127.0.0.1:${port}`,entry],{detached:true,stdio:['ignore','pipe','pipe']})
+  const port=0,child=spawn(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
   context.after(async()=>{await stopChildProcess(child);rmSync(root,{recursive:true,force:true})})
   const closed=new Promise(resolve=>child.once('close',(code,signal)=>resolve({code,signal})))
   assert.equal(existsSync(marker),false)
@@ -25,7 +24,7 @@ test('a rejected pre-entry hook stops the paused child before disconnect can run
   const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const root=mkdtempSync(join(tmpdir(),'tocktutor-pre-entry-failure-')),entry=join(root,'entry.cjs'),marker=join(root,'marker')
   writeFileSync(entry,`require('node:fs').writeFileSync(${JSON.stringify(marker)},'must not run');`)
-  const port=await freePort(),child=spawn(process.execPath,[`--inspect-brk=127.0.0.1:${port}`,entry],{detached:true,stdio:['ignore','pipe','pipe']})
+  const port=0,child=spawn(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
   context.after(async()=>{await stopChildProcess(child);rmSync(root,{recursive:true,force:true})})
   await assert.rejects(armInstalledBeforeEntry(child,port,"(()=>{throw Error('refuse hook')})()",{signal:context.signal,onFailure:()=>stopChildProcess(child)}),/placement hook failed/u)
   assert.equal(existsSync(marker),false)
@@ -35,7 +34,7 @@ test('an unsuccessful stop leaves an unarmed entry paused until owned cleanup su
   const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const root=mkdtempSync(join(tmpdir(),'tocktutor-pre-entry-stop-')),entry=join(root,'entry.cjs'),marker=join(root,'marker')
   writeFileSync(entry,`require('node:fs').writeFileSync(${JSON.stringify(marker)},'must not run');`)
-  const port=await freePort(),child=spawn(process.execPath,[`--inspect-brk=127.0.0.1:${port}`,entry],{detached:true,stdio:['ignore','pipe','pipe']})
+  const port=0,child=spawn(process.execPath,['--inspect-brk=127.0.0.1:0',entry],{detached:true,stdio:['ignore','pipe','pipe']})
   context.after(async()=>{await stopChildProcess(child);rmSync(root,{recursive:true,force:true})})
   await assert.rejects(armInstalledBeforeEntry(child,port,"(()=>{throw Error('refuse hook')})()",{signal:context.signal,onFailure:async()=>{throw Error('stop unavailable')}}),/stop unavailable/u)
   await new Promise(resolve=>setTimeout(resolve,50))
@@ -43,17 +42,29 @@ test('an unsuccessful stop leaves an unarmed entry paused until owned cleanup su
   assert.equal(existsSync(marker),false)
 })
 
+test('inspector bind failure rejects immediately and requests owned cleanup', async () => {
+  const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const stderr=new EventEmitter();let stopped=false
+  const pending=armInstalledBeforeEntry({stderr},0,'must not evaluate',{onFailure:async()=>{stopped=true}})
+  stderr.emit('data','Starting inspector on127.0.0.1:0 failed: address already in use')
+  await assert.rejects(pending,/could not bind/u);assert.equal(stopped,true)
+})
+
 test('primary placement is installed before windows and moves a hidden window before show', async () => {
   const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
-  const app=new EventEmitter(),bounds={x:1600,y:0,width:1280,height:840},primary={id:1,workArea:{x:0,y:33}},window=Object.assign(new EventEmitter(),{id:7,isVisible:()=>false,setPosition:(x:number,y:number)=>Object.assign(bounds,{x,y}),getBounds:()=>bounds})
+  const app=new EventEmitter(),bounds={x:1600,y:0,width:1280,height:840},primary={id:1,workArea:{x:0,y:33,width:1512,height:949}},window=Object.assign(new EventEmitter(),{id:7,isVisible:()=>false,setPosition:(x:number,y:number)=>Object.assign(bounds,{x,y}),getBounds:()=>bounds,hide:()=>{},destroy:()=>{}})
   const electron={app,BrowserWindow:{getAllWindows:()=>[]},screen:{getPrimaryDisplay:()=>primary,getDisplayMatching:()=>({id:bounds.x===0?1:2})}}
   try {
     assert.deepEqual(installInstalledPrimaryPlacement(electron),{armedBeforeWindows:true})
     app.emit('browser-window-created',{},window)
     assert.deepEqual(bounds,{x:0,y:33,width:1280,height:840})
+    window.emit('ready-to-show')
     window.emit('show')
     assert.throws(()=>app.emit('browser-window-created',{}, {...window,isVisible:()=>true}),/visible before/u)
     assert.throws(()=>installInstalledPrimaryPlacement({...electron,BrowserWindow:{getAllWindows:()=>[window]}}),/before any window/u)
+    bounds.width=1600;let destroyed=false
+    assert.throws(()=>app.emit('browser-window-created',{}, {...window,destroy:()=>{destroyed=true}}),/frame does not fit/u)
+    assert.equal(destroyed,true)
   } finally {delete (globalThis as Record<string,unknown>).__tocktutorInstalledPlacement}
 })
 

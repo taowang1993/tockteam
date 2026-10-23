@@ -1,0 +1,19 @@
+{
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-package-20261023-a.noindex/output/mac-arm64/TockTeam Desktop.app",
+  "wire": {
+    "0": 49,
+    "1": 48,
+    "2": 49,
+    "3": 49,
+    "4": 48,
+    "5": 48,
+    "6": 48,
+    "7": 49,
+    "8": 49,
+    "version": "1"
+  },
+  "enableNodeCliInspectArguments": true,
+  "checkedAt": "2026-10-23T02:48:40.469Z",
+  "method": "Read-only @electron/fuses getCurrentFuseWire; no fuse mutation or app launch",
+  "readerSha256": "c752d0204e8abd08d029c20de6245029cf6e5e9f8cc019d337be1755c1e33484"
+}

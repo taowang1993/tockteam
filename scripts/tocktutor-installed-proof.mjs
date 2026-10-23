@@ -23,7 +23,7 @@ const census = () => execFileSync('/bin/ps', ['-axo', 'pid=,ppid=,pgid=,lstart=,
 })
 const identity = row => `${row.pid}:${row.birth}`
 
-export async function armInstalledBeforeEntry(child, port, expression, { signal, onFailure } = {}) {
+export async function armInstalledBeforeEntry(child, port, expression, { signal, onFailure, excludedPorts = [] } = {}) {
   assert.equal(typeof onFailure,'function','Pre-entry failure requires owned-child cleanup before debugger disconnect')
   const controller = new AbortController(), budget = AbortSignal.any([controller.signal, AbortSignal.timeout(60000), ...(signal ? [signal] : [])])
   let client, abort, listener, stopPromise, stopped = false, resumed = false
@@ -34,24 +34,27 @@ export async function armInstalledBeforeEntry(child, port, expression, { signal,
       budget.addEventListener('abort',abort,{once:true});if(budget.aborted)abort()
     })
     return await Promise.race([fault,(async()=>{
-    const endpoint = await new Promise(resolve => {
+    const endpoint = await new Promise((resolve,reject) => {
       let output = ''
       listener = chunk => {
         output = (output + chunk).slice(-32000)
+        if(/Starting inspector.*failed|address already in use/iu.test(output)){reject(Error('Pre-entry inspector could not bind'));return}
         const match = output.match(/Debugger listening on (ws:\/\/127\.0\.0\.1:\d+\/[-a-f0-9]+)/u)
         if (match) resolve(match[1])
       }
       child.stderr.on('data', listener)
     })
     budget.throwIfAborted()
-    assert.equal(new URL(endpoint).port,String(port))
-    const listeners = execFileSync('/usr/sbin/lsof',['-nP','-a','-p',String(child.pid),`-iTCP:${port}`,'-sTCP:LISTEN','-Fpn'],{encoding:'utf8',timeout:5000})
-    assert.ok(listeners.includes(`p${child.pid}\n`) && listeners.includes(`n127.0.0.1:${port}\n`),'Pre-entry inspector listener is not owned by the fresh child')
+    const actualPort = Number(new URL(endpoint).port)
+    assert.ok(actualPort>0 && actualPort<=65535 && !excludedPorts.includes(actualPort),'Pre-entry inspector port conflicts with the renderer')
+    if(port!==0)assert.equal(actualPort,port)
+    const listeners = execFileSync('/usr/sbin/lsof',['-nP','-a','-p',String(child.pid),`-iTCP:${actualPort}`,'-sTCP:LISTEN','-Fpn'],{encoding:'utf8',timeout:5000})
+    assert.ok(listeners.includes(`p${child.pid}\n`) && listeners.includes(`n127.0.0.1:${actualPort}\n`),'Pre-entry inspector listener is not owned by the fresh child')
     client = await CdpPage.connect(endpoint)
     if(budget.aborted){await stopOnce();client.close();budget.throwIfAborted()}
-    await client.call('Debugger.enable')
     const paused = client.waitForEvent('Debugger.paused')
     void paused.catch(()=>{})
+    await client.call('Debugger.enable')
     await client.call('Runtime.runIfWaitingForDebugger')
     const {callFrames} = await paused
     assert.ok(callFrames?.[0]?.callFrameId,'Initial debugger pause has no execution frame')
@@ -79,17 +82,22 @@ export function installInstalledPrimaryPlacement(electron, writeProof) {
   const proof = globalThis.__tocktutorInstalledPlacement = { armedBeforeWindows:true, windows:[] }
   writeProof?.(proof)
   electron.app.prependListener('browser-window-created',(_event,window)=>{
-    if(window.isVisible())throw Error('Window became visible before primary placement')
     const primary = electron.screen.getPrimaryDisplay()
-    window.setPosition(primary.workArea.x,primary.workArea.y)
-    const actual = electron.screen.getDisplayMatching(window.getBounds())
-    if(actual.id!==primary.id)throw Error('Window could not be placed on the primary display')
-    const record={id:window.id,visibleBeforePlacement:false,primaryDisplayId:primary.id,displayId:actual.id,bounds:window.getBounds()}
+    const inside = bounds => bounds.x>=primary.workArea.x && bounds.y>=primary.workArea.y && bounds.width>0 && bounds.height>0 && bounds.x+bounds.width<=primary.workArea.x+primary.workArea.width && bounds.y+bounds.height<=primary.workArea.y+primary.workArea.height
+    const refuse = message => {window.hide();window.destroy();throw Error(message)}
+    const place = () => {
+      if(window.isVisible())refuse('Window became visible before primary placement')
+      window.setPosition(primary.workArea.x,primary.workArea.y)
+      if(!inside(window.getBounds()) || electron.screen.getDisplayMatching(window.getBounds()).id!==primary.id)refuse('Complete window frame does not fit the primary work area')
+    }
+    place()
+    window.prependOnceListener('ready-to-show',place)
+    const record={id:window.id,visibleBeforePlacement:false,primaryDisplayId:primary.id,displayId:primary.id,bounds:window.getBounds()}
     proof.windows.push(record);writeProof?.(proof)
     window.once('show',()=>{
       const shown = electron.screen.getDisplayMatching(window.getBounds())
       record.firstShow={displayId:shown.id,bounds:window.getBounds()};writeProof?.(proof)
-      if(shown.id!==primary.id){window.hide();window.destroy();throw Error('First show left the primary display')}
+      if(shown.id!==primary.id || !inside(window.getBounds()))refuse('First show left the primary display')
     })
   })
   return {armedBeforeWindows:true}
@@ -220,12 +228,12 @@ async function main() {
   const stop = async () => { await stopInstalledChild(child, observed, census(), stopChildProcess) }
   const executable = join(app, 'Contents/MacOS/TockTeam Desktop')
   const start = async signal => {
-    const port = await freePort(), inspectorPort = await freePort()
+    const port = await freePort()
     const placementProofPath = join(privateRoot,`pre-entry-placement-${report.sessions.length+1}.json`)
     const writePlacement = `proof=>{const fs=process.getBuiltinModule('fs');const path=${JSON.stringify(placementProofPath)};fs.writeFileSync(path+'.next',JSON.stringify(proof),{mode:0o600,flag:'wx'});fs.renameSync(path+'.next',path)}`
     let preEntry
-    launched = await launchPackaged(executable, userData, port, [`--inspect-brk=127.0.0.1:${inspectorPort}`], { flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '1' }, inactiveVisualProof: true, authorization: 'user-approved-main-display', workbenchOnly: true, focusProofTimeoutMs: 60000,
-      onSpawn: async value => { child = value; inspect(); signal.throwIfAborted();preEntry = await armInstalledBeforeEntry(child,inspectorPort,`(${installInstalledPrimaryPlacement.toString()})(process.getBuiltinModule('module').createRequire(process.execPath)('electron'),${writePlacement})`,{signal,onFailure:stop}) } })
+    launched = await launchPackaged(executable, userData, port, ['--inspect-brk=127.0.0.1:0'], { flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '1' }, inactiveVisualProof: true, authorization: 'user-approved-main-display', workbenchOnly: true, focusProofTimeoutMs: 60000,
+      onSpawn: async value => { child = value; inspect(); signal.throwIfAborted();preEntry = await armInstalledBeforeEntry(child,0,`(${installInstalledPrimaryPlacement.toString()})(process.getBuiltinModule('module').createRequire(process.execPath)('electron'),${writePlacement})`,{signal,onFailure:stop,excludedPorts:[port]}) } })
     signal.throwIfAborted()
     const session = { rootPid: child.pid, args: child.spawnargs.slice(1), startedAt: launched.launchTiming.spawnedAt, launchTiming: launched.launchTiming, preEntry }; report.sessions.push(session)
     assert.equal(session.args[0], '--use-mock-keychain'); assert.ok(!session.args.includes('--toggle'))
