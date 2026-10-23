@@ -109,6 +109,12 @@ test('installed TockTutor proof rejects network/account scenes before app prepar
   for (const selection of ['marketplace','web-viewer','all']) assert.throws(() => selectInstalledTockTutorSurfaces(selection), /offline/u)
 })
 
+test('online scenes require a separate explicit opt-in and use only the selected recipes', async () => {
+  const { selectInstalledTockTutorSurfaces } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  assert.deepEqual(selectInstalledTockTutorSurfaces('web-viewer,marketplace', { allowOnline: true }).map((surface: { id: string }) => surface.id), ['web-viewer','marketplace'])
+  assert.throws(() => selectInstalledTockTutorSurfaces('web-viewer', { allowOnline: false }), /offline/u)
+})
+
 test('a private installed copy preserves Framework-relative links and independent file contents', async context => {
   const { copyInstalledTockTutorBundle } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const root = mkdtempSync(join(tmpdir(),'tocktutor-installed-copy-'))

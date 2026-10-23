@@ -135,9 +135,9 @@ export function validateInstalledWindowPlacement(geometry, primarySize) {
   return { left, top, width, height }
 }
 
-export function selectInstalledTockTutorSurfaces(selection) {
+export function selectInstalledTockTutorSurfaces(selection, { allowOnline = false } = {}) {
   const selected = selectSurfaces(selection)
-  assert.ok(selected.every(surface => !['marketplace', 'web-viewer'].includes(surface.id)), 'Only offline TockTutor scenes are authorized by this proof')
+  assert.ok(allowOnline === true || selected.every(surface => !['marketplace', 'web-viewer'].includes(surface.id)), 'Only offline TockTutor scenes are authorized by this proof')
   return selected
 }
 
@@ -191,11 +191,11 @@ export async function stopInstalledChild(child, observed, rows, stopChild) {
 async function main() {
   const { values } = parseArgs({ options: {
     'main-display-authorized': { type: 'boolean' }, 'package-proof': { type: 'string' }, 'package-proof-sha256': { type: 'string' },
-    'fixture-result': { type: 'string' }, 'fixture-result-sha256': { type: 'string' }, 'fixture-plan-sha256': { type: 'string' }, 'playwright-module': { type: 'string' }, 'native-actions':{type:'boolean'}, surface: { type: 'string', default: 'reading,live-preview,source,new-note,recovery' },
+    'fixture-result': { type: 'string' }, 'fixture-result-sha256': { type: 'string' }, 'fixture-plan-sha256': { type: 'string' }, 'playwright-module': { type: 'string' }, 'native-actions':{type:'boolean'}, 'online-scenes':{type:'boolean'}, surface: { type: 'string', default: 'reading,live-preview,source,new-note,recovery' },
   } })
   assert.equal(values['main-display-authorized'], true, 'Requires direct human main-display authorization')
   assert.equal(process.platform, 'darwin'); assert.equal(process.arch, 'arm64')
-  const selected = selectInstalledTockTutorSurfaces(values.surface)
+  const selected = selectInstalledTockTutorSurfaces(values.surface, { allowOnline: values['online-scenes'] === true })
   const binding = resolvePlaywrightBinding(values['playwright-module'])
   assert.match(values['package-proof-sha256'] ?? '', /^[a-f0-9]{64}$/u)
   assert.equal(hash(readFileSync(values['package-proof'])), values['package-proof-sha256'], 'Approved package proof changed')
