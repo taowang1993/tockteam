@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At27572c70 (peer releasebfabe7ff), current installed-report count/CSP consumers are fixed and independently reviewed;45owner tests/noEmit/7CLI cases plus3independent tests/noEmit/9trust cases pass.701sourcepins/37requirements/211verificationentries. Sealed private Mac artifact proof unchanged; guarded/native/installed/provider/command/human full acceptance remains open and goal tool blocked.",
+  "checkpoint": "At13481267 (tested source09bcc1bd), the sealed private Mac package passes the TockTutor-only offline27-scene/31-PNG save/quit/reopen lifecycle;61actors stopped,886outputs and original/copy ASAR unchanged. Nine source and53proof pins match;82owner focused tests/noEmit pass.703Raycast source pins/37requirements/212verification entries; only shared verification-tool pins refreshed. Raycast native/installed-command/provider/human/full acceptance remains open and goal tool blocked.",
   "goal": {
     "active": true,
     "id": null,
@@ -706,7 +706,7 @@
     },
     {
       "path": "tests/launcher-packaged.test.ts",
-      "sha256": "de6463cf4a6456c0a5ca3a2b00a551436d9e17401c8d3e2d44707ea2bea6b992"
+      "sha256": "4c424e57cf626ec4256468939fbbe8b53ff65a4d8f175417b81da86cff4939e7"
     },
     {
       "path": "tests/trusted-raycast-renderer.test.ts",
@@ -2808,8 +2808,8 @@
     },
     {
       "path": "scripts/launcher-packaged-smoke.mjs",
-      "bytes": 65773,
-      "sha256": "f8620f1fb697ec83432604774ed78b3c834db6c927debc1e585411490038e8a1"
+      "bytes": 69410,
+      "sha256": "18a6159774bad21137f91bcefd7438dc37c54d963a14726b6006c82610e660ee"
     },
     {
       "path": "tests/launcher-package-dependencies.test.ts",
@@ -2818,8 +2818,8 @@
     },
     {
       "path": "scripts/launcher-packaged-smoke.d.mts",
-      "bytes": 3524,
-      "sha256": "9b8e90a791629acffa712eafb207b32f67fabdfedda3a3a7d9650402f341f900"
+      "bytes": 4290,
+      "sha256": "1c447892eefcaa5e1d366e9b1b20e6fe084c7cf9e5eb1ae14b8167702eafe8d5"
     },
     {
       "path": "tests/launcher-packaged-brand.test.ts",
@@ -2850,6 +2850,16 @@
       "path": "tests/launcher-installed.test.ts",
       "bytes": 67080,
       "sha256": "6b1878c0742e6f1c8906a4d3a71290447c373a875c2bffc25d6ade9445afad1d"
+    },
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "sha256": "270311ef3d68a3292491d26ea9f4bbd08e5c5d0b90fbf07a2692ccfc9203d8e1",
+      "bytes": 11851
+    },
+    {
+      "path": "tests/trusted-raycast-focus-proof-client.test.ts",
+      "sha256": "14964d4b2ea29cdc6a50e63bb1525754c067336c986aac1748ec32ba6e2e36cf",
+      "bytes": 12349
     }
   ],
   "verification": {
@@ -11689,6 +11699,114 @@
       "packageRebuildRequired": false,
       "currentInstalledAcceptance": false,
       "fullAcceptance": false
+    },
+    "privateTockTutorInstalledLifecycle": {
+      "issue": "tockteam-qwzg.7.16",
+      "sourceCheckpoint": "09bcc1bd3cb1024069b8a158bacdbff21b2b1017",
+      "peerTerminalSave": "1348126745b41ff331ce28c983ae2ac328fe4dc0",
+      "report": ".beads/reports/tocktutor-installed-review.json",
+      "reportSha256": "d9594cb0b832d99f0e2e1f6ea36f330b8735f9e166b34112b04fb4009d5e6472",
+      "proof": {
+        "path": ".beads/reports/tocktutor-installed-native-result.json",
+        "sha256": "9439690f645dd25d49dceb8fa3a660f8efb9a838c0eb0b24c9559f64cad376e5"
+      },
+      "captureProof": {
+        "path": ".beads/reports/tocktutor-installed-native-capture.json",
+        "sha256": "2ac2b48c8ed5ae862da2fe68ede3ca1817b05652983f3985be4347e41493787f"
+      },
+      "sourcePinsMatched": 9,
+      "referencedProofPinsMatched": 53,
+      "refreshedSharedSourcePins": [
+        {
+          "path": "tests/launcher-packaged.test.ts",
+          "priorSha256": "de6463cf4a6456c0a5ca3a2b00a551436d9e17401c8d3e2d44707ea2bea6b992",
+          "sha256": "4c424e57cf626ec4256468939fbbe8b53ff65a4d8f175417b81da86cff4939e7"
+        },
+        {
+          "path": "scripts/launcher-packaged-smoke.mjs",
+          "priorSha256": "f8620f1fb697ec83432604774ed78b3c834db6c927debc1e585411490038e8a1",
+          "sha256": "18a6159774bad21137f91bcefd7438dc37c54d963a14726b6006c82610e660ee"
+        },
+        {
+          "path": "scripts/launcher-packaged-smoke.d.mts",
+          "priorSha256": "9b8e90a791629acffa712eafb207b32f67fabdfedda3a3a7d9650402f341f900",
+          "sha256": "1c447892eefcaa5e1d366e9b1b20e6fe084c7cf9e5eb1ae14b8167702eafe8d5"
+        }
+      ],
+      "addedSharedSourcePins": 2,
+      "ownerFocusedTests": 82,
+      "ownerNoEmit": true,
+      "parentVerification": "Read-only saved evidence/source pins and current original/copy ASAR hashes; no parent app launch, native interaction, tests or retired-ID probes.",
+      "privateTockTutorInstalledAcceptance": true,
+      "raycastInstalledAcceptance": false,
+      "fullAcceptance": false,
+      "surfaces": 27,
+      "screenshots": 31,
+      "geometry": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "png": [
+          3024,
+          1898
+        ],
+        "rendererEmulated": true
+      },
+      "theme": {
+        "colorScheme": "dark",
+        "skinId": null
+      },
+      "savedExactBytes": true,
+      "reopenedExactBytes": true,
+      "renderedSavedMarker": true,
+      "sessions": [
+        {
+          "cleanQuit": true,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusReadyAfterMs": 16387,
+          "readyTimeoutMs": 60000,
+          "focusedWindowCount": 0
+        },
+        {
+          "cleanQuit": true,
+          "exit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusReadyAfterMs": 762,
+          "readyTimeoutMs": 60000,
+          "focusedWindowCount": 0
+        }
+      ],
+      "observedNativeActors": 61,
+      "cleanupPassed": true,
+      "remainingOwned": 0,
+      "unownedMarkerMatches": 0,
+      "unownedGroupMatches": 0,
+      "retiredIdsMustNotBeReprobed": true,
+      "securityAgentAppeared": false,
+      "protectedOutputsUnchanged": 886,
+      "packageAsarSha256": "ce01d3f2c78f831ae2c5f28da2fe274a48a650022dd63a73828df210ce27f686",
+      "currentOriginalAndCopyAsarHashesMatched": true,
+      "originalSealedPackageProofUnchanged": true,
+      "userApplicationsModified": false,
+      "launchServicesRegistrationCommandUsed": false,
+      "realAccountClipboardKeychainOrRaycastActions": false,
+      "nativeDialogAcceptance": false,
+      "humanVisualAcceptance": false,
+      "pushPerformed": false,
+      "startupQualification": "The first native attempt timed out before JS/log/renderer at the10s READY bound. AMFI timestamps are consistent with slow native validation; a later warm-cache success would not prove the timeout was the root cause. The second actual launch reached authenticated READY after16,554ms, then hit the unsupported window command. This supports an insufficient10s bound for that observed launch without proving native validation causality. Only READY now opts into60s; checkpoint/shutdown/close retain10s; outer540s deadline is unchanged.",
+      "remaining": [
+        "Full system-installed integration, protocol/double-click behavior and Launcher/Raycast/account flows are outside the private TockTutor gate",
+        "Actual credential IPC and native picker/pop-out/print/export/microphone flows not covered by this run",
+        "Online Marketplace/Web Viewer scenes omitted from the offline batch",
+        "Human visual acceptance"
+      ]
     }
   },
   "requirements": [
@@ -13583,10 +13701,11 @@
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
         "pinnedReviewInputs": ".beads/reports/2026-10-20-raycast-pinned-input-review.md",
         "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
-        "currentMacBuildAndQuickStage": ".beads/reports/2026-10-21-raycast-final-build.md"
+        "currentMacBuildAndQuickStage": ".beads/reports/2026-10-21-raycast-final-build.md",
+        "privateTockTutorInstalledLifecycle": ".beads/reports/tocktutor-installed-review.json"
       },
       "beads": "tockteam-qwzg.7",
-      "limitations": "At d9ec24d1, the root build and matching quick stage passed with2430stable inputs and unchanged pinnedNode;26copiedpluginpairs/47notices/3bundledarchiveidentities/3universalbinaryheaders have static evidence in2026-10-21-raycast-final-build.md. Final full-root tests, release package/npm/ASAR/installed notice retention, guarded full Desktop/native/accessibility/installed, real-command matrix, real-provider login/cleanup, two pending behavior decisions and human/full acceptance remain unverified.",
+      "limitations": "At d9ec24d1, the root build and matching quick stage passed with2430stable inputs and unchanged pinnedNode;26copiedpluginpairs/47notices/3bundledarchiveidentities/3universalbinaryheaders have static evidence in2026-10-21-raycast-final-build.md. Final full-root tests, release package/npm/ASAR/installed notice retention, guarded full Desktop/native/accessibility/installed, real-command matrix, real-provider login/cleanup, two pending behavior decisions and human/full acceptance remain unverified. At13481267, the sealed private Mac package separately passes the TockTutor-only offline27-scene/31-PNG save/quit/reopen lifecycle, with61actors stopped and886outputs/original-and-copy ASAR unchanged. Authenticated first-use suppresses native shortcuts/protocol registration and real account/clipboard/Keychain/Raycast actions; this does not verify the Raycast installed-command matrix, full system installation/native/provider flows or human acceptance. Shared verification helpers are current; see tocktutor-installed-review.json.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
