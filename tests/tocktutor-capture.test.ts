@@ -5,10 +5,39 @@ import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { EventEmitter } from 'node:events'
 // Runtime-loaded JavaScript CLI: no declaration/build artifacts are generated.
-const { surfaces, selectSurfaces, validatePlan, validateState, pngDimensions, witnessClient, bootstrap, executeSurface, resolvePlaywrightBinding, classifyCaptureCancellation, collectClientResources }
+const { surfaces, selectSurfaces, validatePlan, validateState, pngDimensions, witnessClient, bootstrap, executeSurface, resolvePlaywrightBinding, classifyCaptureCancellation, collectClientResources, selectedNoteIsSaved }
   = await import(new URL('../scripts/capture-tocktutor.mjs', import.meta.url).href)
 const { graphQueryScreenshots } = await import(new URL('../scripts/tocktutor-graph-queries-proof.mjs', import.meta.url).href)
 type Surface = { id: string; files: string[] }
+
+function savedTabs(tabs: { title: string | null; metadata?: string; dirty?: boolean }[]) {
+  const prior = Object.getOwnPropertyDescriptor(globalThis, 'document')
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: {
+    querySelectorAll: (selector: string) => {
+      assert.equal(selector, '[role="tab"][aria-selected="true"]')
+      return tabs.map(tab => ({
+        getAttribute: (name: string) => name === 'title' ? tab.title : tab.metadata ?? null,
+        innerText: `${tab.dirty ? '•' : ''}comparison.md`,
+        querySelector: (marker: string) => { assert.equal(marker, '[aria-label="Unsaved"]'); return tab.dirty ? {} : null },
+      }))
+    },
+  } })
+  try { return selectedNoteIsSaved('comparison.md') }
+  finally { if (prior) Object.defineProperty(globalThis, 'document', prior); else Reflect.deleteProperty(globalThis, 'document') }
+}
+
+test('save verification recognizes the exact selected path after button titles are blanked', () => {
+  assert.equal(savedTabs([{ title: '', metadata: 'comparison.md' }]), true)
+  assert.equal(savedTabs([{ title: 'comparison.md' }]), true)
+  assert.equal(savedTabs([]), false)
+  assert.equal(savedTabs([{ title: '', metadata: 'other.md' }]), false)
+})
+
+test('save verification rejects the aria-labeled dirty marker on any matching selected tab', () => {
+  assert.equal(savedTabs([{ title: 'comparison.md', dirty: true }]), false)
+  assert.equal(savedTabs([{ title: 'other.md' }, { title: 'comparison.md', dirty: true }]), false)
+  assert.equal(savedTabs([{ title: 'comparison.md' }, { title: '', metadata: 'comparison.md', dirty: true }]), false)
+})
 
 test('startup byte witnessing drains admitted bodies and detaches before later scene responses', async () => {
   const page=new EventEmitter(),errors:unknown[]=[],origin='http://127.0.0.1:1234'
@@ -34,12 +63,18 @@ test('capture accounts only for owned readonly cancellations during explicit not
     assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/${path}`, 'net::ERR_ABORTED', transition, origin), 'superseded-note-navigation-read')
   }
   for (const path of ['openDocument', 'links', 'outline', 'readDraft']) assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/${path}`, 'net::ERR_ABORTED', 'restore-note', origin), 'superseded-note-navigation-read')
+  for (const path of ['links', 'outline', 'graph']) assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/${path}`, 'net::ERR_ABORTED', 'save-note', origin), 'superseded-note-navigation-read')
   assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/graph`, 'net::ERR_ABORTED', 'graph-mode', origin), 'superseded-note-navigation-read')
   for (const [url, error, transition] of [
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_FAILED', 'open-note'],
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', null],
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', 'unscoped-refresh'],
     [`${origin}/api/tocktutorWorkbench/saveDocument`, 'net::ERR_ABORTED', 'create-note'],
+    [`${origin}/api/tocktutorWorkbench/saveDocument`, 'net::ERR_ABORTED', 'save-note'],
+    [`${origin}/api/tocktutorWorkbench/openDocument`, 'net::ERR_ABORTED', 'save-note'],
+    [`${origin}/api/tocktutorWorkbench/links?unexpected=1`, 'net::ERR_ABORTED', 'save-note'],
+    [`${origin}/api/tocktutorWorkbench/outline#unexpected`, 'net::ERR_ABORTED', 'save-note'],
+    ['http://127.0.0.1:43211/api/tocktutorWorkbench/graph', 'net::ERR_ABORTED', 'save-note'],
     [`${origin}/api/tocktutorWorkbench/openDocument`, 'net::ERR_ABORTED', 'open-note'],
     [`${origin}/api/tocktutorWorkbench/graph`, 'net::ERR_ABORTED', 'open-note'],
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', 'graph-mode'],

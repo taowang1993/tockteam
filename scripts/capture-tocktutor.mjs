@@ -117,12 +117,19 @@ export function pngDimensions(bytes) {
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)]
 }
 
+export function selectedNoteIsSaved(path) {
+  const tabs = [...document.querySelectorAll('[role="tab"][aria-selected="true"]')]
+    .filter(tab => (tab.getAttribute('title') || tab.getAttribute('data-tockteam-button-title')) === path)
+  return tabs.length > 0 && tabs.every(tab => tab.querySelector('[aria-label="Unsaved"]') === null)
+}
+
 export function classifyCaptureCancellation(url, error, transition, origin) {
   if (error !== 'net::ERR_ABORTED' || !['open-note', 'create-note', 'save-note', 'restore-note', 'graph-mode'].includes(transition)) return null
   let parsed
   try { parsed = new URL(url) } catch { return null }
   const expectedRead = (transition !== 'graph-mode' && ['/api/tocktutorWorkbench/listTree', '/api/tocktutorWorkbench/previewAttachment'].includes(parsed.pathname))
     || (transition === 'restore-note' && ['openDocument', 'links', 'outline', 'readDraft'].some(name => parsed.pathname === `/api/tocktutorWorkbench/${name}`))
+    || (transition === 'save-note' && ['links', 'outline', 'graph'].some(name => parsed.pathname === `/api/tocktutorWorkbench/${name}`))
     || (transition === 'graph-mode' && parsed.pathname === '/api/tocktutorWorkbench/graph')
   if (parsed.origin !== origin || !expectedRead || parsed.search || parsed.hash) return null
   return 'superseded-note-navigation-read'
@@ -269,10 +276,7 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
           budget(); assert.ok(Date.now() < deadline, 'Expected recovery bytes were not saved')
           await new Promise(resolve => setTimeout(resolve, 50))
         }
-        await page.waitForFunction(selector => {
-          const tab = document.querySelector(selector)
-          return tab !== null && !tab.innerText.includes('Unsaved')
-        }, selectedTab)
+        await page.waitForFunction(selectedNoteIsSaved, paths.comparison)
       }
       const editor = page.locator('.ProseMirror:visible').first()
       await editor.click(); await editor.press('Meta+End'); await editor.press('Enter')

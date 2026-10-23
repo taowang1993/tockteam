@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { constants, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { captureRun, classifyCaptureCancellation, executeSurface, resolvePlaywrightBinding, selectSurfaces } from './capture-tocktutor.mjs'
+import { captureRun, classifyCaptureCancellation, executeSurface, resolvePlaywrightBinding, selectSurfaces, selectedNoteIsSaved } from './capture-tocktutor.mjs'
 import { collectMainDisplayProcesses, superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
 import { replaceMacBundle, validateMacBundle } from './install-mac.mjs'
 import { CdpPage, freePort, launchPackaged } from './launcher-packaged-smoke.mjs'
@@ -324,10 +324,7 @@ async function main() {
         observer.navigate({kind:'save-note',path:'comparison.md'});await page.keyboard.press('Meta+s')
         const deadline=Date.now()+10000
         while(readFileSync(join(fixtureRoot,'comparison.md'),'utf8')!==intended){signal.throwIfAborted();assert.ok(Date.now()<deadline,'Exact installed save bytes missing');await wait(50)}
-        await page.waitForFunction(()=>{
-          const tabs=[...document.querySelectorAll('[role="tab"][aria-selected="true"]')].filter(tab=>(tab.getAttribute('title')??tab.getAttribute('data-tockteam-button-title'))==='comparison.md')
-          return tabs.length>0 && tabs.every(tab=>!tab.innerText.includes('Unsaved'))
-        })
+        await page.waitForFunction(selectedNoteIsSaved,'comparison.md')
         await observer.check();observer.navigate(null)
       })
       report.saved = { originalSha256:hash(Buffer.from(original)),intendedSha256:hash(Buffer.from(intended)),exactBytesSaved:true }
