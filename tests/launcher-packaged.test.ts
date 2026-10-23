@@ -67,9 +67,15 @@ test('packaged launch rejects a supplied non-function startup observer', () => {
   assert.deepEqual(resolvePackagedLaunchEnvironment({ onSpawn: () => {} }, { HOME: '/private/home' }), { HOME: '/private/home' })
 })
 
+test('a longer first-use focus wait is bounded and requires the approved workbench route', () => {
+  const approved={authorization:'user-approved-main-display',inactiveVisualProof:true,workbenchOnly:true}
+  for(const focusProofTimeoutMs of [0,9999,60001,NaN,Infinity,10000.5]) assert.throws(()=>resolvePackagedLaunchEnvironment({...approved,focusProofTimeoutMs} as never,{}),/focus.*timeout/iu)
+  for(const patch of [{authorization:undefined},{workbenchOnly:false},{inactiveVisualProof:false}]) assert.throws(()=>resolvePackagedLaunchEnvironment({...approved,...patch,focusProofTimeoutMs:60000} as never,{}),/focus.*timeout|workbench-only/iu)
+})
+
 // Inert IPC boundary only: spawn, CDP and OS inspection are replaced in the tests
 // below. No executable, browser, network listener or native process is started.
-function inertPackagedChild(closeBeforeReady = false) {
+function inertPackagedChild(closeBeforeReady = false, readyDelayMs = 0) {
   const child = Object.assign(new EventEmitter(), { connected: true, exitCode: null as number | null, signalCode: null,
     stdout: new EventEmitter(), stderr: new EventEmitter(), disconnect: () => {},
   })
@@ -77,12 +83,16 @@ function inertPackagedChild(closeBeforeReady = false) {
   const originalOn = child.on.bind(child)
   child.on = ((event: string, listener: (...args: any[]) => void) => {
     originalOn(event, listener)
-    if (event === 'message') queueMicrotask(() => {
+    if (event === 'message') {
+      const ready = () => {
       if (closeBeforeReady) { state.closed = true; child.exitCode = 0; child.connected = false; child.emit('close', 0); return }
       state.readySent = true
       child.emit('message', { channel: 'tockteam-launcher-focus-proof', type: 'READY', nonce: state.nonce,
         sequence: ++state.sequence, faulted: false, focusInconclusiveCount: 0 })
-    })
+      }
+      if(readyDelayMs>0){const timer=setTimeout(ready,readyDelayMs);child.once('close',()=>clearTimeout(timer))}
+      else queueMicrotask(ready)
+    }
     return child
   }) as typeof child.on
   Object.assign(child, { send(message: { command: string; sequence: number }, callback: (error: Error | null) => void) {
@@ -142,9 +152,9 @@ for (const failure of ['sync', 'async', 'closed-before-ready']) test(`startup ob
   }
 })
 
-test('workbench-only launch returns the current ready Desktop page without onboarding or Launcher work', async t => {
+for(const slow of [false,true]) test(`workbench-only launch returns the current ready Desktop page without onboarding or Launcher work${slow?' after a slow native startup':''}`, async t => {
   const privateRoot = await mkdtemp(join(tmpdir(), 'tockteam-packaged-workbench-'))
-  const { child, state } = inertPackagedChild()
+  const { child, state } = inertPackagedChild(false,slow?11000:0)
   // A synthetic PID is consumed only by the mocked OS-inspection boundary.
   Object.defineProperty(child, 'pid', { get: () => state.closed ? undefined : 424242 })
   const endpoint = 'ws://127.0.0.1:43210/devtools/page/workbench'
@@ -177,10 +187,13 @@ test('workbench-only launch returns the current ready Desktop page without onboa
     launched = await launchPackaged('/not-an-executable', privateRoot, 43210, [], {
       authorization: 'user-approved-main-display', inactiveVisualProof: true, workbenchOnly: true,
       onSpawn: actual => { assert.equal(actual, child) },
+      ...(slow?{focusProofTimeoutMs:60000}:{}),
     })
     assert.equal(launched.workbench, workbench)
     assert.equal(launched.launcher, undefined)
     assert.equal(evaluations.length, 2)
+    assert.equal(launched.launchTiming.requestedReadyTimeoutMs,slow?60000:10000)
+    if(slow)assert.ok(launched.launchTiming.focusReadyAfterMs>=10000)
     assert.equal(signalMock.mock.callCount(), 0)
     await launched.focus.assertClean()
   } finally {

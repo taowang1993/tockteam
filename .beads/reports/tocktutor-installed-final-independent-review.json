@@ -1,0 +1,53 @@
+{
+  "reviewer": "/root/outside_inventory",
+  "sourceRevision": "30575077",
+  "scope": "Complete frozen installed coordinator/tests and three released canonical Launcher changed files; source-only, no tests/apps/process probes",
+  "confirmedFindings": 3,
+  "findings": [
+    {
+      "id": "IPF-01",
+      "severity": "P2",
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "status": "fixed; relative symlinks preserved and pre/post bundle containment checked; tests cover independent contents and escaping links"
+    },
+    {
+      "id": "IPF-02",
+      "severity": "P2",
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "status": "fixed; externally pinned result/plan, canonical fixture admission and exact payload hashes; tests reject outside root/file"
+    },
+    {
+      "id": "IPF-03",
+      "severity": "P2",
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "status": "fixed; birth-matched known group anchors, retained reparented actors and exited-root cleanup; stale reused identity is not signaled"
+    }
+  ],
+  "remainingConfirmedFindings": 0,
+  "files": [
+    {
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "sha256": "48d5e60d71a86201c697685292c530208ee63404d3ee9b095bf726bf764f5d8b"
+    },
+    {
+      "path": "tests/tocktutor-installed-proof.test.ts",
+      "sha256": "cae928ebf566a21bbe897db28fe72e2157c796a511cc83551cec5359f2b38c28"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "sha256": "0072b82e88fb774269bbb937f1469aa94ec8819e683bacf12b42b406e83bfa17"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "sha256": "cacd249ff081c8f004c102dd3bc2e6c4f60554bec27f349e9ef74a9a3aa96e04"
+    },
+    {
+      "path": "tests/launcher-packaged.test.ts",
+      "sha256": "d09e16381cd216948d40c06d69eae274c6f1063b44d43caec1f76621446c07b0"
+    }
+  ],
+  "unverifiedConcerns": [
+    "Concurrent same-user filesystem path replacement is not confined atomically. Exact payload hashes prevent changed bytes from being copied. Evidence relies on private0700 fixtures, external input pins and held cooperating writers; no malicious same-user filesystem-confinement claim."
+  ],
+  "verificationQualification": "Reviewer ran no tests/apps. Owner44-test/noEmit result is separately pinned. No installed runtime/native/human acceptance inferred."
+}

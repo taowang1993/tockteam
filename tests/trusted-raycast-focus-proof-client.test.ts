@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
 import { readFile } from 'node:fs/promises'
+import { setTimeout as delay } from 'node:timers/promises'
 import { createFocusProofClient, findFocusProofResidue, focusProofDescendants, readFocusProofProcessSnapshot, type FocusProofChild } from '../scripts/trusted-raycast-focus-proof-client.ts'
 import { isTrustedRaycastKaomojiSvg } from '../src/trusted-raycast-contract.ts'
 
@@ -90,6 +91,24 @@ test('attaches before READY and authenticates monotonic checkpoint traffic', asy
   const pending = client.checkpoint('workbench-ready'); child.emit('message', checkpoint(1, 2))
   assert.equal((await pending).checkpoint, 'workbench-ready')
   assert.deepEqual(child.commands, [{ channel: 'tockteam-launcher-focus-proof', command: 'CHECKPOINT', nonce, sequence: 1 }])
+})
+
+for(const phase of ['checkpoint','shutdown'] as const) test(`a longer READY wait keeps the existing short ${phase} timeout`, async () => {
+  const child=new FakeChild(),client=createFocusProofClient(child,nonce,{timeoutMs:5,readyTimeoutMs:100})
+  const timer=setTimeout(()=>child.emit('message',ready()),20)
+  try {
+    await client.ready()
+    const pending=phase==='checkpoint'?client.checkpoint('bounded'):client.shutdownAndWait()
+    const outcome=await Promise.race([pending.then(()=>'',error=>String(error)),delay(40).then(()=>'Command timeout was lengthened')])
+    assert.match(outcome,phase==='checkpoint'?/checkpoint acknowledgment timeout/u:/shutdown acknowledgment timeout/u)
+  } finally {clearTimeout(timer);if(child.connected)child.disconnect()}
+})
+
+test('separate READY override rejects unbounded values while absent override preserves the existing wait',async()=>{
+  for(const readyTimeoutMs of [0,-1,NaN,Infinity,60001,1.5])assert.throws(()=>createFocusProofClient(new FakeChild(),nonce,{readyTimeoutMs}),/ready timeout/u)
+  const child=new FakeChild(),client=createFocusProofClient(child,nonce,{timeoutMs:5})
+  try {const outcome=await Promise.race([client.ready().then(()=>'',error=>String(error)),delay(40).then(()=>'Default wait was lengthened')]);assert.match(outcome,/READY timeout/u)}
+  finally{child.disconnect()}
 })
 
 test('child process errors reject READY without an unhandled error event', async () => {

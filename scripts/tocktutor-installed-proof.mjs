@@ -140,10 +140,10 @@ async function main() {
   const executable = join(app, 'Contents/MacOS/TockTeam Desktop')
   const start = async signal => {
     const port = await freePort()
-    launched = await launchPackaged(executable, userData, port, [], { flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '1' }, inactiveVisualProof: true, authorization: 'user-approved-main-display', workbenchOnly: true,
+    launched = await launchPackaged(executable, userData, port, [], { flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '1' }, inactiveVisualProof: true, authorization: 'user-approved-main-display', workbenchOnly: true, focusProofTimeoutMs: 60000,
       onSpawn: value => { child = value; inspect(); signal.throwIfAborted() } })
     signal.throwIfAborted()
-    const session = { rootPid: child.pid, args: child.spawnargs.slice(1), startedAt: new Date().toISOString() }; report.sessions.push(session)
+    const session = { rootPid: child.pid, args: child.spawnargs.slice(1), startedAt: launched.launchTiming.spawnedAt, launchTiming: launched.launchTiming }; report.sessions.push(session)
     assert.equal(session.args[0], '--use-mock-keychain'); assert.ok(!session.args.includes('--toggle'))
     assert.equal(launched.launcher, undefined)
     const displayData = JSON.parse(execFileSync('/usr/sbin/system_profiler',['SPDisplaysDataType','-json'],{encoding:'utf8',timeout:30000}))
@@ -180,8 +180,8 @@ async function main() {
     assert.equal(hash(readFileSync(join(app,'Contents/Resources/app.asar'))),asarSha256)
     report.validatedPrivateInstall = true
     await superviseMainDisplayCapture({ inspect, stop, capture: async signal => {
-      const { port, session } = await start(signal), launchedAt = new Date().toISOString()
-      Object.assign(plan,{owned:{id:`private-installed-${child.pid}`,rootPid:child.pid,cdpEndpoint:`http://127.0.0.1:${port}/`,entry:executable,displayId:session.placement.primaryDisplayId,provider:'user-authorized-main-display'},launchedAt,workDeadline:new Date(Date.now()+360000).toISOString(),cleanupDeadline:new Date(Date.now()+480000).toISOString(),playwrightBinding:binding.proof})
+      const { port, session } = await start(signal), launchedAt = session.startedAt
+      Object.assign(plan,{owned:{id:`private-installed-${child.pid}`,rootPid:child.pid,cdpEndpoint:`http://127.0.0.1:${port}/`,entry:executable,displayId:session.placement.primaryDisplayId,provider:'user-authorized-main-display'},launchedAt,workDeadline:new Date(Math.min(Date.parse(launchedAt)+360000,workDeadline)).toISOString(),cleanupDeadline:new Date(Date.parse(launchedAt)+480000).toISOString(),playwrightBinding:binding.proof})
       save(join(privateRoot,'plan.json'),plan)
       console.log(JSON.stringify({phase:'capturing-private-install',privateRoot,rootPid:child.pid}))
       const capture = await captureRun(plan,selected,binding.chromium,{signal})

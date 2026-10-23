@@ -1,0 +1,53 @@
+{
+  "reviewer": "/root/outside_inventory",
+  "scope": "Final source-only rereview of separate READY timing and bounded coordinator integration before native rerun",
+  "verdict": "PASS",
+  "newConfirmedFindings": 0,
+  "priorFindings": {
+    "ids": [
+      "IPF-01",
+      "IPF-02",
+      "IPF-03"
+    ],
+    "status": "fixed"
+  },
+  "files": [
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "sha256": "270311ef3d68a3292491d26ea9f4bbd08e5c5d0b90fbf07a2692ccfc9203d8e1"
+    },
+    {
+      "path": "tests/trusted-raycast-focus-proof-client.test.ts",
+      "sha256": "14964d4b2ea29cdc6a50e63bb1525754c067336c986aac1748ec32ba6e2e36cf"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "sha256": "f195adcb74e5bd8cb0effc23dfeba527fc1e016a853a2bc621057d3fdd014ae3"
+    },
+    {
+      "path": "scripts/launcher-packaged-smoke.d.mts",
+      "sha256": "edeb53ebf881fdd3672054943a742f32d694beb61e8700c04de9ca5a1b3c78f4"
+    },
+    {
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "sha256": "9da4ce60c2db7e16826adb0845b75baae5c1de42e50ae782943c69cd6a0600a5"
+    },
+    {
+      "path": "tests/launcher-packaged.test.ts",
+      "sha256": "4c424e57cf626ec4256468939fbbe8b53ff65a4d8f175417b81da86cff4939e7"
+    },
+    {
+      "path": "tests/tocktutor-installed-proof.test.ts",
+      "sha256": "cae928ebf566a21bbe897db28fe72e2157c796a511cc83551cec5359f2b38c28"
+    }
+  ],
+  "conclusions": [
+    "Only READY uses the longer wait; checkpoint/shutdown ACK/close keep their prior timeout.",
+    "The option remains gated to the approved inactive workbench route.",
+    "Capture budgets use a conservative launch-attempt timestamp immediately before spawn and stay within the original outer deadline."
+  ],
+  "unverifiedConcerns": [
+    "Concurrent malicious same-user fixture-path replacement is not atomically confined; exact payload hash checks prevent changed bytes from copying."
+  ],
+  "qualification": "Reviewer ran no tests or apps; owner63-test/noEmit gate is separately recorded. No installed/native/human acceptance inferred."
+}

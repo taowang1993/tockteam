@@ -55,10 +55,12 @@ export function findFocusProofResidue(before: readonly ProofProcessRow[], after:
     || !baselinePids.has(row.pid) && options.markers.some(marker => marker !== '' && row.command.includes(marker))).sort((left, right) => left.pid - right.pid))
 }
 
-export function createFocusProofClient(child: FocusProofChild, nonce: string, options: Readonly<{ maxMessages?: number; timeoutMs?: number }> = {}) {
+export function createFocusProofClient(child: FocusProofChild, nonce: string, options: Readonly<{ maxMessages?: number; timeoutMs?: number; readyTimeoutMs?: number }> = {}) {
   if (!/^[0-9a-f]{64}$/u.test(nonce) || !child.connected) throw new Error('Focus proof client requires authenticated inherited IPC')
   const maxMessages = options.maxMessages ?? 128
   const timeoutMs = options.timeoutMs ?? 10_000
+  const readyTimeoutMs = options.readyTimeoutMs ?? timeoutMs
+  if (options.readyTimeoutMs !== undefined && (!Number.isSafeInteger(readyTimeoutMs) || readyTimeoutMs <= 0 || readyTimeoutMs > 60_000)) throw new Error('Focus proof ready timeout must be a positive integer at most 60 seconds')
   let inboundSequence = 0
   let requestSequence = 0
   let messageCount = 0
@@ -97,7 +99,7 @@ export function createFocusProofClient(child: FocusProofChild, nonce: string, op
   })
   child.on('close', code => { closed = true; closeCode = code; if (!readyMessage) readyReject(new Error('Focus proof child closed before READY')); pendingResponse?.reject(new Error('Focus proof child closed before response')); pendingResponse = undefined; closeResolve() })
 
-  const wait = async <T>(promise: Promise<T>, label: string): Promise<T> => await Promise.race([promise, delay(timeoutMs, undefined, { ref: false }).then(() => { throw new Error(`${label} timeout`) })])
+  const wait = async <T>(promise: Promise<T>, label: string, bound = timeoutMs): Promise<T> => await Promise.race([promise, delay(bound, undefined, { ref: false }).then(() => { throw new Error(`${label} timeout`) })])
   const send = async (command: 'CHECKPOINT' | 'SHUTDOWN'): Promise<{ message: LauncherFocusProofMessage; requestSequence: number }> => {
     const sequence = ++requestSequence
     const response = new Promise<LauncherFocusProofMessage>((resolve, reject) => { pendingResponse = { reject, requestSequence: sequence, resolve, type: command === 'CHECKPOINT' ? 'CHECKPOINT_ACK' : 'SHUTDOWN' } })
@@ -107,7 +109,7 @@ export function createFocusProofClient(child: FocusProofChild, nonce: string, op
   return Object.freeze({
     get closed() { return closed },
     get messageCount() { return messageCount },
-    async ready(): Promise<void> { await wait(readyPromise, 'Focus proof READY') ; if (fault) throw fault },
+    async ready(): Promise<void> { await wait(readyPromise, 'Focus proof READY', readyTimeoutMs) ; if (fault) throw fault },
     async checkpoint(checkpoint: string): Promise<FocusProofCheckpoint> {
       if (fault) throw fault
       const { message } = await send('CHECKPOINT')

@@ -220,6 +220,11 @@ export function smokeEnvironment(overrides = {}, disposableRoot = undefined, tem
 export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment = {}) {
   if (launchOptions.onSpawn !== undefined) assert.equal(typeof launchOptions.onSpawn, 'function', 'onSpawn must be a function')
   const mainDisplayAuthorized = launchOptions.authorization === 'user-approved-main-display'
+  if (launchOptions.focusProofTimeoutMs !== undefined) {
+    assert.ok(mainDisplayAuthorized && launchOptions.workbenchOnly === true && launchOptions.inactiveVisualProof === true
+      && Number.isSafeInteger(launchOptions.focusProofTimeoutMs) && launchOptions.focusProofTimeoutMs >= 10000 && launchOptions.focusProofTimeoutMs <= 60000,
+    'Focus proof timeout requires the approved first-use workbench route and a 10–60 second bound')
+  }
   if (launchOptions.workbenchOnly === true) {
     const flag = launchOptions.flag ?? smokeFlag
     const requestedEnvironment = launchOptions.env ?? { TOCKTEAM_PACKAGED_SMOKE: '1' }
@@ -1029,6 +1034,7 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
     ...(workbenchOnly ? [] : ['--toggle']),
   ]
   let child
+  const spawnedAt = Date.now()
   try {
     child = spawnProcess(executable, childArgs, {
       cwd: root,
@@ -1050,7 +1056,9 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
   if (temporaryRoot !== undefined) packagedChildTempRoots.set(child, temporaryRoot)
   let stdout = ''
   let stderr = ''
-  const focus = inactiveVisualProof ? createFocusProofClient(child, focusProofNonce) : undefined
+  const focus = inactiveVisualProof ? createFocusProofClient(child, focusProofNonce, { readyTimeoutMs: launchOptions.focusProofTimeoutMs ?? 10000 }) : undefined
+  let focusReadyAt
+  const ready = async () => { await focus.ready(); focusReadyAt = Date.now() }
   const debug = process.env.TOCKTEAM_VERBOSE_PACKAGED_SMOKE === '1'
   child.stdout?.on('data', chunk => {
     const value = String(chunk)
@@ -1067,11 +1075,11 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
       // Invoke the supervisor before waiting; observe READY even if its callback
       // rejects while the child is closing, so no readiness rejection is orphaned.
       const observing = (async () => launchOptions.onSpawn(child))()
-      const readiness = focus?.ready()
+      const readiness = focus === undefined ? undefined : ready()
       void readiness?.catch(() => {})
       await observing
       await readiness
-    } else if (focus !== undefined) await focus.ready()
+    } else if (focus !== undefined) await ready()
     const debug = process.env.TOCKTEAM_VERBOSE_PACKAGED_SMOKE === '1'
     const step = async (name, operation) => {
       if (debug) console.error(`[packaged-smoke] ${name}`)
@@ -1103,6 +1111,7 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
       temporaryRoot,
       workbench,
       output: () => `${stdout}\n${stderr}`,
+      launchTiming: { spawnedAt: new Date(spawnedAt).toISOString(), focusReadyAfterMs: focusReadyAt === undefined ? null : focusReadyAt - spawnedAt, requestedReadyTimeoutMs: launchOptions.focusProofTimeoutMs ?? 10000 },
     })
     await step('mark and show launcher', () => workbench.evaluate(`(async () => { window.__tockteamPackagedSmoke = { href: location.href, marker: 'workbench-alive' }; return await window.dshDesktop?.launcher?.show() })()`))
     const launcherPages = await step('wait for TockLauncher', () => waitFor(() => listPages(port), pages => selectCdpDescriptor(pages, 'TockLauncher', port) !== undefined))
@@ -1119,6 +1128,7 @@ export async function launchPackaged(executable, userData, port, extraArgs = [],
       temporaryRoot,
       workbench,
       output: () => `${stdout}\n${stderr}`,
+      launchTiming: { spawnedAt: new Date(spawnedAt).toISOString(), focusReadyAfterMs: focusReadyAt === undefined ? null : focusReadyAt - spawnedAt, requestedReadyTimeoutMs: launchOptions.focusProofTimeoutMs ?? 10000 },
     })
   } catch (error) {
     // Capture process state and logs before termination; early Electron failures can leave no desktop log.
