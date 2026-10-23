@@ -299,11 +299,11 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
       await shot(0, { ...note, mode: 'live-preview', text: ['File Recovery', 'Restore Original'] }, { automaticSaveSnapshot: true, snapshotExactOriginal: true, restoredEditorMarkerAbsent: true }); break
     }
     case 'properties':
-      await command('All Properties'); await page.locator('[aria-label="All Properties"]:visible').waitFor()
+      await command('All Properties'); await page.getByRole('region', { name: 'All Properties', exact: true }).filter({ visible: true }).waitFor()
       await shot(0, { ...note, mode: 'live-preview', text: ['All Properties'] }); break
     case 'backlinks': {
       await command('Backlinks')
-      const pane = page.locator('[aria-label="Backlinks"]:visible').first()
+      const pane = page.getByRole('region', { name: 'Backlinks', exact: true }).filter({ visible: true }).first()
       await pane.waitFor()
       const unlinked = pane.locator('details').filter({ hasText: 'Unlinked Mentions' })
       if (await unlinked.getAttribute('open') === null) await unlinked.locator('summary').click()
