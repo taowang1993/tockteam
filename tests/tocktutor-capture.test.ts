@@ -14,7 +14,7 @@ test('capture accounts only for owned readonly cancellations during explicit not
   for (const path of ['listTree', 'previewAttachment']) for (const transition of ['open-note', 'create-note', 'save-note', 'restore-note']) {
     assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/${path}`, 'net::ERR_ABORTED', transition, origin), 'superseded-note-navigation-read')
   }
-  assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/openDocument`, 'net::ERR_ABORTED', 'restore-note', origin), 'superseded-note-navigation-read')
+  for (const path of ['openDocument', 'links', 'outline', 'readDraft']) assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/${path}`, 'net::ERR_ABORTED', 'restore-note', origin), 'superseded-note-navigation-read')
   assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/graph`, 'net::ERR_ABORTED', 'graph-mode', origin), 'superseded-note-navigation-read')
   for (const [url, error, transition] of [
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_FAILED', 'open-note'],

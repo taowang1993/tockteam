@@ -122,7 +122,7 @@ export function classifyCaptureCancellation(url, error, transition, origin) {
   let parsed
   try { parsed = new URL(url) } catch { return null }
   const expectedRead = (transition !== 'graph-mode' && ['/api/tocktutorWorkbench/listTree', '/api/tocktutorWorkbench/previewAttachment'].includes(parsed.pathname))
-    || (transition === 'restore-note' && parsed.pathname === '/api/tocktutorWorkbench/openDocument')
+    || (transition === 'restore-note' && ['openDocument', 'links', 'outline', 'readDraft'].some(name => parsed.pathname === `/api/tocktutorWorkbench/${name}`))
     || (transition === 'graph-mode' && parsed.pathname === '/api/tocktutorWorkbench/graph')
   if (parsed.origin !== origin || !expectedRead || parsed.search || parsed.hash) return null
   return 'superseded-note-navigation-read'
