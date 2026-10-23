@@ -398,7 +398,12 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
       const disclosure = page.locator('header.tocktutor-properties-compact').getByRole('button', { name: 'Properties', exact: true })
       if (await disclosure.getAttribute('aria-expanded') === 'true') await disclosure.click()
       await command('File Properties')
-      await shot(0, { ...note, mode: 'live-preview', text: ['File Properties'] }, { propertiesExpanded: false }); break
+      const properties = page.getByRole('region', { name: 'Properties Linked View', exact: true })
+      await properties.waitFor({ state: 'visible' })
+      await properties.getByText('review', { exact: true }).waitFor()
+      await properties.getByText('markdown', { exact: true }).waitFor()
+      await page.waitForFunction(() => document.querySelector('[aria-label="Properties Linked View"] input[aria-label="Property status"]')?.value === 'Ready')
+      await shot(0, { ...note, mode: 'live-preview', text: ['Properties', 'tags', 'status'] }, { propertiesExpanded: false, linkedPropertyValuesVerified: true }); break
     }
     default: throw new Error(`Unknown surface recipe: ${surface.id}`)
   }
