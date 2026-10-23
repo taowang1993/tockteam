@@ -15,12 +15,15 @@ test('capture accounts only for owned readonly cancellations during explicit not
     assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/${path}`, 'net::ERR_ABORTED', transition, origin), 'superseded-note-navigation-read')
   }
   assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/openDocument`, 'net::ERR_ABORTED', 'restore-note', origin), 'superseded-note-navigation-read')
+  assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/graph`, 'net::ERR_ABORTED', 'graph-mode', origin), 'superseded-note-navigation-read')
   for (const [url, error, transition] of [
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_FAILED', 'open-note'],
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', null],
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', 'unscoped-refresh'],
     [`${origin}/api/tocktutorWorkbench/saveDocument`, 'net::ERR_ABORTED', 'create-note'],
     [`${origin}/api/tocktutorWorkbench/openDocument`, 'net::ERR_ABORTED', 'open-note'],
+    [`${origin}/api/tocktutorWorkbench/graph`, 'net::ERR_ABORTED', 'open-note'],
+    [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', 'graph-mode'],
     ['http://127.0.0.1:43211/api/tocktutorWorkbench/listTree', 'net::ERR_ABORTED', 'open-note'],
     [`${origin}/api/tocktutorWorkbench/listTree?unexpected=1`, 'net::ERR_ABORTED', 'open-note'],
   ]) assert.equal(classifyCaptureCancellation(url, error, transition, origin), null)
@@ -150,7 +153,7 @@ test('all non-edit/save recipes emit their own gallery allowlist through the bro
       getByText: (text: string) => locator(text), locator: (selector: string) => locator(selector),
       waitFor: async () => {}, isVisible: async () => false, isEnabled: async () => true,
       getAttribute: async () => null, textContent: async () => '', allTextContents: async () => ['A Command'],
-      evaluate: async () => {}, evaluateAll: async () => ['240', '120', '96'],
+      evaluate: async () => {}, evaluateAll: async () => ['240', '120', '96'], count: async () => 1,
       fill: async () => {}, focus: async () => {}, hover: async () => {}, press: async () => {},
       or: () => locator(name),
       click: async () => { if (name === 'Settings') route = '/settings'; else if (typeof name === 'string' && /\.(md|base|canvas)$/u.test(name)) route = '/tocktutor/' + name },

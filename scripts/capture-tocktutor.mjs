@@ -118,11 +118,12 @@ export function pngDimensions(bytes) {
 }
 
 export function classifyCaptureCancellation(url, error, transition, origin) {
-  if (error !== 'net::ERR_ABORTED' || !['open-note', 'create-note', 'save-note', 'restore-note'].includes(transition)) return null
+  if (error !== 'net::ERR_ABORTED' || !['open-note', 'create-note', 'save-note', 'restore-note', 'graph-mode'].includes(transition)) return null
   let parsed
   try { parsed = new URL(url) } catch { return null }
-  const expectedRead = ['/api/tocktutorWorkbench/listTree', '/api/tocktutorWorkbench/previewAttachment'].includes(parsed.pathname)
+  const expectedRead = (transition !== 'graph-mode' && ['/api/tocktutorWorkbench/listTree', '/api/tocktutorWorkbench/previewAttachment'].includes(parsed.pathname))
     || (transition === 'restore-note' && parsed.pathname === '/api/tocktutorWorkbench/openDocument')
+    || (transition === 'graph-mode' && parsed.pathname === '/api/tocktutorWorkbench/graph')
   if (parsed.origin !== origin || !expectedRead || parsed.search || parsed.hash) return null
   return 'superseded-note-navigation-read'
 }
@@ -315,10 +316,21 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
       await click('Save')
       await command('Bookmarks'); await shot(0, { ...note, mode: 'live-preview', text: ['Bookmarks'] })
       await command('Tags'); await shot(1, { ...note, mode: 'live-preview', text: ['Tags'] }); break
-    case 'graph':
-      await command('Graph View')
-      await shot(0, { ...note, mode: 'live-preview', text: ['Graph Nodes'] }, { graphMode: 'global' })
-      await click('Local'); await shot(1, { ...note, mode: 'live-preview', text: ['Graph Nodes'] }, { graphMode: 'local' }); break
+    case 'graph': {
+      const ready = async mode => {
+        const graph = page.getByRole('region', { name: 'Graph View', exact: true }).filter({ visible: true }).first()
+        await graph.getByRole('group', { name: `${mode} Graph Canvas`, exact: true }).waitFor()
+        await page.waitForFunction(() => [...document.querySelectorAll('[aria-label="Graph View"]')].every(node => node.getAttribute('aria-busy') !== 'true'))
+        const nodes = await graph.locator('[data-graph-layer] button[aria-label$=" Graph Node"]').count()
+        const edges = await graph.locator('[data-graph-edge]').count()
+        assert.ok(nodes > 0 && nodes <= 180 && edges > 0 && edges <= 512, 'Expected the real populated bounded Graph fixture')
+        return { nodes, edges, settledGraph: true }
+      }
+      const global = await navigate('graph-mode', 'Global', async () => { await command('Graph View'); return await ready('Global') })
+      await shot(0, { ...note, mode: 'live-preview', text: ['Graph Nodes'] }, { graphMode: 'global', ...global })
+      const local = await navigate('graph-mode', 'Local', async () => { await click('Local'); return await ready('Local') })
+      await shot(1, { ...note, mode: 'live-preview', text: ['Graph Nodes'] }, { graphMode: 'local', ...local }); break
+    }
     case 'attachments':
       await openNote(paths.welcome); await mode('reading'); await command('Attachments and Embeds')
       await page.waitForFunction(() => [...document.querySelectorAll('[aria-label="Reading View"] img')].some(img => img.complete && img.naturalWidth > 0))
