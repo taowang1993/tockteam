@@ -253,7 +253,8 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
       await dialog.getByRole('combobox', { name: 'Search Notes Query', exact: true }).fill('Markdown')
       await dialog.getByRole('option', { name: `Open ${paths.comparison}`, exact: true }).hover()
       await dialog.getByRole('region', { name: 'Note Preview', exact: true }).getByText('Match at line', { exact: false }).waitFor()
-      await shot(0, { ...note, mode: 'live-preview', text: ['Search Results', 'Markdown'] }, { query: 'Markdown', previewVisible: true }); break
+      await dialog.getByRole('region', { name: 'Search Results', exact: true }).waitFor({ state: 'visible' })
+      await shot(0, { ...note, mode: 'live-preview', text: ['Markdown'] }, { query: 'Markdown', resultsRegionVisible: true, previewVisible: true }); break
     }
     case 'recovery': {
       const original = readFileSync(join(plan.fixtureRoot, paths.comparison), 'utf8')
@@ -508,6 +509,7 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
       assert.ok(selected.includes(surface) && surface.files.includes(file), 'Screenshot is not allowlisted')
       await page.mouse.move(20, 20)
       const state = await sampleState(page)
+      proof.lastCaptureAttempt = { surface: surface.id, file, expected, state }
       validateState(state, expected)
       if (expected.path === (plan.notePaths?.comparison ?? 'comparison.md') && expected.mode === 'live-preview') {
         assert.ok(state.firstParagraph?.includes('highlighting, and inline code in one paragraph.')
