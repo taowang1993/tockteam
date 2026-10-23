@@ -47,6 +47,14 @@ export function prepareSmokeEnvironmentRoots(disposableRoot: string, temporaryRo
 
 export function freePort(): Promise<number>
 
+export class CdpPage {
+  static connect(url: string): Promise<CdpPage>
+  call(method: string, params?: Record<string, unknown>): Promise<any>
+  waitForEvent(method: string): Promise<any>
+  evaluate(expression: string): Promise<any>
+  close(): void
+}
+
 export function selectCdpDescriptor<T extends Readonly<{ title?: string; webSocketDebuggerUrl?: string }>>(
   pages: readonly T[],
   title: string,

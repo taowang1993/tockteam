@@ -504,6 +504,7 @@ async function listPages(port) {
 export class CdpPage {
   #nextId = 1
   #pending = new Map()
+  #events = new Map()
   #socket
 
   static async connect(url) {
@@ -517,7 +518,11 @@ export class CdpPage {
       } catch {
         return
       }
-      if (message.id === undefined) return
+      if (message.id === undefined) {
+        const pending = page.#events.get(message.method)
+        if(pending){page.#events.delete(message.method);pending.resolve(message.params)}
+        return
+      }
       const pending = page.#pending.get(message.id)
       if (pending === undefined) return
       page.#pending.delete(message.id)
@@ -527,6 +532,8 @@ export class CdpPage {
     socket.addEventListener('close', () => {
       for (const pending of page.#pending.values()) pending.reject(new Error('CDP connection closed'))
       page.#pending.clear()
+      for(const pending of page.#events.values())pending.reject(new Error('CDP connection closed'))
+      page.#events.clear()
     })
     await new Promise((resolvePromise, reject) => {
       socket.addEventListener('open', resolvePromise, { once: true })
@@ -541,6 +548,11 @@ export class CdpPage {
       this.#pending.set(id, { resolve: resolvePromise, reject })
       this.#socket.send(JSON.stringify({ id, method, params }))
     })
+  }
+
+  waitForEvent(method) {
+    assert.ok(!this.#events.has(method), 'CDP event already has a pending observer')
+    return new Promise((resolve,reject)=>this.#events.set(method,{resolve,reject}))
   }
 
   async evaluate(expression) {

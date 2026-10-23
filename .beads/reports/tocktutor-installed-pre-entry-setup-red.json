@@ -1,0 +1,9 @@
+{
+  "scope": "Disposable non-GUI Node prototype only; not another confirmed product finding",
+  "sourceState": "Uncommitted inspector prototype after6b3d1f9a; intermediate source hash was not retained",
+  "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/tocktutor-installed-proof.test.ts",
+  "failure": "Runtime.evaluate before Runtime.runIfWaitingForDebugger did not complete; test canceled at15000ms. 8other tests passed; process cleanup hook completed.",
+  "correction": "Enable Debugger, observe the initial paused frame, release the initial waiting state, evaluate the static placement hook on that paused frame, then resume. Fresh real private Node success and rejected-hook tests pass.",
+  "acceptance": false,
+  "appLaunched": false
+}

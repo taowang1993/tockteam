@@ -1,0 +1,25 @@
+{
+  "reason": "Stopped private copy preparation after independent first-show placement concern; no native acceptance claimed.",
+  "sourceRevision": "6b3d1f9af41e17c9cfd993e0650eaa1f2fb4bf22",
+  "privateRoot": "/private/tmp/tocktutor-installed-proof.noindex-oge03V",
+  "before": [
+    {
+      "pid": 25225,
+      "parent": 71184,
+      "group": 25225,
+      "birth": "Fri Oct 23 10:32:01 2026",
+      "command": ".stage/node-runtime/bin/node scripts/tocktutor-installed-proof.mjs --main-display-authorized --package-proof .beads/reports/2026-10-23-raycast-private-mac-package.json --package-proof-sha256 85bedc491b6e13da1e2014a48abc21637df70e26a8a5b8a62d6c1efd2b2bcb7c --fixture-result /private/tmp/tocktutor-main-display.noindex-W6jV1j/result.json --fixture-result-sha256 54c5cec6560ccbe13a5e866b204dfe6d1856b5055b4ec12aa19268761e676eaf --fixture-plan-sha256 843e1005c891e96aa74ace335ad77e302f0af62782163d947b2665828633bc99 --playwright-module /Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json --surface reading,live-preview,source,note-actions,command-palette,new-note,search,recovery,properties,backlinks,bookmarks,graph,attachments,note-tools,workspaces,vault,settings,assistant,reviews,base,canvas,image-viewer,image-resizing,mermaid,mermaid-editing,imported-properties,new-tab"
+    },
+    {
+      "pid": 25337,
+      "parent": 25225,
+      "group": 25225,
+      "birth": "Fri Oct 23 10:33:30 2026",
+      "command": "/usr/bin/codesign --verify --deep --strict /private/tmp/tocktutor-installed-proof.noindex-oge03V/cache.noindex/Applications/.TockTeam Desktop.app.install-25225-fb0b5359b0bb"
+    }
+  ],
+  "remaining": [],
+  "cleanupPassed": true,
+  "guiObserved": false,
+  "endedAt": "2026-10-23T02:33:53.681Z"
+}

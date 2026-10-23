@@ -1,9 +1,61 @@
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
+import { EventEmitter } from 'node:events'
 import test from 'node:test'
-import { mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { freePort } from '../scripts/launcher-packaged-smoke.mjs'
+import { stopChildProcess } from '../scripts/process-cleanup.mjs'
+
+test('owned inspector arms a real private Node child before its first entry side effect', {timeout:15000}, async context => {
+  const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const root=mkdtempSync(join(tmpdir(),'tocktutor-pre-entry-')),entry=join(root,'entry.cjs'),marker=join(root,'marker')
+  writeFileSync(entry,`require('node:fs').writeFileSync(${JSON.stringify(marker)},String(globalThis.beforeEntry));`)
+  const port=await freePort(),child=spawn(process.execPath,[`--inspect-brk=127.0.0.1:${port}`,entry],{detached:true,stdio:['ignore','pipe','pipe']})
+  context.after(async()=>{await stopChildProcess(child);rmSync(root,{recursive:true,force:true})})
+  const closed=new Promise(resolve=>child.once('close',(code,signal)=>resolve({code,signal})))
+  assert.equal(existsSync(marker),false)
+  assert.equal(await armInstalledBeforeEntry(child,port,"globalThis.beforeEntry = 'armed'; 'armed'",{signal:context.signal,onFailure:()=>stopChildProcess(child)}),'armed')
+  assert.deepEqual(await closed,{code:0,signal:null})
+  assert.equal(readFileSync(marker,'utf8'),'armed')
+})
+
+test('a rejected pre-entry hook stops the paused child before disconnect can run the entry', {timeout:15000}, async context => {
+  const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const root=mkdtempSync(join(tmpdir(),'tocktutor-pre-entry-failure-')),entry=join(root,'entry.cjs'),marker=join(root,'marker')
+  writeFileSync(entry,`require('node:fs').writeFileSync(${JSON.stringify(marker)},'must not run');`)
+  const port=await freePort(),child=spawn(process.execPath,[`--inspect-brk=127.0.0.1:${port}`,entry],{detached:true,stdio:['ignore','pipe','pipe']})
+  context.after(async()=>{await stopChildProcess(child);rmSync(root,{recursive:true,force:true})})
+  await assert.rejects(armInstalledBeforeEntry(child,port,"(()=>{throw Error('refuse hook')})()",{signal:context.signal,onFailure:()=>stopChildProcess(child)}),/placement hook failed/u)
+  assert.equal(existsSync(marker),false)
+})
+
+test('an unsuccessful stop leaves an unarmed entry paused until owned cleanup succeeds', {timeout:15000}, async context => {
+  const { armInstalledBeforeEntry } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const root=mkdtempSync(join(tmpdir(),'tocktutor-pre-entry-stop-')),entry=join(root,'entry.cjs'),marker=join(root,'marker')
+  writeFileSync(entry,`require('node:fs').writeFileSync(${JSON.stringify(marker)},'must not run');`)
+  const port=await freePort(),child=spawn(process.execPath,[`--inspect-brk=127.0.0.1:${port}`,entry],{detached:true,stdio:['ignore','pipe','pipe']})
+  context.after(async()=>{await stopChildProcess(child);rmSync(root,{recursive:true,force:true})})
+  await assert.rejects(armInstalledBeforeEntry(child,port,"(()=>{throw Error('refuse hook')})()",{signal:context.signal,onFailure:async()=>{throw Error('stop unavailable')}}),/stop unavailable/u)
+  await new Promise(resolve=>setTimeout(resolve,50))
+  assert.equal(child.exitCode,null)
+  assert.equal(existsSync(marker),false)
+})
+
+test('primary placement is installed before windows and moves a hidden window before show', async () => {
+  const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const app=new EventEmitter(),bounds={x:1600,y:0,width:1280,height:840},primary={id:1,workArea:{x:0,y:33}},window=Object.assign(new EventEmitter(),{id:7,isVisible:()=>false,setPosition:(x:number,y:number)=>Object.assign(bounds,{x,y}),getBounds:()=>bounds})
+  const electron={app,BrowserWindow:{getAllWindows:()=>[]},screen:{getPrimaryDisplay:()=>primary,getDisplayMatching:()=>({id:bounds.x===0?1:2})}}
+  try {
+    assert.deepEqual(installInstalledPrimaryPlacement(electron),{armedBeforeWindows:true})
+    app.emit('browser-window-created',{},window)
+    assert.deepEqual(bounds,{x:0,y:33,width:1280,height:840})
+    window.emit('show')
+    assert.throws(()=>app.emit('browser-window-created',{}, {...window,isVisible:()=>true}),/visible before/u)
+    assert.throws(()=>installInstalledPrimaryPlacement({...electron,BrowserWindow:{getAllWindows:()=>[window]}}),/before any window/u)
+  } finally {delete (globalThis as Record<string,unknown>).__tocktutorInstalledPlacement}
+})
 
 test('installed placement accepts only a complete window and available screen inside the primary display', async () => {
   const { validateInstalledWindowPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
