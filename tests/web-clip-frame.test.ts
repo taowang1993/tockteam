@@ -21,6 +21,11 @@ test('the inert document policy has no unsupported navigation directive', () => 
   }
 })
 
+test('isolated page documents paint matching colors and wrap extracted prose', () => {
+  assert.match(WEB_CLIP_DOCUMENT_PREFIX, /background:Canvas;color:CanvasText/u)
+  assert.match(WEB_CLIP_DOCUMENT_PREFIX, /pre\{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit\}/u)
+})
+
 test('recognizes only ephemeral Web Clip partitions', () => {
   assert.equal(isWebClipPartition(`${WEB_CLIP_PARTITION_PREFIX}session-1`), true)
   assert.equal(isWebClipPartition(`persist:${WEB_CLIP_PARTITION_PREFIX}session-1`), false)
