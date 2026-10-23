@@ -18,9 +18,9 @@ const json = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2)
 const inside = (root, path) => { const part = relative(resolve(root), resolve(path)); return part !== '' && part !== '..' && !part.startsWith(`..${sep}`) && !isAbsolute(part) }
 const temporary = path => [realpathSync('/tmp'), realpathSync(os.tmpdir())].some(root => inside(root, realpathSync(path)))
 
-export function prepareGraphProof({ privateRoot, resources, playwrightModule }) {
+export function prepareGraphProof({ privateRoot, resources, playwrightModule, allowCurrentStage = false }) {
   assert.ok(isAbsolute(privateRoot) && temporary(privateRoot), 'Use a fresh isolated temporary directory')
-  assert.ok(isAbsolute(resources) && temporary(resources), 'Resources must be a copied temporary runtime, not an installed user app')
+  assert.ok(isAbsolute(resources) && (temporary(resources) || (allowCurrentStage === true && realpathSync(resources) === realpathSync(join(repo, '.stage')))), 'Resources must be a copied temporary runtime, not an installed user app')
   const pin = JSON.parse(readFileSync(join(repo, 'dsh-source.json')))
   assert.equal(JSON.parse(readFileSync(join(resources, 'dsh-runtime/package.json'))).version, pin.version)
   const artifact = join(privateRoot, 'artifact'), fixtureRoot = join(privateRoot, 'vault'), desktop = join(artifact, 'desktop')
@@ -73,10 +73,11 @@ export function prepareGraphProof({ privateRoot, resources, playwrightModule }) 
   return { privateRoot, entry, preparedPath, fixtureRoot }
 }
 
-// Called ONLY by the private entry loaded through extended_display.
-export function bootGraphProof(preparedPath) {
-  const plan = JSON.parse(readFileSync(preparedPath)), electron = globalThis[Symbol.for('pi.extended-display.electron')]
-  assert.ok(process.versions.electron && electron, 'Require an owned extended_display launch')
+// Called by an owned extended-display entry or the explicitly authorized main-display supervisor.
+export function bootGraphProof(preparedPath, launch = {}) {
+  if (launch.electron !== undefined) assert.equal(launch.authorization, 'user-approved-main-display', 'An alternate launch requires explicit human main-display authorization')
+  const plan = JSON.parse(readFileSync(preparedPath)), electron = launch.electron ?? globalThis[Symbol.for('pi.extended-display.electron')]
+  assert.ok(process.versions.electron && electron, 'Require an owned extended_display or explicitly approved main-display launch')
   assert.ok(electron.app.commandLine.hasSwitch('use-mock-keychain') && electron.app.commandLine.hasSwitch('user-data-dir'))
   assert.equal(process.env.HOME, plan.realHome, 'Never replace the real HOME environment')
   const data = electron.app.getPath('userData')
@@ -96,7 +97,7 @@ export function bootGraphProof(preparedPath) {
   process.chdir(plan.fixtureRoot)
   const quit = setTimeout(() => electron.app.quit(), 420000), hard = setTimeout(() => electron.app.exit(1), 480000)
   electron.app.on('will-quit', () => { clearTimeout(quit); clearTimeout(hard) })
-  json(join(plan.privateRoot, 'app-root.json'), { rootPid: process.pid, parentPid: process.ppid, startedAt: new Date().toISOString(), preservedHome: process.env.HOME, projectedHome, userData: data, nativeShortcutAcceptance: false, noBridgeOrDtoMocks: true })
+  json(join(plan.privateRoot, 'app-root.json'), { rootPid: process.pid, parentPid: process.ppid, startedAt: new Date().toISOString(), preservedHome: process.env.HOME, projectedHome, userData: data, launchProvider: launch.electron ? 'user-authorized-main-display' : 'extended-display', nativeShortcutAcceptance: false, noBridgeOrDtoMocks: true })
   void import(pathToFileURL(join(plan.artifact, 'desktop/dist/main.js')).href).catch(error => { console.error(error); electron.app.exit(1) })
 }
 

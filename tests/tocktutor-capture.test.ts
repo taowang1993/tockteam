@@ -4,9 +4,25 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 // Runtime-loaded JavaScript CLI: no declaration/build artifacts are generated.
-const { surfaces, selectSurfaces, validatePlan, validateState, pngDimensions, witnessClient, bootstrap, executeSurface, resolvePlaywrightBinding }
+const { surfaces, selectSurfaces, validatePlan, validateState, pngDimensions, witnessClient, bootstrap, executeSurface, resolvePlaywrightBinding, classifyCaptureCancellation }
   = await import(new URL('../scripts/capture-tocktutor.mjs', import.meta.url).href)
+const { graphQueryScreenshots } = await import(new URL('../scripts/tocktutor-graph-queries-proof.mjs', import.meta.url).href)
 type Surface = { id: string; files: string[] }
+
+test('capture accounts only for owned readonly cancellations during explicit note navigation', () => {
+  const origin = 'http://127.0.0.1:43210'
+  for (const path of ['listTree', 'previewAttachment']) for (const transition of ['open-note', 'create-note']) {
+    assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/${path}`, 'net::ERR_ABORTED', transition, origin), 'superseded-note-navigation-read')
+  }
+  for (const [url, error, transition] of [
+    [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_FAILED', 'open-note'],
+    [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', null],
+    [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', 'save-note'],
+    [`${origin}/api/tocktutorWorkbench/saveDocument`, 'net::ERR_ABORTED', 'create-note'],
+    ['http://127.0.0.1:43211/api/tocktutorWorkbench/listTree', 'net::ERR_ABORTED', 'open-note'],
+    [`${origin}/api/tocktutorWorkbench/listTree?unexpected=1`, 'net::ERR_ABORTED', 'open-note'],
+  ]) assert.equal(classifyCaptureCancellation(url, error, transition, origin), null)
+})
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const script = fileURLToPath(new URL('../scripts/capture-tocktutor.mjs', import.meta.url))
@@ -22,7 +38,8 @@ test('one capture command lists every numbered gallery surface without starting 
   for (const [index, section] of sections.entries()) {
     const images = [...section[2]!.matchAll(/<figure class="tocktutor">[\s\S]*?<img[^>]*src="([^"?]+)(?:\?[^"]*)?"/gu)]
       .map(image => image[1]!.split('/').at(-1)).sort()
-    assert.deepEqual(surfaces[index].files.filter((name: string) => name !== 'tocktutor-web-viewer-reader.png').sort(), images, section[1])
+    const specializedFiles = section[1] === 'graph' ? graphQueryScreenshots : []
+    assert.deepEqual([...surfaces[index].files.filter((name: string) => name !== 'tocktutor-web-viewer-reader.png'), ...specializedFiles].sort(), images, section[1])
   }
 })
 

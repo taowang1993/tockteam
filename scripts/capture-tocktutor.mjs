@@ -117,6 +117,14 @@ export function pngDimensions(bytes) {
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)]
 }
 
+export function classifyCaptureCancellation(url, error, transition, origin) {
+  if (error !== 'net::ERR_ABORTED' || !['open-note', 'create-note'].includes(transition)) return null
+  let parsed
+  try { parsed = new URL(url) } catch { return null }
+  if (parsed.origin !== origin || !['/api/tocktutorWorkbench/listTree', '/api/tocktutorWorkbench/previewAttachment'].includes(parsed.pathname) || parsed.search || parsed.hash) return null
+  return 'superseded-note-navigation-read'
+}
+
 // Fixture preparation and app launch belong to the approved capture coordinator.
 // --plan is a fresh JSON record with owned{id,rootPid,cdpEndpoint,entry,displayId},
 // privateRoot, fixtureRoot, files{relativePath:sha256}, clients[{packageId,path,sha256}],
@@ -126,7 +134,7 @@ export function pngDimensions(bytes) {
 // The caller must extended_display.stop in finally, verify the full tree, then
 // supply that closure separately. Capture proofs remain private/unpublished/pending.
 
-export async function executeSurface(page, surface, { plan, capture, budget }) {
+export async function executeSurface(page, surface, { plan, capture, budget, onNavigation = () => {} }) {
   const paths = { comparison: 'comparison.md', viewer: 'Viewer.md', images: 'Images.md', diagrams: 'Diagrams.md',
     base: 'Bases/Lessons.base', canvas: 'Boards/Lesson.canvas', welcome: 'Notes/Welcome.md', ...plan.notePaths }
   const button = name => page.getByRole('button', { name, exact: true }).filter({ visible: true }).first()
@@ -141,13 +149,23 @@ export async function executeSurface(page, surface, { plan, capture, budget }) {
     await page.getByRole('combobox', { name: 'Search Commands', exact: true }).fill(name)
     await page.getByRole('option', { name, exact: true }).click()
   }
+  const navigate = async (kind, path, operation) => {
+    onNavigation({ kind, path })
+    try { return await operation() }
+    finally {
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      onNavigation(null)
+    }
+  }
   const openNote = async path => {
     assert.ok(safeRelative(path) && plan.files[path], `Missing approved fixture: ${path}`)
-    if (!new URL(page.url()).pathname.startsWith('/tocktutor')) await click('TockTutor')
-    const files = button('Show Files')
-    if (await files.isVisible()) await files.click()
-    await button(path).click()
-    await page.waitForURL(url => decodeURIComponent(url.pathname) === `/tocktutor/${path}`)
+    await navigate('open-note', path, async () => {
+      if (!new URL(page.url()).pathname.startsWith('/tocktutor')) await click('TockTutor')
+      const files = button('Show Files')
+      if (await files.isVisible()) await files.click()
+      await button(path).click()
+      await page.waitForURL(url => decodeURIComponent(url.pathname) === `/tocktutor/${path}`)
+    })
   }
   const mode = async desired => {
     const reading = page.locator('[aria-label="Reading View"]:visible').first()
@@ -160,7 +178,7 @@ export async function executeSurface(page, surface, { plan, capture, budget }) {
       const source = page.getByRole('menuitemcheckbox', { name: 'Source Mode', exact: true })
       if ((await source.getAttribute('aria-checked') === 'true') !== (desired === 'source')) await source.click()
       else await page.keyboard.press('Escape')
-      await page.locator(desired === 'source' ? '.cm-content:visible' : '.ProseMirror:visible').first().waitFor()
+      await page.locator(desired === 'source' ? '.tocktutor-source-surface .cm-content:visible' : '.ProseMirror:visible').first().waitFor()
     }
   }
   const top = async () => page.evaluate(() => {
@@ -209,11 +227,13 @@ export async function executeSurface(page, surface, { plan, capture, budget }) {
       await shot(0, { ...note, mode: 'live-preview', text: ['Commands'] }, { commandLabels: await page.getByRole('option').allTextContents() }); break
     case 'new-note': {
       assert.ok(!plan.files['Untitled.md'], 'New Note requires an initially absent Untitled.md')
-      await command('New Note')
-      const dialog = page.getByRole('dialog', { name: 'New Note', exact: true })
-      await dialog.getByRole('textbox', { name: 'New Note Path', exact: true }).fill('Untitled.md')
-      await dialog.getByRole('button', { name: 'Create', exact: true }).click()
-      await dialog.waitFor({ state: 'hidden' })
+      await navigate('create-note', 'Untitled.md', async () => {
+        await command('New Note')
+        const dialog = page.getByRole('dialog', { name: 'New Note', exact: true })
+        await dialog.getByRole('textbox', { name: 'New Note Path', exact: true }).fill('Untitled.md')
+        await dialog.getByRole('button', { name: 'Create', exact: true }).click()
+        await dialog.waitFor({ state: 'hidden' })
+      })
       await page.locator('.ProseMirror:visible').first().focus()
       assert.equal(await page.locator('.ProseMirror:visible').first().textContent(), '')
       assert.equal(readFileSync(join(plan.fixtureRoot, 'Untitled.md')).length, 0)
@@ -378,7 +398,7 @@ async function sampleState(page) {
     })
     const route = location.pathname
     const mode = route.endsWith('.base') ? 'base' : route.endsWith('.canvas') ? 'canvas'
-      : visible('.cm-content') ? 'source' : visible('[aria-label="Reading View"]') ? 'reading'
+      : visible('.tocktutor-source-surface .cm-content') ? 'source' : visible('[aria-label="Reading View"]') ? 'reading'
         : visible('.ProseMirror') ? 'live-preview' : visible('[aria-label="Open Note"]') || document.body.innerText.includes('No File Is Open') ? 'empty' : 'other'
     const paragraph = [...document.querySelectorAll('.ProseMirror > p')].find(element => element.getClientRects().length)?.cloneNode(true)
     paragraph?.querySelectorAll('.tocktutor-inline-source').forEach(node => node.remove())
@@ -408,7 +428,8 @@ export async function bootstrap(page) {
   await page.locator('.tocktutor-workbench[data-phase="ready"]').waitFor()
 }
 
-export async function captureRun(plan, selected, chromium) {
+export async function captureRun(plan, selected, chromium, { signal } = {}) {
+  signal?.throwIfAborted()
   validatePlan(plan, selected)
   verifyInputs(plan)
   // Do not accept the launch receipt as evidence that an app has already stopped.
@@ -417,16 +438,20 @@ export async function captureRun(plan, selected, chromium) {
   assert.ok(['/tmp', '/private/tmp', realpathSync(tmpdir())].some(path => inside(path, root)), 'Private root resolves outside temporary storage')
   const output = join(root, `captures-${Date.now()}-${process.pid}`)
   mkdirSync(output, { mode: 0o700 }) // Intentionally exclusive; never overwrite a previous run.
-  const errors = [], warnings = [], requests = [], captures = [], loadedClients = [], resources = [], resourceTasks = []
+  const errors = [], warnings = [], requests = [], expectedCancellations = [], captures = [], loadedClients = [], resources = [], resourceTasks = []
+  let navigation = null, ownedOrigin
   const proof = { startedAt: new Date().toISOString(), driverPid: process.pid, ownedId: plan.owned.id, appRootPid: plan.owned.rootPid,
     selectedSurfaces: selected.map(surface => surface.id), workDeadline: plan.workDeadline, cleanupDeadline: plan.cleanupDeadline,
-    captures, errors, warnings, failedRequests: requests, loadedClients, playwrightBinding: plan.playwrightBinding, publication: false, cleanupPending: true,
+    captures, errors, warnings, failedRequests: requests, expectedCancellations, loadedClients, playwrightBinding: plan.playwrightBinding, publication: false, cleanupPending: true,
     scope: 'TockTutor-side renderer captures only; not native/installed/full-flow/Obsidian or human visual acceptance.' }
-  const budget = () => assert.ok(Date.now() < Date.parse(plan.workDeadline), 'Approved app-work deadline exceeded')
+  const budget = () => { signal?.throwIfAborted(); assert.ok(Date.now() < Date.parse(plan.workDeadline), 'Approved app-work deadline exceeded') }
   const clean = value => { try { const url = new URL(value); return url.origin + url.pathname } catch { return String(value) } }
   let browser, cdp, deadline
+  const abort = () => { errors.push({ type: 'abort', message: String(signal.reason) }); void browser?.close().catch(() => {}) }
+  signal?.addEventListener('abort', abort, { once: true })
   try {
     browser = await chromium.connectOverCDP(plan.owned.cdpEndpoint, { timeout: Math.min(10000, Date.parse(plan.workDeadline) - Date.now()) })
+    budget()
     // Closing this CDP connection on timeout does not terminate the app. The owner
     // MUST still use extended_display.stop; proof remains cleanupPending either way.
     deadline = setTimeout(() => { errors.push({ type: 'deadline', message: 'App-work deadline exceeded' }); void browser.close().catch(() => {}) }, Date.parse(plan.workDeadline) - Date.now())
@@ -434,7 +459,12 @@ export async function captureRun(plan, selected, chromium) {
       page.setDefaultTimeout(10000)
       page.on('pageerror', error => errors.push({ type: 'pageerror', message: error.message }))
       page.on('console', message => { if (message.type() === 'error') errors.push({ type: 'console', message: message.text() }); else if (message.type() === 'warning') warnings.push(message.text()) })
-      page.on('requestfailed', request => requests.push({ url: clean(request.url()), error: request.failure()?.errorText }))
+      page.on('requestfailed', request => {
+        const error = request.failure()?.errorText, classification = classifyCaptureCancellation(request.url(), error, navigation?.kind, ownedOrigin)
+        const record = { url: clean(request.url()), error }
+        if (classification) expectedCancellations.push({ ...record, classification, transition: { ...navigation } })
+        else requests.push(record)
+      })
     }
     for (const context of browser.contexts()) { context.on('page', listen); for (const page of context.pages()) listen(page) }
     let page
@@ -448,6 +478,7 @@ export async function captureRun(plan, selected, chromium) {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
     await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
     const origin = new URL(page.url()).origin
+    ownedOrigin = origin
     page.on('response', response => {
       if (new URL(response.url()).origin !== origin || response.status() !== 200
         || !/javascript/u.test(response.headers()['content-type'] ?? '')) return
@@ -495,7 +526,7 @@ export async function captureRun(plan, selected, chromium) {
       captures.push({ surface: surface.id, file, path, sha256: digest(png), bytes: png.length, pixels: pngDimensions(png),
         at: new Date().toISOString(), state, after, ...extra, rendererGeometryEmulated: true, nativeAcceptance: false })
     }
-    for (const surface of selected) { budget(); await executeSurface(page, surface, { plan, capture, budget }); verifyInputs(plan) }
+    for (const surface of selected) { budget(); await executeSurface(page, surface, { plan, capture, budget, onNavigation: value => { navigation = value } }); verifyInputs(plan) }
     assert.deepEqual(captures.map(capture => capture.file), selected.flatMap(surface => surface.files), 'Capture allowlist is incomplete')
     assert.deepEqual(errors, []); assert.deepEqual(requests, [])
     proof.captureChecksPassed = true
@@ -503,6 +534,7 @@ export async function captureRun(plan, selected, chromium) {
     proof.failure = String(error)
     proof.captureChecksPassed = false
   } finally {
+    signal?.removeEventListener('abort', abort)
     clearTimeout(deadline)
     await cdp?.detach().catch(error => errors.push({ type: 'detach', message: String(error) }))
     await browser?.close().catch(error => errors.push({ type: 'disconnect', message: String(error) }))
