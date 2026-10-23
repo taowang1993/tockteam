@@ -5,6 +5,15 @@ import { mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSyn
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+test('installed placement accepts only a complete window and available screen inside the primary display', async () => {
+  const { validateInstalledWindowPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const geometry = {left:116,top:71,width:1280,height:840,screen:{width:1512,height:982,availLeft:0,availTop:33,availWidth:1512,availHeight:949}}
+  assert.deepEqual(validateInstalledWindowPlacement(geometry,[1512,982]),{left:116,top:71,width:1280,height:840})
+  assert.throws(()=>validateInstalledWindowPlacement({...geometry,screen:{...geometry.screen,width:1920}},[1512,982]),/different display/u)
+  assert.throws(()=>validateInstalledWindowPlacement({...geometry,screen:{...geometry.screen,availLeft:1512}},[1512,982]),/screen.*outside/u)
+  for(const width of [NaN,0,1600]) assert.throws(()=>validateInstalledWindowPlacement({...geometry,width},[1512,982]),/incomplete|frame.*outside/u)
+})
+
 test('installed TockTutor proof refuses app preparation before direct main-display authorization', () => {
   const result = spawnSync(process.execPath, ['scripts/tocktutor-installed-proof.mjs'], { encoding: 'utf8' })
   assert.notEqual(result.status, 0)

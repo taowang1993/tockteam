@@ -1,0 +1,324 @@
+{
+  "startedAt": "2026-10-23T02:18:58.689Z",
+  "sourceRevision": "f888d5a656ed254cca09091149134f994ece6eff",
+  "privateRoot": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O",
+  "cache": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex",
+  "sourceApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-package-20261023-a.noindex/output/mac-arm64/TockTeam Desktop.app",
+  "app": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app",
+  "asarSha256": "ce01d3f2c78f831ae2c5f28da2fe274a48a650022dd63a73828df210ce27f686",
+  "selected": [
+    "reading",
+    "live-preview",
+    "source",
+    "note-actions",
+    "command-palette",
+    "new-note",
+    "search",
+    "recovery",
+    "properties",
+    "backlinks",
+    "bookmarks",
+    "graph",
+    "attachments",
+    "note-tools",
+    "workspaces",
+    "vault",
+    "settings",
+    "assistant",
+    "reviews",
+    "base",
+    "canvas",
+    "image-viewer",
+    "image-resizing",
+    "mermaid",
+    "mermaid-editing",
+    "imported-properties",
+    "new-tab"
+  ],
+  "fixtureInputs": {
+    "resultPath": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/result.json",
+    "resultSha256": "54c5cec6560ccbe13a5e866b204dfe6d1856b5055b4ec12aa19268761e676eaf",
+    "planPath": "/private/tmp/tocktutor-main-display.noindex-W6jV1j/plan.json",
+    "planSha256": "843e1005c891e96aa74ace335ad77e302f0af62782163d947b2665828633bc99"
+  },
+  "authorization": "Direct human: You can launch electron in the main display.",
+  "installedInUserApplications": false,
+  "launchServicesRegistrationCommandUsed": false,
+  "published": false,
+  "qualifications": [
+    "Private installed package; no user app/profile/account/clipboard/Keychain or extension actions.",
+    "Existing authenticated first-use fixture mode; mock Keychain precedes private HOME. Native shortcuts/protocol registration are suppressed.",
+    "Renderer geometry emulated; no native-dialog or human visual acceptance."
+  ],
+  "sessions": [
+    {
+      "rootPid": 23589,
+      "args": [
+        "--use-mock-keychain",
+        "--tockteam-launcher-installed-first-use-smoke",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=65198",
+        "--user-data-dir=/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/user-data",
+        "--tockteam-launcher-installed-smoke"
+      ],
+      "startedAt": "2026-10-23T02:21:14.968Z",
+      "launchTiming": {
+        "spawnedAt": "2026-10-23T02:21:14.968Z",
+        "focusReadyAfterMs": 16554,
+        "requestedReadyTimeoutMs": 60000
+      }
+    }
+  ],
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "validatedPrivateInstall": true,
+  "failure": "Error: 'Browser.getWindowForTarget' wasn't found\n    at WebSocket.<anonymous> (file:///Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs:524:55)\n    at WebSocket.[nodejs.internal.kHybridDispatch] (node:internal/event_target:856:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:789:26)\n    at fireEvent (node:internal/deps/undici/undici:14403:14)\n    at WebSocket.#onMessage (node:internal/deps/undici/undici:15726:9)\n    at Object.onMessage (node:internal/deps/undici/undici:15433:76)\n    at websocketMessageReceived (node:internal/deps/undici/undici:14407:15)\n    at node:internal/deps/undici/undici:15135:21\n    at node:internal/deps/undici/undici:14915:11\n    at afterWrite (node:internal/streams/writable:712:5)\n    at onwrite (node:internal/streams/writable:690:7)\n    at WritableState.onwrite (node:internal/streams/writable:351:26)\n    at Zlib.cb (node:internal/streams/transform:191:7)\n    at Zlib.processCallback (node:zlib:621:8)",
+  "observedProcessTree": [
+    {
+      "pid": 23589,
+      "parent": 23498,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:14 2026",
+      "command": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop --use-mock-keychain --tockteam-launcher-installed-first-use-smoke --remote-debugging-address=127.0.0.1 --remote-debugging-port=65198 --user-data-dir=/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/user-data --tockteam-launcher-installed-smoke"
+    },
+    {
+      "pid": 23683,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:31 2026",
+      "command": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=gpu-process --user-data-dir=/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,4962130329590297505,11063951897774894059,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11446147955144013509,5558214586389998670,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=33"
+    },
+    {
+      "pid": 23684,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:31 2026",
+      "command": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/user-data --shared-files --field-trial-handle=1718379636,r,4962130329590297505,11063951897774894059,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11446147955144013509,5558214586389998670,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=35"
+    },
+    {
+      "pid": 23685,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:31 2026",
+      "command": "(bsdtar)"
+    },
+    {
+      "pid": 23687,
+      "parent": 23589,
+      "group": 23687,
+      "birth": "Fri Oct 23 10:21:31 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 23688,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:31 2026",
+      "command": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 23691,
+      "parent": 23589,
+      "group": 23691,
+      "birth": "Fri Oct 23 10:21:32 2026",
+      "command": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/user-data/tmp/tockteam-trusted-raycast-3r5255/resolution.mjs /private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/user-data/tmp/tockteam-trusted-raycast-3r5255/child.mjs"
+    },
+    {
+      "pid": 23693,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:32 2026",
+      "command": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 23707,
+      "parent": 23693,
+      "group": 23707,
+      "birth": "Fri Oct 23 10:21:33 2026",
+      "command": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/search-index-child.js"
+    },
+    {
+      "pid": 23717,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:34 2026",
+      "command": "(mdfind)"
+    },
+    {
+      "pid": 23718,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:34 2026",
+      "command": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/user-data --app-path=/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=65198 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789778315063703 --launch-time-ticks=2943779682751 --shared-files --field-trial-handle=1718379636,r,4962130329590297505,11063951897774894059,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11446147955144013509,5558214586389998670,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=74"
+    },
+    {
+      "pid": 23824,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:34 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 23825,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:34 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 23826,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:34 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 23948,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 23975,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/user-data --app-path=/private/tmp/tocktutor-installed-proof.noindex-bKVG2O/cache.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=65198 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789778315063703 --launch-time-ticks=2943780202863 --shared-files --field-trial-handle=1718379636,r,4962130329590297505,11063951897774894059,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,11446147955144013509,5558214586389998670,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=47"
+    },
+    {
+      "pid": 24186,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24187,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 24188,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 24189,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 24190,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 24191,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 24192,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 24193,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 24283,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24284,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24285,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24287,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24288,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24364,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24365,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24366,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24367,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24368,
+      "parent": 23589,
+      "group": 23589,
+      "birth": "Fri Oct 23 10:21:35 2026",
+      "command": "(sips)"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "unownedGroupMatches": [],
+  "securityAgentAppeared": false,
+  "changedOutputs": [],
+  "sourcePackageAsarUnchanged": true,
+  "installedPackageAsarUnchanged": true,
+  "endedAt": "2026-10-23T02:21:36.906Z"
+}

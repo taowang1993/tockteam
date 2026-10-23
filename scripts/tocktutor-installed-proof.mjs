@@ -23,6 +23,15 @@ const census = () => execFileSync('/bin/ps', ['-axo', 'pid=,ppid=,pgid=,lstart=,
 })
 const identity = row => `${row.pid}:${row.birth}`
 
+export function validateInstalledWindowPlacement(geometry, primarySize) {
+  const { left, top, width, height, screen } = geometry
+  assert.ok([left, top, width, height, screen.width, screen.height, screen.availLeft, screen.availTop, screen.availWidth, screen.availHeight, ...primarySize].every(Number.isFinite), 'Installed window geometry is incomplete')
+  assert.deepEqual([screen.width, screen.height], primarySize, 'Installed window is on a different display')
+  assert.ok(screen.availLeft >= 0 && screen.availTop >= 0 && screen.availWidth > 0 && screen.availHeight > 0 && screen.availLeft + screen.availWidth <= primarySize[0] && screen.availTop + screen.availHeight <= primarySize[1], 'Installed window screen is outside the primary display')
+  assert.ok(width > 0 && height > 0 && left >= 0 && top >= 0 && left + width <= primarySize[0] && top + height <= primarySize[1], 'Installed window frame is outside the primary display')
+  return { left, top, width, height }
+}
+
 export function selectInstalledTockTutorSurfaces(selection) {
   const selected = selectSurfaces(selection)
   assert.ok(selected.every(surface => !['marketplace', 'web-viewer'].includes(surface.id)), 'Only offline TockTutor scenes are authorized by this proof')
@@ -149,11 +158,20 @@ async function main() {
     const displayData = JSON.parse(execFileSync('/usr/sbin/system_profiler',['SPDisplaysDataType','-json'],{encoding:'utf8',timeout:30000}))
     const primary = displayData.SPDisplaysDataType.flatMap(gpu => gpu.spdisplays_ndrvs ?? []).find(display => display.spdisplays_main === 'spdisplays_yes')
     const size = primary?._spdisplays_resolution?.match(/^(\d+) x (\d+)/u); assert.ok(size, 'Primary display dimensions missing')
-    const native = await launched.workbench.call('Browser.getWindowForTarget')
-    await launched.workbench.call('Browser.setWindowBounds', { windowId: native.windowId, bounds: { left: 0, top: 40, width: 1280, height: 840 } })
-    const bounds = (await launched.workbench.call('Browser.getWindowBounds',{windowId:native.windowId})).bounds
-    assert.ok(bounds.left >= 0 && bounds.top >= 0 && bounds.left + bounds.width <= +size[1] && bounds.top + bounds.height <= +size[2])
-    session.placement = { primaryDisplayId: parseInt(primary._spdisplays_displayID,16), primarySize: [+size[1],+size[2]], nativeBounds: bounds, focus: await launched.focus.checkpoint('before-tocktutor') }
+    // Electron supports page-local moveTo/resizeTo through content-bounds-updated:
+    // https://www.electronjs.org/docs/latest/api/web-contents#event-content-bounds-updated
+    // Read and verify the owned renderer before any viewport/device emulation.
+    const geometry = () => launched.workbench.evaluate('({left:screenX,top:screenY,width:outerWidth,height:outerHeight,screen:{width:screen.width,height:screen.height,availLeft:screen.availLeft,availTop:screen.availTop,availWidth:screen.availWidth,availHeight:screen.availHeight},devicePixelRatio})')
+    session.placement = { primaryDisplayId: parseInt(primary._spdisplays_displayID,16), primarySize: [+size[1],+size[2]], beforeMove: await geometry() }
+    await launched.workbench.evaluate('window.moveTo(0,40);window.resizeTo(1280,840)')
+    const placementDeadline = Date.now() + 5000
+    while(true) {
+      signal.throwIfAborted()
+      session.placement.rendererBeforeEmulation = await geometry()
+      try { session.placement.nativeBounds = validateInstalledWindowPlacement(session.placement.rendererBeforeEmulation, session.placement.primarySize); break }
+      catch(error) { if(Date.now() >= placementDeadline)throw error;await wait(50) }
+    }
+    session.placement.focus = await launched.focus.checkpoint('before-tocktutor')
     return { port, session }
   }
   const shutdown = async session => {
