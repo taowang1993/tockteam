@@ -121,7 +121,9 @@ export function classifyCaptureCancellation(url, error, transition, origin) {
   if (error !== 'net::ERR_ABORTED' || !['open-note', 'create-note', 'save-note', 'restore-note'].includes(transition)) return null
   let parsed
   try { parsed = new URL(url) } catch { return null }
-  if (parsed.origin !== origin || !['/api/tocktutorWorkbench/listTree', '/api/tocktutorWorkbench/previewAttachment'].includes(parsed.pathname) || parsed.search || parsed.hash) return null
+  const expectedRead = ['/api/tocktutorWorkbench/listTree', '/api/tocktutorWorkbench/previewAttachment'].includes(parsed.pathname)
+    || (transition === 'restore-note' && parsed.pathname === '/api/tocktutorWorkbench/openDocument')
+  if (parsed.origin !== origin || !expectedRead || parsed.search || parsed.hash) return null
   return 'superseded-note-navigation-read'
 }
 
@@ -286,11 +288,15 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
       await navigate('restore-note', paths.comparison, async () => {
         await dialog.getByRole('button', { name: 'Restore Original', exact: true }).click()
         await saved(text => text === original)
+        await page.waitForFunction(() => {
+          const editor = [...document.querySelectorAll('.ProseMirror')].find(node => node.getClientRects().length)
+          return editor !== undefined && editor.textContent.includes('Markdown Rendering Lab') && !editor.textContent.includes('Recovery screenshot setup.')
+        })
       })
       assert.equal(readFileSync(join(plan.fixtureRoot, paths.comparison), 'utf8'), original)
       if (!await dialog.isVisible()) await command('File Recovery')
       await option.click()
-      await shot(0, { ...note, mode: 'live-preview', text: ['File Recovery', 'Restore Original'] }, { automaticSaveSnapshot: true, snapshotExactOriginal: true }); break
+      await shot(0, { ...note, mode: 'live-preview', text: ['File Recovery', 'Restore Original'] }, { automaticSaveSnapshot: true, snapshotExactOriginal: true, restoredEditorMarkerAbsent: true }); break
     }
     case 'properties':
       await command('All Properties'); await page.locator('[aria-label="All Properties"]:visible').waitFor()
@@ -482,7 +488,7 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
         const error = request.failure()?.errorText, classification = classifyCaptureCancellation(request.url(), error, navigation?.kind, ownedOrigin)
         const record = { url: clean(request.url()), error }
         if (classification) expectedCancellations.push({ ...record, classification, transition: { ...navigation } })
-        else requests.push(record)
+        else requests.push({ ...record, transition: navigation ? { ...navigation } : null })
       })
     }
     for (const context of browser.contexts()) { context.on('page', listen); for (const page of context.pages()) listen(page) }
