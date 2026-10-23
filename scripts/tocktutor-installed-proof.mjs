@@ -10,6 +10,7 @@ import { collectMainDisplayProcesses, superviseMainDisplayCapture } from './tock
 import { replaceMacBundle, validateMacBundle } from './install-mac.mjs'
 import { CdpPage, freePort, launchPackaged } from './launcher-packaged-smoke.mjs'
 import { stopChildProcess } from './process-cleanup.mjs'
+import { installNativeExportChoices, verifyInstalledNativeActions, verifyInstalledCredentialIpc } from './tocktutor-native-flow-proof.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const hash = value => createHash('sha256').update(value).digest('hex')
@@ -91,11 +92,13 @@ export function installInstalledPrimaryPlacement(electron, writeProof) {
       if(!inside(window.getBounds()) || electron.screen.getDisplayMatching(window.getBounds()).id!==primary.id)refuse('Complete window frame does not fit the primary work area')
     }
     place()
-    const record={id:window.id,visibleBeforePlacement:false,primaryDisplayId:primary.id,displayId:primary.id,bounds:window.getBounds()}
+    window.setFocusable(false)
+    if(window.isFocusable())refuse('Private proof window can take focus')
+    const record={id:window.id,visibleBeforePlacement:false,focusable:window.isFocusable(),primaryDisplayId:primary.id,displayId:primary.id,bounds:window.getBounds()}
     window.prependOnceListener('ready-to-show',()=>{place();record.readyToShow=true;writeProof?.(proof)})
     proof.windows.push(record);writeProof?.(proof)
     let visibilityTimer
-    window.once('closed',()=>clearInterval(visibilityTimer))
+    window.once('closed',()=>{clearInterval(visibilityTimer);record.closed=true;writeProof?.(proof)})
     const observeShown = () => {
       if(!window.isVisible())return
       clearInterval(visibilityTimer)
@@ -103,12 +106,12 @@ export function installInstalledPrimaryPlacement(electron, writeProof) {
       record.firstShow={displayId:shown.id,bounds:window.getBounds()};writeProof?.(proof)
       if(shown.id!==primary.id || !inside(window.getBounds()))refuse('First show left the primary display')
     }
+    const inactiveShow=window.showInactive.bind(window)
     for(const method of ['show','showInactive']) {
-      const show = window[method].bind(window)
       window[method] = (...args) => {
         if(!window.isVisible())place()
-        const value=show(...args)
-        record.showAttempt={method,visibleAfterReturn:window.isVisible(),bounds:window.getBounds()};writeProof?.(proof)
+        const value=inactiveShow(...args)
+        record.showAttempt={method:'showInactive',requestedMethod:method,visibleAfterReturn:window.isVisible(),bounds:window.getBounds()};writeProof?.(proof)
         observeShown()
         if(!record.firstShow && !visibilityTimer) {
           const deadline=Date.now()+5000
@@ -188,7 +191,7 @@ export async function stopInstalledChild(child, observed, rows, stopChild) {
 async function main() {
   const { values } = parseArgs({ options: {
     'main-display-authorized': { type: 'boolean' }, 'package-proof': { type: 'string' }, 'package-proof-sha256': { type: 'string' },
-    'fixture-result': { type: 'string' }, 'fixture-result-sha256': { type: 'string' }, 'fixture-plan-sha256': { type: 'string' }, 'playwright-module': { type: 'string' }, surface: { type: 'string', default: 'reading,live-preview,source,new-note,recovery' },
+    'fixture-result': { type: 'string' }, 'fixture-result-sha256': { type: 'string' }, 'fixture-plan-sha256': { type: 'string' }, 'playwright-module': { type: 'string' }, 'native-actions':{type:'boolean'}, surface: { type: 'string', default: 'reading,live-preview,source,new-note,recovery' },
   } })
   assert.equal(values['main-display-authorized'], true, 'Requires direct human main-display authorization')
   assert.equal(process.platform, 'darwin'); assert.equal(process.arch, 'arm64')
@@ -209,6 +212,12 @@ async function main() {
   const privateRoot = realpathSync(mkdtempSync('/tmp/tocktutor-installed-proof.noindex-'))
   const cache = join(privateRoot, 'cache.noindex'), app = join(cache, 'Applications/TockTeam Desktop.app'), userData = join(cache, 'user-data'), fixtureRoot = join(privateRoot, 'vault')
   for (const path of [dirname(app), userData, fixtureRoot]) mkdirSync(path, { recursive: true, mode: 0o700 })
+  const nativeOutput=join(privateRoot,'native-output'),nativeCaptures=join(privateRoot,'native-captures')
+  if(values['native-actions'])for(const path of [nativeOutput,nativeCaptures])mkdirSync(path,{mode:0o700})
+  if(values['native-actions']) {
+    mkdirSync(join(userData,'dsh'),{recursive:true,mode:0o700})
+    writeFileSync(join(userData,'dsh/.credentials.yaml'),'version: 1\nrefs:\n  TOCKTUTOR_REVIEW_API_KEY: disposable-native-ipc-fixture\n',{mode:0o600,flag:'wx'})
+  }
   process.env.TOCKTEAM_INSTALLED_SMOKE_TEMP_ROOT = cache
   const plan = { ...previous, privateRoot, fixtureRoot, clients: [], files: { ...previous.files }, approvedSurfaces: selected.map(surface => surface.id) }
   for (const [path, expected] of Object.entries(plan.files)) {
@@ -251,9 +260,12 @@ async function main() {
     const port = await freePort()
     const placementProofPath = join(privateRoot,`pre-entry-placement-${report.sessions.length+1}.json`)
     const writePlacement = `proof=>{const fs=process.getBuiltinModule('fs');const path=${JSON.stringify(placementProofPath)};fs.writeFileSync(path+'.next',JSON.stringify(proof),{mode:0o600,flag:'wx'});fs.renameSync(path+'.next',path)}`
+    const nativeChoicesPath=join(privateRoot,`native-choices-${report.sessions.length+1}.json`)
+    const writeChoices=`proof=>{const fs=process.getBuiltinModule('fs');const path=${JSON.stringify(nativeChoicesPath)};fs.writeFileSync(path+'.next',JSON.stringify(proof),{mode:0o600,flag:'wx'});fs.renameSync(path+'.next',path)}`
+    const nativeHook=values['native-actions']?`(${installNativeExportChoices.toString()})(electron,${JSON.stringify({root:privateRoot,output:nativeOutput})},${writeChoices});`:''
     let preEntry
     launched = await launchPackaged(executable, userData, port, ['--inspect-brk=127.0.0.1:0'], { flag: '--tockteam-launcher-installed-smoke', env: { TOCKTEAM_INSTALLED_SMOKE: '1' }, inactiveVisualProof: true, authorization: 'user-approved-main-display', workbenchOnly: true, focusProofTimeoutMs: 60000,
-      onSpawn: async value => { child = value; inspect(); signal.throwIfAborted();preEntry = await armInstalledBeforeEntry(child,0,`(${installInstalledPrimaryPlacement.toString()})(process.getBuiltinModule('module').createRequire(process.execPath)('electron'),${writePlacement})`,{signal,onFailure:stop,excludedPorts:[port]}) } })
+      onSpawn: async value => { child = value; inspect(); signal.throwIfAborted();preEntry = await armInstalledBeforeEntry(child,0,`(()=>{const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');${nativeHook}return (${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement})})()`,{signal,onFailure:stop,excludedPorts:[port]}) } })
     signal.throwIfAborted()
     const session = { rootPid: child.pid, args: child.spawnargs.slice(1), startedAt: launched.launchTiming.spawnedAt, launchTiming: launched.launchTiming, preEntry }; report.sessions.push(session)
     assert.equal(session.args[0], '--use-mock-keychain'); assert.ok(!session.args.includes('--toggle'))
@@ -266,7 +278,7 @@ async function main() {
     const geometry = () => launched.workbench.evaluate('({left:screenX,top:screenY,width:outerWidth,height:outerHeight,screen:{width:screen.width,height:screen.height,availLeft:screen.availLeft,availTop:screen.availTop,availWidth:screen.availWidth,availHeight:screen.availHeight},devicePixelRatio})')
     const placementDeadline = Date.now() + 5000
     let mainPlacement
-    session.placement = { primaryDisplayId: parseInt(primary._spdisplays_displayID,16), primarySize: [+size[1],+size[2]] }
+    session.placement = { receiptPath:placementProofPath,primaryDisplayId: parseInt(primary._spdisplays_displayID,16), primarySize: [+size[1],+size[2]] }
     while(!(mainPlacement=read(placementProofPath)).windows.some(window=>window.firstShow)) {
       session.placement.mainProcess=mainPlacement
       signal.throwIfAborted();assert.ok(Date.now()<placementDeadline,'Pre-entry window placement has no first-show receipt');await wait(50)
@@ -288,14 +300,15 @@ async function main() {
   const browserEvidence = page => {
     const evidence = { errors:[],warnings:[],failedRequests:[],expectedCancellations:[] }, origin=new URL(page.url()).origin
     let transition=null
-    page.on('pageerror',error=>evidence.errors.push(error.message))
-    page.on('console',message=>{if(message.type()==='error')evidence.errors.push(message.text());else if(message.type()==='warning')evidence.warnings.push(message.text())})
-    page.on('requestfailed',request=>{
+    const pageError=error=>evidence.errors.push(error.message)
+    const consoleMessage=message=>{if(message.type()==='error')evidence.errors.push(message.text());else if(message.type()==='warning')evidence.warnings.push(message.text())}
+    const requestFailed=request=>{
       const url=new URL(request.url()),error=request.failure()?.errorText,classification=classifyCaptureCancellation(request.url(),error,transition?.kind,origin)
       const record={url:url.origin+url.pathname,error,transition}
       if(classification)evidence.expectedCancellations.push(record);else evidence.failedRequests.push(record)
-    })
-    return { evidence, navigate:value=>{transition=value}, async check(){await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));assert.deepEqual(evidence.errors,[]);assert.deepEqual(evidence.failedRequests,[])} }
+    }
+    page.on('pageerror',pageError);page.on('console',consoleMessage);page.on('requestfailed',requestFailed)
+    return { evidence, navigate:value=>{transition=value},stop(){page.off('pageerror',pageError);page.off('console',consoleMessage);page.off('requestfailed',requestFailed)},async check(){await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));assert.deepEqual(evidence.errors,[]);assert.deepEqual(evidence.failedRequests,[])} }
   }
   console.log(JSON.stringify({ phase: 'preparing-private-install', privateRoot, app }))
   try {
@@ -328,6 +341,16 @@ async function main() {
         await observer.check();observer.navigate(null)
       })
       report.saved = { originalSha256:hash(Buffer.from(original)),intendedSha256:hash(Buffer.from(intended)),exactBytesSaved:true }
+      if(values['native-actions'])await interact(async page=>{
+        const observer=browserEvidence(page);session.nativeBrowser=observer.evidence
+        report.nativeActions=await verifyInstalledNativeActions(page,{plan,output:nativeOutput,captureRoot:nativeCaptures,budget:()=>signal.throwIfAborted(),onNavigation:observer.navigate,readWindows:()=>read(session.placement.receiptPath).windows,observe:browserEvidence})
+        report.nativeActions.credentialIpc=await verifyInstalledCredentialIpc(page,{plan,budget:()=>signal.throwIfAborted(),onNavigation:observer.navigate})
+        await observer.check()
+        report.nativeActions.dialogChoices=read(join(privateRoot,'native-choices-1.json'))
+        session.placement.mainProcess=read(session.placement.receiptPath)
+        assert.ok(session.placement.mainProcess.windows.every(window=>window.focusable===false))
+        report.nativeActions.focus=await launched.focus.checkpoint('after-native-actions')
+      })
       await shutdown(session)
       const reopened=await start(signal)
       const browser=await binding.chromium.connectOverCDP(`http://127.0.0.1:${reopened.port}/`,{timeout:10000})

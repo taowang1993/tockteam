@@ -1,0 +1,37 @@
+{
+  "reviewer": "/root/outside_inventory",
+  "verdict": "PASS",
+  "files": [
+    {
+      "path": "scripts/tocktutor-installed-proof.mjs",
+      "sha256": "6bbd54035b116116eff4d1a090eff7d783c9c24fa7d524bfe1e49ee7cc64abdb"
+    },
+    {
+      "path": "tests/tocktutor-installed-proof.test.ts",
+      "sha256": "96bc54291b926dda07504a42d59c1c2b023c56bba1c4eda8a3a30cafd4340c07"
+    },
+    {
+      "path": "scripts/tocktutor-native-flow-proof.mjs",
+      "sha256": "85ada6e7be1dfe866b559be883f9709ffd1df9425bc5f7751ec95ef9849c4028"
+    },
+    {
+      "path": "tests/tocktutor-native-flow-proof.test.ts",
+      "sha256": "2a5d74e3493a9a95629854e82e96111f3ca5328be35ca95019b162f07aa2f11e"
+    }
+  ],
+  "checks": {
+    "path": ".beads/reports/tocktutor-native-credential-source-green-20261024.json",
+    "sha256": "a7d2c236263df701665409705db742793ac24b9f261abd6fa7f69b59691dee04"
+  },
+  "focusedTests": 88,
+  "rootNoEmit": true,
+  "prelaunchCorrections": [
+    "Acceptance now requires native first-show receipt plus visible renderer before popup screenshot; hidden-window gate regression failed before correction.",
+    "Child popup reuses coordinator console/pageerror/requestfailure monitoring, checked/detached before intentional close."
+  ],
+  "qualifications": [
+    "New verification code, not product changes; no actual native run by independent reviewer.",
+    "Save-dialog choice injected, real native save dialog not accepted. Dummy-only credentials; no real accounts/Keychain.",
+    "All proof windows non-focusable and show mapped to showInactive; no genuine focus behavior acceptance."
+  ]
+}

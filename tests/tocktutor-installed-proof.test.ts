@@ -53,7 +53,7 @@ test('inspector bind failure rejects immediately and requests owned cleanup', as
 test('primary placement is installed before windows and moves a hidden window before show', async () => {
   const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const app=new EventEmitter(),bounds={x:1600,y:0,width:1280,height:840},primary={id:1,workArea:{x:0,y:33,width:1512,height:949}};let visible=false
-  const window=Object.assign(new EventEmitter(),{id:7,isVisible:()=>visible,setPosition:(x:number,y:number)=>Object.assign(bounds,{x,y}),getBounds:()=>bounds,hide:()=>{visible=false},destroy:()=>{},show:()=>{visible=true},showInactive:()=>{visible=true}})
+  const window=Object.assign(new EventEmitter(),{id:7,setFocusable:()=>{},isFocusable:()=>false,isVisible:()=>visible,setPosition:(x:number,y:number)=>Object.assign(bounds,{x,y}),getBounds:()=>bounds,hide:()=>{visible=false},destroy:()=>{},show:()=>{visible=true},showInactive:()=>{visible=true}})
   const electron={app,BrowserWindow:{getAllWindows:()=>[]},screen:{getPrimaryDisplay:()=>primary,getDisplayMatching:()=>({id:bounds.x===0?1:2})}}
   try {
     let proof:any
@@ -69,6 +69,22 @@ test('primary placement is installed before windows and moves a hidden window be
     bounds.width=1600;let destroyed=false
     assert.throws(()=>app.emit('browser-window-created',{}, {...window,destroy:()=>{destroyed=true}}),/frame does not fit/u)
     assert.equal(destroyed,true)
+  } finally {delete (globalThis as Record<string,unknown>).__tocktutorInstalledPlacement}
+})
+
+test('secondary native proof windows cannot take focus when the app shows them', async () => {
+  const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const app=new EventEmitter(),primary={id:1,workArea:{x:0,y:33,width:1512,height:949}}
+  const electron={app,BrowserWindow:{getAllWindows:()=>[]},screen:{getPrimaryDisplay:()=>primary,getDisplayMatching:()=>primary}}
+  try {
+    installInstalledPrimaryPlacement(electron)
+    for(const id of [1,2]) {
+      let focusable=true,visible=false,focused=false
+      const bounds={x:0,y:33,width:840,height:720}
+      const window=Object.assign(new EventEmitter(),{id,setFocusable:(value:boolean)=>{focusable=value},isFocusable:()=>focusable,isVisible:()=>visible,setPosition:()=>{},getBounds:()=>bounds,hide:()=>{},destroy:()=>{},show:()=>{visible=true;focused=focusable},showInactive:()=>{visible=true}})
+      app.emit('browser-window-created',{},window);window.show()
+      assert.equal(focusable,false);assert.equal(focused,false)
+    }
   } finally {delete (globalThis as Record<string,unknown>).__tocktutorInstalledPlacement}
 })
 
