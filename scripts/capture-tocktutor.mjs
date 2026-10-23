@@ -449,10 +449,11 @@ async function sampleState(page) {
   })
 }
 
-export async function bootstrap(page) {
+export async function bootstrap(page, { readinessOnly = false } = {}) {
   const onboarding = page.getByRole('dialog', { name: 'Choose a Workspace', exact: true })
   const notice = page.getByRole('dialog', { name: 'Internal Testing Notice', exact: true })
-  await onboarding.or(notice).first().waitFor()
+  await onboarding.or(notice).first().waitFor({ timeout: 60000 })
+  if (readinessOnly) return
   if (await notice.isVisible()) {
     await notice.getByRole('button', { name: 'Continue', exact: true }).click()
     await notice.waitFor({ state: 'hidden' })
@@ -525,6 +526,7 @@ export async function captureRun(plan, selected, chromium, { signal } = {}) {
         resources.push({ url: response.url(), origin, bytes })
       })().catch(error => errors.push({ type: 'resource-body', message: String(error) })))
     })
+    await bootstrap(page, { readinessOnly: true }) // Do not reload an unfinished initial navigation.
     await page.reload({ waitUntil: 'domcontentloaded' }) // Observe startup, not only events after capture.
     // Wait for public onboarding; never race a delayed modal with the rail click.
     await bootstrap(page)

@@ -141,6 +141,19 @@ test('public onboarding waits for a delayed workspace dialog and dismisses it be
   assert.ok(tutorOpened)
 })
 
+test('readiness-only bootstrap awaits the initial dialog without dismissing or navigating', async () => {
+  let release!: () => void, waiting = false, settled = false
+  const gate = new Promise<void>(resolve => { release = resolve })
+  const dialog = { or: () => ({ first: () => ({ waitFor: async () => { waiting = true; await gate } }) }) }
+  const page = { getByRole: (role: string) => { assert.equal(role, 'dialog'); return dialog } }
+  const pending = bootstrap(page, { readinessOnly: true }).then(() => { settled = true })
+  assert.equal(waiting, true)
+  assert.equal(settled, false)
+  release()
+  await pending
+  assert.equal(settled, true)
+})
+
 test('all non-edit/save recipes emit their own gallery allowlist through the browser boundary', async () => {
   // A fake external Playwright boundary exercises recipe routing only. It is NOT
   // DOM, screenshot, renderer, native, or whole-app proof. Edit/save recipes need
