@@ -118,7 +118,7 @@ export function pngDimensions(bytes) {
 }
 
 export function classifyCaptureCancellation(url, error, transition, origin) {
-  if (error !== 'net::ERR_ABORTED' || !['open-note', 'create-note'].includes(transition)) return null
+  if (error !== 'net::ERR_ABORTED' || !['open-note', 'create-note', 'save-note', 'restore-note'].includes(transition)) return null
   let parsed
   try { parsed = new URL(url) } catch { return null }
   if (parsed.origin !== origin || !['/api/tocktutorWorkbench/listTree', '/api/tocktutorWorkbench/previewAttachment'].includes(parsed.pathname) || parsed.search || parsed.hash) return null
@@ -258,17 +258,35 @@ export async function executeSurface(page, surface, { plan, capture, budget, onN
     }
     case 'recovery': {
       const original = readFileSync(join(plan.fixtureRoot, paths.comparison), 'utf8')
+      const selectedTab = `[role="tab"][aria-selected="true"]:is([title=${JSON.stringify(paths.comparison)}],[data-tockteam-button-title=${JSON.stringify(paths.comparison)}])`
+      await page.locator(selectedTab).waitFor()
+      const saved = async expected => {
+        const deadline = Date.now() + 10000
+        while (!expected(readFileSync(join(plan.fixtureRoot, paths.comparison), 'utf8'))) {
+          budget(); assert.ok(Date.now() < deadline, 'Expected recovery bytes were not saved')
+          await new Promise(resolve => setTimeout(resolve, 50))
+        }
+        await page.waitForFunction(selector => {
+          const tab = document.querySelector(selector)
+          return tab !== null && !tab.innerText.includes('Unsaved')
+        }, selectedTab)
+      }
       const editor = page.locator('.ProseMirror:visible').first()
       await editor.click(); await editor.press('Meta+End'); await editor.press('Enter')
-      await page.keyboard.insertText('Recovery screenshot setup.'); await page.keyboard.press('Meta+s')
-      await page.waitForFunction(() => ![...document.querySelectorAll('[role="tab"][aria-selected="true"]')].some(tab => tab.innerText.includes('Unsaved')))
+      await page.keyboard.insertText('Recovery screenshot setup.')
+      await navigate('save-note', paths.comparison, async () => {
+        await page.keyboard.press('Meta+s')
+        await saved(text => text.includes('Recovery screenshot setup.'))
+      })
       await command('File Recovery')
       const dialog = page.getByRole('dialog', { name: 'File Recovery', exact: true })
       const option = dialog.getByRole('option', { name: new RegExp(` · save · .* · rev ${plan.files[paths.comparison].slice(0, 8)}$`, 'u') }).first()
       await option.click()
       assert.equal(await dialog.locator('[aria-label="Snapshot Preview"]').textContent(), original)
-      await dialog.getByRole('button', { name: 'Restore Original', exact: true }).click()
-      await page.waitForFunction(() => ![...document.querySelectorAll('[role="tab"][aria-selected="true"]')].some(tab => tab.innerText.includes('Unsaved')))
+      await navigate('restore-note', paths.comparison, async () => {
+        await dialog.getByRole('button', { name: 'Restore Original', exact: true }).click()
+        await saved(text => text === original)
+      })
       assert.equal(readFileSync(join(plan.fixtureRoot, paths.comparison), 'utf8'), original)
       if (!await dialog.isVisible()) await command('File Recovery')
       await option.click()

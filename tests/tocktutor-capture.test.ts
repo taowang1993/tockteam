@@ -11,13 +11,13 @@ type Surface = { id: string; files: string[] }
 
 test('capture accounts only for owned readonly cancellations during explicit note navigation', () => {
   const origin = 'http://127.0.0.1:43210'
-  for (const path of ['listTree', 'previewAttachment']) for (const transition of ['open-note', 'create-note']) {
+  for (const path of ['listTree', 'previewAttachment']) for (const transition of ['open-note', 'create-note', 'save-note', 'restore-note']) {
     assert.equal(classifyCaptureCancellation(`${origin}/api/tocktutorWorkbench/${path}`, 'net::ERR_ABORTED', transition, origin), 'superseded-note-navigation-read')
   }
   for (const [url, error, transition] of [
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_FAILED', 'open-note'],
     [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', null],
-    [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', 'save-note'],
+    [`${origin}/api/tocktutorWorkbench/listTree`, 'net::ERR_ABORTED', 'unscoped-refresh'],
     [`${origin}/api/tocktutorWorkbench/saveDocument`, 'net::ERR_ABORTED', 'create-note'],
     ['http://127.0.0.1:43211/api/tocktutorWorkbench/listTree', 'net::ERR_ABORTED', 'open-note'],
     [`${origin}/api/tocktutorWorkbench/listTree?unexpected=1`, 'net::ERR_ABORTED', 'open-note'],
