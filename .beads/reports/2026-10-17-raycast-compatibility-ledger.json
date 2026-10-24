@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At3bb12de4, bounded mixed-font Tspan source passes40synthetic/40native rows plus516Walker/67provider/56position/41content and noEmit; one attributed line per positioned chunk preserves shaping and aggregate anchors.705sourcepins/37requirements/214verification entries. Prior TockTutor native/online and sealed package evidence is retained at its captured revisions; no rebuild/stage/package for current headers. Real Raycast commands/native/provider/system/human/full acceptance remains open and goal tool blocked.",
+  "checkpoint": "At5c9a8a50, current Mac build/static packaging checks fix2P2defects: npm root notices and quick-stage executable terminal helpers.49pass/1explicitSkip/50total, noEmit0;2442inputs unchanged,205root outputs, complete292383-entry stage census with only2helper modes+package manifest changed;26copiedpairs/47runtime notices/3universalMac12binaries/3bundled identities match.865-member npm archive retains51root/runtime legal-provenance files and current SVG text binary.710sourcepins/37requirements/215verification entries. Full real-command/native/provider/installed/human acceptance and pending behavior choices remain open; goal tool blocked.",
   "goal": {
     "active": true,
     "id": null,
@@ -682,7 +682,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500"
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "bytes": 12397
     },
     {
       "path": "scripts/ueli/check-package-feasibility.mjs",
@@ -690,7 +691,8 @@
     },
     {
       "path": "scripts/ueli/desktop-release-contract.json",
-      "sha256": "bea9f7505d1382ee2ea672199067ec518f388ed11107c9794624f8a1eef634ce"
+      "sha256": "14dd90b64c0b6ff2aecb5f5760755e23aa95197ffdd78c2faaaa7902f0c2cf98",
+      "bytes": 25925
     },
     {
       "path": "src/trusted-raycast-renderer.ts",
@@ -2870,6 +2872,31 @@
       "path": "tests/web-clip-frame.test.ts",
       "sha256": "3fb2fae99b9cc7a077530dfc8f59fbdd14be7c5335e0b244ce56bba6d0b88fc4",
       "bytes": 3691
+    },
+    {
+      "path": "tests/desktop-package-notices.test.ts",
+      "bytes": 6068,
+      "sha256": "bda6b6f043443dcebf6019d292b2d562d4d57d0bf0113011442d7cc91087f8b4"
+    },
+    {
+      "path": "scripts/stage-dsh.mjs",
+      "bytes": 44621,
+      "sha256": "48cf4a4ce867b467c01017a1c62b6ccee4301bf062406fd9fcb1c3705cbdefda"
+    },
+    {
+      "path": "scripts/stage-package-dependencies.mjs",
+      "bytes": 4799,
+      "sha256": "533fed4dd04bf3a4e63a4f30f333b4d51b797f90c4956879e77c176d0c45553f"
+    },
+    {
+      "path": "scripts/stage-package-dependencies.d.mts",
+      "bytes": 655,
+      "sha256": "0ba7f5d2503c204cef5e3561352bdfa9d61aedaf4caff7d35b1aae4173acdbe5"
+    },
+    {
+      "path": "tests/stage-dsh.test.ts",
+      "bytes": 8561,
+      "sha256": "ff473a4a29dbf48f34dd459ad228c591aa4f4e725588c9d9c7c7e63c3289fee4"
     }
   ],
   "verification": {
@@ -11985,6 +12012,58 @@
       "fullSVG": false,
       "fullAcceptance": false,
       "remaining": "Mixed zero/nonzero sizes in one chunk, changed-font strokes, nonuniform paint/child effects, control addressability, non-alphabetic baselines and color-font ink remain unavailable. Root/staged/packaged outputs were not rebuilt; running native menu, installed, command/provider/system/human/full acceptance remains open."
+    },
+    "currentMacBuildPackaging": {
+      "issues": [
+        "tockteam-qwzg.7.18",
+        "tockteam-qwzg.7.18.1",
+        "tockteam-qwzg.7.19"
+      ],
+      "sourceCheckpoint": "5c9a8a507f672e11a2bacbfa08b64c565ff06429",
+      "report": {
+        "path": ".beads/reports/2026-10-24-raycast-mac-build-notices.md",
+        "bytes": 4549,
+        "sha256": "c36511ab7f0d08f11fea9e3c4fa06d0ed0131c81015aae131f603facaf245861"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-24-raycast-mac-build-notices.json",
+        "bytes": 820912,
+        "sha256": "d486c5b0d8d87e0d66d294abbde911f7c88fbca3f0677a5cca73e264115cc2d5"
+      },
+      "confirmedFindings": 2,
+      "fixed": 2,
+      "remainingIntroducedFindings": 0,
+      "allThreeReviewReferencesApplied": true,
+      "tests": 50,
+      "passed": 49,
+      "skipped": 1,
+      "noEmit": true,
+      "sourceInputsUnchanged": 2442,
+      "rootBuilds": 3,
+      "rootOutputs": 205,
+      "initialReproducedOutputs": 205,
+      "finalUnchangedOutputs": 204,
+      "finalAdditionalOutput": "dist/release-package.json",
+      "stageEntries": 292383,
+      "stageChangedEntries": 3,
+      "stageRemovedEntries": 0,
+      "helpersRetain0755": true,
+      "copyPairsMatched": 26,
+      "runtimeNoticeTexts": 47,
+      "noticeSourceCopiesMatched": 46,
+      "labeledSupplementalNotices": 1,
+      "npmArchiveEntries": 865,
+      "npmArchiveBytes": 32615849,
+      "npmArchiveSha256": "8ed2e2b8f9217ec004f832741c92cfd4482c8d212f8e7e271b77f93a1d10809f",
+      "npmNoticeAndProvenanceFiles": 51,
+      "nativeUniversalBinaries": 3,
+      "minimumTarget": "12.0",
+      "productModuleLoaded": false,
+      "GUI": false,
+      "installed": false,
+      "realCommandMatrix": false,
+      "allOwnedRunsStopped": 25,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -13882,10 +13961,11 @@
         "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
         "currentMacBuildAndQuickStage": ".beads/reports/2026-10-21-raycast-final-build.md",
         "privateTockTutorInstalledLifecycle": ".beads/reports/tocktutor-installed-review.json",
-        "currentMacTockTutorNativeOnline": ".beads/reports/tocktutor-webviewer-readable-review-20261024.json"
+        "currentMacTockTutorNativeOnline": ".beads/reports/tocktutor-webviewer-readable-review-20261024.json",
+        "currentMacBuildPackaging": ".beads/reports/2026-10-24-raycast-mac-build-notices.md"
       },
       "beads": "tockteam-qwzg.7",
-      "limitations": "At d9ec24d1, the root build and matching quick stage passed with2430stable inputs and unchanged pinnedNode;26copiedpluginpairs/47notices/3bundledarchiveidentities/3universalbinaryheaders have static evidence in2026-10-21-raycast-final-build.md. Final full-root tests, release package/npm/ASAR/installed notice retention, guarded full Desktop/native/accessibility/installed, real-command matrix, real-provider login/cleanup, two pending behavior decisions and human/full acceptance remain unverified. At13481267, the sealed private Mac package separately passes the TockTutor-only offline27-scene/31-PNG save/quit/reopen lifecycle, with61actors stopped and886outputs/original-and-copy ASAR unchanged. Authenticated first-use suppresses native shortcuts/protocol registration and real account/clipboard/Keychain/Raycast actions; this does not verify the Raycast installed-command matrix, full system installation/native/provider flows or human acceptance. Shared verification helpers are current; see tocktutor-installed-review.json. At07c16cf4, current source d3a59eef has a reproduced206-output root build and fresh private Mac ASAR0a836cf3. Targeted TockTutor Page/Reader/settled Marketplace browsing, pop-out, real PDF/HTML export with injected destinations, dummy-only restricted credential IPC and exact save/two-clean-quit/reopen pass;61actors stopped and886outputs unchanged. This adds no Raycast command/provider/system-dialog/system-installation or human acceptance; historical Oct23 package/lifecycle proof remains tied to its original revision.",
+      "limitations": "At d9ec24d1, the root build and matching quick stage passed with2430stable inputs and unchanged pinnedNode;26copiedpluginpairs/47notices/3bundledarchiveidentities/3universalbinaryheaders have static evidence in2026-10-21-raycast-final-build.md. Final full-root tests, release package/npm/ASAR/installed notice retention, guarded full Desktop/native/accessibility/installed, real-command matrix, real-provider login/cleanup, two pending behavior decisions and human/full acceptance remain unverified. At13481267, the sealed private Mac package separately passes the TockTutor-only offline27-scene/31-PNG save/quit/reopen lifecycle, with61actors stopped and886outputs/original-and-copy ASAR unchanged. Authenticated first-use suppresses native shortcuts/protocol registration and real account/clipboard/Keychain/Raycast actions; this does not verify the Raycast installed-command matrix, full system installation/native/provider flows or human acceptance. Shared verification helpers are current; see tocktutor-installed-review.json. At07c16cf4, current source d3a59eef has a reproduced206-output root build and fresh private Mac ASAR0a836cf3. Targeted TockTutor Page/Reader/settled Marketplace browsing, pop-out, real PDF/HTML export with injected destinations, dummy-only restricted credential IPC and exact save/two-clean-quit/reopen pass;61actors stopped and886outputs unchanged. This adds no Raycast command/provider/system-dialog/system-installation or human acceptance; historical Oct23 package/lifecycle proof remains tied to its original revision. At5c9a8a50, current root build/quick-stage/static npm archive evidence supersedes older current-build wording: two package/staging defects are fixed,205outputs and292383stage entries checked,49tests pass/1explicit optional skip, noEmit0, and865-member npm archive retains exact root/runtime notices plus current menu binary. Current Electron ASAR/system-installed, real commands/providers/native/human and full legal clearance remain unverified; prior sealed package evidence stays revision-bound.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
