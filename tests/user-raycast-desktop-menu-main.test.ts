@@ -193,19 +193,107 @@ test('an explicit Desktop menu activation saves only its settled button and null
   assert.equal(cold.menuRecords().length, 1); assert.equal(f.owner.liveCommandCount, 0); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })
 
-test('an SDK-launched menu does not silently opt its command into saved activation', { timeout: 20000 }, async t => {
-  const f = await commandOwnerFixture(t, actionSource(sourceAction('Open Menu', `await api.launchCommand({name:'menu',type:api.LaunchType.UserInitiated})`)))
+const sdkLaunchTypes = ['userInitiated', 'background'] as const
+
+function installSdkMenu(f: Awaited<ReturnType<typeof commandOwnerFixture>>) {
   const source = join(f.root, 'source'), manifest = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'))
-  manifest.commands.push({ name: 'menu', mode: 'menu-bar' })
+  manifest.commands.push({ name: 'menu', mode: 'menu-bar', arguments: [{ name: 'query', type: 'text', required: true }] })
   writeFileSync(join(source, 'package.json'), JSON.stringify(manifest))
   writeFileSync(join(source, 'icon.png'), readFileSync(new URL('../assets/icon.png', import.meta.url)))
-  writeFileSync(join(source, 'menu.js'), `const React=require('react'),api=require('@raycast/api');exports.default=()=>React.createElement(api.MenuBarExtra,{title:'SDK Menu'})`)
+  writeFileSync(join(source, 'menu.js'), `const React=require('react'),api=require('@raycast/api');exports.default=props=>React.createElement(api.MenuBarExtra,{title:'SDK '+props.arguments.query},React.createElement(api.MenuBarExtra.Item,{title:'SDK Action',onAction:async event=>api.updateCommandMetadata({subtitle:'SDK '+event.type})}))`)
   const selected = f.install.prepare(source, 'source'); f.install.approve(selected.digest); f.install.enable()
-  await f.open(); await f.invoke('Open Menu')
-  await f.waitRuntime(message => message.type === 'ready' && JSON.stringify(message.root).includes('SDK Menu'))
-  assert.deepEqual(f.install.menuRecords(), []); assert.equal(f.owner.liveCommandCount, 2)
-  assert.equal(f.menuSnapshots.at(-1)!.title, 'SDK Menu'); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
-})
+  return selected
+}
+
+for (const launchType of sdkLaunchTypes) {
+  test(`an SDK ${launchType} menu is usable but does not return after restart unless enabled in Settings`, { timeout: 20000 }, async t => {
+    const f = await commandOwnerFixture(t, actionSource(sourceAction('Open Menu', `await api.launchCommand(${sdkMenuRequest(launchType)})`)))
+    installSdkMenu(f)
+    await f.open(); await f.invoke('Open Menu')
+    await f.waitRuntime(message => message.type === 'ready' && JSON.stringify(message.root).includes('SDK ' + launchType))
+    assert.deepEqual(f.install.menuRecords(), [])
+    assert.equal(f.owner.liveCommandCount, 2)
+    const live = f.menuSnapshots.at(-1)!, native = f.nativeMenus.at(-1)!
+    assert.equal(live.title, 'SDK SDK ' + launchType)
+    assert.equal(live.rows[0]!.title, 'SDK Action', 'The opened SDK menu must expose a usable action')
+    f.menuClick(live.generation, live.rows[0]!.eventId, 'left-click')
+    await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'SDK left-click')
+    assert.deepEqual(f.install.menuRecords(), [])
+    assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+
+    await f.owner.close(); f.destroyMenus()
+    assert.equal(native.closed, true, 'Shutdown must close the SDK menu native handle')
+    const cold = new UserRaycastInstall(join(f.root, 'installed'))
+    assert.deepEqual(cold.menuRecords(), [], 'An SDK launch cannot persist saved activation')
+    const managers = f.managers.length, messages = f.runtimeMessages.length, snapshots = f.menuSnapshots.length
+    f.restoreMenus()
+    assert.equal(f.menuSnapshots.length, snapshots, 'Cold restore must not recreate an SDK-only menu')
+    assert.equal(f.managers.length, managers, 'Cold restore must not execute the extension')
+    assert.equal(f.runtimeMessages.length, messages)
+    assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+  })
+
+  test(`an SDK ${launchType} launch preserves a Settings-enabled menu's saved launch and button`, { timeout: 20000 }, async t => {
+    const sourceLaunch = `await api.launchCommand(${sdkMenuRequest(launchType)})`
+    const f = await commandOwnerFixture(t, actionSource(sourceAction('Open Menu', sourceLaunch)))
+    const selected = installSdkMenu(f)
+    const savedLaunch = { launchType: 'background' as const, arguments: { query: 'Saved 李' }, launchContext: { source: 'Settings', nested: ['保存'] }, fallbackText: 'Saved Fallback' }
+    f.install.activateMenu('menu', savedLaunch, selected.digest)
+    f.install.updateMenuButton(selected.extensionId, 'menu', selected.digest, savedLaunch, savedRoot)
+    const state = join(f.root, 'installed', 'state', 'owner-fixture.json.menu-commands.v1.json'), before = readFileSync(state)
+
+    await f.open(); await f.invoke('Open Menu')
+    await f.waitRuntime(message => message.type === 'ready' && JSON.stringify(message.root).includes('SDK ' + launchType))
+    assert.equal(f.menuSnapshots.at(-1)!.title, 'SDK SDK ' + launchType, 'The SDK launch should show its live title')
+    assert.deepEqual(readFileSync(state), before, 'An SDK launch must preserve the saved menu file byte for byte')
+    assert.deepEqual(f.install.menuRecords(), [{ command: 'menu', digest: selected.digest, launch: savedLaunch, button: { title: 'Saved Button', tooltip: 'Saved Help', icon: 'Circle' } }])
+    assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+
+    const native = f.nativeMenus.at(-1)!
+    await f.owner.close(); f.destroyMenus()
+    assert.equal(native.closed, true, 'Shutdown must close the SDK menu native handle')
+    const cold = new UserRaycastInstall(join(f.root, 'installed'))
+    assert.deepEqual(cold.menuRecords()[0]!.launch, savedLaunch)
+    assert.deepEqual(cold.menuRecords()[0]!.button, { title: 'Saved Button', tooltip: 'Saved Help', icon: 'Circle' })
+    const managers = f.managers.length, messages = f.runtimeMessages.length
+    f.restoreMenus()
+    assert.equal(f.menuSnapshots.at(-1)!.title, 'Saved Button', 'Restart must restore the explicitly enabled button')
+    assert.equal(f.managers.length, managers, 'Cold restore must not start extension code')
+    assert.equal(f.runtimeMessages.length, messages)
+    assert.deepEqual(readFileSync(state), before)
+    assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+  })
+
+  test(`an SDK ${launchType} launch cannot re-enable a menu removed from Settings`, { timeout: 20000 }, async t => {
+    const f = await commandOwnerFixture(t, actionSource(sourceAction('Open Menu', `await api.launchCommand(${sdkMenuRequest(launchType)})`)))
+    const selected = installSdkMenu(f), savedLaunch = { launchType: 'userInitiated' as const, arguments: { query: 'Saved' } }
+    f.install.activateMenu('menu', savedLaunch, selected.digest)
+    f.install.updateMenuButton(selected.extensionId, 'menu', selected.digest, savedLaunch, savedRoot)
+    f.install.deactivateMenu('menu', selected.digest)
+    const state = join(f.root, 'installed', 'state', 'owner-fixture.json.menu-commands.v1.json'), before = readFileSync(state)
+
+    await f.open(); await f.invoke('Open Menu')
+    await f.waitRuntime(message => message.type === 'ready' && JSON.stringify(message.root).includes('SDK ' + launchType))
+    assert.deepEqual(f.install.menuRecords(), [])
+    assert.deepEqual(readFileSync(state), before, 'An SDK launch must leave a removed activation removed')
+    const native = f.nativeMenus.at(-1)!, managers = f.managers.length, messages = f.runtimeMessages.length, snapshots = f.menuSnapshots.length
+    await f.owner.close(); f.destroyMenus()
+    assert.equal(native.closed, true)
+    const cold = new UserRaycastInstall(join(f.root, 'installed'))
+    assert.deepEqual(cold.menuRecords(), [])
+    f.restoreMenus()
+    assert.equal(f.menuSnapshots.length, snapshots)
+    assert.equal(f.managers.length, managers)
+    assert.equal(f.runtimeMessages.length, messages)
+    assert.deepEqual(readFileSync(state), before)
+    assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+  })
+}
+
+function sdkMenuRequest(launchType: typeof sdkLaunchTypes[number]): string {
+  const type = launchType === 'background' ? 'Background' : 'UserInitiated'
+  return `{name:'menu',type:api.LaunchType.${type},arguments:{query:'SDK ${launchType}'},context:{source:'SDK',nested:['${launchType}']},fallbackText:'SDK ${launchType} Fallback'}`
+}
 
 test('row and loading patches avoid install scans while a changed settled button uses one authenticated snapshot', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, `exports.default=()=>{const[rows,setRows]=React.useState(0),[loading,setLoading]=React.useState(false),[title,setTitle]=React.useState('Status');return React.createElement(api.MenuBarExtra,{title,isLoading:loading},React.createElement(api.MenuBarExtra.Item,{title:'Rows '+rows,onAction:()=>setRows(value=>value+1)}),React.createElement(api.MenuBarExtra.Item,{title:'Loading',onAction:()=>setLoading(true)}),React.createElement(api.MenuBarExtra.Item,{title:'Button',onAction:()=>{setLoading(false);setTitle('Updated')}}))}`, 'menu-bar')
