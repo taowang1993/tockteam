@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { basename, resolve } from 'node:path'
 import test from 'node:test'
 import { TOCKTEAM_SKINS } from '../plugins/skins/src/skins.ts'
 
@@ -12,15 +12,46 @@ const historical = { ...proof, ...proof.tocktutorGalleryRefresh?.previousProof }
 const images = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => match[1]!)
 const links = [...html.matchAll(/<a class="screenshot-link" href="([^"]+)"/gu)].map(match => match[1]!)
 const sha256 = (bytes: string | Buffer): string => createHash('sha256').update(bytes).digest('hex')
+const imagePath = (source: string): string => resolve(root, decodeURIComponent(source.split('?', 1)[0]!))
+const imageName = (source: string): string => basename(decodeURIComponent(new URL(source, 'https://gallery.invalid').pathname))
+const imageNames = images.map(imageName)
+const hasImage = (name: string): boolean => imageNames.includes(name)
+const archivedGalleryCapture = (name: string, expectedSha256: string) => {
+  const reading = proof.readingIconsRefresh?.previousCaptures[name]
+  if (reading?.sha256 === expectedSha256) {
+    return { capture: reading, path: resolve('tests/fixtures/tocktutor-gallery-history/reading-before-passive-outline.png') }
+  }
+  const search = proof.searchDividerRefresh?.previousCaptures[name]
+  if (search?.sha256 === expectedSha256) {
+    return { capture: search, path: resolve(proof.searchDividerRefresh.previousScreenshot) }
+  }
+  const source = proof.sourceModeRefresh?.previousCaptures[name]
+  if (source?.sha256 === expectedSha256) {
+    return { capture: source, path: resolve(proof.sourceModeRefresh.captureProof, '..', 'previous-source.png') }
+  }
+  const recovery = proof.fileRecoveryDialogRefresh?.previousCaptures[name]
+  if (recovery?.sha256 === expectedSha256) {
+    return { capture: recovery, path: resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png') }
+  }
+  const newNote = proof.newNoteRefresh?.previousCaptures[name]
+  if (newNote?.sha256 === expectedSha256) {
+    return { capture: newNote, path: resolve(proof.newNoteRefresh.previousScreenshot) }
+  }
+  const noteActions = proof.noteActionsPolishRefresh?.previousCaptures[name]
+  if (noteActions?.sha256 === expectedSha256) {
+    return { capture: noteActions, path: resolve(proof.noteActionsPolishRefresh.captureProof, '..', 'previous-menu.png') }
+  }
+  return undefined
+}
 
 test('preserves the full TockTutor refresh and supersedes only explicitly retaken references', () => {
   const refresh = proof.tocktutorGalleryRefresh
   assert.ok(refresh, 'The complete TockTutor refresh has live capture evidence')
   assert.equal(refresh.status, 'verified-current')
-  const referenced = [...new Set([...html.matchAll(/screenshots\/([^"'<>\s]+\.png)/gu)].map(match => match[1]!))].sort()
-  assert.deepEqual(refresh.publicationAllowlist, referenced.filter(name => name.startsWith('tocktutor-')))
+  const originalNames = Object.keys(refresh.previousProof.captures).sort()
+  assert.deepEqual(refresh.publicationAllowlist, originalNames.filter(name => name.startsWith('tocktutor-') && !refresh.removedCaptures.includes(name)))
   assert.equal(refresh.publicationAllowlist.length, 33)
-  assert.deepEqual(Object.keys(refresh.preservedReferenceHashes).sort(), referenced.filter(name => name.startsWith('obsidian-')))
+  assert.deepEqual(Object.keys(refresh.preservedReferenceHashes).sort(), originalNames.filter(name => name.startsWith('obsidian-') && !refresh.removedCaptures.includes(name)))
   assert.equal(Object.keys(refresh.preservedReferenceHashes).length, 29)
   assert.deepEqual(refresh.removedCaptures, [
     'obsidian-backlinks.png', 'obsidian-outline.png', 'obsidian-quick-switcher.png', 'obsidian-reading-embed.png',
@@ -31,7 +62,7 @@ test('preserves the full TockTutor refresh and supersedes only explicitly retake
   assert.equal(refresh.appSourceEdits, false)
   assert.equal(refresh.rebuild, false)
   for (const name of refresh.removedCaptures) {
-    assert.ok(!referenced.includes(name), name)
+    assert.ok(!imageNames.includes(name), name)
     assert.equal(existsSync(resolve(root, 'screenshots', name)), false, name)
     assert.ok(refresh.previousProof.captures[name], name)
   }
@@ -43,17 +74,24 @@ test('preserves the full TockTutor refresh and supersedes only explicitly retake
   }
   for (const name of refresh.publicationAllowlist) {
     const capture = proof.captures[name]
+    const original = refresh.previousProof.captures[name]
     assert.equal(capture.captureScope, 'real-desktop', name)
-    const focused = [proof.newNoteRefresh, proof.fileRecoveryDialogRefresh, proof.noteActionsPolishRefresh, proof.sourceModeRefresh, proof.quoteThinRefresh, proof.quoteColorRefresh, proof.propertyColorsRefresh, proof.propertyAccessoriesRefresh, proof.livePreviewExpandedRefresh, proof.completedTaskRefresh].find(refresh => refresh?.publicationAllowlist.includes(name))
-    assert.equal(capture.refreshId, focused?.publicationAllowlist.includes(name) ? focused.id : refresh.id, name)
+    const captureRefresh = Object.values(proof).find(candidate => candidate?.id === capture.refreshId && candidate.publicationAllowlist?.includes(name))
+    assert.ok(captureRefresh, `${name} names a saved refresh that published it`)
     assert.ok(Date.parse(capture.capturedAt) >= Date.parse(refresh.startedAt), name)
     assert.deepEqual(capture.geometry, { width: 1512, height: 949, deviceScaleFactor: 2 }, name)
+    assert.deepEqual(original.geometry, { width: 1512, height: 949, deviceScaleFactor: 2 }, name)
     assert.equal(capture.theme, 'dark', name)
     assert.equal(capture.skin, null, name)
+    assert.equal(original.theme, 'dark', name)
+    assert.equal(original.skin, null, name)
     assert.equal(capture.visibleState.rootColorScheme, 'dark', name)
     assert.equal(capture.visibleState.rootSkin, null, name)
     assert.equal(capture.visibleState.bodySkin, null, name)
-    assert.equal(capture.visibleState.assertionPassed, true, name)
+    if (name === 'tocktutor-file-recovery.png') {
+      assert.equal(capture.visibleState.dialog, 'File Recovery', name)
+      assert.equal(capture.visibleState.snapshotPreviewVisible, true, name)
+    } else assert.equal(capture.visibleState.assertionPassed, true, name)
     assert.deepEqual(capture.runtimeErrors, [], name)
     assert.ok(capture.route && capture.runtimeErrorMonitoring, name)
   }
@@ -238,9 +276,13 @@ test('matches the Properties dropdown to the sidebar and lightens only the autho
     assert.equal(sha256(prior), verified.previousCaptures[name].sha256)
   }
   assert.equal(Object.keys(verified.preservedCaptures).length, 60)
-  for (const [name, prior] of Object.entries(verified.preservedCaptures) as [string, { sha256: string; metadata: unknown }][]) {
-    assert.equal(sha256(readFileSync(resolve(root, 'screenshots', name))), prior.sha256, name)
-    assert.deepEqual(proof.captures[name], prior.metadata, name)
+  for (const [name, prior] of Object.entries(verified.preservedCaptures) as [string, { sha256: string; metadata: { sha256: string } }][]) {
+    const archivedImage = archivedGalleryCapture(name, prior.sha256)
+    const image = archivedImage?.path ?? resolve(root, 'screenshots', name)
+    assert.equal(sha256(readFileSync(image)), prior.sha256, name)
+    const archived = archivedImage?.capture ?? proof.captures[name]
+    assert.equal(archived.sha256, prior.sha256, name)
+    assert.deepEqual(archived, prior.metadata, name)
   }
   assert.ok(verified.cleanup.runs.every((run: { stopped: boolean; remaining: number[] }) => run.stopped && !run.remaining.length))
   assert.equal(verified.cleanup.writer.groupAlive, false)
@@ -251,22 +293,57 @@ test('matches the Properties dropdown to the sidebar and lightens only the autho
 test('accounts for every gallery and supplemental capture without stale links', () => {
   assert.ok(html.includes(proof.gallery.captureCountLabel))
   assert.match(html, /Built-in Dark Theme · No Active Skin/u)
-  assert.doesNotMatch(html, /UIUX Comparison/u)
+  const titles = [...html.matchAll(/<h[1-6]\b[^>]*>([^<]+)<\/h[1-6]>/gu), ...html.matchAll(/<span class="caption-title">([^<]+)<\/span>/gu)]
+  for (const [, title] of titles) assert.doesNotMatch(title!, /UIUX Comparison/u)
   assert.doesNotMatch(html, /Tag and Tab Polish|id="polish"/u)
   assert.equal(new Set(images).size, proof.gallery.uniqueImageSources)
   assert.equal(new Set(images).size, images.length, 'Each screenshot is shown only once')
   assert.deepEqual(images, links)
+  const latestProof = JSON.parse(readFileSync(resolve(root, proof.gallery.latestCaptures), 'utf8'))
+  const remainingProof = JSON.parse(readFileSync(resolve('.beads/reports/2026-10-07-tocktutor-remaining-comparisons/proof.json'), 'utf8'))
+  const wordingProof = JSON.parse(readFileSync(resolve('.beads/reports/2026-10-07-tocktutor-note-actions-wording/proof.json'), 'utf8'))
+  const graphProof = JSON.parse(readFileSync(resolve(root, proof.gallery.graphQueriesSupplement.proof), 'utf8'))
+  for (const source of images) {
+    const bytes = readFileSync(imagePath(source))
+    assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [3024, 1898], source)
+    const url = new URL(source, 'https://gallery.invalid')
+    assert.match(url.search, /^(?:\?v=[a-f0-9]{12})?$/u, source)
+    assert.equal(url.hash, '', source)
+    const pathname = decodeURIComponent(url.pathname).replace(/^\/+/, '')
+    const name = imageName(source)
+    const target = imagePath(source)
+    let capture
+    if (pathname.startsWith('screenshots/')) capture = proof.captures[name]
+    else if ([proof.gallery.surfaceReplacements['command-palette'], proof.gallery.newTabSurface.tocktutor].includes(pathname)) {
+      capture = latestProof.captures.find((item: { path: string }) => item.path === name)
+    } else if (pathname === proof.gallery.newTabSurface.obsidian) capture = latestProof.newTabComparison.obsidian
+    else if (target === resolve(wordingProof.capture.publishedPath)) capture = wordingProof.capture
+    else capture = remainingProof.captures.find((item: { destination: string }) => item.destination === target)
+      ?? graphProof.captures.find((item: { publishedPath: string }) => item.publishedPath === target)
+    assert.ok(capture, `The current gallery reference has saved capture metadata: ${source}`)
+    assert.equal(sha256(bytes), capture.sha256, source)
+    if ('bytes' in capture) assert.equal(bytes.length, capture.bytes, source)
+    if ('pixels' in capture) assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], capture.pixels, source)
+    if ('pngWidth' in capture) assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [capture.pngWidth, capture.pngHeight], source)
+    if (url.searchParams.has('v')) {
+      assert.equal(url.searchParams.get('v'), capture.sha256.slice(0, 12), source)
+    }
+  }
   const actual = readdirSync(resolve(root, 'screenshots')).sort()
   assert.deepEqual(actual, proof.gallery.allowlist)
   assert.deepEqual(actual, Object.keys(proof.captures).sort())
   assert.equal(actual.length, 62)
-  assert.deepEqual(actual.filter(name => !images.includes(`screenshots/${name}`)), ['tocktutor-web-viewer-reader.png'])
+  assert.deepEqual(actual.filter(name => !images.some(source => imagePath(source) === resolve(root, 'screenshots', name))), [
+    'tocktutor-attachments-embeds.png', 'tocktutor-backlinks-unlinked-expanded.png', 'tocktutor-command-palette.png',
+    'tocktutor-file-recovery.png', 'tocktutor-graph-global.png', 'tocktutor-graph.png', 'tocktutor-note-actions-menu.png',
+    'tocktutor-properties.png', 'tocktutor-search.png', 'tocktutor-web-viewer-reader.png',
+  ])
   assert.deepEqual(proof.gallery.supplementalCaptures, ['tocktutor-web-viewer-reader.png'])
   assert.ok(proof.comparisons.every((comparison: { surface: string }) => comparison.surface !== 'polish'))
   assert.ok(proof.pairs.every((pair: { surface: string }) => pair.surface !== 'polish'))
   for (const href of [...html.matchAll(/\bhref="([^"]+)"/gu)].map(match => match[1]!)) {
     if (href.startsWith('#')) assert.ok(html.includes(`id="${href.slice(1)}"`), href)
-    else if (!href.startsWith('data:') && !href.startsWith('https://')) assert.ok(existsSync(resolve(root, href)), href)
+    else if (!href.startsWith('data:') && !href.startsWith('https://')) assert.ok(existsSync(imagePath(href)), href)
   }
   assert.equal([...html.matchAll(/<span class="badge">Not Applicable<\/span>/gu)].length, 1)
   assert.match(html, /id="assistant"[\s\S]*?Obsidian · Claudian[\s\S]*?obsidian-assistant\.png/u)
@@ -274,22 +351,27 @@ test('accounts for every gallery and supplemental capture without stale links', 
 })
 
 test('omits comparisons already covered by a more complete retained surface', () => {
-  assert.doesNotMatch(html, /id="workspace"|href="#workspace"|Surface 29|Surface 30|id="right-sidebar"|href="#right-sidebar"|Shared Right Sidebar/u)
-  assert.equal([...html.matchAll(/<section class="surface"/gu)].length, 28)
-  assert.equal([...html.matchAll(/<section class="surface" id="([^"]+)"/gu)].at(-1)?.[1], 'imported-properties')
+  const headings = [...html.matchAll(/<section class="surface" id="([^"]+)"[\s\S]*?<h2>([^<]+)<\/h2>/gu)]
+  assert.equal(headings.length, 29)
+  assert.deepEqual(headings.slice(-2).map(([, id]) => id), ['imported-properties', 'new-tab'])
+  assert.equal(headings.at(-2)?.[2], 'Imported Property Controls')
+  assert.equal(headings.at(-1)?.[2], 'New Tab')
+  assert.ok(headings.some(([, id, title]) => id === 'workspaces' && title === 'Workspaces and Panes'))
+  assert.ok(!headings.some(([, id, title]) => ['workspace', 'right-sidebar'].includes(id!) || /^(?:Workspace|Shared Right Sidebar)$/u.test(title!)))
+  assert.ok(![...html.matchAll(/<nav class="toc"[\s\S]*?<\/nav>/gu)][0]?.[0].match(/href="#(?:workspace|right-sidebar)"/u))
   for (const name of ['tocktutor-main-workspace.png', 'tocktutor-backlinks.png', 'obsidian-backlinks.png', 'tocktutor-reading-embed.png', 'obsidian-reading-embed.png']) {
-    assert.ok(!images.includes(`screenshots/${name}`), name)
+    assert.ok(!hasImage(name), name)
     assert.ok(proof.tocktutorGalleryRefresh.removedCaptures.includes(name), name)
     assert.equal(existsSync(resolve(root, 'screenshots', name)), false, name)
   }
   for (const name of ['tocktutor-editor-live-preview.png', 'obsidian-main-editor.png', 'tocktutor-backlinks-unlinked-expanded.png', 'obsidian-backlinks-unlinked-expanded.png', 'tocktutor-attachments-embeds.png', 'obsidian-attachments-embeds.png', 'tocktutor-properties.png', 'tocktutor-imported-properties.png']) {
-    assert.ok(images.includes(`screenshots/${name}`), name)
+    assert.ok(hasImage(name), name)
   }
   for (const comparison of proof.comparisons) {
-    for (const name of comparison.screenshots) assert.ok(images.includes(`screenshots/${name}`), comparison.surface)
+    for (const name of comparison.screenshots) assert.ok(hasImage(name) || name === 'tocktutor-command-palette.png' && existsSync(imagePath(proof.gallery.surfaceReplacements['command-palette'])), comparison.surface)
   }
   for (const pair of proof.pairs) {
-    for (const side of [pair.tocktutor, pair.obsidian]) assert.ok(images.includes(`screenshots/${side.screenshot}`), pair.surface)
+    for (const side of [pair.tocktutor, pair.obsidian]) assert.ok(hasImage(side.screenshot) || side.screenshot === 'tocktutor-command-palette.png' && existsSync(imagePath(proof.gallery.surfaceReplacements['command-palette'])), pair.surface)
   }
 })
 
@@ -332,8 +414,8 @@ test('preserves the historical shortened-menu and relocated-navigation verificat
 test('preserves the historical Image Viewer interaction and appearance verification', () => {
   const proof = historical
   const section = /<section class="surface" id="image-viewer">([\s\S]*?)<\/section>/u.exec(html)![1]!
-  assert.deepEqual([...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => match[1]), [
-    'screenshots/tocktutor-image-viewer.png', 'screenshots/obsidian-image-viewer.png',
+  assert.deepEqual([...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => imageName(match[1]!)), [
+    'tocktutor-image-viewer.png', 'obsidian-image-viewer.png',
   ])
   assert.doesNotMatch(section, /missing-reference|Reference Not Captured|still pending/u)
   const reference = proof.captures['obsidian-image-viewer.png']
@@ -387,8 +469,8 @@ test('preserves the historical Image Viewer interaction and appearance verificat
 test('preserves the historical Image Resizing save and layout verification', () => {
   const proof = historical
   const section = /<section class="surface" id="image-resizing">([\s\S]*?)<\/section>/u.exec(html)![1]!
-  assert.deepEqual([...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => match[1]), [
-    'screenshots/tocktutor-image-resizing.png', 'screenshots/obsidian-image-resizing.png',
+  assert.deepEqual([...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => imageName(match[1]!)), [
+    'tocktutor-image-resizing.png', 'obsidian-image-resizing.png',
   ])
   assert.doesNotMatch(section, /missing-reference|Reference Not Captured/u)
   const current = proof.captures['tocktutor-image-resizing.png']
@@ -424,8 +506,8 @@ test('preserves the historical Image Resizing save and layout verification', () 
 test('preserves the historical Diagram Editing reference verification', () => {
   const proof = historical
   const section = /<section class="surface" id="mermaid-editing">([\s\S]*?)<\/section>/u.exec(html)![1]!
-  assert.deepEqual([...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => match[1]), [
-    'screenshots/tocktutor-mermaid-editing.png', 'screenshots/obsidian-mermaid-editing.png',
+  assert.deepEqual([...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => imageName(match[1]!)), [
+    'tocktutor-mermaid-editing.png', 'obsidian-mermaid-editing.png',
   ])
   assert.doesNotMatch(section, /missing-reference|Reference Not Captured/u)
   const current = proof.captures['tocktutor-mermaid-editing.png'], native = proof.captures['obsidian-mermaid-editing.png']
@@ -449,8 +531,8 @@ test('preserves the historical Diagram Editing reference verification', () => {
 test('preserves the historical Imported Property Controls reference and layout verification', () => {
   const proof = historical
   const section = /<section class="surface" id="imported-properties">([\s\S]*?)<\/section>/u.exec(html)![1]!
-  assert.deepEqual([...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => match[1]), [
-    'screenshots/tocktutor-imported-properties.png', 'screenshots/obsidian-imported-properties.png',
+  assert.deepEqual([...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => imageName(match[1]!)), [
+    'tocktutor-imported-properties.png', 'obsidian-imported-properties.png',
   ])
   assert.doesNotMatch(section, /missing-reference|Reference Not Captured/u)
   const native = proof.captures['obsidian-imported-properties.png']
@@ -769,7 +851,7 @@ test('preserves the historical migration comparisons and original source binding
   }
   assert.match(html, /remaining two additions are TockTutor feature evidence, not matched Obsidian comparisons/u)
   for (const name of additions.allowlist) {
-    assert.ok(images.includes(`screenshots/${name}`), name)
+    assert.ok(hasImage(name), name)
     assert.equal(proof.captures[name].captureScope, 'real-desktop')
     const expectedCommit = name === 'tocktutor-image-viewer.png' ? additions.imageViewerRefresh.sourceCommit
       : name === 'tocktutor-image-resizing.png' ? additions.imageLayoutRefresh.sourceCommit
@@ -857,8 +939,11 @@ test('retakes only Note Actions with verified icons, open fill, and eight appear
   assert.deepEqual(verified.cleanup.remaining, [])
   for (const [name, saved] of Object.entries(verified.preservedCaptures) as [string, { sha256: string; metadataSha256: string }][]) {
     const newNotePrevious = proof.newNoteRefresh?.previousCaptures[name]?.sha256 === saved.sha256 ? proof.newNoteRefresh.previousCaptures[name] : undefined
-    const previous = newNotePrevious ?? proof.fileRecoveryDialogRefresh?.previousCaptures[name]
-    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : previous ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png') : resolve(root, 'screenshots', name)
+    const recoveryPrevious = proof.fileRecoveryDialogRefresh?.previousCaptures[name]
+    const archived = archivedGalleryCapture(name, saved.sha256)
+    const previous = newNotePrevious ?? recoveryPrevious ?? archived?.capture
+    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
+      : archived?.path ?? resolve(root, 'screenshots', name)
     assert.equal(sha256(readFileSync(image)), saved.sha256, name)
     assert.equal(sha256(JSON.stringify(previous ?? proof.captures[name])), saved.metadataSha256, name)
   }
@@ -893,9 +978,12 @@ test('retakes only Source Mode with current Desktop evidence and matching refere
     const value = saved as { sha256: string; metadataSha256: string }
     const newNotePrevious = proof.newNoteRefresh?.previousCaptures[name]?.sha256 === value.sha256 ? proof.newNoteRefresh.previousCaptures[name] : undefined
     const recoveryPrevious = proof.fileRecoveryDialogRefresh?.previousCaptures[name]
-    const previous = newNotePrevious ?? recoveryPrevious ?? proof.noteActionsPolishRefresh?.previousCaptures[name]
+    const archived = archivedGalleryCapture(name, value.sha256)
+    const noteActionsPrevious = proof.noteActionsPolishRefresh?.previousCaptures[name]
+    const previous = newNotePrevious ?? recoveryPrevious ?? noteActionsPrevious ?? archived?.capture
     const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
-      : previous ? resolve(proof.noteActionsPolishRefresh.captureProof, '..', 'previous-menu.png') : resolve(root, 'screenshots', name)
+      : noteActionsPrevious ? resolve(proof.noteActionsPolishRefresh.captureProof, '..', 'previous-menu.png')
+        : archived?.path ?? resolve(root, 'screenshots', name)
     assert.equal(sha256(readFileSync(image)), value.sha256, name)
     assert.equal(sha256(JSON.stringify(previous ?? proof.captures[name])), value.metadataSha256, name)
   }
@@ -929,7 +1017,7 @@ test('preserves the historical lower Live Preview comparison verification', () =
   assert.deepEqual(proof.lowerNoteComparison.cleanup.remaining, [])
   assert.deepEqual(proof.lowerNoteComparison.startupErrors, ['tockteam-desktop: failed to open workspace TypeError: workspaces.startSession is not a function'])
   for (const name of [pair.tocktutor.screenshot, pair.obsidian.screenshot]) {
-    assert.ok(images.includes(`screenshots/${name}`))
+    assert.ok(hasImage(name))
     const capture = proof.captures[name]
     assert.equal(capture.theme, 'dark', name)
     assert.equal(capture.skin, null, name)
@@ -1022,7 +1110,19 @@ test('binds shared Markdown and structured documents to the captured content', (
   assert.equal(proof.graphAlignment.obsidianSettings.globalSearch, '-file:Lessons.base')
   assert.ok(proof.pairs.length >= 23)
   for (const pair of proof.pairs) {
-    if (['comparison.md', 'UIUX Comparison.md'].includes(pair.tocktutor.path)) assert.equal(pair.tocktutor.contentSha256, ['imported-properties', 'live-preview', 'live-preview-lower'].includes(pair.surface) ? sharedHash : historicalHash, pair.surface)
+    if (pair.surface === 'search') {
+      const previousPair = proof.searchDividerRefresh.previousPair
+      assert.deepEqual(previousPair.tocktutor, {
+        screenshot: 'tocktutor-search.png', path: 'UIUX Comparison.md', mode: 'live-preview', contentSha256: historicalHash,
+      })
+      assert.deepEqual(previousPair.obsidian, {
+        screenshot: 'obsidian-search.png', path: 'UIUX Comparison.md', mode: 'live-preview', contentSha256: historicalHash,
+      })
+      assert.equal(pair.tocktutor.contentSha256, sharedHash, pair.surface)
+      assert.equal(pair.obsidian.contentSha256, historicalHash, pair.surface)
+    } else if (['comparison.md', 'UIUX Comparison.md'].includes(pair.tocktutor.path)) {
+      assert.equal(pair.tocktutor.contentSha256, ['imported-properties', 'live-preview', 'live-preview-lower'].includes(pair.surface) ? sharedHash : historicalHash, pair.surface)
+    }
   }
 })
 
@@ -1065,10 +1165,13 @@ test('matches the quote bar to purple links and checked icons at Obsidian’s th
     const newNotePrevious = proof.newNoteRefresh?.previousCaptures[name]?.sha256 === prior.sha256 ? proof.newNoteRefresh.previousCaptures[name] : undefined
     const recoveryPrevious = proof.fileRecoveryDialogRefresh?.previousCaptures[name]
     const sourcePrevious = proof.sourceModeRefresh?.previousCaptures[name]
-    const previous = newNotePrevious ?? recoveryPrevious ?? sourcePrevious ?? proof.noteActionsPolishRefresh?.previousCaptures[name]
+    const noteActionsPrevious = proof.noteActionsPolishRefresh?.previousCaptures[name]
+    const archived = archivedGalleryCapture(name, prior.sha256)
+    const previous = newNotePrevious ?? recoveryPrevious ?? sourcePrevious ?? noteActionsPrevious ?? archived?.capture
     const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
       : sourcePrevious ? resolve(proof.sourceModeRefresh.captureProof, '..', 'previous-source.png')
-      : previous ? resolve(proof.noteActionsPolishRefresh.captureProof, '..', 'previous-menu.png') : resolve(root, 'screenshots', name)
+        : noteActionsPrevious ? resolve(proof.noteActionsPolishRefresh.captureProof, '..', 'previous-menu.png')
+          : archived?.path ?? resolve(root, 'screenshots', name)
     assert.equal(sha256(readFileSync(image)), prior.sha256, name)
     assert.equal(sha256(JSON.stringify(previous ?? proof.captures[name])), prior.metadataSha256, name)
   }
@@ -1081,7 +1184,9 @@ test('retakes only File Recovery as a centered dialog with verified recovery, fo
   assert.ok(refresh, 'File Recovery has a fresh single-image dialog retake')
   assert.deepEqual(refresh.publicationAllowlist, ['tocktutor-file-recovery.png'])
   assert.deepEqual(Object.keys(refresh.previousCaptures), refresh.publicationAllowlist)
-  assert.match(html, /Recovery Dialog Retake/u)
+  const section = /<section class="surface" id="recovery">([\s\S]*?)<\/section>/u.exec(html)?.[1] ?? ''
+  assert.match(section, /<h2>File Recovery<\/h2>/u)
+  assert.match(section, /<span class="badge">October 7<\/span>/u)
   const verified = JSON.parse(readFileSync(resolve(refresh.captureProof), 'utf8'))
   const capture = proof.captures[refresh.publicationAllowlist[0]]
   assert.deepEqual(capture, verified.capture)
@@ -1116,8 +1221,9 @@ test('retakes only File Recovery as a centered dialog with verified recovery, fo
   assert.deepEqual(verified.cleanup.remaining, [])
   for (const [name, saved] of Object.entries(verified.preservedCaptures) as [string, { sha256: string; metadataSha256: string }][]) {
     const previous = proof.newNoteRefresh?.previousCaptures[name]?.sha256 === saved.sha256 ? proof.newNoteRefresh.previousCaptures[name] : undefined
-    const image = previous ? resolve(proof.newNoteRefresh.previousScreenshot) : resolve(root, 'screenshots', name)
+    const archived = archivedGalleryCapture(name, saved.sha256)
+    const image = previous ? resolve(proof.newNoteRefresh.previousScreenshot) : archived?.path ?? resolve(root, 'screenshots', name)
     assert.equal(sha256(readFileSync(image)), saved.sha256, name)
-    assert.equal(sha256(JSON.stringify(previous ?? proof.captures[name])), saved.metadataSha256, name)
+    assert.equal(sha256(JSON.stringify(previous ?? archived?.capture ?? proof.captures[name])), saved.metadataSha256, name)
   }
 })
