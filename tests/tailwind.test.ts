@@ -244,7 +244,7 @@ test('owned browser components use Tailwind utilities in markup', () => {
   )
 })
 
-test('Tailwind is the only first-party browser stylesheet', () => {
+test('Tailwind owns shared surface styles and isolated documents keep explicit local sheets', () => {
   const files = [
     ...sourceFiles(join(root, 'src')),
     ...sourceFiles(join(root, 'web')),
@@ -264,6 +264,13 @@ test('Tailwind is the only first-party browser stylesheet', () => {
   const styleElements = browserSources
     .filter(file => /<style[\s>]/u.test(readFileSync(file, 'utf8')))
     .map(file => relative(root, file).split(sep).join('/'))
-  assert.deepEqual(styleElements, ['src/splash.html'])
+  // These standalone documents cannot inherit the workbench sheet. Their own
+  // tests enforce passive content, bounded layout, theme tokens and exact CSPs.
+  assert.deepEqual(styleElements, [
+    'src/splash.html',
+    'src/user-raycast-alert-document.ts',
+    'src/user-raycast-hud-document.ts',
+    'src/web-clip-frame.ts',
+  ])
   assert.match(readFileSync(join(root, 'src', 'splash.html'), 'utf8'), /__TOCKTEAM_TAILWIND_CSS__/u)
 })
