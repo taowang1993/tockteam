@@ -76,7 +76,7 @@ test('preserves the full TockTutor refresh and supersedes only explicitly retake
     const capture = proof.captures[name]
     const original = refresh.previousProof.captures[name]
     assert.equal(capture.captureScope, 'real-desktop', name)
-    const captureRefresh = Object.values(proof).find(candidate => candidate?.id === capture.refreshId && candidate.publicationAllowlist?.includes(name))
+    const captureRefresh = Object.values<{ id?: string; publicationAllowlist?: string[] }>(proof).find(candidate => candidate?.id === capture.refreshId && candidate.publicationAllowlist?.includes(name))
     assert.ok(captureRefresh, `${name} names a saved refresh that published it`)
     assert.ok(Date.parse(capture.capturedAt) >= Date.parse(refresh.startedAt), name)
     assert.deepEqual(capture.geometry, { width: 1512, height: 949, deviceScaleFactor: 2 }, name)
