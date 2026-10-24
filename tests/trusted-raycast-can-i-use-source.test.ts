@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawn, execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { isBuiltin } from 'node:module'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -72,7 +73,8 @@ process.stdin.on('end', () => process.exit(0));
         '@tockteam/trusted-raycast-can-i-use-source': join(repository, 'src/trusted-raycast-can-i-use-source.ts'),
       }, plugins: [trustedRaycastCanIUseAliases()], logLevel: 'silent' })
     const imports = Object.values(built.metafile!.outputs).flatMap(output => output.imports.map(value => value.path))
-    assert.deepEqual([...new Set(imports)].sort(), reconciled ? ['react', 'react-reconciler', 'react/jsx-runtime'] : ['react', 'react/jsx-runtime'])
+    // The owned Node child may use standard libraries; reviewed React remains its only external package runtime.
+    assert.deepEqual([...new Set(imports.filter(specifier => !isBuiltin(specifier)))].sort(), reconciled ? ['react', 'react-reconciler', 'react/jsx-runtime'] : ['react', 'react/jsx-runtime'])
     const derivedSha = sha(readTrustedRaycastFile(probe))
     const registry = new TrustedRaycastCanIUseActionRegistry()
     const context = { extensionId: 'can-i-use', command: 'index', sessionId: 'source-proof', workspaceId: 'no-workspace', snapshotIdentity: TRUSTED_RAYCAST_CAN_I_USE_ASSET.sha256, snapshotGeneration: 0 }

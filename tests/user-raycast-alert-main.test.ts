@@ -147,6 +147,7 @@ test('the isolated alert preload bundle contains only its renderer, image valida
       join(repo, 'src/user-raycast-alert-preload.ts'), join(repo, 'src/user-raycast-alert-renderer.ts'),
       join(repo, 'src/user-raycast-file-icon-contract.ts'), join(repo, 'src/user-raycast-files.ts'),
       join(repo, 'src/user-raycast-grid-content.ts'), join(repo, 'src/user-raycast-svg-content.ts'),
+      join(repo, 'src/user-raycast-svg-declarations.ts'),
     ].sort())
     assert.equal(result.outputFiles.length, 1)
     assert.ok(!result.outputFiles[0]!.text.includes('node:crypto'))

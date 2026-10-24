@@ -37,6 +37,7 @@ const inputNames = [
   'src/user-raycast-item-icon.ts',
   'src/user-raycast-launch.ts', 'src/user-raycast-list-accessories.ts', 'src/user-raycast-oauth.ts', 'src/user-raycast-read.ts', 'src/user-raycast-selection.ts', 'src/user-raycast-shortcut.ts',
   'src/user-raycast-menu-symbol.ts', 'src/user-raycast-oauth-client.ts', 'src/user-raycast-oauth-credential-contract.ts', 'src/user-raycast-oauth-tokens.ts',
+  'src/user-raycast-source-limits.ts', 'src/user-raycast-source-url.ts',
   'src/user-raycast-toast-contract.ts', 'src/user-raycast-toast.ts', 'src/user-raycast-unavailable-services.ts',
   'src/user-raycast-window-contract.ts',
 ].sort()
