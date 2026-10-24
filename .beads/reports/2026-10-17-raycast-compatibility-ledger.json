@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At 337328dd8b2ecbc1dde2a035a6b638335bb1cd5b, the user-selected identified-only automatic Form persistence policy is implemented and independently checked: 221 affected tests passed with one explicit optional skip, 9 independent checks passed, and noEmit passed. A fresh macOS build preserves all 2452 inputs and 292383 stage entries, with seven expected changes among 205 root outputs. 720 source pins and 37 requirement groups remain tracked. The earlier bounded root suite (5313 passed, one environment-blocked graphical check, 45 skips) and private packages retain their historical source checkpoints. Guarded Mac/native/installed, real commands/providers, the separate menu-lifetime choice, dynamic Form identity and human/full acceptance remain incomplete.",
+  "checkpoint": "At 34151da1d1e3451239e4ae488126fe72566fd4cf, both pending product choices are answered: identified-only automatic Form persistence and explicit-enable-only SDK menu restoration after restart. Existing menu runtime behavior already matches the chosen rule; six new cases and 173 affected checks pass, with noEmit. This slice changes only tests/reference and preserves 205 existing output files and five selected staged files; no new build, root, native or installed proof is claimed. The Form policy source/build checkpoint remains 337328dd and its separate report. 720 source pins and 37 requirement groups remain tracked. Dynamic Form identity, guarded Mac/native/installed behavior, real commands/providers and human/full acceptance remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -270,7 +270,7 @@
     },
     {
       "path": "tests/user-raycast-desktop-menu-main.test.ts",
-      "sha256": "0c24e4fe551bd1f61cec66dd7bc1297157729a961c9dc9a22d93b1516e373ed4"
+      "sha256": "fc6c2eb73dcda6f941ede4b1dd03b2aded3a3eab86b42b14d0aceddb19f688bf"
     },
     {
       "path": "tests/user-raycast-menu-build.test.ts",
@@ -2786,8 +2786,8 @@
     },
     {
       "path": ".agents/references/tocklauncher.md",
-      "bytes": 113214,
-      "sha256": "88c17443f28839d0ac94989210133321079d43d1d7defb51dfbfe5c21870d5d9"
+      "bytes": 113787,
+      "sha256": "39c6fe5d654cf8c54fc50b101074a8475676b9bc55cd7471d1ea3e2adc4585fd"
     },
     {
       "path": "src/user-raycast-oauth-host.ts",
@@ -9564,9 +9564,7 @@
         "Native-menu SVG"
       ],
       "allMembersAudited": false,
-      "pendingPolicies": [
-        "SDK-launched menu persistence/lifetime"
-      ],
+      "pendingPolicies": [],
       "fullAcceptance": false,
       "memberEvidenceAccountedFor": true,
       "memberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
@@ -9587,7 +9585,9 @@
       "nativeSVGDrawingModel": ".beads/reports/2026-10-20-raycast-svg-drawing-model.md",
       "nativeSVGSnapshotAdmission": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md",
       "nativeSVGDrawingSource": ".beads/reports/2026-10-20-raycast-svg-native-use.md",
-      "unidentifiedFormsPolicyResolved": ".beads/reports/2026-10-25-raycast-form-identity.md"
+      "unidentifiedFormsPolicyResolved": ".beads/reports/2026-10-25-raycast-form-identity.md",
+      "sdkMenuRestartPolicyResolved": ".beads/reports/2026-10-25-raycast-menu-restart-policy.md",
+      "remainingMenuScope": "SDK restart preference is resolved by the October25 explicit-enable-only choice. Other SDK/Color Picker lifecycle behavior and actual native/installed/human acceptance remain partial or unverified."
     },
     "pickerSelectedValue": {
       "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
@@ -12294,6 +12294,65 @@
       "fullRequirementAudit": false,
       "fullAcceptance": false,
       "priorRootAndPackageEvidence": "Historical source checkpoints; not refreshed or promoted by this policy slice."
+    },
+    "sdkMenuRestartPolicy": {
+      "issue": "tockteam-qwzg.8.14.14",
+      "sourceCheckpoint": "34151da1d1e3451239e4ae488126fe72566fd4cf",
+      "decision": {
+        "date": "2026-10-25",
+        "question": "When an extension opens a menu in the Mac menu bar, should that menu return automatically after TockTeam restarts?",
+        "answer": "Only If I Enabled It in Settings (Recommended)",
+        "scope": "Menus opened through an extension SDK launch; existing explicit manual Host activation remains supported.",
+        "policy": "An SDK launch never creates or changes a durable restart activation. Only an existing explicit activation may restore with its saved launch and settled button. An SDK launch cannot re-enable a removed activation."
+      },
+      "report": {
+        "path": ".beads/reports/2026-10-25-raycast-menu-restart-policy.md",
+        "bytes": 6010,
+        "sha256": "410669c5e06a4c84ad3e6f3268dae841ab6367ebc3cf8178f1c7af845abe0590"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-25-raycast-menu-restart-policy.json",
+        "bytes": 80620,
+        "sha256": "61be443608e5801abb683272749dcac8c450f09f942889130e80c431b7602567"
+      },
+      "productionCodeChanged": false,
+      "existingBehaviorConfirmed": true,
+      "confirmedFindings": 0,
+      "remainingIntroducedFindings": 0,
+      "focused": {
+        "tests": 6,
+        "suites": 0,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "parentAffected": {
+        "tests": 173,
+        "suites": 0,
+        "pass": 173,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "noEmit": true,
+      "allThreeReviewReferencesApplied": true,
+      "unrelatedTrackedUnchanged": 4435,
+      "existingOutputFilesUnchanged": 205,
+      "selectedStageFilesUnchanged": 5,
+      "allOwnedRunsStopped": 5,
+      "productBuildPerformed": false,
+      "GUI": false,
+      "screenshot": false,
+      "installed": false,
+      "actualNativeEffects": false,
+      "realCommandMatrix": false,
+      "providers": false,
+      "humanAcceptance": false,
+      "fullRequirementAudit": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -13598,13 +13657,14 @@
         "nativeMenuSVGUse": ".beads/reports/2026-10-20-raycast-svg-native-use.md",
         "nativeMenuSVGGradients": ".beads/reports/2026-10-20-raycast-svg-native-gradients.md",
         "nativeMenuSVGMaskConsumer": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md",
-        "nativeMenuSVGStyledText": ".beads/reports/2026-10-24-raycast-svg-styled-text.md"
+        "nativeMenuSVGStyledText": ".beads/reports/2026-10-24-raycast-svg-styled-text.md",
+        "sdkMenuRestartPolicy": ".beads/reports/2026-10-25-raycast-menu-restart-policy.md"
       },
       "beads": "tockteam-qwzg.8",
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
       "genericMenuRefreshBeads": "tockteam-qwzg.8.14",
       "macMenuBeads": "tockteam-qwzg.8.14.2",
-      "limitations": "Primitive native projection, saved/idle/prepared rows, action/open queues and activated generic refresh/backoff are source/first-party-child/fake-native verified. Actual AppKit sizing/shortcuts/Option/mouse/keyboard/tracking/accessibility and Electron/signed loading remain unverified. Full native UI acceptance, SVG artwork, SDK/Color Picker lifecycle parity, full feedback/provider flows and full Desktop/installed/human acceptance remain incomplete. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Actual SVG/raster decode/drawing/appearance/tracking/accessibility, Finder queries, guarded Desktop/installed/human and full 37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Text/tspan transport and pure font/text helpers exist, but production text layout/shaping and ex metrics remain unavailable pending the explicit font-fallback policy decision and complete integration. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active nonzero arcs joins, USE-level non-scaling-stroke and other unsupported stroke cases remain fail-closed. Actual font queries, image decode, CoreGraphics paths/drawing/pixels, AppKit appearance/fallback/tracking/accessibility, guarded GUI, Electron/signed/installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed. Current3bb12de4 source supersedes the older pending-font-policy and differently-styled-font gaps: normal Mac matching is approved, and bounded uniform-fill Tspan family/size/weight/spacing now uses attributed shaping with actual fixed first-party native bitmap evidence. The current proof and its remaining text limits are in2026-10-24-raycast-svg-styled-text.md; running-menu, product-module, staged/packaged, installed and full SVG acceptance are not established by this source slice.",
+      "limitations": "Primitive native projection, saved/idle/prepared rows, action/open queues and activated generic refresh/backoff are source/first-party-child/fake-native verified. Actual AppKit sizing/shortcuts/Option/mouse/keyboard/tracking/accessibility and Electron/signed loading remain unverified. Full native UI acceptance, SVG artwork, SDK/Color Picker lifecycle parity, full feedback/provider flows and full Desktop/installed/human acceptance remain incomplete. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Actual SVG/raster decode/drawing/appearance/tracking/accessibility, Finder queries, guarded Desktop/installed/human and full 37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Text/tspan transport and pure font/text helpers exist, but production text layout/shaping and ex metrics remain unavailable pending the explicit font-fallback policy decision and complete integration. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active nonzero arcs joins, USE-level non-scaling-stroke and other unsupported stroke cases remain fail-closed. Actual font queries, image decode, CoreGraphics paths/drawing/pixels, AppKit appearance/fallback/tracking/accessibility, guarded GUI, Electron/signed/installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed. Current3bb12de4 source supersedes the older pending-font-policy and differently-styled-font gaps: normal Mac matching is approved, and bounded uniform-fill Tspan family/size/weight/spacing now uses attributed shaping with actual fixed first-party native bitmap evidence. The current proof and its remaining text limits are in2026-10-24-raycast-svg-styled-text.md; running-menu, product-module, staged/packaged, installed and full SVG acceptance are not established by this source slice. The October25 SDK restart choice is now resolved: SDK launches neither create nor replace explicit saved activation, and cannot re-enable a removed activation; six new cold-state cases and 173 affected checks confirm existing source behavior. This does not close other SDK/Color Picker lifecycle or actual native/installed/human acceptance.",
       "completedMembers": [
         "Up to 32 accepted current clicks run FIFO with original callbacks/revisions and independently awaited fake-native outcomes; null and Disable ownership verified through selected Main and real first-party children",
         "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified",
@@ -13676,10 +13736,11 @@
         "nativeMenuSVGGradients": ".beads/reports/2026-10-20-raycast-svg-native-gradients.md",
         "nativeMenuSVGMaskConsumer": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md",
         "nativeMenuSVGTextOutlines": ".beads/reports/2026-10-21-raycast-svg-text-outlines.md",
-        "nativeMenuSVGUniformText": ".beads/reports/2026-10-21-raycast-svg-uniform-text.md"
+        "nativeMenuSVGUniformText": ".beads/reports/2026-10-21-raycast-svg-uniform-text.md",
+        "sdkMenuRestartPolicy": ".beads/reports/2026-10-25-raycast-menu-restart-policy.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. Full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Actual SVG/raster decode/drawing/appearance/tracking/accessibility, Finder queries, guarded Desktop/installed/human and full 37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Normal Mac font matching was explicitly approved on2026-10-21. Plain horizontal text and real ex-font selection now have bounded source plus fixed first-party private shaping/path/bitmap evidence in2026-10-21-raycast-svg-text-outlines.md. Styled Tspan, other baselines, bidi/soft-hyphen addressability, color glyph rendering and full typography remain open; later CSS per-glyph family precedence is unverified under normal CoreText fallback. Guarded app appearance/tracking/accessibility, real image decode, installed and human/full acceptance remain open. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active arcs joins now have connected source and fixed first-party background path/bitmap evidence via8x binary coverage (2026-10-21-raycast-svg-arcs-coverage.md). This finite sampled evidence does not establish general curved geometry, direct Quartz AA parity, actual menu/GUI or full acceptance. Reused shapes now follow the normal noninherited vector-effect cascade, including explicit inherit/reset chains, with fixed first-party model/Walker/Sink bitmap evidence (2026-10-21-raycast-svg-use-stroke.md). No implicit subtree override, distinct intrinsic use-container effect or live browser interoperability is claimed. Other unsupported stroke cases remain fail-closed. Fixed first-party private path/pixel and font examples are verified in the2026-10-21 reports; real app/image-decode/appearance/tracking/accessibility, guarded GUI, installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed. Uniform matching Tspan now has connected source and31synthetic/31native-row proof in2026-10-21-raycast-svg-uniform-text.md. Differently styled runs and full text/SVG/app acceptance remain open.",
+      "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. Full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Actual SVG/raster decode/drawing/appearance/tracking/accessibility, Finder queries, guarded Desktop/installed/human and full 37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Normal Mac font matching was explicitly approved on2026-10-21. Plain horizontal text and real ex-font selection now have bounded source plus fixed first-party private shaping/path/bitmap evidence in2026-10-21-raycast-svg-text-outlines.md. Styled Tspan, other baselines, bidi/soft-hyphen addressability, color glyph rendering and full typography remain open; later CSS per-glyph family precedence is unverified under normal CoreText fallback. Guarded app appearance/tracking/accessibility, real image decode, installed and human/full acceptance remain open. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active arcs joins now have connected source and fixed first-party background path/bitmap evidence via8x binary coverage (2026-10-21-raycast-svg-arcs-coverage.md). This finite sampled evidence does not establish general curved geometry, direct Quartz AA parity, actual menu/GUI or full acceptance. Reused shapes now follow the normal noninherited vector-effect cascade, including explicit inherit/reset chains, with fixed first-party model/Walker/Sink bitmap evidence (2026-10-21-raycast-svg-use-stroke.md). No implicit subtree override, distinct intrinsic use-container effect or live browser interoperability is claimed. Other unsupported stroke cases remain fail-closed. Fixed first-party private path/pixel and font examples are verified in the2026-10-21 reports; real app/image-decode/appearance/tracking/accessibility, guarded GUI, installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed. Uniform matching Tspan now has connected source and31synthetic/31native-row proof in2026-10-21-raycast-svg-uniform-text.md. Differently styled runs and full text/SVG/app acceptance remain open. The October25 SDK restart choice is now resolved: SDK launches neither create nor replace explicit saved activation, and cannot re-enable a removed activation; six new cold-state cases and 173 affected checks confirm existing source behavior. This does not close other SDK/Color Picker lifecycle or actual native/installed/human acceptance.",
       "completedMembers": [
         "Explicit activation remains separate from install/enablement; current transient menu ownership, accepted callback serialization, null removal and Disable cleanup have first-party source/runtime evidence",
         "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified",
@@ -13690,7 +13751,8 @@
         "Explicit generic idle release retains primitive rows under a fresh Host generation; prepared clicks wait for current unambiguous path/label/shortcut/alternate-primary callback identity, preserve accepted work through collapse, use fresh owner/session/revision, and reject changed/ambiguous rows with a pending reopen hint. Source/first-party Main/fake-native evidence; ABI3 same-generation/exact-row availability source compiled, actual Native unverified",
         "Explicitly activated generic interval menus share one phased nearest timer and existing Owner lane; exact saved inputs stay separate from background props, openings reuse the child, foreground/explicit work has priority, newer manual runs consume queued ticks, bounded cold last-run/failure state backs off, null retains the schedule, and management/shutdown cancel full owned work. Unreadable installations are isolated. Source/first-party Main/fake-native/mock-clock evidence only.",
         "Explicit ordinary root-search menu activation reuses the saved-open queue and labels input persistence; a queued fresh start writes/imports only after admission and owner loss cancels waiting work. Existing active-menu lifetime is preserved; source/first-party-child/fake-native evidence only",
-        "Configured root-search fallbacks exclude menu commands because saved menu activation persists inputs; imported menu choices remain removable unavailable rows without launch authority. This adds no general menu lifecycle or native acceptance claim"
+        "Configured root-search fallbacks exclude menu commands because saved menu activation persists inputs; imported menu choices remain removable unavailable rows without launch authority. This adds no general menu lifecycle or native acceptance claim",
+        "User-selected explicit-enable-only SDK menu restart policy: temporary SDK menus remain usable without saved activation, existing explicit saved launches/buttons remain byte-preserved under temporary SDK inputs, and removed activation stays removed. Both userInitiated/background paths pass real first-party child/selected Main/fake-native shutdown and cold-state restoration checks; no actual Electron restart or Settings UI claim."
       ],
       "menuDeadlineBeads": "tockteam-qwzg.8.14.4",
       "savedActivationStateBeads": "tockteam-qwzg.8.14.5",
