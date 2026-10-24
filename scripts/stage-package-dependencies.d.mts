@@ -13,6 +13,8 @@ export type DependencyManifestResolver = (
 
 export function dependencyNames(manifest: PackageManifest): Map<string, boolean>
 
+export function restoreExecutableHelpers(directory: string): void
+
 export function installCompiledPackageDependencies(
   sourceManifestPath: string,
   packageDir: string,

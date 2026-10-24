@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module'
-import { cpSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync } from 'node:fs'
+import { chmodSync, cpSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 
 export function dependencyNames(manifest) {
@@ -24,6 +24,15 @@ function linkDependency(parent, dependency, target) {
   rmSync(link, { recursive: true, force: true })
   if (process.platform === 'win32') symlinkSync(target, link, 'junction')
   else symlinkSync(relative(dirname(link), target), link)
+}
+
+export function restoreExecutableHelpers(directory) {
+  if (process.platform === 'win32') return
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name)
+    if (entry.isDirectory()) restoreExecutableHelpers(path)
+    else if (entry.name === 'spawn-helper' && !entry.isSymbolicLink()) chmodSync(path, 0o755)
+  }
 }
 
 /**
@@ -77,6 +86,9 @@ export function installCompiledPackageDependencies(
         return rel === '' || rel.split(sep)[0] !== 'node_modules'
       },
     })
+    // Both full staging and quick refresh replace this private dependency
+    // copy. Published helper bytes can lack their executable mode.
+    restoreExecutableHelpers(target)
 
     const requireFromPackage = createRequire(canonicalManifest)
     for (const [dependency, optional] of dependencyNames(manifest)) {

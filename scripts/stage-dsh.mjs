@@ -31,6 +31,7 @@ import { DSH_SOURCE_SPEC, resolveDshSource, resolvePinnedPnpm } from './dsh-sour
 import {
   dependencyNames,
   installCompiledPackageDependencies as installPackageDependencies,
+  restoreExecutableHelpers,
 } from './stage-package-dependencies.mjs'
 import { resolveNodeDistributionPlatform } from '../src/node-platform.ts'
 import { restoreSettingsBoundary } from './settings-boundary.mjs'
@@ -914,18 +915,6 @@ function installDesktopPackages({ desktopOnly = false } = {}) {
   writeFileSync(cliManifestPath, JSON.stringify(cliManifest, undefined, 2) + '\n')
 }
 
-function restoreExecutableHelpers() {
-  if (process.platform === 'win32') return
-  const visit = directory => {
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      const path = join(directory, entry.name)
-      if (entry.isDirectory()) visit(path)
-      else if (entry.name === 'spawn-helper' && !entry.isSymbolicLink()) chmodSync(path, 0o755)
-    }
-  }
-  visit(runtime)
-}
-
 /**
  * node-pty publishes darwin/win32 prebuilds but no Linux ones, and the
  * `pnpm deploy` step reinstalls packages from the store, which drops the
@@ -1085,7 +1074,7 @@ copyFileSync(
   npmRelease ? join(root, 'THIRD_PARTY_NOTICES.md') : join(dshSource, 'THIRD_PARTY_NOTICES.md'),
   join(runtime, 'THIRD_PARTY_NOTICES.md'),
 )
-restoreExecutableHelpers()
+restoreExecutableHelpers(runtime)
 console.log('Normalizing runtime links')
 normalizeRuntimeLinks()
 assertSelfContained(runtime, 'DSH runtime')

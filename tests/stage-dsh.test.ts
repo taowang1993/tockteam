@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {
+  chmodSync,
   copyFileSync,
   existsSync,
   lstatSync,
@@ -16,7 +17,7 @@ import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { test } from 'node:test'
-import { installCompiledPackageDependencies } from '../scripts/stage-package-dependencies.mjs'
+import { installCompiledPackageDependencies, restoreExecutableHelpers } from '../scripts/stage-package-dependencies.mjs'
 
 function writeManifest(directory: string, manifest: object): void {
   mkdirSync(directory, { recursive: true })
@@ -144,4 +145,47 @@ test('a copied Windows-oriented package keeps its non-workspace dependency closu
   } finally {
     rmSync(fixture, { recursive: true, force: true })
   }
+})
+
+test('refreshing a compiled package keeps copied Mac terminal helpers executable', { skip: process.platform === 'win32' }, () => {
+  const fixture = mkdtempSync(join(tmpdir(), 'tockteam-stage-helper-'))
+  const sourcePackage = join(fixture, 'source'), dependencyPackage = join(fixture, 'node-pty'), output = join(fixture, 'stage')
+  try {
+    writeManifest(sourcePackage, { name: 'owned-source', version: '1.0.0', dependencies: { 'node-pty': '1.0.0' } })
+    writeManifest(dependencyPackage, { name: 'node-pty', version: '1.0.0' })
+    const payload = Buffer.from('First-party fixture helper bytes; never executed.\n')
+    const sources = ['darwin-arm64', 'darwin-x64'].map(arch => join(dependencyPackage, 'prebuilds', arch, 'spawn-helper'))
+    for (const path of sources) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, payload); chmodSync(path, 0o644) }
+    const ordinary = join(dependencyPackage, 'ordinary.txt')
+    writeFileSync(ordinary, 'ordinary data'); chmodSync(ordinary, 0o644)
+    const stagedPackage = join(output, 'node_modules', '.tockteam-store', 'node-pty_1.0.0', 'node_modules', 'node-pty')
+    // Repeat the copy: a refresh replaces the previously repaired helper.
+    for (let pass = 0; pass < 2; pass++) {
+      installCompiledPackageDependencies(join(sourcePackage, 'package.json'), output, {
+        resolveDependencyManifest: () => join(dependencyPackage, 'package.json'),
+      })
+      for (const source of sources) {
+        const target = join(stagedPackage, relative(dependencyPackage, source))
+        assert.equal(lstatSync(target).mode & 0o777, 0o755, `copy ${pass} preserves executable terminal helper mode`)
+        assert.deepEqual(readFileSync(target), payload, 'permission repair preserves exact helper bytes')
+        assert.equal(lstatSync(source).mode & 0o777, 0o644, 'the source dependency stays untouched')
+      }
+      assert.equal(lstatSync(join(stagedPackage, 'ordinary.txt')).mode & 0o777, 0o644, 'ordinary data stays non-executable')
+    }
+  } finally { rmSync(fixture, { recursive: true, force: true }) }
+})
+
+test('helper mode repair stays inside the staged tree without following links', { skip: process.platform === 'win32' }, () => {
+  const fixture = mkdtempSync(join(tmpdir(), 'tockteam-stage-helper-links-'))
+  try {
+    const stage = join(fixture, 'stage'), outside = join(fixture, 'outside'), ownHelper = join(stage, 'nested', 'spawn-helper'), outsideHelper = join(outside, 'spawn-helper')
+    mkdirSync(dirname(ownHelper), { recursive: true }); mkdirSync(outside)
+    for (const path of [ownHelper, outsideHelper]) { writeFileSync(path, 'First-party inert helper'); chmodSync(path, 0o644) }
+    symlinkSync(outsideHelper, join(stage, 'spawn-helper'))
+    symlinkSync(outside, join(stage, 'linked-directory'))
+    restoreExecutableHelpers(stage)
+    assert.equal(lstatSync(ownHelper).mode & 0o777, 0o755)
+    assert.equal(lstatSync(outsideHelper).mode & 0o777, 0o644, 'external linked data must remain untouched')
+    assert.equal(lstatSync(join(stage, 'spawn-helper')).isSymbolicLink(), true)
+  } finally { rmSync(fixture, { recursive: true, force: true }) }
 })
