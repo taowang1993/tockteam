@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At e1537088e83dc8f405e5ad1cba97058994bf66fd, two bundled-command regressions and seven verification defects are fixed. The bounded 788-file root selection at f3194412cec0e2e080895d42c0f9475032e42e9c reports 5359 total, 5313 passed, 1 environment-blocked graphical check and 45 explicit skips; two prohibited native files remain excluded. A subsequent type-only test annotation passed 32 focused checks and noEmit. The refreshed build at 0c7afab10353e759e0acadcb317393605f4efb8d preserves 2442 inputs and all 292383 stage entries, with seven expected changes among 205 root outputs. 720 source pins and 37 requirement groups remain tracked. Guarded Mac/native/installed, real commands/providers, pending policies and human/full acceptance remain incomplete.",
+  "checkpoint": "At 337328dd8b2ecbc1dde2a035a6b638335bb1cd5b, the user-selected identified-only automatic Form persistence policy is implemented and independently checked: 221 affected tests passed with one explicit optional skip, 9 independent checks passed, and noEmit passed. A fresh macOS build preserves all 2452 inputs and 292383 stage entries, with seven expected changes among 205 root outputs. 720 source pins and 37 requirement groups remain tracked. The earlier bounded root suite (5313 passed, one environment-blocked graphical check, 45 skips) and private packages retain their historical source checkpoints. Guarded Mac/native/installed, real commands/providers, the separate menu-lifetime choice, dynamic Form identity and human/full acceptance remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -53,7 +53,7 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "0cd256f106ee016341dbe4cf0d1e0e36fbb4c2184278d1227af1181010037743"
+      "sha256": "229304b689dea5a3f231e5d645d14e8b9f99a716e7337e50d2575f86fefaa54a"
     },
     {
       "path": "src/user-raycast-child.ts",
@@ -2336,7 +2336,7 @@
     },
     {
       "path": "tests/user-raycast-form-persistence.test.ts",
-      "sha256": "c2924ce7763f790a58916521726708a75a8d08572546943794de087d2780f96c"
+      "sha256": "47ace36a8db250f8ebe6f170905e7a24fa4bcd2a25f61d2ad48a38ec1d4e4679"
     },
     {
       "path": ".beads/reports/2026-10-20-raycast-keyed-form-routes.json",
@@ -2786,8 +2786,8 @@
     },
     {
       "path": ".agents/references/tocklauncher.md",
-      "bytes": 112339,
-      "sha256": "78afeb6486b7d1d052e2cf22c8015b67ba707cb56113d9e7081d317e2fdbed64"
+      "bytes": 113214,
+      "sha256": "88c17443f28839d0ac94989210133321079d43d1d7defb51dfbfe5c21870d5d9"
     },
     {
       "path": "src/user-raycast-oauth-host.ts",
@@ -9565,8 +9565,7 @@
       ],
       "allMembersAudited": false,
       "pendingPolicies": [
-        "SDK-launched menu persistence/lifetime",
-        "Unidentified pushed Form screen persistence"
+        "SDK-launched menu persistence/lifetime"
       ],
       "fullAcceptance": false,
       "memberEvidenceAccountedFor": true,
@@ -9581,13 +9580,14 @@
         ]
       },
       "keyedFormsResolved": ".beads/reports/2026-10-20-raycast-keyed-form-routes.md",
-      "partialFormCapability": "Keyed fixed; unidentified-screen policy and dynamic Form ordering/remount identity remain unresolved. The full Form requirement remains partial.",
+      "partialFormCapability": "The user selected identified-only automatic persistence at commit 337328dd. Stable command-root mounted Form order and complete explicitly keyed pushed ancestry retain persistence; unidentified pushed scopes stay transient and preserve existing records. Conditional remount/reordering and speculative or aborted Form identity remain unverified. The full Form requirement remains partial.",
       "nativeSVGFoundation": ".beads/reports/2026-10-20-raycast-svg-foundation.md",
       "nativeSVGValues": ".beads/reports/2026-10-20-raycast-svg-values.md",
       "nativeSVGPresentation": ".beads/reports/2026-10-20-raycast-svg-presentation.md",
       "nativeSVGDrawingModel": ".beads/reports/2026-10-20-raycast-svg-drawing-model.md",
       "nativeSVGSnapshotAdmission": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md",
-      "nativeSVGDrawingSource": ".beads/reports/2026-10-20-raycast-svg-native-use.md"
+      "nativeSVGDrawingSource": ".beads/reports/2026-10-20-raycast-svg-native-use.md",
+      "unidentifiedFormsPolicyResolved": ".beads/reports/2026-10-25-raycast-form-identity.md"
     },
     "pickerSelectedValue": {
       "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
@@ -12191,6 +12191,109 @@
       "providers": false,
       "humanAcceptance": false,
       "fullAcceptance": false
+    },
+    "unidentifiedFormsPolicy": {
+      "issue": "tockteam-qwzg.8.3.5.6",
+      "sourceCheckpoint": "337328dd8b2ecbc1dde2a035a6b638335bb1cd5b",
+      "decision": {
+        "date": "2026-10-25",
+        "question": "For a form that an extension opens without a stable name, should TockTeam remember its choices after restart?",
+        "answer": "Remember Only Clearly Identified Forms (Recommended)",
+        "automaticStoreValue": "identified-only",
+        "commandRoot": "Retain the existing stable mounted-Form-order legacy identity contract.",
+        "pushedScreens": "Require a complete bounded explicitly keyed ancestry.",
+        "unidentifiedScreens": "Keep live edits/submission; do not initialize, read or write automatic remembered choices.",
+        "oldRecords": "Preserve valid and malformed legacy form snapshots byte-for-byte."
+      },
+      "report": {
+        "path": ".beads/reports/2026-10-25-raycast-form-identity.md",
+        "bytes": 6104,
+        "sha256": "b6e59b5c20dbf154f9cbf1476a266524f6222f240b4c3692fa9500182f14079b"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-25-raycast-form-identity.json",
+        "bytes": 112783,
+        "sha256": "1c5786b78daa1a0024abc6ea778a573908814ce5afca743a560224cad1fda9b3"
+      },
+      "confirmedFindings": 1,
+      "fixed": 1,
+      "remainingIntroducedFindings": 0,
+      "red": {
+        "tests": 8,
+        "suites": 0,
+        "pass": 4,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "persistence": {
+        "tests": 22,
+        "suites": 0,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "affected": {
+        "tests": 222,
+        "suites": 0,
+        "pass": 221,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "independent": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "noEmit": true,
+      "reactDoctor": {
+        "version": "0.9.18",
+        "existingErrors": 3,
+        "existingWarnings": 1,
+        "newCandidates": 0,
+        "numericScoreCompared": false
+      },
+      "build": {
+        "sourceCheckpoint": "337328dd8b2ecbc1dde2a035a6b638335bb1cd5b",
+        "sourceInputs": 2452,
+        "rootOutputs": 205,
+        "changedRootOutputs": [
+          "dist/trusted-raycast-can-i-use/build.json",
+          "dist/trusted-raycast-can-i-use/child.mjs",
+          "dist/trusted-raycast-kaomoji/build.json",
+          "dist/trusted-raycast-kaomoji/child.mjs",
+          "dist/trusted-raycast/build.json",
+          "dist/trusted-raycast/child.mjs",
+          "dist/user-raycast/api.mjs"
+        ],
+        "completeStageEntries": 292383,
+        "stageChanges": 0,
+        "stageRemoved": 0,
+        "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "reproducibilityClaimed": false
+      },
+      "unrelatedTrackedUnchanged": 4432,
+      "allOwnedRunsStopped": 14,
+      "allThreeReviewReferencesApplied": true,
+      "GUI": false,
+      "screenshot": false,
+      "installed": false,
+      "realCommandMatrix": false,
+      "providers": false,
+      "nativeEffects": false,
+      "humanAcceptance": false,
+      "fullRequirementAudit": false,
+      "fullAcceptance": false,
+      "priorRootAndPackageEvidence": "Historical source checkpoints; not refreshed or promoted by this policy slice."
     }
   },
   "requirements": [
@@ -12725,12 +12828,12 @@
         "resolvedKeyedSourceGaps": [
           "remembered-pushed-forms:explicit-keyed-ancestry"
         ],
-        "pendingPolicies": [
-          "Unidentified pushed Form screen persistence"
-        ]
+        "pendingPolicies": [],
+        "unidentifiedFormsPolicy": ".beads/reports/2026-10-25-raycast-form-identity.md",
+        "unidentifiedFormsSourceCheckpoint": "337328dd8b2ecbc1dde2a035a6b638335bb1cd5b"
       },
       "beads": "tockteam-qwzg.8.3.5",
-      "limitations": "Stable mounted-Form order is required. Conditional remount/reordering, speculative or aborted dynamic Form trees are not established as stable identities; abandoned attempts can consume bounded slots. The pending policy for unidentified pushed screens is unchanged. Their legacy loss/cross-borrowing risk is not resolved by this keyed-only slice; the broader Form requirement stays partial. Keyed routes passed public hot/cold/nested/multiple-Form/legacy-preservation/bounded-slot checks. Native, installed and human persistence acceptance remain open.",
+      "limitations": "Automatic storeValue persistence now follows the user-selected identified-only policy at commit 337328dd: stable command-root mounted Form order and complete bounded explicitly keyed pushed ancestry may restore values; unidentified pushed scopes keep live edits/submission but do not initialize/read/write automatic snapshots and use defaults on reentry/restart. Existing valid and malformed legacy snapshots remain untouched. Conditional remount/reordering and speculative or aborted dynamic Form trees are not established stable identities; abandoned attempts can consume bounded slots. Public hot/cold/nested/multiple-Form/legacy-preservation/bounded-slot source checks passed. Explicit storage by trusted extensions is separate. Native, installed and human persistence acceptance remain open; the broader Form requirement stays partial.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",

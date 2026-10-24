@@ -1,0 +1,3207 @@
+{
+  "schemaVersion": 1,
+  "sourceCheckpoint": "337328dd8b2ecbc1dde2a035a6b638335bb1cd5b",
+  "issue": "tockteam-qwzg.8.3.5.6",
+  "decision": {
+    "date": "2026-10-25",
+    "question": "For a form that an extension opens without a stable name, should TockTeam remember its choices after restart?",
+    "answer": "Remember Only Clearly Identified Forms (Recommended)",
+    "automaticStoreValue": "identified-only",
+    "commandRoot": "Retain the existing stable mounted-Form-order legacy identity contract.",
+    "pushedScreens": "Require a complete bounded explicitly keyed ancestry.",
+    "unidentifiedScreens": "Keep live edits/submission; do not initialize, read or write automatic remembered choices.",
+    "oldRecords": "Preserve valid and malformed legacy form snapshots byte-for-byte."
+  },
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "sources": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "bytes": 83994,
+      "sha256": "229304b689dea5a3f231e5d645d14e8b9f99a716e7337e50d2575f86fefaa54a"
+    },
+    {
+      "path": "tests/user-raycast-form-persistence.test.ts",
+      "bytes": 52760,
+      "sha256": "47ace36a8db250f8ebe6f170905e7a24fa4bcd2a25f61d2ad48a38ec1d4e4679"
+    },
+    {
+      "path": ".agents/references/tocklauncher.md",
+      "bytes": 113214,
+      "sha256": "88c17443f28839d0ac94989210133321079d43d1d7defb51dfbfe5c21870d5d9"
+    }
+  ],
+  "confirmedFindings": [
+    {
+      "severity": "P2",
+      "impact": "Automatic remembered values from an unidentified pushed screen could be restored into or overwritten by another screen under a reused legacy identity.",
+      "path": "src/trusted-raycast-compat-api.ts",
+      "status": "fixed",
+      "verification": "Four intended public RED failures followed by the complete persistence and affected-source checks."
+    }
+  ],
+  "verification": {
+    "red": {
+      "tests": 8,
+      "suites": 0,
+      "pass": 4,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "initialPersistence": {
+      "tests": 22,
+      "suites": 0,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "affected": {
+      "tests": 222,
+      "suites": 0,
+      "pass": 221,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0
+    },
+    "independent": {
+      "tests": 9,
+      "suites": 0,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "noEmit": true,
+    "allThreeReviewReferencesApplied": true,
+    "remainingIntroducedFindings": 0,
+    "reactDoctor": {
+      "toolVersion": "0.9.18",
+      "scope": "src/trusted-raycast-compat-api.ts",
+      "before": [
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "rule": "no-ref-current-in-render",
+          "severity": "error",
+          "title": "Ref mutated during render",
+          "message": "This ref is mutated during render. React can replay or discard render work, so the mutation can leak from UI that never commits.",
+          "fingerprint": "e3188f839bc650734cd83343dea6452eea4ef480c8a6070b4f0519250c07e770"
+        },
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "rule": "exhaustive-deps",
+          "severity": "warning",
+          "title": "Missing effect dependencies",
+          "message": "`useLayoutEffect` can run with a stale `fieldKind` & show your users old data.",
+          "fingerprint": "3ad92aa57acfe3d9b4fdbf87d1beebacbb242511188e4c28ca50a531c536dcf0"
+        },
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "rule": "rules-of-hooks",
+          "severity": "error",
+          "title": "Hook called conditionally",
+          "message": "`useContext` runs inside `formDropdown`, which is not a component or Hook, so React cannot attach Hook state to a render.",
+          "fingerprint": "24c61bd326e966e59adce682c1e0d1eaeb19e0dfe7efd112f15cfe6123cce607"
+        },
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "rule": "rules-of-hooks",
+          "severity": "error",
+          "title": "Hook called conditionally",
+          "message": "`useRef` runs inside `formDropdown`, which is not a component or Hook, so React cannot attach Hook state to a render.",
+          "fingerprint": "300623c0ad6e8db120e4eca3683107ec8cb7c436f2d95ae33006f31feedc1e4b"
+        }
+      ],
+      "after": [
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "rule": "no-ref-current-in-render",
+          "severity": "error",
+          "title": "Ref mutated during render",
+          "message": "This ref is mutated during render. React can replay or discard render work, so the mutation can leak from UI that never commits.",
+          "fingerprint": "e3188f839bc650734cd83343dea6452eea4ef480c8a6070b4f0519250c07e770"
+        },
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "rule": "exhaustive-deps",
+          "severity": "warning",
+          "title": "Missing effect dependencies",
+          "message": "`useLayoutEffect` can run with a stale `fieldKind` & show your users old data.",
+          "fingerprint": "3ad92aa57acfe3d9b4fdbf87d1beebacbb242511188e4c28ca50a531c536dcf0"
+        },
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "rule": "rules-of-hooks",
+          "severity": "error",
+          "title": "Hook called conditionally",
+          "message": "`useContext` runs inside `formDropdown`, which is not a component or Hook, so React cannot attach Hook state to a render.",
+          "fingerprint": "24c61bd326e966e59adce682c1e0d1eaeb19e0dfe7efd112f15cfe6123cce607"
+        },
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "rule": "rules-of-hooks",
+          "severity": "error",
+          "title": "Hook called conditionally",
+          "message": "`useRef` runs inside `formDropdown`, which is not a component or Hook, so React cannot attach Hook state to a render.",
+          "fingerprint": "300623c0ad6e8db120e4eca3683107ec8cb7c436f2d95ae33006f31feedc1e4b"
+        }
+      ],
+      "newCandidates": 0,
+      "errors": 3,
+      "warnings": 1,
+      "numericScoreCompared": false,
+      "toolUpdated": false,
+      "triage": [
+        "The ref write is in the pre-existing usePromise implementation outside the changed lines.",
+        "The fieldKind effect dependency is fixed by its field-component factory and is outside the changed lines.",
+        "Both formDropdown hook candidates concern the pre-existing lowercase component alias outside the changed lines."
+      ],
+      "sourceSha256": "229304b689dea5a3f231e5d645d14e8b9f99a716e7337e50d2575f86fefaa54a"
+    }
+  },
+  "build": {
+    "sourceCheckpoint": "337328dd8b2ecbc1dde2a035a6b638335bb1cd5b",
+    "inputCount": 2452,
+    "inputsUnchanged": true,
+    "outputCount": 205,
+    "changedOutputs": [
+      "dist/trusted-raycast-can-i-use/build.json",
+      "dist/trusted-raycast-can-i-use/child.mjs",
+      "dist/trusted-raycast-kaomoji/build.json",
+      "dist/trusted-raycast-kaomoji/child.mjs",
+      "dist/trusted-raycast/build.json",
+      "dist/trusted-raycast/child.mjs",
+      "dist/user-raycast/api.mjs"
+    ],
+    "outputs": [
+      {
+        "path": "dist/client-api.js",
+        "bytes": 1785,
+        "sha256": "8feeaa0cad4ce4f8146d5c1b7f44f5b444026e5d00f8118a6668c7fb2808244e",
+        "mode": 33188
+      },
+      {
+        "path": "dist/client-api.js.map",
+        "bytes": 6344,
+        "sha256": "51f696ac23d7f8c43d557768d70e02aa67983300ee6b0a226dea752f40d76af6",
+        "mode": 33188
+      },
+      {
+        "path": "dist/client.js",
+        "bytes": 657893,
+        "sha256": "260b2b3605a606b3e10fbf4f13f5977806a3bcb0f0f27248de94b288bb0fe4ce",
+        "mode": 33188
+      },
+      {
+        "path": "dist/client.js.map",
+        "bytes": 1250059,
+        "sha256": "688df1fe90bef15f32c4b9112ffdc52bcccc0dcca282520a03490932f863ca74",
+        "mode": 33188
+      },
+      {
+        "path": "dist/cordis.patch.yml",
+        "bytes": 1706,
+        "sha256": "9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4",
+        "mode": 33188
+      },
+      {
+        "path": "dist/host.js",
+        "bytes": 6448,
+        "sha256": "7bef9be41a1194259cac38ff603b27129c7b6e2f6df7346c83e7e84d20f8aac9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/host.js.map",
+        "bytes": 30670,
+        "sha256": "fd14cd6e6fbee4d70e1cf657deb32aa0fbbf53b9031c3b8c52dd1adef21a73d9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/appearance-switcher-dark.png",
+        "bytes": 61008,
+        "sha256": "0918bc78b8742066d8afbe522e3c47159aadcee50902ce8b39e6b76e94b9bb25",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/appearance-switcher-light.png",
+        "bytes": 91898,
+        "sha256": "e7642a2d2364376291691734f3b12449c613134e43fbf2de50f525a015376ced",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/application-linux-generic.png",
+        "bytes": 1085,
+        "sha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/application-linux.png",
+        "bytes": 6362,
+        "sha256": "9571f48a26daa759c4243e28d1a427cfd459564d2a26e576b551d987be50d37f",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/application-macos-generic.png",
+        "bytes": 5879,
+        "sha256": "8eaae03ecc49a1aa393cd5b256bae52a86a0a63ba16c3fa5ac32063bfd320b2b",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/application-macos.png",
+        "bytes": 722220,
+        "sha256": "da0027a559a037e662b38a8ede779b6a2e31bd4ac1bce7fceca0c8ea62a512cb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/application-windows-dark.png",
+        "bytes": 1141,
+        "sha256": "454a47d635d60ebbab44344ba66450cf52346e823ca76ca31bcbda0997eda5fa",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/application-windows-generic.png",
+        "bytes": 1600,
+        "sha256": "000068955c67ab474df5b258a01a60f3bba2919d3c17326cade34a358a4912cc",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/application-windows-light.png",
+        "bytes": 1319,
+        "sha256": "ac3070b1ded77ae1dadc4f5aed1714128fab73f9a380a92c41b40329d3b3d4d2",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/base64-conversion.png",
+        "bytes": 36549,
+        "sha256": "4ec2ab60efec30d53dd04b48038dc5bfc97eee7c9e92c3c0fb6d1d8612a769a8",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/browser-arc.png",
+        "bytes": 279969,
+        "sha256": "c8e0daa8bab62d9f71c00cf0637ec2ab557862bbab7c8d9859dce04bc095e755",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/browser-bookmarks.png",
+        "bytes": 8245,
+        "sha256": "c2075df1fcf0e4e7e886e46ddd445e3c04b889dda20f5aca2566f7de0863a354",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/browser-brave-browser.png",
+        "bytes": 252588,
+        "sha256": "ba9f99c1a35042f3b20e365e477d2cf5da72feed28ff3e735f54940ffd47643c",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/browser-firefox.png",
+        "bytes": 453633,
+        "sha256": "28651899a25e6665e1bd65ccf7a5302417a2822dc658263c12d57c9a247d51aa",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/browser-google-chrome.png",
+        "bytes": 595882,
+        "sha256": "68e998cddd32341a776e2fb5e0c2ad26748594cf44cd3635ccc2974f0d84ba27",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/browser-microsoft-edge.png",
+        "bytes": 438734,
+        "sha256": "a94a9d74adf95e9bdab3b19c13de497d525aa5d85743f8a98e885d3934010e94",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/browser-yandex.svg",
+        "bytes": 598,
+        "sha256": "29afe7aba01ff139dde1c22db8dad0300a5a8b6fea1c26e90bc3b20a3ac888b4",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/browser-zen.png",
+        "bytes": 117385,
+        "sha256": "e6893025a3f607b3d12b0c5abf8c36b643e453731886d97d0933358fc11fd2c9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/calculator.png",
+        "bytes": 20266,
+        "sha256": "e0a078797184e5ebc584d305cefd201f83e7c3ea41383fbe1cdf5de668cd9391",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/color-converter.png",
+        "bytes": 2014,
+        "sha256": "ae6d518c491a2451ff714c3d7329725db258d2d8bec861a9c0adde669e81bfd0",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/control-panel.png",
+        "bytes": 6555,
+        "sha256": "6581a2084b71e7b65efb9665cd70469fe1cc237dc3c41a9d1c960ee2ce14accb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/currency-conversion.png",
+        "bytes": 18669,
+        "sha256": "6a87b37bf251565739e90a82614cd01838a84038866834cfcc432e2d3c7a3316",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/custom-web-search.svg",
+        "bytes": 3429,
+        "sha256": "b7ce4cc6685aaf4f0b8e6ec3420d2f9d36a48af0acc721181010cdb0c06518e3",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/deepl-translator.svg",
+        "bytes": 1629,
+        "sha256": "b36e136107ca67812c0dc9265afd95951bde1ef9cc4736ff980a8ac0bccf496f",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/file-search-folder.png",
+        "bytes": 699984,
+        "sha256": "61dbce43d87a5af31a9aba8e9f78079dd171103ac8e2c0110819445b0e090fe3",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/jetbrains-toolbox.png",
+        "bytes": 16092,
+        "sha256": "4793800c7cd1b793aac93b33e6a38c1a18e0008ebeecaf04c9a8b838f632c1b5",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/password-generator.png",
+        "bytes": 629371,
+        "sha256": "8d317883865b625a35b50d1e1150afec2a2cf8392584e482aa5d09117f7aa9ca",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/quick-formatter.png",
+        "bytes": 611637,
+        "sha256": "5e1e438c834c0b37afc0106a47b7315d6090f089d5c10d271315c243c2d0c186",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/rowland-texteditor.png",
+        "bytes": 217948,
+        "sha256": "cb6bdcd60962680bb35be8db49469162951e1e5091d013b6dc11b149bd10700f",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/simple-file-search-linux.png",
+        "bytes": 564,
+        "sha256": "ffd2b70c988295be38a2e507380c9c8328c9aad44870d2e12ff77b76e64200e7",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/simple-file-search-macos.png",
+        "bytes": 698145,
+        "sha256": "59f8ff6242b8d79e6e8dba650ab1c7b0c55122472fb3e39ad4b56a21d4c0060a",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/simple-file-search-windows.ico",
+        "bytes": 16958,
+        "sha256": "d9b23fb20914aa0eb49de9df379c1628934bf0d77d274f0ba5391cfd4e596f2b",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/simple-file-search.png",
+        "bytes": 1504,
+        "sha256": "dc608686196c635d1fe0b55adb4e09f54fa5b1b238c839aa180dcb5d89c26f2f",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-linux.png",
+        "bytes": 2260,
+        "sha256": "39242bd103fa6dc422affb7cb40a7f864a533f6b94ba2e8bb595f867141d2ac9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-lock-dark.png",
+        "bytes": 782,
+        "sha256": "efd9efa69b3b1f1e2ae4db45ae1586c983b4681b935b34c283fa5273a2ca4fab",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-lock-light.png",
+        "bytes": 748,
+        "sha256": "863b8ecbf73cd9714760d5ad1dd4f66e9997adb329b2c3ce8a37ae583433ef2f",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-logout-dark.png",
+        "bytes": 802,
+        "sha256": "aa9649088899592199b11ce7af7c6b6f8cbacf9e49bd0f9a05acc8e7f66cd1d0",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-logout-light.png",
+        "bytes": 761,
+        "sha256": "7d0c0edbcfd0f0bb6c57b8975fafa9869b69a9e4e9cf049d70573729593c3413",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-restart-dark.png",
+        "bytes": 718,
+        "sha256": "af66662b5c3c691770e78f348071d858f0cc760e1d594ff8851f2fe950d63506",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-restart-light.png",
+        "bytes": 697,
+        "sha256": "e316a3aa47881d8efc51f13e9fb9a1143e86ac0d9edb2cd18ef6332cdd9cd488",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-shutdown-dark.png",
+        "bytes": 730,
+        "sha256": "c035bcba9ac55fe61b7b6ec2a9f7a87b64461de596390279ad9e1180c7be07aa",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-shutdown-light.png",
+        "bytes": 731,
+        "sha256": "0325906ab4d6019f5cb56c8fa08cbcdef514b06c040cbf2e1ae5a11eba32ebe9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-sleep-dark.png",
+        "bytes": 779,
+        "sha256": "1fd624e2ab370a896bd9bc21a777a219f1a4c92295157eee65ecf735dbf9c96b",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos-sleep-light.png",
+        "bytes": 768,
+        "sha256": "38914903ea6fd4419492c1e840b0eab4a0b4ed83be8e0d5cac2f50d034e6bac9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-macos.png",
+        "bytes": 604806,
+        "sha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-trash.png",
+        "bytes": 235284,
+        "sha256": "e9970c694b14eb163c975f430899500ce863cc4d617294baf7e05ff78447df20",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-command-windows.png",
+        "bytes": 11279,
+        "sha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-settings-macos.png",
+        "bytes": 604806,
+        "sha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/system-settings-windows.png",
+        "bytes": 11279,
+        "sha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/terminal-command-prompt.png",
+        "bytes": 626,
+        "sha256": "9daa6c7d9a1237dd77c267ef9cc54b1ac0513cf5f8b3b1fbd99da402eca7c1e4",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/terminal-iterm.png",
+        "bytes": 134888,
+        "sha256": "c7358e53c5756539d9d35379d8733f44e08ebbb598cee730083d2fb0613b0b9a",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/terminal-macos.png",
+        "bytes": 72510,
+        "sha256": "95ee8153a87c68f3a4a432b94c0a24a8a77961905bd049e0b7242f83be67385e",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/terminal-powershell-core.svg",
+        "bytes": 5735,
+        "sha256": "5998c6d08f3076521328a39a856ca381cdc5b5935892dd62c0557fa230e28fa8",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/terminal-powershell.png",
+        "bytes": 1166,
+        "sha256": "dac022e145d0c63c53908fd4cd07a6bb1ceba3149c0a9b6aa8761928e1297fe2",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/terminal-windows.png",
+        "bytes": 4842,
+        "sha256": "d55cfcdce8e000ec4e4490ef487b147d63d2c1ed8d063f8d01e7ffecaaf450ac",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/terminal-wsl.png",
+        "bytes": 20638,
+        "sha256": "8974f977ee2bb8b72917c0361a1eab77e20580e41d072efeff3f2d8a5757e0e0",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/tockteam-logo.svg",
+        "bytes": 2580,
+        "sha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/ueli-command-dark.png",
+        "bytes": 419084,
+        "sha256": "3c62491065bec9cee765ebc238b6ae1546ebfd6288e0cf3ba642a4964b82979b",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/ueli-command-light.png",
+        "bytes": 398132,
+        "sha256": "35c0b53a23b9ae22aebbc011b3f1e939be37d2a02c1db404320c41d5ff320aa9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/uuid-generator.png",
+        "bytes": 18674,
+        "sha256": "2a4b0aef1d383d3927c431031290b7f6cc6c9993aa6ca600e6459b51f4e5de75",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/vscode-file.png",
+        "bytes": 1085,
+        "sha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/vscode.png",
+        "bytes": 114937,
+        "sha256": "7ac29e00cd66e549acc2ea6a99a813f92cb23a6d165293be6959845670f0c5a4",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/web-search-duckduckgo.svg",
+        "bytes": 4468,
+        "sha256": "a552810b288ab1511f5ad547957de90d44b4245c364b60a2a90a437532e16f21",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/web-search-google.png",
+        "bytes": 16590,
+        "sha256": "e2087f585c3b213ba537a56c8bc8e6134c69d6fa1a5728d306df56d697b4e7ab",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/web-search.png",
+        "bytes": 1126,
+        "sha256": "37667bef690d961232b7d290de1cdac56f8f33e23d4a7a732b95de2a7de3218a",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-assets/workflow.png",
+        "bytes": 6275,
+        "sha256": "baaf4c6eb4f9bdf3f921986eedd5f5186582f5788a2685e765a1321bfc6a5507",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-preload.cjs",
+        "bytes": 172624,
+        "sha256": "a4e219fb3b846b5cb9c4922f8876dc9920dc55a632362916ca09c553d91d97a9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher-preload.cjs.map",
+        "bytes": 357332,
+        "sha256": "8f2b2f03e4fa5e5ed8363825c5bd6ddf7ca425fe010550232dae71a83e5151d5",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher.css",
+        "bytes": 1565419,
+        "sha256": "bd8771902fdc54025fe4894a035a10306aa0950c62895f5eb5730add4b33cb64",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher.html",
+        "bytes": 4232,
+        "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher.js",
+        "bytes": 976383,
+        "sha256": "494ecd8fab67e1e3db9eb76941b214358c774e179170de5aef26079d5ce5a2f2",
+        "mode": 33188
+      },
+      {
+        "path": "dist/launcher.js.map",
+        "bytes": 1879648,
+        "sha256": "bc2ca70cbab4ad97701c2f3f354ac95e9ce8798ffeae270affd748352d33e2ab",
+        "mode": 33188
+      },
+      {
+        "path": "dist/main.js",
+        "bytes": 4085329,
+        "sha256": "975ca2effe178fdb90c1be1add682ff8e82310fc89179ba36b48294d36e2ec5f",
+        "mode": 33188
+      },
+      {
+        "path": "dist/main.js.map",
+        "bytes": 8503142,
+        "sha256": "ace57f12f65e1864e437cbd7492f319507026d80b1285c1146652d5e3463c23b",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugin.js",
+        "bytes": 67471,
+        "sha256": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugin.js.map",
+        "bytes": 176433,
+        "sha256": "6c45e93975eb715cb7c445bd1d8bb17d8fc09803f3642232c4e44f53494bc5bb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/better-sidebar-runtime/index.js",
+        "bytes": 151061,
+        "sha256": "637073d460a47ac15e3c191365a15801e77698fcd2b8b825b21a62cfe48b6226",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/better-sidebar-runtime/index.js.map",
+        "bytes": 396113,
+        "sha256": "653bb6f5caec566819465e1ea01e8893ffa7d18eb3ac7f2f79f8fa95bbf3b73e",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/panel-controls/client.js",
+        "bytes": 700272,
+        "sha256": "8ce1a635c51ca8fdc6d82f6e8bf0b5b4de26c3195bad7963fdbb6533ab2c89ea",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/panel-controls/client.js.map",
+        "bytes": 2243106,
+        "sha256": "5c2e813973ec9598603d7198b2e30b160ede41dd276f1e197e8734b122cfacc7",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/panel-controls/index.js",
+        "bytes": 114,
+        "sha256": "f9ee2b779cbfda9c65c8aaf32b7f0c90e097f6b44cbe732d6045438e719d7b97",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/panel-controls/index.js.map",
+        "bytes": 308,
+        "sha256": "4fe746df0dcfb9074dad74b401e3d454d5a1cf92da0987888fa7b9bb07adab83",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/pinned-summary/client.js",
+        "bytes": 33785,
+        "sha256": "66036c1907cd4295655bf8f8bd47f9c019bfb10fb4302d031854c36a9e444ff7",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/pinned-summary/client.js.map",
+        "bytes": 58849,
+        "sha256": "1d663f9f727b6b08dbe25a0ea4af63f405febac2306b52ee2654d92502014590",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/pinned-summary/index.js",
+        "bytes": 114,
+        "sha256": "ac830d6c1c69a3b60fd437f2badfc6d1e47e34e2c2b532909d971d55637e5c32",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/pinned-summary/index.js.map",
+        "bytes": 308,
+        "sha256": "06aac02627fd141c1887972ff796c86e12c513fbfda039c2b5925d43d9030f42",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/plugin-marketplace/client.js",
+        "bytes": 267435,
+        "sha256": "a17f905740875978bf26b2f7e84067b072fa59d1734b3350cf6c08444105c254",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/plugin-marketplace/client.js.map",
+        "bytes": 523101,
+        "sha256": "ebeab02f721511c134b39f48cc75005519b64451040e0ee23b1a4ec580a98438",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/plugin-marketplace/index.js",
+        "bytes": 300,
+        "sha256": "ae7468c671bcf96c24af09f1100e5520da6846b7f079b7438473c775857c6ab7",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/plugin-marketplace/index.js.map",
+        "bytes": 811,
+        "sha256": "8777c3ed34efd479d89c544bee30da899695354e427b345adc82a2e968ed17b2",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/save-as-image/client.js",
+        "bytes": 195064,
+        "sha256": "d8b00d096491a86bc58f65fc12a215464d7e8d0a8b175fbeae03111df9d2a6aa",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/save-as-image/client.js.map",
+        "bytes": 400898,
+        "sha256": "7d9ab557ae64c9478300f507a94e1cec38bf77f95a8eab6046964a80c83244a4",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/save-as-image/index.js",
+        "bytes": 113,
+        "sha256": "9107cfa1bab3c7be49fcbcb57ba3481693eefcb170a2061ade7a7501840e9bb1",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/save-as-image/index.js.map",
+        "bytes": 331,
+        "sha256": "c234166689224d2676c3c56273d1aa837ac107e2e6240b56741fe44dbe99059b",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/sidebar/client.js",
+        "bytes": 460643,
+        "sha256": "dda9662bed237781c56c589e2d55d3e7a6b0d9bde143de49c699ee5f970357b3",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/sidebar/client.js.map",
+        "bytes": 875174,
+        "sha256": "a46432ad6580416def890dd21652ff0febe360134059a81170677ca69fba5ef6",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/sidebar/index.js",
+        "bytes": 16837,
+        "sha256": "5b48d4fd73c39200b4f83ef50040950b15e4692a82a25cfa62dac821596458d1",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/sidebar/index.js.map",
+        "bytes": 37697,
+        "sha256": "1a710b8b0211d96b5d87755ff44a22dd4e5cabcbc061aba05e5699cf31f8c969",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/skins/client.js",
+        "bytes": 1953640,
+        "sha256": "3defd363de430779968e9112e4cd9dc571a423a2155143408c08205e65bccfd5",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/skins/client.js.map",
+        "bytes": 421229,
+        "sha256": "8e56cb76f69bc5b8f639065f888cc9f83c0ae57b6edbfaa28de6c826cdd785d5",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/skins/index.js",
+        "bytes": 27669,
+        "sha256": "323b688e72fc173231888c91381b6a18533cbd96f73d71cb06e470ca9430ab8a",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/skins/index.js.map",
+        "bytes": 53522,
+        "sha256": "8080c3b115f004478daf5db49fb7f37f43d1a9e33458e45c8d4719dfcd49d30f",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/trusted-raycast/contract.js",
+        "bytes": 23689,
+        "sha256": "cd8ade20466d3208b98c208e418485ccc4df832711863bc7b6c3365a8a39cd42",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/trusted-raycast/contract.js.map",
+        "bytes": 44793,
+        "sha256": "759521dfa8cfb08f9211e48c9c922a122badc6ca7c0f46e89df4e8b5b9f86ac8",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/trusted-raycast/index.js",
+        "bytes": 3080,
+        "sha256": "695a6a04cf90b559c4926d36202794bfde469ecb542117a21717d806e9d78d7e",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/trusted-raycast/index.js.map",
+        "bytes": 12340,
+        "sha256": "244ac64bbbd90e4f15dc69aaa428106a536a517109333f43b0e481fbbf63e0d5",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/trusted-raycast/renderer.js",
+        "bytes": 68612,
+        "sha256": "251f250606df9905a81d4e64660fa87e673d96781b0db088f15fca413df37a9f",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/trusted-raycast/renderer.js.map",
+        "bytes": 139101,
+        "sha256": "7432abca6e9f066d9564d4082042cae45f7a84d7772d0c066d7436b74cb92a8d",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/trusted-raycast/runtime.js",
+        "bytes": 123722,
+        "sha256": "7a6aef508cca38c9b24efd3e977456d0d28db679c82a19ea02c4ec73de533538",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/trusted-raycast/runtime.js.map",
+        "bytes": 248863,
+        "sha256": "fb6a0588ca17e2b555eb398f5d6f88c82ff720fc6568601417de76e72deb2325",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/tui/cordis.patch.yml",
+        "bytes": 1378,
+        "sha256": "a03b8b2eaa36b90991e73dcfb14eff1bf88e20e9cb81abfaf62d1a6223291faf",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/tui/index.js",
+        "bytes": 1380,
+        "sha256": "7ea9522dc8453d6f0a4ca640c63e67b0a03bbf93e34d19249b3f03b070b2f2df",
+        "mode": 33188
+      },
+      {
+        "path": "dist/plugins/tui/index.js.map",
+        "bytes": 4611,
+        "sha256": "922dffc76265f82bbb102336aba243c0702fe308c7843499d573507ce32281b7",
+        "mode": 33188
+      },
+      {
+        "path": "dist/preload.cjs",
+        "bytes": 157443,
+        "sha256": "1750bf6665cf4f259fde56c9e1e479f4c74fc8f6e718ec7edc0ae585d85a3763",
+        "mode": 33188
+      },
+      {
+        "path": "dist/preload.cjs.map",
+        "bytes": 384360,
+        "sha256": "5925957573d3e7dfcb7a7fe145ec138a758ec6bffc1b2fdd340ee7bf5f8f7639",
+        "mode": 33188
+      },
+      {
+        "path": "dist/release-package.json",
+        "bytes": 11121,
+        "sha256": "7e17fd012ccfcbbdcd1f5a6cf69f9db83679bdc52b18a7cd1a21a3d8512f4fac",
+        "mode": 33188
+      },
+      {
+        "path": "dist/splash.html",
+        "bytes": 1542490,
+        "sha256": "0a369d3f56daf6b3b2985d9c8b8c18e59edb24b0c2edf2b6d543ee9f9fd29dbe",
+        "mode": 33188
+      },
+      {
+        "path": "dist/tockteam.js",
+        "bytes": 39590,
+        "sha256": "ffb8165d819892896ed2ee5c7e2115538d577f671bccb4731578cb435338f4b7",
+        "mode": 33188
+      },
+      {
+        "path": "dist/tockteam.js.map",
+        "bytes": 84212,
+        "sha256": "4b9c0855b31e61e8f8bbe20406c518a743433379b815d9d01de65d9c5c18aa2d",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast/build.json",
+        "bytes": 516,
+        "sha256": "684344ec5321497f3e3c708c07851be8114631c3fbd4170b3f9c3b615ce0ae71",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast/child.mjs",
+        "bytes": 415459,
+        "sha256": "71693174543a33846aedd8d93e33407f3db10a9e13cf011db56ed30ab3fac566",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast/google-translate.png",
+        "bytes": 51950,
+        "sha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast/resolution.mjs",
+        "bytes": 662,
+        "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-can-i-use/artifact.tar",
+        "bytes": 5954048,
+        "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-can-i-use/build.json",
+        "bytes": 505,
+        "sha256": "48c2cca1691389e58fed84063b5e7a6d3ded3d6d606230baaf80af7018f905fb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-can-i-use/can-i-use.png",
+        "bytes": 280686,
+        "sha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-can-i-use/child.mjs",
+        "bytes": 257805,
+        "sha256": "bcd9bb9e94f61fc95a27f0195bca18fbed0b7f7c87569c3d810748e181b23def",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-can-i-use/resolution.mjs",
+        "bytes": 662,
+        "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-kaomoji/artifact.tar",
+        "bytes": 5118976,
+        "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-kaomoji/build.json",
+        "bytes": 510,
+        "sha256": "a98c0cb108e453c01adecd8b5988af5b4c63f230664d630ee93028edb1866b45",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-kaomoji/child.mjs",
+        "bytes": 329662,
+        "sha256": "93a8aa6d625f58f196338fd85ebec7e82b08967ca3be1ab80f22584bbcb048b5",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-kaomoji/kaomoji-search.png",
+        "bytes": 11912,
+        "sha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+        "mode": 33188
+      },
+      {
+        "path": "dist/trusted-raycast-kaomoji/resolution.mjs",
+        "bytes": 662,
+        "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/api.mjs",
+        "bytes": 193629,
+        "sha256": "03959147fa09389cbb91d1d2ab41e23d0a3a967b36623eaefa6a436ef79c6e58",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/applications-helper",
+        "bytes": 146672,
+        "sha256": "b458d658ff9ab425b761d744727e344b9461b2e3a95c9c7c3978f3e53646a696",
+        "mode": 33261
+      },
+      {
+        "path": "dist/user-raycast/child.mjs",
+        "bytes": 772333,
+        "sha256": "578b44bd5846b79493ed310749636ee5b4dad2bdfe2297407ad79ac3655024b9",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/clipboard-native.node",
+        "bytes": 184952,
+        "sha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+        "mode": 33261
+      },
+      {
+        "path": "dist/user-raycast/clipboard-preparer.mjs",
+        "bytes": 1450,
+        "sha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/menu-native.node",
+        "bytes": 1189568,
+        "sha256": "e0a89dccf41e659df5aabf1c605f1710919f21b71615fd9b1cb16f24685930d1",
+        "mode": 33261
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE",
+        "bytes": 1381,
+        "sha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE",
+        "bytes": 1099,
+        "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE",
+        "bytes": 1087,
+        "sha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE",
+        "bytes": 1085,
+        "sha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE",
+        "bytes": 1082,
+        "sha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE",
+        "bytes": 1059,
+        "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE",
+        "bytes": 1099,
+        "sha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE",
+        "bytes": 1077,
+        "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE",
+        "bytes": 1073,
+        "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/inventory.json",
+        "bytes": 13306,
+        "sha256": "3b9783d2c0101caa7817c7ef7fc7115e4b4ba686f8ef96936ac3e0e808b07c74",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE",
+        "bytes": 1077,
+        "sha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE",
+        "bytes": 1106,
+        "sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/lucide.LICENSE",
+        "bytes": 880,
+        "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+        "bytes": 1099,
+        "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+        "bytes": 1150,
+        "sha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+        "bytes": 1099,
+        "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE",
+        "bytes": 1094,
+        "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE",
+        "bytes": 1056,
+        "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json",
+        "bytes": 153847,
+        "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+        "bytes": 1077,
+        "sha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/strnum.LICENSE",
+        "bytes": 1077,
+        "sha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE",
+        "bytes": 1099,
+        "sha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+        "bytes": 1099,
+        "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+        "bytes": 1099,
+        "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+        "bytes": 1099,
+        "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast/third-party-notices/zwitch@2.0.4.LICENSE",
+        "bytes": 1099,
+        "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast-alert-preload.cjs",
+        "bytes": 18451,
+        "sha256": "d1db5655c850ee659201b3dde6ba2c0a45e0fc9cdd27fea6ed0303a5b4baa723",
+        "mode": 33188
+      },
+      {
+        "path": "dist/user-raycast-alert-preload.cjs.map",
+        "bytes": 47021,
+        "sha256": "b57aa928c4f32b5c52f9c1b939a4bc54a8fd250f82c8d9d9fcfa3ed8f5060c02",
+        "mode": 33188
+      },
+      {
+        "path": "dist/web/client.js",
+        "bytes": 4663,
+        "sha256": "3806a9e75c927b45fa84ce162de1b16247d03bbc91e0394095920fa8bdf95260",
+        "mode": 33188
+      },
+      {
+        "path": "dist/web/client.js.map",
+        "bytes": 8815,
+        "sha256": "568e609fbada54b0c3c1aeb1eb0f9b790650e2291217c473ac436714ea2c5d23",
+        "mode": 33188
+      },
+      {
+        "path": "dist/web/cordis.patch.yml",
+        "bytes": 1703,
+        "sha256": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320",
+        "mode": 33188
+      },
+      {
+        "path": "dist/web/index.js",
+        "bytes": 2138,
+        "sha256": "2e4cfee32b30170a310336e67319bacb75b27978b37e199300c0c5a388291c9b",
+        "mode": 33188
+      },
+      {
+        "path": "dist/web/index.js.map",
+        "bytes": 6447,
+        "sha256": "9f9af82306c0339f48a0d3e6dbd51d2c30697d68e522fd2b6de92db67181f40e",
+        "mode": 33188
+      },
+      {
+        "path": "dist/web.js",
+        "bytes": 27886,
+        "sha256": "acd36bd05be57d429c99caa8373545dea2166903e4547ac8d33da63052432b93",
+        "mode": 33188
+      },
+      {
+        "path": "dist/web.js.map",
+        "bytes": 61278,
+        "sha256": "5b7c997308b9a91895ac61e4f38547e3b079c7fa370eaca65677a0c2c47c639e",
+        "mode": 33188
+      }
+    ],
+    "stageEntries": 292383,
+    "stageChanged": 0,
+    "stageRemoved": 0,
+    "node": {
+      "path": ".stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    "reproducibilityClaimed": false,
+    "snapshots": [
+      {
+        "path": ".cache/raycast-form-identity-build-20261025.noindex/before.json",
+        "bytes": 94736527,
+        "sha256": "93c8a1c8b82beebacf08a535bc7886a279cfbf9081c36d44ccdb3e44f45e61a0"
+      },
+      {
+        "path": ".cache/raycast-form-identity-build-20261025.noindex/build1.json",
+        "bytes": 567817,
+        "sha256": "712c006a8cd939bd3ec81e4317a7ee48a7bb72f5437612c29979f4e450522cec"
+      },
+      {
+        "path": ".cache/raycast-form-identity-build-20261025.noindex/after.json",
+        "bytes": 94736571,
+        "sha256": "9955642e0618a53d38658e31eea3cea9d98342b2439be0c1b52a1033a97dc087"
+      },
+      {
+        "path": ".cache/raycast-form-identity-build-20261025.noindex/owner.json",
+        "bytes": 110,
+        "sha256": "a35ea8785f0b4be40b030791675c1e9d201ee9dff89bbff5d6bdc55fc3b0ff6d"
+      },
+      {
+        "path": ".cache/raycast-form-identity-build-20261025.noindex/boundary-corrected.mjs",
+        "bytes": 5541,
+        "sha256": "7ba69bebaad287e0d30e283404ed6c843ef1e88c646e303d5b9588af7baa1042"
+      }
+    ]
+  },
+  "custody": {
+    "baseline": {
+      "path": ".cache/raycast-form-identity-20261025.noindex/before.json",
+      "bytes": 995097,
+      "sha256": "9a887dc0d024860998f75bef6fa9af7ddb3f608a09e91507b2a7b3fbc7d1b323"
+    },
+    "preBuild": {
+      "changed": [
+        {
+          "path": ".agents/references/tocklauncher.md",
+          "mode": 33188,
+          "type": "file",
+          "sha256": "88c17443f28839d0ac94989210133321079d43d1d7defb51dfbfe5c21870d5d9"
+        },
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "mode": 33188,
+          "type": "file",
+          "sha256": "229304b689dea5a3f231e5d645d14e8b9f99a716e7337e50d2575f86fefaa54a"
+        },
+        {
+          "path": "tests/user-raycast-form-persistence.test.ts",
+          "mode": 33188,
+          "type": "file",
+          "sha256": "47ace36a8db250f8ebe6f170905e7a24fa4bcd2a25f61d2ad48a38ec1d4e4679"
+        }
+      ],
+      "unrelatedTrackedUnchanged": 4432,
+      "outputsUnchanged": 205,
+      "stagedFilesUnchanged": 5,
+      "referenceUnchanged": true
+    },
+    "preBuildReceipt": {
+      "path": ".cache/raycast-form-identity-20261025.noindex/pre-build-integrity.json",
+      "bytes": 726,
+      "sha256": "73e3be88d91b31d7a3ea0ab545933c2f6d13597e10c58786c6cd2927875d5d3b"
+    },
+    "unrelatedTrackedUnchanged": 4432,
+    "allOwnedRunsStopped": 14,
+    "noSecurityAgentObserved": true,
+    "homePreserved": true,
+    "retiredIdentifiersNotReprobed": true
+  },
+  "setupCorrections": [
+    "The agent initially supplied an uppercase placeholder phase; the runner refused before launch. A fresh lowercase phase was used.",
+    "An initial test run included an unrelated projection-shape assertion. Corrected RED selected8 tests and failed4 on the intended legacy writes.",
+    "Parent review corrected latent fixture assumptions about a second submitted value, a parent projection shape and ephemeral IDs on hot reentry before source GREEN."
+  ],
+  "scope": {
+    "platform": "macOS",
+    "sourcePolicyVerified": true,
+    "GUI": false,
+    "screenshot": false,
+    "installed": false,
+    "realThirdPartyCommands": false,
+    "providers": false,
+    "accountEffects": false,
+    "nativeEffects": false,
+    "userDataChanged": false,
+    "push": false,
+    "fullRequirementAudit": false,
+    "fullGoalComplete": false
+  },
+  "limitations": [
+    "Root persistence still requires stable mounted Form order; conditional remount/reordering and speculative/aborted trees are not established identities.",
+    "The rule applies to automatic storeValue handling, not explicit storage implemented by trusted extension code.",
+    "Guarded browser/Desktop screenshots and installed/native/human acceptance remain unavailable or unverified. The supported extended-display tool is not exposed in this session.",
+    "The full root suite and old packages remain bound to their earlier recorded checkpoints; they were not rerun or silently promoted after this source change.",
+    "The separate menu-lifetime decision and broader real-command/provider/installed/human gates remain open.",
+    "React Doctor candidates are unchanged; no clean lint result or numeric score comparison is claimed."
+  ],
+  "scripts": [
+    {
+      "path": "/tmp/raycast-recovery-run-20261023-a.mjs",
+      "bytes": 3520,
+      "sha256": "cb599899b29c696b127c6ab4d9b6497d0fcf4212a3702b3459fae533ae5e3e7a"
+    },
+    {
+      "path": "/private/tmp/raycast-form-identity-proof-20261025.mjs",
+      "bytes": 8073,
+      "sha256": "f9dd8955bb13796a7ed6417246a5d41ab0ef1b0acef6e0c388720e3df5d67d9f"
+    }
+  ],
+  "runs": [
+    {
+      "phase": "form-policy-react-doctor-before-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-react-doctor-before-20261025-result.json",
+        "bytes": 1545,
+        "sha256": "6f9e858709302e1ed376a825026bd995668f3241062f63048bce93905d333b3d"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-react-doctor-before-20261025.log",
+        "bytes": 12054,
+        "sha256": "6f24ceeb46115d8c500702e1cd4c295f39dec9c87ae8bdc464d4751c054e629a"
+      },
+      "counts": null,
+      "result": {
+        "phase": "form-policy-react-doctor-before-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "/Users/taowang/Library/pnpm/global/v11/dee312ef3cea605e84c126c42e9d2f43b934e32e06c6746b080ca8664d159999/node_modules/react-doctor/bin/react-doctor.js",
+          "src/trusted-raycast-compat-api.ts",
+          "--no-telemetry",
+          "--no-score",
+          "--no-supply-chain",
+          "--no-cache",
+          "--no-parallel",
+          "--no-dead-code",
+          "--project",
+          ".",
+          "--verbose",
+          "--max-duration",
+          "30",
+          "--json",
+          "--output-dir",
+          "/Users/taowang/projects/tockteam/.cache/raycast-form-identity-20261025.noindex/react-doctor-before"
+        ],
+        "startedAt": "2026-10-24T23:33:44.017Z",
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 58196,
+          "processGroup": 58196,
+          "observed": [
+            {
+              "pid": 58196,
+              "ppid": 58193,
+              "pgid": 58196,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-phase-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-phase-20261025-result.json",
+        "bytes": 1880,
+        "sha256": "a14e68edf2cae3d9aab2a4c3f9969185efb2e99f37728553282c7111ad346652"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-phase-20261025.log",
+        "bytes": 5450,
+        "sha256": "411b47180570cffbcdfa9e5d8faf7766a0c29363964b5060c059673231fb25de"
+      },
+      "counts": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "result": {
+        "phase": "form-policy-phase-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "--test-name-pattern",
+          "root Forms keep legacy persistence|an unnamed pushed Form submits live values|a keyed pushed Form under an unnamed parent|ambiguous legacy records stay untouched",
+          "tests/user-raycast-form-persistence.test.ts"
+        ],
+        "startedAt": "2026-10-24T23:34:17.998Z",
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 58542,
+          "processGroup": 58542,
+          "observed": [
+            {
+              "pid": 58542,
+              "ppid": 58540,
+              "pgid": 58542,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 58544,
+              "ppid": 58542,
+              "pgid": 58542,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 58545,
+              "ppid": 58544,
+              "pgid": 58542,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 58552,
+              "ppid": 58544,
+              "pgid": 58552,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-red2-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-red2-20261025-result.json",
+        "bytes": 1879,
+        "sha256": "ed6283c51c6142a15bdb2e74811a32d876fee662ab1dd51988cfd73fdceb9f52"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-red2-20261025.log",
+        "bytes": 5607,
+        "sha256": "2c5baf22e5835e41bf4b4b9cf2045995b85b74b827867f741abce1bfa1f866ce"
+      },
+      "counts": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 0,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "result": {
+        "phase": "form-policy-red2-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "--test-name-pattern",
+          "root Forms keep legacy persistence|an unnamed pushed Form submits live values|a keyed pushed Form under an unnamed parent|ambiguous legacy records stay untouched",
+          "tests/user-raycast-form-persistence.test.ts"
+        ],
+        "startedAt": "2026-10-24T23:34:34.964Z",
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 58701,
+          "processGroup": 58701,
+          "observed": [
+            {
+              "pid": 58701,
+              "ppid": 58699,
+              "pgid": 58701,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 58716,
+              "ppid": 58701,
+              "pgid": 58701,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 58731,
+              "ppid": 58716,
+              "pgid": 58701,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 58737,
+              "ppid": 58716,
+              "pgid": 58737,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-red-final-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-red-final-20261025-result.json",
+        "bytes": 2207,
+        "sha256": "6e48decf77424d39b325bcc9a679d47d561996fb028e89242c31200eb99afb09"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-red-final-20261025.log",
+        "bytes": 6514,
+        "sha256": "0034cbb6ea71d51246208d7bf992e9d2b148a6f9ed37cae019fdc46e60b0dcbe"
+      },
+      "counts": {
+        "tests": 8,
+        "suites": 0,
+        "pass": 4,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "result": {
+        "phase": "form-policy-red-final-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "--test-name-pattern",
+          "explicitly keyed pushed Form restores|distinct keyed pushed Forms do not inherit|same keyed child Form stays isolated|stable-order Forms on a keyed screen|root Forms keep legacy persistence|an unnamed pushed Form submits live values|a keyed pushed Form under an unnamed parent|ambiguous legacy records stay untouched",
+          "tests/user-raycast-form-persistence.test.ts"
+        ],
+        "startedAt": "2026-10-24T23:34:54.434Z",
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 58784,
+          "processGroup": 58784,
+          "observed": [
+            {
+              "pid": 58784,
+              "ppid": 58782,
+              "pgid": 58784,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 58786,
+              "ppid": 58784,
+              "pgid": 58784,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 58787,
+              "ppid": 58786,
+              "pgid": 58784,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 58800,
+              "ppid": 58786,
+              "pgid": 58800,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 58814,
+              "ppid": 58786,
+              "pgid": 58814,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-first-green-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-first-green-20261025-result.json",
+        "bytes": 3455,
+        "sha256": "2fc6a4870a7a3cf3a3ea13c0858b05fd111a2e4f1ce519a889b218c98caf25e4"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-first-green-20261025.log",
+        "bytes": 4312,
+        "sha256": "b07a44321f4e77c8b2f6deb0bd9783da58b00d831169f71c594ac705858dfbfa"
+      },
+      "counts": {
+        "tests": 22,
+        "suites": 0,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "result": {
+        "phase": "form-policy-first-green-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-form-persistence.test.ts"
+        ],
+        "startedAt": "2026-10-24T23:35:48.633Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 58978,
+          "processGroup": 58978,
+          "observed": [
+            {
+              "pid": 58978,
+              "ppid": 58976,
+              "pgid": 58978,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 58980,
+              "ppid": 58978,
+              "pgid": 58978,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 58981,
+              "ppid": 58980,
+              "pgid": 58978,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59024,
+              "ppid": 58980,
+              "pgid": 58978,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59070,
+              "ppid": 58980,
+              "pgid": 59070,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59078,
+              "ppid": 58980,
+              "pgid": 58978,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59088,
+              "ppid": 58980,
+              "pgid": 58978,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59137,
+              "ppid": 58980,
+              "pgid": 59137,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59146,
+              "ppid": 58980,
+              "pgid": 59146,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59151,
+              "ppid": 58980,
+              "pgid": 59151,
+              "command": "(node)"
+            },
+            {
+              "pid": 59155,
+              "ppid": 58980,
+              "pgid": 59155,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59210,
+              "ppid": 58980,
+              "pgid": 58978,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59227,
+              "ppid": 58980,
+              "pgid": 59227,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59241,
+              "ppid": 58980,
+              "pgid": 59241,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59255,
+              "ppid": 58980,
+              "pgid": 59255,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59301,
+              "ppid": 58980,
+              "pgid": 59301,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-typecheck-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-typecheck-20261025-result.json",
+        "bytes": 1080,
+        "sha256": "a0d3d3a7b5d09b99cf5cef67700135a538f87db9071bb3ba031da1c3b3580c99"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-typecheck-20261025.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "counts": null,
+      "result": {
+        "phase": "form-policy-typecheck-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ],
+        "startedAt": "2026-10-24T23:36:20.549Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 59311,
+          "processGroup": 59311,
+          "observed": [
+            {
+              "pid": 59311,
+              "ppid": 59309,
+              "pgid": 59311,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-affected-green-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-affected-green-20261025-result.json",
+        "bytes": 16726,
+        "sha256": "0453b300c8173a3b9740253cea93fb75bab695f64ef2b30c46a897692486d48e"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-affected-green-20261025.log",
+        "bytes": 39124,
+        "sha256": "5403a5f47fa1df8e70cadcbb6d24cb78dca10d0aa3e190a8c02766c6be074d49"
+      },
+      "counts": {
+        "tests": 222,
+        "suites": 0,
+        "pass": 221,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "result": {
+        "phase": "form-policy-affected-green-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-choice-image-boundaries.test.ts",
+          "tests/user-raycast-form-choice-images-child.test.ts",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-date-reset.test.ts",
+          "tests/user-raycast-form-date.test.ts",
+          "tests/user-raycast-form-editing.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-form-files.test.ts",
+          "tests/user-raycast-form-ipc.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-persistence.test.ts",
+          "tests/user-raycast-form-presentation.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-values.test.ts",
+          "tests/user-raycast-navigation-callbacks.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-navigation.test.ts",
+          "tests/trusted-raycast-can-i-use-preference-form.test.ts",
+          "tests/trusted-raycast-kaomoji-runtime.test.ts",
+          "tests/user-raycast-image-api.test.ts"
+        ],
+        "startedAt": "2026-10-24T23:37:30.891Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 59402,
+          "processGroup": 59402,
+          "observed": [
+            {
+              "pid": 59402,
+              "ppid": 59397,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59410,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59419,
+              "ppid": 59410,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59440,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59446,
+              "ppid": 59410,
+              "pgid": 59446,
+              "command": "(node)"
+            },
+            {
+              "pid": 59447,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59448,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59461,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59463,
+              "ppid": 59461,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59464,
+              "ppid": 59410,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59465,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59466,
+              "ppid": 59461,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59470,
+              "ppid": 59465,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59479,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59485,
+              "ppid": 59461,
+              "pgid": 59485,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59503,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59504,
+              "ppid": 59410,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59506,
+              "ppid": 59465,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59507,
+              "ppid": 59503,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59526,
+              "ppid": 59465,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59527,
+              "ppid": 59461,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59546,
+              "ppid": 59503,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59547,
+              "ppid": 59461,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59548,
+              "ppid": 59465,
+              "pgid": 59548,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59549,
+              "ppid": 59410,
+              "pgid": 59549,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59624,
+              "ppid": 59461,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59625,
+              "ppid": 59465,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59626,
+              "ppid": 59410,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59627,
+              "ppid": 59503,
+              "pgid": 59627,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59643,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59647,
+              "ppid": 59465,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59648,
+              "ppid": 59461,
+              "pgid": 59648,
+              "command": "(node)"
+            },
+            {
+              "pid": 59654,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59655,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59668,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59669,
+              "ppid": 59654,
+              "pgid": 59669,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59670,
+              "ppid": 59461,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59671,
+              "ppid": 59465,
+              "pgid": 59671,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59676,
+              "ppid": 59668,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59696,
+              "ppid": 59668,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59697,
+              "ppid": 59465,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59698,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59699,
+              "ppid": 59461,
+              "pgid": 59699,
+              "command": "(node)"
+            },
+            {
+              "pid": 59719,
+              "ppid": 59465,
+              "pgid": 59719,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59720,
+              "ppid": 59461,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59742,
+              "ppid": 59668,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59744,
+              "ppid": 59461,
+              "pgid": 59744,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59745,
+              "ppid": 59465,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59763,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59764,
+              "ppid": 59465,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59765,
+              "ppid": 59668,
+              "pgid": 59765,
+              "command": "(node)"
+            },
+            {
+              "pid": 59766,
+              "ppid": 59461,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59780,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59782,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59784,
+              "ppid": 59654,
+              "pgid": 59784,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59785,
+              "ppid": 59782,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59802,
+              "ppid": 59654,
+              "pgid": 59802,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59803,
+              "ppid": 59782,
+              "pgid": 59803,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59804,
+              "ppid": 59668,
+              "pgid": 59804,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59668,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "(node)"
+            },
+            {
+              "pid": 59676,
+              "ppid": 59668,
+              "pgid": 59402,
+              "command": "(esbuild)"
+            },
+            {
+              "pid": 59826,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59827,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "(node)"
+            },
+            {
+              "pid": 59829,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59833,
+              "ppid": 59829,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59841,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59844,
+              "ppid": 59841,
+              "pgid": 59402,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59849,
+              "ppid": 59829,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59850,
+              "ppid": 59841,
+              "pgid": 59850,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59782,
+              "ppid": 59402,
+              "pgid": 59402,
+              "command": "(node)"
+            },
+            {
+              "pid": 59785,
+              "ppid": 59782,
+              "pgid": 59402,
+              "command": "(esbuild)"
+            },
+            {
+              "pid": 59869,
+              "ppid": 59841,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59870,
+              "ppid": 59829,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59887,
+              "ppid": 59829,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59888,
+              "ppid": 59841,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59889,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59907,
+              "ppid": 59829,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59908,
+              "ppid": 59841,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59909,
+              "ppid": 59654,
+              "pgid": 59909,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59931,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59950,
+              "ppid": 59654,
+              "pgid": 59950,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59952,
+              "ppid": 59841,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59953,
+              "ppid": 59829,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59970,
+              "ppid": 59654,
+              "pgid": 59970,
+              "command": "(node)"
+            },
+            {
+              "pid": 59971,
+              "ppid": 59841,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59973,
+              "ppid": 59829,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59999,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 60000,
+              "ppid": 59841,
+              "pgid": 60000,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 60009,
+              "ppid": 59841,
+              "pgid": 60009,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 60018,
+              "ppid": 59654,
+              "pgid": 60018,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 60029,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 60043,
+              "ppid": 59841,
+              "pgid": 59402,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 60044,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 60079,
+              "ppid": 59841,
+              "pgid": 60079,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 60080,
+              "ppid": 59654,
+              "pgid": 60080,
+              "command": "(node)"
+            },
+            {
+              "pid": 60093,
+              "ppid": 59654,
+              "pgid": 60093,
+              "command": "(node)"
+            },
+            {
+              "pid": 60108,
+              "ppid": 59654,
+              "pgid": 59402,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 60126,
+              "ppid": 59654,
+              "pgid": 60126,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 60134,
+              "ppid": 59654,
+              "pgid": 60134,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 60143,
+              "ppid": 59654,
+              "pgid": 60143,
+              "command": "(node)"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-final-typecheck-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-final-typecheck-20261025-result.json",
+        "bytes": 1086,
+        "sha256": "92b4d8d9b28342bfdb2fc27abf2308668364f5e673692b2dba7aa0ebe16d25ee"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-final-typecheck-20261025.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "counts": null,
+      "result": {
+        "phase": "form-policy-final-typecheck-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ],
+        "startedAt": "2026-10-24T23:37:30.891Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 59403,
+          "processGroup": 59403,
+          "observed": [
+            {
+              "pid": 59403,
+              "ppid": 59396,
+              "pgid": 59403,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-react-doctor-after-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-react-doctor-after-20261025-result.json",
+        "bytes": 1543,
+        "sha256": "d5e373e5f614b9e2f9215cc198a7f7236860e5217da4d08f8b4011569ebae4c8"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-react-doctor-after-20261025.log",
+        "bytes": 12061,
+        "sha256": "79fa2332befcbc06cc75e7f36c5d046089f9601a0246a49014106c813836f0a5"
+      },
+      "counts": null,
+      "result": {
+        "phase": "form-policy-react-doctor-after-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "/Users/taowang/Library/pnpm/global/v11/dee312ef3cea605e84c126c42e9d2f43b934e32e06c6746b080ca8664d159999/node_modules/react-doctor/bin/react-doctor.js",
+          "src/trusted-raycast-compat-api.ts",
+          "--no-telemetry",
+          "--no-score",
+          "--no-supply-chain",
+          "--no-cache",
+          "--no-parallel",
+          "--no-dead-code",
+          "--project",
+          ".",
+          "--verbose",
+          "--max-duration",
+          "30",
+          "--json",
+          "--output-dir",
+          "/Users/taowang/projects/tockteam/.cache/raycast-form-identity-20261025.noindex/react-doctor-after"
+        ],
+        "startedAt": "2026-10-24T23:37:30.891Z",
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 59401,
+          "processGroup": 59401,
+          "observed": [
+            {
+              "pid": 59401,
+              "ppid": 59395,
+              "pgid": 59401,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-independent-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-independent-20261025-result.json",
+        "bytes": 2616,
+        "sha256": "010b19618b84bb6bd90e8d39af20adf322533daad375fb6a6029e56c8d24ea96"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-independent-20261025.log",
+        "bytes": 2019,
+        "sha256": "a48c9317f97fefd806541a171dc53e1b4bf7b50fd11e72169e4f88f7fedbd8e3"
+      },
+      "counts": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "result": {
+        "phase": "form-policy-independent-20261025",
+        "command": "/usr/bin/env",
+        "args": [
+          "TMPDIR=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "TEMP=/private/var/tmp/tt-root-20261024.noindex-cbp4th",
+          "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "--test-name-pattern",
+          "explicitly keyed pushed Form restores|distinct keyed pushed Forms do not inherit|same keyed child Form stays isolated|stable-order Forms on a keyed screen|root Forms keep legacy persistence|an unnamed pushed Form submits live values|a keyed pushed Form under an unnamed parent|ambiguous legacy records stay untouched|only complete bounded keyed ancestry",
+          "tests/user-raycast-form-persistence.test.ts"
+        ],
+        "startedAt": "2026-10-24T23:37:46.397Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 59814,
+          "processGroup": 59814,
+          "observed": [
+            {
+              "pid": 59814,
+              "ppid": 59812,
+              "pgid": 59814,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59816,
+              "ppid": 59814,
+              "pgid": 59814,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 59818,
+              "ppid": 59816,
+              "pgid": 59814,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 59835,
+              "ppid": 59816,
+              "pgid": 59814,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59857,
+              "ppid": 59816,
+              "pgid": 59814,
+              "command": "(bsdtar)"
+            },
+            {
+              "pid": 59899,
+              "ppid": 59816,
+              "pgid": 59814,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59918,
+              "ppid": 59816,
+              "pgid": 59814,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59963,
+              "ppid": 59816,
+              "pgid": 59814,
+              "command": "/usr/bin/tar"
+            },
+            {
+              "pid": 59991,
+              "ppid": 59816,
+              "pgid": 59814,
+              "command": "/usr/bin/tar"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-build-before-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-build-before-20261025-result.json",
+        "bytes": 891,
+        "sha256": "527124ae9e1ec2e36ebd44b82519ed1dc119516db3e44c15b54a7c5a7fed2d5d"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-build-before-20261025.log",
+        "bytes": 36,
+        "sha256": "dcea949c20c30aed83d0dc16af32e91646011a1f1ae60b031e7967447d22daad"
+      },
+      "counts": null,
+      "result": {
+        "phase": "form-policy-build-before-20261025",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          ".cache/raycast-form-identity-build-20261025.noindex/boundary-corrected.mjs",
+          "before"
+        ],
+        "startedAt": "2026-10-24T23:38:48.276Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 60211,
+          "processGroup": 60211,
+          "observed": [
+            {
+              "pid": 60211,
+              "ppid": 60209,
+              "pgid": 60211,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-build-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-build-20261025-result.json",
+        "bytes": 2323,
+        "sha256": "d410dd740ca19e17e2910799eb656c7437ea1f60415da80ed466d8ee1c198049"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-build-20261025.log",
+        "bytes": 3370,
+        "sha256": "a478e0271abee1eec058eb64b508f7318cff7419a18c7b0d4afa3d06deb01b56"
+      },
+      "counts": null,
+      "result": {
+        "phase": "form-policy-build-20261025",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          ".cache/raycast-form-identity-build-20261025.noindex/boundary-corrected.mjs",
+          "build1"
+        ],
+        "startedAt": "2026-10-24T23:39:55.501Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 60279,
+          "processGroup": 60279,
+          "observed": [
+            {
+              "pid": 60279,
+              "ppid": 60277,
+              "pgid": 60279,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            },
+            {
+              "pid": 60296,
+              "ppid": 60279,
+              "pgid": 60279,
+              "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+            },
+            {
+              "pid": 60311,
+              "ppid": 60279,
+              "pgid": 60311,
+              "command": "/Library/Developer/CommandLineTools/usr/bin/clang"
+            },
+            {
+              "pid": 60339,
+              "ppid": 60311,
+              "pgid": 60311,
+              "command": "(ld)"
+            },
+            {
+              "pid": 60344,
+              "ppid": 60279,
+              "pgid": 60279,
+              "command": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+            },
+            {
+              "pid": 60345,
+              "ppid": 60344,
+              "pgid": 60279,
+              "command": "/Library/Developer/CommandLineTools/usr/bin/clang"
+            },
+            {
+              "pid": 60356,
+              "ppid": 60344,
+              "pgid": 60279,
+              "command": "/Library/Developer/CommandLineTools/usr/bin/ld"
+            },
+            {
+              "pid": 60358,
+              "ppid": 60344,
+              "pgid": 60279,
+              "command": "/Library/Developer/CommandLineTools/usr/bin/clang"
+            },
+            {
+              "pid": 60363,
+              "ppid": 60279,
+              "pgid": 60363,
+              "command": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+            },
+            {
+              "pid": 60364,
+              "ppid": 60363,
+              "pgid": 60363,
+              "command": "/Library/Developer/CommandLineTools/usr/bin/clang"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-stage-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-stage-20261025-result.json",
+        "bytes": 898,
+        "sha256": "6effeba2346c6b5905514b5fb652e5c6cbf4d11f2e237d0a323f5404519cfac8"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-stage-20261025.log",
+        "bytes": 186,
+        "sha256": "b63311496174c4d564bc0e60b9590b946b76df0774ee91e3684f3c06b06a09e0"
+      },
+      "counts": null,
+      "result": {
+        "phase": "form-policy-stage-20261025",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          ".cache/raycast-form-identity-build-20261025.noindex/boundary-corrected.mjs",
+          "stage",
+          "--quick"
+        ],
+        "startedAt": "2026-10-24T23:42:53.947Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 60583,
+          "processGroup": 60583,
+          "observed": [
+            {
+              "pid": 60583,
+              "ppid": 60581,
+              "pgid": 60583,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    },
+    {
+      "phase": "form-policy-build-after-20261025",
+      "receipt": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-build-after-20261025-result.json",
+        "bytes": 889,
+        "sha256": "1a005a0d40682d1b7d7ca8d679957bbd6b2cfb64400ae9fa08730f1ab23853d8"
+      },
+      "log": {
+        "path": ".cache/raycast-recovery-20261023.noindex/form-policy-build-after-20261025.log",
+        "bytes": 104,
+        "sha256": "f08d95054db4c00a76f7592e797383268f895a00d7ad515ff62e6916d7b8966f"
+      },
+      "counts": null,
+      "result": {
+        "phase": "form-policy-build-after-20261025",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "args": [
+          ".cache/raycast-form-identity-build-20261025.noindex/boundary-corrected.mjs",
+          "after"
+        ],
+        "startedAt": "2026-10-24T23:43:42.938Z",
+        "terminal": {
+          "code": 0,
+          "signal": null
+        },
+        "timedOut": false,
+        "monitorError": null,
+        "cleanup": {
+          "rootPid": 60714,
+          "processGroup": 60714,
+          "observed": [
+            {
+              "pid": 60714,
+              "ppid": 60712,
+              "pgid": 60714,
+              "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+            }
+          ],
+          "liveObserved": [],
+          "stopped": true,
+          "terminalIdsRetired": true,
+          "scope": "Current owned group and observed descendants; no fresh probes of these IDs after this terminal receipt"
+        },
+        "homePreserved": true,
+        "approvedRepair": true
+      }
+    }
+  ]
+}
