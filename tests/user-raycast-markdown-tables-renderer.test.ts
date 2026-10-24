@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const flush = () => new Promise(resolve => setImmediate(resolve))
@@ -126,7 +127,7 @@ test('table cell links keep Markdown source order and owned pending, failure, re
     assert.equal(links[0]!.disabled, true, 'the activated destination is pending')
     f.outcome('action-0', false, 'Destination failed'); await flush()
     assert.equal(links[0]!.disabled, false)
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Destination failed')
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Destination failed')
     links[0]!.click(); await flush(); assert.equal(f.events.filter(event => event.eventId === 'action-0').length, 2)
     f.outcome('action-0', true); await flush()
     links[1]!.click(); await flush()

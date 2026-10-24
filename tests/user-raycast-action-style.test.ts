@@ -8,7 +8,7 @@ import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const flush = () => new Promise(resolve => setImmediate(() => setImmediate(resolve)))
 type Node = { type: string; props: Record<string, unknown>; children: Node[] }
-const action = (style: unknown = 'destructive'): Node => ({ type: 'raycast-action', props: { title: 'Caution Action', style, actionEventId: 'caution', shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'k' }) }, children: [] })
+const action = (style: unknown = 'destructive'): Node => ({ type: 'raycast-action', props: { title: 'Caution Action', style, actionEventId: 'caution', shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'j' }) }, children: [] })
 const detail = (style?: unknown): Node => ({ type: 'raycast-detail', props: { markdown: 'Action Styles' }, children: [{ type: 'raycast-action-panel', props: {}, children: [action(style)] }] })
 const detailAction = (node: Node): Node => node.children[0]!.children[0]!
 async function fixture(t: TestContext, content: Node, run?: (event: unknown) => Promise<void>) {
@@ -28,7 +28,7 @@ test('a destructive action uses the shared caution color and an accessible non-c
   assert.equal(f.control().style.color, 'var(--dsw-alias-state-error-primary)')
   assert.equal(f.control().getAttribute('aria-description'), 'Destructive Action')
   assert.equal(f.control().getAttribute('aria-label'), 'Caution Action')
-  assert.equal(f.control().getAttribute('aria-keyshortcuts'), 'Meta+K')
+  assert.equal(f.control().getAttribute('aria-keyshortcuts'), 'Meta+J')
   assert.deepEqual(f.events, [], 'a presentation change must not activate an action')
 })
 
@@ -62,7 +62,7 @@ test('regular, omitted and malformed styles cannot inject styling or leave a sta
     assert.equal(f.control().style.color, '')
     assert.equal(f.control().getAttribute('aria-description'), null)
     assert.equal(f.control().getAttribute('aria-label'), 'Caution Action')
-    assert.equal(f.control().getAttribute('aria-keyshortcuts'), 'Meta+K')
+    assert.equal(f.control().getAttribute('aria-keyshortcuts'), 'Meta+J')
     assert.equal(f.document.querySelector('style, img, script'), null)
   }
   previous.click(); await flush(); assert.deepEqual(f.events, [], 'a replaced Detail action must remain retired')
@@ -80,7 +80,7 @@ test('a caution action retains its appearance through pending, error and recover
   release!(); await flush(); assert.match(f.view.element.textContent ?? '', /Intentional Caution Failure/)
   assert.equal(f.control().disabled, false); assert.equal(f.control().style.color, 'var(--dsw-alias-state-error-primary)')
   fail = false
-  const event = new f.dom.window.KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true, cancelable: true }); f.control().dispatchEvent(event); await flush()
+  const event = new f.dom.window.KeyboardEvent('keydown', { key: 'j', metaKey: true, bubbles: true, cancelable: true }); f.control().dispatchEvent(event); await flush()
   assert.equal(event.defaultPrevented, true)
   assert.deepEqual(f.events.at(-1), { sessionId: 'session', revision: 0, eventId: 'caution', kind: 'action' })
   assert.equal(f.events.length, 2); assert.equal(f.control().style.color, 'var(--dsw-alias-state-error-primary)')

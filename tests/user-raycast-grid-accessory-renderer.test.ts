@@ -7,6 +7,7 @@ import { TOCKTEAM_SKINS, tockTeamSkin } from '../plugins/skins/src/skins.ts'
 import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 
 const require = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
 const { JSDOM } = require('jsdom')
@@ -200,24 +201,24 @@ test('malformed and extra Grid accessory leaves load no accessory image and reco
       assert.ok(rowElement.querySelector('[data-slot="grid-content"] img'), `${name}: body image still renders`)
       assert.equal(rowElement.querySelector('[data-slot="grid-accessory"] img'), null, `${name}: invalid accessory resources are never loaded`)
       assert.ok(rowElement.querySelector('[data-grid-accessory-error]'), `${name}: keep local accessory error feedback`)
-      assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'An extension Grid accessory could not be displayed.', `${name}: report the owned error`)
+      assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'An extension Grid accessory could not be displayed.', `${name}: report the owned error`)
 
       f.emit(root(accessory())); await flush()
       assert.ok(f.document.querySelector('[data-slot="grid-accessory"] img'), `${name}: valid patch restores the accessory image`)
-      assert.equal(f.document.querySelector('[role="alert"]'), null, `${name}: valid patch clears its own error`)
+      assert.equal(userRaycastUnhiddenAlert(f.document), null, `${name}: valid patch clears its own error`)
     }
 
     f.emit(root(accessory(undefined, { kind: 'text' }))); await flush()
     f.outcome('An extension Grid accessory could not be displayed.', false, 'unrelated-failure'); await flush()
     f.emit(root(accessory())); await flush()
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'An extension Grid accessory could not be displayed.', 'recovery must preserve an unrelated outcome with matching text')
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'An extension Grid accessory could not be displayed.', 'recovery must preserve an unrelated outcome with matching text')
   } finally { f.close() }
 })
 
 test('Grid accessory tiles keep selection and keyboard navigation while their own actions still run', async () => {
   const actions = (id: string): Node => ({
     type: 'raycast-action-panel', props: {}, children: [{ type: 'raycast-action', props: { title: `Open ${id}`, actionEventId: `open-${id}`,
-      iconLight: png, iconDark: png, shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'k' }), style: 'destructive',
+      iconLight: png, iconDark: png, shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'j' }), style: 'destructive',
     }, children: [] }],
   })
   const first = tile('First Tile', { contentLight: png, contentDark: png }, [accessory(), actions('first')])
@@ -248,8 +249,8 @@ test('Grid accessory tiles keep selection and keyboard navigation while their ow
     assert.equal(action.disabled, true)
     f.outcome('Action Failed', false, 'open-second'); await flush()
     assert.equal(action.disabled, false)
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Action Failed')
-    const shortcut = new f.dom.window.KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true, cancelable: true })
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Action Failed')
+    const shortcut = new f.dom.window.KeyboardEvent('keydown', { key: 'j', metaKey: true, bubbles: true, cancelable: true })
     action.dispatchEvent(shortcut); await flush()
     assert.equal(shortcut.defaultPrevented, true)
     assert.equal(f.events.length, 2)

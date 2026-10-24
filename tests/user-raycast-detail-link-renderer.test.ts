@@ -4,6 +4,7 @@ import test, { type TestContext } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 type Node = { type: string; props: Record<string, unknown>; children: Node[] }
 const node = (type: string, props = {}, children: Node[] = []): Node => ({ type, props, children })
@@ -27,7 +28,7 @@ for (const selected of [false, true]) test(`Detail Metadata Link is an inert-tar
   control.click(); await flush(); assert.deepEqual(f.events, [])
   f.control().click(); await flush(); assert.deepEqual(f.events, [{ sessionId: 'session', revision: 1, eventId: 'action-link', kind: 'action' }]); assert.equal(f.control().disabled, true)
   f.control().click(); await flush(); assert.equal(f.events.length, 1)
-  f.outcome(false); assert.equal(f.control().disabled, false); assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Browser rejected')
+  f.outcome(false); assert.equal(f.control().disabled, false); assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Browser rejected')
   f.control().click(); await flush(); f.outcome(true); assert.equal(f.control().disabled, false)
 })
 test('retired metadata Link controls cannot cross selection, screen or disposal ownership', async t => {

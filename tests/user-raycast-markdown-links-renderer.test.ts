@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const flush = () => new Promise(resolve => setImmediate(() => setImmediate(resolve)))
@@ -112,7 +113,7 @@ test('Markdown link controls preserve focus across same-handle patches and pendi
     assert.equal(f.events.at(-1)?.eventId, 'action-0'); assert.equal(patched.disabled, true)
     release(); await flush()
     assert.equal(patched.disabled, false, 'bridge rejection releases the pending action')
-    assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /Action bridge failed/u)
+    assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /Action bridge failed/u)
     reject = false
     patched.click(); await flush(); assert.equal(f.events.filter(event => event.eventId === 'action-0').length, 2)
     f.outcome('action-0', true); await flush()

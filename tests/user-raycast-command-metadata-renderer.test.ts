@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import { isUserRaycastViewMessage, isUserRaycastLaunchInfo } from '../src/user-raycast-contract.ts'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 
 const {JSDOM}=createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json',import.meta.url))('jsdom')
 const flush=()=>new Promise(resolve=>setImmediate(resolve)),digest='a'.repeat(64)
@@ -43,7 +44,7 @@ test('a fast no-view terminal result survives a later launch acknowledgement', a
     const identity = { extensionId: 'metadata-fixture', sessionId: 'fast', revision: 0 }, expected = succeeded ? 'Command Complete' : 'First-party command failed'
     emit({ ...identity, type: 'ready', root: { type: 'root', props: {}, children: [] } }); emit({ ...identity, type: 'outcome', eventId: 'run', succeeded, message: succeeded ? '' : expected }); assert.ok(view.element.textContent?.includes(expected))
     acknowledgement.resolve(); await flush(); assert.ok(view.element.textContent?.includes(expected), 'The launch receipt must not erase an already received terminal result')
-    if (!succeeded) assert.equal(view.element.querySelector('[role="alert"]')?.textContent, expected)
+    if (!succeeded) assert.equal(userRaycastUnhiddenAlert(view.element)?.textContent, expected)
   })
 })
 

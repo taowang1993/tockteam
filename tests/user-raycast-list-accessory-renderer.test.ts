@@ -6,6 +6,7 @@ import { launcherOriginalThemeTokens, type LauncherThemeProjection } from '../sr
 import { TOCKTEAM_SKINS, tockTeamSkin } from '../plugins/skins/src/skins.ts'
 import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
 import { formatUserRaycastAccessoryDate } from '../src/user-raycast-list-accessory-renderer.ts'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 
@@ -63,7 +64,8 @@ test('List accessories keep literal labels, tags and artwork beside Detail while
     assert.equal(cells[2]!.title, 'Approved Image')
     assert.equal(row.textContent?.includes('Hidden in Detail'), false)
     assert.ok(f.document.querySelector('[aria-label="Selected Item Detail"]')?.textContent?.includes('Detail content'))
-    assert.equal(f.document.querySelector('script,iframe,[role="alert"]'), null)
+    assert.equal(f.document.querySelector('script,iframe'), null)
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
   } finally { f.close() }
 })
 
@@ -82,7 +84,7 @@ test('accessory label and tag colors follow all eight appearances without replac
       assert.equal(row.querySelector('[data-slot="list-accessory"]'), signal)
       assert.equal(f.document.activeElement, row)
       assert.equal(signal.querySelector('button,a,input,select,[tabindex]'), null)
-      assert.equal(f.document.querySelector('[role="alert"]'), null)
+      assert.equal(userRaycastUnhiddenAlert(f.document), null)
     }
     row.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
     assert.equal(f.document.activeElement?.getAttribute('data-item-id'), 'Second')
@@ -148,7 +150,7 @@ test('accessory decode fallback retains labels and ignores failures from a repla
     assert.equal(current.src, png); assert.equal(signal.querySelector('[data-grid-image-tint]'), null)
     alternative.dispatchEvent(new f.dom.window.Event('error'))
     assert.equal(signal.querySelector('img'), current); assert.equal(f.document.activeElement, row)
-    assert.ok(signal.textContent?.includes('Still Ready')); assert.equal(f.document.querySelector('[role="alert"]'), null)
+    assert.ok(signal.textContent?.includes('Still Ready')); assert.equal(userRaycastUnhiddenAlert(f.document), null)
     f.view.dispose(); current.dispatchEvent(new f.dom.window.Event('error'))
     assert.equal(signal.querySelector('img'), current)
   } finally { f.close() }
@@ -166,15 +168,15 @@ test('malformed accessory packets stay inert and recover without clearing unrela
       f.emit(frame([item('Visible', [accessory(props)])]))
       assert.equal(f.document.querySelector('[data-slot="item-title"]')?.textContent, 'Visible')
       assert.equal(f.document.querySelector('img,script,iframe'), null)
-      assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'These item accessories cannot be displayed.')
-      f.emit(good); assert.equal(f.document.querySelector('[role="alert"]'), null)
+      assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'These item accessories cannot be displayed.')
+      f.emit(good); assert.equal(userRaycastUnhiddenAlert(f.document), null)
     }
     const nested = accessory({ kind: 'text', value: 'Invalid Children' }); nested.children.push(accessory({ kind: 'text', value: 'Nested' }))
     for (const children of [[nested], Array.from({ length: 65 }, () => accessory({ kind: 'text', value: 'Overflow' }))]) {
-      f.emit(frame([item('Visible', children)])); assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'These item accessories cannot be displayed.')
+      f.emit(frame([item('Visible', children)])); assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'These item accessories cannot be displayed.')
     }
     f.outcome('Action Was Refused'); f.emit(good)
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Action Was Refused')
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Action Was Refused')
   } finally { f.close() }
 })
 
@@ -184,9 +186,9 @@ test('invalid live accessory colors report owned feedback and recover on a valid
   try {
     f.document.documentElement.style.setProperty('--dsw-alias-label-primary', 'invalid'); await flush()
     assert.deepEqual(errors, []); assert.ok(f.document.querySelector('[data-slot="list-accessory"]')?.textContent?.includes('Keep Text'))
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'These item accessories cannot be displayed.')
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'These item accessories cannot be displayed.')
     f.applyTheme({ mode: 'dark', skinId: null, revision: 1 }); f.emit(root); await flush()
-    assert.equal(f.document.querySelector('[role="alert"]'), null)
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
   } finally { f.close() }
 })
 
