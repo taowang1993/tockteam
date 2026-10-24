@@ -33,6 +33,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "THIRD_PARTY_NOTICES.md",
     "dist/plugin.js",
     "dist/launcher.html",
     "dist/launcher.js",
