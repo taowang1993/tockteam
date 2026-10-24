@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At5c9a8a50, current Mac build/static packaging checks fix2P2defects: npm root notices and quick-stage executable terminal helpers.49pass/1explicitSkip/50total, noEmit0;2442inputs unchanged,205root outputs, complete292383-entry stage census with only2helper modes+package manifest changed;26copiedpairs/47runtime notices/3universalMac12binaries/3bundled identities match.865-member npm archive retains51root/runtime legal-provenance files and current SVG text binary.710sourcepins/37requirements/215verification entries. Full real-command/native/provider/installed/human acceptance and pending behavior choices remain open; goal tool blocked.",
+  "checkpoint": "At e1537088e83dc8f405e5ad1cba97058994bf66fd, two bundled-command regressions and seven verification defects are fixed. The bounded 788-file root selection at f3194412cec0e2e080895d42c0f9475032e42e9c reports 5359 total, 5313 passed, 1 environment-blocked graphical check and 45 explicit skips; two prohibited native files remain excluded. A subsequent type-only test annotation passed 32 focused checks and noEmit. The refreshed build at 0c7afab10353e759e0acadcb317393605f4efb8d preserves 2442 inputs and all 292383 stage entries, with seven expected changes among 205 root outputs. 720 source pins and 37 requirement groups remain tracked. Guarded Mac/native/installed, real commands/providers, pending policies and human/full acceptance remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -53,7 +53,7 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "1407ddd529aeb7baaf525c5a383a47fabe81c254e444c9d8e02424e5fa919ab3"
+      "sha256": "0cd256f106ee016341dbe4cf0d1e0e36fbb4c2184278d1227af1181010037743"
     },
     {
       "path": "src/user-raycast-child.ts",
@@ -117,7 +117,7 @@
     },
     {
       "path": "scripts/user-raycast-command-owner-proof.mjs",
-      "sha256": "2f00f5f0e4ce1f6a7b38c0a6a447518184c4649c6a2d0ddfd5ae7088b4571509"
+      "sha256": "2d1c297edda27501821ea93cea61116c55053f29721cc64f78ff731a2eb0094f"
     },
     {
       "path": "scripts/user-raycast-proof-waits.mjs",
@@ -398,7 +398,7 @@
     },
     {
       "path": "tests/user-raycast-action-aliases.test.ts",
-      "sha256": "199432ab6d47aad840d08629d27b7c24e60682cafe2d47da4fc9fc0d4be1d2e9"
+      "sha256": "920b3ff8100ed2ad36c25234013b06dfac95138dd63ee2c572662d525e0df8c8"
     },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
@@ -558,7 +558,7 @@
     },
     {
       "path": "tests/user-raycast-command-owner-main.test.ts",
-      "sha256": "c4393307582592c585cf3d1982e28b02cbcdf118f130fb608f932c267d253c2d"
+      "sha256": "4dee6415a7f8503a9da5dc6c7a94062ac16e2b90f86cfbb31721f4dc585b4516"
     },
     {
       "path": "tests/user-raycast-command-owner-renderer.test.ts",
@@ -658,7 +658,7 @@
     },
     {
       "path": "tests/user-raycast-alert-main.test.ts",
-      "sha256": "f995de0d03b44c5eda625851508166d646dbc731140ca09e71751c36eafa4778"
+      "sha256": "bc5bc74162e925ea009cebabb3233b6adec695a07c5e2cc2ec2ec4950986bb9d"
     },
     {
       "path": "tests/user-raycast-alert-owner.test.ts",
@@ -732,7 +732,7 @@
     },
     {
       "path": "tests/user-raycast-image-api.test.ts",
-      "sha256": "cf6c0bf06f45fdf53a7e41ff863a318d37e59c565491855fe11a899f0841f414"
+      "sha256": "42c83dc970ce0e4121cea22b08963c8cd9685382eabaf25d36bdf3a54410a288"
     },
     {
       "path": "tests/user-raycast-image-constants.test.ts",
@@ -920,7 +920,7 @@
     },
     {
       "path": "tests/user-raycast-list-accessory-renderer.test.ts",
-      "sha256": "df98358b59cd9d45bed48453f520a33914947c17c091229849589903d11e0d6e"
+      "sha256": "97c381ec1a7050122ad4a5f3d5356077fc166b627155b1e782dd476c9c2138b1"
     },
     {
       "path": "tests/user-raycast-view-data.test.ts",
@@ -952,7 +952,7 @@
     },
     {
       "path": "tests/user-raycast-grid-accessory-renderer.test.ts",
-      "sha256": "0b02b8ce9aab8edb069297910ccd8d28abd22b5b8a876d17f4948943c58dc22f"
+      "sha256": "a78a92918be33400b5c4ac4ed61cec98d9456b77c2b678d8495c7a6827922a5d"
     },
     {
       "path": "tests/user-raycast-grid-accessory.test.ts",
@@ -1056,7 +1056,7 @@
     },
     {
       "path": "tests/user-raycast-action-style.test.ts",
-      "sha256": "a496bda42071e75481b43f70b22989ac6718ad261df8bcd234824dbfbb13ed03"
+      "sha256": "52d7bb9b6b14d8042cd60d8b040035199db1908072a3ad40fb00864d8b12a9cd"
     },
     {
       "path": "tests/user-raycast-detail-renderer.test.ts",
@@ -1076,7 +1076,7 @@
     },
     {
       "path": "tests/user-raycast-markdown-links-renderer.test.ts",
-      "sha256": "965c86b6b79705ac895c22b57ed576ac4740f0f9120758f4c6da24edbeb0820b"
+      "sha256": "bea23209317f6fdf4b4271b31e3b1b6935f8979cec29b95552dd3da2a4a87dab"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -1088,7 +1088,7 @@
     },
     {
       "path": "tests/user-raycast-markdown-tables-renderer.test.ts",
-      "sha256": "0ef68db3319f4b867ff838899e23d0a35fb1cdaa2175496b008e826e02eff421"
+      "sha256": "7c9076419cc9a29338980ffd383db3afa05d3bc5e7581f23551ce6eeed852e6c"
     },
     {
       "path": "tests/user-raycast-markdown-tables.test.ts",
@@ -1200,7 +1200,7 @@
     },
     {
       "path": "tests/user-raycast-preference-picker-main.test.ts",
-      "sha256": "5d3d4bcd020a6f8a92ba7d86cad822378a6d2fa5de3591be3c06e6866453c655"
+      "sha256": "49605dd675d2e6113c54f9633f4d5a09282379c151b18f1ea87afeceb01a7816"
     },
     {
       "path": "tests/user-raycast-preference-picker.test.ts",
@@ -1308,7 +1308,7 @@
     },
     {
       "path": "tests/user-raycast-window-proof.test.ts",
-      "sha256": "183f6c16299056d72a74d0d85607a751a09239f0f92f0ead8dad6593b14c2e0d"
+      "sha256": "624525e81b80741cbe94664ee09f0a6bcc0c6177d3a90925475c551ee6e11189"
     },
     {
       "path": "scripts/user-raycast-root-search-proof.mjs",
@@ -1708,7 +1708,7 @@
     },
     {
       "path": "src/trusted-raycast-child.ts",
-      "sha256": "0ca7ad2ce09b54113ba03f7c1fcfeecaa185dbe3137ddd11ca42e753d286ee66"
+      "sha256": "c69683b808512bf0011a113f2720217e92868b48bd95235da50cedfea60be82b"
     },
     {
       "path": "src/user-raycast-paste-dispatch.h",
@@ -2897,6 +2897,56 @@
       "path": "tests/stage-dsh.test.ts",
       "bytes": 8561,
       "sha256": "ff473a4a29dbf48f34dd459ad228c591aa4f4e725588c9d9c7c7e63c3289fee4"
+    },
+    {
+      "path": "tests/fixtures/tocktutor-gallery-history/reading-before-passive-outline.png",
+      "bytes": 282233,
+      "sha256": "6a771b46281eb441ebe9f26251444afab31799519f1f7a1ee69c4100ab3e4862"
+    },
+    {
+      "path": "tests/fixtures/tocktutor-gallery-history/source.json",
+      "bytes": 710,
+      "sha256": "d7a6cbbf1ad2110238dcf803ae49b0bb2450411176d3608559ba027e397f66e0"
+    },
+    {
+      "path": "tests/tailwind.test.ts",
+      "bytes": 26965,
+      "sha256": "5a046310905d7e53c4fb544ae913402676c08673c6c4703610a4b31a604848d0"
+    },
+    {
+      "path": "tests/tocktutor-content-alignment.test.ts",
+      "bytes": 5393,
+      "sha256": "45c0543ef72150679105d04b2e54ecdd64c4a2720fecfabfe4a3ee12ff9848b0"
+    },
+    {
+      "path": "tests/tocktutor-gallery.test.ts",
+      "bytes": 79430,
+      "sha256": "15b5105e1d7416d1097093ec5d7a93346bb10758bd0d4e5221c8624457db54b0"
+    },
+    {
+      "path": "tests/trusted-raycast-can-i-use-source.test.ts",
+      "bytes": 14042,
+      "sha256": "e8df5c7c7cfbf43d1a07a071ba9195ab2c2ecd89c686893fb34b71a871fefe3b"
+    },
+    {
+      "path": "tests/user-raycast-command-metadata-renderer.test.ts",
+      "bytes": 7249,
+      "sha256": "fe4d35526ed5873dd4092851c66402fff347a3174b48c771df4b9c1929dfce5c"
+    },
+    {
+      "path": "tests/user-raycast-command-owner-proof.test.ts",
+      "bytes": 5237,
+      "sha256": "a306db226109668cd068d2828d5bfc72f5d1f1fe4e109c77e07de7ff8b373fc9"
+    },
+    {
+      "path": "tests/user-raycast-detail-link-renderer.test.ts",
+      "bytes": 5051,
+      "sha256": "478024229b2de2d283eeb054d879467dd611f9d7117aa51f0fa30d1a6159d002"
+    },
+    {
+      "path": "tests/user-raycast-native-applications.test.ts",
+      "bytes": 12348,
+      "sha256": "cfa0bd6e6f7f47bc7320f9f0aca2f78e42383101f11cf6e9bc5afd838aa1c10d"
     }
   ],
   "verification": {
@@ -12064,6 +12114,83 @@
       "realCommandMatrix": false,
       "allOwnedRunsStopped": 25,
       "fullAcceptance": false
+    },
+    "currentRootCompatibility": {
+      "issue": "tockteam-qwzg.7.20",
+      "sourceCheckpoint": "e1537088e83dc8f405e5ad1cba97058994bf66fd",
+      "boundedRootCheckpoint": "f3194412cec0e2e080895d42c0f9475032e42e9c",
+      "report": {
+        "path": ".beads/reports/2026-10-24-raycast-root-compatibility.md",
+        "bytes": 10916,
+        "sha256": "95d596aba90fdfab9c91aee2dc4bd3a0fc6df3002532b79843a2b3e88d2223ae"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-24-raycast-root-compatibility.json",
+        "bytes": 861323,
+        "sha256": "1b40a9b58093ed4616e629128953150f3f78bf972ddf9143326eeb2ad699e4ad"
+      },
+      "confirmedFindings": 9,
+      "fixed": 9,
+      "remainingIntroducedFindings": 0,
+      "selectedFiles": 788,
+      "prohibitedFiles": [
+        "tests/trusted-raycast-native-effects.test.ts",
+        "tests/user-raycast-menu-build.test.ts"
+      ],
+      "root": {
+        "tests": 5359,
+        "suites": 0,
+        "pass": 5313,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 45,
+        "todo": 0
+      },
+      "remainingEnvironmentBlockedCheck": "tests/tocktutor-graph-validation-contrast.test.ts: requires supported extended-display-owned runner and returned CDP",
+      "finalTypecheck": true,
+      "typeOnlyAnnotationAfterRoot": true,
+      "currentGalleryContentChecks": {
+        "tests": 32,
+        "passed": 32
+      },
+      "rootInputIntegrity": {
+        "headUnchanged": true,
+        "status": "",
+        "counts": {
+          "tracked": 4433,
+          "outputs": 205,
+          "selectedStage": 5
+        },
+        "changes": {
+          "tracked": [],
+          "outputs": [],
+          "selectedStage": []
+        },
+        "sourceSha256": "e6806ff1bf727801e804c4fc3c9f156da8066e8d55244a2900e42035cc092488"
+      },
+      "productBuildCheckpoint": "0c7afab10353e759e0acadcb317393605f4efb8d",
+      "sourceBuildInputs": 2442,
+      "rootOutputs": 205,
+      "changedRootOutputs": [
+        "dist/trusted-raycast/build.json",
+        "dist/trusted-raycast/child.mjs",
+        "dist/trusted-raycast-can-i-use/build.json",
+        "dist/trusted-raycast-can-i-use/child.mjs",
+        "dist/trusted-raycast-kaomoji/build.json",
+        "dist/trusted-raycast-kaomoji/child.mjs",
+        "dist/user-raycast/api.mjs"
+      ],
+      "completeStageEntries": 292383,
+      "stageChanges": 0,
+      "stagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "allOwnedRunsStopped": 57,
+      "allThreeReviewReferencesApplied": true,
+      "GUI": false,
+      "installed": false,
+      "realCommandMatrix": false,
+      "providers": false,
+      "humanAcceptance": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -12087,7 +12214,8 @@
         "emptyViewImages": ".beads/reports/2026-10-19-raycast-empty-images.md",
         "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
-        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md"
+        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
+        "currentRootCompatibility": ".beads/reports/2026-10-24-raycast-root-compatibility.md"
       },
       "beads": "tockteam-qwzg.8.7",
       "limitations": "List accessories, leading images and EmptyView artwork/text/actions have bounded source/JSDOM/offline first-party-child evidence. EmptyView actions appear only for zero filtered rows while not loading, using the existing owned action lane. Actual paint, native keyboard/accessibility, full ImageLike/icon fidelity and installed composition remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme.",
@@ -12911,7 +13039,8 @@
         "installed": "not-verified",
         "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
-        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md"
+        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
+        "currentRootCompatibility": ".beads/reports/2026-10-24-raycast-root-compatibility.md"
       },
       "beads": "tockteam-qwzg.8.2",
       "limitations": "Defaults, bounded Host overrides/cold reopen, revision/file checks, required/invalid import gates, selected-owner IPC/editor, file/folder/application chooser drafts and cancellation custody, saved/default Application projection, and selected SDK openExtensionPreferences Promise/exact-caller route are verified through source/private first-party/fake-native/DOM checks. Actual native selection/dismissal/path races, guarded modal paint/focus/keyboard/accessibility/screenshots, Desktop/installed/human and full preferences acceptance remain open. openCommandPreferences is a separate API and is not claimed by this opener slice; the legacy bundled local opener is unchanged. Application paths use a chooser and read-only field with reset. Selected custom savePreferenceValues remains rejected; it is not a pinned SDK setter.",
@@ -13704,7 +13833,8 @@
         "nativeMenuSVGGradients": ".beads/reports/2026-10-20-raycast-svg-native-gradients.md",
         "nativeMenuSVGMaskConsumer": ".beads/reports/2026-10-20-raycast-svg-mask-consumer.md",
         "nativeMenuSVGTextOutlines": ".beads/reports/2026-10-21-raycast-svg-text-outlines.md",
-        "nativeMenuSVGUniformText": ".beads/reports/2026-10-21-raycast-svg-uniform-text.md"
+        "nativeMenuSVGUniformText": ".beads/reports/2026-10-21-raycast-svg-uniform-text.md",
+        "currentRootCompatibility": ".beads/reports/2026-10-24-raycast-root-compatibility.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Exact477Icon/9Color metadata and458 independently sourced glyph entries have bounded source/DOM/first-party-child evidence with retained provenance and notices. Current literal tint support, Grid swatch contrast and the deprecated Color.Brown namespace have source proofs; native semantic/color/artwork fidelity remains unverified. Brown source is recorded in2026-10-20-raycast-dynamic-brown.md. Collection filters, Form choices, EmptyView, browser HTTP(S)/Finder resources and confirmation artwork use their existing shared pipelines with finite source/DOM/owned-loopback/fake-native proofs. Finder and confirmation source reports are2026-10-19-raycast-file-icon-images.md and2026-10-19-raycast-alert-image-sources.md. Native menu HTTP/Finder/PNG and JPEG/GIF/WebP source uses the shared pool and public-AppKit module with bounded container/work/metadata/orientation handling; see2026-10-19-raycast-menu-png-artwork.md and2026-10-20-raycast-menu-raster-artwork.md. WebP decode remains conditional on direct support. Actual raster decode/drawing, image appearance/tracking/accessibility, Finder queries, guarded browser/Desktop screenshots, signed/installed and human acceptance remain open. Earlier missing-Brown/remote/Finder/confirmation/menu-raster statements describe historical checkpoints; their reports are unchanged. No Finder-backed Markdown syntax or exact native artwork/color parity is claimed. Native SVG has connected, bounded source/data/compile-only evidence for primitive paths and viewports, inherited paint, local use/symbol instances, gradients, sanitized embedded raster, clip paths and luminance masks. Later source checkpoints add fixed-width strokes on ordinary shapes and caps/dash coverage for entirely zero-length Line/Path subpaths; the saved-menu audit verifies four-appearance v1/v2 transport and cold persistence through fake native adapters. Normal Mac font matching was explicitly approved on2026-10-21. Plain horizontal text and real ex-font selection now have bounded source plus fixed first-party private shaping/path/bitmap evidence in2026-10-21-raycast-svg-text-outlines.md. Styled Tspan, other baselines, bidi/soft-hyphen addressability, color glyph rendering and full typography remain open; later CSS per-glyph family precedence is unverified under normal CoreText fallback. Guarded app appearance/tracking/accessibility, real image decode, installed and human/full acceptance remain open. Mixed zero/nonzero capped paths and constant-segment filtering now have source/data/compile-only evidence with one-fill cap/ordinary-outline union (2026-10-20-raycast-svg-mixed-point.md); native generation/iteration remains opaque. Miter-clip joins now have connected source/data/compile-only evidence with clipped tangent polygons and one-fill winding union (2026-10-20-raycast-svg-miter-clip.md); exact reversal uses a declared limiting-rectangle policy, while native dash topology and pixels remain unverified. Absent or zero-width strokes now retain fills with unused special joins (2026-10-20-raycast-svg-inactive-stroke.md); all metric validation remains. Active arcs joins now have connected source and fixed first-party background path/bitmap evidence via8x binary coverage (2026-10-21-raycast-svg-arcs-coverage.md). This finite sampled evidence does not establish general curved geometry, direct Quartz AA parity, actual menu/GUI or full acceptance. Reused shapes now follow the normal noninherited vector-effect cascade, including explicit inherit/reset chains, with fixed first-party model/Walker/Sink bitmap evidence (2026-10-21-raycast-svg-use-stroke.md). No implicit subtree override, distinct intrinsic use-container effect or live browser interoperability is claimed. Other unsupported stroke cases remain fail-closed. Fixed first-party private path/pixel and font examples are verified in the2026-10-21 reports; real app/image-decode/appearance/tracking/accessibility, guarded GUI, installed and human/full acceptance remain unverified. Current source/proof references: 2026-10-20-raycast-svg-native-images.md, 2026-10-20-raycast-svg-clip-consumer.md, 2026-10-20-raycast-svg-mask-consumer.md, 2026-10-20-raycast-svg-stroke-space.md, 2026-10-20-raycast-svg-point-subpaths.md and 2026-10-20-raycast-svg-cold-menu.md. Older reports retain their original checkpoint-specific gaps; no full SVG fidelity is claimed. Uniform matching Tspan now has connected source and31synthetic/31native-row proof in2026-10-21-raycast-svg-uniform-text.md. Differently styled runs and full text/SVG/app acceptance remain open.",
@@ -13962,10 +14092,11 @@
         "currentMacBuildAndQuickStage": ".beads/reports/2026-10-21-raycast-final-build.md",
         "privateTockTutorInstalledLifecycle": ".beads/reports/tocktutor-installed-review.json",
         "currentMacTockTutorNativeOnline": ".beads/reports/tocktutor-webviewer-readable-review-20261024.json",
-        "currentMacBuildPackaging": ".beads/reports/2026-10-24-raycast-mac-build-notices.md"
+        "currentMacBuildPackaging": ".beads/reports/2026-10-24-raycast-mac-build-notices.md",
+        "currentRootCompatibility": ".beads/reports/2026-10-24-raycast-root-compatibility.md"
       },
       "beads": "tockteam-qwzg.7",
-      "limitations": "At d9ec24d1, the root build and matching quick stage passed with2430stable inputs and unchanged pinnedNode;26copiedpluginpairs/47notices/3bundledarchiveidentities/3universalbinaryheaders have static evidence in2026-10-21-raycast-final-build.md. Final full-root tests, release package/npm/ASAR/installed notice retention, guarded full Desktop/native/accessibility/installed, real-command matrix, real-provider login/cleanup, two pending behavior decisions and human/full acceptance remain unverified. At13481267, the sealed private Mac package separately passes the TockTutor-only offline27-scene/31-PNG save/quit/reopen lifecycle, with61actors stopped and886outputs/original-and-copy ASAR unchanged. Authenticated first-use suppresses native shortcuts/protocol registration and real account/clipboard/Keychain/Raycast actions; this does not verify the Raycast installed-command matrix, full system installation/native/provider flows or human acceptance. Shared verification helpers are current; see tocktutor-installed-review.json. At07c16cf4, current source d3a59eef has a reproduced206-output root build and fresh private Mac ASAR0a836cf3. Targeted TockTutor Page/Reader/settled Marketplace browsing, pop-out, real PDF/HTML export with injected destinations, dummy-only restricted credential IPC and exact save/two-clean-quit/reopen pass;61actors stopped and886outputs unchanged. This adds no Raycast command/provider/system-dialog/system-installation or human acceptance; historical Oct23 package/lifecycle proof remains tied to its original revision. At5c9a8a50, current root build/quick-stage/static npm archive evidence supersedes older current-build wording: two package/staging defects are fixed,205outputs and292383stage entries checked,49tests pass/1explicit optional skip, noEmit0, and865-member npm archive retains exact root/runtime notices plus current menu binary. Current Electron ASAR/system-installed, real commands/providers/native/human and full legal clearance remain unverified; prior sealed package evidence stays revision-bound.",
+      "limitations": "At d9ec24d1, the root build and matching quick stage passed with2430stable inputs and unchanged pinnedNode;26copiedpluginpairs/47notices/3bundledarchiveidentities/3universalbinaryheaders have static evidence in2026-10-21-raycast-final-build.md. Final full-root tests, release package/npm/ASAR/installed notice retention, guarded full Desktop/native/accessibility/installed, real-command matrix, real-provider login/cleanup, two pending behavior decisions and human/full acceptance remain unverified. At13481267, the sealed private Mac package separately passes the TockTutor-only offline27-scene/31-PNG save/quit/reopen lifecycle, with61actors stopped and886outputs/original-and-copy ASAR unchanged. Authenticated first-use suppresses native shortcuts/protocol registration and real account/clipboard/Keychain/Raycast actions; this does not verify the Raycast installed-command matrix, full system installation/native/provider flows or human acceptance. Shared verification helpers are current; see tocktutor-installed-review.json. At07c16cf4, current source d3a59eef has a reproduced206-output root build and fresh private Mac ASAR0a836cf3. Targeted TockTutor Page/Reader/settled Marketplace browsing, pop-out, real PDF/HTML export with injected destinations, dummy-only restricted credential IPC and exact save/two-clean-quit/reopen pass;61actors stopped and886outputs unchanged. This adds no Raycast command/provider/system-dialog/system-installation or human acceptance; historical Oct23 package/lifecycle proof remains tied to its original revision. At5c9a8a50, current root build/quick-stage/static npm archive evidence supersedes older current-build wording: two package/staging defects are fixed,205outputs and292383stage entries checked,49tests pass/1explicit optional skip, noEmit0, and865-member npm archive retains exact root/runtime notices plus current menu binary. Current Electron ASAR/system-installed, real commands/providers/native/human and full legal clearance remain unverified; prior sealed package evidence stays revision-bound. At e1537088e83dc8f405e5ad1cba97058994bf66fd, the bounded 788-file root selection at f3194412cec0e2e080895d42c0f9475032e42e9c completed with 5359 total, 5313 passed, 1 guard-blocked check and 45 explicit skips; the two prohibited files remain excluded. A subsequent type-only test annotation passed 32 focused checks and noEmit. The refreshed build and quick stage at 0c7afab1 checked 2442 inputs, 205 outputs with seven expected runtime changes, and 292383 unchanged stage entries. This supersedes earlier not-run full-root wording only at this bounded scope; graphical/native/installed/provider/real-command/policy/human and whole-goal acceptance remain open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
