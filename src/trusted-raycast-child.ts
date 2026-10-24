@@ -249,7 +249,7 @@ process.stdin.on('data', chunk => {
     const outcome = (succeeded: boolean, text: string) => process.stdout.write(`${JSON.stringify({ type: 'outcome', extensionId, sessionId, generation, revision, eventId: message.eventId, succeeded, message: text })}\n`)
     if (!callback || activeAction) { outcome(false, 'Translate action is stale or busy'); continue }
     activeAction = { eventId: message.eventId, revision: message.revision }
-    Promise.resolve().then(callback).then(() => outcome(true, ''), error => outcome(false, String(error).slice(0, 512))).finally(() => { activeAction = undefined })
+    Promise.resolve().then(() => callback()).then(() => outcome(true, ''), error => outcome(false, String(error).slice(0, 512))).finally(() => { activeAction = undefined })
   }
 })
 process.stdin.on('end', () => process.exit(0))

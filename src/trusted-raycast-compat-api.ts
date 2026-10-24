@@ -27,8 +27,11 @@ import { projectUserRaycastEmptyView } from './user-raycast-empty-view.ts'
 import { projectUserRaycastListAccessories } from './user-raycast-list-accessories.ts'
 import { projectUserRaycastGridAccessory } from './user-raycast-grid-accessory.ts'
 import { projectUserRaycastDetailLabel, projectUserRaycastDetailTag } from './user-raycast-detail-metadata.ts'
-import { UserRaycastIcon as Icon, UserRaycastColor } from './user-raycast-image-constants.ts'
-const Color = Object.freeze({
+import { UserRaycastIcon, UserRaycastColor } from './user-raycast-image-constants.ts'
+// The bundled child protocol uses the original named enums, before SDK glyph IDs.
+const bundledConstants = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined && process.env.TRUSTED_RAYCAST_EXTENSION_ID !== undefined
+const Icon = bundledConstants ? new Proxy({}, { get: (_target, key) => String(key) }) as Record<string, string> : UserRaycastIcon
+const Color = bundledConstants ? new Proxy({}, { get: (_target, key) => String(key) }) as Record<string, string> : Object.freeze({
   ...UserRaycastColor,
   // The deprecated Dynamic member uses TockTeam's existing CSS tint/contrast policy.
   // The nine literal enum values keep their separately pinned declaration metadata.

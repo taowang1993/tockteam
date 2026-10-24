@@ -33,3 +33,37 @@ test('public image constants cannot manufacture arbitrary icon or color names', 
     assert.equal(Reflect.set(constants, 'Circle', 'Changed'), false)
   }
 })
+
+let importSequence = 0
+async function importCommandApi(extensionId: string, selected: boolean) {
+  const previous = [process.env.TRUSTED_RAYCAST_EXTENSION_ID, process.env.TOCKTEAM_USER_RAYCAST_ID]
+  process.env.TRUSTED_RAYCAST_EXTENSION_ID = extensionId
+  if (selected) process.env.TOCKTEAM_USER_RAYCAST_ID = extensionId
+  else delete process.env.TOCKTEAM_USER_RAYCAST_ID
+  const commandHooks = registerHooks({ resolve(specifier, context, next) { return specifier === 'react' ? { url: react, shortCircuit: true } : next(specifier, context) } })
+  try { return await import(`../src/trusted-raycast-compat-api.ts?image-contract=${importSequence++}`) }
+  finally {
+    commandHooks.deregister()
+    for (const [index, key] of ['TRUSTED_RAYCAST_EXTENSION_ID', 'TOCKTEAM_USER_RAYCAST_ID'].entries()) {
+      if (previous[index] === undefined) delete process.env[key]
+      else process.env[key] = previous[index]
+    }
+  }
+}
+
+for (const extensionId of ['google-translate', 'kaomoji-search', 'can-i-use']) test(`bundled ${extensionId} keeps its original named icon and color values`, async () => {
+  const command = await importCommandApi(extensionId, false)
+  for (const name of ['Clipboard', 'Gear', 'Star', 'StarDisabled', 'Hourglass', 'Checkmark']) assert.equal(Reflect.get(command.Icon, name), name)
+  for (const name of ['Blue', 'Green', 'Red', 'Brown', 'PrimaryText', 'SecondaryText']) assert.equal(Reflect.get(command.Color, name), name)
+})
+
+test('selected commands keep pinned image constants even when their ID matches a bundled extension', async () => {
+  const command = await importCommandApi('kaomoji-search', true)
+  assert.equal(command.Icon.Clipboard, 'copy-clipboard-16')
+  assert.equal(command.Icon.Gear, 'cog-16')
+  assert.equal(command.Icon.Document, command.Icon.TextDocument)
+  assert.equal(command.Color.Green, 'raycast-green')
+  assert.deepEqual(command.Color.Brown, { light: 'brown', dark: 'brown' })
+  assert.ok(Object.isFrozen(command.Icon) && Object.isFrozen(command.Color) && Object.isFrozen(command.Color.Brown))
+  assert.equal(Reflect.get(command.Icon, 'NotAnSDKValue'), undefined)
+})
