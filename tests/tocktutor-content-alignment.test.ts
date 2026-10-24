@@ -11,9 +11,13 @@ test('compares matching content and includes the installed Claudian assistant', 
   assert.equal(proof.cleanup.verified, true)
   const sources = new Set([...html.matchAll(/<img[^>]*src="screenshots\/([^"]+)"/gu)].map(match => match[1]))
   assert.equal(new Set([...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => match[1])).size, proof.gallery.uniqueImageSources)
-  for (const name of sources) {
+  for (const source of sources) {
+    const match = /^([^?]+)(?:\?v=([a-f0-9]{12}))?$/u.exec(source!)
+    assert.ok(match, source)
+    const [, name, version] = match
     const capture = proof.captures[name!]
     assert.ok(capture, name)
+    if (version) assert.equal(version, capture.sha256.slice(0, 12), source)
     const bytes = readFileSync(`${root}/screenshots/${name}`)
     assert.equal(createHash('sha256').update(bytes).digest('hex'), capture.sha256, name)
     assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [3024, 1898], name)
@@ -40,6 +44,14 @@ test('compares matching content and includes the installed Claudian assistant', 
       assert.equal(pair.tocktutor.mode, pair.obsidian.mode)
       assert.deepEqual(right, proof.tocktutorGalleryRefresh.previousProof.captures[pair.obsidian.screenshot])
     } else if (['live-preview', 'live-preview-lower'].includes(pair.surface)) {
+      assert.equal(pair.referenceStatus, 'current-matched-content')
+      assert.equal(pair.sameNoteBytes, true)
+      assert.equal(pair.sameMarkdownBody, true)
+      assert.equal(pair.tocktutor.path, 'comparison.md')
+      assert.equal(pair.obsidian.path, 'comparison.md')
+      assert.equal(left.contentSha256, proof.comparisonNoteRevision.current.contentSha256)
+      assert.equal(right.contentSha256, left.contentSha256)
+    } else if (pair.surface === 'search') {
       assert.equal(pair.referenceStatus, 'historical-frontmatter-and-filename')
       assert.equal(pair.sameNoteBytes, false)
       assert.equal(pair.sameMarkdownBody, true)
@@ -60,10 +72,16 @@ test('compares matching content and includes the installed Claudian assistant', 
       assert.deepEqual(proof.menuRefresh.cleanup.remaining, [])
       assert.match(html, /Obsidian · Note Actions<\/span><span class="badge">Earlier Reference/u)
       assert.doesNotMatch(html, /Focused Capture:|Unwired fixture actions/u)
+    } else if (pair.surface === 'recovery') {
+      assert.equal(pair.tocktutor.path, 'comparison.md')
+      assert.equal(pair.obsidian.path, 'UIUX Comparison.md')
+      assert.equal(left.route, '/tocktutor/comparison.md')
+      assert.equal(left.contentSha256, proof.comparisonNoteRevision.previous.contentSha256)
+      assert.equal(left.capturedAt, proof.fileRecoveryDialogRefresh.capturedAt)
     } else {
       assert.equal(pair.tocktutor.path, pair.obsidian.path, pair.surface)
     }
-    if (!['web-viewer', 'live-preview', 'live-preview-lower'].includes(pair.surface)) assert.equal(pair.tocktutor.contentSha256, pair.obsidian.contentSha256, pair.surface)
+    if (!['web-viewer', 'live-preview', 'live-preview-lower', 'search'].includes(pair.surface)) assert.equal(pair.tocktutor.contentSha256, pair.obsidian.contentSha256, pair.surface)
     assert.equal(pair.tocktutor.mode, pair.obsidian.mode, pair.surface)
   }
 })

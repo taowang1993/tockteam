@@ -1,0 +1,17 @@
+{
+  "purpose": "Exact historical image bytes for preservation tests; not a new or current application capture.",
+  "commit": "e84b237158c61f54d9fc84ff4d7ca6413a0f9db4",
+  "path": ".agents/uiux/tocktutor/screenshots/tocktutor-editor-reading.png",
+  "blob": "b13bd3c0055a705c9c7146bc1d82a9e52a3d7f0c",
+  "sha256": "6a771b46281eb441ebe9f26251444afab31799519f1f7a1ee69c4100ab3e4862",
+  "bytes": 282233,
+  "geometry": {
+    "width": 3024,
+    "height": 1898
+  },
+  "metadata": {
+    "proof": ".beads/reports/2026-10-04-tocktutor-property-colors/proof.json",
+    "key": "preservedCaptures.tocktutor-editor-reading.png.metadata",
+    "sha256": "99a79c6c9087780aac87be477479388645dabcfc0abb8f77f3fddad5519f6f9a"
+  }
+}
