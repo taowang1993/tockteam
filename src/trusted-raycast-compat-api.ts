@@ -348,7 +348,7 @@ const renderNavigationTop = (): void => {
   ;(globalThis as { __trustedRaycastSearch?: ((value: string) => void) | undefined }).__trustedRaycastSearch = undefined
   const stack = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? [...navigationStack] : navigationStack.map((view, index) => {
     const route = navigationFormRoutes[index]
-    return route === undefined ? view : React.createElement(NavigationFormScope, { route, children: view as React.ReactNode })
+    return React.createElement(NavigationFormScope, { route, children: view as React.ReactNode })
   })
   navigationRenderer?.(navigationStack.at(-1), Object.freeze(stack), Object.freeze([...navigationKeys]))
 }
@@ -384,9 +384,9 @@ export function useNavigation(): { push: (view: unknown, onPop?: () => void) => 
 
 // Each mounted Form owns its values; no process-global registry outlives that form.
 type StoredFormValue = readonly [UserRaycastFieldKind, UserRaycastFieldValue]
-const NavigationFormContext = React.createContext<{ route: string; slots: Map<string, number> } | null>(null)
-// Private child binding: only explicitly keyed pushed screens receive this scope.
-function NavigationFormScope({ route, children }: { route: string; children: React.ReactNode }): React.ReactNode {
+const NavigationFormContext = React.createContext<{ route: string | undefined; slots: Map<string, number> } | null>(null)
+// Null is the command root; an undefined route marks an unidentified pushed screen.
+function NavigationFormScope({ route, children }: { route: string | undefined; children: React.ReactNode }): React.ReactNode {
   const [scope] = React.useState(() => ({ route, slots: new Map<string, number>() }))
   return React.createElement(NavigationFormContext.Provider, { value: scope }, children)
 }
@@ -431,10 +431,10 @@ const readStoredForm = (raw: string | undefined): Map<string, StoredFormValue> =
 }
 let handleSequence = 0
 const FormRoot = (props: Record<string, unknown>) => {
-  // Keep legacy root/unidentified keys; keyed routes use stable mounted-Form order.
+  // Keep live legacy IDs; only identified screens may use them for persistence.
   const mountedId = React.useId(), scope = React.useContext(NavigationFormContext)
   const [formId] = React.useState(() => {
-    if (scope === null) return mountedId
+    if (scope === null || scope.route === undefined) return mountedId
     let slot = scope.slots.get(mountedId)
     if (slot === undefined) {
       if (scope.slots.size >= USER_RAYCAST_PROJECTION_NODE_LIMIT) throw new Error('Form identity limit exceeded')
@@ -443,7 +443,8 @@ const FormRoot = (props: Record<string, unknown>) => {
     return `route:${scope.route}:form:${slot}`
   })
   const [state] = React.useState(() => {
-    const cache = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? undefined : compatibility.cache?.(`form:${process.env.TOCKTEAM_USER_RAYCAST_COMMAND}`)
+    const cache = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined || scope !== null && scope.route === undefined
+      ? undefined : compatibility.cache?.(`form:${process.env.TOCKTEAM_USER_RAYCAST_COMMAND}`)
     let previous: Map<string, StoredFormValue> | undefined
     return { values: new Map<string, UserRaycastFieldValue>(), dates: new Map<string, unknown>(), stored: new Map<string, UserRaycastFieldKind>(), load: () => previous ??= readStoredForm(cache?.get(formId)), ...(cache ? { save: (value: string) => { cache.set(formId, value); previous = readStoredForm(value) } } : {}) }
   })

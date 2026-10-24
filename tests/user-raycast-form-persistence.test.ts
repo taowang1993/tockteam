@@ -242,7 +242,7 @@ test('stable-order Forms on a keyed screen retain separate values across rerende
  await f.open();await enter();assert.deepEqual(ids(),before);assert.equal(f.field('locale',0).props.value,'fr','the first ordered Form restores after a cold restart');assert.equal(f.field('locale',1).props.value,'de','the second ordered Form restores after a cold restart')
 })
 
-test('root and unkeyed Forms keep legacy IDs while keyed routes ignore and preserve ambiguous legacy entries', { timeout: 20000 }, async t => {
+test('root Forms keep legacy persistence while unnamed pushed Forms ignore and preserve old entries', { timeout: 20000 }, async t => {
  const f=await fixture(t)
  const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
  function Editor(){const{pop}=useNavigation();return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save Editor',onSubmit:()=>pop()}))},React.createElement(Form.Dropdown,{id:'locale',defaultValue:'en',storeValue:true},...['en','fr','de'].map(value=>React.createElement(Form.Dropdown.Item,{key:value,value,title:value}))));}
@@ -257,18 +257,104 @@ test('root and unkeyed Forms keep legacy IDs while keyed routes ignore and prese
  assert.equal((await f.act('Open Legacy Editor')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the unkeyed editor is rendered')
  const legacyId=f.nodes('raycast-form')[0].props.formId
  assert.match(legacyId,legacyPattern,'the unkeyed pushed Form keeps its historical React ID')
- await f.edit('locale','fr');assert.equal((await f.act('Save Editor')).succeeded,true);await until(()=>f.nodes('raycast-text-field').some(node=>node.props.id==='root-choice'),'the unkeyed editor returns to root')
- const oldBytes=f.cache('legacy-keyed-form-boundary').get(legacyId)
- assert.equal(oldBytes,JSON.stringify([['locale','dropdown','fr']]))
+ const legacyCache=f.cache('legacy-keyed-form-boundary')
+ legacyCache.set(legacyId,JSON.stringify([['locale','dropdown','fr']]))
+ const oldBytes=legacyCache.get(legacyId)
+ assert.equal(oldBytes,JSON.stringify([['locale','dropdown','fr']]),'seed a prior ambiguous legacy entry')
+ assert.equal((await f.act('Save Editor')).succeeded,true);await until(()=>f.nodes('raycast-text-field').some(node=>node.props.id==='root-choice'),'the unnamed editor returns to root')
+ assert.equal(legacyCache.get(legacyId),oldBytes,'submitting an unnamed pushed Form does not replace the old entry')
  assert.equal((await f.act('Open Keyed Editor')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the keyed editor is rendered')
  const keyedId=f.nodes('raycast-form')[0].props.formId
  assert.notEqual(keyedId,legacyId,'keyed persistence must not alias the ambiguous legacy rN entry')
  assert.equal(f.field('locale').props.value,'en','keyed route ignores the old unkeyed route value')
  await f.edit('locale','de');assert.equal((await f.act('Save Editor')).succeeded,true);await until(()=>f.nodes('raycast-text-field').some(node=>node.props.id==='root-choice'),'the keyed editor returns to root')
- assert.equal(f.cache('legacy-keyed-form-boundary').get(legacyId),oldBytes,'keyed writes leave the ambiguous legacy entry untouched')
+ assert.equal(legacyCache.get(legacyId),oldBytes,'keyed writes leave the ambiguous legacy entry untouched')
  await f.open();assert.equal(f.field('root-choice').props.value,'fr','root legacy data survives the route write')
  assert.equal((await f.act('Open Legacy Editor')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the legacy editor reopens')
- assert.equal(f.nodes('raycast-form')[0].props.formId,legacyId);assert.equal(f.field('locale').props.value,'fr','legacy data was not deleted or rewritten by the keyed route')
+ assert.equal(f.nodes('raycast-form')[0].props.formId,legacyId)
+ assert.equal(f.field('locale').props.value,'en','the unnamed route ignores its ambiguous cached value on reentry')
+ assert.equal(legacyCache.get(legacyId),oldBytes,'the prior record remains byte-for-byte available')
+})
+
+test('an unnamed pushed Form submits live values without persisting across pop, reentry or cold restart', { timeout: 20000 }, async t => {
+ const f=await fixture(t)
+ const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
+ function Editor(){const{pop}=useNavigation();return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save Editor',onSubmit:values=>{if(values.locale!=='fr')throw Error('Expected the live French selection');pop()}}))},React.createElement(Form.Dropdown,{id:'locale',defaultValue:'en',storeValue:true},...['en','fr','de'].map(value=>React.createElement(Form.Dropdown.Item,{key:value,value,title:value}))));}
+ exports.default=function Root(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Settings',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Editor',onAction:()=>push(React.createElement(Editor))}))}));};`
+ const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),label);assert.deepEqual(f.errors,[])}
+ f.select('unnamed-pushed-form-live-only',source);await f.open()
+ const openEditor=async()=>{assert.equal((await f.act('Open Editor')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the unnamed editor is rendered')}
+ await openEditor()
+ const legacyId=f.nodes('raycast-form')[0].props.formId
+ assert.match(legacyId,/^:r[0-9a-z]+:$/,'the live unnamed Form keeps its public React ID')
+ assert.equal(f.field('locale').props.value,'en')
+ await f.edit('locale','fr')
+ assert.equal((await f.act('Save Editor')).succeeded,true)
+ await until(()=>f.nodes('raycast-form').length===0,'accepted submission pops the editor')
+ assert.equal(f.cache('unnamed-pushed-form-live-only').get(legacyId),undefined,'no legacy cache entry is created')
+ await openEditor()
+ assert.equal(f.field('locale').props.value,'en','reentry uses the declared default')
+ assert.equal(f.cache('unnamed-pushed-form-live-only').get(legacyId),undefined,'reentry still has no stored entry')
+ await f.edit('locale','fr')
+ assert.equal((await f.act('Save Editor')).succeeded,true)
+ await until(()=>f.nodes('raycast-form').length===0,'the second accepted submission pops the editor')
+ await f.open()
+ assert.ok(f.nodes('raycast-list-item').some(node=>node.props.title==='Settings'),'a cold start restores the parent screen')
+ await openEditor()
+ assert.equal(f.nodes('raycast-form')[0].props.formId,legacyId,'the same unnamed screen keeps its live React ID')
+ assert.equal(f.field('locale').props.value,'en','cold restart does not restore a previous live submission')
+ assert.equal(f.cache('unnamed-pushed-form-live-only').get(legacyId),undefined,'cold restart still has no stored entry')
+})
+
+test('a keyed pushed Form under an unnamed parent does not persist through the ambiguous ancestry', { timeout: 20000 }, async t => {
+ const f=await fixture(t)
+ const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
+ function Editor(){const{pop}=useNavigation();return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save Child',onSubmit:values=>{if(values.locale!=='fr')throw Error('Expected the live French selection');pop()}}))},React.createElement(Form.Dropdown,{id:'locale',defaultValue:'en',storeValue:true},...['en','fr'].map(value=>React.createElement(Form.Dropdown.Item,{key:value,value,title:value}))));}
+ function Parent(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Nested',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Child',onAction:()=>push(React.createElement(Editor,{key:'stable-child'}))}))}));}
+ exports.default=function Root(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Settings',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Parent',onAction:()=>push(React.createElement(Parent))}))}));};`
+ const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),label);assert.deepEqual(f.errors,[])}
+ f.select('keyed-child-unnamed-parent',source);await f.open()
+ assert.equal((await f.act('Open Parent')).succeeded,true);await until(()=>f.nodes('raycast-action').some(node=>node.props.title==='Open Child'),'the unnamed parent is rendered')
+ assert.equal((await f.act('Open Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the keyed child is rendered')
+ const childId=f.nodes('raycast-form')[0].props.formId
+ assert.equal(f.field('locale').props.value,'en')
+ await f.edit('locale','fr');assert.equal((await f.act('Save Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0,'the child submission pops to its parent')
+ assert.equal(f.cache('keyed-child-unnamed-parent').get(childId),undefined,'a keyed child cannot persist below an unnamed ancestor')
+ assert.equal((await f.act('Open Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the keyed child is reopened')
+ assert.match(f.nodes('raycast-form')[0].props.formId,/^:r[0-9a-z]+:$/)
+ assert.equal(f.field('locale').props.value,'en','reopened keyed child uses its default under the same unnamed parent')
+ assert.equal(f.cache('keyed-child-unnamed-parent').get(childId),undefined,'reopening the keyed child did not create a stored entry')
+ await f.open()
+ assert.equal((await f.act('Open Parent')).succeeded,true);await until(()=>f.nodes('raycast-action').some(node=>node.props.title==='Open Child'),'the unnamed parent reopens after restart')
+ assert.equal((await f.act('Open Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the keyed child reopens after restart')
+ assert.equal(f.field('locale').props.value,'en','a keyed child under an unnamed ancestor starts fresh after a cold restart')
+})
+
+test('ambiguous legacy records stay untouched when unnamed screens edit, submit and reopen', { timeout: 20000 }, async t => {
+ const f=await fixture(t)
+ const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
+ function Editor({id,title}){const{pop}=useNavigation();return React.createElement(Form,{key:id,actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save '+title,onSubmit:()=>pop()}))},React.createElement(Form.Dropdown,{id,defaultValue:'en',storeValue:true},...['en','fr'].map(value=>React.createElement(Form.Dropdown.Item,{key:value,value,title:value}))));}
+ function Screen(){return React.createElement(React.Fragment,null,React.createElement(Editor,{id:'valid-choice',title:'Valid'}),React.createElement(Editor,{id:'malformed-choice',title:'Malformed'}));}
+ exports.default=function Root(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Settings',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Editor',onAction:()=>push(React.createElement(Screen))}))}));};`
+ const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),label);assert.deepEqual(f.errors,[])}
+ f.select('ambiguous-legacy-payloads',source);await f.open()
+ assert.equal((await f.act('Open Editor')).succeeded,true);await until(()=>f.nodes('raycast-form').length===2,'both Forms on the unnamed screen are rendered')
+ const formIds=f.nodes('raycast-form').map(node=>node.props.formId),cache=f.cache('ambiguous-legacy-payloads')
+ assert.ok(formIds.every(id=>/^:r[0-9a-z]+:$/.test(id)),'the Form IDs come from live unnamed Forms')
+ const valid=JSON.stringify([['valid-choice','dropdown','fr']]),malformed='{"form":not-json'
+ cache.set(formIds[0],valid);cache.set(formIds[1],malformed)
+ const savedPayload=f.payloads('ambiguous-legacy-payloads')
+ assert.equal(f.field('valid-choice').props.value,'en','a saved ambiguous value is ignored')
+ assert.equal(f.field('malformed-choice').props.value,'en','malformed ambiguous data is ignored')
+ await f.edit('valid-choice','fr');assert.equal((await f.act('Save Valid')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0,'the edited screen is popped')
+ assert.deepEqual(f.payloads('ambiguous-legacy-payloads'),savedPayload,'editing and accepted submission leave every saved payload file byte-for-byte unchanged')
+ await f.open()
+ assert.deepEqual(f.payloads('ambiguous-legacy-payloads'),savedPayload,'cold restart preserves every saved payload byte')
+ assert.equal((await f.act('Open Editor')).succeeded,true);await until(()=>f.nodes('raycast-form').length===2,'the screen is reopened')
+ assert.equal(f.field('valid-choice').props.value,'en','reopening does not borrow the valid old value')
+ assert.equal(f.field('malformed-choice').props.value,'en','reopening does not parse or borrow malformed old data')
+ assert.deepEqual(f.payloads('ambiguous-legacy-payloads'),savedPayload,'cold reentry preserves valid and malformed old payloads byte-for-byte')
+ assert.equal(cache.get(formIds[0]),valid);assert.equal(cache.get(formIds[1]),malformed,'both prior legacy records remain readable')
 })
 
 test('keyed Form identity slots are bounded for the full lifetime of a mounted screen', { timeout: 45000 }, async t => {
@@ -306,6 +392,14 @@ test('only complete bounded keyed ancestry creates a persistent route, including
   assert.equal((await f.act('Open Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1)
   const id=f.nodes('raycast-form')[0].props.formId
   assert.match(id,index===3?/^route:[0-9a-f]{64}:form:0$/:/^:r[0-9a-z]+:$/)
+  if(index!==3){
+   await f.edit('locale','fr');assert.equal((await f.act('Save')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0)
+   assert.equal(f.cache(`bounded-route-${index}`).get(id),undefined,'incomplete or oversized ancestry must not save choices')
+   await f.open()
+   assert.equal((await f.act('Open Parent')).succeeded,true);await until(()=>f.nodes('raycast-action').some(node=>node.props.title==='Open Child'))
+   assert.equal((await f.act('Open Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1)
+   assert.equal(f.field('locale').props.value,'en','unidentified ancestry uses defaults after a cold restart')
+  }
   if(index===3){
    await f.edit('locale','fr');assert.equal((await f.act('Save')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0)
    assert.equal((await f.act('Open Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1)
