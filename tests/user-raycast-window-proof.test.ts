@@ -29,6 +29,10 @@ import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proo
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const drain = async () => { for (let index = 0; index < 12; index++) await new Promise(resolve => setImmediate(resolve)) }
+const refusingUserRaycastSelections = () => ({
+  forSession: () => async () => { throw Error('Selected-text reads are prohibited in this first-party fixture') },
+  targetForSession: () => ({ isCurrent: () => false, pasteClipboard: () => { throw Error('Clipboard paste is prohibited in this first-party fixture') } }),
+})
 async function until(predicate: () => boolean, label: string) {
   const deadline = Date.now() + 7000
   while (!predicate() && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 8))
@@ -83,7 +87,8 @@ for (const [mode, pop] of [['no-view', 'immediate'], ['view', 'immediate'], ['vi
     const deny = () => { throw Error('Unrequested native effect') }
     const context: Record<string, unknown> = {
       UserRaycastCommandOwner, UserRaycastManager: TrackedManager, createUserRaycastDesktopWindowCloser,
-      userRaycastSelection: selection, userRaycastCatalog: catalog, userRaycastSourceBusy: false, quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
+      userRaycastSelection: selection, userRaycastCatalog: catalog, userRaycastSelections: refusingUserRaycastSelections(),
+      trustedRaycastOrigin: { current: undefined }, userRaycastSourceBusy: false, quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
       BrowserWindow: { getAllWindows: () => [window, foreign] }, launcherWindowRegistry: { roleOf: (value: unknown) => value === window ? 'launcher' : 'utility' },
       launcherController: { canHideForOwner: (id: number) => id === 42, hideForOwner: (id: number) => {
         assert.equal(id, 42); assert.ok(receipts.some(receipt => receipt.kind === 'windowApplied' && receipt.disposition === 'applied'))
@@ -201,7 +206,8 @@ test('root search applies a real no-view close while startup confirmation is del
   }
   const context: Record<string, unknown> = {
     UserRaycastCommandOwner, UserRaycastManager: TrackedManager, createUserRaycastDesktopWindowCloser,
-    userRaycastSelection: selection, userRaycastCatalog: catalog, userRaycastSourceBusy: false, quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
+    userRaycastSelection: selection, userRaycastCatalog: catalog, userRaycastSelections: refusingUserRaycastSelections(),
+    trustedRaycastOrigin: { current: undefined }, userRaycastSourceBusy: false, quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
     BrowserWindow: { getAllWindows: () => [window, foreign] }, launcherWindowRegistry: { roleOf: (value: unknown) => value === window ? 'launcher' : 'utility' },
     launcherController: { canHideForOwner: (id: number) => id === 42, hideForOwner: (id: number) => {
       assert.equal(id, 42); assert.ok(receipts.some(receipt => receipt.kind === 'windowApplied' && receipt.disposition === 'applied'))

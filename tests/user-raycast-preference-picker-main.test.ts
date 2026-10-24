@@ -24,6 +24,7 @@ test('Main stops extension work while shutdown waits for a native preference dia
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
     userRaycastSelection: { dismissPreferences: () => { calls.push('editor') }, closePreferences: async () => { calls.push('picker'); await picker.promise } },
     userRaycastRefresh: { stop: async () => { calls.push('refresh') } }, userRaycast: service('extension'), userRaycastApplications: service('applications'),
+    userRaycastSelections: service('selected-text'), userRaycastApplicationHelper: service('application-helper'), userRaycastClipboardPreparer: service('clipboard-preparer'),
     destroyUserRaycastMenu: () => { calls.push('menu') }, trustedRaycast: service('trusted'), launcherCustomBrowser: service('browser'),
     discovery: service('discovery'), fileSearch: service('files'), network: service('network'), os: service('os'), terminal: service('terminal'), workflow: service('workflow'), local: service('local'), coreSearch: service('search'),
   }
@@ -47,7 +48,8 @@ test('Main waits for both picker and runtime cleanup even when one reports failu
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
     userRaycastSelection: { dismissPreferences: () => { entered.push('editor') }, closePreferences: () => { entered.push('picker'); return picker.promise } },
     userRaycastRefresh: { stop: async () => {} }, userRaycast: { close: () => { entered.push('runtime'); return runtime.promise } },
-    userRaycastApplications: { close: async () => {} }, destroyUserRaycastMenu: () => {},
+    userRaycastApplications: { close: async () => {} }, userRaycastSelections: { close: async () => {} },
+    userRaycastApplicationHelper: { close: async () => {} }, userRaycastClipboardPreparer: { close: async () => {} }, destroyUserRaycastMenu: () => {},
   }
   let complete = false
   const pending = mainFlush(context)().finally(() => { complete = true })

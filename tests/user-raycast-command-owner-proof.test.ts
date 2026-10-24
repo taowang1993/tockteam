@@ -34,7 +34,9 @@ test('the generated proof supplies the selected Main factory with a per-session 
   const find = (node: ts.Node): void => { if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastApplications') dependencies.push(node.initializer!.getText(source)); if (ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastCommandOwner') constructors.push(node.getText(source)); ts.forEachChild(node, find) }; find(source)
   assert.equal(dependencies.length, 1, 'Generated Main is missing its application-read dependency'); assert.equal(constructors.length, 1)
   let configuration: any, managerOptions: any
-  const context: Record<string, unknown> = { UserRaycastCommandOwner: class { constructor(options: unknown) { configuration = options } }, UserRaycastManager: class { constructor(options: unknown) { managerOptions = options } }, join, userRaycastInstall: {}, trustedCandidateRoot: '/private/owned-fixture', runtimePaths: () => ({ nodeBinary: process.execPath }), app: { isPackaged: true }, process: { env: {} } }
+  const refuseCatalogRead = () => { throw Error('Catalog reads are prohibited in this first-party fixture') }
+  const userRaycastCatalog = { idOf: refuseCatalogRead, installation: refuseCatalogRead, resolveInstall: refuseCatalogRead }
+  const context: Record<string, unknown> = { UserRaycastCommandOwner: class { constructor(options: unknown) { configuration = options } }, UserRaycastManager: class { constructor(options: unknown) { managerOptions = options } }, join, userRaycastCatalog, userRaycastInstall: {}, trustedCandidateRoot: '/private/owned-fixture', runtimePaths: () => ({ nodeBinary: process.execPath }), app: { isPackaged: true }, process: { env: {} } }
   const evaluate = (code: string): any => runInNewContext(ts.transpileModule(`(${code})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
   context.userRaycastApplications = evaluate(dependencies[0]!); evaluate(constructors[0]!)
   const targetInstall = { fixture: 'Actual Runtime Installation' }

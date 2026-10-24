@@ -11,7 +11,15 @@ function mainOptions(mode: 'view' | 'no-view' | 'menu-bar') {
   const forwarded: unknown[] = [], clipboard: string[] = [], callbacks = { launchCommand: (...args: unknown[]) => { forwarded.push(args) }, onMessage: () => {}, onError: () => {} }
   const hudCalls: unknown[][] = [], userRaycastHud = { present: (...args: unknown[]) => { hudCalls.push(args); return Promise.resolve({ closed: Promise.resolve(), close() {} }) } }
   const install = { fixture: 'Captured Target Install' }
-  const context = { install, userRaycastInstall: { fixture: 'Unrelated Selected Install' }, trustedCandidateRoot: '/first-party/runtime', runtimePaths: () => ({ nodeBinary: process.execPath }), join, app: { isPackaged: true }, process: { env: {} }, launcherThemeProjector: { get: () => ({ mode: 'dark' }) }, command: { mode, launchType: 'userInitiated' }, callbacks,
+  const denyUnrequestedRead = () => { throw Error('Unrequested catalog or selected-text read') }
+  const userRaycastCatalog = { resolveInstall: denyUnrequestedRead, installation: denyUnrequestedRead, idOf: denyUnrequestedRead }
+  const userRaycastSelections = {
+    forSession: () => async () => { throw Error('Selected-text reads are prohibited in this first-party fixture') },
+    targetForSession: () => ({ isCurrent: () => false, pasteClipboard: denyUnrequestedRead }),
+  }
+  const context = { install, userRaycastInstall: { fixture: 'Unrelated Selected Install' }, userRaycastCatalog, userRaycastSelections,
+    trustedRaycastOrigin: { current: undefined }, oauthRegistration: () => undefined,
+    trustedCandidateRoot: '/first-party/runtime', runtimePaths: () => ({ nodeBinary: process.execPath }), join, app: { isPackaged: true }, process: { env: {} }, launcherThemeProjector: { get: () => ({ mode: 'dark' }) }, command: { mode, launchType: 'userInitiated' }, callbacks,
     userRaycastHud, userRaycast: { menuActive: true }, trustedRaycastDenyEffectsProofEnabled: false, BrowserWindow: { getAllWindows: () => [] }, clipboard: { writeText: (text: string) => clipboard.push(text), readText: () => clipboard.at(-1) },
   }
   const code = ts.transpileModule(`(${choices[0]})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
