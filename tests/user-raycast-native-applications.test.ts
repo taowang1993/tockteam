@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import childProcess from 'node:child_process'
 import { EventEmitter } from 'node:events'
 import { syncBuiltinESMExports } from 'node:module'
-import { Writable } from 'node:stream'
+import { PassThrough, Writable } from 'node:stream'
 import { createUserRaycastApplicationReader, type NativeApplicationRequest } from '../src/user-raycast-applications.ts'
 
 const app = { name: 'Fixture', path: '/fixture/Fixture.app', bundleId: 'com.example.fixture' }
@@ -154,22 +154,34 @@ test('closing aborts and drains pending native reads without publishing late res
   await assert.rejects(reader.forSession('view')({ kind: 'all' }, () => true, new AbortController().signal), /closed/)
 })
 
-test('the fixed helper pipe works with callback-compatible process instrumentation', async t => {
-  const original = childProcess.execFile
-  let input = '', calls = 0
-  let complete!: (error: null, stdout: string, stderr: string) => void
-  const stdin = new Writable({ write(chunk, _encoding, done) { input += String(chunk); done() }, final(done) { queueMicrotask(() => complete(null, JSON.stringify([app]), '')); done() } })
-  const child = Object.assign(new EventEmitter(), { stdin, pid: undefined, exitCode: 0, signalCode: null })
-  childProcess.execFile = ((file: string, args: string[], settings: { shell: boolean; timeout: number; maxBuffer: number; signal: AbortSignal }, callback: typeof complete) => {
-    assert.equal(file, options.helperPath); assert.deepEqual(args, []); assert.equal(settings.shell, false)
-    assert.equal(settings.timeout, 5000); assert.equal(settings.maxBuffer, 65537); assert.ok(settings.signal instanceof AbortSignal)
-    calls++; complete = callback; return child
-  }) as unknown as typeof childProcess.execFile
+test('the fixed helper pipe works with stream-based process instrumentation', async t => {
+  const originalSpawn = childProcess.spawn
+  let input = '', calls = 0, childSignal: AbortSignal | undefined
+  const stdout = new PassThrough(), stderr = new PassThrough()
+  let child: EventEmitter & { stdin: Writable; stdout: PassThrough; stderr: PassThrough; pid: undefined; exitCode: number; signalCode: null }
+  const stdin = new Writable({
+    write(chunk, _encoding, done) { input += String(chunk); done() },
+    final(done) { queueMicrotask(() => { stdout.end(JSON.stringify([app])); stderr.end(); child.emit('close', 0, null) }); done() },
+  })
+  child = Object.assign(new EventEmitter(), { stdin, stdout, stderr, pid: undefined, exitCode: 0, signalCode: null })
+  childProcess.spawn = ((file: string, args: string[], settings: { shell: boolean; detached: boolean; signal: AbortSignal; stdio: string[] }) => {
+    assert.equal(file, options.helperPath); assert.deepEqual(args, []); assert.equal(settings.shell, false); assert.equal(settings.detached, true)
+    assert.deepEqual(settings.stdio, ['pipe', 'pipe', 'pipe']); assert.ok(settings.signal instanceof AbortSignal); assert.equal(settings.signal.aborted, false)
+    calls++; childSignal = settings.signal; return child
+  }) as unknown as typeof childProcess.spawn
   syncBuiltinESMExports()
-  t.after(() => { childProcess.execFile = original; syncBuiltinESMExports(); stdin.destroy() })
-  const fresh = await import(new URL('../src/user-raycast-applications.ts?callback-instrumentation', import.meta.url).href) as typeof import('../src/user-raycast-applications.ts')
-  const reader = fresh.createUserRaycastApplicationReader(options); t.after(() => reader.close())
-  const result = await reader.forSession('view')({ kind: 'all' }, () => true, new AbortController().signal).catch(error => ({ error: String(error.message) }))
+  let reader: ReturnType<typeof createUserRaycastApplicationReader> | undefined
+  t.after(async () => {
+    try { await reader?.close() }
+    finally {
+      childProcess.spawn = originalSpawn; syncBuiltinESMExports()
+      stdin.destroy(); stdout.destroy(); stderr.destroy()
+    }
+  })
+  const fresh = await import(new URL('../src/user-raycast-applications.ts?stream-instrumentation', import.meta.url).href) as typeof import('../src/user-raycast-applications.ts')
+  reader = fresh.createUserRaycastApplicationReader(options)
+  const result = await reader.forSession('view')({ kind: 'all' }, () => true, new AbortController().signal)
   assert.deepEqual(result, [app]); assert.equal(calls, 1)
+  assert.ok(childSignal instanceof AbortSignal); assert.equal(childSignal.aborted, false)
   assert.deepEqual(JSON.parse(input), { kind: 'all', roots: ['/fixture'] })
 })
