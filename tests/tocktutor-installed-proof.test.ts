@@ -88,6 +88,24 @@ test('secondary native proof windows cannot take focus when the app shows them',
   } finally {delete (globalThis as Record<string,unknown>).__tocktutorInstalledPlacement}
 })
 
+test('primary placement accepts a late ready event after a verified inactive show', async () => {
+  const { installInstalledPrimaryPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
+  const app=new EventEmitter(),primary={id:1,workArea:{x:0,y:33,width:1512,height:949}},bounds={x:0,y:33,width:840,height:720}
+  let visible=false,destroyed=false,moves=0,proof:any
+  const window=Object.assign(new EventEmitter(),{id:7,setFocusable:()=>{},isFocusable:()=>false,isVisible:()=>visible,setPosition:()=>{moves++},getBounds:()=>bounds,hide:()=>{visible=false},destroy:()=>{destroyed=true},show:()=>{visible=true},showInactive:()=>{visible=true}})
+  const electron={app,BrowserWindow:{getAllWindows:()=>[]},screen:{getPrimaryDisplay:()=>primary,getDisplayMatching:()=>primary}}
+  try {
+    installInstalledPrimaryPlacement(electron,(value:any)=>{proof=structuredClone(value)})
+    app.emit('browser-window-created',{},window);window.showInactive()
+    const beforeReady=moves
+    assert.doesNotThrow(()=>window.emit('ready-to-show'))
+    assert.equal(moves,beforeReady);assert.equal(destroyed,false);assert.equal(proof.windows[0].readyToShow,true)
+    bounds.x=1600
+    assert.throws(()=>window.showInactive(),/primary display/u)
+    assert.equal(destroyed,true)
+  } finally {delete (globalThis as Record<string,unknown>).__tocktutorInstalledPlacement}
+})
+
 test('installed placement accepts only a complete window and available screen inside the primary display', async () => {
   const { validateInstalledWindowPlacement } = await import(new URL('../scripts/tocktutor-installed-proof.mjs', import.meta.url).href)
   const geometry = {left:116,top:71,width:1280,height:840,screen:{width:1512,height:982,availLeft:0,availTop:33,availWidth:1512,availHeight:949}}

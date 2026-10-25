@@ -95,7 +95,12 @@ export function installInstalledPrimaryPlacement(electron, writeProof) {
     window.setFocusable(false)
     if(window.isFocusable())refuse('Private proof window can take focus')
     const record={id:window.id,visibleBeforePlacement:false,focusable:window.isFocusable(),primaryDisplayId:primary.id,displayId:primary.id,bounds:window.getBounds()}
-    window.prependOnceListener('ready-to-show',()=>{place();record.readyToShow=true;writeProof?.(proof)})
+    window.prependOnceListener('ready-to-show',()=>{
+      if(window.isVisible()) {
+        if(!record.firstShow || !inside(window.getBounds()) || electron.screen.getDisplayMatching(window.getBounds()).id!==primary.id)refuse('Ready window left the verified primary display')
+      } else place()
+      record.readyToShow=true;writeProof?.(proof)
+    })
     proof.windows.push(record);writeProof?.(proof)
     let visibilityTimer
     window.once('closed',()=>{clearInterval(visibilityTimer);record.closed=true;writeProof?.(proof)})
