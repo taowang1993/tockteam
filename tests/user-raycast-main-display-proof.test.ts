@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { spawnSync } from 'node:child_process'
 
+// @ts-expect-error First-party reusable JavaScript proof supervisor.
 const { mainDisplayLaunchSpec } = await import('../scripts/user-raycast-main-display-proof.mjs')
 
 test('authorized main-display proof preserves HOME and isolates Electron and temporary data', () => {

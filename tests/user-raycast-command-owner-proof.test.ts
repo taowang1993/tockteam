@@ -40,6 +40,28 @@ for (const [name, generate] of [['arguments', argumentMain], ['command ownership
   await assert.rejects(read(() => false), /owner changed/)
 })
 
+test('command ownership metadata refreshes only the isolated search recorder', async () => {
+  const source = ts.createSourceFile('entry.ts', commandOwnerMain('/private/owned-fixture', {}), ts.ScriptTarget.ES2024, true)
+  let constructor = ''
+  const declarations: Record<string, string> = {}
+  const find = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ['rescan', 'launcherRescan'].includes(node.name.getText(source))) declarations[node.name.getText(source)] = node.initializer!.getText(source)
+    if (ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastCommandOwner') constructor = node.getText(source)
+    ts.forEachChild(node, find)
+  }
+  find(source)
+  let options: any
+  const proof = { rescans: 0 }, errors: string[] = []
+  const context: Record<string, unknown> = { proof, write: () => {}, UserRaycastCommandOwner: class { constructor(value: unknown) { options = value } }, userRaycastCatalog: {}, BrowserWindow: { getAllWindows: () => [] }, appendLog: (_channel: unknown, text: string) => errors.push(text) }
+  const evaluate = (code: string): any => runInNewContext(ts.transpileModule(`(${code})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
+  for (const name of ['rescan', 'launcherRescan']) if (declarations[name]) context[name] = evaluate(declarations[name])
+  evaluate(constructor)
+  options.onMessage({ webContentsId: 1 }, { type: 'metadata' }, { mode: 'view' })
+  await Promise.resolve()
+  assert.equal(proof.rescans, 1)
+  assert.deepEqual(errors, [])
+})
+
 test('Host-backed proof waits never treat an unresolved Promise as a successful predicate', () => {
   const source = ts.createSourceFile('proof.mjs', readFileSync(new URL('../scripts/user-raycast-command-owner-proof.mjs', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true), failures: string[] = []
   const find = (node: ts.Node): void => { if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'waitForFunction') { const callback = node.arguments[0]; if (callback && ts.isArrowFunction(callback) && callback.modifiers?.some(modifier => modifier.kind === ts.SyntaxKind.AsyncKeyword)) failures.push(callback.getText(source)) }; ts.forEachChild(node, find) }; find(source)
