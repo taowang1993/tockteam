@@ -1,0 +1,80 @@
+// Actual composed private Mac app, first-party commands, no global input or real accounts.
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { parseArgs } from 'node:util'
+import { launchPackaged, freePort, waitFor } from './launcher-packaged-smoke.mjs'
+import { armInstalledBeforeEntry, installInstalledPrimaryPlacement, collectInstalledProcesses, stopInstalledChild } from './tocktutor-installed-proof.mjs'
+import { superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
+import { stopChildProcess } from './process-cleanup.mjs'
+import { commandOwnerCommands } from './user-raycast-command-owner-proof.mjs'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
+
+const repo=resolve(import.meta.dirname,'..'),hash=bytes=>createHash('sha256').update(bytes).digest('hex'),read=path=>JSON.parse(readFileSync(path)),save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'}),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+export function readPrivateMacProof(path, expectedSha256) {
+  const root=dirname(path)
+  assert.ok(dirname(root)===join(repo,'.cache')&&/^raycast-private-mac-package\.noindex-[A-Za-z0-9]+$/u.test(root.split('/').at(-1))&&path===join(root,'result.json'),'Require a private package proof')
+  assert.equal(hash(readFileSync(path)),expectedSha256,'Private package proof changed')
+  const proof=read(path)
+  assert.equal(proof.built,true);assert.equal(proof.installed,false);assert.equal(proof.work,realpathSync(root))
+  const app=realpathSync(proof.privateApp)
+  assert.ok(app.startsWith(root+'/')&&app.endsWith('.app'))
+  assert.equal(proof.executable,join(app,'Contents/MacOS/TockTeam Desktop'))
+  assert.equal(proof.inspection.appPath,join(app,'Contents/Resources/app.asar'))
+  for(const name of [proof.executable,proof.inspection.appPath]){assert.equal(lstatSync(name).isFile(),true);assert.equal(lstatSync(name).isSymbolicLink(),false);assert.equal(realpathSync(name),name)}
+  return proof
+}
+const identity=row=>`${row.pid}:${row.birth}`
+const census=()=>execFileSync('/bin/ps',['-axo','pid=,ppid=,pgid=,lstart=,command='],{encoding:'utf8',timeout:5000,env:{...process.env,LC_ALL:'C'}}).split('\n').flatMap(line=>{const m=line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+\s+\S+\s+\S+\s+\S+\s+\S+)\s+(.+)$/u);return m?[{pid:+m[1],parent:+m[2],group:+m[3],birth:m[4],command:m[5]}]:[]})
+
+async function main(){
+  const{values}=parseArgs({options:{'main-display-authorized':{type:'boolean'},'package-proof':{type:'string'},'package-proof-sha256':{type:'string'},'playwright-module':{type:'string'}}})
+  assert.equal(values['main-display-authorized'],true,'Requires direct human main-display authorization');assert.equal(process.platform,'darwin')
+  const pkg=readPrivateMacProof(values['package-proof'],values['package-proof-sha256']),asar=pkg.inspection.appPath,asarSha256=hash(readFileSync(asar)),binding=resolvePlaywrightBinding(values['playwright-module'])
+  execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',pkg.privateApp],{timeout:60000})
+  const root=realpathSync(mkdtempSync('/tmp/raycast-packaged-desktop.noindex-')),userData=join(root,'user-data'),fixture=join(root,'first-party-command'),output=join(root,'unpublished'),deadline=Date.now()+600000
+  for(const path of [userData,fixture,output])mkdirSync(path,{mode:0o700})
+  save(join(userData,'skins.json'),{activeId:null,fallbackTheme:'dark'})
+  save(join(fixture,'package.json'),{name:'command-owner-proof',title:'Offline Full Desktop Proof',author:'Fixture Author',commands:[{name:'show',title:'Primary Command',mode:'view',arguments:[{name:'query',type:'text',placeholder:'Primary Query',required:true},{name:'secret',type:'password',placeholder:'Primary Password',required:true}]},{name:'target',title:'Target Command',mode:'view',arguments:[{name:'query',type:'text',required:true}]},{name:'background',title:'Background Command',mode:'no-view',arguments:[{name:'query',type:'text',required:true}]}]})
+  for(const[name,source]of Object.entries(commandOwnerCommands()))writeFileSync(join(fixture,name),source,{mode:0o600,flag:'wx'})
+  const install=new UserRaycastInstall(join(userData,'launcher/user-raycast-install')),candidate=install.prepare(fixture,'show');install.approve(candidate.digest);install.enable()
+  const tracked=execFileSync('git',['ls-files','-z'],{cwd:repo}).toString().split('\0').filter(Boolean),outputs=execFileSync('rg',['--files','--hidden','--no-ignore','dist'],{cwd:repo,encoding:'utf8'}).trim().split('\n')
+  const protectedFiles=[...new Set([...tracked,...outputs])].filter(path=>lstatSync(join(repo,path)).isFile()).map(path=>({path:join(repo,path),sha256:hash(readFileSync(join(repo,path)))}))
+  save(join(root,'protected-files.json'),protectedFiles)
+  const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],asar,asarSha256},commandDigest:candidate.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
+  let child,launched,browser,page,cdp,securityAgentAppeared=false
+  const observed=new Map(),securityBefore=new Set(census().filter(row=>/\/SecurityAgent(?:\s|$)/u.test(row.command)).map(identity))
+  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();collectInstalledProcesses(rows,observed);if(rows.some(row=>/\/SecurityAgent(?:\s|$)/u.test(row.command)&&!securityBefore.has(identity(row)))){securityAgentAppeared=true;throw Error('SecurityAgent appeared; stopping owned proof')}}
+  const stop=async()=>{await browser?.close().catch(()=>{});launched?.workbench.close();await stopInstalledChild(child,observed,census(),stopChildProcess)}
+  const start=async(signal,index)=>{
+    const port=await freePort(),placementPath=join(root,`placement-${index}.json`)
+    const writePlacement=`proof=>{const fs=process.getBuiltinModule('fs'),path=${JSON.stringify(placementPath)};fs.writeFileSync(path+'.next',JSON.stringify(proof),{mode:0o600,flag:'wx'});fs.renameSync(path+'.next',path)}`
+    launched=await launchPackaged(pkg.executable,userData,port,['--inspect-brk=127.0.0.1:0','--lang=en-US'],{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn:async actual=>{child=actual;const row=census().find(row=>row.pid===child.pid&&row.parent===process.pid&&row.group===child.pid);assert.ok(row,'Fresh packaged app identity missing');observed.set(identity(row),row);inspect();await armInstalledBeforeEntry(child,0,`(()=>{const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');return (${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement})})()`,{signal,onFailure:stop,excludedPorts:[port]})}})
+    const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,placementPath,focus:await launched.focus.checkpoint('ready-'+index)};report.sessions.push(session)
+    assert.equal(session.args[0],'--use-mock-keychain');assert.equal(session.args.includes('--toggle'),false)
+    await launched.workbench.evaluate('(async()=>await window.dshDesktop.launcher.show())()')
+    browser=await binding.chromium.connectOverCDP(`http://127.0.0.1:${port}/`,{timeout:10000})
+    await waitFor(()=>browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html')),Boolean,30000)
+    page=browser.contexts().flatMap(context=>context.pages()).find(page=>page.url().endsWith('/dist/launcher.html'));assert.ok(page);page.setDefaultTimeout(15000)
+    page.on('pageerror',error=>report.errors.push(String(error)));page.on('console',message=>{if(message.type()==='error')report.errors.push(message.text())});page.on('requestfailed',request=>report.failedRequests.push({url:request.url(),error:request.failure()?.errorText}))
+    cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:true});await cdp.send('Emulation.setDeviceMetricsOverride',{width:1512,height:949,deviceScaleFactor:2,mobile:false})
+    await page.waitForFunction(()=>document.documentElement.dataset.launcherReady==='true')
+    return session
+  }
+  const shot=async name=>{const state=await page.evaluate(async()=>{await document.fonts.ready;return{geometry:[innerWidth,innerHeight,devicePixelRatio],route:location.pathname,colorScheme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,bodySkin:document.body.dataset.tockteamSkin??null,node:typeof window.require,text:document.body.innerText}});assert.deepEqual(state.geometry,[1512,949,2]);assert.equal(state.colorScheme,'dark');assert.equal(state.skin,null);assert.equal(state.bodySkin,null);assert.equal(state.node,'undefined');assert.ok(page.url().startsWith(pathToFileURL(asar).href+'/'));const bytes=await page.screenshot({type:'png',animations:'disabled',scale:'device'});assert.deepEqual(pngDimensions(bytes),[3024,1898]);writeFileSync(join(output,name),bytes,{mode:0o600,flag:'wx'});report.captures.push({file:name,sha256:hash(bytes),bytes:bytes.length,pixels:[3024,1898],state,geometryEmulated:true,mode:'composed-packaged-launcher'})}
+  const shutdown=async session=>{await cdp?.detach().catch(()=>{});cdp=undefined;await browser?.close().catch(()=>{});browser=undefined;launched.workbench.close();await launched.focus.shutdownAndWait();await waitFor(()=>collectInstalledProcesses(census(),observed).length,count=>count===0,10000);session.cleanQuit=true;session.output=launched.output();session.placement=read(session.placementPath);assert.equal(session.placement.armedBeforeWindows,true);assert.ok(session.placement.windows.every(window=>window.focusable===false&&window.primaryDisplayId===window.displayId));launched=undefined}
+  console.log(JSON.stringify({phase:'starting-composed-private-app',root,privateApp:pkg.privateApp}))
+  try{await superviseMainDisplayCapture({inspect,stop,capture:async signal=>{
+    const first=await start(signal,1),search=page.locator('#launcher-search');await search.fill('Primary Command');await page.getByRole('option').filter({hasText:'Primary Command'}).first().waitFor();await search.press('Enter');const query=page.getByRole('textbox',{name:'Primary Query',exact:true}),password=page.getByLabel('Primary Password',{exact:true});await query.waitFor();await query.fill('Full Desktop Draft');await password.fill('Not a Real Password');await shot('packaged-command-inputs.png');await query.press('Enter');await page.getByRole('button',{name:'Start Background',exact:true}).waitFor();await page.getByRole('button',{name:'Start Background',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-item-id="source"]')?.textContent==='Source CommandBackground Started');await page.getByRole('button',{name:'Open Sibling View',exact:true}).click();const draft=page.getByRole('textbox',{name:'Draft',exact:true});await draft.waitFor();await draft.fill('Packaged Target Only 李');await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Start Background',exact:true}).count(),0);await shot('packaged-command-handoff.png');await waitFor(()=>install.launchInfo('background')?.subtitle,value=>value==='Background Finished',15000);assert.equal(install.launchInfo().command,'show');assert.equal(install.launchInfo('target').subtitle,'Target Draft: Packaged Target Only 李');assert.notEqual(install.launchInfo('show').subtitle,'RETIRED SOURCE RESUMED');report.firstRun={backgroundComplete:true,primaryPreserved:true,targetSubtitle:install.launchInfo('target').subtitle};first.afterCommands=await launched.focus.checkpoint('after-real-command-flow');await page.getByRole('button',{name:'Back to Search',exact:true}).click();await search.waitFor();await shutdown(first)
+    const second=await start(signal,2);const state=await page.evaluate(()=>window.tockteamLauncher.userRaycastState());assert.equal(state.installed,true);assert.equal(state.enabled,true);assert.equal(state.launch.command,'show');assert.equal(collectInstalledProcesses(census(),observed).filter(row=>/tockteam-user-raycast-[^/]+\/child\.mjs/u.test(row.command)).length,0);await page.locator('#launcher-search').fill('Target Command');await page.getByRole('option').filter({hasText:'Target Command'}).first().waitFor();await page.getByText('Target Draft: Packaged Target Only 李',{exact:true}).waitFor();await shot('packaged-command-reopened.png');report.reopened={selectedPrimary:state.launch.command,installed:true,enabled:true,metadataPreserved:true,commandDidNotAutoRun:true};second.afterReopen=await launched.focus.checkpoint('after-reopen');await shutdown(second);assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedRequests,[]);report.checksPassed=true
+  }})}catch(error){report.failure=error.stack??String(error);if(page&&!page.isClosed())report.failureVisibleText=await page.locator('body').innerText().catch(()=>null)}finally{
+    try{await stop();for(let phase=0;phase<3;phase++){const rows=collectInstalledProcesses(census(),observed);if(!rows.length)break;for(const row of rows)try{process.kill(row.pid,phase<2?'SIGTERM':'SIGKILL')}catch(error){if(error.code!=='ESRCH')throw error}await pause(phase<2?800:300)}const rows=census();report.processTree=[...observed.values()];report.remainingOwned=collectInstalledProcesses(rows,observed);report.unownedMarkerMatches=rows.filter(row=>!observed.has(identity(row))&&row.command.includes(root));report.cleanupPassed=report.remainingOwned.length===0&&report.unownedMarkerMatches.length===0}catch(error){report.cleanupFailure=String(error)}
+    report.securityAgentAppeared=securityAgentAppeared;report.changedProtectedFiles=protectedFiles.filter(file=>!existsSync(file.path)||hash(readFileSync(file.path))!==file.sha256);report.asarUnchanged=hash(readFileSync(asar))===asarSha256;report.endedAt=new Date().toISOString();save(join(root,'result.json'),report);console.log(JSON.stringify({phase:'terminal',result:join(root,'result.json'),checksPassed:report.checksPassed,cleanupPassed:report.cleanupPassed,failure:report.failure}))
+  }
+  if(!report.checksPassed||!report.cleanupPassed||securityAgentAppeared||report.changedProtectedFiles.length||!report.asarUnchanged)process.exitCode=1
+}
+if(resolve(process.argv[1]??'')===import.meta.filename)main().catch(error=>{console.error(error);process.exitCode=1})
