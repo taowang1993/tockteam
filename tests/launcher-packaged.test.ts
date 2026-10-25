@@ -50,7 +50,7 @@ test('authorized inactive package checks can preserve HOME while isolating app a
   assert.equal(result.TMPDIR, bounded.TMPDIR)
   assert.equal(result.XDG_CONFIG_HOME, bounded.XDG_CONFIG_HOME)
   assert.equal(bounded.HOME, '/tmp/tockteam-home-preserving-proof/home')
-  for (const patch of [{ authorization: undefined }, { inactiveVisualProof: false }]) assert.throws(() => resolvePackagedLaunchEnvironment({ ...approved, ...patch }, bounded), /preserving HOME/)
+  for (const patch of [{ authorization: undefined }, { inactiveVisualProof: false }]) assert.throws(() => resolvePackagedLaunchEnvironment({ ...approved, ...patch }, bounded), /preserving HOME/i)
 })
 
 test('workbench-only launches require explicit main-display approval and authenticated first-use options', () => {
