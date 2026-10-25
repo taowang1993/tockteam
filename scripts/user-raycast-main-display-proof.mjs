@@ -113,12 +113,12 @@ async function main() {
     assert.ok(supervisor)
     const preparation = new Map([[identity(supervisor), supervisor]])
     const observePreparation = () => {
+      observe()
       const rows = census().filter(row => row.command !== '/bin/ps -axo pid=,ppid=,pgid=,lstart=,command=')
       for (const row of collectMainDisplayProcesses(rows, preparation)) if (row.pid !== process.pid) observed.set(identity(row), row)
     }
-    const prepareMonitor = setInterval(observePreparation, 200)
-    try { await prepareCommandOwnerPreview(root, scope) }
-    finally { clearInterval(prepareMonitor); observePreparation(); stop() }
+    try { await superviseMainDisplayCapture({ capture: () => prepareCommandOwnerPreview(root, scope), inspect: observePreparation, stop: async () => { stop(); await stopOwned() } }) }
+    finally { stop() }
     const prepared = read(join(root, 'prepared.json')), entry = join(root, 'main-display-entry.mjs')
     writeFileSync(entry, `import{bootRaycastMainDisplay}from ${JSON.stringify(pathToFileURL(import.meta.filename).href)};await bootRaycastMainDisplay(${JSON.stringify(root)});\n`, { mode: 0o600, flag: 'wx' })
     const userData = join(root, 'user-data'), temporary = join(root, 'tmp'), port = await freePort()
