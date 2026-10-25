@@ -157,6 +157,21 @@ test('destroyed launcher cleanup retains its captured owner without native gette
   } finally {result.controller.dispose()}
 })
 
+test('showing a command host can preserve its active view instead of resetting search', async () => {
+  const result=setup('darwin')
+  try {
+    await result.controller.show()
+    const window=result.windows[0]!
+    window.webContents.sent.length=0
+    await result.controller.show(()=>true,{focusSearch:false})
+    assert.equal(window.visible,true)
+    assert.equal(window.focused,true)
+    assert.equal(window.webContents.sent.includes(LAUNCHER_WINDOW_IPC_CHANNELS.focusSearch),false)
+    await result.controller.show()
+    assert.equal(window.webContents.sent.includes(LAUNCHER_WINDOW_IPC_CHANNELS.focusSearch),true)
+  } finally {result.controller.dispose()}
+})
+
 test('prepare creates, loads, registers, and reuses one hidden launcher window without opening it', async () => {
   let beforeShowCount = 0
   const result = setup('darwin', undefined, undefined, false, async () => { beforeShowCount++ })

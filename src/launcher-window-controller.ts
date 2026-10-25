@@ -212,7 +212,7 @@ export class LauncherOverlayController {
     return window
   }
 
-  async show(isCurrent: () => boolean = () => true): Promise<void> {
+  async show(isCurrent: () => boolean = () => true, options: Readonly<{ focusSearch?: boolean }> = {}): Promise<void> {
     this.assertUsable()
     if (!isCurrent()) return
     const epoch = this.visibilityEpoch
@@ -238,7 +238,7 @@ export class LauncherOverlayController {
     }
     this.sendTheme()
     this.sendLocale()
-    window.webContents.send(LAUNCHER_WINDOW_IPC_CHANNELS.focusSearch)
+    if (options.focusSearch !== false) window.webContents.send(LAUNCHER_WINDOW_IPC_CHANNELS.focusSearch)
   }
 
   /** Apply lifecycle preferences immediately to a live overlay and future windows. */

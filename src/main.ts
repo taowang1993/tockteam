@@ -2607,7 +2607,7 @@ function initializeLauncher(): void {
         const current = () => !quitting && !signal?.aborted && (isCurrent ? userRaycastSelection !== undefined && !userRaycastSelection.busy
           && !userRaycastSelection.preferencesOpen && !userRaycastSourceBusy && !trustedRaycastDenyEffectsProofEnabled && isCurrent() : true)
         if (!current()) throw Error('Extension preferences are unavailable or already open')
-        await launcherController?.show(current)
+        await launcherController?.show(current, { focusSearch: false })
         const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
         if (!window || !current()) throw new Error('Launcher owner is unavailable')
         return Object.freeze({ webContentsId: window.webContents.id })
