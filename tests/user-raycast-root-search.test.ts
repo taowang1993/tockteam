@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -105,6 +105,53 @@ test('keeps healthy commands visible when manifest metadata is unavailable and r
   assert.equal(next[0]?.description, 'Fresh caption')
   assert.notEqual(next, first)
   assert.equal(existsSync(f.marker), false)
+})
+
+test('indexes only declared commands when installed manifests also contain tools and an AI provider', async t => {
+  const f = fixture(t), search = createUserRaycastLauncherSearch(() => f.catalog)
+  const source = f.source('entrypoint-boundary', 'Owner', [command('show'), command('secondary')])
+  const manifestPath = join(source, 'package.json')
+  const manifest = { ...JSON.parse(readFileSync(manifestPath, 'utf8')), tools: [
+    { name: 'show', title: 'Tool Name Collision' }, { name: 'tool-only', title: 'Tool Only' },
+  ], ai: { modelProvider: './provider.js', instructions: 'Preserve approved metadata' } }
+  writeFileSync(manifestPath, JSON.stringify(manifest))
+  writeFileSync(join(source, 'tool-only.js'), `require('node:fs').writeFileSync(${JSON.stringify(f.marker)}, 'tool evaluated')`)
+  writeFileSync(join(source, 'provider.js'), `require('node:fs').writeFileSync(${JSON.stringify(f.marker)}, 'provider evaluated')`)
+  const manifestBytes = readFileSync(manifestPath)
+  const installed = await f.admit(source, 'show')
+  const catalog = new UserRaycastInstallCatalog({ root: f.catalogRoot, legacyRoot: f.legacyRoot })
+  const reopened = createUserRaycastLauncherSearch(() => catalog)
+  const rows = await reopened.loadIndexedItems()
+
+  assert.deepEqual(readFileSync(join(f.catalogRoot, installed.id, 'current', 'package.json')), manifestBytes)
+  assert.deepEqual(rows.map(row => row.id), [
+    `user-raycast:${installed.id}:show`, `user-raycast:${installed.id}:secondary`,
+  ])
+  assert.equal(catalog.installation(installed.id).inventory()?.commands.map(value => value.command).join(','), 'show,secondary')
+  assert.equal(reopened.resolve(action(rows[0]!)).command, 'show')
+  assert.equal(existsSync(f.marker), false, 'Inventory, catalog reopen, root search and action admission remain inert')
+  assert.deepEqual(await search.loadIndexedItems(), rows)
+})
+
+test('a tools-only manifest cannot replace or publish over the current approved command installation', async t => {
+  const f = fixture(t), search = createUserRaycastLauncherSearch(() => f.catalog)
+  const installed = await f.admit(f.source('tools-only-boundary', 'Owner', [command('retained')]), 'retained')
+  const prior = installed.install.installedIdentity()!
+  const source = f.source('tools-only-boundary', 'Owner', [])
+  const manifestPath = join(source, 'package.json')
+  const manifest = { ...JSON.parse(readFileSync(manifestPath, 'utf8')), tools: [
+    { name: 'tool-only', title: 'Tool Only' },
+  ], ai: { modelProvider: './provider.js' } }
+  writeFileSync(manifestPath, JSON.stringify(manifest))
+  writeFileSync(join(source, 'tool-only.js'), `require('node:fs').writeFileSync(${JSON.stringify(f.marker)}, 'tool evaluated')`)
+  writeFileSync(join(source, 'provider.js'), `require('node:fs').writeFileSync(${JSON.stringify(f.marker)}, 'provider evaluated')`)
+
+  await assert.rejects(f.catalog.prepare(source), /Selected command is unavailable/)
+  assert.equal(f.catalog.pending(), undefined)
+  assert.deepEqual(f.catalog.installation(installed.id).installedIdentity(), prior)
+  assert.equal(f.catalog.installation(installed.id).status().enabled, true)
+  assert.deepEqual((await search.loadIndexedItems()).map(row => row.id), [`user-raycast:${installed.id}:retained`])
+  assert.equal(existsSync(f.marker), false, 'Failed tools-only review and retained command discovery remain inert')
 })
 
 test('turns a corrupt cold catalog into an empty generic result without leaking paths', async t => {

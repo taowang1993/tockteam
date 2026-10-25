@@ -18,8 +18,9 @@ test('one selected public source is pinned; offline, drift and cancellation leav
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-registry-'))
   let revision = revisionOne
   let selectedMode = 'no-view'
+  let entryPointPatch: Record<string, unknown> = {}
   let failure: 'none' | 'offline' | 'drift' | 'path' | 'link' | 'large' | 'config' = 'none'
-  const source = () => new Map([['package.json', Buffer.from(JSON.stringify({ name: 'uuid-generator', title: 'UUID Generator', license: 'MIT', commands: [{ name: 'generate', title: 'Generate UUIDs', mode: selectedMode }] }))], ['package-lock.json', lock], ['src/generate.tsx', Buffer.from(`export default () => { throw Error('not executed ${revision}') }`) ], ['vendor/@scope/utility/index.ts', Buffer.from('export const inertUtility = "vendor-bytes"\n')], ...(failure === 'config' ? [['.npmrc', Buffer.from('registry=https://unreviewed.invalid')] as const] : [])])
+  const source = () => new Map([['package.json', Buffer.from(JSON.stringify({ name: 'uuid-generator', title: 'UUID Generator', license: 'MIT', commands: [{ name: 'generate', title: 'Generate UUIDs', mode: selectedMode }], ...entryPointPatch }))], ['package-lock.json', lock], ['src/generate.tsx', Buffer.from(`export default () => { throw Error('not executed ${revision}') }`) ], ['vendor/@scope/utility/index.ts', Buffer.from('export const inertUtility = "vendor-bytes"\n')], ...(failure === 'config' ? [['.npmrc', Buffer.from('registry=https://unreviewed.invalid')] as const] : [])])
   const server = createServer((request, response) => {
     const path = request.url ?? ''
     if (failure === 'offline') { response.writeHead(503).end(); return }
@@ -98,4 +99,34 @@ test('one selected public source is pinned; offline, drift and cancellation leav
   const menu = await registry.prepare('uuid-generator', 'generate')
   assert.equal(menu.mode, 'menu-bar')
   assert.notEqual(menu.digest, second.digest)
+
+  await t.test('tools-only, AI-only and missing commands cannot replace an existing source review', async () => {
+    const savedReceipt = readFileSync(receipt), installed = install.status()
+    const tool = { name: 'generate', title: 'Excluded Tool', mode: 'no-view' }
+    for (const patch of [
+      { commands: undefined, tools: [tool] },
+      { commands: [], tools: [tool] },
+      { commands: undefined, ai: { modelProvider: 'src/generate.tsx' } },
+      { commands: [{ name: 'other', mode: 'view' }], tools: [tool] },
+    ]) {
+      entryPointPatch = patch
+      await assert.rejects(registry.prepare('uuid-generator', 'generate'), /manifest|selected command|unsupported/i)
+      assert.deepEqual(readFileSync(receipt), savedReceipt, 'Excluded entry points must preserve the exact prior review')
+      assert.deepEqual(registry.inspect(), menu)
+      assert.deepEqual(install.status(), installed, 'Source review must not change the approved installation')
+    }
+  })
+
+  await t.test('a same-named tool does not replace the selected ordinary source command', async () => {
+    entryPointPatch = { tools: [{ name: 'generate', title: 'Excluded Tool' }, { name: 'tool-only' }], ai: { modelProvider: 'src/generate.tsx' } }
+    const ordinary = await registry.prepare('uuid-generator', 'generate')
+    assert.equal(ordinary.command, 'generate'); assert.equal(ordinary.mode, 'menu-bar')
+    const reviewedManifest = readFileSync(join(registry.sourceDirectory(ordinary.digest), 'package.json'))
+    assert.deepEqual(JSON.parse(reviewedManifest.toString()).tools, entryPointPatch.tools, 'Review retains original inert metadata for later build filtering')
+    const savedReceipt = readFileSync(receipt)
+    await assert.rejects(registry.prepare('uuid-generator', 'tool-only'), /manifest|selected command|unsupported/i)
+    assert.deepEqual(readFileSync(receipt), savedReceipt)
+    assert.deepEqual(registry.inspect(), ordinary)
+    assert.match(readFileSync(join(registry.sourceDirectory(ordinary.digest), 'src/generate.tsx'), 'utf8'), /not executed e{40}/)
+  })
 })
