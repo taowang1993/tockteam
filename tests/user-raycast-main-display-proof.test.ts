@@ -3,7 +3,13 @@ import test from 'node:test'
 import { spawnSync } from 'node:child_process'
 
 // @ts-expect-error First-party reusable JavaScript proof supervisor.
-const { mainDisplayLaunchSpec } = await import('../scripts/user-raycast-main-display-proof.mjs')
+const { mainDisplayLaunchSpec, mainDisplayProofScene } = await import('../scripts/user-raycast-main-display-proof.mjs')
+
+test('main-display scenes permit only the existing offline first-party flows', () => {
+  assert.equal(mainDisplayProofScene('command-owner').script, 'user-raycast-command-owner-proof.mjs')
+  assert.equal(mainDisplayProofScene('arguments').script, 'user-raycast-argument-proof.mjs')
+  for (const name of ['', '../entry.mjs', 'native-menu', 'third-party']) assert.throws(() => mainDisplayProofScene(name), /offline first-party scene/)
+})
 
 test('authorized main-display proof preserves HOME and isolates Electron and temporary data', () => {
   const original = { HOME: '/Users/fixture', PATH: '/fixture/bin', NODE_OPTIONS: '--inspect', ELECTRON_RUN_AS_NODE: '1', TOCKTEAM_SOURCE_ROOT: '/unrelated', DSH_SOURCE: '/unrelated' }
