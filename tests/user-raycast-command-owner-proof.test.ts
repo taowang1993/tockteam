@@ -7,13 +7,37 @@ import { test } from 'node:test'
 // @ts-expect-error First-party reusable owned proof helpers.
 import { commandOwnerCommands, commandOwnerMain, waitForCommandOwnerBackground } from '../scripts/user-raycast-command-owner-proof.mjs'
 // @ts-expect-error First-party unchanged production binding extractor.
-import { argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs'
+import { argumentMain, argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs'
 
 test('command ownership proof keeps the default Main extraction and builds only explicit offline first-party commands', () => {
   assert.deepEqual(Object.keys(argumentMainBindings()).sort(), ['files', 'mutate', 'open', 'state'])
   const owner = argumentMainBindings({ commandOwner: true }); assert.match(owner.owner, /^new UserRaycastCommandOwner/); assert.match(owner.close, /closeOwner/)
   const commands = commandOwnerCommands(); assert.deepEqual(Object.keys(commands).sort(), ['background.js', 'show.js', 'target.js'])
   for (const [name, source] of Object.entries(commands)) { assert.equal(typeof source, 'string'); new Script(source as string, { filename: name }); assert.match(source as string, /Network prohibited/) }
+})
+
+for (const [name, generate] of [['arguments', argumentMain], ['command ownership', commandOwnerMain]] as const) test(`${name} proof reads current installation state through the production owner check`, async () => {
+  const source = ts.createSourceFile('entry.ts', generate('/private/owned-fixture', {}), ts.ScriptTarget.ES2024, true)
+  let state = '', getState = '', generation = ''
+  const find = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node)) {
+      if (node.name.getText(source) === 'userRaycastState') state = node.initializer!.getText(source)
+      if (node.name.getText(source) === 'launcherOwnerGeneration') generation = node.initializer!.getText(source)
+    }
+    if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
+      for (const property of (node.arguments[0] as ts.ObjectLiteralExpression).properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'getState') getState = property.initializer.getText(source)
+    }
+    ts.forEachChild(node, find)
+  }
+  find(source)
+  const expected = { installed: true, digest: 'a'.repeat(64), enabled: true, hasPrevious: false }
+  const context: Record<string, unknown> = { quitting: false, userRaycastRegistry: undefined, userRaycastSelection: { state: async (current: () => boolean) => { assert.equal(current(), true); return expected } } }
+  const evaluate = (code: string): any => runInNewContext(ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
+  if (generation) context.launcherOwnerGeneration = evaluate(`(${generation})`)
+  context.userRaycastState = evaluate(`(${state})`)
+  const read = evaluate(`(${getState})`)
+  assert.deepEqual(await read(() => true), expected)
+  await assert.rejects(read(() => false), /owner changed/)
 })
 
 test('Host-backed proof waits never treat an unresolved Promise as a successful predicate', () => {

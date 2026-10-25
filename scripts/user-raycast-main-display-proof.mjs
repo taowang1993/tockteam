@@ -1,0 +1,169 @@
+// Explicitly authorized, offline first-party Raycast verification on the main display.
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync, spawn } from 'node:child_process'
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:net'
+import { isAbsolute, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { parseArgs } from 'node:util'
+import { stop } from 'esbuild'
+import { prepareCommandOwnerPreview } from './user-raycast-command-owner-proof.mjs'
+import { resolvePlaywrightBinding } from './capture-tocktutor.mjs'
+import { collectMainDisplayProcesses, superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
+import { stopChildProcess } from './process-cleanup.mjs'
+
+const repo = resolve(import.meta.dirname, '..')
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const read = path => JSON.parse(readFileSync(path, 'utf8'))
+const save = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+const identity = row => `${row.pid}:${row.birth}`
+const census = () => execFileSync('/bin/ps', ['-axo', 'pid=,ppid=,pgid=,lstart=,command='], { encoding: 'utf8', timeout: 5000 }).split('\n').flatMap(line => {
+  const match = line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+\s+\S+\s+\S+\s+\S+\s+\S+)\s+(.+)$/u)
+  return match ? [{ pid: Number(match[1]), parent: Number(match[2]), group: Number(match[3]), birth: match[4], command: match[5] }] : []
+})
+
+export function mainDisplayLaunchSpec(options) {
+  assert.equal(options.authorized, true, 'Requires direct human main-display authorization')
+  assert.ok(Number.isSafeInteger(options.port) && options.port > 0 && options.port <= 65535, 'Invalid debug port')
+  for (const name of ['entry', 'userData', 'temporary']) assert.ok(isAbsolute(options[name]), `Expected absolute ${name}`)
+  const env = Object.fromEntries(Object.entries(options.env).filter(([key]) => !/^(?:DSH_|TOCKTEAM_|ELECTRON_RUN_AS_NODE$|NODE_OPTIONS$)/u.test(key)))
+  Object.assign(env, { TMPDIR: options.temporary, TMP: options.temporary, TEMP: options.temporary })
+  return { args: ['--use-mock-keychain', `--user-data-dir=${options.userData}`, '--remote-debugging-address=127.0.0.1', `--remote-debugging-port=${options.port}`, options.entry], env }
+}
+
+const freePort = () => new Promise((resolve, reject) => {
+  const server = createServer()
+  server.once('error', reject)
+  server.listen(0, '127.0.0.1', () => { const port = server.address().port; server.close(error => error ? reject(error) : resolve(port)) })
+})
+
+export async function bootRaycastMainDisplay(root) {
+  const { app, screen } = await import('electron')
+  assert.ok(app.commandLine.hasSwitch('use-mock-keychain'))
+  assert.equal(app.getPath('userData'), join(root, 'user-data'))
+  app.on('browser-window-created', (_event, window) => {
+    const primary = screen.getPrimaryDisplay()
+    window.setPosition(primary.workArea.x, primary.workArea.y)
+    window.webContents.once('did-finish-load', () => {
+      const actual = screen.getDisplayMatching(window.getBounds())
+      save(join(root, 'display.json'), { provider: 'user-authorized-main-display', primaryDisplayId: primary.id, displayId: actual.id, windowId: window.id, bounds: window.getBounds(), workArea: primary.workArea, onMainDisplay: actual.id === primary.id })
+    })
+  })
+  await import(pathToFileURL(join(root, 'entry.mjs')).href)
+}
+
+async function main() {
+  const { values } = parseArgs({ options: { 'main-display-authorized': { type: 'boolean' }, 'authorization-text': { type: 'string' }, 'authorization-date': { type: 'string' }, 'playwright-module': { type: 'string' } } })
+  assert.equal(values['main-display-authorized'], true, 'Requires direct human main-display authorization')
+  assert.ok(values['authorization-text']?.trim() && /^\d{4}-\d{2}-\d{2}$/u.test(values['authorization-date'] ?? ''), 'Record the direct human authorization text and date')
+  assert.equal(process.platform, 'darwin')
+  const binding = resolvePlaywrightBinding(values['playwright-module'])
+  const root = realpathSync(mkdtempSync('/tmp/raycast-main-display.noindex-'))
+  const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: repo }).toString().split('\0').filter(Boolean)
+  const outputs = execFileSync('rg', ['--files', '--hidden', '--no-ignore', 'dist'], { cwd: repo, encoding: 'utf8' }).trim().split('\n')
+  const paths = [...new Set([...tracked, ...outputs, 'scripts/user-raycast-main-display-proof.mjs', 'tests/user-raycast-main-display-proof.test.ts'])].filter(path => !lstatSync(join(repo, path)).isDirectory())
+  const protectedFiles = paths.map(path => ({ path: join(repo, path), sha256: hash(readFileSync(join(repo, path))) }))
+  const now = Date.now(), scope = { workEnd: now + 600000, captureEnd: now + 540000, sourceReadonlyPins: protectedFiles.filter(pin => /\/(?:src|scripts|tests)\//u.test(pin.path) && !pin.path.includes('/plugins/')) }
+  save(join(root, 'scope.json'), scope)
+  const report = { startedAt: new Date(now).toISOString(), privateRoot: root, revision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(), authorization: { text: values['authorization-text'], date: values['authorization-date'], provider: 'user-authorized-main-display', extendedDisplayGuardUsed: false }, playwright: binding.proof, launched: false, checksPassed: false, cleanupPassed: false, publication: false }
+  const observed = new Map(), owned = [], output = []
+  const preexistingSecurity = new Set(census().filter(row => /\/SecurityAgent(?:\s|$)/u.test(row.command)).map(identity))
+  let electronChild, captureChild, securityAgentAppeared = false
+  const observe = () => {
+    assert.ok(Date.now() < scope.workEnd, 'Main-display proof deadline exceeded')
+    const rows = census()
+    collectMainDisplayProcesses(rows, observed)
+    if (rows.some(row => /\/SecurityAgent(?:\s|$)/u.test(row.command) && !preexistingSecurity.has(identity(row)))) {
+      securityAgentAppeared = true
+      throw Error('SecurityAgent appeared; stopping the owned proof')
+    }
+  }
+  const own = child => {
+    const row = census().find(row => row.pid === child.pid && row.parent === process.pid && row.group === child.pid)
+    assert.ok(row, 'Fresh child parent/group identity was not observed')
+    observed.set(identity(row), row); owned.push({ child, identity: identity(row) })
+    for (const stream of [child.stdout, child.stderr]) stream.on('data', bytes => { output.push(bytes.toString()); if (output.join('').length > 1000000) output.shift() })
+    child.on('error', error => output.push(String(error)))
+  }
+  let stopping
+  const stopOwned = () => stopping ??= (async () => {
+    const failures = []
+    for (const item of [...owned].reverse()) {
+      const rows = census()
+      collectMainDisplayProcesses(rows, observed)
+      if (rows.some(row => identity(row) === item.identity)) {
+        try { await stopChildProcess(item.child, 1000, 1000) } catch (error) { failures.push(String(error)) }
+      }
+    }
+    for (let phase = 0; phase < 3; phase++) {
+      const current = collectMainDisplayProcesses(census(), observed)
+      if (!current.length) break
+      for (const row of current) try { process.kill(row.pid, phase < 2 ? 'SIGTERM' : 'SIGKILL') } catch (error) { if (error.code !== 'ESRCH') failures.push(String(error)) }
+      await wait(phase < 2 ? 500 : 200)
+    }
+    if (failures.length) throw Error(failures.join('\n'))
+  })()
+  try {
+    console.log(JSON.stringify({ phase: 'preparing', root }))
+    // Preparation can start esbuild's service before Electron exists. Track its
+    // actual parent/birth too; marker matching alone cannot find that service.
+    const supervisor = census().find(row => row.pid === process.pid)
+    assert.ok(supervisor)
+    const preparation = new Map([[identity(supervisor), supervisor]])
+    const observePreparation = () => {
+      const rows = census().filter(row => row.command !== '/bin/ps -axo pid=,ppid=,pgid=,lstart=,command=')
+      for (const row of collectMainDisplayProcesses(rows, preparation)) if (row.pid !== process.pid) observed.set(identity(row), row)
+    }
+    const prepareMonitor = setInterval(observePreparation, 200)
+    try { await prepareCommandOwnerPreview(root, scope) }
+    finally { clearInterval(prepareMonitor); observePreparation(); stop() }
+    const prepared = read(join(root, 'prepared.json')), entry = join(root, 'main-display-entry.mjs')
+    writeFileSync(entry, `import{bootRaycastMainDisplay}from ${JSON.stringify(pathToFileURL(import.meta.filename).href)};await bootRaycastMainDisplay(${JSON.stringify(root)});\n`, { mode: 0o600, flag: 'wx' })
+    const userData = join(root, 'user-data'), temporary = join(root, 'tmp'), port = await freePort()
+    mkdirSync(userData, { mode: 0o700 }); mkdirSync(temporary, { mode: 0o700 })
+    const spec = mainDisplayLaunchSpec({ authorized: true, entry, userData, temporary, port, env: process.env })
+    const executable = realpathSync(join(repo, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'))
+    electronChild = spawn(executable, spec.args, { cwd: repo, env: spec.env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+    own(electronChild); report.launched = true
+    report.launch = { executable, sha256: hash(readFileSync(executable)), args: spec.args, rootPid: electronChild.pid, preservedHome: spec.env.HOME }
+    await superviseMainDisplayCapture({ inspect: observe, stop: stopOwned, capture: async signal => {
+      const readyEnd = Date.now() + 60000
+      while (!existsSync(join(root, 'display.json'))) {
+        signal.throwIfAborted()
+        assert.ok(electronChild.exitCode === null && electronChild.signalCode === null, output.join('').slice(-8000))
+        assert.ok(Date.now() < readyEnd, 'Electron setup timed out')
+        await wait(100)
+      }
+      report.display = read(join(root, 'display.json')); assert.equal(report.display.onMainDisplay, true)
+      save(join(root, 'capture-plan.json'), { playwrightModule: values['playwright-module'], captureDeadline: prepared.deadline - 15000, owned: { id: `main-display-${electronChild.pid}`, rootPid: electronChild.pid, displayId: report.display.displayId, provider: report.authorization.provider, cdpEndpoint: `http://127.0.0.1:${port}/` } })
+      captureChild = spawn(process.execPath, [join(repo, 'scripts/user-raycast-command-owner-proof.mjs'), 'capture', root], { cwd: repo, env: spec.env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+      own(captureChild)
+      console.log(JSON.stringify({ phase: 'capturing', root, rootPid: electronChild.pid }))
+      await new Promise((resolve, reject) => { captureChild.once('error', reject); captureChild.once('close', (code, signal) => code === 0 && !signal ? resolve() : reject(Error(`Capture exited ${code}/${signal}: ${output.join('').slice(-8000)}`))) })
+      const proof = read(join(root, 'unpublished/proof.json'))
+      assert.equal(proof.captureChecksPassed, true); assert.equal(proof.managerClosed, true)
+      report.capture = { path: join(root, 'unpublished/proof.json'), sha256: hash(readFileSync(join(root, 'unpublished/proof.json'))), themes: proof.themes.length, screenshots: proof.captures.length }
+      report.checksPassed = true
+    } })
+  } catch (error) { report.failure = error.stack ?? String(error) }
+  finally {
+    stop()
+    try { await stopOwned() } catch (error) { report.cleanupFailure = String(error) }
+    const rows = census()
+    report.processTree = [...observed.values()]
+    report.remainingOwned = collectMainDisplayProcesses(rows, observed)
+    report.unownedMarkerMatches = rows.filter(row => !observed.has(identity(row)) && row.command.includes(root))
+    report.cleanupPassed = !report.cleanupFailure && report.remainingOwned.length === 0 && report.unownedMarkerMatches.length === 0
+    report.securityAgentAppeared = securityAgentAppeared
+    report.changedProtectedFiles = protectedFiles.filter(pin => !existsSync(pin.path) || hash(readFileSync(pin.path)) !== pin.sha256)
+    report.protectedFiles = protectedFiles
+    report.output = output.join(''); report.endedAt = new Date().toISOString()
+    save(join(root, 'result.json'), report)
+    console.log(JSON.stringify({ phase: 'terminal', result: join(root, 'result.json'), checksPassed: report.checksPassed, cleanupPassed: report.cleanupPassed, changedProtectedFiles: report.changedProtectedFiles.length, failure: report.failure }))
+  }
+  if (!report.checksPassed || !report.cleanupPassed || report.changedProtectedFiles.length) process.exitCode = 1
+}
+
+if (resolve(process.argv[1] ?? '') === import.meta.filename) main().catch(error => { stop(); console.error(error); process.exitCode = 1 })

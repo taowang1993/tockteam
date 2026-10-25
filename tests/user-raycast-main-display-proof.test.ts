@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { spawnSync } from 'node:child_process'
+
+const { mainDisplayLaunchSpec } = await import('../scripts/user-raycast-main-display-proof.mjs')
+
+test('authorized main-display proof preserves HOME and isolates Electron and temporary data', () => {
+  const original = { HOME: '/Users/fixture', PATH: '/fixture/bin', NODE_OPTIONS: '--inspect', ELECTRON_RUN_AS_NODE: '1', TOCKTEAM_SOURCE_ROOT: '/unrelated', DSH_SOURCE: '/unrelated' }
+  const options = { authorized: true, entry: '/tmp/scene/entry.mjs', userData: '/tmp/scene/user-data', temporary: '/tmp/scene/tmp', port: 43210, env: original }
+  const spec = mainDisplayLaunchSpec(options)
+  assert.deepEqual(spec.args, ['--use-mock-keychain', '--user-data-dir=/tmp/scene/user-data', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=43210', options.entry])
+  assert.equal(spec.env.HOME, original.HOME)
+  assert.equal(spec.env.PATH, original.PATH)
+  for (const key of ['TMPDIR', 'TMP', 'TEMP']) assert.equal(spec.env[key], options.temporary)
+  for (const key of ['NODE_OPTIONS', 'ELECTRON_RUN_AS_NODE', 'TOCKTEAM_SOURCE_ROOT', 'DSH_SOURCE']) assert.equal(spec.env[key], undefined)
+  assert.equal(original.NODE_OPTIONS, '--inspect')
+})
+
+test('the main-display command refuses an unapproved invocation before preparing an app', () => {
+  const result = spawnSync(process.execPath, ['scripts/user-raycast-main-display-proof.mjs'], { cwd: new URL('..', import.meta.url), encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /direct human main-display authorization/)
+  assert.equal(result.stdout, '')
+})
+
+test('main-display proof rejects absent approval and invalid debug ports before launch', () => {
+  const options = { authorized: true, entry: '/tmp/entry.mjs', userData: '/tmp/user-data', temporary: '/tmp/tmp', port: 43210, env: { HOME: '/Users/fixture' } }
+  for (const authorized of [undefined, false, 'true']) assert.throws(() => mainDisplayLaunchSpec({ ...options, authorized }), /direct human main-display authorization/)
+  for (const port of [0, -1, 65536, 1.5, '43210']) assert.throws(() => mainDisplayLaunchSpec({ ...options, port }), /debug port/)
+})
