@@ -1,0 +1,5047 @@
+{
+  "schemaVersion": 1,
+  "sourceCheckpoint": "df533ec55da377dafd4e37a5fcec6f87f697f5ef",
+  "issue": "tockteam-qwzg.7.23",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "scope": "Actual first-party command, selected production Main state/open/mutate functions, production preload/IPC/guard, Manager and inert renderer in an isolated scene; not full Desktop/Main/installed/native/human acceptance",
+  "fullGoalComplete": false,
+  "productionChanged": false,
+  "review": {
+    "allThreeReferences": true,
+    "confirmedFindings": 0
+  },
+  "rawCapture": {
+    "path": "/private/tmp/raycast-main-display.noindex-yYKZkL/unpublished/proof.json",
+    "sha256": "816edd9601c737c1f08275bd5a0971b7e5c1d2e8800d248b93bfb8c105921c1b",
+    "bytes": 177952
+  },
+  "rawSupervision": {
+    "path": "/private/tmp/raycast-main-display.noindex-yYKZkL/result.json",
+    "sha256": "269b229701eae9a88fd6a5c00fd0ea96198e1d8b87372029888fdfaacee6c439",
+    "bytes": 961292
+  },
+  "checks": {
+    "themes": 8,
+    "commandChildren": 8,
+    "launchAttempts": 9,
+    "captures": 10,
+    "observedActorsStopped": 20,
+    "protectedFilesUnchanged": 4651,
+    "existingOutputFilesUnchanged": 205,
+    "nativeCalls": 0,
+    "runtimeErrors": [],
+    "requests": [],
+    "compositionEvidence": "Synthetic composing KeyboardEvent only; no OS IME claim",
+    "mainDisplay": {
+      "provider": "user-authorized-main-display",
+      "primaryDisplayId": 1,
+      "displayId": 1,
+      "windowId": 1,
+      "bounds": {
+        "x": 0,
+        "y": 33,
+        "width": 1512,
+        "height": 949
+      },
+      "workArea": {
+        "x": 0,
+        "y": 33,
+        "width": 1512,
+        "height": 949
+      },
+      "onMainDisplay": true
+    }
+  },
+  "capture": {
+    "scope": "Actual first-party command, selected production Main state/open/mutate functions, production preload/IPC/guard, Manager and inert renderer in an isolated scene; not full Desktop/Main/installed/native/human acceptance",
+    "owned": {
+      "id": "main-display-12876",
+      "rootPid": 12876,
+      "displayId": 1,
+      "provider": "user-authorized-main-display",
+      "cdpEndpoint": "http://127.0.0.1:65000/"
+    },
+    "playwright": {
+      "requested": "/Users/taowang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json",
+      "physicalInput": "/Users/taowang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json",
+      "manifestPath": "/Users/taowang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json",
+      "packageName": "playwright",
+      "bindings": [
+        {
+          "name": "playwright",
+          "path": "/Users/taowang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json",
+          "version": "1.62.1",
+          "sha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af"
+        },
+        {
+          "name": "playwright-core",
+          "path": "/Users/taowang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/package.json",
+          "version": "1.62.1",
+          "sha256": "07c47543631fef9508760365dee9fbe958c562093ec8d122543949ed231f233f"
+        }
+      ],
+      "packageVersion": "1.62.1",
+      "manifestSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+      "modulePath": "/Users/taowang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js",
+      "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+      "connectOnlyApiVerified": true
+    },
+    "errors": [],
+    "requests": [],
+    "captures": [
+      {
+        "file": "command-arguments-required.png",
+        "sha256": "e046a71503e1af11cd6e75d5930dc2ed61bd044b978e08e70e8f2c6d2e5fa6c9",
+        "bytes": 247481,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Built-In Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nEnter a value for this argument.\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      },
+      {
+        "file": "command-arguments-refused.png",
+        "sha256": "c5c3373308e8e515800327aa8a5c4b1b132bac5cd72b32ef1adebf94c51e238f",
+        "bytes": 246725,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Built-In Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCould not open this command. Your inputs are still here.\n\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      },
+      {
+        "file": "command-arguments-builtin-dark.png",
+        "sha256": "935a3568e47f4d693145776683c5fb77b3cd2e8e5d7f5be01ab2a1eb540cbc4c",
+        "bytes": 248530,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Built-In Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      },
+      {
+        "file": "command-arguments-builtin-light.png",
+        "sha256": "f00b5c5a6e56bdb0a5c8d6ce74ec5f58b2054333d4843e8b20d8e45acd59ad1c",
+        "bytes": 248555,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "light",
+          "rootSkin": null,
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Built-In Light\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": true,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      },
+      {
+        "file": "command-arguments-navy-dark.png",
+        "sha256": "d1292e86b71f85c0956471659bc9e0d7088a4d8efe15aa4f8388235425bdd39b",
+        "bytes": 260034,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": "tockteam-skin-navy",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Navy Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      },
+      {
+        "file": "command-arguments-navy-light.png",
+        "sha256": "4127376f15db0949d2fc0b9093a23d11323322d97c175f1e5e005d85604b099a",
+        "bytes": 258804,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "light",
+          "rootSkin": "tockteam-skin-navy",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Navy Light\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": true,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      },
+      {
+        "file": "command-arguments-jade-dark.png",
+        "sha256": "5e78eeef08fbbea5553acecd606541a82b11c94177353109a5dbf5f8ac5c7c7b",
+        "bytes": 259706,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": "tockteam-skin-jade",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Jade Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      },
+      {
+        "file": "command-arguments-jade-light.png",
+        "sha256": "9e678fb2d3b936c65611eecb63698de5a7b24a3faf4461b4cd5ea67a55b97c28",
+        "bytes": 257220,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "light",
+          "rootSkin": "tockteam-skin-jade",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Jade Light\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": true,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      },
+      {
+        "file": "command-arguments-ember-dark.png",
+        "sha256": "827978a7d69bbd1410306a957fbb8eb63518dd0e69c9fafa6233bc4b521c16f6",
+        "bytes": 259980,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": "tockteam-skin-ember",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Ember Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      },
+      {
+        "file": "command-arguments-ember-light.png",
+        "sha256": "436f6ec6ad03c5c6a3c73c58e3fd821f3456dbcba0b86313ea4f2eca620a8b0c",
+        "bytes": 258467,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "light",
+          "rootSkin": "tockteam-skin-ember",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Ember Light\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": true,
+          "reducedMotion": true
+        },
+        "geometryEmulated": true
+      }
+    ],
+    "themes": [
+      {
+        "theme": {
+          "mode": "dark",
+          "skinId": null,
+          "label": "Built-In Dark",
+          "file": "builtin-dark",
+          "foreground": "#E0E0E0",
+          "background": null
+        },
+        "measurement": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 13.047949195349489
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 486,
+            "width": 1464,
+            "height": 108,
+            "right": 1480,
+            "bottom": 594
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 534,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 498.6640625,
+                "bottom": 570
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": null,
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 506.6640625,
+                "y": 534,
+                "width": 482.671875,
+                "height": 36,
+                "right": 989.3359375,
+                "bottom": 570
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 997.3359375,
+                "y": 534,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 1480,
+                "bottom": 570
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            }
+          ],
+          "expectedForeground": [
+            224,
+            224,
+            224,
+            255
+          ],
+          "animations": 0
+        },
+        "required": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 9.162860465498273
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 6.3139982385872715
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            }
+          ],
+          "expectedForeground": [
+            224,
+            224,
+            224,
+            255
+          ],
+          "animations": 0
+        },
+        "syntheticCompositionPreserved": true,
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Built-In Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        }
+      },
+      {
+        "theme": {
+          "mode": "light",
+          "skinId": null,
+          "label": "Built-In Light",
+          "file": "builtin-light",
+          "foreground": "#27272A",
+          "background": null
+        },
+        "measurement": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 14.894588477600598
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1464,
+            "height": 108,
+            "right": 1480,
+            "bottom": 610
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 498.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": 4.832895561154151,
+              "error": null,
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 14.894588477600598
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 506.6640625,
+                "y": 550,
+                "width": 482.671875,
+                "height": 36,
+                "right": 989.3359375,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": 4.832895561154151,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 14.894588477600598
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 997.3359375,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 1480,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 14.894588477600598
+            }
+          ],
+          "expectedForeground": [
+            39,
+            39,
+            42,
+            255
+          ],
+          "animations": 0
+        },
+        "required": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 14.894588477600598
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": 4.832895561154151,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 4.780201382382145
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 14.894588477600598
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": 4.832895561154151,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 14.894588477600598
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 14.894588477600598
+            }
+          ],
+          "expectedForeground": [
+            39,
+            39,
+            42,
+            255
+          ],
+          "animations": 0
+        },
+        "syntheticCompositionPreserved": true,
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "light",
+          "rootSkin": null,
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Built-In Light\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "theme": {
+          "mode": "dark",
+          "skinId": "tockteam-skin-navy",
+          "label": "Navy Dark",
+          "file": "navy-dark",
+          "foreground": "#e9f8fb",
+          "background": "#071923"
+        },
+        "measurement": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 14.999134677756654
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1464,
+            "height": 108,
+            "right": 1480,
+            "bottom": 610
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 498.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": 12.211092938528438,
+              "error": null,
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 16.4495170055241
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 506.6640625,
+                "y": 550,
+                "width": 482.671875,
+                "height": 36,
+                "right": 989.3359375,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": 12.211092938528438,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.4495170055241
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 997.3359375,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 1480,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.4495170055241
+            }
+          ],
+          "expectedForeground": [
+            233,
+            248,
+            251,
+            255
+          ],
+          "animations": 0
+        },
+        "required": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 14.999134677756654
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": 12.211092938528438,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 6.783553611868021
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 16.4495170055241
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": 12.211092938528438,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.4495170055241
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.4495170055241
+            }
+          ],
+          "expectedForeground": [
+            233,
+            248,
+            251,
+            255
+          ],
+          "animations": 0
+        },
+        "syntheticCompositionPreserved": true,
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": "tockteam-skin-navy",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Navy Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        }
+      },
+      {
+        "theme": {
+          "mode": "light",
+          "skinId": "tockteam-skin-navy",
+          "label": "Navy Light",
+          "file": "navy-light",
+          "foreground": "#17313a",
+          "background": "#eaf4f7"
+        },
+        "measurement": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 12.980894386787863
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1464,
+            "height": 108,
+            "right": 1480,
+            "bottom": 610
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 498.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": 6.474967934868215,
+              "error": null,
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 12.220961192426797
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 506.6640625,
+                "y": 550,
+                "width": 482.671875,
+                "height": 36,
+                "right": 989.3359375,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": 6.474967934868215,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.220961192426797
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 997.3359375,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 1480,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.220961192426797
+            }
+          ],
+          "expectedForeground": [
+            23,
+            49,
+            58,
+            255
+          ],
+          "animations": 0
+        },
+        "required": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 12.980894386787863
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": 6.474967934868215,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 4.941446693193743
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 12.220961192426797
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": 6.474967934868215,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.220961192426797
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.220961192426797
+            }
+          ],
+          "expectedForeground": [
+            23,
+            49,
+            58,
+            255
+          ],
+          "animations": 0
+        },
+        "syntheticCompositionPreserved": true,
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "light",
+          "rootSkin": "tockteam-skin-navy",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Navy Light\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "theme": {
+          "mode": "dark",
+          "skinId": "tockteam-skin-jade",
+          "label": "Jade Dark",
+          "file": "jade-dark",
+          "foreground": "#e9fbf3",
+          "background": "#071a16"
+        },
+        "measurement": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 15.216209781330681
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1464,
+            "height": 108,
+            "right": 1480,
+            "bottom": 610
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 498.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": 12.236357614342271,
+              "error": null,
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 16.739293071487573
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 506.6640625,
+                "y": 550,
+                "width": 482.671875,
+                "height": 36,
+                "right": 989.3359375,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": 12.236357614342271,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.739293071487573
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 997.3359375,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 1480,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.739293071487573
+            }
+          ],
+          "expectedForeground": [
+            233,
+            251,
+            243,
+            255
+          ],
+          "animations": 0
+        },
+        "required": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 15.216209781330681
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": 12.236357614342271,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 6.806654739065191
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 16.739293071487573
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": 12.236357614342271,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.739293071487573
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.739293071487573
+            }
+          ],
+          "expectedForeground": [
+            233,
+            251,
+            243,
+            255
+          ],
+          "animations": 0
+        },
+        "syntheticCompositionPreserved": true,
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": "tockteam-skin-jade",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Jade Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        }
+      },
+      {
+        "theme": {
+          "mode": "light",
+          "skinId": "tockteam-skin-jade",
+          "label": "Jade Light",
+          "file": "jade-light",
+          "foreground": "#1b3529",
+          "background": "#eaf4eb"
+        },
+        "measurement": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 12.539701567157891
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1464,
+            "height": 108,
+            "right": 1480,
+            "bottom": 610
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 498.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": 6.66036004233254,
+              "error": null,
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 11.738037009519548
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 506.6640625,
+                "y": 550,
+                "width": 482.671875,
+                "height": 36,
+                "right": 989.3359375,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": 6.66036004233254,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 11.738037009519548
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 997.3359375,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 1480,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 11.738037009519548
+            }
+          ],
+          "expectedForeground": [
+            27,
+            53,
+            41,
+            255
+          ],
+          "animations": 0
+        },
+        "required": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 12.539701567157891
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": 6.66036004233254,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 4.9037058453753035
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 11.738037009519548
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": 6.66036004233254,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 11.738037009519548
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 11.738037009519548
+            }
+          ],
+          "expectedForeground": [
+            27,
+            53,
+            41,
+            255
+          ],
+          "animations": 0
+        },
+        "syntheticCompositionPreserved": true,
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "light",
+          "rootSkin": "tockteam-skin-jade",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Jade Light\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": true,
+          "reducedMotion": true
+        }
+      },
+      {
+        "theme": {
+          "mode": "dark",
+          "skinId": "tockteam-skin-ember",
+          "label": "Ember Dark",
+          "file": "ember-dark",
+          "foreground": "#fdf0e6",
+          "background": "#16110d"
+        },
+        "measurement": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 15.355121898532204
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1464,
+            "height": 108,
+            "right": 1480,
+            "bottom": 610
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 498.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": 8.681466991832366,
+              "error": null,
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 16.769128719932493
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 506.6640625,
+                "y": 550,
+                "width": 482.671875,
+                "height": 36,
+                "right": 989.3359375,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": 8.681466991832366,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.769128719932493
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 997.3359375,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 1480,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.769128719932493
+            }
+          ],
+          "expectedForeground": [
+            253,
+            240,
+            230,
+            255
+          ],
+          "animations": 0
+        },
+        "required": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 15.355121898532204
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": 8.681466991832366,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 7.332406700889762
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 16.769128719932493
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": 8.681466991832366,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.769128719932493
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.769128719932493
+            }
+          ],
+          "expectedForeground": [
+            253,
+            240,
+            230,
+            255
+          ],
+          "animations": 0
+        },
+        "syntheticCompositionPreserved": true,
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "dark",
+          "rootSkin": "tockteam-skin-ember",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Ember Dark\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": false,
+          "reducedMotion": true
+        }
+      },
+      {
+        "theme": {
+          "mode": "light",
+          "skinId": "tockteam-skin-ember",
+          "label": "Ember Light",
+          "file": "ember-light",
+          "foreground": "#3b2a1b",
+          "background": "#f8f2e9"
+        },
+        "measurement": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 13.198254227619962
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1464,
+            "height": 108,
+            "right": 1480,
+            "bottom": 610
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 498.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": 7.441567617740161,
+              "error": null,
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 12.308616434429975
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 506.6640625,
+                "y": 550,
+                "width": 482.671875,
+                "height": 36,
+                "right": 989.3359375,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": 7.441567617740161,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.308616434429975
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 997.3359375,
+                "y": 550,
+                "width": 482.6640625,
+                "height": 36,
+                "right": 1480,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.308616434429975
+            }
+          ],
+          "expectedForeground": [
+            59,
+            42,
+            27,
+            255
+          ],
+          "animations": 0
+        },
+        "required": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 13.198254227619962
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": 7.441567617740161,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 5.423397673027394
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 12.308616434429975
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": 7.441567617740161,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.308616434429975
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.308616434429975
+            }
+          ],
+          "expectedForeground": [
+            59,
+            42,
+            27,
+            255
+          ],
+          "animations": 0
+        },
+        "syntheticCompositionPreserved": true,
+        "state": {
+          "fontsReady": true,
+          "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "colorScheme": "light",
+          "rootSkin": "tockteam-skin-ember",
+          "bodySkin": null,
+          "mode": "isolated-command-arguments",
+          "route": "/private/tmp/raycast-main-display.noindex-yYKZkL/scene-1792969793318-12827/fixture.html",
+          "text": "Command Inputs — No Native Effects · Ember Light\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nInstalled Extension\nOffline Command Inputs · Unknown Creator · Enabled\nSelect Extension\n\nSelecting an extension does not enable or run it.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 19b04d23f84013d0f30ade3d00e9a0c344a85d84f5aa53b4586f27455d5f5d14\nCommand Arguments — Search Fixture\nSearch Query\nRequired\nPassword\nOptional\nCategory\nChoose an Option\nCode\nProgramming\nNotes\nOptional\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nEdit Preferences\nReset Confirmation Dialogs\nRemove Extension\nBackground Refresh\n\nChoose Off to keep a command’s first run from turning background refresh on.\n\nReload Details\n\nCode\n\nQuery Received\n\" Étude 李 🙂 \"\nPassword Received\nYes\nCategory Received\ncode\nLaunch Type\nuserInitiated\nActions⌘ K\nActions",
+          "node": "undefined",
+          "systemDark": true,
+          "reducedMotion": true
+        }
+      }
+    ],
+    "observations": [
+      {
+        "phase": "required-input-and-launch-focus",
+        "theme": {
+          "mode": "dark",
+          "skinId": null,
+          "label": "Built-In Dark",
+          "file": "builtin-dark",
+          "foreground": "#E0E0E0",
+          "background": null
+        },
+        "failure": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 9.162860465498273
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 6.3139982385872715
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            }
+          ],
+          "expectedForeground": [
+            224,
+            224,
+            224,
+            255
+          ],
+          "animations": 0
+        },
+        "launchFocus": {
+          "launch": {
+            "focused": true,
+            "focusVisible": true,
+            "outlineWidth": 2,
+            "contrast": 9.162860465498273
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 6.3139982385872715
+              },
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            }
+          ],
+          "expectedForeground": [
+            224,
+            224,
+            224,
+            255
+          ],
+          "animations": 0
+        }
+      },
+      {
+        "phase": "active-filter-does-not-borrow-command-argument-shortcuts",
+        "theme": {
+          "mode": "dark",
+          "skinId": null,
+          "label": "Built-In Dark",
+          "file": "builtin-dark",
+          "foreground": "#E0E0E0",
+          "background": null
+        },
+        "shortcutIsolation": [
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          },
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          }
+        ]
+      },
+      {
+        "phase": "required-input-and-launch-focus",
+        "theme": {
+          "mode": "light",
+          "skinId": null,
+          "label": "Built-In Light",
+          "file": "builtin-light",
+          "foreground": "#27272A",
+          "background": null
+        },
+        "failure": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 14.894588477600598
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": 4.832895561154151,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 4.780201382382145
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 14.894588477600598
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": 4.832895561154151,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 14.894588477600598
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 14.894588477600598
+            }
+          ],
+          "expectedForeground": [
+            39,
+            39,
+            42,
+            255
+          ],
+          "animations": 0
+        },
+        "launchFocus": {
+          "launch": {
+            "focused": true,
+            "focusVisible": true,
+            "outlineWidth": 2,
+            "contrast": 14.894588477600598
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": 4.832895561154151,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 4.780201382382145
+              },
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 14.894588477600598
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": 4.832895561154151,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 14.894588477600598
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                39,
+                39,
+                42,
+                255
+              ],
+              "contrast": 14.894588477600598,
+              "hintContrast": 4.832895561154151,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 14.894588477600598
+            }
+          ],
+          "expectedForeground": [
+            39,
+            39,
+            42,
+            255
+          ],
+          "animations": 0
+        }
+      },
+      {
+        "phase": "active-filter-does-not-borrow-command-argument-shortcuts",
+        "theme": {
+          "mode": "light",
+          "skinId": null,
+          "label": "Built-In Light",
+          "file": "builtin-light",
+          "foreground": "#27272A",
+          "background": null
+        },
+        "shortcutIsolation": [
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          },
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          }
+        ]
+      },
+      {
+        "phase": "required-input-and-launch-focus",
+        "theme": {
+          "mode": "dark",
+          "skinId": "tockteam-skin-navy",
+          "label": "Navy Dark",
+          "file": "navy-dark",
+          "foreground": "#e9f8fb",
+          "background": "#071923"
+        },
+        "failure": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 14.999134677756654
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": 12.211092938528438,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 6.783553611868021
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 16.4495170055241
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": 12.211092938528438,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.4495170055241
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.4495170055241
+            }
+          ],
+          "expectedForeground": [
+            233,
+            248,
+            251,
+            255
+          ],
+          "animations": 0
+        },
+        "launchFocus": {
+          "launch": {
+            "focused": true,
+            "focusVisible": true,
+            "outlineWidth": 2,
+            "contrast": 12.001363841669917
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": 12.211092938528438,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 6.783553611868021
+              },
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.4495170055241
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": 12.211092938528438,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.4495170055241
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                248,
+                251,
+                255
+              ],
+              "contrast": 16.4495170055241,
+              "hintContrast": 12.211092938528438,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.4495170055241
+            }
+          ],
+          "expectedForeground": [
+            233,
+            248,
+            251,
+            255
+          ],
+          "animations": 0
+        }
+      },
+      {
+        "phase": "active-filter-does-not-borrow-command-argument-shortcuts",
+        "theme": {
+          "mode": "dark",
+          "skinId": "tockteam-skin-navy",
+          "label": "Navy Dark",
+          "file": "navy-dark",
+          "foreground": "#e9f8fb",
+          "background": "#071923"
+        },
+        "shortcutIsolation": [
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          },
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          }
+        ]
+      },
+      {
+        "phase": "required-input-and-launch-focus",
+        "theme": {
+          "mode": "light",
+          "skinId": "tockteam-skin-navy",
+          "label": "Navy Light",
+          "file": "navy-light",
+          "foreground": "#17313a",
+          "background": "#eaf4f7"
+        },
+        "failure": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 12.980894386787863
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": 6.474967934868215,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 4.941446693193743
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 12.220961192426797
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": 6.474967934868215,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.220961192426797
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.220961192426797
+            }
+          ],
+          "expectedForeground": [
+            23,
+            49,
+            58,
+            255
+          ],
+          "animations": 0
+        },
+        "launchFocus": {
+          "launch": {
+            "focused": true,
+            "focusVisible": true,
+            "outlineWidth": 2,
+            "contrast": 10.359702609072974
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": 6.474967934868215,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 4.941446693193743
+              },
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.220961192426797
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": 6.474967934868215,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.220961192426797
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                23,
+                49,
+                58,
+                255
+              ],
+              "contrast": 12.220961192426797,
+              "hintContrast": 6.474967934868215,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.220961192426797
+            }
+          ],
+          "expectedForeground": [
+            23,
+            49,
+            58,
+            255
+          ],
+          "animations": 0
+        }
+      },
+      {
+        "phase": "active-filter-does-not-borrow-command-argument-shortcuts",
+        "theme": {
+          "mode": "light",
+          "skinId": "tockteam-skin-navy",
+          "label": "Navy Light",
+          "file": "navy-light",
+          "foreground": "#17313a",
+          "background": "#eaf4f7"
+        },
+        "shortcutIsolation": [
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          },
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          }
+        ]
+      },
+      {
+        "phase": "required-input-and-launch-focus",
+        "theme": {
+          "mode": "dark",
+          "skinId": "tockteam-skin-jade",
+          "label": "Jade Dark",
+          "file": "jade-dark",
+          "foreground": "#e9fbf3",
+          "background": "#071a16"
+        },
+        "failure": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 15.216209781330681
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": 12.236357614342271,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 6.806654739065191
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 16.739293071487573
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": 12.236357614342271,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.739293071487573
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.739293071487573
+            }
+          ],
+          "expectedForeground": [
+            233,
+            251,
+            243,
+            255
+          ],
+          "animations": 0
+        },
+        "launchFocus": {
+          "launch": {
+            "focused": true,
+            "focusVisible": true,
+            "outlineWidth": 2,
+            "contrast": 11.794717553504489
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": 12.236357614342271,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 6.806654739065191
+              },
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.739293071487573
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": 12.236357614342271,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.739293071487573
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                233,
+                251,
+                243,
+                255
+              ],
+              "contrast": 16.739293071487573,
+              "hintContrast": 12.236357614342271,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.739293071487573
+            }
+          ],
+          "expectedForeground": [
+            233,
+            251,
+            243,
+            255
+          ],
+          "animations": 0
+        }
+      },
+      {
+        "phase": "active-filter-does-not-borrow-command-argument-shortcuts",
+        "theme": {
+          "mode": "dark",
+          "skinId": "tockteam-skin-jade",
+          "label": "Jade Dark",
+          "file": "jade-dark",
+          "foreground": "#e9fbf3",
+          "background": "#071a16"
+        },
+        "shortcutIsolation": [
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          },
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          }
+        ]
+      },
+      {
+        "phase": "required-input-and-launch-focus",
+        "theme": {
+          "mode": "light",
+          "skinId": "tockteam-skin-jade",
+          "label": "Jade Light",
+          "file": "jade-light",
+          "foreground": "#1b3529",
+          "background": "#eaf4eb"
+        },
+        "failure": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 12.539701567157891
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": 6.66036004233254,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 4.9037058453753035
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 11.738037009519548
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": 6.66036004233254,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 11.738037009519548
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 11.738037009519548
+            }
+          ],
+          "expectedForeground": [
+            27,
+            53,
+            41,
+            255
+          ],
+          "animations": 0
+        },
+        "launchFocus": {
+          "launch": {
+            "focused": true,
+            "focusVisible": true,
+            "outlineWidth": 2,
+            "contrast": 9.752566970718595
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": 6.66036004233254,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 4.9037058453753035
+              },
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 11.738037009519548
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": 6.66036004233254,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 11.738037009519548
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                27,
+                53,
+                41,
+                255
+              ],
+              "contrast": 11.738037009519548,
+              "hintContrast": 6.66036004233254,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 11.738037009519548
+            }
+          ],
+          "expectedForeground": [
+            27,
+            53,
+            41,
+            255
+          ],
+          "animations": 0
+        }
+      },
+      {
+        "phase": "active-filter-does-not-borrow-command-argument-shortcuts",
+        "theme": {
+          "mode": "light",
+          "skinId": "tockteam-skin-jade",
+          "label": "Jade Light",
+          "file": "jade-light",
+          "foreground": "#1b3529",
+          "background": "#eaf4eb"
+        },
+        "shortcutIsolation": [
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          },
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          }
+        ]
+      },
+      {
+        "phase": "required-input-and-launch-focus",
+        "theme": {
+          "mode": "dark",
+          "skinId": "tockteam-skin-ember",
+          "label": "Ember Dark",
+          "file": "ember-dark",
+          "foreground": "#fdf0e6",
+          "background": "#16110d"
+        },
+        "failure": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 15.355121898532204
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": 8.681466991832366,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 7.332406700889762
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 16.769128719932493
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": 8.681466991832366,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.769128719932493
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.769128719932493
+            }
+          ],
+          "expectedForeground": [
+            253,
+            240,
+            230,
+            255
+          ],
+          "animations": 0
+        },
+        "launchFocus": {
+          "launch": {
+            "focused": true,
+            "focusVisible": true,
+            "outlineWidth": 2,
+            "contrast": 15.159150109939707
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": 8.681466991832366,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 7.332406700889762
+              },
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.769128719932493
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": 8.681466991832366,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.769128719932493
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                253,
+                240,
+                230,
+                255
+              ],
+              "contrast": 16.769128719932493,
+              "hintContrast": 8.681466991832366,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 16.769128719932493
+            }
+          ],
+          "expectedForeground": [
+            253,
+            240,
+            230,
+            255
+          ],
+          "animations": 0
+        }
+      },
+      {
+        "phase": "active-filter-does-not-borrow-command-argument-shortcuts",
+        "theme": {
+          "mode": "dark",
+          "skinId": "tockteam-skin-ember",
+          "label": "Ember Dark",
+          "file": "ember-dark",
+          "foreground": "#fdf0e6",
+          "background": "#16110d"
+        },
+        "shortcutIsolation": [
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          },
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          }
+        ]
+      },
+      {
+        "phase": "required-input-and-launch-focus",
+        "theme": {
+          "mode": "light",
+          "skinId": "tockteam-skin-ember",
+          "label": "Ember Light",
+          "file": "ember-light",
+          "foreground": "#3b2a1b",
+          "background": "#f8f2e9"
+        },
+        "failure": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 13.198254227619962
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": 7.441567617740161,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 5.423397673027394
+              },
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 12.308616434429975
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": 7.441567617740161,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.308616434429975
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.308616434429975
+            }
+          ],
+          "expectedForeground": [
+            59,
+            42,
+            27,
+            255
+          ],
+          "animations": 0
+        },
+        "launchFocus": {
+          "launch": {
+            "focused": true,
+            "focusVisible": true,
+            "outlineWidth": 2,
+            "contrast": 9.502771001321662
+          },
+          "viewport": [
+            1512,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 502,
+            "width": 1472,
+            "height": 124,
+            "right": 1488,
+            "bottom": 626
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 550,
+                "width": 485.328125,
+                "height": 36,
+                "right": 501.328125,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": 7.441567617740161,
+              "error": {
+                "text": "Enter a value for this argument.",
+                "contrast": 5.423397673027394
+              },
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.308616434429975
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 509.328125,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 994.6640625,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": 7.441567617740161,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.308616434429975
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 1002.6640625,
+                "y": 550,
+                "width": 485.3359375,
+                "height": 36,
+                "right": 1488,
+                "bottom": 586
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                59,
+                42,
+                27,
+                255
+              ],
+              "contrast": 12.308616434429975,
+              "hintContrast": 7.441567617740161,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 12.308616434429975
+            }
+          ],
+          "expectedForeground": [
+            59,
+            42,
+            27,
+            255
+          ],
+          "animations": 0
+        }
+      },
+      {
+        "phase": "active-filter-does-not-borrow-command-argument-shortcuts",
+        "theme": {
+          "mode": "light",
+          "skinId": "tockteam-skin-ember",
+          "label": "Ember Light",
+          "file": "ember-light",
+          "foreground": "#3b2a1b",
+          "background": "#f8f2e9"
+        },
+        "shortcutIsolation": [
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          },
+          {
+            "prevented": false,
+            "focused": true,
+            "expanded": "false"
+          }
+        ]
+      },
+      {
+        "phase": "320-css-pixel-inputs-contained",
+        "measurement": {
+          "launch": {
+            "focused": false,
+            "focusVisible": false,
+            "outlineWidth": 1.5,
+            "contrast": 13.047949195349489
+          },
+          "viewport": [
+            320,
+            949
+          ],
+          "bounds": {
+            "x": 16,
+            "y": 722,
+            "width": 272,
+            "height": 292,
+            "right": 288,
+            "bottom": 1014
+          },
+          "controls": [
+            {
+              "name": "query",
+              "type": "text",
+              "disabled": false,
+              "required": true,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 770,
+                "width": 272,
+                "height": 36,
+                "right": 288,
+                "bottom": 806
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": null,
+              "focused": true,
+              "focusVisible": true,
+              "outlineWidth": 2,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "secret",
+              "type": "password",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "off",
+              "bounds": {
+                "x": 16,
+                "y": 862,
+                "width": 272,
+                "height": 36,
+                "right": 288,
+                "bottom": 898
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": 7.850077256329264,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            },
+            {
+              "name": "category",
+              "type": "select-one",
+              "disabled": false,
+              "required": false,
+              "autocomplete": "",
+              "bounds": {
+                "x": 16,
+                "y": 954,
+                "width": 272,
+                "height": 36,
+                "right": 288,
+                "bottom": 990
+              },
+              "boxSizing": "border-box",
+              "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "foreground": [
+                224,
+                224,
+                224,
+                255
+              ],
+              "contrast": 13.81480411983911,
+              "hintContrast": 7.850077256329264,
+              "placeholderContrast": null,
+              "error": null,
+              "focused": false,
+              "focusVisible": false,
+              "outlineWidth": 1.5,
+              "focusContrast": 13.81480411983911
+            }
+          ],
+          "expectedForeground": [
+            224,
+            224,
+            224,
+            255
+          ],
+          "animations": 0
+        }
+      },
+      {
+        "phase": "escape-closes-owner-and-clears-ephemeral-inputs"
+      },
+      {
+        "phase": "all-palettes-actual-child-delivery-and-password-cleanup",
+        "host": {
+          "launches": 9,
+          "nativeCalls": 0,
+          "selections": 0,
+          "filePending": false,
+          "outcomes": [],
+          "errors": [],
+          "groups": [
+            12894,
+            12910,
+            12922,
+            12938,
+            12952,
+            12965,
+            12980,
+            13001
+          ],
+          "cleanup": false
+        }
+      }
+    ],
+    "captureChecksPassed": true,
+    "cleanupPending": true,
+    "publication": false,
+    "nativeCalls": 0,
+    "managerClosed": true
+  },
+  "publication": {
+    "allowlist": [
+      "command-arguments-refused.png",
+      "command-arguments-builtin-dark.png"
+    ],
+    "captureMetadataIncludesUnpublishedVariants": true,
+    "cleanupPassed": true,
+    "proofLinkedLast": true
+  },
+  "tests": {
+    "pass": 30,
+    "fail": 0,
+    "files": 5,
+    "receipt": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-recovery-20261023.noindex/main-display-inputs-tests-20261026-result.json",
+      "sha256": "73224f56736e9c4fa0d733bdc77136fc8d305f876bf0ee819b0cb2b1715602ff",
+      "bytes": 1117
+    },
+    "log": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-recovery-20261023.noindex/main-display-inputs-tests-20261026.log",
+      "sha256": "e955d4aec1b85e94edfa3173cc8755dc24021f6fee4c3d8f81313fde7937dbc1",
+      "bytes": 3258
+    },
+    "typecheckReceipt": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-recovery-20261023.noindex/main-display-inputs-typecheck-20261026-result.json",
+      "sha256": "e32add25bdcee0dbd77e4fa7645a81a9170046582d1f7d05c0bc9f9cc634f258",
+      "bytes": 884
+    }
+  }
+}

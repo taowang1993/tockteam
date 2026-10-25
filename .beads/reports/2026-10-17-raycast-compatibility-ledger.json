@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At dfcd9b71, the directly authorized main-display command ownership scene passes eight themes,24 command children,eight background completions and16 captures;39 observed actors stopped,4646 protected files including205 outputs unchanged. Two stale fixture dependencies were repaired;29 focused checks/noEmit/all3 review references pass. This is selected production Main/preload/IPC/Manager/child/renderer evidence, not full Desktop/native/installed/third-party/provider/human acceptance. The Tinycast scope and both Form/menu decisions are unchanged; the full goal remains incomplete.",
+  "checkpoint": "At df533ec5, the directly authorized main-display argument scene passes eight themes,eight real command children,one controlled launch refusal and10captures;20observed actors stopped,4651protected files incl205outputs unchanged.30focused/noEmit/all3refs pass,0 findings. Earlier command-ownership scene at dfcd9b71 passes8themes24children/8background completions/16captures with39actors stopped. Both are selected production Main/preload/IPC/Manager/child/renderer scenes, not full Desktop/native/installed/third-party/provider/human acceptance. Tinycast and both Form/menu decisions remain unchanged; full goal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -2955,13 +2955,13 @@
     },
     {
       "path": "scripts/user-raycast-main-display-proof.mjs",
-      "sha256": "9b49affaf6736dfafc939006e38fd888935a94fd4f6db854157b1a11917a5ea6",
-      "bytes": 12884
+      "sha256": "3ff1bbd260e3636f7401ab5373c90ca3a9d882d407074af31b9d16f150955dac",
+      "bytes": 13401
     },
     {
       "path": "tests/user-raycast-main-display-proof.test.ts",
-      "sha256": "b624cc7007541e79e839eb38d096b5a83484c08294f249767d8515e09113310f",
-      "bytes": 2309
+      "sha256": "3d6ae8da264394ef7d4b05ca0c3901a29304040622837b25070a4d78c38dd2ff",
+      "bytes": 2769
     }
   ],
   "verification": {
@@ -12461,6 +12461,43 @@
       "providers": false,
       "humanAcceptance": false,
       "fullAcceptance": false
+    },
+    "authorizedMainDisplayInputs": {
+      "issue": "tockteam-qwzg.7.23",
+      "sourceCheckpoint": "df533ec5",
+      "report": {
+        "path": ".beads/reports/2026-10-26-raycast-command-inputs.md",
+        "sha256": "26169660c7ccd4309ba24f6eed09f894410290c118339674e37ea9b5f0c7296f",
+        "bytes": 4907
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-26-raycast-command-inputs/proof.json",
+        "sha256": "ac41bf4fb337f9fc2dc4451efb43c142c6c57e713555bcea5d5dd407ab1f54a6",
+        "bytes": 190837
+      },
+      "GUI": true,
+      "scope": "Existing offline argument scene with selected production Main/preload/IPC/guard/Manager/child/renderer",
+      "themes": 8,
+      "commands": 8,
+      "controlledRefusals": 1,
+      "captures": 10,
+      "publishedScreenshots": 2,
+      "observedActorsStopped": 20,
+      "protectedFilesUnchanged": 4651,
+      "existingOutputFilesUnchanged": 205,
+      "nativeCalls": 0,
+      "runtimeErrors": 0,
+      "confirmedFindings": 0,
+      "focusedTests": 30,
+      "noEmit": true,
+      "allThreeReviewReferencesApplied": true,
+      "fullDesktop": false,
+      "installed": false,
+      "actualOSIME": false,
+      "realThirdPartyCommands": false,
+      "providers": false,
+      "humanAcceptance": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -13618,7 +13655,8 @@
         "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
         "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
-        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md"
+        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
+        "authorizedMainDisplayInputs": ".beads/reports/2026-10-26-raycast-command-inputs.md"
       },
       "beads": "tockteam-qwzg.8.10",
       "managementEntryBeads": "tockteam-qwzg.8.11 closed at finite verified scope",
