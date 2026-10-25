@@ -15,6 +15,11 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
 
 const repo=resolve(import.meta.dirname,'..'),hash=bytes=>createHash('sha256').update(bytes).digest('hex'),read=path=>JSON.parse(readFileSync(path)),save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'}),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+export function recordPackagedMainFaults(process, writeProof) {
+  process.on('uncaughtExceptionMonitor', (error, origin) => {
+    writeProof({ origin, message: String(error?.message ?? error), stack: String(error?.stack ?? error) })
+  })
+}
 export function readPrivateMacProof(path, expectedSha256) {
   const root=dirname(path)
   assert.ok(dirname(root)===join(repo,'.cache')&&/^raycast-private-mac-package\.noindex-[A-Za-z0-9]+$/u.test(root.split('/').at(-1))&&path===join(root,'result.json'),'Require a private package proof')
@@ -48,12 +53,13 @@ async function main(){
   const report={startedAt:new Date().toISOString(),sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),root,authorization:{text:'You can use the main display.',date:'2026-10-26',provider:'user-authorized-main-display',extendedDisplayGuardUsed:false},packageProof:{path:values['package-proof'],sha256:values['package-proof-sha256'],asar,asarSha256},commandDigest:candidate.digest,sessions:[],captures:[],errors:[],failedRequests:[],checksPassed:false,cleanupPassed:false,publication:false}
   let child,launched,browser,page,cdp,securityAgentAppeared=false
   const observed=new Map(),securityBefore=new Set(census().filter(row=>/\/SecurityAgent(?:\s|$)/u.test(row.command)).map(identity))
-  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();collectInstalledProcesses(rows,observed);if(rows.some(row=>/\/SecurityAgent(?:\s|$)/u.test(row.command)&&!securityBefore.has(identity(row)))){securityAgentAppeared=true;throw Error('SecurityAgent appeared; stopping owned proof')}}
+  const inspect=()=>{assert.ok(Date.now()<deadline,'Packaged Desktop proof deadline exceeded');const rows=census();collectInstalledProcesses(rows,observed);if(rows.some(row=>/\/SecurityAgent(?:\s|$)/u.test(row.command)&&!securityBefore.has(identity(row)))){securityAgentAppeared=true;throw Error('SecurityAgent appeared; stopping owned proof')}for(const index of [1,2]){const path=join(root,`main-fault-${index}.json`);if(existsSync(path)){report.mainFault={path,...read(path)};throw Error(`Packaged Main fault recorded: ${path}`)}}}
   const stop=async()=>{await browser?.close().catch(()=>{});launched?.workbench.close();await stopInstalledChild(child,observed,census(),stopChildProcess)}
   const start=async(signal,index)=>{
     const port=await freePort(),placementPath=join(root,`placement-${index}.json`)
     const writePlacement=`proof=>{const fs=process.getBuiltinModule('fs'),path=${JSON.stringify(placementPath)};fs.writeFileSync(path+'.next',JSON.stringify(proof),{mode:0o600,flag:'wx'});fs.renameSync(path+'.next',path)}`
-    launched=await launchPackaged(pkg.executable,userData,port,['--inspect-brk=127.0.0.1:0','--lang=en-US'],{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn:async actual=>{child=actual;const row=census().find(row=>row.pid===child.pid&&row.parent===process.pid&&row.group===child.pid);assert.ok(row,'Fresh packaged app identity missing');observed.set(identity(row),row);inspect();await armInstalledBeforeEntry(child,0,`(()=>{const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');return (${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement})})()`,{signal,onFailure:stop,excludedPorts:[port]})}})
+    const writeFault=`proof=>{process.getBuiltinModule('fs').writeFileSync(${JSON.stringify(join(root,`main-fault-${index}.json`))},JSON.stringify(proof),{mode:0o600,flag:'wx'})}`
+    launched=await launchPackaged(pkg.executable,userData,port,['--inspect-brk=127.0.0.1:0','--lang=en-US'],{authorization:'user-approved-main-display',inactiveVisualProof:true,preserveHome:true,workbenchOnly:true,focusProofTimeoutMs:60000,onSpawn:async actual=>{child=actual;const row=census().find(row=>row.pid===child.pid&&row.parent===process.pid&&row.group===child.pid);assert.ok(row,'Fresh packaged app identity missing');observed.set(identity(row),row);inspect();await armInstalledBeforeEntry(child,0,`(()=>{(${recordPackagedMainFaults.toString()})(process,${writeFault});const electron=process.getBuiltinModule('module').createRequire(process.execPath)('electron');return (${installInstalledPrimaryPlacement.toString()})(electron,${writePlacement})})()`,{signal,onFailure:stop,excludedPorts:[port]})}})
     const session={index,rootPid:child.pid,args:child.spawnargs.slice(1),launchTiming:launched.launchTiming,placementPath,focus:await launched.focus.checkpoint('ready-'+index)};report.sessions.push(session)
     assert.equal(session.args[0],'--use-mock-keychain');assert.equal(session.args.includes('--toggle'),false)
     await launched.workbench.evaluate('(async()=>await window.dshDesktop.launcher.show())()')

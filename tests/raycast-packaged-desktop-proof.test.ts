@@ -2,9 +2,20 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+
+test('packaged fault recorder preserves fatal exception behavior', () => {
+  const result=spawnSync(process.execPath,['-e',`(${recordPackagedMainFaults.toString()})(process, proof=>console.log(JSON.stringify(proof)));throw new Error('Isolated Startup Fault')`],{encoding:'utf8',timeout:5000})
+  assert.equal(result.status,1)
+  assert.match(result.stderr,/Isolated Startup Fault/u)
+  const proof=JSON.parse(result.stdout)
+  assert.equal(proof.origin,'uncaughtException')
+  assert.equal(proof.message,'Isolated Startup Fault')
+  assert.match(proof.stack,/Error: Isolated Startup Fault/u)
+})
 
 test('packaged Desktop proof accepts only pinned private app evidence', t => {
   const repo=resolve(import.meta.dirname,'..'),root=mkdtempSync(join(repo,'.cache/raycast-private-mac-package.noindex-'))
