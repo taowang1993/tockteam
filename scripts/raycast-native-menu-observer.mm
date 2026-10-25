@@ -51,14 +51,14 @@ static napi_value inspect(napi_env env, napi_callback_info) {
     if(!admitted(env))return nullptr;if(!originalAdd)return failure(env,"Native observer is not installed");
     NSMutableArray *items=[NSMutableArray array];
     for(NSDictionary *record in records){NSStatusItem *status=record[@"item"];NSRect bounds=status.button.window.frame;
-      [items addObject:@{@"removed":record[@"removed"],@"visible":@(status.visible),@"title":status.button.title?:@"",@"tooltip":status.button.toolTip?:@"",@"length":@(status.length),@"imagePresent":@(status.button.image!=nil),@"menuAttached":@(status.menu!=nil),@"autoenablesItems":@(status.menu.autoenablesItems),@"frame":@[@(bounds.origin.x),@(bounds.origin.y),@(bounds.size.width),@(bounds.size.height)],@"displayId":status.button.window.screen.deviceDescription[@"NSScreenNumber"]?:@0,@"rows":rows(status.menu)}];
+      [items addObject:@{@"removed":record[@"removed"],@"visible":@(status.visible),@"windowVisible":@(status.button.window.isVisible),@"title":status.button.title?:@"",@"tooltip":status.button.toolTip?:@"",@"length":@(status.length),@"imagePresent":@(status.button.image!=nil),@"menuAttached":@(status.menu!=nil),@"autoenablesItems":@(status.menu.autoenablesItems),@"frame":@[@(bounds.origin.x),@(bounds.origin.y),@(bounds.size.width),@(bounds.size.height)],@"displayId":status.button.window.screen.deviceDescription[@"NSScreenNumber"]?:@0,@"rows":rows(status.menu)}];
     }
     return json(env,@{@"records":items});
   }
 }
 static napi_value key(napi_env env, napi_callback_info info) {
   @autoreleasepool {
-    if(!admitted(env))return nullptr;if(records.count!=1||[records[0][@"removed"] boolValue])return failure(env,"Expected one live owned menu");
+    if(!admitted(env))return nullptr;if(records.count!=1)return failure(env,"Expected one owned menu");
     size_t count=2;napi_value args[2];uint32_t code=0,flags=0;
     if(napi_get_cb_info(env,info,&count,args,nullptr,nullptr)!=napi_ok||count!=2||napi_get_value_uint32(env,args[0],&code)!=napi_ok||napi_get_value_uint32(env,args[1],&flags)!=napi_ok||flags>15)return failure(env,"Invalid local key");
     const uint32_t keys[]={40,36,51,117,48,53,115,119,116,121,123,124,125,126};
