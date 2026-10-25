@@ -36,6 +36,7 @@ export interface PackagedLaunchOptions {
   flag?: string
   env?: NodeJS.ProcessEnv
   inactiveVisualProof?: boolean
+  preserveHome?: boolean
   workbenchOnly?: boolean
   focusProofTimeoutMs?: number
   onSpawn?: (child: import('node:child_process').ChildProcess) => void | Promise<void>

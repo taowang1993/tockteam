@@ -234,6 +234,11 @@ export function resolvePackagedLaunchEnvironment(launchOptions = {}, environment
       'Workbench-only launch requires approved main display and authenticated inactive first-use smoke')
   }
   const resolved = { ...environment }
+  if (launchOptions.preserveHome === true) {
+    assert.ok(mainDisplayAuthorized && launchOptions.inactiveVisualProof === true && typeof process.env.HOME === 'string' && isAbsolute(process.env.HOME),
+      'Preserving HOME requires an authorized inactive package check')
+    resolved.HOME = process.env.HOME
+  }
   if (mainDisplayAuthorized) {
     resolved.TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY = '0'
     resolved.TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY = '0'

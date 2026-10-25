@@ -42,6 +42,17 @@ test('unapproved display requests preserve the complete ordinary smoke environme
   }
 })
 
+test('authorized inactive package checks can preserve HOME while isolating app and temporary data', () => {
+  const bounded = smokeEnvironment({}, '/tmp/tockteam-home-preserving-proof')
+  const approved = { authorization: 'user-approved-main-display', inactiveVisualProof: true, preserveHome: true }
+  const result = resolvePackagedLaunchEnvironment(approved, bounded)
+  assert.equal(result.HOME, process.env.HOME)
+  assert.equal(result.TMPDIR, bounded.TMPDIR)
+  assert.equal(result.XDG_CONFIG_HOME, bounded.XDG_CONFIG_HOME)
+  assert.equal(bounded.HOME, '/tmp/tockteam-home-preserving-proof/home')
+  for (const patch of [{ authorization: undefined }, { inactiveVisualProof: false }]) assert.throws(() => resolvePackagedLaunchEnvironment({ ...approved, ...patch }, bounded), /preserving HOME/)
+})
+
 test('workbench-only launches require explicit main-display approval and authenticated first-use options', () => {
   const approved = { authorization: 'user-approved-main-display', inactiveVisualProof: true, workbenchOnly: true }
   const bounded = smokeEnvironment({}, '/tmp/tockteam-private-workbench')
