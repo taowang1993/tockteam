@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util'
 import { stop } from 'esbuild'
 import { prepareCommandOwnerPreview } from './user-raycast-command-owner-proof.mjs'
 import { prepareArgumentPreview } from './user-raycast-argument-proof.mjs'
+import { prepareNativeMenuPreview } from './raycast-native-menu-proof.mjs'
 import { resolvePlaywrightBinding } from './capture-tocktutor.mjs'
 import { collectMainDisplayProcesses, superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
 import { stopChildProcess } from './process-cleanup.mjs'
@@ -28,6 +29,7 @@ const census = () => execFileSync('/bin/ps', ['-axo', 'pid=,ppid=,pgid=,lstart=,
 export function mainDisplayProofScene(name) {
   if (name === 'command-owner') return { script: 'user-raycast-command-owner-proof.mjs', prepare: prepareCommandOwnerPreview }
   if (name === 'arguments') return { script: 'user-raycast-argument-proof.mjs', prepare: prepareArgumentPreview }
+  if (name === 'native-menu') return { script: 'raycast-native-menu-proof.mjs', prepare: prepareNativeMenuPreview }
   throw Error('Choose an existing offline first-party scene')
 }
 

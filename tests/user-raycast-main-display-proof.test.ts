@@ -8,7 +8,8 @@ const { mainDisplayLaunchSpec, mainDisplayProofScene } = await import('../script
 test('main-display scenes permit only the existing offline first-party flows', () => {
   assert.equal(mainDisplayProofScene('command-owner').script, 'user-raycast-command-owner-proof.mjs')
   assert.equal(mainDisplayProofScene('arguments').script, 'user-raycast-argument-proof.mjs')
-  for (const name of ['', '../entry.mjs', 'native-menu', 'third-party']) assert.throws(() => mainDisplayProofScene(name), /offline first-party scene/)
+  assert.equal(mainDisplayProofScene('native-menu').script, 'raycast-native-menu-proof.mjs')
+  for (const name of ['', '../entry.mjs', 'third-party']) assert.throws(() => mainDisplayProofScene(name), /offline first-party scene/)
 })
 
 test('authorized main-display proof preserves HOME and isolates Electron and temporary data', () => {
