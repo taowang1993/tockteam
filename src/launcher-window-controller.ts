@@ -105,11 +105,12 @@ export class LauncherOverlayController {
       role: 'launcher',
       window: LauncherOverlayWindow,
     ) => void | (() => void)
-    onWindowCleared?: (window: LauncherOverlayWindow) => void
+    onWindowCleared?: (window: LauncherOverlayWindow, webContentsId: number) => void
     getLocale?: () => LauncherLocale
     getThemeProjection?: () => LauncherThemeProjection
   }>
   private window: LauncherOverlayWindow | null = null
+  private readonly windowOwners = new WeakMap<LauncherOverlayWindow, number>()
   private windowDisposer: (() => void) | undefined
   private windowPromise: Promise<LauncherOverlayWindow> | null = null
   private togglePromise: Promise<void> = Promise.resolve()
@@ -139,7 +140,7 @@ export class LauncherOverlayController {
       role: 'launcher',
       window: LauncherOverlayWindow,
     ) => void | (() => void)
-    onWindowCleared?: (window: LauncherOverlayWindow) => void
+    onWindowCleared?: (window: LauncherOverlayWindow, webContentsId: number) => void
     getLocale?: () => LauncherLocale
     getThemeProjection?: () => LauncherThemeProjection
   }>) {
@@ -386,12 +387,13 @@ export class LauncherOverlayController {
   }
 
   private attachWindow(window: LauncherOverlayWindow): void {
+    const webContentsId = this.windowOwners.get(window)!
     window.once('closed', () => { this.clearWindow(window) })
     window.on('blur', () => {
       if (!this.disposed && this.shouldHideOn('blur')) this.hide()
     })
     window.webContents.on('did-start-navigation', (_event: unknown, _url: string, isInPlace: boolean, isMainFrame: boolean) => {
-      if (this.window === window && isMainFrame && !isInPlace) this.args.onWindowCleared?.(window)
+      if (this.window === window && isMainFrame && !isInPlace) this.args.onWindowCleared?.(window, webContentsId)
     })
     window.webContents.on('destroyed', () => { this.clearWindow(window) })
     window.webContents.on('render-process-gone', () => {
@@ -409,7 +411,7 @@ export class LauncherOverlayController {
     const dispose = this.windowDisposer
     this.windowDisposer = undefined
     dispose?.()
-    this.args.onWindowCleared?.(window)
+    this.args.onWindowCleared?.(window, this.windowOwners.get(window)!)
     const pendingLoad = this.pendingLoad
     if (pendingLoad?.window === window) {
       this.pendingLoad = undefined
@@ -426,6 +428,7 @@ export class LauncherOverlayController {
       this.assertUsable()
       const window = this.args.createWindow()
       try {
+        this.windowOwners.set(window, window.webContents.id)
         window.setAlwaysOnTop(this.windowPreferences.alwaysOnTop)
         this.applyWorkspaceVisibility(window)
         this.window = window

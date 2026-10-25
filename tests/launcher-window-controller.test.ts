@@ -96,7 +96,7 @@ function actionRecord(item: LauncherInternalResultItem): LauncherActionRecord {
 function setup(
   platform: NodeJS.Platform = 'linux',
   configure?: (window: FakeWindow) => void,
-  onWindowCleared?: (window: { webContents: { id: number } }) => void,
+  onWindowCleared?: (window: { webContents: { id: number } }, webContentsId: number) => void,
   showInactive = false,
   beforeShow?: () => Promise<void>,
 ) {
@@ -141,6 +141,21 @@ function setup(
     windows,
   }
 }
+
+test('destroyed launcher cleanup retains its captured owner without native getters', async () => {
+  const cleared:number[]=[]
+  const result=setup('darwin',undefined,(_window,webContentsId)=>{cleared.push(webContentsId)})
+  try {
+    const window=await result.controller.prepare() as FakeWindow,contents=window.webContents
+    Object.defineProperty(window,'webContents',{get:()=>{if(window.destroyed)throw Error('Object has been destroyed');return contents}})
+    window.destroyed=true
+    assert.doesNotThrow(()=>window.emit('closed'))
+    assert.doesNotThrow(()=>contents.emit('destroyed'))
+    assert.deepEqual(cleared,[77])
+    const replacement=await result.controller.prepare() as FakeWindow
+    assert.notEqual(replacement,window)
+  } finally {result.controller.dispose()}
+})
 
 test('prepare creates, loads, registers, and reuses one hidden launcher window without opening it', async () => {
   let beforeShowCount = 0

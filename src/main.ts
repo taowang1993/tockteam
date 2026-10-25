@@ -3157,15 +3157,15 @@ function initializeLauncher(): void {
     return await coreSearch.rescan(rescanSignal, preserveSignal)
   }
   launcherRescan = rescan
-  const onWindowCleared = (window: { webContents: { id: number } }): void => {
-    if (userRaycastLinkWindow?.webContents.id === window.webContents.id) {
+  const onWindowCleared = (window: { webContents: { id: number } }, webContentsId: number): void => {
+    if (userRaycastLinkWindow === window) {
       userRaycastLinkWindow = undefined
       userRaycastLinks.cancel()
     }
     trustedRaycastOrigin.clear()
     userRaycastApplications.clear()
     userRaycastSelections.clear()
-    const owner = { role: 'launcher' as const, webContentsId: window.webContents.id }
+    const owner = { role: 'launcher' as const, webContentsId }
     trustedRaycastFirstUse?.cancel(owner.webContentsId)
     // Revocation cannot be dropped by the bounded mutation queue; the manager coalesces cleanup.
     void trustedRaycast?.closeOwner(owner).catch(error => appendLog('desktop', String(error).slice(0, 512)))
