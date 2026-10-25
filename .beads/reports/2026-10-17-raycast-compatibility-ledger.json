@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At 34151da1d1e3451239e4ae488126fe72566fd4cf, both pending product choices are answered: identified-only automatic Form persistence and explicit-enable-only SDK menu restoration after restart. Existing menu runtime behavior already matches the chosen rule; six new cases and 173 affected checks pass, with noEmit. This slice changes only tests/reference and preserves 205 existing output files and five selected staged files; no new build, root, native or installed proof is claimed. The Form policy source/build checkpoint remains 337328dd and its separate report. 720 source pins and 37 requirement groups remain tracked. Dynamic Form identity, guarded Mac/native/installed behavior, real commands/providers and human/full acceptance remain incomplete.",
+  "checkpoint": "At 3bcfec968b53da26caba0b8cabdb627b85852196, the finite unsupported-service/tool/AI entry-point source audit is verified: seven additional public checks, 117/117 final tests across 12 files and noEmit pass with 0 confirmed findings. Only three tests changed; 4436 unrelated tracked files, 205 output files and five selected staged files are preserved. Both earlier Form/menu policy choices remain answered. 721 source pins and 37 requirement groups remain tracked; unsupported-services is source-verified at this finite scope. No new product build, root suite, native, installed, real-command/provider or human proof is claimed. Other partial/missing requirements and the full goal remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -1376,7 +1376,7 @@
     },
     {
       "path": "tests/user-raycast-root-search.test.ts",
-      "sha256": "67b7ced0cdbc9e7888fa2570b82e33e17a13aca7e6e30517aeb6f1be491ffe98"
+      "sha256": "9170722beaf9507a97f49beeb681f27799f7bbb238f0727e074a6d87e8640ca0"
     },
     {
       "path": "src/launcher-command-fallbacks.ts",
@@ -2316,7 +2316,7 @@
     },
     {
       "path": "tests/user-raycast-registry.test.ts",
-      "sha256": "6aa696d7ac2d99c4a030960aad50d24d1e9056e0acc8b2481b3048de13eff0ec"
+      "sha256": "243d01249f3ad11546c705e063ee63e0070b36dfb0b2d31e9b2083fd3fd79733"
     },
     {
       "path": "src/user-raycast-source-limits.ts",
@@ -2947,6 +2947,11 @@
       "path": "tests/user-raycast-native-applications.test.ts",
       "bytes": 12348,
       "sha256": "cfa0bd6e6f7f47bc7320f9f0aca2f78e42383101f11cf6e9bc5afd838aa1c10d"
+    },
+    {
+      "path": "tests/user-raycast-unsupported-services.test.ts",
+      "bytes": 3735,
+      "sha256": "59ba197efeb4ec8a54306f699610a67ae9adce81bc9d480ea642eebc648a25b0"
     }
   ],
   "verification": {
@@ -12353,6 +12358,55 @@
       "humanAcceptance": false,
       "fullRequirementAudit": false,
       "fullAcceptance": false
+    },
+    "unsupportedEntryPointAudit": {
+      "issue": "tockteam-qwzg.7.21",
+      "sourceCheckpoint": "3bcfec968b53da26caba0b8cabdb627b85852196",
+      "report": {
+        "path": ".beads/reports/2026-10-25-raycast-excluded-entrypoints.md",
+        "bytes": 6846,
+        "sha256": "851a6fb362597c45435e4fb43e3ad1a7608a0620406422984a41294fdd2ff4c6"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-25-raycast-excluded-entrypoints.json",
+        "bytes": 82135,
+        "sha256": "e663c5df00432e7861112feb1d26e20594675a40567bfd5a6b44e4b6be5b770e"
+      },
+      "productionCodeChanged": false,
+      "contracts": [
+        "AI, BrowserExtension, WindowManagement imports resolve",
+        "calls fail with explicit reason",
+        "tool/AI entry points and Raycast sign-in proxy unavailable"
+      ],
+      "finiteSourceExclusionAuditComplete": true,
+      "confirmedFindings": 0,
+      "remainingIntroducedFindings": 0,
+      "newPublicChecks": 7,
+      "final": {
+        "tests": 117,
+        "suites": 0,
+        "pass": 117,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "selectedFiles": 12,
+      "noEmit": true,
+      "allThreeReviewReferencesApplied": true,
+      "unrelatedTrackedUnchanged": 4436,
+      "existingOutputFilesUnchanged": 205,
+      "selectedStageFilesUnchanged": 5,
+      "allOwnedRunsStopped": 7,
+      "GUI": false,
+      "installed": false,
+      "realSDKBuilder": false,
+      "actualNativeEffects": false,
+      "realCommandMatrix": false,
+      "providers": false,
+      "humanAcceptance": false,
+      "fullRequirementAudit": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -14197,14 +14251,16 @@
         "calls fail with explicit reason",
         "tool/AI entry points and Raycast sign-in proxy unavailable"
       ],
-      "implementation": "partial",
+      "implementation": "source-verified",
       "verification": {
         "source": "tests/user-raycast-unsupported-services.test.ts",
         "ownedRuntime": "tests/user-raycast-appearance-runtime.test.ts; see appearance report for actual exit 0",
         "ownedPreview": "not-applicable-to-namespace-only-slice",
         "installed": "not-verified",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
-        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md"
+        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
+        "excludedEntryPointAudit": ".beads/reports/2026-10-25-raycast-excluded-entrypoints.md",
+        "excludedEntryPointSourceCheckpoint": "3bcfec968b53da26caba0b8cabdb627b85852196"
       },
       "beads": "tockteam-qwzg.8.4.3",
       "completedMembers": [
@@ -14213,7 +14269,7 @@
         "all seven denials observed in actual appearance child modes; no service authority"
       ],
       "evidence": ".beads/reports/2026-10-17-raycast-appearance.md",
-      "limitations": "Finite service namespace source/import/denial behavior completed; full tool/AI entry-point and sign-in-proxy exclusion audit and final installed composition remain separate. Never stub successful calls",
+      "limitations": "Current source/API and offline first-party child checks verify inert excluded namespace imports and all seven clear service-call denials. Tools-only/AI-only/missing-command source reviews reject while preserving prior reviews/current installations; private fake-SDK builds remove tools/modelProvider and validate output; installed inventory/cold catalog/root search publish only declared commands, including same-name tool collisions, without module evaluation. Managed OAuth requires independent Web PKCE registration and supplies no Raycast proxy or app-redirect fallback. Real SDK builder internals, actual Desktop/native/installed composition, real commands/providers and human/full acceptance remain separate unverified gates. Trusted extension code retains real Node filesystem/network/process authority; these exclusions are not a sandbox or firewall.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
