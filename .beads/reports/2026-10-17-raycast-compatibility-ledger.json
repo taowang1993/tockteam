@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "At 3bcfec968b53da26caba0b8cabdb627b85852196, the finite unsupported-service/tool/AI entry-point source audit is verified: seven additional public checks, 117/117 final tests across 12 files and noEmit pass with 0 confirmed findings. Only three tests changed; 4436 unrelated tracked files, 205 output files and five selected staged files are preserved. Both earlier Form/menu policy choices remain answered. 721 source pins and 37 requirement groups remain tracked; unsupported-services is source-verified at this finite scope. No new product build, root suite, native, installed, real-command/provider or human proof is claimed. Other partial/missing requirements and the full goal remain incomplete.",
+  "checkpoint": "At dfcd9b71, the directly authorized main-display command ownership scene passes eight themes,24 command children,eight background completions and16 captures;39 observed actors stopped,4646 protected files including205 outputs unchanged. Two stale fixture dependencies were repaired;29 focused checks/noEmit/all3 review references pass. This is selected production Main/preload/IPC/Manager/child/renderer evidence, not full Desktop/native/installed/third-party/provider/human acceptance. The Tinycast scope and both Form/menu decisions are unchanged; the full goal remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -117,7 +117,7 @@
     },
     {
       "path": "scripts/user-raycast-command-owner-proof.mjs",
-      "sha256": "2d1c297edda27501821ea93cea61116c55053f29721cc64f78ff731a2eb0094f"
+      "sha256": "4c0a1a9db5fc34255f96238e4ad043b59eed9329367fd8e16bfd1e1159bae991"
     },
     {
       "path": "scripts/user-raycast-proof-waits.mjs",
@@ -194,7 +194,7 @@
     },
     {
       "path": "scripts/user-raycast-argument-proof.mjs",
-      "sha256": "cbc6fd90ef97647e4b9d741fa4bc97704a68f5478a7d5c52ea9512531cc79a95"
+      "sha256": "6faf6d1dce97386dffb3b372ca7d410d812a320a62fba90002e4ff8e87189ad6"
     },
     {
       "path": "scripts/user-raycast-installation-proof.mjs",
@@ -2935,8 +2935,8 @@
     },
     {
       "path": "tests/user-raycast-command-owner-proof.test.ts",
-      "bytes": 5237,
-      "sha256": "a306db226109668cd068d2828d5bfc72f5d1f1fe4e109c77e07de7ff8b373fc9"
+      "bytes": 8649,
+      "sha256": "77e93885f2da33c5f92266b36006961528b86ab3219f5cbe0afc7b579350051b"
     },
     {
       "path": "tests/user-raycast-detail-link-renderer.test.ts",
@@ -2952,6 +2952,16 @@
       "path": "tests/user-raycast-unsupported-services.test.ts",
       "bytes": 3735,
       "sha256": "59ba197efeb4ec8a54306f699610a67ae9adce81bc9d480ea642eebc648a25b0"
+    },
+    {
+      "path": "scripts/user-raycast-main-display-proof.mjs",
+      "sha256": "9b49affaf6736dfafc939006e38fd888935a94fd4f6db854157b1a11917a5ea6",
+      "bytes": 12884
+    },
+    {
+      "path": "tests/user-raycast-main-display-proof.test.ts",
+      "sha256": "b624cc7007541e79e839eb38d096b5a83484c08294f249767d8515e09113310f",
+      "bytes": 2309
     }
   ],
   "verification": {
@@ -12407,6 +12417,50 @@
       "humanAcceptance": false,
       "fullRequirementAudit": false,
       "fullAcceptance": false
+    },
+    "authorizedMainDisplayCommands": {
+      "issue": "tockteam-qwzg.7.22",
+      "sourceCheckpoint": "dfcd9b71",
+      "authorization": {
+        "date": "2026-10-26",
+        "text": "You can use the main display.",
+        "provider": "user-authorized-main-display",
+        "extendedDisplayGuardUsed": false
+      },
+      "report": {
+        "path": ".beads/reports/2026-10-26-raycast-main-display.md",
+        "sha256": "3c7a0bc53d3a6c3e3818a5584b7fcff73ff96422841beda2a1f85b7f59a37498",
+        "bytes": 6663
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-26-raycast-main-display/proof.json",
+        "sha256": "08f23ff1d4081a4d5e285b82bed58031d085ee120ddf2a2941bb2dbff23e2638",
+        "bytes": 225795
+      },
+      "GUI": true,
+      "scope": "Selected production Main/preload/IPC/Manager/child/renderer in an isolated offline first-party scene; not full Desktop or installed acceptance",
+      "themes": 8,
+      "commands": 24,
+      "backgroundCompletions": 8,
+      "captures": 16,
+      "publishedScreenshots": 2,
+      "observedActorsStopped": 39,
+      "protectedFilesUnchanged": 4646,
+      "existingOutputFilesUnchanged": 205,
+      "nativeCalls": 0,
+      "runtimeErrors": 0,
+      "confirmedFixtureFindings": 2,
+      "fixedFixtureFindings": 2,
+      "remainingFindings": 0,
+      "focusedTests": 29,
+      "noEmit": true,
+      "allThreeReviewReferencesApplied": true,
+      "fullDesktop": false,
+      "installed": false,
+      "realThirdPartyCommands": false,
+      "providers": false,
+      "humanAcceptance": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -13631,7 +13685,8 @@
         "menuRosterBaseline": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
         "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
-        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md"
+        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
+        "authorizedMainDisplayCommands": ".beads/reports/2026-10-26-raycast-main-display.md"
       },
       "beads": "tockteam-qwzg.8",
       "metadataBeads": "tockteam-qwzg.8.12",
