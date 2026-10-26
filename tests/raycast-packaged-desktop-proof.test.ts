@@ -5,7 +5,12 @@ import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+
+test('packaged native loader refuses plain Node before reading files or scheduling app work', () => {
+  const electron=new Proxy({},{get:()=>{throw Error('Must not access Electron outside Main')}})
+  assert.throws(()=>installPackagedNativeLoad(electron,'/not/a/native/file','0'.repeat(64),()=>{throw Error('Must not write outside Main')}),/macOS Electron Main/u)
+})
 
 test('packaged fault recorder preserves fatal exception behavior', () => {
   const result=spawnSync(process.execPath,['-e',`(${recordPackagedMainFaults.toString()})(process, proof=>console.log(JSON.stringify(proof)));throw new Error('Isolated Startup Fault')`],{encoding:'utf8',timeout:5000})
