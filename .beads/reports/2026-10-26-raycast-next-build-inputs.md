@@ -1,0 +1,13 @@
+# Prepared Real-Extension Build Inputs
+
+Ten private, inert source copies cover the 13 selected commands in the existing matrix: Google Translate, Color Picker, Google Chrome, Spotify, Linear, Slack, Notion, Brew, VS Code Recent Projects and Kill Process. They retain Raycast revision `1063bfaa34be81528c4e397c91b57c42ec370d79`. All **1,085 source blobs / 76,103,891 bytes**, manifests and lockfiles matched the earlier reviewed inputs. No third-party build or command ran.
+
+The private snapshots use recorded Git executable modes and match all ten production source digests. The 126 Linear SVG Git-mode/disk-mode differences already existed in the historical review; their current disk modes are unchanged. Original research sources were read only. No user-owned file was changed to reconstruct these snapshots.
+
+The copied tool set is Node **24.20.0**, SHA-256 `9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a`, and npm **11.19.1**, with its full 1,927-file private tree pinned. The existing source build helper will use each extension's locked SDK and dependencies, private folders and npm configuration, disabled npm lifecycle scripts and bounded process cleanup. Locked SDK versions range from 1.104.1 to Brew's 2.1.0; the declared compatibility baseline remains 2.0.3. No tool was updated.
+
+The prepared metadata is [saved here](2026-10-26-raycast-next-build-inputs.json). Its original immutable proof is `/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/proof-v2.json`, SHA-256 `df7548742f0f754369a500d0c57c2cf54571c375326c27bddb71b855c39a7464`.
+
+**Approval is pending.** The owner was asked for this build-only batch because the [agreed plan](../plans/2026-09-29-user-installable-raycast-compatibility.md) requires explicit approval before untrusted build tools run. Those tools execute as local programs with account-level filesystem, network and process access; disposable folders are not an OS sandbox. Building does not authorize executing the resulting commands or using accounts. Exact built outputs must receive their separate review before execution. No provider, clipboard, Keychain, user-app or installed-app change is authorized by this preparation.
+
+The existing exact Google Translate archive remains available and matched SHA-256 `7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac`. Its prior artifact approval is distinct from new source builds. The historical UUID source/artifact was not found in the limited local inventory; no replacement was fetched or built. This is an input-preparation result, not a runtime compatibility or legal-clearance claim. Beads: `tockteam-qwzg.7.25`.

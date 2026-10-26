@@ -1,0 +1,354 @@
+{
+  "preparedAt": "2026-10-26T00:05:59.448Z",
+  "sourceRevision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+  "sourceFiles": 1085,
+  "bytes": 76103891,
+  "originalSourcesUnchanged": true,
+  "recordedGitModesUsedInOwnedCopies": true,
+  "knownDiskModeDifferences": 126,
+  "sources": [
+    {
+      "folder": "kill-process",
+      "packageName": "kill-process",
+      "lockName": "kill-process",
+      "treeSha1": "e60960b16144e566e6d8a71135e381923b052d1f",
+      "files": 27,
+      "bytes": 5213684,
+      "artifactDigest": "b3ecb1406f9cd809769d269783f3d02c88a9f4c23393acef6a10bd0c1cccc411",
+      "pinIndexSha256": "4ac0e804bc2e7732c5a78f1c2eced913b6c47f956b7415b72d5e23371a77b92a",
+      "manifestSha256": "6fb3259ecc029bdeee0e88e3c79afedfdabefa5f2a6fd72c968c5ac665a7b592",
+      "lockSha256": "8997536ace81fef3a4f780b4eee90aa20039cf4639bd0f9ed28a7c92886f90d3",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/kill-process",
+      "digest": "b3ecb1406f9cd809769d269783f3d02c88a9f4c23393acef6a10bd0c1cccc411"
+    },
+    {
+      "folder": "color-picker",
+      "packageName": "color-picker",
+      "lockName": "color-picker",
+      "treeSha1": "63400ca55daa1c9bf4cf5ec1dc08d75c0f2e3dd5",
+      "files": 60,
+      "bytes": 9457694,
+      "artifactDigest": "8e27d679f0643cc6aae9d3fccafd580c1018b93515940754dd0098ea6c82bfa8",
+      "pinIndexSha256": "8c5cf5af05fdde6aecb35b77f31d4ba8a7d74706bca63c0283147fcb968189b0",
+      "manifestSha256": "69dcdd3dc53afebf12b0e5306e4039f07ae45e30204f977735ff4e1099932dce",
+      "lockSha256": "bb60278b1a8b48ae556786ad4925d66eb8bb9affcf631871a8f43faa3e51c3ea",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/color-picker",
+      "digest": "8e27d679f0643cc6aae9d3fccafd580c1018b93515940754dd0098ea6c82bfa8"
+    },
+    {
+      "folder": "google-chrome",
+      "packageName": "google-chrome",
+      "lockName": "google-chrome",
+      "treeSha1": "3c93a10a0fc414cc77e951db4df64b614d36f266",
+      "files": 51,
+      "bytes": 5787792,
+      "artifactDigest": "e044f7f8aa79367d1b03ae1d132928fcc4ce44fcb8a068d19a93a3f21f261bac",
+      "pinIndexSha256": "f482dae99f137c760d29bbd2dde57e65cfd2600b2f7c71a1cb104fd1b3576eff",
+      "manifestSha256": "e377719b11d21db05c787339301f14035662ac879107b528370190d3f28af01c",
+      "lockSha256": "efc082617b66b63bbd90b782d48f69b27020196abf87da6ee15a434e57a20845",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/google-chrome",
+      "digest": "e044f7f8aa79367d1b03ae1d132928fcc4ce44fcb8a068d19a93a3f21f261bac"
+    },
+    {
+      "folder": "google-translate",
+      "packageName": "translate",
+      "lockName": "translate",
+      "treeSha1": "0e64923f8986c908ce2d89c4dfd8968895f5ade3",
+      "files": 35,
+      "bytes": 3276327,
+      "artifactDigest": "97ee80270c5c2ea243c7ac35bfee21e01c4de47d27bfe662f3e04a3ff3d7fec7",
+      "pinIndexSha256": "952f69f78eaa4e74de90b959a9114ada131d74ea6994a0d945d1ae2ef1e1c852",
+      "manifestSha256": "b2742fcd346c2699e3c83e7e3391c6f389d96642e84b8b6602a18cca3aa2d9a0",
+      "lockSha256": "f122318d5b55b5abf4b08a26ceb855c000d62ea4c54eed669e2be96d38791de7",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/google-translate",
+      "digest": "97ee80270c5c2ea243c7ac35bfee21e01c4de47d27bfe662f3e04a3ff3d7fec7"
+    },
+    {
+      "folder": "spotify-player",
+      "packageName": "spotify-player",
+      "lockName": "spotify-player",
+      "treeSha1": "c3d5ed23f72d0d600fdb437116c5ec0944570911",
+      "files": 188,
+      "bytes": 15059830,
+      "artifactDigest": "f6cc6a383453fc79a0d29d7a15220a6d4e03ce539c15bd314aa7613f02a88114",
+      "pinIndexSha256": "45add8a0f26f528863cad8ec7eaf55eccb207c29c826d7220ef7a9684971f933",
+      "manifestSha256": "26511aa24863ff03b80eab03fd1e240e6ed658c665d514f65acba18c7ad4e996",
+      "lockSha256": "389d310998985b9cc9c4cfa5d36596e4c1bca25f318ab0b2da9eb21152aa53cc",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/spotify-player",
+      "digest": "f6cc6a383453fc79a0d29d7a15220a6d4e03ce539c15bd314aa7613f02a88114"
+    },
+    {
+      "folder": "visual-studio-code-recent-projects",
+      "packageName": "visual-studio-code",
+      "lockName": "visual-studio-code",
+      "treeSha1": "97ebc1fb2cad5dfa2c8f610ab0b39f8373982b45",
+      "files": 34,
+      "bytes": 4316988,
+      "artifactDigest": "021807f7a917650277ebc8090862b15151a226005f7cc339340f32c89ece87d9",
+      "pinIndexSha256": "363323f2c10ad1e663b073a5fffb4cd590be34029672e81a4cb85a4fc655db24",
+      "manifestSha256": "fea1e385c140ff8a9746bed9320a82dfd9154c480269c6c954a56847f5bb6ec1",
+      "lockSha256": "d06a624b371f579eb04648f7faa7909609d7fb0f76e0010ce86dc1a5ed0c187d",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/visual-studio-code-recent-projects",
+      "digest": "021807f7a917650277ebc8090862b15151a226005f7cc339340f32c89ece87d9"
+    },
+    {
+      "folder": "linear",
+      "packageName": "linear",
+      "lockName": "linear",
+      "treeSha1": "27232a0110c812184496554b2661049c29954145",
+      "files": 485,
+      "bytes": 7701377,
+      "artifactDigest": "7c607e6199b932208059bf0ba6e5633bc69f4b03bcbeaea39679411c76e2783f",
+      "pinIndexSha256": "7076a897ee0fcb64447c0c2de1075febf4d2b6b56a37d008af96bcd4a159b822",
+      "manifestSha256": "103ed5b28d1c8712df5f9b34101f7a39b65cff11c77139e22d33ae13d990d07f",
+      "lockSha256": "641032d3cefec811dd5dd4cacd1d4c254fd40d5afb4403f519f801e6665543f2",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/linear",
+      "digest": "7c607e6199b932208059bf0ba6e5633bc69f4b03bcbeaea39679411c76e2783f"
+    },
+    {
+      "folder": "slack",
+      "packageName": "slack",
+      "lockName": "slack",
+      "treeSha1": "f62648007c5934a8df8a39b2fbfa825176359ff8",
+      "files": 55,
+      "bytes": 4785003,
+      "artifactDigest": "72eb42f6cf5fc57a90d5d3caf54f841eb7d6c0a186f08ed72c6024a2e272305f",
+      "pinIndexSha256": "01663a67dedb13d6a20b0a3d4182bbc0b24564fd0307dcb1ae8daa4a3988951a",
+      "manifestSha256": "f9ab80d341ac9096221e90e3c5427eb39aa4d662d3b4396df03972f02128787b",
+      "lockSha256": "03eb14b339fddb68a44151710cb960790ad7efc72ed91ab21b9eb6f9ade86ffe",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/slack",
+      "digest": "72eb42f6cf5fc57a90d5d3caf54f841eb7d6c0a186f08ed72c6024a2e272305f"
+    },
+    {
+      "folder": "brew",
+      "packageName": "brew",
+      "lockName": "brew",
+      "treeSha1": "a8689f0dbab96cbe3d189f5b2a28df01194ce3d1",
+      "files": 79,
+      "bytes": 4764713,
+      "artifactDigest": "28d72a2b2efb8bcf8625a4f6f6d1d1df660cfce7aab5444bb9c86d3821b25b90",
+      "pinIndexSha256": "19e326815a36c01fad7e8d1fef803a25b7bfb41c11c312953aad278729d5d7a1",
+      "manifestSha256": "5d6ddae43ee597d2391cba8fedffc70b4aae6cff6f0a77e2c529d7880a718940",
+      "lockSha256": "ac4bdf3250661bdcb56de798a8fbc3585db302b2c9c5da136169b7ac8ce97dc9",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/brew",
+      "digest": "28d72a2b2efb8bcf8625a4f6f6d1d1df660cfce7aab5444bb9c86d3821b25b90"
+    },
+    {
+      "folder": "notion",
+      "packageName": "notion",
+      "lockName": "notion",
+      "treeSha1": "8b0e764bec524f6625b8fe760f43c71bef267c9c",
+      "files": 71,
+      "bytes": 15740483,
+      "artifactDigest": "13e8ab2f9d9bacd785cc512e289f10b4f142d8b49d550dd7aed1242f8eadfea0",
+      "pinIndexSha256": "70f0270c4d7cf7fbd760931838e4bf8059d48852347c997120274782813e443b",
+      "manifestSha256": "2901efb953777ab5c56c9dfd63604a7fb1e9fa916bbaa64bb1f45da6b8dacc99",
+      "lockSha256": "f06a91c540f4018c1723043de9c1e0d968086ce298bb2f4364c92bb1759f6c36",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/notion",
+      "digest": "13e8ab2f9d9bacd785cc512e289f10b4f142d8b49d550dd7aed1242f8eadfea0"
+    }
+  ],
+  "commands": [
+    {
+      "folder": "google-translate",
+      "command": "translate",
+      "mode": "view"
+    },
+    {
+      "folder": "google-translate",
+      "command": "instant-translate-copy",
+      "mode": "no-view"
+    },
+    {
+      "folder": "color-picker",
+      "command": "menu-bar",
+      "mode": "menu-bar"
+    },
+    {
+      "folder": "color-picker",
+      "command": "pick-color",
+      "mode": "no-view"
+    },
+    {
+      "folder": "google-chrome",
+      "command": "new-window",
+      "mode": "no-view"
+    },
+    {
+      "folder": "google-chrome",
+      "command": "search-tab",
+      "mode": "view"
+    },
+    {
+      "folder": "spotify-player",
+      "command": "nowPlayingMenuBar",
+      "mode": "menu-bar"
+    },
+    {
+      "folder": "linear",
+      "command": "search-issues",
+      "mode": "view"
+    },
+    {
+      "folder": "slack",
+      "command": "search",
+      "mode": "view"
+    },
+    {
+      "folder": "notion",
+      "command": "search-page",
+      "mode": "view"
+    },
+    {
+      "folder": "brew",
+      "command": "services-menu",
+      "mode": "menu-bar"
+    },
+    {
+      "folder": "visual-studio-code-recent-projects",
+      "command": "index",
+      "mode": "view"
+    },
+    {
+      "folder": "kill-process",
+      "command": "index",
+      "mode": "view"
+    }
+  ],
+  "tools": {
+    "node": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/build-tools/node/bin/node",
+      "version": "v24.20.0",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    "npm": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-build-inputs.noindex-a1em43/build-tools/npm/bin/npm-cli.js",
+      "version": "11.19.1",
+      "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "treeSha256": "7e2ca787bdf49cdeb36b0bdd778f1320f2fe6f4849dc49f1d9bb28cd55ebc2ef",
+      "files": 1927
+    }
+  },
+  "dependencyLocks": [
+    {
+      "extensionId": "brew",
+      "lock": {
+        "path": "brew/package-lock.json",
+        "sha256": "ac4bdf3250661bdcb56de798a8fbc3585db302b2c9c5da136169b7ac8ce97dc9",
+        "packageCount": 273,
+        "raycastApiLockedVersion": "2.1.0",
+        "raycastApiIntegrity": "sha512-KFE7cG071YJp9DdqpTdBao3AjomIConCVuLLjhbB7GQyS0E9s5NKVi8jIezY8MQwro1lnsRR3cSZBsY8EGdCqA==",
+        "lockFileVerified": true
+      }
+    },
+    {
+      "extensionId": "color-picker",
+      "lock": {
+        "path": "color-picker/package-lock.json",
+        "sha256": "bb60278b1a8b48ae556786ad4925d66eb8bb9affcf631871a8f43faa3e51c3ea",
+        "packageCount": 260,
+        "raycastApiLockedVersion": "1.104.6",
+        "raycastApiIntegrity": "sha512-W3UnZrfh1EH9mteQQOibeUvniDnVsbRgcfSUgVWFTGuI6mzKLFzoM8mD6n5amYQM51JVvbuJbaqtfMqsTmnQCQ==",
+        "lockFileVerified": true
+      }
+    },
+    {
+      "extensionId": "google-chrome",
+      "lock": {
+        "path": "google-chrome/package-lock.json",
+        "sha256": "efc082617b66b63bbd90b782d48f69b27020196abf87da6ee15a434e57a20845",
+        "packageCount": 232,
+        "raycastApiLockedVersion": "1.104.1",
+        "raycastApiIntegrity": "sha512-5v52JDzAAoCA6/JOoBfsgCXK4fzIY02lvMH0IA3ghuxZuk8i2ID2rtPkTuIAbebpkILADB7gP4yaBphkMLiCJA==",
+        "lockFileVerified": true
+      }
+    },
+    {
+      "extensionId": "google-translate",
+      "lock": {
+        "path": "google-translate/package-lock.json",
+        "sha256": "f122318d5b55b5abf4b08a26ceb855c000d62ea4c54eed669e2be96d38791de7",
+        "packageCount": 240,
+        "raycastApiLockedVersion": "1.104.16",
+        "raycastApiIntegrity": "sha512-PFUDslQgRGDhoTVJUDvJylezew6medQ2oZBfOk9HMdB7RfyhyQxZSnqihrRPCMin5FCg30W+M6oTOCwdwbRHRA==",
+        "lockFileVerified": true
+      }
+    },
+    {
+      "extensionId": "kill-process",
+      "lock": {
+        "path": "kill-process/package-lock.json",
+        "sha256": "8997536ace81fef3a4f780b4eee90aa20039cf4639bd0f9ed28a7c92886f90d3",
+        "packageCount": 235,
+        "raycastApiLockedVersion": "1.104.1",
+        "raycastApiIntegrity": "sha512-5v52JDzAAoCA6/JOoBfsgCXK4fzIY02lvMH0IA3ghuxZuk8i2ID2rtPkTuIAbebpkILADB7gP4yaBphkMLiCJA==",
+        "lockFileVerified": true
+      }
+    },
+    {
+      "extensionId": "linear",
+      "lock": {
+        "path": "linear/package-lock.json",
+        "sha256": "641032d3cefec811dd5dd4cacd1d4c254fd40d5afb4403f519f801e6665543f2",
+        "packageCount": 342,
+        "raycastApiLockedVersion": "1.104.19",
+        "raycastApiIntegrity": "sha512-SAVg56BAzxZGy/OPQ0jekUG3pJaoX5pCqleALvFo9JRE7P2tvKoglWnYRcIJArRhLlvV8FtFNMDafd+NNwXXCw==",
+        "lockFileVerified": true
+      }
+    },
+    {
+      "extensionId": "notion",
+      "lock": {
+        "path": "notion/package-lock.json",
+        "sha256": "f06a91c540f4018c1723043de9c1e0d968086ce298bb2f4364c92bb1759f6c36",
+        "packageCount": 301,
+        "raycastApiLockedVersion": "1.104.6",
+        "raycastApiIntegrity": "sha512-W3UnZrfh1EH9mteQQOibeUvniDnVsbRgcfSUgVWFTGuI6mzKLFzoM8mD6n5amYQM51JVvbuJbaqtfMqsTmnQCQ==",
+        "lockFileVerified": true
+      }
+    },
+    {
+      "extensionId": "slack",
+      "lock": {
+        "path": "slack/package-lock.json",
+        "sha256": "03eb14b339fddb68a44151710cb960790ad7efc72ed91ab21b9eb6f9ade86ffe",
+        "packageCount": 268,
+        "raycastApiLockedVersion": "1.104.19",
+        "raycastApiIntegrity": "sha512-SAVg56BAzxZGy/OPQ0jekUG3pJaoX5pCqleALvFo9JRE7P2tvKoglWnYRcIJArRhLlvV8FtFNMDafd+NNwXXCw==",
+        "lockFileVerified": true
+      }
+    },
+    {
+      "extensionId": "spotify-player",
+      "lock": {
+        "path": "spotify-player/package-lock.json",
+        "sha256": "389d310998985b9cc9c4cfa5d36596e4c1bca25f318ab0b2da9eb21152aa53cc",
+        "packageCount": 309,
+        "raycastApiLockedVersion": "1.104.1",
+        "raycastApiIntegrity": "sha512-5v52JDzAAoCA6/JOoBfsgCXK4fzIY02lvMH0IA3ghuxZuk8i2ID2rtPkTuIAbebpkILADB7gP4yaBphkMLiCJA==",
+        "lockFileVerified": true
+      }
+    },
+    {
+      "extensionId": "visual-studio-code-recent-projects",
+      "lock": {
+        "path": "visual-studio-code-recent-projects/package-lock.json",
+        "sha256": "d06a624b371f579eb04648f7faa7909609d7fb0f76e0010ce86dc1a5ed0c187d",
+        "packageCount": 331,
+        "raycastApiLockedVersion": "1.104.24",
+        "raycastApiIntegrity": "sha512-Jppfyi1T7wcGXZFxpzXuvNAKUPQ+BQkKC0N3rJBz1epp/z22SH9aLA23YZRk/ickGwEm6DI/7OY7Jin8dD53Sg==",
+        "lockFileVerified": true
+      }
+    }
+  ],
+  "plannedEntry": "src/user-raycast-source-build.ts#buildUserRaycastSource",
+  "plannedControls": [
+    "Private copies and empty npm configuration",
+    "Pinned lockfiles, npm ci with lifecycle scripts disabled",
+    "Existing bounded build helper and full process-tree cleanup",
+    "No built extension command executes before separate exact output review"
+  ],
+  "buildRun": false,
+  "extensionRun": false,
+  "approved": false
+}
