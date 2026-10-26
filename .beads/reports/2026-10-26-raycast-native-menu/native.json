@@ -1,0 +1,1001 @@
+{
+  "scope": "Actual first-party production native module and Desktop menu controller; process-local AppKit observer, native object readback and locally constructed, never posted, keyboard events. Inert first-party tree; no extension, global input, Accessibility, clipboard, account, full Desktop or installed claim.",
+  "keys": [
+    {
+      "case": {
+        "name": "Base Command",
+        "key": "k",
+        "code": 40,
+        "flags": 1,
+        "eventId": "action-0"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          107
+        ],
+        "characters": [
+          107
+        ],
+        "keyCode": 40,
+        "modifiers": 1048576,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-0",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Option Alternate",
+        "key": "k",
+        "code": 40,
+        "flags": 5,
+        "eventId": "action-1",
+        "alternate": true
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          107
+        ],
+        "characters": [
+          730
+        ],
+        "keyCode": 40,
+        "modifiers": 1572864,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-1",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Return",
+        "key": "enter",
+        "code": 36,
+        "flags": 1,
+        "eventId": "action-2"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          13
+        ],
+        "characters": [
+          13
+        ],
+        "keyCode": 36,
+        "modifiers": 1048576,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-2",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Backspace",
+        "key": "delete",
+        "code": 51,
+        "flags": 1,
+        "eventId": "action-3"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          127
+        ],
+        "characters": [
+          127
+        ],
+        "keyCode": 51,
+        "modifiers": 1048576,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-3",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Forward Delete",
+        "key": "deleteforward",
+        "code": 117,
+        "flags": 1,
+        "eventId": "action-4"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          63272
+        ],
+        "characters": [
+          63272
+        ],
+        "keyCode": 117,
+        "modifiers": 9437184,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-4",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Tab",
+        "key": "tab",
+        "code": 48,
+        "flags": 1,
+        "eventId": "action-5"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          9
+        ],
+        "characters": [
+          9
+        ],
+        "keyCode": 48,
+        "modifiers": 1048576,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-5",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Escape",
+        "key": "escape",
+        "code": 53,
+        "flags": 1,
+        "eventId": "action-6"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          27
+        ],
+        "characters": [
+          27
+        ],
+        "keyCode": 53,
+        "modifiers": 1048576,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-6",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Home",
+        "key": "home",
+        "code": 115,
+        "flags": 1,
+        "eventId": "action-7"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          63273
+        ],
+        "characters": [
+          63273
+        ],
+        "keyCode": 115,
+        "modifiers": 9437184,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-7",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "End",
+        "key": "end",
+        "code": 119,
+        "flags": 1,
+        "eventId": "action-8"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          63275
+        ],
+        "characters": [
+          63275
+        ],
+        "keyCode": 119,
+        "modifiers": 9437184,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-8",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Page Up",
+        "key": "pageup",
+        "code": 116,
+        "flags": 1,
+        "eventId": "action-9"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          63276
+        ],
+        "characters": [
+          63276
+        ],
+        "keyCode": 116,
+        "modifiers": 9437184,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-9",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Page Down",
+        "key": "pagedown",
+        "code": 121,
+        "flags": 1,
+        "eventId": "action-10"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          63277
+        ],
+        "characters": [
+          63277
+        ],
+        "keyCode": 121,
+        "modifiers": 9437184,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-10",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Left Arrow",
+        "key": "arrowleft",
+        "code": 123,
+        "flags": 1,
+        "eventId": "action-11"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          63234
+        ],
+        "characters": [
+          63234
+        ],
+        "keyCode": 123,
+        "modifiers": 9437184,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-11",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Right Arrow",
+        "key": "arrowright",
+        "code": 124,
+        "flags": 1,
+        "eventId": "action-12"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          63235
+        ],
+        "characters": [
+          63235
+        ],
+        "keyCode": 124,
+        "modifiers": 9437184,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-12",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Down Arrow",
+        "key": "arrowdown",
+        "code": 125,
+        "flags": 1,
+        "eventId": "action-13"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          63233
+        ],
+        "characters": [
+          63233
+        ],
+        "keyCode": 125,
+        "modifiers": 9437184,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-13",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "Up Arrow",
+        "key": "arrowup",
+        "code": 126,
+        "flags": 1,
+        "eventId": "action-14"
+      },
+      "actual": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          63232
+        ],
+        "characters": [
+          63232
+        ],
+        "keyCode": 126,
+        "modifiers": 9437184,
+        "postedGlobally": false
+      },
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-14",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "events": [
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-0",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-1",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-2",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-3",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-4",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-5",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-6",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-7",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-8",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-9",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-10",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-11",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-12",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-13",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    },
+    {
+      "sessionId": "native-fixture",
+      "revision": 1,
+      "eventId": "action-14",
+      "kind": "menuAction",
+      "clickType": "left-click"
+    }
+  ],
+  "errors": [],
+  "checksPassed": true,
+  "closed": true,
+  "restored": true,
+  "observer": {
+    "installed": true,
+    "scope": "Current owned process only; no global event posting or accessibility access"
+  },
+  "initial": {
+    "records": [
+      {
+        "autoenablesItems": false,
+        "frame": [
+          0,
+          -28,
+          138,
+          33
+        ],
+        "tooltip": "Owned Native Menu Verification",
+        "windowVisible": true,
+        "displayId": 1,
+        "length": 121.8447265625,
+        "removed": false,
+        "title": "TT Menu Proof",
+        "imagePresent": true,
+        "rows": [
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Base Command",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              107
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": true,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Option Alternate",
+            "modifiers": 1572864,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              107
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Return",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              13
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Backspace",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              8
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Forward Delete",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              127
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Tab",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              9
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Escape",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              27
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Home",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              63273
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "End",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              63275
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Page Up",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              63276
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Page Down",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              63277
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Left Arrow",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              63234
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Right Arrow",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              63235
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Down Arrow",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              63233
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Up Arrow",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              63232
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": false,
+            "children": [],
+            "separator": true,
+            "title": "",
+            "modifiers": 1048576,
+            "actionPresent": false,
+            "targetPresent": false,
+            "tooltip": "",
+            "keyUnits": [],
+            "imagePresent": false
+          },
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Nested Action",
+                "modifiers": 0,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [],
+                "imagePresent": false
+              }
+            ],
+            "separator": false,
+            "title": "Nested Menu",
+            "modifiers": 0,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [],
+            "imagePresent": false
+          }
+        ],
+        "visible": true,
+        "menuAttached": true
+      }
+    ]
+  },
+  "invalidSnapshotPreserved": true,
+  "updated": {
+    "records": [
+      {
+        "autoenablesItems": false,
+        "frame": [
+          684,
+          949,
+          180,
+          33
+        ],
+        "tooltip": "Updated Tooltip",
+        "windowVisible": true,
+        "displayId": 1,
+        "length": 163.51708984375,
+        "removed": false,
+        "title": "Updated Native Menu",
+        "imagePresent": true,
+        "rows": [
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Base Command",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              107
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": true,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Option Alternate",
+            "modifiers": 1572864,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              107
+            ],
+            "imagePresent": false
+          }
+        ],
+        "visible": true,
+        "menuAttached": true
+      }
+    ]
+  },
+  "afterClose": {
+    "records": [
+      {
+        "autoenablesItems": false,
+        "frame": [
+          684,
+          949,
+          180,
+          33
+        ],
+        "tooltip": "Updated Tooltip",
+        "windowVisible": false,
+        "displayId": 1,
+        "length": 163.51708984375,
+        "removed": true,
+        "title": "Updated Native Menu",
+        "imagePresent": true,
+        "rows": [
+          {
+            "alternate": false,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Base Command",
+            "modifiers": 1048576,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              107
+            ],
+            "imagePresent": false
+          },
+          {
+            "alternate": true,
+            "enabled": true,
+            "children": [],
+            "separator": false,
+            "title": "Option Alternate",
+            "modifiers": 1572864,
+            "actionPresent": true,
+            "targetPresent": true,
+            "tooltip": "",
+            "keyUnits": [
+              107
+            ],
+            "imagePresent": false
+          }
+        ],
+        "visible": true,
+        "menuAttached": true
+      }
+    ]
+  },
+  "retiredKey": {
+    "handled": true,
+    "charactersIgnoringModifiers": [
+      107
+    ],
+    "characters": [
+      107
+    ],
+    "keyCode": 40,
+    "modifiers": 1048576,
+    "postedGlobally": false
+  },
+  "retiredCallbacksBlocked": true,
+  "restoration": {
+    "removed": 1,
+    "restored": true
+  }
+}
