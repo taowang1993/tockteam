@@ -4,6 +4,11 @@ import type { UserRaycastFieldNode as Node } from './launcher-user-raycast-field
 type Scope = Readonly<{ node: Node; formId?: string }>
 type Entry = Readonly<{ action: Node; section: Node; title: string; formId?: string }>
 let sequence = 0
+const setHidden = (element: HTMLElement, hidden: boolean): void => {
+  element.hidden = hidden
+  // The launcher loads utilities without a global CSS reset; flex overrides the UA hidden rule.
+  element.style.display = hidden ? 'none' : ''
+}
 
 /** Flatten only admitted action nodes; section identity survives loose and untitled groups. */
 function entries(scopes: readonly Scope[]): Entry[] {
@@ -38,14 +43,14 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   trigger.setAttribute('aria-keyshortcuts', /^win/i.test(document.defaultView?.navigator.platform ?? '') ? 'Control+K' : 'Meta+K')
   trigger.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
   const hint = document.createElement('kbd'); hint.textContent = /^win/i.test(document.defaultView?.navigator.platform ?? '') ? 'Ctrl K' : '⌘ K'; hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; trigger.append(hint)
-  panel.id = id; panel.hidden = true; panel.dataset.slot = 'action-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Extension Actions')
+  panel.id = id; setHidden(panel, true); panel.dataset.slot = 'action-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Extension Actions')
   panel.className = 'absolute bottom-full right-0 z-20 mb-2 flex max-h-[min(32rem,70vh)] w-80 max-w-[calc(100vw-2rem)] min-w-0 flex-col overflow-auto rounded-lg border border-border bg-surface text-foreground shadow-lg'
   title.textContent = 'Actions'; title.className = 'm-0 px-3 pb-1 pt-3 text-xs font-medium text-muted-foreground'
   results.id = id+'-results'; results.setAttribute('role', 'listbox'); results.setAttribute('aria-label', 'Available Actions'); results.className = 'min-h-0 overflow-y-auto p-2'
   search.type = 'text'; search.maxLength = 256; search.placeholder = 'Search Actions…'; search.setAttribute('aria-label', 'Search Actions'); search.setAttribute('role', 'combobox'); search.setAttribute('aria-autocomplete', 'list'); search.setAttribute('aria-controls', results.id); search.setAttribute('aria-expanded', 'true')
   search.className = 'min-w-0 shrink-0 border-0 border-t border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-foreground'
   empty.textContent = 'No Results'; empty.hidden = true; empty.setAttribute('role', 'status'); empty.className = 'm-0 px-3 py-2 text-center text-sm text-muted-foreground'
-  panel.append(title, results, empty, search); element.append(trigger, panel); element.hidden = true
+  panel.append(title, results, empty, search); element.append(trigger, panel); setHidden(element, true)
   let source: Entry[] = [], context = '', generation = 0, opened = false, blocked = false, disposed = false, query = '', selected = '', composing = false
   let previousFocus: HTMLElement | undefined, controls: HTMLButtonElement[] = []
   const select = (index: number): void => {
@@ -60,7 +65,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   const close = (restore = true): void => {
     if (!opened) return
     const hadFocus = panel.contains(document.activeElement)
-    opened = false; generation++; options.retire(); panel.hidden = true; results.replaceChildren(); controls = []
+    opened = false; generation++; options.retire(); setHidden(panel, true); results.replaceChildren(); controls = []
     options.changed()
     trigger.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant')
     if (restore) {
@@ -113,7 +118,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   const toggle = (): boolean => {
     if (disposed || blocked || !source.length || !element.isConnected || element.closest('[hidden], [inert], [aria-hidden="true"]')) return false
     if (opened) close()
-    else { previousFocus = document.activeElement as HTMLElement; query = search.value = ''; selected = ''; composing = false; opened = true; panel.hidden = false; trigger.setAttribute('aria-expanded', 'true'); paint(); search.focus() }
+    else { previousFocus = document.activeElement as HTMLElement; query = search.value = ''; selected = ''; composing = false; opened = true; setHidden(panel, false); trigger.setAttribute('aria-expanded', 'true'); paint(); search.focus() }
     return true
   }
   trigger.addEventListener('click', toggle)
@@ -134,7 +139,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   document.addEventListener('focusin', outside)
   return {
     element, toggle, close,
-    update(scopes: readonly Scope[], key: string) { if (context !== key) close(false); context = key; source = entries(scopes); element.hidden = source.length === 0; if (!source.length) close(false); else if (opened) paint() },
+    update(scopes: readonly Scope[], key: string) { if (context !== key) close(false); context = key; source = entries(scopes); setHidden(element, source.length === 0); if (!source.length) close(false); else if (opened) paint() },
     setBlocked(value: boolean) { blocked = value; trigger.disabled = value; search.disabled = value; for (const control of controls) control.disabled = value },
     get opened() { return opened },
     dispose() { close(false); disposed = true; source = []; document.removeEventListener('pointerdown', outside); document.removeEventListener('focusin', outside); element.remove() },
