@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October26: production e1411299/f0fc3f5e/dfc33970 fixes destroyed-window owner cleanup, composed SDK view handoff and browser-hidden action panels. At0aa95ca5 the rebuilt signed private Mac app passes real popup choices/empty visibility/background/metadata/two quit-reopen sessions and two ABI6 native constructor-close checks;102actors stopped. All8themes/24first-party children/8background completions/16captures pass with39actors stopped.4675protected files unchanged,123focused/noEmit/all3refs pass. Native readback/15localkeys separately passes with8actors stopped.10source/13command inert build inputs prepared; build-only approval pending. Tinycast/macOS scope and answered Form/menu/font/main-display choices unchanged; full goal incomplete.",
+  "checkpoint": "October 29: build-admission fixes cbc2c859/9283b43d pass 38 focused checks and no-emit typecheck. The owner approved the exact ten-source build batch only. All ten locked SDK builds reached admission at cbc2c859; five original admissions succeeded, and nine saved outputs passed canonical inert admission at 9283b43d. All 416 observed final-batch actors stopped; 4,690 protected files were unchanged. No finished command or account ran. Linear exceeds the existing bundle limits. All 731 pins, 37 groups and 131 clauses were reconciled; all 226 earlier verification entries remain unchanged. Four historical source findings have bounded later resolutions. Full source review, audit, native, installed, provider, human and whole-goal acceptance remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -1544,7 +1544,7 @@
     },
     {
       "path": "src/user-raycast-source-build.ts",
-      "sha256": "41959594f32f2650b560a22f9085042a9b75cc3df935c0ad36b91977aecfc1fd"
+      "sha256": "f5cd4fe1a10aa46692d36f4eb8e50dda558f132aa38bda3b240b005d1447f7b1"
     },
     {
       "path": "tests/user-raycast-helper-modes.test.ts",
@@ -1560,11 +1560,11 @@
     },
     {
       "path": "tests/user-raycast-source-build.test.ts",
-      "sha256": "c863ecb52ad99bac03592366c6e9820c5fe06c86b4b44e408b01850148e9278b"
+      "sha256": "d98b7e9770fce9cf795734df096c43bdb3a7b0d891beff94921480c4a712fb52"
     },
     {
       "path": "src/user-raycast-build-output.ts",
-      "sha256": "e890d7b0bf2e40d6ce85104915ec31a65121a3b227bf55d9f94319c88359f082"
+      "sha256": "8eb02b114879fd49a86d32877ab7b2eb79b2577d5d173cb8ee1a0a08771c657f"
     },
     {
       "path": "tests/user-raycast-source-helper-runtime.test.ts",
@@ -1572,7 +1572,7 @@
     },
     {
       "path": "tests/user-raycast-source-output.test.ts",
-      "sha256": "cf1570cd3b8d82740aaad13de6272bfaa5696554ab7a25758387a56a740865a9"
+      "sha256": "7c16e21a188349858d6195095a9e42b4ec9e086e1be580c0f1d39207ad3274ce"
     },
     {
       "path": "scripts/user-raycast-clipboard-build.mjs",
@@ -12674,6 +12674,61 @@
       "thirdPartyBuildRun": false,
       "thirdPartyCommandRun": false,
       "fullAcceptance": false
+    },
+    "currentRequirementGapReconciliation": {
+      "issue": "tockteam-qwzg.7.26",
+      "sourceCheckpoint": "9283b43dbb257e84c0610619084e90c197af0065",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-gap-reconciliation.md",
+        "bytes": 3397,
+        "sha256": "145e2171b21e63a007c0122e2b1d459ba5ebac39e9cf78c0218961728b5acbf1"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-gap-reconciliation.json",
+        "bytes": 143404,
+        "sha256": "07e22b825b925385c1b4a07beac2fef9966c5aa1c91ece5ef1287a971b1be04e"
+      },
+      "historicalFindings": 4,
+      "originalOmissionsResolved": 4,
+      "fullSourceReview": false,
+      "fullAcceptance": false
+    },
+    "approvedReviewedSourceBuilds": {
+      "issue": "tockteam-qwzg.7.27",
+      "sourceCheckpoint": "9283b43dbb257e84c0610619084e90c197af0065",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-reviewed-builds.md",
+        "bytes": 5476,
+        "sha256": "af81441abf34b85650fb5e28a7f9194ab416305d7dee9e04e832a21a85dee766"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-reviewed-builds.json",
+        "bytes": 5157637,
+        "sha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b"
+      },
+      "approval": {
+        "date": "2026-10-28",
+        "text": "Build the Reviewed Copies",
+        "scope": "The ten reviewed copies only; building does not authorize running commands or accounts",
+        "inputProofSha256": "df7548742f0f754369a500d0c57c2cf54571c375326c27bddb71b855c39a7464"
+      },
+      "buildCheckpoint": "cbc2c85915ff6919189d0b78f51d9e99da770be3",
+      "attempts": 10,
+      "originalAdmissions": 5,
+      "savedOutputAdmissions": 9,
+      "selectedCommandsInAdmittedOutputs": 12,
+      "finalBuildActorsStopped": 416,
+      "protectedFiles": 4690,
+      "extensionRun": false,
+      "installed": false,
+      "runtimeApproval": "pending",
+      "linearCapacityIssue": "tockteam-qwzg.8.13.15",
+      "fullAcceptance": false,
+      "runtimeReview": {
+        "path": ".beads/reports/2026-10-29-raycast-runtime-review.md",
+        "bytes": 4086,
+        "sha256": "116d4a85851ab1542359ee9ab05aa22e596a2016275364cb1f8065e10a8a2efe"
+      }
     }
   },
   "requirements": [
