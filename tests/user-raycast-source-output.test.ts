@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { buildUserRaycastSource } from '../src/user-raycast-source-build.ts'
+import { readUserRaycastBuildOutput } from '../src/user-raycast-build-output.ts'
 import { digestFiles, readFiles, UserRaycastInstall } from '../src/user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from '../src/user-raycast-registry.ts'
 
@@ -188,6 +189,7 @@ const rejectedOutputs = [
   ['a privileged helper', "fs.chmodSync(helper,0o4700);", /privileged|unsupported file mode/i],
   ['an oversized command', "fs.truncateSync(path.join(out,'show.js'),16*1024*1024);", /bound|size/i],
   ['an oversized helper', "fs.truncateSync(helper,16*1024*1024);", /bound|large|size/i],
+  ['an oversized command set after removing inline debug maps', String.raw`for(const name of ['show','background']) fs.writeFileSync(path.join(out,name+'.js'),' '.repeat(9*1024*1024)+'\n//# sourceMappingURL=data:application/json;base64,e30=\n');`, /installable file or byte bound/i],
   ['a failed SDK build', 'process.exit(17);', /Build tool failed \(17\)/],
   ['excessive build diagnostics', "process.stdout.write('x'.repeat(129*1024));", /output exceeded its bound/i],
 ] as const
@@ -229,6 +231,55 @@ fs.writeFileSync(path.join(out,'HELP.md'),'Private build help');
   assert.deepEqual([...files.keys()].sort(), ['assets/generated-helper.js', 'assets/nested/payload.bin', 'background.js', 'package.json', 'show.js'])
   assert.equal(lstatSync(join(f.workspace, 'output/show.js.map')).size, 32 * 1024 * 1024)
   assert.equal(lstatSync(join(f.workspace, 'output/background.js.map')).size, 32 * 1024 * 1024)
+})
+
+test('SDK inline debug maps stay private and do not consume the installed command budget', async t => {
+  const f = fixture(t, { sdkTail: String.raw`
+const map = Buffer.from(JSON.stringify({version:3,sources:['private-source.ts'],sourcesContent:['x'.repeat(6*1024*1024)]})).toString('base64');
+for (const name of ['show','background']) fs.appendFileSync(path.join(out,name+'.js'),'\n//# sourceMappingURL=data:application/json;base64,'+map+'\n');
+` })
+  const built = await f.build()
+  let rawBytes = 0
+  for (const name of ['show', 'background']) {
+    const raw = readFileSync(join(f.workspace, 'output', `${name}.js`))
+    rawBytes += raw.length
+    assert.equal(readFileSync(join(built, `${name}.js`), 'utf8'), `module.exports={default:()=>"${name}"}\n`)
+    assert.ok(raw.includes(Buffer.from('//# sourceMappingURL=data:application/json;base64,')), 'Original SDK debug output stays private and unchanged')
+  }
+  assert.ok(rawBytes > 16 * 1024 * 1024, 'Actual SDK-style debug bytes exceed the installed payload budget')
+  assert.equal(digestFiles(readFiles(f.source)), f.candidate.digest)
+  assert.equal(existsSync(join(built, 'assets/helper-ran.marker')), false)
+})
+
+for (const [label, raw, expected] of [
+  ['CRLF and Unicode', 'module.exports = "雪";\r\n//# sourceMappingURL=data:application/json;base64,e30=\r\n', 'module.exports = "雪";\r\n'],
+  ['a quoted lookalike', 'module.exports = "//# sourceMappingURL=data:application/json;base64,e30=";\n', undefined],
+  ['a nonterminal comment', 'module.exports = {};\n//# sourceMappingURL=data:application/json;base64,e30=\n// Retain This Comment\n', undefined],
+  ['an invalid payload', 'module.exports = {};\n//# sourceMappingURL=data:application/json;base64,%%%\n', undefined],
+] as const) test(`inline source-map handling preserves ${label}`, async t => {
+  const f = fixture(t, { sdkTail: `fs.writeFileSync(path.join(out,'show.js'),${JSON.stringify(raw)});` })
+  const built = await f.build()
+  assert.equal(readFileSync(join(built, 'show.js'), 'utf8'), expected ?? raw)
+  assert.equal(readFileSync(join(f.workspace, 'output/show.js'), 'utf8'), raw)
+})
+
+test('inline map admission bounds aggregate raw SDK reads independently from installed bytes', t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-raw-map-bound-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const commands = ['one', 'two', 'three', 'four', 'five']
+  const manifest = Buffer.from(JSON.stringify({ name: 'raw-bound', commands: commands.map(name => ({ name, mode: 'no-view' })) }))
+  writeFileSync(join(root, 'package.json'), manifest)
+  const budget = 64 * 1024 * 1024, chunk = Math.floor(budget / commands.length)
+  const header = Buffer.from('module.exports = {};\n//# sourceMappingURL=data:application/json;base64,')
+  for (const [index, name] of commands.entries()) {
+    const length = chunk + (index === commands.length - 1 ? budget % commands.length : 0)
+    writeFileSync(join(root, `${name}.js`), Buffer.concat([header, Buffer.alloc(length - header.length, 'A')]))
+  }
+  const admitted = readUserRaycastBuildOutput(root, commands, manifest)
+  for (const name of commands) assert.equal(admitted.get(`${name}.js`)?.toString(), 'module.exports = {};\n')
+  const last = join(root, `${commands.at(-1)}.js`)
+  writeFileSync(last, 'A', { flag: 'a' })
+  assert.throws(() => readUserRaycastBuildOutput(root, commands, manifest), /bound|size/i)
 })
 
 for (const [name, npmTail, error] of [

@@ -5,7 +5,16 @@ import { readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admis
 import { UserRaycastFiles } from './user-raycast-file-modes.ts'
 import { validMenuIcon } from './user-raycast-menu.ts'
 
-/** Admit only the supported distribution layout, without reading or publishing source maps. */
+const MAX_RAW_COMMAND_BYTES = 64 * 1024 * 1024
+const INLINE_SOURCE_MAP = Buffer.from('\n//# sourceMappingURL=data:application/json;base64,')
+
+function withoutInlineSourceMap(bytes: Buffer): Buffer {
+  const start = bytes.lastIndexOf(INLINE_SOURCE_MAP)
+  if (start < 0 || !/^[A-Za-z0-9+/]+={0,2}(?:\r?\n)?$/.test(bytes.subarray(start + INLINE_SOURCE_MAP.length).toString('utf8'))) return bytes
+  return Buffer.from(bytes.subarray(0, start + 1))
+}
+
+/** Admit the supported layout, keeping SDK debug maps out of installable files. */
 export function readUserRaycastBuildOutput(directory: string, commands: readonly string[], manifest: Buffer): UserRaycastFiles {
   if (!isAbsolute(directory) || !lstatSync(directory).isDirectory()) throw new Error('Extension build output is not a real directory')
   const expected = JSON.parse(manifest.toString('utf8')) as { name: string; icon?: unknown; commands: { mode?: unknown }[] }
@@ -38,10 +47,12 @@ export function readUserRaycastBuildOutput(directory: string, commands: readonly
     const assets = readFiles(join(directory, 'assets'))
     for (const [path, bytes] of assets) add(`assets/${path}`, bytes, assets.isExecutable(path))
   }
+  let rawCommandBytes = 0
   for (const command of commands) {
-    const { bytes, mode } = readTrustedRaycastFileSnapshot(join(directory, `${command}.js`), 16 * 1024 * 1024 - 4096 - total)
+    const { bytes, mode } = readTrustedRaycastFileSnapshot(join(directory, `${command}.js`), Math.min(16 * 1024 * 1024 - 4096, MAX_RAW_COMMAND_BYTES - rawCommandBytes))
+    rawCommandBytes += bytes.length
     if (mode & 0o7000) throw new Error('Extension build output contains a privileged command')
-    add(`${command}.js`, bytes, (mode & 0o100) !== 0)
+    add(`${command}.js`, withoutInlineSourceMap(bytes), (mode & 0o100) !== 0)
   }
   if (expected.commands.some(command => command.mode === 'menu-bar') && typeof expected.icon === 'string' && /^[a-zA-Z0-9_.-]{1,128}\.png$/.test(expected.icon)) {
     const icon = files.get(`assets/${expected.icon}`)
