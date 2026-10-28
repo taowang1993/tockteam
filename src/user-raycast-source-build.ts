@@ -67,7 +67,7 @@ export async function buildUserRaycastSource(options: Readonly<{ source: string;
   await tool(npmPath, ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], sourceCopy, env, 180_000, signal)
   const sdkRoot = join(sourceCopy, 'node_modules/@raycast/api'), cli = join(sdkRoot, 'bin/run.js')
   const sdk = JSON.parse(readTrustedRaycastFile(join(sdkRoot, 'package.json'), 128 * 1024).toString('utf8')) as Record<string, unknown>
-  if (sdk.name !== '@raycast/api' || typeof sdk.version !== 'string' || sdk.version.length > 64 || !/^\d+\.\d+\.\d+(?:[-+][a-zA-Z0-9.+-]+)?$/.test(sdk.version) || !sdk.bin || typeof sdk.bin !== 'object' || (sdk.bin as Record<string, unknown>).ray !== 'bin/run.js' || !lstatSync(cli).isFile()) throw new Error('The selected extension did not install a supported Raycast build tool')
+  if (sdk.name !== '@raycast/api' || typeof sdk.version !== 'string' || sdk.version.length > 64 || !/^\d+\.\d+\.\d+(?:[-+][a-zA-Z0-9.+-]+)?$/.test(sdk.version) || !sdk.bin || typeof sdk.bin !== 'object' || !['bin/run.js', './bin/run.js'].includes((sdk.bin as Record<string, unknown>).ray as string) || !lstatSync(cli).isFile()) throw new Error('The selected extension did not install a supported Raycast build tool')
   // Explicit output avoids Raycast's install directory/notification. macOS dev builds retain Swift
   // helpers and the SDK's explicit unsupported Rust stub, without cross-building Windows binaries.
   await tool(nodePath, [cli, 'build', '-e', 'dev', '-o', output], sourceCopy, env, 180_000, signal)

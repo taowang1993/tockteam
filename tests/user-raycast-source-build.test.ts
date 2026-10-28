@@ -15,6 +15,34 @@ function assertProcessGroupStopped(pid: number): void {
   }
 }
 
+test('approved source builds accept both exact SDK CLI paths and reject other entries before execution', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-sdk-entry-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const source = join(root, 'source'); mkdirSync(join(source, 'src'), { recursive: true })
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'entry-test', title: 'Entry Test', license: 'MIT', commands: [{ name: 'index', mode: 'no-view' }] }))
+  writeFileSync(join(source, 'package-lock.json'), JSON.stringify({ name: 'entry-test', lockfileVersion: 3 }))
+  writeFileSync(join(source, 'src/index.ts'), 'export default () => 42')
+  const files = readFiles(source, 'source')
+  const candidate: UserRaycastSourceCandidate = { command: 'index', digest: digestFiles(files), extensionId: 'entry-test', title: 'Entry Test', license: 'MIT', revision: 'a'.repeat(40), tree: 'b'.repeat(40), files: files.size, bytes: 0, mode: 'no-view', source: `https://github.com/raycast/extensions/tree/${'a'.repeat(40)}/extensions/entry-test` }
+  for (const [index, entry] of ['./bin/run.js', 'bin/run.js', '../bin/run.js', '/bin/run.js', 'bin/other.js', './bin/../bin/run.js'].entries()) {
+    const workspace = join(root, `work-${index}`); mkdirSync(workspace)
+    const sdk = `const fs = require('node:fs'), path = require('node:path'); fs.writeFileSync('sdk-pid', String(process.pid)); const output = process.argv.at(-1); fs.copyFileSync('package.json', path.join(output, 'package.json')); fs.writeFileSync(path.join(output, 'index.js'), 'module.exports.default = () => 42');`
+    const npm = join(root, `npm-${index}`)
+    writeFileSync(npm, `#!/usr/bin/env node\nconst fs = require('node:fs'); fs.writeFileSync('npm-pid', String(process.pid)); fs.mkdirSync('node_modules/@raycast/api/bin', {recursive:true}); fs.writeFileSync('node_modules/@raycast/api/package.json', ${JSON.stringify(JSON.stringify({ name: '@raycast/api', version: '1.104.1', bin: { ray: entry } }))}); fs.writeFileSync('node_modules/@raycast/api/bin/run.js', ${JSON.stringify(sdk)});\n`)
+    chmodSync(npm, 0o700)
+    const build = buildUserRaycastSource({ source, candidate, workspace, nodePath: process.execPath, npmPath: npm })
+    if (index < 2) {
+      const built = await build
+      assert.equal(readFileSync(join(built, 'index.js'), 'utf8'), 'module.exports.default = () => 42')
+      assertProcessGroupStopped(Number(readFileSync(join(workspace, 'source/sdk-pid'), 'utf8')))
+    } else {
+      await assert.rejects(build, /supported Raycast build tool/)
+      assert.equal(existsSync(join(workspace, 'source/sdk-pid')), false, `${entry} must not launch the SDK`)
+    }
+    assertProcessGroupStopped(Number(readFileSync(join(workspace, 'source/npm-pid'), 'utf8')))
+  }
+})
+
 test('approved source build uses the pinned SDK without lifecycle scripts and retains all commands and assets', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-build-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
