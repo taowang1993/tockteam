@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October 29: exact nine-output runtime approval is active for controlled test data. Production72676a2a/2813cc74 fixes250-option preferences and undefined Raycast-only convenience actions;64focused/18proof-helper checks and noEmit pass. Nine commands reach ready, three require provider registration; later behavior remains separately measured. Actual Chrome and Translate selected Main/renderer scenes pass four dark screenshots with19observed actors stopped; headless69actors and one failed UI10actors also stopped.734pins/37groups/131clauses, all228old verification entries preserved. System ICNS, Linear capacity, populated data, translation/action/native/provider/installed/human/full-goal work remains open.",
+  "checkpoint": "October 29: Mac public system ICNS, passive SVG export headers and initial dropdown selection races fixed at 07592222. Final380 focused/13 proof-helper/noEmit pass; actual reviewed Kill Process row and Actions shown with controlled missing icon, final dark Main/CDP screenshots accepted after cleanup. 738 pins, 37 groups and 131 clauses; all229 prior verification entries preserved. Four headless and six GUI attempts terminal, no reviewed output or protected file changes. VS Code fixture filter/populated row and other real-command/action/native/provider/Linear/final build/installed/human/full-goal gates remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -32,7 +32,7 @@
     },
     {
       "path": "src/user-raycast-application-lookup.ts",
-      "sha256": "e51fc61309fbd7aaf518b9dba6bcbfe0e1b8bd9e7c69aca8ba52b33ce13df73b"
+      "sha256": "c2537dec9f0bc475db8ac798dce0aadb39abf8af5f52b6825262a575af87e11f"
     },
     {
       "path": "src/main.ts",
@@ -57,19 +57,19 @@
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "c4304023c3a5042bb4626cd7bf067480a15a7aaab6c17912ae2c6d3bdf554d9b"
+      "sha256": "4e2c4140b714fff54db210c392504266bf14ccdec0fa876055c4f3565b5fa465"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "0c53abf248bedaa6b281b1b31c8cc70b73c8e63d742eb46ad7a97c550f9b3e5c"
+      "sha256": "7a5e8fb02112e08750f5e6cdf72c582eff42cf4af87677328858ed8dd8481787"
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "f559433a8c3d5ca6366da6345bcfb899d7ef234c4d8b1402549b54906198f453"
+      "sha256": "1330e22a3c93f1f8ea574641ead8ed5d1700257c75e1b0c1a57252e92d074db6"
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "31bbbb0ad59b78537901d97a2b8cce744bc16e1f91555fda4643c6900c17d7a2"
+      "sha256": "57d9784007a41d08a596f081558449d078f1409fc90f437c05da11a4114d4c66"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -89,7 +89,7 @@
     },
     {
       "path": "src/user-raycast-applications.ts",
-      "sha256": "4981d0ec42059c496513c862aaa039fc6f49d1eb2c9672b988a467ee871aaa13"
+      "sha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c"
     },
     {
       "path": "src/user-raycast-install.ts",
@@ -398,7 +398,7 @@
     },
     {
       "path": "tests/user-raycast-action-aliases.test.ts",
-      "sha256": "8951be24dc894ee2e5aac6fb5c47cecb7df3969b3714c47c2e5d9a06b72b3058"
+      "sha256": "9fdbd657b7fed41f8d912bf2812636f06895153838c8d30740be7e99cd7de342"
     },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
@@ -792,7 +792,7 @@
     },
     {
       "path": "src/user-raycast-grid-content.ts",
-      "sha256": "74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7"
+      "sha256": "037331f67d0d75b849794703234ec6c207135538b462e5e660a39f6388c138b5"
     },
     {
       "path": "src/user-raycast-grid-image-renderer.ts",
@@ -1096,7 +1096,7 @@
     },
     {
       "path": "src/user-raycast-markdown-image-resources.ts",
-      "sha256": "3a5d08035aec9edca6aaeb8d8a5017eb1f2a5f537a045e3fd7d82d0988fdda5b"
+      "sha256": "c86be32c56fdfb71698fac3ef5cbff23a86e738bb7452c25f93beaa7a0605691"
     },
     {
       "path": "src/user-raycast-markdown-image.ts",
@@ -1168,7 +1168,7 @@
     },
     {
       "path": "src/user-raycast-applications.m",
-      "sha256": "d496d1d50c553e101e16d1487631db88e6e98fc39c9827f76f5fd25831ce962b"
+      "sha256": "0d6880dee8237fcc4352caa700cd00e15b611029f661d88782ad4c58ac795a0e"
     },
     {
       "path": "src/user-raycast-preference-applications.ts",
@@ -2068,7 +2068,7 @@
     },
     {
       "path": "src/user-raycast-image-resource-target.ts",
-      "sha256": "c01337d4eeabc84f6f7adb9fadfa5b9555154d7679c17c86fb572fed3327a64f"
+      "sha256": "a4f7526536e263f91e06e619cd2b9e6049ea9516a0e3fd1addd4ea386eeb498c"
     },
     {
       "path": "tests/fixtures/user-raycast-unhidden-alert.ts",
@@ -2100,15 +2100,15 @@
     },
     {
       "path": "tests/user-raycast-file-icon-channel.test.ts",
-      "sha256": "4200a4889ba32a76ce838579ba5a4879394e85e4ab785b87fa974ee59905a8ae"
+      "sha256": "5bc33bd02b4d7b3987e394052273ff582da93d58cb54518fec71ab8268565a71"
     },
     {
       "path": "tests/user-raycast-file-icon-images.test.ts",
-      "sha256": "2fd4b6855514b553473a6c4b18ac8cf496fb3a6b908959bed1afd9f41b408b64"
+      "sha256": "28105ae75bab4ade210943e56ac2204a1aca08f44a74ebb2ad24c5a5afa1acfd"
     },
     {
       "path": "tests/user-raycast-file-icon-resources.test.ts",
-      "sha256": "2dbd927b5bfe3e7ef453260d3d64c279edc64fae17241c9ba64bd25a1d184274"
+      "sha256": "013819cd0dd0569bac45568ab23f7bb7adbbda6fcda397c7eac73df42efd6ad4"
     },
     {
       "path": "tests/user-raycast-alert-image-runtime.test.ts",
@@ -3005,7 +3005,23 @@
     },
     {
       "path": "scripts/user-raycast-reviewed-command-proof.mjs",
-      "sha256": "6651b52ca424fbc3f57b3a032b1f3f2519a373f79e01bacd96b30ad9bf68011b"
+      "sha256": "9f0327b8ad551def6173d0843cf7c535709fddd9eda4823070bab5dc7329e0bd"
+    },
+    {
+      "path": "src/user-raycast-system-icon-contract.ts",
+      "sha256": "66be0de3d4d38c627c5ca87ead2e73aa292b50838aee0929921219b5c71fd0dc"
+    },
+    {
+      "path": "tests/user-raycast-system-icon-reader.test.ts",
+      "sha256": "d482d52bbd92353b7b938af3ae264e151b97c2ec4ebeee9ef8f9fb3ee900a812"
+    },
+    {
+      "path": "tests/user-raycast-svg-prolog.test.ts",
+      "sha256": "f3da28d11123b3eb577653525629b6bd79697f0cdac2d3d07738218e4b659195"
+    },
+    {
+      "path": "tests/user-raycast-field-retry-manager.test.ts",
+      "sha256": "415717398558db0b46e6e8254ba10180157784c674a382995b320d2b09acae71"
     }
   ],
   "verification": {
@@ -12785,6 +12801,35 @@
         }
       ],
       "systemArtworkIssue": "tockteam-qwzg.8.7.14",
+      "fullAcceptance": false
+    },
+    "approvedReviewedMacArtworkAndStartup": {
+      "issues": [
+        "tockteam-qwzg.8.7.14",
+        "tockteam-qwzg.8.7.15",
+        "tockteam-qwzg.8.7.16"
+      ],
+      "sourceCheckpoint": "075922228bc5f163fd5725505097dec13532cd25",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-mac-artwork-startup.md",
+        "bytes": 5144,
+        "sha256": "c287e424713c133ba15487034e53571526f2905ffddccb8e29b9211d098c4404"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-mac-artwork-startup.json",
+        "bytes": 12186287,
+        "sha256": "4a1109762bc50f29f161f2c1450ef15769b3c41ef6e6ad85cf7fd923d9505032"
+      },
+      "UI": {
+        "path": ".beads/reports/2026-10-29-raycast-reviewed-commands/kill-process/proof.json",
+        "bytes": 1509204,
+        "sha256": "5057608ff8b665829379aa52dd07cec0b81bddf948722528faa314b7856ab0d0"
+      },
+      "captures": 2,
+      "headlessActorsStopped": 31,
+      "allUIActorsStopped": 66,
+      "focused": 380,
+      "proofHelpers": 13,
       "fullAcceptance": false
     }
   },
