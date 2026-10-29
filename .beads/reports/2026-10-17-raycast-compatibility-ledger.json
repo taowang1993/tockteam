@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 af3fd45b final private Mac package: 2,482 stable inputs, 205 outputs, 292,383 staged entries unchanged; 27 build/package and121 composed-app actors stopped. Inactive inputs/Actions/background/handoff/metadata/two clean reopen passes with four dark/no-skin screenshots. Current nine-output matrix:12commands,9Ready,3provider stops,11 controlled outcomes,53actorsstopped. Current131-member evidence index has610 validated refs; source/acceptance limits explicit. Native interaction approved but driver cannot expose status item; installed/provider/human/full acceptance incomplete. 751 pins,37groups,252verification entries.",
+  "checkpoint": "October29 guided-native fixture707d0c80: visible760x740 window,shortTTstatuslabel,six inert onscreen steps;36focused/noEmit/review0. Guided PTGpWn/boj9eX both timedout without menu/track/file events,5actors each stopped/protected unchanged. User did not see original menu; current visibility answer pending; CUA bring-forward refused due inactive control session. Product/private package af3fd45b and prior121app/53commandactor proofs unchanged. 751sourcepins37groups131clauses253verificationentries; native/provider/installed/human/fullgoal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -3065,11 +3065,11 @@
     },
     {
       "path": "scripts/user-raycast-native-interaction-proof.mjs",
-      "sha256": "4ffb6ec85c99ac456d19e78d27f7369967ec058ebfdbaea4ac1d704bd3c00bc4"
+      "sha256": "a2c8f646a71292c035f336b7b9a12c90f02cf08990b3509b4f20c6baaa43041c"
     },
     {
       "path": "tests/user-raycast-native-interaction-proof.test.ts",
-      "sha256": "3ab83b14daf18443feaccc2443102b93291504ae027ebd1acc1f5f8db750848d"
+      "sha256": "c987f577d85ace955555bdc850294d8f897b42ce88193206b1a57d32f12faac3"
     },
     {
       "path": "tests/user-raycast-foreground-owner.test.ts",
@@ -13246,6 +13246,16 @@
       "proofSha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
       "result": "All131 exact clauses, 610 current member-specific source/test refs checked. 121 finite covered, two partial proof/fidelity areas, five final gates, three exclusions. 386 inherited and224 refreshed evidence refs; no stale anchors or confirmed current source defect.",
       "limitations": "Source evidence index only. Native/image fidelity, independent provider prerequisites, installed/human/full acceptance remain open; requirementAuditComplete=false."
+    },
+    "guidedNativeMenuCheck": {
+      "date": "2026-10-29",
+      "checkpoint": "707d0c80cdf4d1191abf74ed6c18896bcba0651e",
+      "issue": "tockteam-qwzg.8.14.2.1.4",
+      "report": ".beads/reports/2026-10-29-raycast-guided-native-check.md",
+      "proof": ".beads/reports/2026-10-29-raycast-guided-native-check.json",
+      "proofSha256": "7596d954bc8c25fa1e82b6a9a9fe52857203baa2a44ac9683f4a2599ebcd6e15",
+      "result": "Native focus/menu/file approval and manual guidance received. Fixture guide/short title/approved visible window added with behavioral RED,36focused/noEmit/review0. Own window and guide inspected. Two guided attempts recorded no native action/tracking; both fully stopped5observed actors each with protected files unchanged.",
+      "limitations": "User could not see original menu. Current window/menu visibility answer pending. Native control raise refused because tool session inactive; no required get_app_state available. No successful native menu/file/keyboard/controller-close or installed/human/full acceptance."
     }
   },
   "requirements": [

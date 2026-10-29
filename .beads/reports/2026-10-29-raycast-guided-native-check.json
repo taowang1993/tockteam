@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-29",
+  "issue": "tockteam-qwzg.8.14.2.1.4",
+  "sourceCheckpoint": "707d0c80cdf4d1191abf74ed6c18896bcba0651e",
+  "scope": "Disposable approved macOS menu/file chooser check only; current product build and sealed package remain unchanged.",
+  "authorization": {
+    "nativeAnswer": "Allow These Mac Checks",
+    "manualGuidanceAnswer": "Yes, Guide Me",
+    "date": "2026-10-29"
+  },
+  "userObservation": {
+    "question": "Do you see TT Native Proof among the icons on the right side of the Mac menu bar?",
+    "answer": "No. I don't see it. Did you launch electron?",
+    "pendingQuestion": "What can you see now: the Mac Menu Check window and the TT menu-bar item?",
+    "pendingOptions": [
+      "Both Are Visible",
+      "Window Only",
+      "Neither Is Visible"
+    ]
+  },
+  "fixtureChange": {
+    "window": [
+      760,
+      740
+    ],
+    "showMode": "Approved own-window show()",
+    "statusTitle": "TT",
+    "staticInstructionSteps": 6,
+    "rendererControlsAdded": false,
+    "primaryCallbacksRequired": 2,
+    "newPublicBehaviorCheck": "the disposable native window explains every manual step without adding renderer actions",
+    "sourcePins": [
+      {
+        "path": "scripts/user-raycast-native-interaction-proof.mjs",
+        "sha256": "a2c8f646a71292c035f336b7b9a12c90f02cf08990b3509b4f20c6baaa43041c"
+      },
+      {
+        "path": "tests/user-raycast-native-interaction-proof.test.ts",
+        "sha256": "c987f577d85ace955555bdc850294d8f897b42ce88193206b1a57d32f12faac3"
+      }
+    ]
+  },
+  "verification": {
+    "initialSetupFailure": {
+      "path": "/tmp/raycast-native-guidance-red-20261029.log",
+      "sha256": "49d8ab02e6b1e1e78be3c373707fe2c23079ce17fba4dc80aed7eb3d2e15d074"
+    },
+    "initialSetupFailureCountsAsRed": false,
+    "behaviorRed": {
+      "path": "/tmp/raycast-native-guidance-red-fixed-setup-20261029.log",
+      "sha256": "5611d8385906e03069c20d3843db083e53e235c78bbed8b514bd8120e4627e12"
+    },
+    "red": {
+      "passed": 3,
+      "failed": 2,
+      "reasons": [
+        "Six visible instructions absent",
+        "Approved visible window show absent"
+      ]
+    },
+    "green": {
+      "path": "/tmp/raycast-native-guidance-green-final-20261029.log",
+      "sha256": "45832c8af5b31608a6282d3479f0eb63ae3cd1c23c4b17414829266504717edd"
+    },
+    "greenCount": 36,
+    "typecheck": {
+      "path": "/tmp/raycast-native-guidance-typecheck-20261029.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheckExit": 0,
+    "review": {
+      "path": "/tmp/raycast-native-guidance-review-20261029.json",
+      "sha256": "ff326a76c0a4712ee81dce29d0fce1f81c8a5edf2fe419de8e1985893e5d8b9a"
+    },
+    "confirmedReviewFindings": 0
+  },
+  "attempts": [
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-PTGpWn",
+      "revision": "e50781650571e704d5348a28f3f96e986959568e",
+      "result": {
+        "path": "/private/tmp/raycast-main-display.noindex-PTGpWn/result.json",
+        "sha256": "7d1774440b9cb4cadb2e371f675b692ef3e1d3c9443252613b07ce4c01564217"
+      },
+      "state": {
+        "path": "/private/tmp/raycast-main-display.noindex-PTGpWn/native-interaction-state.json",
+        "sha256": "0fbd74ff16d55e694b078d8e83431dcefcf9457b361d6b892ae3f6280683bd06"
+      },
+      "actorsStopped": 5,
+      "protectedFiles": 4780,
+      "cleanupPassed": true,
+      "checksPassed": false,
+      "changedProtectedFiles": 0,
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "securityAgentAppeared": false,
+      "nativeCallbacks": [],
+      "nativeTracking": [],
+      "fileSelected": false,
+      "fileCancelled": false,
+      "controllerCloseNotProved": true,
+      "failure": "Timed out waiting for the parent observed-success signal; no native menu event was recorded."
+    },
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-boj9eX",
+      "revision": "707d0c80cdf4d1191abf74ed6c18896bcba0651e",
+      "result": {
+        "path": "/private/tmp/raycast-main-display.noindex-boj9eX/result.json",
+        "sha256": "576407a183e4ce4aa6c44c1a533c7095175bd2ec12be4787ee17a8c224ce2dc8"
+      },
+      "state": {
+        "path": "/private/tmp/raycast-main-display.noindex-boj9eX/native-interaction-state.json",
+        "sha256": "aceaa7bc205a248faa5090e6413712caef289f102965200f675dfe95bf6b77bd"
+      },
+      "actorsStopped": 5,
+      "protectedFiles": 4780,
+      "cleanupPassed": true,
+      "checksPassed": false,
+      "changedProtectedFiles": 0,
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "securityAgentAppeared": false,
+      "nativeCallbacks": [],
+      "nativeTracking": [],
+      "fileSelected": false,
+      "fileCancelled": false,
+      "controllerCloseNotProved": true,
+      "failure": "Timed out waiting for the parent observed-success signal; no native menu event was recorded."
+    }
+  ],
+  "toolObservation": {
+    "ownWindowAndGuideRead": true,
+    "exactUniqueTitleVerified": true,
+    "actualWindow": [
+      760,
+      740
+    ],
+    "actualAppScreenshotShownInline": true,
+    "canonicalArtifactPublished": false,
+    "bringForwardRequested": true,
+    "bringForwardExecuted": false,
+    "refusal": "Computer Use is not active for the app; get_app_state required",
+    "requiredToolAvailable": false,
+    "nativeMenuClicksPostedByAssistant": false,
+    "nativeKeyboardPostedByAssistant": false,
+    "fileChooserPostedByAssistant": false
+  },
+  "totalObservedActorsStopped": 10,
+  "screenshotsPublished": [],
+  "nativeInteractionPassed": false,
+  "installedAppChanged": false,
+  "productSourceChanged": false,
+  "fullGoalComplete": false
+}
