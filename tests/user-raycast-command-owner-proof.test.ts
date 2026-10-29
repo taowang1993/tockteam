@@ -16,6 +16,15 @@ test('command ownership proof keeps the default Main extraction and builds only 
   for (const [name, source] of Object.entries(commands)) { assert.equal(typeof source, 'string'); new Script(source as string, { filename: name }); assert.match(source as string, /Network prohibited/) }
 })
 
+test('internal-link proof reuses the owned Main fixture with only finite first-party command URLs', () => {
+  const commands = commandOwnerCommands({ internalLinks: true })
+  assert.deepEqual(Object.keys(commands).sort(), ['background.js', 'show.js', 'target.js'])
+  for (const [name, source] of Object.entries(commands)) new Script(source as string, { filename: name })
+  assert.match(commands['show.js'], /api\.open\('raycast:\/\/'\)/)
+  assert.match(commands['show.js'], /raycast:\/\/extensions\/Fixture%20Author\/command-owner-proof\/target/)
+  assert.match(commands['target.js'], /props\.launchContext!==undefined/)
+})
+
 for (const [name, generate] of [['arguments', argumentMain], ['command ownership', commandOwnerMain]] as const) test(`${name} proof reads current installation state through the production owner check`, async () => {
   const source = ts.createSourceFile('entry.ts', generate('/private/owned-fixture', {}), ts.ScriptTarget.ES2024, true)
   let state = '', getState = '', generation = ''

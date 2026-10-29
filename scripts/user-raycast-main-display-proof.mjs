@@ -8,7 +8,7 @@ import { isAbsolute, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { stop } from 'esbuild'
-import { prepareCommandOwnerPreview } from './user-raycast-command-owner-proof.mjs'
+import { prepareCommandOwnerPreview, prepareInternalLinkPreview } from './user-raycast-command-owner-proof.mjs'
 import { prepareArgumentPreview } from './user-raycast-argument-proof.mjs'
 import { prepareNativeMenuPreview } from './raycast-native-menu-proof.mjs'
 import { prepareReviewedCommandPreview } from './user-raycast-reviewed-command-proof.mjs'
@@ -29,6 +29,7 @@ const census = () => execFileSync('/bin/ps', ['-axo', 'pid=,ppid=,pgid=,lstart=,
 })
 
 export function mainDisplayProofScene(name) {
+  if (name === 'internal-links') return { script: 'user-raycast-command-owner-proof.mjs', prepare: prepareInternalLinkPreview }
   if (name === 'command-owner') return { script: 'user-raycast-command-owner-proof.mjs', prepare: prepareCommandOwnerPreview }
   if (name === 'arguments') return { script: 'user-raycast-argument-proof.mjs', prepare: prepareArgumentPreview }
   if (name === 'native-menu') return { script: 'raycast-native-menu-proof.mjs', prepare: prepareNativeMenuPreview }

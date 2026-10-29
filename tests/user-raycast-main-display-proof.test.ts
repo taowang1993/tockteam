@@ -7,6 +7,7 @@ const { mainDisplayLaunchSpec, mainDisplayProofScene } = await import('../script
 
 test('main-display scenes permit only the existing offline first-party flows', () => {
   assert.equal(mainDisplayProofScene('command-owner').script, 'user-raycast-command-owner-proof.mjs')
+  assert.equal(mainDisplayProofScene('internal-links').script, 'user-raycast-command-owner-proof.mjs')
   assert.equal(mainDisplayProofScene('arguments').script, 'user-raycast-argument-proof.mjs')
   assert.equal(mainDisplayProofScene('native-menu').script, 'raycast-native-menu-proof.mjs')
   assert.equal(mainDisplayProofScene('form-keys').script, 'user-raycast-form-keys-proof.mjs')
