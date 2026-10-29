@@ -12,6 +12,7 @@ import { prepareCommandOwnerPreview } from './user-raycast-command-owner-proof.m
 import { prepareArgumentPreview } from './user-raycast-argument-proof.mjs'
 import { prepareNativeMenuPreview } from './raycast-native-menu-proof.mjs'
 import { prepareReviewedCommandPreview } from './user-raycast-reviewed-command-proof.mjs'
+import { prepareFormKeysPreview } from './user-raycast-form-keys-proof.mjs'
 import { resolvePlaywrightBinding } from './capture-tocktutor.mjs'
 import { collectMainDisplayProcesses, superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
 import { stopChildProcess } from './process-cleanup.mjs'
@@ -32,6 +33,7 @@ export function mainDisplayProofScene(name) {
   if (name === 'arguments') return { script: 'user-raycast-argument-proof.mjs', prepare: prepareArgumentPreview }
   if (name === 'native-menu') return { script: 'raycast-native-menu-proof.mjs', prepare: prepareNativeMenuPreview }
   if (name === 'reviewed-command') return { script: 'user-raycast-reviewed-command-proof.mjs', prepare: prepareReviewedCommandPreview }
+  if (name === 'form-keys') return { script: 'user-raycast-form-keys-proof.mjs', prepare: prepareFormKeysPreview }
   throw Error('Choose an existing offline first-party scene')
 }
 

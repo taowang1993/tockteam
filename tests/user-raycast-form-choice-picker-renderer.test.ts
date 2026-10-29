@@ -96,6 +96,63 @@ test('closed single-choice fields display the selected title and open with an em
   } finally { f.close() }
 })
 
+test('Left and Right step a closed Form dropdown without opening or searching', async () => {
+  const f = await setup()
+  try {
+    const language = f.picker('Language')
+    language.focus()
+    const press = (key: string) => language.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+    assert.equal(press('ArrowRight'), false)
+    await flush()
+    assert.equal(f.events.findLast(event => event.kind === 'fieldChanged')?.value, 'fr')
+    assert.equal(language.getAttribute('aria-expanded'), 'false')
+    assert.equal(f.document.activeElement, language)
+    assert.equal(f.events.some(event => event.kind === 'fieldSearchChanged'), false)
+    f.emit(1, formTree('fr')); await flush()
+    assert.equal(press('ArrowLeft'), false); await flush()
+    assert.equal(f.events.findLast(event => event.kind === 'fieldChanged')?.value, 'en')
+    f.emit(2, formTree('en')); await flush()
+    const changes = f.events.filter(event => event.kind === 'fieldChanged').length
+    press('ArrowLeft'); await flush()
+    assert.equal(f.events.filter(event => event.kind === 'fieldChanged').length, changes, 'the first choice clamps without notifying again')
+  } finally { f.close() }
+})
+
+test('closed TagPicker horizontal keys traverse selected chips in their value order and return to the query', async () => {
+  const f = await setup()
+  try {
+    f.emit(1, formTree('en', ['blue', 'red'])); await flush()
+    const colors = f.picker('Colors'), buttons = [...f.document.querySelectorAll<HTMLButtonElement>('[data-slot="form-picker-tag"] button')]
+    const press = (key: string) => f.document.activeElement!.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+    assert.deepEqual(buttons.map(button => button.getAttribute('aria-label')), ['Remove Blue', 'Remove Red'])
+    colors.focus(); assert.equal(press('ArrowLeft'), false); assert.equal(f.document.activeElement, buttons[1])
+    press('ArrowLeft'); assert.equal(f.document.activeElement, buttons[0])
+    press('ArrowLeft'); assert.equal(f.document.activeElement, buttons[0])
+    press('ArrowRight'); assert.equal(f.document.activeElement, buttons[1])
+    press('ArrowRight'); assert.equal(f.document.activeElement, colors)
+    assert.equal(colors.getAttribute('aria-expanded'), 'false')
+    assert.equal(f.events.some(event => event.kind === 'fieldChanged' || event.kind === 'fieldSearchChanged'), false, 'chip focus is not a value or search edit')
+  } finally { f.close() }
+})
+
+test('horizontal choice keys preserve open query editing, modifiers, composition and retired controls', async () => {
+  const f = await setup()
+  try {
+    const language = f.picker('Language'), colors = f.picker('Colors')
+    const press = (input: HTMLInputElement, extra: KeyboardEventInit = {}) => input.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true, ...extra }))
+    for (const extra of [{ shiftKey: true }, { metaKey: true }, { ctrlKey: true }, { altKey: true }, { isComposing: true }, { keyCode: 229 }]) assert.equal(press(language, extra), true)
+    language.click(); f.query(language, 'eng')
+    assert.equal(press(language), true, 'an open picker keeps native query caret movement')
+    f.query(colors, 'r'); colors.focus()
+    assert.equal(press(colors, { key: 'ArrowLeft' }), true, 'typed tag queries retain caret keys')
+    await flush()
+    assert.equal(f.events.some(event => event.kind === 'fieldChanged'), false)
+    f.view.dispose()
+    assert.equal(press(language), true)
+    assert.equal(f.events.some(event => event.kind === 'fieldChanged'), false)
+  } finally { f.close() }
+})
+
 test('single-choice selection and Escape restore the selected title across closed patches and reopen', async () => {
   const f = await setup()
   try {
@@ -561,6 +618,11 @@ test('a pending form action disables choice, search, and chip controls until its
     const outside = f.document.createElement('button')
     f.document.body.append(outside); outside.focus()
     assert.equal(language.value, 'English', 'blur closes the disabled picker and restores the selected title while its empty-search callback waits for the action')
+    const changes = f.events.filter(event => event.kind === 'fieldChanged').length
+    assert.equal(language.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true })), true)
+    assert.equal(f.picker('Colors').dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true })), true)
+    assert.equal(f.events.filter(event => event.kind === 'fieldChanged').length, changes)
+    assert.equal(f.document.activeElement, outside, 'disabled horizontal controls cannot take focus')
 
     f.outcome(true)
     finishAction()

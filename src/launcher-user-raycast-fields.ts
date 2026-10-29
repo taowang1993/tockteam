@@ -276,6 +276,31 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     })
   }
   row.addEventListener('keydown', event => {
+    if (form && !open && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+      && !event.defaultPrevented && !event.isComposing && event.keyCode !== 229 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.getModifierState('AltGraph')
+      && current() && !select.disabled && !search.disabled) {
+      const direction = event.key === 'ArrowLeft' ? -1 : 1
+      if (!multiple && event.target === search) {
+        const options = visibleOptions().filter(option => !option.disabled && !(option.parentElement?.tagName === 'OPTGROUP' && (option.parentElement as HTMLOptGroupElement).disabled))
+        const index = options.findIndex(option => option.selected)
+        const option = options[index < 0 ? 0 : Math.max(0, Math.min(options.length - 1, index + direction))]
+        if (option) {
+          event.preventDefault(); event.stopPropagation()
+          if (!option.selected) change(option)
+        }
+      } else if (multiple && !search.value) {
+        const controls = selectedValues().flatMap(value => {
+          const button = tags.get(value)?.remove
+          return button?.isConnected && !button.disabled ? [button] : []
+        })
+        const index = controls.findIndex(button => button === event.target)
+        if (index >= 0 || event.target === search && direction < 0 && controls.length) {
+          event.preventDefault(); event.stopPropagation()
+          const next = index < 0 ? controls.at(-1) : direction > 0 && index === controls.length - 1 ? search : controls[Math.max(0, index + direction)]
+          next?.focus()
+        }
+      }
+    }
     if (!open || event.isComposing || form && event.keyCode === 229 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey && !(form && event.key === 'Tab')) return
     if (event.target !== search && event.key !== 'Escape' && event.key !== 'Tab') return
     if (event.key === 'Escape') {
