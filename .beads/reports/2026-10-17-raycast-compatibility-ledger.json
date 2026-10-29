@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 7ea4b536 Form tag Backspace + Chromium blur correction;132 affected checks/noEmit + real owned browser GREEN. Prior packaged evidence stays revision-bound. Internal command links in progress; full131clause/native/provider/systeminstalled/human goal incomplete.",
+  "checkpoint": "October29 d720e36d/08606935 internalSDKcommandlinks;168affected/noEmit/ownedselectedMain15actorsstopped and2darkshots. FormBackspace5f2d7922/7ea4b536 verified.748pins37groups241entries/all240preserved. Prior package proof predates these fixes; full131clause/native/provider/systeminstalled/human goal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -24,7 +24,7 @@
     },
     {
       "path": "src/user-raycast-read.ts",
-      "sha256": "0a5d1c401578402a43d558d30140e4e11c569cb5095b0026ca31ee74d5f3da9b"
+      "sha256": "271f9f401b39800dadc2d1e5eb85db8c4b32cb4d2014c7200561a20c2ab7d53e"
     },
     {
       "path": "src/user-raycast-clipboard.ts",
@@ -53,15 +53,15 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "02bc05f7eb509f0ed30b3f24d74b1b45aaaede6ba7f063f19e5c2fd4bb2b1ca9"
+      "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "4e2c4140b714fff54db210c392504266bf14ccdec0fa876055c4f3565b5fa465"
+      "sha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "7a5e8fb02112e08750f5e6cdf72c582eff42cf4af87677328858ed8dd8481787"
+      "sha256": "32d2e145ff93fdeae7eca32afb60a65168ca9e1711698e760059a1129521d7f2"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -109,7 +109,7 @@
     },
     {
       "path": "src/user-raycast-command-owner.ts",
-      "sha256": "4591eee07116ffa85b36cf401969cec510e32b24c44a2d81c4d4881cd60eda00"
+      "sha256": "da3303771109bcdda8d2269e0baf8a876917964f55bc93a4ac61963d5e86adcd"
     },
     {
       "path": "src/launcher.ts",
@@ -117,7 +117,7 @@
     },
     {
       "path": "scripts/user-raycast-command-owner-proof.mjs",
-      "sha256": "8518acd8d3e4ae89d2df8144279c5f76b0e70e5e4edcb8256c904f66bf21d564"
+      "sha256": "2ba60d0960090e3a874b8880411891eaa5d835a4d2e2bfe302be6befcc4c43fe"
     },
     {
       "path": "scripts/user-raycast-proof-waits.mjs",
@@ -165,8 +165,8 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "3b6d8d7195bf90dc7838bb7495df882f1d4d1d68bb8421abb20f03928f2ac6c9",
-      "bytes": 23701
+      "sha256": "2fd17085e80fc373c0067a92557e15e094db8129e37d7398f7ac5824c267d6fd",
+      "bytes": 23721
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -534,7 +534,7 @@
     },
     {
       "path": "tests/user-raycast-open.test.ts",
-      "sha256": "0cb82defc3f5caeadaca48a7832d91987609114010dfba3a46d6e6608cbe0233"
+      "sha256": "634afe8784bd7c099e83085fdf13f42aa0b60ca0cd46784d8b9933fde46b6171"
     },
     {
       "path": "tests/user-raycast-runtime.test.ts",
@@ -2935,8 +2935,8 @@
     },
     {
       "path": "tests/user-raycast-command-owner-proof.test.ts",
-      "bytes": 8649,
-      "sha256": "77e93885f2da33c5f92266b36006961528b86ab3219f5cbe0afc7b579350051b"
+      "bytes": 9274,
+      "sha256": "119fc4688983b8f2c128b7513fd2392f98e5488deabe6b09fa05c3437f55e5f4"
     },
     {
       "path": "tests/user-raycast-detail-link-renderer.test.ts",
@@ -2955,13 +2955,13 @@
     },
     {
       "path": "scripts/user-raycast-main-display-proof.mjs",
-      "sha256": "f66fe713f0dc18543341d70aaa6ca897a70d9dbf33a6df2abd5b1b43504acb61",
-      "bytes": 13401
+      "sha256": "e92476903e661b4a9f91ef3b4fe5f6bba340fb8a0eea1ee00a06531aadc95543",
+      "bytes": 14887
     },
     {
       "path": "tests/user-raycast-main-display-proof.test.ts",
-      "sha256": "43092e6eb6b4ee7421b6ac184595089a025ffc38402225b5da3dd89c34065628",
-      "bytes": 2769
+      "sha256": "6cbdd3cd349b4d76f8bc3a6414e97e3961257ac0c982d8b0716f6acd2a04f650",
+      "bytes": 3777
     },
     {
       "path": "scripts/raycast-private-mac-package.mjs",
@@ -3034,6 +3034,34 @@
     {
       "path": "scripts/user-raycast-form-keys-proof.mjs",
       "sha256": "3cff11ea6651e304f13e76b61af251824c28351a8521cb13e2b33b089e047267"
+    },
+    {
+      "path": "src/user-raycast-internal-link.ts",
+      "sha256": "e550d65eceefa5876a9b197d6f144f890a8b3cff166e4cf9cefe64837f18cbf2"
+    },
+    {
+      "path": "src/user-raycast-sdk-open.ts",
+      "sha256": "d9f2fad8c4addcf4e168b34525db9d4e1b2b42b40d2fd90201ff193ea6498644"
+    },
+    {
+      "path": "tests/user-raycast-detail-link.test.ts",
+      "sha256": "262b1bc4870b1f5a5c67a54ac5a0ea193bb1ba1cdcc195e89fdfcd6fdb4d6e96"
+    },
+    {
+      "path": "tests/user-raycast-internal-link.test.ts",
+      "sha256": "dece70eb4f610fa271cc0b91af37c4f832122d9e5411531b0500db8a51142453"
+    },
+    {
+      "path": "tests/user-raycast-internal-open-api.test.ts",
+      "sha256": "c23c5ac3102f6d710b172d58ddbf477a62551d498532b2d8fd3d2584a8086df3"
+    },
+    {
+      "path": "tests/user-raycast-internal-open-channel.test.ts",
+      "sha256": "4c9b6dbc6f657dae3ad759350388c05173b27f53d187c6059c7958e9d2def874"
+    },
+    {
+      "path": "tests/user-raycast-internal-open.test.ts",
+      "sha256": "c753601f8ef07ed97d9dfeb58f170156930e63c19e18dbc915a3512c6ccf7e5d"
     }
   ],
   "verification": {
@@ -13091,6 +13119,16 @@
       "proofSha256": "f3752a0a39744fe5336c29b03b0cf4c1b3e3b6de61201d0acfade80ad2c558cf",
       "source": "Focused-tag Backspace reuses current field editing and query focus moves before Chromium detaches the tag; other Form controls retain editing Backspace. Two public DOM RED,25 GREEN then132 affected GREEN; real browser RED (synchronous blur) to GREEN,10actors stopped/4741protected unchanged.",
       "limitations": "Offline first-party child/Manager/renderer only; no native keyboard/accessibility, installed or full-goal acceptance."
+    },
+    "internalCommandLinks": {
+      "date": "2026-10-29",
+      "checkpoint": "086069357df155a631b99ea14a0170e27ccb4930",
+      "issue": "tockteam-qwzg.8.13.16",
+      "report": ".beads/reports/2026-10-29-raycast-internal-links.md",
+      "proof": ".beads/reports/2026-10-29-raycast-internal-links/proof.json",
+      "proofSha256": "cafd42ea03f59ef97f01f4ca718a1e8d7bb774c842e9d74ad11402cc821cb2f1",
+      "source": "SDK open(raycast://) stays internal. Exact installed command links reuse current command owner/fresh cross-extension consent; only unknown or not-installed routes reopen palette. Disabled/denied/background/stale/explicit-application paths refuse. Shared foreground preparation now receives currentness and abort signal. FourpublicRED +1cancellationRED,168affectedGREEN/noEmit,selectedMain/preload/IPC/Manager/real3children browserproof15actorsstopped/4751protected unchanged.",
+      "limitations": "One built-in dark first-party scene, private effect adapters; no OS registration, native consent/input/accessibility, actual full Main third-party, packaged/installed/provider/human or full-goal proof."
     }
   },
   "requirements": [
