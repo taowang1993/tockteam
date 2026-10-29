@@ -12,6 +12,17 @@ test('main-display scenes permit only the existing offline first-party flows', (
   for (const name of ['', '../entry.mjs', 'third-party']) assert.throws(() => mainDisplayProofScene(name), /offline first-party scene/)
 })
 
+test('a separately approved reviewed-command scene reuses the owned display supervisor', () => {
+  assert.equal(mainDisplayProofScene('reviewed-command').script, 'user-raycast-reviewed-command-proof.mjs')
+})
+
+test('main-display permission alone cannot prepare reviewed extension execution', () => {
+  const result = spawnSync(process.execPath, ['scripts/user-raycast-main-display-proof.mjs', '--main-display-authorized', '--authorization-text=Owned Test', '--authorization-date=2026-10-29', '--scene=reviewed-command'], { cwd: new URL('..', import.meta.url), encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /separate reviewed runtime approval/)
+  assert.equal(result.stdout, '')
+})
+
 test('authorized main-display proof preserves HOME and isolates Electron and temporary data', () => {
   const original = { HOME: '/Users/fixture', PATH: '/fixture/bin', NODE_OPTIONS: '--inspect', ELECTRON_RUN_AS_NODE: '1', TOCKTEAM_SOURCE_ROOT: '/unrelated', DSH_SOURCE: '/unrelated' }
   const options = { authorized: true, entry: '/tmp/scene/entry.mjs', userData: '/tmp/scene/user-data', temporary: '/tmp/scene/tmp', port: 43210, env: original }
