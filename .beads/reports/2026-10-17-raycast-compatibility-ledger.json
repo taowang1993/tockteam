@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 current product build62d9c3a8 with proof-tool-only tmp fix8565c34b:2472inputs/205outputs19changed/292383stage1debugmapchange/Nodeunchanged. FreshadHocprivateMacappDotYdq runs real firstparty composed inputs/Actions/background/handoff/metadata/2cleanquits/reopen,2unusednativeABI6constructorcloses;105appactors stopped+allpreparationactors stopped.21packagetests green,failedTMP attempt andinterruptedreadonlycensus retained.741pins37groups238entries/all237preserved/fullfalse. Thirdpartyfinalpackagematrix/nativepopup/input/accessibility/provider/systeminstalled/human/131clauseacceptance stillopen.",
+  "checkpoint": "October29 package8bf8728f:actualsealedNode/API/child12commandmatrix9Ready/3independentproviderprerequisites plus11controlledactioninvocations across9readyrows,54actors stopped/4748or4749protectedfiles/9digests/packagepayloads unchanged. Current sourceManager matches productbuild; noactualFullMainThirdParty/native/account/installed/human proof.741pins37groups239entries/all238preserved; full131clause/native/provider/systeminstalled/human goal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -13060,6 +13060,26 @@
       "cleanQuits": 2,
       "nativeUnusedConstructors": 2,
       "installed": false,
+      "fullAcceptance": false
+    },
+    "currentPackagedCommandRuntime": {
+      "sourceCheckpoint": "8bf8728f32e0a1ee5095b136708d2d7f0561e524",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-packaged-command-runtime.md",
+        "sha256": "68c033c541dd796648f85f50ac3c9e2e2ab081c4a6d1251d4b76cf8083696014"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json",
+        "sha256": "19232924c775ee27bd2493007d588eb5df9e002f58a905fe5e40c119a5c8b283"
+      },
+      "ready": 9,
+      "providerPrerequisites": 3,
+      "commandRowsWithControlledActions": 9,
+      "actionInvocations": 11,
+      "actorsStopped": 54,
+      "actualPackagedChild": true,
+      "fullMainThirdPartyExecution": false,
+      "realNativeEffects": false,
       "fullAcceptance": false
     }
   },
