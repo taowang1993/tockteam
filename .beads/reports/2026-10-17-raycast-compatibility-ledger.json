@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 d720e36d/08606935 internalSDKcommandlinks;168affected/noEmit/ownedselectedMain15actorsstopped and2darkshots. FormBackspace5f2d7922/7ea4b536 verified.748pins37groups241entries/all240preserved. Prior package proof predates these fixes; full131clause/native/provider/systeminstalled/human goal incomplete. Linear finitecapacityassessment completed without raising bounds;242verificationentries/all241preserved. Native interaction fixture preparation in progress, no fresh native-input approval or launch.",
+  "checkpoint": "October29 nativeinteractiontool81523774:code/approvalguard10checks/noEmit only;freshnativeinputquestionpending,NOAPP/NATIVEPREPARATION. InternalSDKlinks d720e36d/08606935 168affected+ownedbrowser15actorsstopped;FormBackspace7ea4b536 verified.750pins37groups243entries/all242preserved. Priorpackagedbuildpredatesnewproductfixes;131clause/native/provider/systeminstalled/human goal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -2955,13 +2955,13 @@
     },
     {
       "path": "scripts/user-raycast-main-display-proof.mjs",
-      "sha256": "e92476903e661b4a9f91ef3b4fe5f6bba340fb8a0eea1ee00a06531aadc95543",
-      "bytes": 14887
+      "sha256": "a7f1c77065e1f7e6fc59c9f24af534b1137a7d73009f89fc6d5d1844b6ba88d9",
+      "bytes": 16446
     },
     {
       "path": "tests/user-raycast-main-display-proof.test.ts",
-      "sha256": "6cbdd3cd349b4d76f8bc3a6414e97e3961257ac0c982d8b0716f6acd2a04f650",
-      "bytes": 3777
+      "sha256": "4b198417bcc5f4c97cbc384d4837b112b53f0afd524de0996efa4890e6283260",
+      "bytes": 4407
     },
     {
       "path": "scripts/raycast-private-mac-package.mjs",
@@ -3062,6 +3062,14 @@
     {
       "path": "tests/user-raycast-internal-open.test.ts",
       "sha256": "c753601f8ef07ed97d9dfeb58f170156930e63c19e18dbc915a3512c6ccf7e5d"
+    },
+    {
+      "path": "scripts/user-raycast-native-interaction-proof.mjs",
+      "sha256": "1c09220155c62250fc24d4df2157d25e0eba22bc876e83df146b935b05fe0e29"
+    },
+    {
+      "path": "tests/user-raycast-native-interaction-proof.test.ts",
+      "sha256": "0b872723a04b8f36c8973eb04fa1855ab11bfe431d300453c7a9517c5ca67b1c"
     }
   ],
   "verification": {
@@ -13138,6 +13146,16 @@
       "proofSha256": "e52b9ba6063465b94456b3b50c5681f0cbfb60e2ad5f1ebbcd7a8e061187a4d5",
       "decision": "Finite assessment complete, exact Linear build remains not admitted301files/43MBexecutableprefix;128file/16MiBinstalled/raw64MiB bounds unchanged. No omitted commands/assets or new build/admission/runtime/account actions. Twelve varied matrixcommands meet numericminimum with9Ready/actions and3providerprereqs, not12successes.",
       "limitations": "No Linear compatibility/run/signin/provider-revocation acceptance; historicalOAuthcleanup .6.6 stays blocked/unverified andfullgoalfalse."
+    },
+    "nativeInteractionPreparation": {
+      "date": "2026-10-29",
+      "checkpoint": "81523774",
+      "issue": "tockteam-qwzg.8.14.2.1.3",
+      "report": ".beads/reports/2026-10-29-raycast-native-interaction-preparation.md",
+      "proof": ".beads/reports/2026-10-29-raycast-native-interaction-preparation.json",
+      "proofSha256": "0fc61d90a72d15352addeb49b3cef9760512e9634827e0833669ea1a7d35c0c7",
+      "result": "Freshapprovalgate publicRED->10source/guardchecksGREEN/noEmit0. Reusable staticnativeMenu+privateFilePicker fixture prepared as code only; native-only closure label corrected after1P2reviewfinding.",
+      "limitations": "No nativepreparation/app/foreground/CUAinput run; freshuserapproval requested/pending. Current fullnative/installed/provider/human/fullgoalfalse."
     }
   },
   "requirements": [

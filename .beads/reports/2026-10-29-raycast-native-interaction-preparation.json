@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-29",
+  "issue": "tockteam-qwzg.8.14.2.1.3",
+  "checkpoint": "81523774",
+  "scope": "Prepared first-party native menu/file chooser verification code and fresh-approval gate only.",
+  "sourcePins": [
+    {
+      "path": "scripts/user-raycast-main-display-proof.mjs",
+      "sha256": "a7f1c77065e1f7e6fc59c9f24af534b1137a7d73009f89fc6d5d1844b6ba88d9"
+    },
+    {
+      "path": "scripts/user-raycast-native-interaction-proof.mjs",
+      "sha256": "1c09220155c62250fc24d4df2157d25e0eba22bc876e83df146b935b05fe0e29"
+    },
+    {
+      "path": "tests/user-raycast-main-display-proof.test.ts",
+      "sha256": "4b198417bcc5f4c97cbc384d4837b112b53f0afd524de0996efa4890e6283260"
+    },
+    {
+      "path": "tests/user-raycast-native-interaction-proof.test.ts",
+      "sha256": "0b872723a04b8f36c8973eb04fa1855ab11bfe431d300453c7a9517c5ca67b1c"
+    }
+  ],
+  "commands": [
+    ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-native-interaction-proof.test.ts tests/user-raycast-main-display-proof.test.ts",
+    ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit"
+  ],
+  "logs": {
+    "gate-red": {
+      "path": "/tmp/raycast-native-interaction-gate-red-20261029.log",
+      "text": "✖ main-display permission alone cannot prepare native interaction (174.507417ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 373.9965\n\n✖ failing tests:\n\ntest at tests/user-raycast-main-display-proof.test.ts:28:1\n✖ main-display permission alone cannot prepare native interaction (174.507417ms)\n  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /separate native interaction approval/. Input:\n  \n  'Error: Choose an existing offline first-party scene\\n' +\n    '    at mainDisplayProofScene (file:///Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs:38:9)\\n' +\n    '    at main (file:///Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs:76:17)\\n' +\n    '    at file:///Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs:189:62\\n'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-main-display-proof.test.ts:31:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'Error: Choose an existing offline first-party scene\\n    at mainDisplayProofScene (file:///Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs:38:9)\\n    at main (file:///Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs:76:17)\\n    at file:///Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs:189:62\\n',\n    expected: /separate native interaction approval/,\n    operator: 'match',\n    diff: 'simple'\n  }\n"
+    },
+    "gate-final": {
+      "path": "/tmp/raycast-native-interaction-gate-final-20261029.log",
+      "text": "✔ main-display scenes permit only the existing offline first-party flows (0.468583ms)\n✔ a separately approved reviewed-command scene reuses the owned display supervisor (0.053709ms)\n✔ main-display permission alone cannot prepare reviewed extension execution (170.284375ms)\n✔ main-display permission alone cannot prepare native interaction (176.302541ms)\n✔ authorized main-display proof preserves HOME and isolates Electron and temporary data (0.683583ms)\n✔ the main-display command refuses an unapproved invocation before preparing an app (169.6715ms)\n✔ main-display proof rejects absent approval and invalid debug ports before launch (0.753292ms)\n✔ native interaction Main source compiles and keeps the scene finite and inert (8.805125ms)\n✔ preparation and capture refuse missing native approval before touching the private root (0.768209ms)\n✔ the native-only receipt never claims that an extension Manager was exercised (0.113209ms)\nℹ tests 10\nℹ suites 0\nℹ pass 10\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 759.154125\n"
+    },
+    "typecheck-final": {
+      "path": "/tmp/raycast-native-interaction-typecheck-final-20261029.log",
+      "text": ""
+    }
+  },
+  "review": {
+    "schemaVersion": 1,
+    "kind": "read-only-preparation-review",
+    "date": "2026-10-29",
+    "confirmedFindingsCount": 1,
+    "findings": [
+      {
+        "number": 1,
+        "severity": "P2",
+        "title": "Proof marks native menu closure as manager closure",
+        "impact": "The capture proof and shared supervisor report `managerClosed: true`, but the fixture constructs and closes only a `UserRaycastDesktopMenu` controller; it never creates or closes a `UserRaycastManager`. Readers could treat this field as evidence that a command manager/child was retired when this proof covers only menu-controller closure.",
+        "affectedPath": "scripts/user-raycast-native-interaction-proof.mjs",
+        "evidence": "`proof` initializes `managerClosed: false`; after reading `state.closed`, the capture assigns `proof.managerClosed = true`. In the generated Main, `controller.close()` sets `state.closed = true`; no UserRaycastManager is imported or constructed.",
+        "status": "Unfixed in reviewed diff; parent review required. Rename the proof field/check to identify native menu controller closure, or add and independently verify an actual manager lifecycle if that is the intended claim."
+      }
+    ],
+    "scopeLimitations": [
+      "No preparation, app launch, native input, browser input, tests, Git, or Beads operations were performed.",
+      "The fixture is gated on distinct main-display authorization and fresh native-interaction approval before preparation/root creation. It preserves HOME, uses --use-mock-keychain, and isolates user-data and temporary paths.",
+      "The scene uses the actual static native menu module for bounded item, alternate, nested-action and tracking callbacks, plus an owner-bound native file chooser restricted to the private fixture path and cancellation. It does not launch third-party code or exercise provider/account flows.",
+      "The browser connection observes an inert receipt page. Human native interaction is separately gated by the parent; this review does not authorize preparation or launch.",
+      "The main-display supervisor checks the exact Electron executable against preexisting/current processes, records PID birth identities and descendants, detects SecurityAgent, stops the owned process tree, and records remaining processes. Parent CUA identity/title checks remain required before input.",
+      "The proof renders only the receipt in the built-in dark theme. It provides no theme-parity, product UI, full command manager, or installed-app evidence."
+    ]
+  },
+  "reviewResolution": {
+    "finding": "Native-only controller closure mislabeled as Manager closure",
+    "fixed": true,
+    "fix": "nativeMenuClosed is separately required by supervisor for this scene; no Manager/extension-child claim.",
+    "regression": "Native-only receipt explicitly excludes managerClosed."
+  },
+  "nativePreparationRun": false,
+  "appLaunched": false,
+  "foregroundInputUsed": false,
+  "CUA": {
+    "documentationReadOnly": true,
+    "appBinding": false,
+    "input": false
+  },
+  "approval": {
+    "requested": true,
+    "received": false,
+    "pendingQuestion": "May I briefly focus the disposable test app on your main display and use its own menu clicks, keyboard shortcuts, and file chooser? I’ll choose or cancel only a file created for this test."
+  },
+  "fullNativeAcceptance": false,
+  "installed": false,
+  "fullGoalComplete": false
+}

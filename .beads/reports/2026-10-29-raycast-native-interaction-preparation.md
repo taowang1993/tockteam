@@ -1,0 +1,13 @@
+# Native Interaction Check Preparation
+
+The reusable first-party native menu/file chooser check and its separate fresh-approval gate are ready at `81523774`. This is **code preparation only**: no native preparation function, Electron app, foreground action, CUA app binding, or native input ran. [The source proof](2026-10-29-raycast-native-interaction-preparation.json) records pins, exact commands, the gate’s RED/GREEN result, review, and the still-pending user question.
+
+Total confirmed review findings: **1**, fixed.
+
+1. **P2 — Native menu closure was mislabeled as Manager closure.** The new fixture constructs no extension Manager. `scripts/user-raycast-native-interaction-proof.mjs` now reports `nativeMenuClosed`, and the existing supervisor requires that separate field for this scene. A focused check prevents the old claim. The proof establishes no extension-child lifecycle result.
+
+The final two-file command passes **10/10**; direct TypeScript no-emit exits zero. The explicit native gate first failed its public check, then passed. Missing native approval refuses before creating a private root or preparing/launching an app. Normal main-display approval alone remains insufficient. Existing scene and reviewed-extension approval checks continue to pass.
+
+After fresh approval, the fixture will create one owned inactive test window, a static production native menu, and one disposable file. The driver can check primary/Option shortcuts, a submenu, selecting that exact file, and cancelling its chooser. File dialogs use the production finite selector with a private default path and `dontAddToRecent`; arbitrary selected files are rejected without reading them. The window remains sandboxed and isolated. HOME is preserved, mock keychain is mandatory, source/native/fixture bytes are pinned, competing generic Electron instances block unique app ownership, and the existing supervisor retains deadlines, SecurityAgent monitoring, and full observed-process cleanup. Native input is reserved for the approved app-scoped CUA step after checking its live PID and unique window title.
+
+The capture driver observes only the owned inert receipt page and waits for real native callbacks plus a separate parent observation receipt. It records route, content, dark/no-skin geometry, errors, and native closure; it never synthesizes native input. Parent review corrected data-root/lifetime/title handling, asynchronous error capture, bounds, capture deadline, and receipt paint ordering before saving the code. No popup, chooser, accessibility, physical-keyboard, full Desktop, installed, provider, human, or full-goal acceptance is claimed yet.
