@@ -50,16 +50,141 @@ function roster(catalog: UserRaycastInstallCatalog, extras: Partial<Parameters<t
   return { menus, natives, opens, sends, errors, tracks }
 }
 
+test('saved menu restoration yields before publishing its authenticated batch', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const restoring = view.menus.restore()
+  assert.equal(view.natives.length, 0, 'Restoration must return control before publishing native buttons')
+  await restoring
+  assert.equal(view.natives.length, 1)
+  assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'Saved Run')
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.errors, [])
+})
+
+for (const reason of ['close', 'session close', 'caller retirement'] as const) test(`pending saved menu restoration stops after ${reason}`, async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  let current = true
+  const restoring = view.menus.restore(() => current)
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.equal(view.natives.length, 0)
+  if (reason === 'caller retirement') current = false
+  else view.menus.close(reason === 'session close' ? 'retired-session' : undefined)
+  assert.equal(await restoring, false)
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual(view.errors, [])
+  assert.equal(await view.menus.restore(), true, 'A later explicit restore remains available')
+  assert.equal(view.natives.length, 1)
+})
+
+test('a newer restoration supersedes its pending saved button batch', async t => {
+  const f = await installed(t, { buttonTitle: 'Old Button' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const old = view.menus.restore()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  f.install.updateMenuButton('menu-fixture', 'run', f.candidate.digest, { arguments: { query: 'Saved query 李' } }, button('New Button'))
+  const latest = view.menus.restore()
+  assert.deepEqual(await Promise.all([old, latest]), [false, true])
+  assert.equal(view.natives.length, 1)
+  assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'New Button')
+})
+
+test('a live menu accepted during restoration keeps its current rows', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const restoring = view.menus.restore()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  const saved = f.install.menuRecords()[0]!, target = { install: f.install, command: saved.command, digest: saved.digest, launch: saved.launch }
+  view.menus.accept({ webContentsId: 31 }, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'live-session', revision: 1, root: liveTree('Live Rows', 'action-1') }, target)
+  assert.equal(await restoring, true)
+  assert.equal(view.natives.length, 1)
+  assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'Live Rows')
+  assert.deepEqual(view.opens, [])
+})
+
+test('removing a saved activation during a yielded restore cannot resurrect its button', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const restoring = view.menus.restore()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  f.install.deactivateMenu('run', f.candidate.digest)
+  assert.equal(await restoring, true)
+  assert.equal(view.natives.length, 0)
+})
+
+test('the final publication uses a freshly read saved button', async t => {
+  const f = await installed(t, { buttonTitle: 'Old Button' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const restoring = view.menus.restore()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  f.install.updateMenuButton('menu-fixture', 'run', f.candidate.digest, { arguments: { query: 'Saved query 李' } }, button('Current Button'))
+  assert.equal(await restoring, true)
+  assert.equal(view.natives.length, 1)
+  assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'Current Button')
+})
+
+for (const reason of ['disable', 'digest', 'launch'] as const) test(`staged buttons are withheld after a ${reason} change`, async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const restoring = view.menus.restore()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  if (reason === 'disable') f.install.disable()
+  else if (reason === 'digest') {
+    writeFileSync(join(f.source, 'run.js'), "throw Error('Changed inert menu fixture')")
+    const candidate = f.install.prepare(f.source, 'run'); f.install.approve(candidate.digest); f.install.enable()
+  } else {
+    f.install.activateMenu('run', { arguments: { query: 'Changed query' } }, f.candidate.digest)
+    f.install.updateMenuButton('menu-fixture', 'run', f.candidate.digest, { arguments: { query: 'Changed query' } }, button('Changed Button'))
+  }
+  assert.equal(await restoring, false)
+  assert.equal(view.natives.length, 0)
+})
+
+test('a staged installation is namespace-checked again before any button is published', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const restoring = view.menus.restore()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  const path = join(f.source, 'package.json'), manifest = JSON.parse(readFileSync(path, 'utf8'))
+  manifest.name = 'replaced-namespace'; manifest.author = 'Replaced Author'
+  writeFileSync(path, JSON.stringify(manifest))
+  const replacement = f.install.prepare(f.source, 'run'); f.install.approve(replacement.digest); f.install.enable()
+  await assert.rejects(restoring, /namespace/i)
+  assert.equal(view.natives.length, 0)
+})
+
+test('a later namespace change aborts the whole yielded batch before native publication', async t => {
+  const f = await installed(t, { buttonTitle: 'First Button' })
+  const manifestPath = join(f.source, 'package.json'), manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  manifest.name = 'second-fixture'; manifest.author = 'Second Author'
+  writeFileSync(manifestPath, JSON.stringify(manifest))
+  const candidate = await f.catalog.prepare(f.source, 'run'), second = await f.catalog.approve(candidate.digest)
+  second.install.enable(); second.install.activateMenu('run', { arguments: { query: 'Second' } }, candidate.digest)
+  second.install.updateMenuButton('second-fixture', 'run', candidate.digest, { arguments: { query: 'Second' } }, button('Second Button'))
+  const later = f.catalog.installation([...f.catalog.iterateMenuEntries()].at(-1)!.id), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const restoring = view.menus.restore()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.equal(view.natives.length, 0)
+  manifest.name = 'foreign-fixture'; manifest.author = 'Foreign Author'
+  writeFileSync(manifestPath, JSON.stringify(manifest))
+  const replacement = later.prepare(f.source, 'run'); later.approve(replacement.digest); later.enable()
+  await assert.rejects(restoring, /namespace/i)
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual(view.opens, [])
+})
+
 test('restores only saved buttons from enabled current installs and leaves command code and launch callbacks cold', async t => {
   const saved = await installed(t, { buttonTitle: 'Saved Run' }), disabled = await installed(t, { buttonTitle: 'Disabled' }), inactive = await installed(t), nullButton = await installed(t, { buttonTitle: 'Removed' })
   disabled.install.disable()
   nullButton.install.activateMenu('run', { arguments: { query: 'Saved query 李' } }, nullButton.candidate.digest)
   nullButton.install.updateMenuButton('menu-fixture', 'run', nullButton.candidate.digest, { arguments: { query: 'Saved query 李' } }, { type: 'root', props: {}, children: [] })
-  const f = roster(saved.catalog); f.menus.restore()
+  const f = roster(saved.catalog); await f.menus.restore()
   assert.equal(f.natives.length, 1); assert.equal(f.natives[0]!.snapshots.at(-1)!.title, 'Saved Run')
   assert.deepEqual(f.opens, []); assert.deepEqual(f.sends, []); assert.deepEqual(f.errors, [])
   for (const inert of [disabled, inactive, nullButton]) {
-    const view = roster(inert.catalog); view.menus.restore()
+    const view = roster(inert.catalog); await view.menus.restore()
     assert.equal(view.natives.length, 0)
   }
   assert.equal(inactive.install.menuRecords().length, 0)
@@ -69,7 +194,7 @@ test('restored tracking launches the saved install, command, digest, and exact l
   const f = await installed(t, { buttonTitle: 'Saved Run' }), pending = Promise.withResolvers<void>(), opened: unknown[] = []
   let openCount = 0
   const view = roster(f.catalog, { open: (target, saved) => { openCount++; opened.push({ install: target.install, command: target.command, digest: target.digest, saved }); return pending.promise } })
-  view.menus.restore(); const native = view.natives[0]!
+  await view.menus.restore(); const native = view.natives[0]!
   native.tracking(true); native.tracking(true)
   await Promise.resolve()
   assert.equal(openCount, 1)
@@ -84,7 +209,7 @@ test('a same-command and digest target from another install cannot borrow a rest
   const f = await installed(t, { buttonTitle: 'Saved Run' }), twin = new UserRaycastInstall(join(f.root, 'twin'))
   const candidate = twin.prepare(f.source, 'run'); twin.approve(candidate.digest); twin.enable()
   assert.equal(candidate.digest, f.candidate.digest)
-  const view = roster(f.catalog); view.menus.restore()
+  const view = roster(f.catalog); await view.menus.restore()
   const owner: UserRaycastOwner = { webContentsId: 7 }, message: UserRaycastMessage = { type: 'patch', extensionId: 'menu-fixture', sessionId: 'foreign', revision: 1, root: button('Borrowed') }
   view.menus.accept(owner, message, { install: twin, command: 'run', digest: candidate.digest, launch: { launchType: 'userInitiated', arguments: { query: 'Foreign' } } })
   assert.equal(view.natives.length, 2)
@@ -98,7 +223,7 @@ test('close revokes cold callbacks, closes every handle, and keeps failed cleanu
   first.install.activateMenu('other', {}, first.candidate.digest)
   first.install.updateMenuButton('menu-fixture', 'other', first.candidate.digest, {}, button('Two'))
   const view = roster(first.catalog)
-  view.menus.restore(); assert.equal(view.natives.length, 2)
+  await view.menus.restore(); assert.equal(view.natives.length, 2)
   const openedBeforeClose = view.opens.length
   const coldTracking = view.natives[0]!.tracking
   view.natives[0]!.failClose = true
@@ -111,7 +236,7 @@ test('close revokes cold callbacks, closes every handle, and keeps failed cleanu
 
 test('unsupported restored artwork reports an error without allocating native custody', async t => {
   const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog, { icon: () => Buffer.from('unsupported') })
-  view.menus.restore()
+  await view.menus.restore()
   assert.equal(view.natives.length, 0)
   assert.match(view.errors[0]?.message ?? '', /icon|artwork/i)
   // The color-picker keeps its existing dedicated adapter and is outside this roster contract.
@@ -120,7 +245,7 @@ test('unsupported restored artwork reports an error without allocating native cu
 test('suspension revokes old actions, admits the exact reopen immediately to the Host queue, and forgets late closes after a fresh session', async t => {
   const f = await installed(t, { buttonTitle: 'Saved Run' }), released = Promise.withResolvers<void>(), opened: unknown[] = []
   const view = roster(f.catalog, { open: async (target, saved) => { opened.push({ target, saved }); await released.promise } })
-  view.menus.restore()
+  await view.menus.restore()
   const native = view.natives[0]!, owner: UserRaycastOwner = { webContentsId: 23 }
   const saved = f.install.menuRecords()[0]!
   const target = { install: f.install, command: saved.command, digest: saved.digest, launch: saved.launch }
@@ -151,7 +276,7 @@ test('closing a suspended opening aborts its pending Host request and leaves ano
   f.install.updateMenuButton('menu-fixture', 'other', f.candidate.digest, {}, button('Saved Other'))
   const released = Promise.withResolvers<void>(), opened: unknown[] = [], signals: AbortSignal[] = []
   const view = roster(f.catalog, { open: async (target, saved, opening) => { signals.push(opening.signal); await released.promise; if (!opening.signal.aborted) opened.push({ target, saved }) } })
-  view.menus.restore(); assert.equal(view.natives.length, 2)
+  await view.menus.restore(); assert.equal(view.natives.length, 2)
   const owner: UserRaycastOwner = { webContentsId: 29 }, first = view.natives[0]!
   const saved = f.install.menuRecords().find(entry => entry.command === 'run')!
   const target = { install: f.install, command: saved.command, digest: saved.digest, launch: saved.launch }

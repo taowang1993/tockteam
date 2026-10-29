@@ -4552,11 +4552,19 @@ function setLauncherTrayVisible(visible: boolean): void {
   }
 }
 
-function restoreUserRaycastMenus(): void {
-  if (quitting) return
-  try { userRaycastDesktopMenu?.restore() }
-  catch { appendLog('desktop', 'Saved extension menus could not be restored. Review the installed extensions and try again.') }
-  userRaycastRefresh?.sync()
+function restoreUserRaycastMenus(): Promise<void> {
+  if (quitting) return Promise.resolve()
+  const menus = userRaycastDesktopMenu, refresh = userRaycastRefresh, catalog = userRaycastCatalog
+  // Cold restoration imports no command code. Transient source/selection locks
+  // still fence execution in CommandOwner; they do not retire this Host owner.
+  const current = () => !quitting && menus === userRaycastDesktopMenu && refresh === userRaycastRefresh && catalog === userRaycastCatalog
+  const failed = () => { if (current()) appendLog('desktop', 'Saved extension menus could not be restored. Review the installed extensions and try again.') }
+  return (async () => {
+    let restored: boolean | undefined
+    try { restored = await menus?.restore(current) }
+    catch { failed() }
+    if (restored !== false && current()) refresh?.sync()
+  })().catch(failed)
 }
 
 function destroyUserRaycastMenu(sessionId?: string): void {

@@ -19,7 +19,7 @@ test('production restoration is cold and native opening starts a fresh owned ses
   const launch = { launchType: 'background' as const, arguments: { query: ' Saved 李 ' }, launchContext: { nested: ['文'] }, fallbackText: 'Saved Fallback' }
   f.install.activateMenu('source', launch, installed.digest)
   f.install.updateMenuButton(installed.extensionId, 'source', installed.digest, launch, savedRoot)
-  f.restoreMenus(); f.restoreMenus()
+  await f.restoreMenus(); await f.restoreMenus()
   assert.equal(f.menuSnapshots.length, 1); assert.equal(f.menuSnapshots[0]!.title, 'Saved Button')
   assert.equal(f.menuSnapshots[0]!.rows[0]!.eventId, ''); assert.equal(f.managers.length, 0); assert.equal(f.owner.busy, false); assert.deepEqual(f.runtimeMessages, [])
   f.loseWindow(); f.menuTracking(true); f.menuTracking(false); f.menuTracking(true)
@@ -38,7 +38,7 @@ test('Disable removes a restored cold button and re-enabling restores it without
   const f = await commandOwnerFixture(t, `throw Error('Cold restore must never import this module')`, 'menu-bar')
   const launch = { launchType: 'userInitiated' as const, arguments: {} }
   f.install.activateMenu('source', launch, f.selected.digest); f.install.updateMenuButton(f.selected.extensionId, 'source', f.selected.digest, launch, savedRoot)
-  f.restoreMenus(); assert.equal(f.menuSnapshots.length, 1)
+  await f.restoreMenus(); assert.equal(f.menuSnapshots.length, 1)
   await f.mutate('disable'); assert.equal(f.menusClosed(), 1); assert.equal(f.owner.busy, false)
   f.menuTracking(true); assert.equal(f.managers.length, 0)
   await f.mutate('enable'); assert.equal(f.menuSnapshots.length, 2); assert.equal(f.managers.length, 0)
@@ -49,7 +49,7 @@ test('a saved launch changed after restoration cannot start or silently reactiva
   const f = await commandOwnerFixture(t, `throw Error('Stale restore must never import this module')`, 'menu-bar')
   const launch = { launchType: 'userInitiated' as const, arguments: {} }
   f.install.activateMenu('source', launch, f.selected.digest); f.install.updateMenuButton(f.selected.extensionId, 'source', f.selected.digest, launch, savedRoot)
-  f.restoreMenus(); f.install.activateMenu('source', { ...launch, fallbackText: 'Changed' }, f.selected.digest)
+  await f.restoreMenus(); f.install.activateMenu('source', { ...launch, fallbackText: 'Changed' }, f.selected.digest)
   f.menuTracking(true); await Promise.resolve(); await Promise.resolve()
   assert.equal(f.managers.length, 0); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.errors.length, 1)
   assert.equal(f.install.menuRecords()[0]!.launch.fallbackText, 'Changed'); assert.equal(f.nativeCalls(), 0)
@@ -226,7 +226,7 @@ for (const launchType of sdkLaunchTypes) {
     const cold = new UserRaycastInstall(join(f.root, 'installed'))
     assert.deepEqual(cold.menuRecords(), [], 'An SDK launch cannot persist saved activation')
     const managers = f.managers.length, messages = f.runtimeMessages.length, snapshots = f.menuSnapshots.length
-    f.restoreMenus()
+    await f.restoreMenus()
     assert.equal(f.menuSnapshots.length, snapshots, 'Cold restore must not recreate an SDK-only menu')
     assert.equal(f.managers.length, managers, 'Cold restore must not execute the extension')
     assert.equal(f.runtimeMessages.length, messages)
@@ -256,7 +256,7 @@ for (const launchType of sdkLaunchTypes) {
     assert.deepEqual(cold.menuRecords()[0]!.launch, savedLaunch)
     assert.deepEqual(cold.menuRecords()[0]!.button, { title: 'Saved Button', tooltip: 'Saved Help', icon: 'Circle' })
     const managers = f.managers.length, messages = f.runtimeMessages.length
-    f.restoreMenus()
+    await f.restoreMenus()
     assert.equal(f.menuSnapshots.at(-1)!.title, 'Saved Button', 'Restart must restore the explicitly enabled button')
     assert.equal(f.managers.length, managers, 'Cold restore must not start extension code')
     assert.equal(f.runtimeMessages.length, messages)
@@ -281,7 +281,7 @@ for (const launchType of sdkLaunchTypes) {
     assert.equal(native.closed, true)
     const cold = new UserRaycastInstall(join(f.root, 'installed'))
     assert.deepEqual(cold.menuRecords(), [])
-    f.restoreMenus()
+    await f.restoreMenus()
     assert.equal(f.menuSnapshots.length, snapshots)
     assert.equal(f.managers.length, managers)
     assert.equal(f.runtimeMessages.length, messages)

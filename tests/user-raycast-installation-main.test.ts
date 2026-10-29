@@ -43,8 +43,8 @@ function fixture(t: TestContext) {
     userRaycastCatalog: undefined as UserRaycastInstallCatalog | undefined, userRaycastSelection: undefined as UserRaycastInstallSelection | undefined,
     userRaycastState: undefined as ((snapshot?: UserRaycastStatus, isCurrent?: () => boolean) => Promise<UserRaycastStatus>) | undefined,
     userRaycast: { busy: false, menuActive: false, close: async () => { closes++; await stop() }, start: async (...args: unknown[]) => { starts.push(args) } },
-    BrowserWindow: { getAllWindows: () => current ? [window] : [] }, destroyUserRaycastMenu: () => {}, userRaycastDesktopMenu: undefined,
-    restoreUserRaycastMenus: undefined as (() => void) | undefined, userRaycastRefresh: undefined, appendLog: () => {}, rescan: async () => {},
+    BrowserWindow: { getAllWindows: () => current ? [window] : [] }, destroyUserRaycastMenu: () => {}, userRaycastDesktopMenu: undefined as { restore: (current?: () => boolean) => Promise<boolean> } | undefined,
+    restoreUserRaycastMenus: undefined as (() => Promise<void>) | undefined, userRaycastRefresh: undefined as { sync: () => void } | undefined, appendLog: () => {}, rescan: async () => {},
     dialog: { showOpenDialog: async () => { chooseCount++; return { canceled: false, filePaths: [secondSource] } }, showMessageBox: async (actual: unknown, options: any) => { assert.equal(actual, window); warnings.push(options); return reply(options) } },
   }
   const evaluate = (value: string): any => runInNewContext(ts.transpileModule(`(${value})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, Object.assign(context, { Error }))
@@ -56,6 +56,81 @@ function fixture(t: TestContext) {
   return { root, marker, legacy, first, secondSource, privatePath, catalog, selection, state, owner, warnings, starts, context, call,
     ownerOptions: () => evaluate(binding.owner), closes: () => closes, chooseCount: () => chooseCount, loseOwner: () => { current = false }, stop: (fn: () => Promise<void>) => { stop = fn }, reply: (fn: (options: any) => Promise<{ response: number }>) => { reply = fn } }
 }
+
+test('Main waits for current menu restoration before reconciling refresh work', async t => {
+  const f = fixture(t), pending = Promise.withResolvers<boolean>()
+  let syncs = 0
+  f.context.userRaycastDesktopMenu = { restore: () => pending.promise }
+  f.context.userRaycastRefresh = { sync: () => { syncs++ } }
+  try {
+    f.context.restoreUserRaycastMenus!()
+    assert.equal(syncs, 0, 'Pending restoration must finish before its refresh reconciliation')
+  } finally {
+    pending.resolve(true)
+    await new Promise<void>(resolve => setImmediate(resolve))
+  }
+  assert.equal(syncs, 1)
+})
+
+for (const reason of ['quit', 'menu replaced', 'refresh replaced', 'catalog replaced'] as const) test(`Main ignores an old restoration after ${reason}`, async t => {
+  const f = fixture(t), pending = Promise.withResolvers<boolean>()
+  let syncs = 0
+  f.context.userRaycastDesktopMenu = { restore: () => pending.promise }
+  f.context.userRaycastRefresh = { sync: () => { syncs++ } }
+  f.context.restoreUserRaycastMenus!()
+  if (reason === 'quit') f.context.quitting = true
+  else if (reason === 'menu replaced') f.context.userRaycastDesktopMenu = { restore: async () => true }
+  else if (reason === 'refresh replaced') f.context.userRaycastRefresh = { sync: () => { syncs++ } }
+  else f.context.userRaycastCatalog = new UserRaycastInstallCatalog({ root: join(f.root, 'replacement-catalog'), legacyRoot: join(f.root, 'replacement-legacy') })
+  pending.resolve(true)
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.equal(syncs, 0)
+})
+
+test('approval can restore inert saved menus while its source rescan is still pending', async t => {
+  const f = fixture(t), rescanning = Promise.withResolvers<void>(), release = Promise.withResolvers<void>(), currentStates: boolean[] = []
+  const candidate = await f.catalog.prepare(f.secondSource)
+  let syncs = 0
+  f.context.userRaycastDesktopMenu = { restore: async current => {
+    await new Promise<void>(resolve => setImmediate(resolve))
+    const active = current?.() !== false; currentStates.push(active); return active
+  } }
+  f.context.userRaycastRefresh = { sync: () => { syncs++ } }
+  f.context.rescan = async () => { rescanning.resolve(); await release.promise }
+  const approving = f.call('approve')(f.owner, candidate.digest)
+  try {
+    await rescanning.promise
+    assert.equal(f.context.userRaycastSourceBusy, true)
+    await new Promise<void>(resolve => setImmediate(resolve))
+    assert.deepEqual(currentStates, [true], 'A transient approval lock is not retirement of the Host menu owner')
+    assert.equal(syncs, 1)
+  } finally { release.resolve(); await approving }
+  assert.equal(f.context.userRaycastSourceBusy, false)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('Main handles a rejected restoration without leaving an unobserved promise', async t => {
+  const f = fixture(t), pending = Promise.withResolvers<boolean>(), logs: unknown[] = []
+  let syncs = 0
+  f.context.userRaycastDesktopMenu = { restore: () => pending.promise }
+  f.context.userRaycastRefresh = { sync: () => { syncs++ } }
+  Object.assign(f.context, { appendLog: (...args: unknown[]) => logs.push(args) })
+  f.context.restoreUserRaycastMenus!()
+  pending.reject(new Error('Fixture discovery failed'))
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.equal(logs.length, 1)
+  assert.equal(syncs, 1)
+})
+
+test('Main leaves a superseded restoration out of refresh reconciliation', async t => {
+  const f = fixture(t)
+  let syncs = 0
+  f.context.userRaycastDesktopMenu = { restore: async () => false }
+  f.context.userRaycastRefresh = { sync: () => { syncs++ } }
+  f.context.restoreUserRaycastMenus!()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.equal(syncs, 0)
+})
 
 test('production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule', async t => {
   const f = fixture(t), before = readFileSync(f.privatePath)

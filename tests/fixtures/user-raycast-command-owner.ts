@@ -113,7 +113,7 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
     Menu: { buildFromTemplate: (template: ReturnType<typeof colorPickerMenu>) => { const menu = Object.assign(new EventEmitter(), { template }); colorMenus.push(menu); return menu } },
     Tray: class { setToolTip() {} setContextMenu() {} destroy() { menusClosed++ } },
     destroyUserRaycastMenu: undefined as ((sessionId?: string) => void) | undefined,
-    restoreUserRaycastMenus: undefined as (() => void) | undefined,
+    restoreUserRaycastMenus: undefined as (() => Promise<void>) | undefined,
     createUserRaycastMacMenu: (path: string, click: UserRaycastMacMenuClick, tracking: UserRaycastMacMenuTracking) => {
       assert.equal(path, join(root, 'user-raycast', 'menu-native.node')); menuClick = click; menuTracking = tracking
       const native = { click, tracking, snapshots: [] as UserRaycastMacMenuSnapshot[], closed: false }; nativeMenus.push(native)

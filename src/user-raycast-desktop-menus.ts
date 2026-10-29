@@ -20,6 +20,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
   onError: MenuOptions['onError']
 }>) {
   const entries = new Set<Entry>()
+  let restoration = 0
   const matches = (entry: Entry, target: UserRaycastMenuCommand) => entry.target.install.sameInstallation(target.install)
     && entry.target.command === target.command && entry.target.digest === target.digest
   const create = (target: UserRaycastMenuCommand, saved?: UserRaycastSavedMenu, preparedIcon?: Buffer): Entry => {
@@ -36,24 +37,55 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
     return entry
   }
   return {
-    restore: (): void => {
-      // Inventory and saved records are inert; neither discovery nor restoration activates code.
-      for (const item of [...options.catalog.iterateMenuEntries()]) {
-        if (!item.inventory?.enabled || item.inventory.candidate.extensionId === 'color-picker') continue
-        try {
+    restore: async (isCurrent: () => boolean = () => true): Promise<boolean> => {
+      const generation = ++restoration, current = () => generation === restoration && isCurrent()
+      const prepared: Array<{ id: string; target: UserRaycastMenuCommand; saved: UserRaycastSavedMenu; icon: Buffer }> = []
+      // Keep the entire authenticated batch private until discovery has finished.
+      await new Promise<void>(resolve => setImmediate(resolve))
+      if (!current()) return false
+      for (const item of options.catalog.iterateMenuEntries()) {
+        if (!current()) return false
+        if (item.inventory?.enabled && item.inventory.candidate.extensionId !== 'color-picker') try {
           const install = options.catalog.installation(item.id)
           let icon: Buffer | undefined
           for (const saved of install.menuRecords()) {
             if (!saved.button) continue
             const target = Object.freeze({ install, command: saved.command, digest: saved.digest, launch: saved.launch })
-            if (![...entries].some(entry => matches(entry, target))) {
-              // Every admitted command uses this installation's same pinned artwork.
-              icon ??= options.icon(install.menuIcon(saved.command, saved.digest))
-              create(target, saved, icon)
-            }
+            if ([...entries].some(entry => matches(entry, target))) continue
+            if (prepared.length >= limit) throw new Error('Too many native extension menus')
+            icon ??= options.icon(install.menuIcon(saved.command, saved.digest))
+            prepared.push({ id: item.id, target, saved, icon })
           }
         } catch (error) { options.onError(error instanceof Error ? error : new Error('Saved extension menus are unavailable')) }
+        await new Promise<void>(resolve => setImmediate(resolve))
+        if (!current()) return false
       }
+      // Only button-bearing targets need a final fresh read. No await may split
+      // this validation from publication; a live accepted menu wins the dedupe.
+      const checked = new Map<string, { digest: string; records: readonly UserRaycastSavedMenu[] }>()
+      const verified: typeof prepared = []
+      for (const item of prepared) {
+        let value = checked.get(item.id)
+        if (!value) {
+          const entry = options.catalog.entry(item.id)
+          if (!entry.inventory?.enabled) return false
+          value = { digest: entry.inventory.candidate.digest, records: item.target.install.menuRecords() }
+          checked.set(item.id, value)
+        }
+        if (value.digest !== item.target.digest) return false
+        const saved = value.records.find(saved => saved.command === item.target.command && saved.digest === item.target.digest)
+        if (!saved?.button) continue
+        if (JSON.stringify(saved.launch) !== JSON.stringify(item.saved.launch)) return false
+        verified.push({ ...item, saved })
+      }
+      if (!current()) return false
+      for (const item of verified) {
+        if (!current()) return false
+        if ([...entries].some(entry => matches(entry, item.target))) continue
+        try { create(item.target, item.saved, item.icon) }
+        catch (error) { options.onError(error instanceof Error ? error : new Error('Saved extension menus are unavailable')) }
+      }
+      return current()
     },
     accept: (owner: UserRaycastOwner, message: UserRaycastMessage, target: UserRaycastMenuCommand): void => {
       let entry = [...entries].find(entry => matches(entry, target))
@@ -76,6 +108,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       })
     },
     close: (sessionId?: string): void => {
+      restoration++
       let failure: unknown
       for (const entry of entries) {
         if (sessionId !== undefined && entry.menu.sessionId !== sessionId && entry.retiringSession !== sessionId) continue
