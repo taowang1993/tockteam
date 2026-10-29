@@ -1,0 +1,1307 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-29",
+  "checkpoint": "cc180a2dec423c0c5165fd9bfdcd8e7b21d1fbbc",
+  "issue": "tockteam-qwzg.8.13.8.1.6",
+  "confirmedFindingsCount": 2,
+  "confirmedFindings": [
+    {
+      "severity": "P2",
+      "path": "src/user-raycast-desktop-menus.ts",
+      "impact": "Restoration synchronously scanned the full present-state roster and blocked for about2.7s.",
+      "status": "Fixed at the measured source scope by yielding per authenticated installation; final native publication remains a fully validated synchronous batch."
+    },
+    {
+      "severity": "P2",
+      "path": "src/main.ts:2826",
+      "impact": "The refresh supplier still scans that roster synchronously.",
+      "status": "Unfixed, tracked separately by tockteam-qwzg.8.13.8.1.7; no scheduler actual-start change is claimed."
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "src/main.ts",
+      "sha256": "73bc9814d38c8ea35789bd337452ff730fc89e8dda68e63c2ceced9109bdfa59",
+      "bytes": 278696
+    },
+    {
+      "path": "src/user-raycast-desktop-menus.ts",
+      "sha256": "664212ead1cc700cf4c491f5b63cd1ecd509db8a3a6aa697c872bba9b0655775",
+      "bytes": 7321
+    },
+    {
+      "path": "tests/fixtures/user-raycast-command-owner.ts",
+      "sha256": "4c5911ab5fa0a284bca7db9bfc2a405cca359620e6997e4a18e2b7a15cbf07a6",
+      "bytes": 23730
+    },
+    {
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "sha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "bytes": 27129
+    },
+    {
+      "path": "tests/user-raycast-desktop-menus.test.ts",
+      "sha256": "fc967e711934da0ca36f419ec7aed90b18254c93d10db68f4be85940469fce64",
+      "bytes": 19583
+    },
+    {
+      "path": "tests/user-raycast-installation-main.test.ts",
+      "sha256": "e2196cef5cfdbbd2f91bb6b638546f1737e6a78ba4c9aefcd6969e67ea2a94f3",
+      "bytes": 24235
+    }
+  ],
+  "implementation": {
+    "restoration": "Promise<boolean>; generation cancels older restores and close(session/all), per-install yields, local stage cap64, fresh namespace/enabled/digest/command/launch/button rechecks before native publication, dedupe against live entries.",
+    "main": "Returns an already observed completion promise; waits for restoration before existing refresh.sync; captured menu/refresh/catalog identity and quitting fences. Transient approval/selection locks retain their existing execution checks in CommandOwner and do not retire inert Host restoration.",
+    "authority": "No command import, native creation during discovery, authorization cache, second runtime, namespace or digest shortcut."
+  },
+  "comparison": {
+    "sameToolSha256": "3fa15c4551384d66056530dd913489b0ab6db6cff650db8a549b0cbe9b38c37f",
+    "changedBenchmarkInputs": [
+      "src/main.ts",
+      "src/user-raycast-desktop-menus.ts"
+    ],
+    "before": {
+      "root": "/Users/taowang/projects/tockteam/.cache/raycast-roster-state.noindex-52uZ5n",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-roster-state.noindex-52uZ5n/result.json",
+        "sha256": "b6067be03c4b8e6f6ad2a7701a82068187d74c7c4212915d62d906e1b162dbcb"
+      },
+      "metrics": {
+        "rootLoadIndexedItems": {
+          "medianWallMs": 1638.5275409999958,
+          "maxEventLoopGapMs": 117.48395800000071
+        },
+        "chosenFallbackSearch": {
+          "medianWallMs": 809.4832079999978,
+          "maxEventLoopGapMs": 33.909874999997555
+        },
+        "readOnlyOwnLinkResolution": {
+          "medianWallMs": 848.7072500000068,
+          "maxEventLoopGapMs": 59.09416600000259
+        },
+        "managementSelectionState": {
+          "medianWallMs": 2756.0699170000007,
+          "maxEventLoopGapMs": 51.274583000005805
+        },
+        "preferencePreparationToPublish": {
+          "medianWallMs": 1811.3890419999952,
+          "maxEventLoopGapMs": 129.7142079999976
+        },
+        "inertDesktopMenuRestore": {
+          "medianWallMs": 2452.8123750000013,
+          "maxEventLoopGapMs": 2723.893333
+        },
+        "mainMenuRefreshSync": {
+          "medianWallMs": 2506.7962499999994,
+          "maxEventLoopGapMs": 2790.660708000003
+        }
+      }
+    },
+    "after": {
+      "root": "/Users/taowang/projects/tockteam/.cache/raycast-roster-state.noindex-V5CAQy",
+      "receipt": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-roster-state.noindex-V5CAQy/result.json",
+        "sha256": "37e8506fc7047fd487915651c9b599b061b804187554c6c40ea9aeb35033113e"
+      },
+      "metrics": {
+        "rootLoadIndexedItems": {
+          "medianWallMs": 1753.6678749999992,
+          "maxEventLoopGapMs": 38.042083000000275
+        },
+        "chosenFallbackSearch": {
+          "medianWallMs": 833.3585000000021,
+          "maxEventLoopGapMs": 35.8761250000025
+        },
+        "readOnlyOwnLinkResolution": {
+          "medianWallMs": 824.1652089999989,
+          "maxEventLoopGapMs": 53.544708000001265
+        },
+        "managementSelectionState": {
+          "medianWallMs": 2586.7164580000026,
+          "maxEventLoopGapMs": 49.377833999998984
+        },
+        "preferencePreparationToPublish": {
+          "medianWallMs": 1884.973708999998,
+          "maxEventLoopGapMs": 154.47562499999913
+        },
+        "inertDesktopMenuRestore": {
+          "medianWallMs": 2541.8055840000015,
+          "maxEventLoopGapMs": 54.35991700000159
+        },
+        "mainMenuRefreshSync": {
+          "medianWallMs": 2598.5167079999956,
+          "maxEventLoopGapMs": 2764.6581670000014
+        }
+      }
+    },
+    "scope": "65installations,near16MiBcurrentandprevious,emptyprivatefolders,128KiBinertpaddedmanifest,8190rootrows,32fallbacks;3warm samplespercase."
+  },
+  "supervision": {
+    "beforeRuns": [
+      {
+        "mode": "--max-capacity",
+        "startedAt": "2026-10-29T12:22:57.528Z",
+        "cleanupPassed": true,
+        "rootActor": {
+          "pid": 37016,
+          "parent": 37002,
+          "group": 37016,
+          "birth": "Thu Oct 29 20:22:57 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs --max-capacity"
+        },
+        "exit": {
+          "code": 0,
+          "signal": null
+        },
+        "measurement": {
+          "mode": "max-capacity",
+          "scenario": "original-view-only-roster",
+          "samples": 3,
+          "baseline": "current-working-tree",
+          "sourceSha256": {
+            "src/user-raycast-catalog.ts": "068a258549adaccf53b3188ecd6a3930b97201de999cb3b01d4799be49fe8beb",
+            "src/user-raycast-install.ts": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72",
+            "src/user-raycast-install-selection.ts": "6563e4260972cb300d62ba01d8297fe323d8ba335e788efe3c4dd497783d8d9c",
+            "src/user-raycast-launcher-search.ts": "0048b491bbca58929297fbe46dcc0780092d7824caef611facf82259d5eea2a7",
+            "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+            "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+            "src/user-raycast-desktop-menus.ts": "8ff2ece5e93bd199412769f0c70ae250b05ea4b19eafe00086b14e8305c3fdb4",
+            "src/user-raycast-desktop-menu.ts": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+            "src/user-raycast-menu.ts": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b",
+            "src/user-raycast-shortcut.ts": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6",
+            "src/user-raycast-launch.ts": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e",
+            "src/user-raycast-menu-action-keys.ts": "93aafc00a78da2044580d95975098dfa423b97c50da0d5f1c7d10ea7dcd935ff",
+            "src/user-raycast-image-constants.ts": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0",
+            "src/user-raycast-menu-state.ts": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+            "src/trusted-raycast-artifact-admission.ts": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+            "src/user-raycast-owned-directory.ts": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+            "src/user-raycast-menu-refresh-scheduler.ts": "ee517dcd4df4362ee60c6e78b7cf9bab363a68846c947a52c07527e87dfbbfff",
+            "src/user-raycast-refresh-policy.ts": "f2e1f44e4b56e529a5d3269408c0947597e5f12b71501847d58bf99c73fd1966",
+            "src/main.ts": "67a1a673a8408d685cb2d3d0bf38b3e6c42dc72ec1ad11ae969dc8d45feff98a",
+            "scripts/user-raycast-argument-proof.mjs": "6faf6d1dce97386dffb3b372ca7d410d812a320a62fba90002e4ff8e87189ad6",
+            "scripts/user-raycast-roster-benchmark.mjs": "3fa15c4551384d66056530dd913489b0ab6db6cff650db8a549b0cbe9b38c37f"
+          },
+          "fixture": {
+            "keyedInstallations": 64,
+            "legacyInstallations": 1,
+            "rootLoadRows": 8190,
+            "distinctChosenFallbacks": 32,
+            "maxCandidateInputBytes": 16773120,
+            "maxManifestBytes": 131072,
+            "maxDeclaredCommands": 128,
+            "maxBuiltCommands": 126,
+            "maxUnbuiltCommands": 2,
+            "maxSourceFilesIncludingPackage": 127,
+            "savedSelectionAddsOneFile": true,
+            "maxCurrentAndPreviousEachNearCapacity": true,
+            "installationsWithNearCapacityCurrentAndPrevious": 65,
+            "maxManifestPadding": "Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.",
+            "selectedCommandTitleBytes": 512,
+            "selectedCommandSubtitleBytes": 400,
+            "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+            "menuFixture": "All installed commands are view commands; there are no saved or activated menu records.",
+            "totalFixtureBytesOnDisk": 3287587172,
+            "seededPrivateStateFolders": 0,
+            "privateStatePayload": "No private state namespaces seeded by this benchmark."
+          },
+          "measurements": {
+            "rootLoadIndexedItems": [
+              {
+                "wallMs": 2013.0274589999972,
+                "initialTimerLatenessMs": 25.607041000002937,
+                "maxEventLoopGapMs": 43.01670899999954,
+                "rowCount": 8190
+              },
+              {
+                "wallMs": 1637.6006669999988,
+                "initialTimerLatenessMs": 24.790750000000116,
+                "maxEventLoopGapMs": 32.55670800000371,
+                "rowCount": 8190
+              },
+              {
+                "wallMs": 1581.393833000002,
+                "initialTimerLatenessMs": 21.952708999997412,
+                "maxEventLoopGapMs": 29.668083000004117,
+                "rowCount": 8190
+              }
+            ],
+            "chosenFallbackSearch": [
+              {
+                "wallMs": 774.4245410000003,
+                "initialTimerLatenessMs": 26.943624999999884,
+                "maxEventLoopGapMs": 26.981500000001688,
+                "resultCount": 32
+              },
+              {
+                "wallMs": 790.7326670000039,
+                "initialTimerLatenessMs": 23.728416999998444,
+                "maxEventLoopGapMs": 28.107208000001265,
+                "resultCount": 32
+              },
+              {
+                "wallMs": 771.4520829999965,
+                "initialTimerLatenessMs": 26.15966599999956,
+                "maxEventLoopGapMs": 27.29795799999556,
+                "resultCount": 32
+              }
+            ],
+            "readOnlyOwnLinkResolution": [
+              {
+                "wallMs": 855.6148749999993,
+                "initialTimerLatenessMs": 10.54004200000054,
+                "maxEventLoopGapMs": 59.728000000002794,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              },
+              {
+                "wallMs": 889.2348750000019,
+                "initialTimerLatenessMs": 10.777207999999519,
+                "maxEventLoopGapMs": 52.28033300000243,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              },
+              {
+                "wallMs": 841.867041999998,
+                "initialTimerLatenessMs": 10.544834000000264,
+                "maxEventLoopGapMs": 47.966332999996666,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              }
+            ],
+            "managementSelectionState": [
+              {
+                "wallMs": 3203.886084000005,
+                "initialTimerLatenessMs": 0.09816700000374112,
+                "maxEventLoopGapMs": 55.95454199999949,
+                "installationCount": 65
+              },
+              {
+                "wallMs": 2461.755624999998,
+                "initialTimerLatenessMs": 0.01449999999749707,
+                "maxEventLoopGapMs": 42.39670800000022,
+                "installationCount": 65
+              },
+              {
+                "wallMs": 2490.656167000001,
+                "initialTimerLatenessMs": 0.025874999999359716,
+                "maxEventLoopGapMs": 55.82420899999852,
+                "installationCount": 65
+              }
+            ],
+            "preferencePreparationToPublish": [
+              {
+                "wallMs": 2013.0105420000036,
+                "initialTimerLatenessMs": 0.6414999999979045,
+                "maxEventLoopGapMs": 121.55412500000239,
+                "publicationCount": 1,
+                "dismissedEditorId": "0aba8cde5e7a40e5b358add7e306d9cd"
+              },
+              {
+                "wallMs": 1750.813583999996,
+                "initialTimerLatenessMs": 0.5854580000013812,
+                "maxEventLoopGapMs": 111.77399999999761,
+                "publicationCount": 1,
+                "dismissedEditorId": "6f52c2ea19e444b09bca11000c255f0e"
+              },
+              {
+                "wallMs": 1750.2574999999997,
+                "initialTimerLatenessMs": 0.6417090000031749,
+                "maxEventLoopGapMs": 108.00212499999907,
+                "publicationCount": 1,
+                "dismissedEditorId": "352f4bf9bcfd4391931cb762bdb8f503"
+              }
+            ],
+            "inertDesktopMenuRestore": [
+              {
+                "wallMs": 79.27637500000128,
+                "initialTimerLatenessMs": 79.32170900000347,
+                "maxEventLoopGapMs": 79.32170900000347,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              },
+              {
+                "wallMs": 70.34795800000575,
+                "initialTimerLatenessMs": 70.38545900000463,
+                "maxEventLoopGapMs": 70.38545900000463,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              },
+              {
+                "wallMs": 68.63504100000137,
+                "initialTimerLatenessMs": 68.66991699999926,
+                "maxEventLoopGapMs": 68.66991699999926,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              }
+            ],
+            "mainMenuRefreshSync": [
+              {
+                "wallMs": 75.59475000000384,
+                "initialTimerLatenessMs": 76.74000000000524,
+                "maxEventLoopGapMs": 76.74000000000524,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              },
+              {
+                "wallMs": 69.70183299999917,
+                "initialTimerLatenessMs": 70.04608299999381,
+                "maxEventLoopGapMs": 70.04608299999381,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              },
+              {
+                "wallMs": 65.92608299999847,
+                "initialTimerLatenessMs": 66.2264159999977,
+                "maxEventLoopGapMs": 66.2264159999977,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              }
+            ]
+          },
+          "memory": {
+            "rss": 554090496,
+            "heapTotal": 173211648,
+            "heapUsed": 88426096,
+            "external": 79028460,
+            "arrayBuffers": 50534980
+          },
+          "limitations": [
+            "Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.",
+            "128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.",
+            "Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.",
+            "No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior.",
+            "Menu restoration and extracted Main refresh sync use a view-only roster with no activated menus. They measure inert roster discovery only, not per-active-menu reconciliation, native menu behavior, or runtime refresh."
+          ],
+          "ownedRootReceipt": {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-fda8f51f-b186-424d-af8c-e3b06a3bf592.noindex",
+            "dev": 16777234,
+            "ino": 511048826,
+            "cleanup": {
+              "removed": true,
+              "verifiedIdentity": true,
+              "bytes": 3287587172,
+              "files": 25156,
+              "directories": 264,
+              "symlinks": 0
+            }
+          }
+        },
+        "observedActors": [
+          {
+            "pid": 37016,
+            "parent": 37002,
+            "group": 37016,
+            "birth": "Thu Oct 29 20:22:57 2026",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs --max-capacity"
+          }
+        ],
+        "remainingOwned": [],
+        "endedAt": "2026-10-29T12:23:54.545Z",
+        "timedOut": false
+      },
+      {
+        "mode": "--max-capacity-existing-state",
+        "startedAt": "2026-10-29T12:23:54.545Z",
+        "cleanupPassed": true,
+        "rootActor": {
+          "pid": 37230,
+          "parent": 37002,
+          "group": 37230,
+          "birth": "Thu Oct 29 20:23:54 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs --max-capacity-existing-state"
+        },
+        "exit": {
+          "code": 0,
+          "signal": null
+        },
+        "measurement": {
+          "mode": "max-capacity-existing-state",
+          "scenario": "existing-state-without-menus",
+          "samples": 3,
+          "baseline": "current-working-tree",
+          "sourceSha256": {
+            "src/user-raycast-catalog.ts": "068a258549adaccf53b3188ecd6a3930b97201de999cb3b01d4799be49fe8beb",
+            "src/user-raycast-install.ts": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72",
+            "src/user-raycast-install-selection.ts": "6563e4260972cb300d62ba01d8297fe323d8ba335e788efe3c4dd497783d8d9c",
+            "src/user-raycast-launcher-search.ts": "0048b491bbca58929297fbe46dcc0780092d7824caef611facf82259d5eea2a7",
+            "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+            "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+            "src/user-raycast-desktop-menus.ts": "8ff2ece5e93bd199412769f0c70ae250b05ea4b19eafe00086b14e8305c3fdb4",
+            "src/user-raycast-desktop-menu.ts": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+            "src/user-raycast-menu.ts": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b",
+            "src/user-raycast-shortcut.ts": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6",
+            "src/user-raycast-launch.ts": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e",
+            "src/user-raycast-menu-action-keys.ts": "93aafc00a78da2044580d95975098dfa423b97c50da0d5f1c7d10ea7dcd935ff",
+            "src/user-raycast-image-constants.ts": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0",
+            "src/user-raycast-menu-state.ts": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+            "src/trusted-raycast-artifact-admission.ts": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+            "src/user-raycast-owned-directory.ts": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+            "src/user-raycast-menu-refresh-scheduler.ts": "ee517dcd4df4362ee60c6e78b7cf9bab363a68846c947a52c07527e87dfbbfff",
+            "src/user-raycast-refresh-policy.ts": "f2e1f44e4b56e529a5d3269408c0947597e5f12b71501847d58bf99c73fd1966",
+            "src/main.ts": "67a1a673a8408d685cb2d3d0bf38b3e6c42dc72ec1ad11ae969dc8d45feff98a",
+            "scripts/user-raycast-argument-proof.mjs": "6faf6d1dce97386dffb3b372ca7d410d812a320a62fba90002e4ff8e87189ad6",
+            "scripts/user-raycast-roster-benchmark.mjs": "3fa15c4551384d66056530dd913489b0ab6db6cff650db8a549b0cbe9b38c37f"
+          },
+          "fixture": {
+            "keyedInstallations": 64,
+            "legacyInstallations": 1,
+            "rootLoadRows": 8190,
+            "distinctChosenFallbacks": 32,
+            "maxCandidateInputBytes": 16773120,
+            "maxManifestBytes": 131072,
+            "maxDeclaredCommands": 128,
+            "maxBuiltCommands": 126,
+            "maxUnbuiltCommands": 2,
+            "maxSourceFilesIncludingPackage": 127,
+            "savedSelectionAddsOneFile": true,
+            "maxCurrentAndPreviousEachNearCapacity": true,
+            "installationsWithNearCapacityCurrentAndPrevious": 65,
+            "maxManifestPadding": "Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.",
+            "selectedCommandTitleBytes": 512,
+            "selectedCommandSubtitleBytes": 400,
+            "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+            "menuFixture": "All installed commands are view commands; there are no saved or activated menu records.",
+            "totalFixtureBytesOnDisk": 3287587172,
+            "seededPrivateStateFolders": 65,
+            "privateStatePayload": "empty canonical namespace folders for private state, created by each installation public statePath(extensionId); no files or menu records."
+          },
+          "measurements": {
+            "rootLoadIndexedItems": [
+              {
+                "wallMs": 2048.966708,
+                "initialTimerLatenessMs": 26.42833299999984,
+                "maxEventLoopGapMs": 117.48395800000071,
+                "rowCount": 8190
+              },
+              {
+                "wallMs": 1631.9741250000006,
+                "initialTimerLatenessMs": 24.341833999998926,
+                "maxEventLoopGapMs": 31.63087500000256,
+                "rowCount": 8190
+              },
+              {
+                "wallMs": 1638.5275409999958,
+                "initialTimerLatenessMs": 24.012625000003027,
+                "maxEventLoopGapMs": 33.05708400000003,
+                "rowCount": 8190
+              }
+            ],
+            "chosenFallbackSearch": [
+              {
+                "wallMs": 827.5152090000047,
+                "initialTimerLatenessMs": 24.975334000002476,
+                "maxEventLoopGapMs": 30.411374999996042,
+                "resultCount": 32
+              },
+              {
+                "wallMs": 792.2015840000022,
+                "initialTimerLatenessMs": 23.26845800000592,
+                "maxEventLoopGapMs": 33.50470800000039,
+                "resultCount": 32
+              },
+              {
+                "wallMs": 809.4832079999978,
+                "initialTimerLatenessMs": 25.81883299999754,
+                "maxEventLoopGapMs": 33.909874999997555,
+                "resultCount": 32
+              }
+            ],
+            "readOnlyOwnLinkResolution": [
+              {
+                "wallMs": 839.0451250000042,
+                "initialTimerLatenessMs": 10.764709000002767,
+                "maxEventLoopGapMs": 59.09416600000259,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              },
+              {
+                "wallMs": 848.7072500000068,
+                "initialTimerLatenessMs": 11.397917000002053,
+                "maxEventLoopGapMs": 48.52874999999767,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              },
+              {
+                "wallMs": 867.424500000001,
+                "initialTimerLatenessMs": 10.594083000003593,
+                "maxEventLoopGapMs": 50.886915999995836,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              }
+            ],
+            "managementSelectionState": [
+              {
+                "wallMs": 2778.5483749999985,
+                "initialTimerLatenessMs": 0.11537500000122236,
+                "maxEventLoopGapMs": 51.274583000005805,
+                "installationCount": 65
+              },
+              {
+                "wallMs": 2545.537375,
+                "initialTimerLatenessMs": 0.01712500000576256,
+                "maxEventLoopGapMs": 45.79666599999473,
+                "installationCount": 65
+              },
+              {
+                "wallMs": 2756.0699170000007,
+                "initialTimerLatenessMs": 0.017834000005677808,
+                "maxEventLoopGapMs": 49.48070800000278,
+                "installationCount": 65
+              }
+            ],
+            "preferencePreparationToPublish": [
+              {
+                "wallMs": 1811.3890419999952,
+                "initialTimerLatenessMs": 0.5876250000001164,
+                "maxEventLoopGapMs": 129.7142079999976,
+                "publicationCount": 1,
+                "dismissedEditorId": "e26f1245664248cb99515cb71e574cd4"
+              },
+              {
+                "wallMs": 1789.3240409999999,
+                "initialTimerLatenessMs": 0.4464169999992009,
+                "maxEventLoopGapMs": 129.05125000000407,
+                "publicationCount": 1,
+                "dismissedEditorId": "a4df1e2b957c45d989330c5b6854e954"
+              },
+              {
+                "wallMs": 1922.710583,
+                "initialTimerLatenessMs": 0.46462500000052387,
+                "maxEventLoopGapMs": 125.53575000000274,
+                "publicationCount": 1,
+                "dismissedEditorId": "538e6c1a439f41629b0f88bd80759348"
+              }
+            ],
+            "inertDesktopMenuRestore": [
+              {
+                "wallMs": 2723.636084000005,
+                "initialTimerLatenessMs": 2723.893333,
+                "maxEventLoopGapMs": 2723.893333,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              },
+              {
+                "wallMs": 2452.8123750000013,
+                "initialTimerLatenessMs": 2453.079375000001,
+                "maxEventLoopGapMs": 2453.079375000001,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              },
+              {
+                "wallMs": 2441.2872080000016,
+                "initialTimerLatenessMs": 2441.4622919999965,
+                "maxEventLoopGapMs": 2441.4622919999965,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              }
+            ],
+            "mainMenuRefreshSync": [
+              {
+                "wallMs": 2790.4329999999973,
+                "initialTimerLatenessMs": 2790.660708000003,
+                "maxEventLoopGapMs": 2790.660708000003,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              },
+              {
+                "wallMs": 2470.2580830000006,
+                "initialTimerLatenessMs": 2470.5803340000057,
+                "maxEventLoopGapMs": 2470.5803340000057,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              },
+              {
+                "wallMs": 2506.7962499999994,
+                "initialTimerLatenessMs": 2507.0264590000006,
+                "maxEventLoopGapMs": 2507.0264590000006,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              }
+            ]
+          },
+          "memory": {
+            "rss": 591953920,
+            "heapTotal": 175013888,
+            "heapUsed": 85488128,
+            "external": 79027522,
+            "arrayBuffers": 50534042
+          },
+          "limitations": [
+            "Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.",
+            "128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.",
+            "Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.",
+            "No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior.",
+            "Menu restoration and extracted Main refresh sync use a view-only roster with no activated menus. They measure inert roster discovery only, not per-active-menu reconciliation, native menu behavior, or runtime refresh."
+          ],
+          "ownedRootReceipt": {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-e8f4c855-1cee-48bb-8d2a-562120c31097.noindex",
+            "dev": 16777234,
+            "ino": 511099724,
+            "cleanup": {
+              "removed": true,
+              "verifiedIdentity": true,
+              "bytes": 3287587172,
+              "files": 25156,
+              "directories": 329,
+              "symlinks": 0
+            }
+          }
+        },
+        "observedActors": [
+          {
+            "pid": 37230,
+            "parent": 37002,
+            "group": 37230,
+            "birth": "Thu Oct 29 20:23:54 2026",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs --max-capacity-existing-state"
+          }
+        ],
+        "remainingOwned": [],
+        "endedAt": "2026-10-29T12:25:06.105Z",
+        "timedOut": false
+      }
+    ],
+    "afterRuns": [
+      {
+        "mode": "--max-capacity",
+        "startedAt": "2026-10-29T13:29:05.568Z",
+        "cleanupPassed": true,
+        "rootActor": {
+          "pid": 46182,
+          "parent": 46156,
+          "group": 46182,
+          "birth": "Thu Oct 29 21:29:05 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs --max-capacity"
+        },
+        "exit": {
+          "code": 0,
+          "signal": null
+        },
+        "measurement": {
+          "mode": "max-capacity",
+          "scenario": "original-view-only-roster",
+          "samples": 3,
+          "baseline": "current-working-tree",
+          "sourceSha256": {
+            "src/user-raycast-catalog.ts": "068a258549adaccf53b3188ecd6a3930b97201de999cb3b01d4799be49fe8beb",
+            "src/user-raycast-install.ts": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72",
+            "src/user-raycast-install-selection.ts": "6563e4260972cb300d62ba01d8297fe323d8ba335e788efe3c4dd497783d8d9c",
+            "src/user-raycast-launcher-search.ts": "0048b491bbca58929297fbe46dcc0780092d7824caef611facf82259d5eea2a7",
+            "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+            "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+            "src/user-raycast-desktop-menus.ts": "664212ead1cc700cf4c491f5b63cd1ecd509db8a3a6aa697c872bba9b0655775",
+            "src/user-raycast-desktop-menu.ts": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+            "src/user-raycast-menu.ts": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b",
+            "src/user-raycast-shortcut.ts": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6",
+            "src/user-raycast-launch.ts": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e",
+            "src/user-raycast-menu-action-keys.ts": "93aafc00a78da2044580d95975098dfa423b97c50da0d5f1c7d10ea7dcd935ff",
+            "src/user-raycast-image-constants.ts": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0",
+            "src/user-raycast-menu-state.ts": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+            "src/trusted-raycast-artifact-admission.ts": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+            "src/user-raycast-owned-directory.ts": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+            "src/user-raycast-menu-refresh-scheduler.ts": "ee517dcd4df4362ee60c6e78b7cf9bab363a68846c947a52c07527e87dfbbfff",
+            "src/user-raycast-refresh-policy.ts": "f2e1f44e4b56e529a5d3269408c0947597e5f12b71501847d58bf99c73fd1966",
+            "src/main.ts": "73bc9814d38c8ea35789bd337452ff730fc89e8dda68e63c2ceced9109bdfa59",
+            "scripts/user-raycast-argument-proof.mjs": "6faf6d1dce97386dffb3b372ca7d410d812a320a62fba90002e4ff8e87189ad6",
+            "scripts/user-raycast-roster-benchmark.mjs": "3fa15c4551384d66056530dd913489b0ab6db6cff650db8a549b0cbe9b38c37f"
+          },
+          "fixture": {
+            "keyedInstallations": 64,
+            "legacyInstallations": 1,
+            "rootLoadRows": 8190,
+            "distinctChosenFallbacks": 32,
+            "maxCandidateInputBytes": 16773120,
+            "maxManifestBytes": 131072,
+            "maxDeclaredCommands": 128,
+            "maxBuiltCommands": 126,
+            "maxUnbuiltCommands": 2,
+            "maxSourceFilesIncludingPackage": 127,
+            "savedSelectionAddsOneFile": true,
+            "maxCurrentAndPreviousEachNearCapacity": true,
+            "installationsWithNearCapacityCurrentAndPrevious": 65,
+            "maxManifestPadding": "Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.",
+            "selectedCommandTitleBytes": 512,
+            "selectedCommandSubtitleBytes": 400,
+            "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+            "menuFixture": "All installed commands are view commands; there are no saved or activated menu records.",
+            "totalFixtureBytesOnDisk": 3287587172,
+            "seededPrivateStateFolders": 0,
+            "privateStatePayload": "No private state namespaces seeded by this benchmark."
+          },
+          "measurements": {
+            "rootLoadIndexedItems": [
+              {
+                "wallMs": 1672.3223749999997,
+                "initialTimerLatenessMs": 26.455167000000074,
+                "maxEventLoopGapMs": 38.4599589999998,
+                "rowCount": 8190
+              },
+              {
+                "wallMs": 1566.8740839999955,
+                "initialTimerLatenessMs": 24.1252500000046,
+                "maxEventLoopGapMs": 31.413958999997703,
+                "rowCount": 8190
+              },
+              {
+                "wallMs": 1921.9546669999982,
+                "initialTimerLatenessMs": 25.371917000004032,
+                "maxEventLoopGapMs": 35.67316600000049,
+                "rowCount": 8190
+              }
+            ],
+            "chosenFallbackSearch": [
+              {
+                "wallMs": 754.1117919999961,
+                "initialTimerLatenessMs": 23.235208999998576,
+                "maxEventLoopGapMs": 26.849041000001307,
+                "resultCount": 32
+              },
+              {
+                "wallMs": 754.5639169999995,
+                "initialTimerLatenessMs": 25.764875000000757,
+                "maxEventLoopGapMs": 26.207957999999053,
+                "resultCount": 32
+              },
+              {
+                "wallMs": 862.7762500000026,
+                "initialTimerLatenessMs": 28.64483399999881,
+                "maxEventLoopGapMs": 32.13108300000022,
+                "resultCount": 32
+              }
+            ],
+            "readOnlyOwnLinkResolution": [
+              {
+                "wallMs": 856.866667000002,
+                "initialTimerLatenessMs": 10.925500000004831,
+                "maxEventLoopGapMs": 50.43354199999885,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              },
+              {
+                "wallMs": 820.5640829999975,
+                "initialTimerLatenessMs": 10.702832999995735,
+                "maxEventLoopGapMs": 49.051832999997714,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              },
+              {
+                "wallMs": 902.8320830000011,
+                "initialTimerLatenessMs": 12.260624999995343,
+                "maxEventLoopGapMs": 51.19116600000416,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              }
+            ],
+            "managementSelectionState": [
+              {
+                "wallMs": 2498.7860419999997,
+                "initialTimerLatenessMs": 0.1337920000005397,
+                "maxEventLoopGapMs": 43.08891600000061,
+                "installationCount": 65
+              },
+              {
+                "wallMs": 2447.855792000002,
+                "initialTimerLatenessMs": 0.030749999998079147,
+                "maxEventLoopGapMs": 43.237874999998894,
+                "installationCount": 65
+              },
+              {
+                "wallMs": 2547.3603749999966,
+                "initialTimerLatenessMs": 0.02808299999742303,
+                "maxEventLoopGapMs": 45.70004200000403,
+                "installationCount": 65
+              }
+            ],
+            "preferencePreparationToPublish": [
+              {
+                "wallMs": 1700.4183749999938,
+                "initialTimerLatenessMs": 0.8148749999963911,
+                "maxEventLoopGapMs": 111.44424999999319,
+                "publicationCount": 1,
+                "dismissedEditorId": "7979ab00e6ab4750a60024734cb7589c"
+              },
+              {
+                "wallMs": 1945.8475000000035,
+                "initialTimerLatenessMs": 0.49204099999769824,
+                "maxEventLoopGapMs": 121.05729199999769,
+                "publicationCount": 1,
+                "dismissedEditorId": "e4ff723182a14a1ea28d536dad00be10"
+              },
+              {
+                "wallMs": 1717.3989589999983,
+                "initialTimerLatenessMs": 0.42970799999602605,
+                "maxEventLoopGapMs": 112.24237500000163,
+                "publicationCount": 1,
+                "dismissedEditorId": "2c2448f5832e467f877aa5b9242b7d15"
+              }
+            ],
+            "inertDesktopMenuRestore": [
+              {
+                "wallMs": 76.12945899999613,
+                "initialTimerLatenessMs": 0.15350000000034925,
+                "maxEventLoopGapMs": 76.00329200000124,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              },
+              {
+                "wallMs": 87.79591699999582,
+                "initialTimerLatenessMs": 0.03275000000576256,
+                "maxEventLoopGapMs": 87.79291599999851,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              },
+              {
+                "wallMs": 64.5714169999992,
+                "initialTimerLatenessMs": 0.024542000006476883,
+                "maxEventLoopGapMs": 64.5778749999954,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              }
+            ],
+            "mainMenuRefreshSync": [
+              {
+                "wallMs": 78.21024999999645,
+                "initialTimerLatenessMs": 78.24808300000586,
+                "maxEventLoopGapMs": 78.24808300000586,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              },
+              {
+                "wallMs": 83.08158299999923,
+                "initialTimerLatenessMs": 83.12120800000412,
+                "maxEventLoopGapMs": 83.12120800000412,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              },
+              {
+                "wallMs": 65.91216699999495,
+                "initialTimerLatenessMs": 66.37129200000345,
+                "maxEventLoopGapMs": 66.37129200000345,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              }
+            ]
+          },
+          "memory": {
+            "rss": 547045376,
+            "heapTotal": 173211648,
+            "heapUsed": 88536408,
+            "external": 95800642,
+            "arrayBuffers": 67307162
+          },
+          "limitations": [
+            "Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.",
+            "128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.",
+            "Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.",
+            "No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior.",
+            "Menu restoration and extracted Main refresh sync use a view-only roster with no activated menus. They measure inert roster discovery only, not per-active-menu reconciliation, native menu behavior, or runtime refresh."
+          ],
+          "ownedRootReceipt": {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-7dfc56c5-b151-4040-b8c7-428ba264f801.noindex",
+            "dev": 16777234,
+            "ino": 511294373,
+            "cleanup": {
+              "removed": true,
+              "verifiedIdentity": true,
+              "bytes": 3287587172,
+              "files": 25156,
+              "directories": 264,
+              "symlinks": 0
+            }
+          }
+        },
+        "observedActors": [
+          {
+            "pid": 46182,
+            "parent": 46156,
+            "group": 46182,
+            "birth": "Thu Oct 29 21:29:05 2026",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs --max-capacity"
+          }
+        ],
+        "remainingOwned": [],
+        "endedAt": "2026-10-29T13:30:02.037Z",
+        "timedOut": false
+      },
+      {
+        "mode": "--max-capacity-existing-state",
+        "startedAt": "2026-10-29T13:30:02.038Z",
+        "cleanupPassed": true,
+        "rootActor": {
+          "pid": 46396,
+          "parent": 46156,
+          "group": 46396,
+          "birth": "Thu Oct 29 21:30:02 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs --max-capacity-existing-state"
+        },
+        "exit": {
+          "code": 0,
+          "signal": null
+        },
+        "measurement": {
+          "mode": "max-capacity-existing-state",
+          "scenario": "existing-state-without-menus",
+          "samples": 3,
+          "baseline": "current-working-tree",
+          "sourceSha256": {
+            "src/user-raycast-catalog.ts": "068a258549adaccf53b3188ecd6a3930b97201de999cb3b01d4799be49fe8beb",
+            "src/user-raycast-install.ts": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72",
+            "src/user-raycast-install-selection.ts": "6563e4260972cb300d62ba01d8297fe323d8ba335e788efe3c4dd497783d8d9c",
+            "src/user-raycast-launcher-search.ts": "0048b491bbca58929297fbe46dcc0780092d7824caef611facf82259d5eea2a7",
+            "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+            "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+            "src/user-raycast-desktop-menus.ts": "664212ead1cc700cf4c491f5b63cd1ecd509db8a3a6aa697c872bba9b0655775",
+            "src/user-raycast-desktop-menu.ts": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+            "src/user-raycast-menu.ts": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b",
+            "src/user-raycast-shortcut.ts": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6",
+            "src/user-raycast-launch.ts": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e",
+            "src/user-raycast-menu-action-keys.ts": "93aafc00a78da2044580d95975098dfa423b97c50da0d5f1c7d10ea7dcd935ff",
+            "src/user-raycast-image-constants.ts": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0",
+            "src/user-raycast-menu-state.ts": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+            "src/trusted-raycast-artifact-admission.ts": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+            "src/user-raycast-owned-directory.ts": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+            "src/user-raycast-menu-refresh-scheduler.ts": "ee517dcd4df4362ee60c6e78b7cf9bab363a68846c947a52c07527e87dfbbfff",
+            "src/user-raycast-refresh-policy.ts": "f2e1f44e4b56e529a5d3269408c0947597e5f12b71501847d58bf99c73fd1966",
+            "src/main.ts": "73bc9814d38c8ea35789bd337452ff730fc89e8dda68e63c2ceced9109bdfa59",
+            "scripts/user-raycast-argument-proof.mjs": "6faf6d1dce97386dffb3b372ca7d410d812a320a62fba90002e4ff8e87189ad6",
+            "scripts/user-raycast-roster-benchmark.mjs": "3fa15c4551384d66056530dd913489b0ab6db6cff650db8a549b0cbe9b38c37f"
+          },
+          "fixture": {
+            "keyedInstallations": 64,
+            "legacyInstallations": 1,
+            "rootLoadRows": 8190,
+            "distinctChosenFallbacks": 32,
+            "maxCandidateInputBytes": 16773120,
+            "maxManifestBytes": 131072,
+            "maxDeclaredCommands": 128,
+            "maxBuiltCommands": 126,
+            "maxUnbuiltCommands": 2,
+            "maxSourceFilesIncludingPackage": 127,
+            "savedSelectionAddsOneFile": true,
+            "maxCurrentAndPreviousEachNearCapacity": true,
+            "installationsWithNearCapacityCurrentAndPrevious": 65,
+            "maxManifestPadding": "Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.",
+            "selectedCommandTitleBytes": 512,
+            "selectedCommandSubtitleBytes": 400,
+            "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+            "menuFixture": "All installed commands are view commands; there are no saved or activated menu records.",
+            "totalFixtureBytesOnDisk": 3287587172,
+            "seededPrivateStateFolders": 65,
+            "privateStatePayload": "empty canonical namespace folders for private state, created by each installation public statePath(extensionId); no files or menu records."
+          },
+          "measurements": {
+            "rootLoadIndexedItems": [
+              {
+                "wallMs": 2002.2812920000033,
+                "initialTimerLatenessMs": 29.14629100000093,
+                "maxEventLoopGapMs": 38.042083000000275,
+                "rowCount": 8190
+              },
+              {
+                "wallMs": 1703.6154590000006,
+                "initialTimerLatenessMs": 25.18879200000083,
+                "maxEventLoopGapMs": 32.693959000003815,
+                "rowCount": 8190
+              },
+              {
+                "wallMs": 1753.6678749999992,
+                "initialTimerLatenessMs": 24.158709000003,
+                "maxEventLoopGapMs": 36.30620800000179,
+                "rowCount": 8190
+              }
+            ],
+            "chosenFallbackSearch": [
+              {
+                "wallMs": 998.8434169999964,
+                "initialTimerLatenessMs": 31.251124999995227,
+                "maxEventLoopGapMs": 35.8761250000025,
+                "resultCount": 32
+              },
+              {
+                "wallMs": 833.0973749999976,
+                "initialTimerLatenessMs": 24.49779199999466,
+                "maxEventLoopGapMs": 29.545209000003524,
+                "resultCount": 32
+              },
+              {
+                "wallMs": 833.3585000000021,
+                "initialTimerLatenessMs": 28.2332910000041,
+                "maxEventLoopGapMs": 34.21450000000186,
+                "resultCount": 32
+              }
+            ],
+            "readOnlyOwnLinkResolution": [
+              {
+                "wallMs": 961.960291000003,
+                "initialTimerLatenessMs": 11.931499999998778,
+                "maxEventLoopGapMs": 53.544708000001265,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              },
+              {
+                "wallMs": 824.1652089999989,
+                "initialTimerLatenessMs": 10.604125000005297,
+                "maxEventLoopGapMs": 48.83741700000246,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              },
+              {
+                "wallMs": 817.0054170000003,
+                "initialTimerLatenessMs": 10.558874999995169,
+                "maxEventLoopGapMs": 50.09466699999757,
+                "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+              }
+            ],
+            "managementSelectionState": [
+              {
+                "wallMs": 2761.062957999995,
+                "initialTimerLatenessMs": 0.15254200000345008,
+                "maxEventLoopGapMs": 49.377833999998984,
+                "installationCount": 65
+              },
+              {
+                "wallMs": 2577.630624999998,
+                "initialTimerLatenessMs": 0.019291999997221865,
+                "maxEventLoopGapMs": 49.29387499999575,
+                "installationCount": 65
+              },
+              {
+                "wallMs": 2586.7164580000026,
+                "initialTimerLatenessMs": 0.042915999998513144,
+                "maxEventLoopGapMs": 45.55366700000013,
+                "installationCount": 65
+              }
+            ],
+            "preferencePreparationToPublish": [
+              {
+                "wallMs": 1884.973708999998,
+                "initialTimerLatenessMs": 0.6957089999996242,
+                "maxEventLoopGapMs": 133.86629099999845,
+                "publicationCount": 1,
+                "dismissedEditorId": "6308dbbe83db403284a406059dcb0953"
+              },
+              {
+                "wallMs": 2165.393167000002,
+                "initialTimerLatenessMs": 0.5569580000010319,
+                "maxEventLoopGapMs": 154.47562499999913,
+                "publicationCount": 1,
+                "dismissedEditorId": "6c1769cbd1c94785852b642682c3f862"
+              },
+              {
+                "wallMs": 1868.547458000001,
+                "initialTimerLatenessMs": 0.39741700000013225,
+                "maxEventLoopGapMs": 133.40062499999476,
+                "publicationCount": 1,
+                "dismissedEditorId": "e11f1ec09525426592d4b0f1508e0e06"
+              }
+            ],
+            "inertDesktopMenuRestore": [
+              {
+                "wallMs": 2492.2710000000006,
+                "initialTimerLatenessMs": 0.17995800000062445,
+                "maxEventLoopGapMs": 43.04641599999741,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              },
+              {
+                "wallMs": 2961.320832999998,
+                "initialTimerLatenessMs": 0.08629100000689505,
+                "maxEventLoopGapMs": 54.35991700000159,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              },
+              {
+                "wallMs": 2541.8055840000015,
+                "initialTimerLatenessMs": 0.026209000003291294,
+                "maxEventLoopGapMs": 44.13370800000848,
+                "nativeBoundaryCalls": {
+                  "createNative": 0,
+                  "icon": 0,
+                  "open": 0,
+                  "send": 0,
+                  "onTracking": 0,
+                  "onError": 0
+                }
+              }
+            ],
+            "mainMenuRefreshSync": [
+              {
+                "wallMs": 2566.8747090000033,
+                "initialTimerLatenessMs": 2567.1053750000065,
+                "maxEventLoopGapMs": 2567.1053750000065,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              },
+              {
+                "wallMs": 2764.5449579999986,
+                "initialTimerLatenessMs": 2764.6581670000014,
+                "maxEventLoopGapMs": 2764.6581670000014,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              },
+              {
+                "wallMs": 2598.5167079999956,
+                "initialTimerLatenessMs": 2598.758124999993,
+                "maxEventLoopGapMs": 2598.758124999993,
+                "refreshCalls": 0,
+                "loggedErrors": 0
+              }
+            ]
+          },
+          "memory": {
+            "rss": 550404096,
+            "heapTotal": 173965312,
+            "heapUsed": 85624136,
+            "external": 79027522,
+            "arrayBuffers": 50534042
+          },
+          "limitations": [
+            "Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.",
+            "128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.",
+            "Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.",
+            "No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior.",
+            "Menu restoration and extracted Main refresh sync use a view-only roster with no activated menus. They measure inert roster discovery only, not per-active-menu reconciliation, native menu behavior, or runtime refresh."
+          ],
+          "ownedRootReceipt": {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-e6ec2145-c7cf-4851-9ae7-201e7fce30ea.noindex",
+            "dev": 16777234,
+            "ino": 511345289,
+            "cleanup": {
+              "removed": true,
+              "verifiedIdentity": true,
+              "bytes": 3287587172,
+              "files": 25156,
+              "directories": 329,
+              "symlinks": 0
+            }
+          }
+        },
+        "observedActors": [
+          {
+            "pid": 46396,
+            "parent": 46156,
+            "group": 46396,
+            "birth": "Thu Oct 29 21:30:02 2026",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs --max-capacity-existing-state"
+          }
+        ],
+        "remainingOwned": [],
+        "endedAt": "2026-10-29T13:31:15.651Z",
+        "timedOut": false
+      }
+    ],
+    "afterProtectedFileCount": 4791,
+    "changedProtectedFiles": [],
+    "observedBenchmarkActors": 4,
+    "allFourFixtureRootsRemoved": true
+  },
+  "verification": {
+    "publicRed": [
+      {
+        "path": "/tmp/raycast-menu-restore-yield-red-20261029.log",
+        "sha256": "09d8c20edf26553b353f435763215da65b2547aeec12e5d57ef11e0f0c634fb8"
+      },
+      {
+        "path": "/tmp/raycast-menu-restore-main-red-20261029.log",
+        "sha256": "cae04290ca4a8a722f06093d5755e016646b2ec0748010ab77ae3abe40d29115"
+      },
+      {
+        "path": "/tmp/raycast-menu-restore-approval-red-20261029.log",
+        "sha256": "e1c0c5d376745ba918375ce25ceb40c5f6db6521d0ec3b247c1a8f37450dfd47"
+      }
+    ],
+    "focused": {
+      "files": 13,
+      "passed": 190,
+      "failed": 0,
+      "log": {
+        "path": "/tmp/raycast-menu-restore-final-focused-r3-20261029.log",
+        "sha256": "bc0ada515a5f3eb9df14a941c500d0c5713f59866dcd212d07a6d308bf2b4c5e"
+      }
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "log": {
+        "path": "/tmp/raycast-menu-restore-yield-typecheck-r3-20261029.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "review": {
+      "initial": {
+        "path": "/tmp/raycast-menu-restore-yield-review-20261029.json",
+        "sha256": "cf0f364e7574b20dfad29c68b57b0519183c2a4fb3cea1d101335b36d209effc"
+      },
+      "final": {
+        "path": "/tmp/raycast-menu-restore-yield-final-review-20261029.json",
+        "sha256": "c63c7415934d3afd408be46ea9be2969f17739d9ec1ae8de4a22218e4fbe3861"
+      },
+      "finalConfirmedFindings": 0,
+      "precommitFindingResolution": "The candidate over-fenced transient busy locks. A held approval rescan produced the additional public RED; removing only those new predicates preserves cold restoration and keeps existing CommandOwner execution gates."
+    }
+  },
+  "limitations": [
+    "This improves scheduling, not throughput: existing-state median restore wall time changes from2452.8msto2541.8ms, while max event-loop gap changes from2723.9msto54.4ms.",
+    "Main refresh supplier remains blocking (~2764.7ms largest gap after); combined startup is not claimed responsive.",
+    "No active64native-menu/finalcommit cost, native painting, maximum functional/private metadata, cold filesystem, other-machine or installed acceptance is established.",
+    "Source checks and pure-Node measurements only. Product has not been rebuilt/repackaged or installed after cc180a2d. Prior build/package evidence remains revision-bound.",
+    "close(sessionId) invalidates the pending global restoration generation; current focused checks prove no stale publication and allow a fresh explicit restore.",
+    "Prior actual user Mac interactions and their failed strict receipt are unchanged; no user repetition was requested.",
+    "The parent performance issue, native/provider/installed/human gates and whole goal remain open."
+  ]
+}

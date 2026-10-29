@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 existing-state baseline11c62e4d:65nearcapacityemptyprivatefolders cause2724msrestore/2791msrefresh sourceeventloop pauses;2P2unfixed,follow-up.8.13.8.1.6open. Two3.287GBfixturesremoved/2actorsstopped/allprotectedunchanged.752pins37groups131clauses257verificationentries; fullgoal false.",
+  "checkpoint": "October29 sourcecc180a2d yieldingrestore/fullauth:65empty-private-state maxgap2723.9→54.4ms,total2452.8→2541.8ms.190focused/noEmit/finalreview0;4measuredrootsremoved/4actorsstopped/afterprotectedunchanged. Mainrefreshstill2764.7ms(.1.7open); build/package/native/provider/installed/human/fullgoal incomplete.258verificationentries/37groups131clauses.",
   "goal": {
     "active": true,
     "id": null,
@@ -36,8 +36,8 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "67a1a673a8408d685cb2d3d0bf38b3e6c42dc72ec1ad11ae969dc8d45feff98a",
-      "bytes": 278099
+      "sha256": "73bc9814d38c8ea35789bd337452ff730fc89e8dda68e63c2ceced9109bdfa59",
+      "bytes": 278696
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -165,8 +165,8 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "2fd17085e80fc373c0067a92557e15e094db8129e37d7398f7ac5824c267d6fd",
-      "bytes": 23721
+      "sha256": "4c5911ab5fa0a284bca7db9bfc2a405cca359620e6997e4a18e2b7a15cbf07a6",
+      "bytes": 23730
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -202,7 +202,8 @@
     },
     {
       "path": "tests/user-raycast-installation-main.test.ts",
-      "sha256": "7adf272fd8787a93185ef713e7fefcda0260b9e3dd5b3dfd71f1bbd02b5fde42"
+      "sha256": "e2196cef5cfdbbd2f91bb6b638546f1737e6a78ba4c9aefcd6969e67ea2a94f3",
+      "bytes": 24235
     },
     {
       "path": "tests/user-raycast-installation-renderer.test.ts",
@@ -270,7 +271,8 @@
     },
     {
       "path": "tests/user-raycast-desktop-menu-main.test.ts",
-      "sha256": "fc6c2eb73dcda6f941ede4b1dd03b2aded3a3eab86b42b14d0aceddb19f688bf"
+      "sha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "bytes": 27129
     },
     {
       "path": "tests/user-raycast-menu-build.test.ts",
@@ -294,11 +296,13 @@
     },
     {
       "path": "src/user-raycast-desktop-menus.ts",
-      "sha256": "8ff2ece5e93bd199412769f0c70ae250b05ea4b19eafe00086b14e8305c3fdb4"
+      "sha256": "664212ead1cc700cf4c491f5b63cd1ecd509db8a3a6aa697c872bba9b0655775",
+      "bytes": 7321
     },
     {
       "path": "tests/user-raycast-desktop-menus.test.ts",
-      "sha256": "245fdb47d45ff82a02c30c003545d16e75198d71c435d9b9cef512194d78d57c"
+      "sha256": "fc967e711934da0ca36f419ec7aed90b18254c93d10db68f4be85940469fce64",
+      "bytes": 19583
     },
     {
       "path": "tests/user-raycast-menu-idle-main.test.ts",
@@ -13304,6 +13308,16 @@
       "proofSha256": "75838204fd668dfe0bd33e4d8006f6f7f29f98919c7bfdccc24112edb4252253",
       "result": "Same-tool65nearcapacitycurrentprevious comparison: empty-state restoregap2723.9ms andMainrefresh2790.7ms, versus79.3/76.7msoriginal. Two reproducedP2 findings unfixed. Source CLI RED->smokeGREEN/noEmit/review0;2benchmarkactors stopped/both3.287GBfixtures removed/allprotectedunchanged.",
       "limitations": "Warm plainNode source-path fixture; no GUI/native/runtime execution, active64menu/private functional metadata/installed acceptance. Full authentication must remain; yielding restore follow-up.6 open."
+    },
+    "yieldingSavedMenuRestoration": {
+      "date": "2026-10-29",
+      "checkpoint": "cc180a2dec423c0c5165fd9bfdcd8e7b21d1fbbc",
+      "issue": "tockteam-qwzg.8.13.8.1.6",
+      "report": ".beads/reports/2026-10-29-raycast-menu-restore-yield.md",
+      "proof": ".beads/reports/2026-10-29-raycast-menu-restore-yield.json",
+      "proofSha256": "4fb69bb4389c29791ae6626aa41961d69da619ac14e86c946b5051a4b3c73652",
+      "result": "Full-authentication/local-batch yieldingrestore reduces same-tool65existing-state maxgap2723.9→54.4ms; totalmedian2452.8→2541.8ms(no throughputclaim). Generation/close/current/live dedupe/final freshbutton checks, Maincaughtcompletion/approvalbusyregression.190focused/noEmit/finalreview0.4benchmarkactors/all4fixturesstopped; afterprotectedunchanged.",
+      "limitations": "Source/plainNode scheduling only. Refreshgap2764.7ms remains unfixed .1.7; active64finalcommit/native/installed/human/provider/fullgoal open. Rootbuild/privatepackage now predates sourcecc180a2d; app notupdated."
     }
   },
   "requirements": [
