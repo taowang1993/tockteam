@@ -1,13 +1,38 @@
 import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
-import { existsSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Script } from 'node:vm'
 import { stop, transform } from 'esbuild'
 import { isUserRaycastMenuTree } from '../src/user-raycast-menu.ts'
 
+const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
+
 after(() => stop())
+
+test('the disposable native window explains every manual step without adding renderer actions', async t => {
+  const { prepareNativeInteractionPreview } = await import(new URL('../scripts/user-raycast-native-interaction-proof.mjs', import.meta.url).href)
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-native-guidance-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const now = Date.now()
+  const prepared = await prepareNativeInteractionPreview(root, {
+    nativeInteractionApproval: { approved: true, text: 'test preparation only', date: '2026-10-29' },
+    workEnd: now + 60000, captureEnd: now + 45000,
+  })
+  const dom = new JSDOM(readFileSync(join(prepared.scene, 'receipt.html'), 'utf8'))
+  t.after(() => dom.window.close())
+  const steps = [...dom.window.document.querySelectorAll('#guide li')].map(node => node.textContent)
+  assert.equal(steps.length, 6, 'All manual steps must remain visible inside the test window')
+  assert.match(steps[0]!, /TT.*Primary Action/)
+  assert.match(steps[1]!, /Command.*K/)
+  assert.match(steps[2]!, /Command.*Option.*K/)
+  assert.match(steps[3]!, /Nested Menu.*Nested Action/)
+  assert.match(steps[4]!, /Choose Test File.*private-fixture\.txt.*Open/)
+  assert.match(steps[5]!, /Cancel Test File.*Cancel/)
+  assert.equal(dom.window.document.querySelectorAll('script, button, input, a').length, 0, 'Instructions must not gain renderer authority')
+})
 
 test('native interaction supplies five admitted menu actions before launching an app', async () => {
   const { nativeInteractionMain } = await import(new URL('../scripts/user-raycast-native-interaction-proof.mjs', import.meta.url).href)
@@ -27,7 +52,7 @@ test('native interaction supplies five admitted menu actions before launching an
   assert.equal(new Set(actions).size, 5, 'Every distinct fixture interaction must have an admitted action')
 })
 
-test('native interaction Main source compiles and keeps the scene finite and inert', async () => {
+test('native interaction Main source compiles and keeps the approved scene finite with an inert renderer', async () => {
   const { nativeInteractionMain } = await import(new URL('../scripts/user-raycast-native-interaction-proof.mjs', import.meta.url).href)
   const source = nativeInteractionMain('/tmp/native-proof-fixture', {
     nativeInteraction: true, nativeInteractionApproval: { approved: true, text: 'test approval', date: '2026-10-29' },
@@ -36,7 +61,7 @@ test('native interaction Main source compiles and keeps the scene finite and ine
   assert.doesNotThrow(() => new Script(compiled.code))
   for (const guard of [
     'use-mock-keychain', 'nativeTheme.themeSource', 'sandbox: true', 'contextIsolation: true', 'nodeIntegration: false',
-    'showInactive()', 'createUserRaycastMacMenu', 'createUserRaycastDesktopMenu', 'requestUserRaycastFileSelection',
+    'window.show()', 'createUserRaycastMacMenu', 'createUserRaycastDesktopMenu', 'requestUserRaycastFileSelection',
     'defaultPath: p.fixtureFile', 'native-interaction-finish.json', 'state.closed = true',
   ]) assert.ok(source.includes(guard), `missing ${guard}`)
   assert.ok(readFileSync(new URL('../src/user-raycast-file-picker.ts', import.meta.url), 'utf8').includes("properties.push('dontAddToRecent')"))

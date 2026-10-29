@@ -84,7 +84,7 @@ async function run() {
   assert.equal(sha(readFileSync(p.nativePath)), p.nativeSha256, 'Native menu binary changed')
   assert.equal(sha(readFileSync(p.fixtureFile)), p.fixtureSha256, 'Private fixture changed')
   await app.whenReady(); nativeTheme.themeSource = 'dark'
-  window = new BrowserWindow({ show: false, width: 1512, height: 949, title, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } })
+  window = new BrowserWindow({ show: false, width: 760, height: 740, title, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } })
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   window.webContents.session.setPermissionRequestHandler((_contents, _permission, callback) => callback(false))
   window.webContents.session.setPermissionCheckHandler(() => false)
@@ -104,8 +104,8 @@ async function run() {
     { type: 'raycast-menu-submenu', props: { title: 'Nested Menu' }, children: [item('Nested Action', 'action-2')] },
     item('Choose Test File', 'action-3'), item('Cancel Test File', 'action-4')]
   const message = { type: 'ready', sessionId: 'native-interaction-session', extensionId: 'native-interaction-proof', revision: 1,
-    root: { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title: 'TT Native Proof', tooltip: 'Native Interaction Proof' }, children: rows }] } }
-  controller.accept(owner, message); await window.webContents.executeJavaScript('document.title=' + JSON.stringify(title)); window.showInactive()
+    root: { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title: 'TT', tooltip: 'Native Interaction Proof' }, children: rows }] } }
+  controller.accept(owner, message); await window.webContents.executeJavaScript('document.title=' + JSON.stringify(title)); window.show()
   save(file('native-interaction-main-ready.json'), { rootPid: process.pid, title, sourceScope: p.sourceScope, nativeInteraction: true })
   writeState(); await pageReceipt()
   deadlineTimer = setTimeout(() => { recordError(new Error('Native interaction proof deadline elapsed')); finishing = true; lifetime.abort(); app.quit() }, Math.max(1, p.deadline - Date.now()))
@@ -116,6 +116,7 @@ async function run() {
   assert.ok(Date.now() < p.deadline, 'Native interaction proof deadline elapsed')
   assert.deepEqual(state.errors, [], 'Native interaction callbacks reported errors')
   for (const event of ['action-0', 'action-1', 'action-2']) assert.ok(state.events.includes(event), 'Missing native action ' + event)
+  assert.ok(state.events.filter(event => event === 'action-0').length >= 2, 'Primary click and shortcut must both be observed')
   assert.equal(state.fileSelected, true); assert.equal(state.fileCancelled, true)
   assert.ok(state.tracking.includes(true) && state.tracking.includes(false), 'Native menu tracking did not open and close')
   finishing = true; lifetime.abort(); controller.close(); controller = undefined
@@ -141,7 +142,7 @@ export async function prepareNativeInteractionPreview(root, scope) {
   const scene = join(root, 'native-interaction-scene'); mkdirSync(scene, { mode: 0o700 })
   const fixtureFile = join(scene, 'private-fixture.txt'), fixture = Buffer.from('Private native interaction fixture.\n')
   writeFileSync(fixtureFile, fixture, { mode: 0o600, flag: 'wx' })
-  const html = '<!doctype html><html style="color-scheme:dark"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>Native Interaction Receipt</title><style>html,body{margin:0;width:100%;height:100%;background:#151515;color:#f5f5f5;font:16px -apple-system,sans-serif}main{padding:36px}h1{font-size:25px}p{margin:13px 0;color:#c9c9c9}</style></head><body data-proof-mode="native-interaction"><main id="receipt"><h1>Native Interaction Receipt</h1><p>Waiting for native interaction…</p></main></body></html>'
+  const html = `<!doctype html><html style="color-scheme:dark"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>Native Interaction Receipt</title><style>html,body{margin:0;width:100%;height:100%;background:#151515;color:#f5f5f5;font:16px -apple-system,sans-serif}main{padding:24px}h1{font-size:25px;margin:0 0 16px}p{color:#c9c9c9;line-height:1.45}ol{padding-left:24px}li{margin:9px 0;line-height:1.45}#receipt{border-top:1px solid #444;padding-top:18px;margin-top:22px}#receipt h1{font-size:18px}#receipt p{margin:7px 0;font-size:13px}</style></head><body data-proof-mode="native-interaction"><main><h1>Mac Menu Check</h1><section id="guide"><p>Use the <strong>TT</strong> menu at the top right of your screen. Keep this window open while following these steps.</p><ol><li>Open <strong>TT</strong> and choose <strong>Primary Action</strong>.</li><li>Open the menu again and press <strong>Command + K</strong>.</li><li>Open it again and press <strong>Command + Option + K</strong>.</li><li>Open <strong>Nested Menu</strong>, then choose <strong>Nested Action</strong>.</li><li>Choose <strong>Choose Test File</strong>, select only <strong>private-fixture.txt</strong>, then click <strong>Open</strong>.</li><li>Choose <strong>Cancel Test File</strong>, then click <strong>Cancel</strong>.</li></ol><p>I will watch the results and close the app when the check finishes.</p></section><section id="receipt"><h1>Native Interaction Receipt</h1><p>Waiting for native interaction…</p></section></main></body></html>`
   writeFileSync(join(scene, 'receipt.html'), html, { mode: 0o600, flag: 'wx' })
   const nativePath = join(repo, 'dist/user-raycast/menu-native.node'), nativeBytes = readFileSync(nativePath)
   const prepared = { nativeInteraction: true, nativeInteractionApproval: approved, scene, fixtureFile, fixtureSha256: hash(fixture), nativePath, nativeSha256: hash(nativeBytes),
@@ -206,6 +207,7 @@ export async function captureNativeInteractionPreview(root, scope) {
     const state = await waitForFile('native-interaction-state.json', value => value.rootPid === plan.owned.rootPid && value.closed === true)
     assert.equal(state.title, ready.title); assert.deepEqual(state.errors, [])
     for (const event of ['action-0', 'action-1', 'action-2']) assert.ok(state.events.includes(event), 'Missing observed action ' + event)
+    assert.ok(state.events.filter(event => event === 'action-0').length >= 2, 'Primary click and shortcut must both be observed')
     assert.equal(state.fileSelected, true); assert.equal(state.fileCancelled, true)
     assert.ok(state.tracking.includes(true) && state.tracking.includes(false))
     assert.equal(hash(readFileSync(prepared.fixtureFile)), prepared.fixtureSha256, 'Private fixture changed')
