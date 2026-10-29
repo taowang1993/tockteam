@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 package8bf8728f:actualsealedNode/API/child12commandmatrix9Ready/3independentproviderprerequisites plus11controlledactioninvocations across9readyrows,54actors stopped/4748or4749protectedfiles/9digests/packagepayloads unchanged. Current sourceManager matches productbuild; noactualFullMainThirdParty/native/account/installed/human proof.741pins37groups239entries/all238preserved; full131clause/native/provider/systeminstalled/human goal incomplete.",
+  "checkpoint": "October29 7ea4b536 Form tag Backspace + Chromium blur correction;132 affected checks/noEmit + real owned browser GREEN. Prior packaged evidence stays revision-bound. Internal command links in progress; full131clause/native/provider/systeminstalled/human goal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -69,11 +69,11 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "57d9784007a41d08a596f081558449d078f1409fc90f437c05da11a4114d4c66"
+      "sha256": "41b4eaafb922d630230dc6fa49259c36263930f534bd9cc7d74ef48d8327522d"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
-      "sha256": "c6105ea4313f664c8f6b3d6ecf68e408ed0d746900b15d987e924ab7de4fcb79"
+      "sha256": "e81a8816f4b6e843bfe0cce58d479b789b6464f4d4c93ae72aea4a33f660a805"
     },
     {
       "path": "src/user-raycast-files.ts",
@@ -1016,7 +1016,7 @@
     },
     {
       "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
-      "sha256": "f6a1bd86244b58d11014edefbd2e219c42346d3360df3bcb6ca0dbebf999ebec"
+      "sha256": "038102c65b2c631f729a395d8eb633d69c754a68ca5ad606175c72f1ae516ac8"
     },
     {
       "path": "tests/user-raycast-form-renderer.test.ts",
@@ -3033,7 +3033,7 @@
     },
     {
       "path": "scripts/user-raycast-form-keys-proof.mjs",
-      "sha256": "b9309b006578e24eb101f67c343419471395403ba68af428555944929194d0fd"
+      "sha256": "3cff11ea6651e304f13e76b61af251824c28351a8521cb13e2b33b089e047267"
     }
   ],
   "verification": {
@@ -13081,6 +13081,16 @@
       "fullMainThirdPartyExecution": false,
       "realNativeEffects": false,
       "fullAcceptance": false
+    },
+    "formTagBackspace": {
+      "date": "2026-10-29",
+      "checkpoint": "7ea4b536b621d192bac3f2e9893b543a76894ecf",
+      "issue": "tockteam-qwzg.8.3.14.2",
+      "report": ".beads/reports/2026-10-29-raycast-tag-backspace.md",
+      "proof": ".beads/reports/2026-10-29-raycast-tag-backspace/proof.json",
+      "proofSha256": "f3752a0a39744fe5336c29b03b0cf4c1b3e3b6de61201d0acfade80ad2c558cf",
+      "source": "Focused-tag Backspace reuses current field editing and query focus moves before Chromium detaches the tag; other Form controls retain editing Backspace. Two public DOM RED,25 GREEN then132 affected GREEN; real browser RED (synchronous blur) to GREEN,10actors stopped/4741protected unchanged.",
+      "limitations": "Offline first-party child/Manager/renderer only; no native keyboard/accessibility, installed or full-goal acceptance."
     }
   },
   "requirements": [
