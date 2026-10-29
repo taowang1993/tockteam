@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 producta40ed481 responsive refresh/savedrestorecc180a2d retained; test-only583e3a6a awaits all affected Main callers.250focused/noEmit/all3refs0findings; earlier803file broad result retained with26fixture failures/timeouts+1unrelated display refusal; fresh final barrier pending.753pins37groups131clauses262verificationentries; fullacceptancefalse.",
+  "checkpoint": "October29 current Mac package at c98ba9c9 includes restorationcc180a2d and refresha40ed481.2484stableinputs205outputs2Mainchanges292383stageunchanged;24build/package+116inactiveDesktop+57controlledmatrixactorsstopped.5470rootpass45skip1unrelateddisplayrefusal0cancel/tsc0.9Ready3providerstops11controlledoutcomes.753pins37groups131clauses264verificationentries; native/provider/installed/human/fullgoal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -13355,6 +13355,53 @@
       "proof": ".beads/reports/2026-10-29-raycast-current-member-evidence-callers.json",
       "proofSha256": "5d68d962d8eb9221a0c1de5b204746a933f2ba5001f14b077a3fe41fe881dcea",
       "result": "503evidence/621refs/131clauses37groups rechecked after7test changes; dispositions and all historical gates retained, completionfalse."
+    },
+    "refreshCurrentMacBuild": {
+      "checkpoint": "c98ba9c991ae154f7ae9a2d6cd7e63b9fea4f097",
+      "report": ".beads/reports/2026-10-29-raycast-refresh-current-mac-package.md",
+      "proof": ".beads/reports/2026-10-29-raycast-refresh-current-mac-package/proof.json",
+      "proofSha256": "9adc944da0625bd632c8112715ba033aa88557c522213a40470d40ae9467f908",
+      "inputCount": 2484,
+      "outputs": 205,
+      "changedOutputs": [
+        "dist/main.js",
+        "dist/main.js.map"
+      ],
+      "stageEntries": 292383,
+      "stageChanged": 0,
+      "buildActors": 24,
+      "desktopActors": 116,
+      "matrixActors": 57,
+      "cleanQuits": 2,
+      "thirdPartyReady": 9,
+      "providerStops": 3,
+      "controlledOutcomes": 11,
+      "installed": false,
+      "fullAcceptance": false
+    },
+    "refreshFinalBoundedRoot": {
+      "checkpoint": "c98ba9c991ae154f7ae9a2d6cd7e63b9fea4f097",
+      "proof": ".beads/reports/2026-10-29-raycast-refresh-current-mac-package/proof.json",
+      "rootResult": {
+        "path": ".cache/raycast-root-refresh-r2-20261029.noindex/root-result.json",
+        "sha256": "13f49de8feff3cee5ecf587b0e08d2769c77f7baff88e83c41a7837bfdc48d20",
+        "bytes": 1141107
+      },
+      "integrity": {
+        "path": ".cache/raycast-root-refresh-r2-20261029.noindex/integrity.json",
+        "sha256": "2232769f003fc6516ce58149cf8a5f4d086a83c56c6ffbd0eca1a5fcfc1cc18d",
+        "bytes": 295
+      },
+      "selectedFiles": 803,
+      "total": 5516,
+      "passed": 5470,
+      "skipped": 45,
+      "unrelatedDisplayGuardRefusals": 1,
+      "canceled": 0,
+      "provingExitCode": 1,
+      "typecheckExitCode": 0,
+      "rootActorsStopped": 1686,
+      "wholeRootPass": false
     }
   },
   "requirements": [
@@ -15558,6 +15605,15 @@
           ".beads/reports/2026-10-29-raycast-current-root-checks.md"
         ],
         "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      },
+      "currentMacAfterRosterFixes": {
+        "checkpoint": "c98ba9c991ae154f7ae9a2d6cd7e63b9fea4f097",
+        "report": ".beads/reports/2026-10-29-raycast-refresh-current-mac-package.md",
+        "privatePackage": true,
+        "composedDesktop": true,
+        "controlledMatrix": true,
+        "installed": false,
         "fullAcceptance": false
       }
     }
