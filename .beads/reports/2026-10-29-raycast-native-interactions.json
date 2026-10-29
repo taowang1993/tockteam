@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-29",
+  "checkpoint": "ae77a04053b45cc41b8e44d323daafa8ef876f13",
+  "issue": "tockteam-qwzg.8.14.2.1.4",
+  "confirmedCodeFindingsCount": 0,
+  "confirmedCodeFindings": [],
+  "runs": [
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-VWDa7r",
+      "receipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-VWDa7r/result.json",
+        "sha256": "29e4730074b1ad726267459be3c394f83b5d9e64eeb40a4006fb9e4d532eef1c"
+      },
+      "stateReceipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-VWDa7r/native-interaction-state.json",
+        "sha256": "23e4c9ae4dc89f7da59756c8cefdfeaf64455c99931a03545dd25a20a5398965"
+      },
+      "startedAt": "2026-10-29T11:20:34.780Z",
+      "endedAt": "2026-10-29T11:29:20.349Z",
+      "revision": "10d5cc8c9a3aa608867148784f8e47822edfc042",
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "observedActors": [
+        {
+          "pid": 24572,
+          "parent": 24552,
+          "group": 24572,
+          "birth": "Thu Oct 29 19:20:35 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/raycast-main-display.noindex-VWDa7r/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=60614 /private/tmp/raycast-main-display.noindex-VWDa7r/main-display-entry.mjs"
+        },
+        {
+          "pid": 24577,
+          "parent": 24572,
+          "group": 24572,
+          "birth": "Thu Oct 29 19:20:35 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-main-display.noindex-VWDa7r/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,5829220857850519094,2743322575244356788,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,1274919881235398607,15503528227685954254,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=31"
+        },
+        {
+          "pid": 24578,
+          "parent": 24572,
+          "group": 24572,
+          "birth": "Thu Oct 29 19:20:35 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-main-display.noindex-VWDa7r/user-data --shared-files --field-trial-handle=1718379636,r,5829220857850519094,2743322575244356788,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,1274919881235398607,15503528227685954254,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=33"
+        },
+        {
+          "pid": 24579,
+          "parent": 24572,
+          "group": 24572,
+          "birth": "Thu Oct 29 19:20:35 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-main-display.noindex-VWDa7r/user-data --app-path=/private/tmp/raycast-main-display.noindex-VWDa7r --enable-sandbox --remote-debugging-port=60614 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778319899239 --launch-time-ticks=3494515739239 --shared-files --field-trial-handle=1718379636,r,5829220857850519094,2743322575244356788,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,1274919881235398607,15503528227685954254,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=55"
+        },
+        {
+          "pid": 24581,
+          "parent": 24552,
+          "group": 24581,
+          "birth": "Thu Oct 29 19:20:35 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs capture /private/tmp/raycast-main-display.noindex-VWDa7r"
+        }
+      ],
+      "protectedFileCount": 4784,
+      "changedProtectedFiles": [],
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "securityAgentAppeared": false,
+      "publication": false,
+      "failure": "Error: Capture exited 1/null: \nDevTools listening on ws://127.0.0.1:60614/devtools/browser/2ab45078-350c-4d02-8f31-7f5c864a807c\n2026-10-29 19:24:55.746 Electron[24572:91228580] error messaging the mach port for IMKCFRunLoopWakeUpReliable\nfile:///Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs:177\n    throw new Error('Timed out waiting for ' + name)\n          ^\n\nError: Timed out waiting for native-interaction-observed.json\n    at waitForFile (file:///Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs:177:11)\n    at async captureNativeInteractionPreview (file:///Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs:205:22)\n    at async file:///Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs:242:5\n\nNode.js v24.20.0\n\n    at ChildProcess.<anonymous> (file:///Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs:174:172)\n    at ChildProcess.wrapper (node:events:639:12)\n    at ChildProcess.emit (node:events:514:28)\n    at maybeClose (node:internal/child_process:1141:16)\n    at ChildProcess._handle.onexit (node:internal/child_process:306:5)",
+      "state": {
+        "rootPid": 24572,
+        "title": "TT Native Interaction raycast-main-display.noindex-VWDa7r 24572",
+        "nativeInteraction": true,
+        "events": [
+          "action-0",
+          "action-0",
+          "action-1",
+          "action-2",
+          "action-3",
+          "action-3",
+          "action-3"
+        ],
+        "tracking": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "fileSelected": true,
+        "fileCancelled": false,
+        "errors": [],
+        "closed": false,
+        "fixtureSha256": "4ac22e530677101034902a4ce4de037a4fdb960f987e6cc54422551dfe358cba"
+      }
+    },
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-q4vM8U",
+      "receipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-q4vM8U/result.json",
+        "sha256": "557d1beabd540e3de600d995805c7f42b5b431ab395468b9bbb00be671b8a7e5"
+      },
+      "stateReceipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-q4vM8U/native-interaction-state.json",
+        "sha256": "7d7210d314367944a14fde1b1eb5d7b549b5166eadd6377362619f288fe00d86"
+      },
+      "startedAt": "2026-10-29T11:31:04.101Z",
+      "endedAt": "2026-10-29T11:39:49.795Z",
+      "revision": "10d5cc8c9a3aa608867148784f8e47822edfc042",
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "observedActors": [
+        {
+          "pid": 27648,
+          "parent": 27626,
+          "group": 27648,
+          "birth": "Thu Oct 29 19:31:04 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/raycast-main-display.noindex-q4vM8U/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=61237 /private/tmp/raycast-main-display.noindex-q4vM8U/main-display-entry.mjs"
+        },
+        {
+          "pid": 27654,
+          "parent": 27648,
+          "group": 27648,
+          "birth": "Thu Oct 29 19:31:04 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-main-display.noindex-q4vM8U/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,4465343336496939860,585231423280622932,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,16689516476127995423,4209813194026375609,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=25"
+        },
+        {
+          "pid": 27655,
+          "parent": 27648,
+          "group": 27648,
+          "birth": "Thu Oct 29 19:31:04 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-main-display.noindex-q4vM8U/user-data --shared-files --field-trial-handle=1718379636,r,4465343336496939860,585231423280622932,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,16689516476127995423,4209813194026375609,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=33"
+        },
+        {
+          "pid": 27656,
+          "parent": 27648,
+          "group": 27648,
+          "birth": "Thu Oct 29 19:31:04 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-main-display.noindex-q4vM8U/user-data --app-path=/private/tmp/raycast-main-display.noindex-q4vM8U --enable-sandbox --remote-debugging-port=61237 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778319904243 --launch-time-ticks=3495144843735 --shared-files --field-trial-handle=1718379636,r,4465343336496939860,585231423280622932,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,16689516476127995423,4209813194026375609,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=57"
+        },
+        {
+          "pid": 27658,
+          "parent": 27626,
+          "group": 27658,
+          "birth": "Thu Oct 29 19:31:04 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs capture /private/tmp/raycast-main-display.noindex-q4vM8U"
+        }
+      ],
+      "protectedFileCount": 4784,
+      "changedProtectedFiles": [],
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "securityAgentAppeared": false,
+      "publication": false,
+      "failure": "Error: Capture exited 1/null: \nDevTools listening on ws://127.0.0.1:61237/devtools/browser/85a1f8a9-d979-4d00-ac57-2541cd3b3d81\nfile:///Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs:177\n    throw new Error('Timed out waiting for ' + name)\n          ^\n\nError: Timed out waiting for native-interaction-observed.json\n    at waitForFile (file:///Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs:177:11)\n    at async captureNativeInteractionPreview (file:///Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs:205:22)\n    at async file:///Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs:242:5\n\nNode.js v24.20.0\n\n    at ChildProcess.<anonymous> (file:///Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs:174:172)\n    at ChildProcess.wrapper (node:events:639:12)\n    at ChildProcess.emit (node:events:514:28)\n    at maybeClose (node:internal/child_process:1141:16)\n    at ChildProcess._handle.onexit (node:internal/child_process:306:5)",
+      "state": {
+        "rootPid": 27648,
+        "title": "TT Native Interaction raycast-main-display.noindex-q4vM8U 27648",
+        "nativeInteraction": true,
+        "events": [],
+        "tracking": [],
+        "fileSelected": false,
+        "fileCancelled": false,
+        "errors": [],
+        "closed": false,
+        "fixtureSha256": "4ac22e530677101034902a4ce4de037a4fdb960f987e6cc54422551dfe358cba"
+      }
+    },
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-EpTMHX",
+      "receipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-EpTMHX/result.json",
+        "sha256": "6442a2486da593ad5125a7696b3789eee34b5ea6f9158dd11b5e2aedee50714a"
+      },
+      "stateReceipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-EpTMHX/native-interaction-state.json",
+        "sha256": "b920b715c27751616ae0e1dc49db78cc5d67e7e1c9bde3f4876054ee4548173f"
+      },
+      "startedAt": "2026-10-29T11:47:19.682Z",
+      "endedAt": "2026-10-29T11:52:44.030Z",
+      "revision": "ae77a04053b45cc41b8e44d323daafa8ef876f13",
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "observedActors": [
+        {
+          "pid": 31250,
+          "parent": 31189,
+          "group": 31250,
+          "birth": "Thu Oct 29 19:47:19 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/raycast-main-display.noindex-EpTMHX/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=62450 /private/tmp/raycast-main-display.noindex-EpTMHX/main-display-entry.mjs"
+        },
+        {
+          "pid": 31255,
+          "parent": 31250,
+          "group": 31250,
+          "birth": "Thu Oct 29 19:47:20 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-main-display.noindex-EpTMHX/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,13148066770113292966,16282470805173736985,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,18239802626318261145,9340628375768867581,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=31"
+        },
+        {
+          "pid": 31256,
+          "parent": 31250,
+          "group": 31250,
+          "birth": "Thu Oct 29 19:47:20 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-main-display.noindex-EpTMHX/user-data --shared-files --field-trial-handle=1718379636,r,13148066770113292966,16282470805173736985,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,18239802626318261145,9340628375768867581,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=33"
+        },
+        {
+          "pid": 31257,
+          "parent": 31250,
+          "group": 31250,
+          "birth": "Thu Oct 29 19:47:20 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-main-display.noindex-EpTMHX/user-data --app-path=/private/tmp/raycast-main-display.noindex-EpTMHX --enable-sandbox --remote-debugging-port=62450 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778319912119 --launch-time-ticks=3496120645489 --shared-files --field-trial-handle=1718379636,r,13148066770113292966,16282470805173736985,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,18239802626318261145,9340628375768867581,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=57"
+        },
+        {
+          "pid": 31272,
+          "parent": 31189,
+          "group": 31272,
+          "birth": "Thu Oct 29 19:47:20 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs capture /private/tmp/raycast-main-display.noindex-EpTMHX"
+        }
+      ],
+      "protectedFileCount": 4784,
+      "changedProtectedFiles": [],
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "securityAgentAppeared": false,
+      "publication": false,
+      "failure": "Error: Capture exited null/SIGTERM: \nDevTools listening on ws://127.0.0.1:62450/devtools/browser/8e72f9a4-2a96-4427-bb7b-ad022f1e5aad\n2026-10-29 19:50:00.052 Electron[31250:91277017] error messaging the mach port for IMKCFRunLoopWakeUpReliable\n\n    at ChildProcess.<anonymous> (file:///Users/taowang/projects/tockteam/scripts/user-raycast-main-display-proof.mjs:174:172)\n    at ChildProcess.wrapper (node:events:639:12)\n    at ChildProcess.emit (node:events:514:28)\n    at maybeClose (node:internal/child_process:1141:16)\n    at ChildProcess._handle.onexit (node:internal/child_process:306:5)",
+      "state": {
+        "rootPid": 31250,
+        "title": "TT Native Interaction raycast-main-display.noindex-EpTMHX 31250",
+        "nativeInteraction": true,
+        "events": [
+          "action-4",
+          "action-4",
+          "action-0",
+          "action-0",
+          "action-1",
+          "action-2",
+          "action-3",
+          "action-4"
+        ],
+        "tracking": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "fileSelected": true,
+        "fileCancelled": true,
+        "errors": [
+          "AssertionError [ERR_ASSERTION]: Only the private proof fixture is accepted\n+ actual - expected\n\n+ '/private/tmp/raycast-main-display.noindex-EpTMHX/native-interaction-scene/receipt.html'\n- '/private/tmp/raycast-main-display.noindex-EpTMHX/native-interaction-scene/private-fixture.txt'\n\n    at chooseFile (file:///private/tmp/raycast-main-display.noindex-EpTMHX/entry.mjs:8618:14)",
+          "AssertionError [ERR_ASSERTION]: Native interaction callbacks reported errors\n+ actual - expected\n\n+ [\n+   'AssertionError [ERR_ASSERTION]: Only the private proof fixture is accepted\\n' +\n+     '+ actual - expected\\n' +\n+     '\\n' +\n+     \"+ '/private/tmp/raycast-main-display.noindex-EpTMHX/native-interaction-scene/receipt.html'\\n\" +\n+     \"- '/private/tmp/raycast-main-display.noindex-EpTMHX/native-interaction-scene/private-fixture.txt'\\n\" +\n+     '\\n' +\n+     '    at chooseFile (file:///private/tmp/raycast-main-display.noindex-EpTMHX/entry.mjs:8618:14)'\n+ ]\n- []\n\n    at run (file:///private/tmp/raycast-main-display.noindex-EpTMHX/entry.mjs:8724:10)"
+        ],
+        "closed": true,
+        "fixtureSha256": "4ac22e530677101034902a4ce4de037a4fdb960f987e6cc54422551dfe358cba",
+        "fixtureUnchanged": true
+      }
+    }
+  ],
+  "actualInteractionEvidence": {
+    "userResponse": "Done",
+    "primaryClickAndShortcut": "Two action-0 callbacks, consistent with the instructed mouse click and Command+K",
+    "alternate": "action-1 callback after instructed Command+Option+K",
+    "nested": "action-2 callback",
+    "privateFixtureSelection": true,
+    "fileDialogCancellation": true,
+    "menuTracking": {
+      "opens": 8,
+      "closes": 8
+    },
+    "nativeControllerClosePathCompleted": true,
+    "fixtureUnchanged": true
+  },
+  "strictReceipt": {
+    "passed": false,
+    "reason": "The run retains one earlier rejected selection of the fixture HTML guide; guarded finish added its expected nonempty-error assertion. No clean observed-success signal or canonical screenshot was produced.",
+    "observation": {
+      "path": "/private/tmp/raycast-main-display.noindex-EpTMHX/parent-observation.json",
+      "sha256": "46616a0d91d98f8d1faa9557619a5a3d131b00fc60f118777c6c40af5056bcad",
+      "userConfirmedDone": true,
+      "allRequiredInteractionsPresent": true,
+      "strictCleanReceipt": false,
+      "reason": "Earlier selection of receipt.html rejected by fixture guard",
+      "state": {
+        "rootPid": 31250,
+        "title": "TT Native Interaction raycast-main-display.noindex-EpTMHX 31250",
+        "nativeInteraction": true,
+        "events": [
+          "action-4",
+          "action-4",
+          "action-0",
+          "action-0",
+          "action-1",
+          "action-2",
+          "action-3",
+          "action-4"
+        ],
+        "tracking": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "fileSelected": true,
+        "fileCancelled": true,
+        "errors": [
+          "AssertionError [ERR_ASSERTION]: Only the private proof fixture is accepted\n+ actual - expected\n\n+ '/private/tmp/raycast-main-display.noindex-EpTMHX/native-interaction-scene/receipt.html'\n- '/private/tmp/raycast-main-display.noindex-EpTMHX/native-interaction-scene/private-fixture.txt'\n\n    at chooseFile (file:///private/tmp/raycast-main-display.noindex-EpTMHX/entry.mjs:8618:14)"
+        ],
+        "closed": false,
+        "fixtureSha256": "4ac22e530677101034902a4ce4de037a4fdb960f987e6cc54422551dfe358cba"
+      },
+      "stateSha256": "0d49ad19b0c95b5e4aeec8fe1004a1b3fd37d18ccd3e152ca516da0b2184129e"
+    },
+    "finishSignal": {
+      "finish": true,
+      "rootPid": 31250
+    },
+    "stopObservation": {
+      "path": "/private/tmp/raycast-main-display.noindex-EpTMHX/capture-stop-observation.json",
+      "sha256": "298659f5dc8a7d0c3e56df9ab75125c3fd9122c1ab685264d1f648b741bb9eb3",
+      "target": {
+        "pid": 31272,
+        "parent": 31189,
+        "group": 31272,
+        "birth": "Thu Oct 29 19:47:20 2026",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs capture /private/tmp/raycast-main-display.noindex-EpTMHX"
+      },
+      "parent": {
+        "pid": 31189,
+        "parent": 62100,
+        "group": 31189,
+        "birth": "Thu Oct 29 19:47:18 2026",
+        "command": ".stage/node-runtime/bin/node scripts/user-raycast-main-display-proof.mjs --main-display-authorized --authorization-text=You can use the main display. --authorization-date=2026-10-26 --scene=native-interaction --native-interaction-approved --native-authorization-text=Allow These Mac Checks; Yes, Guide Me; I Made Room; I do not see the window anymore. --native-authorization-date=2026-10-29 --playwright-module=/Users/taowang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json"
+      },
+      "reason": "Strict receipt remains failed after genuine interactions plus rejected wrong test file; native Main already closed controller and fixture unchanged"
+    }
+  },
+  "sourcePins": [
+    {
+      "path": "scripts/user-raycast-main-display-proof.mjs",
+      "sha256": "8072e30bff714c7430788233420e5c2228143efde2195359faa899ef2108a5e4",
+      "bytes": 16511
+    },
+    {
+      "path": "tests/user-raycast-main-display-proof.test.ts",
+      "sha256": "d2e565d3996f0e745ad4d575f2c76c9147af1ed31a16eee97c849dfcca9ff3ca",
+      "bytes": 4808
+    }
+  ],
+  "verification": {
+    "timing": {
+      "workMinutes": 30,
+      "captureMinutes": 29,
+      "finishLeadSeconds": 15,
+      "scopeReceipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-EpTMHX/scope.json",
+        "sha256": "1a4b111e1e783100fc3e9c5ca275c4d402641286e8f54a03225df06714d93949"
+      },
+      "capturePlanReceipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-EpTMHX/capture-plan.json",
+        "sha256": "736093ca38cc8a26cb891cecd2d0ccbe6d033ef71ea3aa411dfb94a7f4ba84af"
+      },
+      "appliesOnlyTo": "Separately approved manual native-interaction scene; automated scenes retain 10-minute work and 9-minute capture windows"
+    },
+    "red": {
+      "command": ".stage/node-runtime/bin/node --test --test-name-pattern='manual native checks have' tests/user-raycast-main-display-proof.test.ts",
+      "result": "Selected new behavior test failed as intended: workMs undefined rather than 1800000",
+      "log": {
+        "path": "/tmp/raycast-native-manual-timeout-red-20261029.log",
+        "sha256": "c3423634dd29c501bf288a1c032e6d4feebb1610a3f24d4665ee60a030fa15af"
+      }
+    },
+    "green": {
+      "command": ".stage/node-runtime/bin/node --test tests/user-raycast-native-interaction-proof.test.ts tests/user-raycast-main-display-proof.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-mac-menu.test.ts",
+      "passed": 34,
+      "failed": 0,
+      "log": {
+        "path": "/tmp/raycast-native-manual-timeout-green-20261029.log",
+        "sha256": "bcb984069cc2650a81defd3d52e1527543af1fcf4a70c85a15fc8a270a3b0380"
+      }
+    },
+    "typecheck": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exitCode": 0,
+      "log": {
+        "path": "/tmp/raycast-native-manual-timeout-typecheck-20261029.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "review": {
+      "path": "/tmp/raycast-native-manual-timeout-review-20261029.json",
+      "sha256": "d0ff4c17368e8422d729f4186393fd854584b22264cceaccf9a5cb14a55274dd",
+      "confirmedFindingsCount": 0
+    }
+  },
+  "limitations": [
+    "The six requested interactions are evidenced; a strict clean full-run capture is not. Preserve the rejected file selection rather than clear it.",
+    "No captured popup pixels, native accessibility/contrast/special-key matrix or installed-app acceptance is added.",
+    "The fixture directly uses production menu/file adapters but does not exercise an actual third-party command or full Manager/native integration.",
+    "All three runs are terminal. Their five observed actors each stopped, protected files remained unchanged, and SecurityAgent did not appear. Do not probe retired actors.",
+    "Only disposable verification timing changed; production code, installed app, prior private package and exact approved nine output digests remain unchanged.",
+    "Native parent, provider/system-installed/human and whole-goal acceptance remain incomplete."
+  ]
+}
