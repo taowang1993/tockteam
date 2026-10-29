@@ -41,6 +41,7 @@ async function setup(onEvent?: (event: any) => unknown) {
   const document = dom.window.document as Document
   let listener: ((message: UserRaycastMessage) => void) | undefined
   const events: any[] = []
+  let closeRequests = 0
   const emit = (revision: number, tree: unknown, type: 'ready' | 'patch' = 'patch') => listener?.({ type, extensionId: 'form-choice-picker', sessionId: 'session-1', revision, root: tree })
   const outcome = (succeeded = true, message = '', eventId = 'action-0') => listener?.({ type: 'outcome', extensionId: 'form-choice-picker', sessionId: 'session-1', revision: 0, eventId, succeeded, message })
   const applyTheme = (projection: LauncherThemeProjection): void => {
@@ -53,7 +54,7 @@ async function setup(onEvent?: (event: any) => unknown) {
   applyTheme({ mode: 'dark', skinId: null, revision: 0 })
   const bridge = {
     userRaycastState: async () => ({ digest: 'a'.repeat(64), enabled: true, installed: true, hasPrevious: false }),
-    userRaycastOpen: async () => emit(0, root, 'ready'), userRaycastClose: async () => {},
+    userRaycastOpen: async () => emit(0, root, 'ready'), userRaycastClose: async () => { closeRequests++ },
     userRaycastEvent: async (event: any) => { events.push(event); await onEvent?.(event) },
     onUserRaycastView: (callback: (message: UserRaycastMessage) => void) => { listener = callback; return () => { listener = undefined } },
   } as unknown as LauncherPreloadBridge
@@ -61,7 +62,7 @@ async function setup(onEvent?: (event: any) => unknown) {
   document.body.append(view.element); await flush()
   document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="open"]')!.click(); await flush()
   return {
-    dom, document, events, emit, outcome, view, applyTheme,
+    dom, document, events, emit, outcome, view, applyTheme, closeRequests: () => closeRequests,
     picker: (title: string) => { const input = document.querySelector<HTMLInputElement>(`input[role="combobox"][aria-label="Search ${title}"]`); assert.ok(input, `${title} search field is rendered`); return input },
     listbox: (title: string) => {
       const input = document.querySelector<HTMLInputElement>(`input[role="combobox"][aria-label="Search ${title}"]`)
@@ -150,6 +151,56 @@ test('horizontal choice keys preserve open query editing, modifiers, composition
     f.view.dispose()
     assert.equal(press(language), true)
     assert.equal(f.events.some(event => event.kind === 'fieldChanged'), false)
+  } finally { f.close() }
+})
+
+test('Backspace on a focused selected tag removes that tag without leaving the Form', async () => {
+  const f = await setup()
+  try {
+    f.emit(1, formTree('en', ['blue', 'red'])); await flush()
+    const colors = f.picker('Colors')
+    colors.focus(); colors.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }))
+    const red = f.document.querySelector<HTMLButtonElement>('button[aria-label="Remove Red"]')!
+    assert.equal(f.document.activeElement, red)
+    red.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true })); await flush()
+    assert.deepEqual(f.events.findLast(event => event.kind === 'fieldChanged')?.value, ['blue'])
+    assert.equal(f.closeRequests(), 0)
+    assert.equal(f.document.activeElement, colors)
+  } finally { f.close() }
+})
+
+test('Backspace on a Form picker trigger stays in the field without changing its choice', async () => {
+  const f = await setup()
+  try {
+    const trigger = f.document.querySelector<HTMLButtonElement>('button[aria-label="Show Language Choices"]')!
+    trigger.focus(); trigger.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true })); await flush()
+    assert.equal(f.closeRequests(), 0)
+    assert.equal(f.events.some(event => event.kind === 'fieldChanged'), false)
+  } finally { f.close() }
+})
+
+test('tag Backspace preserves modifier, composition, prevented, pending, and retired ownership', async () => {
+  const f = await setup()
+  try {
+    const remove = f.document.querySelector<HTMLButtonElement>('button[aria-label="Remove Red"]')!
+    remove.focus()
+    const press = (extra: KeyboardEventInit = {}, prevented = false) => {
+      const event = new f.dom.window.KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true, ...extra })
+      if (prevented) event.preventDefault()
+      remove.dispatchEvent(event)
+    }
+    for (const extra of [{ shiftKey: true }, { metaKey: true }, { ctrlKey: true }, { altKey: true }, { isComposing: true }, { keyCode: 229 }]) press(extra)
+    press({}, true); await flush()
+    assert.equal(f.events.some(event => event.kind === 'fieldChanged'), false)
+    assert.equal(f.closeRequests(), 0)
+    f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="action-0"]')!.click(); await flush()
+    assert.equal(remove.disabled, true)
+    press(); await flush()
+    assert.equal(f.events.some(event => event.kind === 'fieldChanged'), false)
+    f.outcome(); await flush()
+    f.view.dispose(); press(); await flush()
+    assert.equal(f.events.some(event => event.kind === 'fieldChanged'), false)
+    assert.equal(f.closeRequests(), 0)
   } finally { f.close() }
 })
 

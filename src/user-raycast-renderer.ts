@@ -1599,7 +1599,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (primary && !primary.disabled && !primary.closest('[hidden], [inert], [aria-hidden="true"]')) { event.preventDefault(); event.stopPropagation(); primary.click() }
       return
     }
-    if (event.key !== 'Escape' && !(event.key === 'Backspace' && !target?.closest('input, textarea, select, [data-user-raycast-file-field], [contenteditable]:not([contenteditable="false"])'))) return
+    const editingField = target?.closest('input, textarea, select, [data-user-raycast-file-field], [contenteditable]:not([contenteditable="false"])')
+      || formMode && target?.closest('[data-slot="field"]')
+    if (event.key !== 'Escape' && !(event.key === 'Backspace' && !editingField)) return
     event.preventDefault(); event.stopPropagation()
     if (preferences.opened) goBack()
     else if (event.key === 'Escape' && searchText && rendered.querySelector('input[aria-label="Search Extension"]') && active && !actionPending) {

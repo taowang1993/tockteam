@@ -179,6 +179,11 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
               const currentOption = Array.from(select.options).find(option => option.value === value)
               if (currentOption && remove.isConnected && !remove.disabled) { change(currentOption); search.focus() }
             })
+            remove.addEventListener('keydown', event => {
+              if (event.key !== 'Backspace' || event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.getModifierState('AltGraph')
+                || !current() || !remove.isConnected || remove.disabled) return
+              event.preventDefault(); event.stopPropagation(); remove.click()
+            })
             chip.append(text, remove); tag = { chip, text, remove }; tags.set(value, tag)
           }
           tag.text.textContent = option.textContent; tag.remove.setAttribute('aria-label', `Remove ${option.textContent}`); tag.remove.disabled = select.disabled
