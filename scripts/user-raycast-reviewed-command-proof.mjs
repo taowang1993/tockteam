@@ -125,7 +125,7 @@ export async function captureReviewedCommandPreview(root, scope) {
     }
     await capture('command-dark.png')
     if (prepared.reviewed.folder === 'google-chrome') {
-      await button('Actions').click(); await button('Create Quicklink').click()
+      await button('Actions').click(); await page.getByRole('option', { name: 'Create Quicklink', exact: true }).click()
       await page.getByRole('alert').filter({ hasText: 'Action.CreateQuicklink is unavailable in TockTeam' }).waitFor()
       await capture('unavailable-action-dark.png')
     } else {
