@@ -1,0 +1,158 @@
+{
+  "audit_date": "2026-10-29",
+  "scope": "Read-only review of command-count coverage, Linear OAuth/capacity scope, current limits, and related retention/responsiveness evidence.",
+  "plan_references": [
+    {
+      "path": ".beads/plans/2026-09-29-user-installable-raycast-compatibility.md",
+      "lines": "33-35",
+      "meaning": "Initial matrix acceptance is at least ten total varied pinned public commands, including view, no-view, menu, OAuth, and native-dependency cases; boot, render, actions, and effects are recorded separately. It does not name Linear as a required matrix command."
+    },
+    {
+      "path": ".beads/plans/2026-09-29-user-installable-raycast-compatibility.md",
+      "lines": "82-88",
+      "meaning": "Expanded target adopts documented Tinycast macOS scope. It prohibits taking over Raycast sign-in handlers and records the pre-existing Linear cleanup gate as blocked/unverified; this is not an instruction to execute Linear now."
+    },
+    {
+      "path": ".beads/plans/2026-09-29-user-installable-raycast-compatibility.md",
+      "lines": "106-110",
+      "meaning": "Installed candidates require bounded admission and source/build failure retention. Final acceptance depends on the original OAuth gate and a pinned real-command matrix; supported paths may be verified or explicitly excepted."
+    }
+  ],
+  "linear_issue_references": [
+    {
+      "id": "tockteam-qwzg.8.13.15",
+      "status": "OPEN",
+      "title": "Assess Linear Bundle Capacity From Actual SDK Output",
+      "evidence": "`bd --sandbox show` read-only output",
+      "acceptance_implication": "Measure actual output and record capacity separately from build defects; keep current 16 MiB/128-file and raw 64 MiB limits unchanged for this assessment; any capacity change needs public failure/retention checks and roster responsiveness evidence. It explicitly says no command/account execution or implicit runtime approval."
+    },
+    {
+      "id": "tockteam-qwzg.6",
+      "status": "IN_PROGRESS",
+      "title": "Support a measured OAuth extension without taking over Raycast links",
+      "evidence": "`bd --sandbox show` read-only output",
+      "acceptance_implication": "The broader OAuth gate requires one feasible pinned OAuth flow with cleanup or an honestly documented compatibility gate. Historical Linear pilot/cleanup evidence makes the Linear warning a tracked unresolved prerequisite, but neither this task nor current acceptance authorizes a new Linear run or sign-in. The cleanup task requires fresh explicit authority for account work."
+    },
+    {
+      "id": "tockteam-qwzg.6.6",
+      "status": "BLOCKED",
+      "title": "Investigate the Linear Automatic Cleanup Warning Offline",
+      "evidence": "`bd --sandbox show` read-only output",
+      "acceptance_implication": "Offline evidence distinguishes a confirmed false-success defect from the still-unexplained historical live warning; provider revocation remains unverified. The issue explicitly bars further account calls/sign-in absent fresh authority."
+    }
+  ],
+  "command_matrix": {
+    "evidence": ".beads/reports/2026-10-29-raycast-command-matrix.md:1-18 and .beads/reports/2026-10-29-raycast-command-matrix.json summary/matrix/notAdmitted",
+    "selected_command_count": 12,
+    "successfully_admitted_outputs": 9,
+    "ready_commands": 9,
+    "commands_with_representative_controlled_action": 9,
+    "provider_registration_blocked_before_ready": [
+      "spotify-player/nowPlayingMenuBar",
+      "slack/search",
+      "notion/search-page"
+    ],
+    "linear": "Not in the 12-command runtime matrix; its search-issues command is separately listed as not admitted.",
+    "acceptance_read": "The numeric at-least-ten count is covered (12 selected commands), and the selected set spans view/no-view/menu, provider-gated OAuth cases, and native-dependency cases. This is count coverage, not proof that ten commands reach Ready or finish actions/effects: nine reached Ready and recorded a controlled representative action; three provider-gated cases stopped before Ready. The plan requires outcome distinctions, not flattening these into ten successful commands."
+  },
+  "linear_capacity_measurement": {
+    "evidence": ".beads/reports/2026-10-29-raycast-reviewed-builds.md:13-18,23-25; .beads/reports/2026-10-29-raycast-reviewed-builds.json; `tockteam-qwzg.8.13.15` description",
+    "locked_sdk": "1.104.19",
+    "selected_command": "search-issues",
+    "files": 301,
+    "assets": 286,
+    "command_bundles": 14,
+    "raw_javascript_bytes": 222172154,
+    "executable_prefix_bytes_after_inline_map_removal": 43049428,
+    "current_admission": "Not admitted: exceeds 128 installed files, 16 MiB installed payload, and aggregate 64 MiB raw command read ceiling. No source/assets were silently dropped; no runtime was approved."
+  },
+  "capacity_limits": {
+    "explicit_user_choice_in_agreed_plan": false,
+    "evidence": "The plan specifies bounded no-follow file/archive admission but does not select numeric 16 MiB or 128-file values. Those are current implementation limits; the open .8.13.15 assessment task currently says keep them unchanged while investigating, so changing them is outside this audit and requires parent decision plus its acceptance evidence.",
+    "source_constants": [
+      {
+        "path": "src/user-raycast-install.ts:27-30",
+        "values": "MAX_FILES=128; MAX_ENTRIES=128*9; MAX_BYTES=16 MiB"
+      },
+      {
+        "path": "src/user-raycast-install.ts:619-621",
+        "values": "Install payload must leave 4 KiB for selection metadata."
+      },
+      {
+        "path": "src/user-raycast-build-output.ts:8",
+        "values": "Aggregate raw command input ceiling 64 MiB."
+      },
+      {
+        "path": "src/user-raycast-build-output.ts:40-55",
+        "values": "127 payload-file ceiling, 16 MiB minus 4 KiB installed payload ceiling, and each command read capped by min(16 MiB minus reserve, remaining aggregate 64 MiB)."
+      },
+      {
+        "path": "src/trusted-raycast-artifact-admission.ts:9",
+        "values": "Default derived-file read bound 16 MiB."
+      },
+      {
+        "path": "src/user-raycast-source-limits.ts:1",
+        "values": "Separate public-source review bounds: 512 files, 1024 entries, 16 MiB, 180 seconds; these are not installed bundle limits."
+      }
+    ]
+  },
+  "failure_retention_and_capacity_evidence": [
+    {
+      "path": "tests/user-raycast-source-capacity.test.ts:42-105",
+      "covers": "Public source capacity failures retain the last reviewed candidate and its bytes."
+    },
+    {
+      "path": "tests/user-raycast-source-capacity.test.ts:139-163",
+      "covers": "Built-reader 128-file boundary and reservation of a selection-metadata file before installation."
+    },
+    {
+      "path": "tests/user-raycast-source-output.test.ts:236-283",
+      "covers": "Inline-map raw bytes can exceed installed payload while raw SDK output stays unchanged; 64 MiB aggregate raw-read limit is checked."
+    },
+    {
+      "path": "tests/user-raycast-install.test.ts:50-71,119-145",
+      "covers": "Previous-install recovery and interrupted update retain approved bytes/version."
+    },
+    {
+      "path": "tests/user-raycast-catalog.test.ts:144-205,266-277",
+      "covers": "Catalog publication/retry and cold recovery preserve current/previous identities and bytes."
+    }
+  ],
+  "responsiveness_evidence": [
+    {
+      "path": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md:11-20",
+      "evidence": "Near-limit benchmark used 64 installations plus legacy, each with current and previous near-16 MiB snapshots; original synchronous Settings read caused 1.93-1.98 s event-loop gap. Source-only benchmark, not Electron frame measurement."
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md:3,9-20",
+      "evidence": "Settings roster reads were changed to yield while preserving full snapshot, ownership, digest, and previous-version checks; later near-capacity benchmark reduced largest observed event-loop gap to 64.2 ms."
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md:1-15",
+      "evidence": "Near-capacity preference preparation reduced largest observed gap to 100.5 ms; it explicitly does not establish cold-filesystem, other-machine, actual Electron paint, or installed-release performance."
+    },
+    {
+      "path": "scripts/user-raycast-roster-benchmark.mjs",
+      "evidence": "Reusable max-capacity and smoke measurements are a benchmark, not a unit test."
+    }
+  ],
+  "decision_boundary": "This is an evidence/scope census only. It does not recommend raising limits, decide whether Linear belongs in the accepted distribution target, or authorize runtime, account, provider, native, or installed work.",
+  "parentDecision": {
+    "checkpoint": "ee46bb2a",
+    "limitsChanged": false,
+    "admitted": false,
+    "runtimeRun": false,
+    "accountAccess": false,
+    "decision": "Keep current bounded admission. This exact Linear output is unsupported with a recorded capacity reason. Twelve matrix commands meet the numeric minimum without substituting Linear success; nine Ready and three registration prerequisites remain distinct.",
+    "alternatives": [
+      "Raising file/installed/raw limits would admit a much larger trusted workload and requires a separately measured reader/publication/cold-roster review before implementation. Existing near-capacity gaps do not establish that a larger cap stays responsive.",
+      "Silently dropping declared commands/assets or modifying the pinned source would invalidate this reviewed output and is rejected. A deliberately different selected-command build would require a new source/output review and its own provenance.",
+      "Keep the complete output intact and refuse it before installation; current/previous bytes and approval stay owned."
+    ],
+    "deferred": "No capacity increase or new Linear run/sign-in is necessary for this finite assessment. The historical OAuth cleanup warning remains separately blocked/unverified; no exception or acceptance of that warning is inferred."
+  },
+  "buildProof": {
+    "path": ".beads/reports/2026-10-29-raycast-reviewed-builds.json",
+    "sha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b"
+  }
+}

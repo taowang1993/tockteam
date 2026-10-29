@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 d720e36d/08606935 internalSDKcommandlinks;168affected/noEmit/ownedselectedMain15actorsstopped and2darkshots. FormBackspace5f2d7922/7ea4b536 verified.748pins37groups241entries/all240preserved. Prior package proof predates these fixes; full131clause/native/provider/systeminstalled/human goal incomplete.",
+  "checkpoint": "October29 d720e36d/08606935 internalSDKcommandlinks;168affected/noEmit/ownedselectedMain15actorsstopped and2darkshots. FormBackspace5f2d7922/7ea4b536 verified.748pins37groups241entries/all240preserved. Prior package proof predates these fixes; full131clause/native/provider/systeminstalled/human goal incomplete. Linear finitecapacityassessment completed without raising bounds;242verificationentries/all241preserved. Native interaction fixture preparation in progress, no fresh native-input approval or launch.",
   "goal": {
     "active": true,
     "id": null,
@@ -13129,6 +13129,15 @@
       "proofSha256": "cafd42ea03f59ef97f01f4ca718a1e8d7bb774c842e9d74ad11402cc821cb2f1",
       "source": "SDK open(raycast://) stays internal. Exact installed command links reuse current command owner/fresh cross-extension consent; only unknown or not-installed routes reopen palette. Disabled/denied/background/stale/explicit-application paths refuse. Shared foreground preparation now receives currentness and abort signal. FourpublicRED +1cancellationRED,168affectedGREEN/noEmit,selectedMain/preload/IPC/Manager/real3children browserproof15actorsstopped/4751protected unchanged.",
       "limitations": "One built-in dark first-party scene, private effect adapters; no OS registration, native consent/input/accessibility, actual full Main third-party, packaged/installed/provider/human or full-goal proof."
+    },
+    "linearCapacityAssessment": {
+      "date": "2026-10-29",
+      "issue": "tockteam-qwzg.8.13.15",
+      "report": ".beads/reports/2026-10-29-raycast-linear-capacity.md",
+      "proof": ".beads/reports/2026-10-29-raycast-linear-capacity.json",
+      "proofSha256": "e52b9ba6063465b94456b3b50c5681f0cbfb60e2ad5f1ebbcd7a8e061187a4d5",
+      "decision": "Finite assessment complete, exact Linear build remains not admitted301files/43MBexecutableprefix;128file/16MiBinstalled/raw64MiB bounds unchanged. No omitted commands/assets or new build/admission/runtime/account actions. Twelve varied matrixcommands meet numericminimum with9Ready/actions and3providerprereqs, not12successes.",
+      "limitations": "No Linear compatibility/run/signin/provider-revocation acceptance; historicalOAuthcleanup .6.6 stays blocked/unverified andfullgoalfalse."
     }
   },
   "requirements": [
