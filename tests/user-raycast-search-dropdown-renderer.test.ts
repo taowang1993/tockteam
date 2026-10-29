@@ -32,6 +32,20 @@ async function setup(root = frame(), onEvent?: (event: UserRaycastEvent) => unkn
   }
 }
 
+test('an initially empty collection initializes its delayed filter before its first item exists', async () => {
+  const empty = (extra = {}) => {
+    const root = frame(accessory(extra))
+    root.children[0]!.children = [root.children[0]!.children[0]!]
+    return root
+  }
+  const f = await setup(empty({ value: '', seedSelection: false }))
+  try {
+    assert.equal(f.events.length, 0)
+    f.emit(empty()); await flush()
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged').map(event => event.value), ['fr'])
+  } finally { f.close() }
+})
+
 test('List and Grid display their filter, seed its owned choice once, and keep search independent', async () => {
   for (const grid of [false, true]) {
     const f = await setup(frame(accessory(), grid))

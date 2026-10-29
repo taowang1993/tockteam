@@ -24,7 +24,7 @@ export function reviewedPreviewSelection(options) {
   assert.equal(hash(readFileSync(options.proof)), proofSha, 'Exact reviewed output proof changed')
   const row = read(options.proof).admissionReceipt.results.find(row => row.success && row.folder === options.folder)
   assert.ok(row && row.selectedCommands.some(command => command.command === options.command && command.mode === 'view'), 'Choose an approved view command')
-  assert.ok(['google-chrome', 'google-translate', 'kill-process'].includes(row.folder), 'Choose a supported reviewed view scene')
+  assert.ok(['google-chrome', 'google-translate', 'kill-process', 'visual-studio-code-recent-projects'].includes(row.folder), 'Choose a supported reviewed view scene')
   assert.equal(digestFiles(readFiles(row.built)), row.digest)
   return row
 }
@@ -52,7 +52,8 @@ export async function prepareReviewedCommandPreview(root, scope) {
   const fakePrefix = join(root, 'fixture-brew')
   if (row.folder === 'kill-process') processFixtures.push({ method: 'execFile', file: 'ps', args: ['-eo', 'pid,ppid,pcpu,rss,comm'], stdout: 'PID PPID %CPU RSS COMM\n900001 1 0.0 64 FixtureProcess\n' })
   processFixtures.push({ method: 'execSync', file: 'brew --prefix', args: [], stdout: fakePrefix + '\n' })
-  save(preload, `require(${JSON.stringify(join(repo, 'scripts/user-raycast-controlled-runtime.cjs'))}).installControlledRuntime({journal:${JSON.stringify(root)}+'/controls-'+process.pid+'.jsonl',processes:${JSON.stringify(processFixtures)}})`)
+  const seed = row.folder === 'visual-studio-code-recent-projects' ? `const fs=require('node:fs'),path=require('node:path');if(fs.existsSync('/Applications/Visual Studio Code.app/Contents/Resources/app/product.json'))throw Error('Uncontrolled installed product metadata');const home=fs.realpathSync(process.env.HOME);if(!home.includes('/tockteam-user-raycast-')||!fs.lstatSync(home).isDirectory())throw Error('Expected private child HOME');fs.mkdirSync(path.join(home,'Fixture Project'),{mode:0o700});const storage=path.join(home,'Library/Application Support/Code/User/globalStorage');fs.mkdirSync(storage,{recursive:true,mode:0o700});fs.writeFileSync(path.join(storage,'storage.json'),JSON.stringify({backupWorkspaces:{folders:[{folderUri:'file://'+home+'/Fixture%20Project'}]}}),{flag:'wx',mode:0o600});` : ''
+  save(preload, seed + `require(${JSON.stringify(join(repo, 'scripts/user-raycast-controlled-runtime.cjs'))}).installControlledRuntime({journal:${JSON.stringify(root)}+'/controls-'+process.pid+'.jsonl',processes:${JSON.stringify(processFixtures)}})`)
   const quote = value => "'" + value.replaceAll("'", "'\\''") + "'"
   save(wrapper, `#!/bin/sh\nexec ${quote(prepared.nodePath)} --require ${quote(preload)} "$@"\n`)
   // The wrapper is first-party, private and executable; original extension modes and bytes stay unchanged.
@@ -81,6 +82,19 @@ export async function prepareReviewedCommandPreview(root, scope) {
     assert.equal(main.split(managerClass).length, 2)
     main = main.replace(managerClass, "class UserRaycastManager extends Engine{send(owner,event){if(event.kind==='fieldChanged'){proof.fieldTrace??=[];if(proof.fieldTrace.length<16)proof.fieldTrace.push({kind:event.kind,revision:event.revision,eventId:event.eventId,latestRevision:proof.messages.at(-1)?.revision});write()}return super.send(owner,event)}async close()")
   }
+  if (row.folder === 'visual-studio-code-recent-projects') {
+    const unavailableRead = "forSession:()=>async()=>{throw Error('Application reads are prohibited in this proof')}"
+    assert.equal(main.split(unavailableRead).length, 2)
+    main = main.replace(unavailableRead, "forSession:()=>async(request,current,signal)=>{assert.ok(current()&&!signal.aborted);proof.applicationReads++;write();if(request.kind==='all')return[{name:'Visual Studio Code',path:join(root,'Fixture.app'),bundleId:'com.microsoft.VSCode'}];assert.equal(request.kind,'file-icon');assert.ok(request.path===join(root,'Fixture.app')||request.path.includes('/tockteam-user-raycast-'));throw Error('Controlled missing fixture artwork')}")
+    const application = "application:async(path,current,signal)=>{assert.ok(prepared.installationSelection&&current()&&!signal.aborted);assert.equal(path,'/Applications/Preference Fixture.app');proof.applicationReads++;write();return{name:'Preference Fixture',path,bundleId:'test.preference.fixture'}}"
+    assert.equal(main.split(application).length, 2)
+    main = main.replace(application, "application:async(path,current,signal)=>{assert.ok(current()&&!signal.aborted);assert.equal(path,join(root,'Fixture.app'));proof.applicationReads++;write();return{name:'Fixture Application',path,bundleId:'test.fixture.application'}}")
+    const denyMode = 'trustedRaycastDenyEffectsProofEnabled=!prepared.installationSelection'
+    assert.equal(main.split(denyMode).length, 2); main = main.replace(denyMode, 'trustedRaycastDenyEffectsProofEnabled=false')
+    const managerClass = 'class UserRaycastManager extends Engine{async close()'
+    assert.equal(main.split(managerClass).length, 2)
+    main = main.replace(managerClass, "class UserRaycastManager extends Engine{send(owner,event){if(event.kind==='fieldChanged'){proof.fieldTrace??=[];if(proof.fieldTrace.length<16)proof.fieldTrace.push({kind:event.kind,revision:event.revision,eventId:event.eventId,initialSelection:event.initialSelection===true,latestRevision:proof.messages.at(-1)?.revision});write()}return super.send(owner,event)}async close()")
+  }
   const files = 'for(const file of prepared.files)'
   assert.equal(main.split(files).length, 2)
   main = main.replace(files, 'for(const pin of prepared.runtimeControlPins)assert.equal(createHash(\'sha256\').update(readFileSync(pin.path)).digest(\'hex\'),pin.sha256);' + files)
@@ -90,6 +104,11 @@ export async function prepareReviewedCommandPreview(root, scope) {
     const enabled = 'userRaycastInstall.approve(selected.digest);userRaycastInstall.enable();'
     assert.equal(main.split(enabled).length, 2)
     main = main.replace(enabled, enabled + `const prefs=userRaycastInstall.preferences(${JSON.stringify(command)},selected.digest);userRaycastInstall.updatePreferences(${JSON.stringify(command)},selected.digest,prefs.revision,{autoInput:false});`)
+  }
+  if (row.folder === 'visual-studio-code-recent-projects') {
+    const enabled = 'userRaycastInstall.approve(selected.digest);userRaycastInstall.enable();'
+    assert.equal(main.split(enabled).length, 2)
+    main = main.replace(enabled, enabled + `const prefs=userRaycastInstall.preferences(${JSON.stringify(command)},selected.digest);userRaycastInstall.updatePreferences(${JSON.stringify(command)},selected.digest,prefs.revision,{showGitBranch:false,terminalApp:join(root,'Fixture.app')});`)
   }
   const bundled = await build({ stdin: { contents: main, resolveDir: repo, loader: 'ts' }, bundle: true, platform: 'node', format: 'esm', external: ['electron'], write: false, metafile: true })
   writeFileSync(join(root, 'entry.mjs'), bundled.outputFiles[0].contents)
@@ -129,7 +148,7 @@ export async function captureReviewedCommandPreview(root, scope) {
     const button = name => page.getByRole('button', { name, exact: true })
     if (prepared.reviewed.folder === 'google-chrome') await page.getByText('Fixture Tab', { exact: true }).first().waitFor()
     else if (prepared.reviewed.folder === 'google-translate') await button('Language Set').waitFor()
-    else await page.getByText('FixtureProcess', { exact: true }).waitFor()
+    else await page.getByText(prepared.reviewed.folder === 'kill-process' ? 'FixtureProcess' : 'Fixture Project', { exact: true }).waitFor()
     const capture = async file => {
       const state = await page.evaluate(async () => { await document.fonts.ready; await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); return { geometry: [innerWidth, innerHeight, devicePixelRatio], colorScheme: document.documentElement.style.colorScheme, rootSkin: document.documentElement.dataset.tockteamSkin ?? null, mode: document.body.dataset.proofMode, route: location.pathname, text: document.body.innerText, node: typeof window.require } })
       assert.deepEqual(state.geometry, [1512, 949, 2]); assert.equal(state.colorScheme, 'dark'); assert.equal(state.rootSkin, null); assert.equal(state.mode, prepared.mode); assert.equal(state.route, new URL(url).pathname); assert.equal(state.node, 'undefined')
@@ -146,11 +165,15 @@ export async function captureReviewedCommandPreview(root, scope) {
     } else if (prepared.reviewed.folder === 'google-translate') {
       await button('Language Set').click(); await page.getByRole('option', { name: 'Manage language sets...', exact: true }).waitFor()
       await capture('language-set-dark.png')
-    } else {
+    } else if (prepared.reviewed.folder === 'kill-process') {
       assert.equal((await page.locator('body').innerText()).includes('/System/'), false)
       await button('Actions').click()
       await page.getByRole('option', { name: 'Kill', exact: true }).waitFor()
       await page.getByRole('option', { name: 'Reload', exact: true }).waitFor()
+      await capture('actions-dark.png')
+    } else {
+      await button('Actions').click()
+      await page.getByRole('option', { name: /^Open in Code/ }).first().waitFor()
       await capture('actions-dark.png')
     }
     proof.manager = await page.evaluate(() => window.argumentProof.snapshot())
