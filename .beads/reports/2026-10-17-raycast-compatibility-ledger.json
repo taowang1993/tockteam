@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 sourcee16d2b02/c2a1917f bounded795fileroot5449total5402pass2fail45skip,1703actors stopped/allinputsoutputs unchanged. Oneoutdated capturedowner test fixed8196da17;57focused/noEmit pass, no productionsourcechangeafterroot. RemainingGraphdisplayrunnercheck blocked; no successfulpnpmtest claim.741pins37groups237entries/all236preserved; build/stage/privatepackage/installed/native/provider/human/fullgoal pending.",
+  "checkpoint": "October29 current product build62d9c3a8 with proof-tool-only tmp fix8565c34b:2472inputs/205outputs19changed/292383stage1debugmapchange/Nodeunchanged. FreshadHocprivateMacappDotYdq runs real firstparty composed inputs/Actions/background/handoff/metadata/2cleanquits/reopen,2unusednativeABI6constructorcloses;105appactors stopped+allpreparationactors stopped.21packagetests green,failedTMP attempt andinterruptedreadonlycensus retained.741pins37groups238entries/all237preserved/fullfalse. Thirdpartyfinalpackagematrix/nativepopup/input/accessibility/provider/systeminstalled/human/131clauseacceptance stillopen.",
   "goal": {
     "active": true,
     "id": null,
@@ -2965,7 +2965,7 @@
     },
     {
       "path": "scripts/raycast-private-mac-package.mjs",
-      "sha256": "2b8c80a02cab6b2c7548d780dd0aee0aea1102a5ecc588144312f7304b32d7b8"
+      "sha256": "50f6185dc5456931b9fa33a67a368f84f9b9935db9b6e304c1d6a418c3df8592"
     },
     {
       "path": "tests/raycast-private-mac-package.test.ts",
@@ -13014,6 +13014,53 @@
       "remainingEnvironmentBlocked": 1,
       "literalPnpmTestPassed": false,
       "fullAcceptance": false
+    },
+    "currentPrivateMacPackage": {
+      "sourceCheckpoint": "8565c34b2b60dd30e62a825b802d129f7b1d787a",
+      "productBuildCheckpoint": "62d9c3a821f3ce4d487cb24009aecb2ae48c1b5e",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-current-mac-package.md",
+        "bytes": 3292,
+        "sha256": "6dbb561c87afcf7270ae943f29350746d5eac833598b221b28266897c3065956"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-current-mac-package/proof.json",
+        "bytes": 712610,
+        "sha256": "74bcc9bdd08257ae61f871e7b4e411439fc7b6eae1dece450885fbdd88bbd5f8"
+      },
+      "captures": [
+        {
+          "path": ".beads/reports/2026-10-29-raycast-current-mac-package/packaged-command-inputs.png",
+          "bytes": 472324,
+          "sha256": "d5a8e1daf5fa40de2730f8c7f529f5d3f6be2a3f5f0c6e887a1cb3cf62c70181"
+        },
+        {
+          "path": ".beads/reports/2026-10-29-raycast-current-mac-package/packaged-actions-open.png",
+          "bytes": 482526,
+          "sha256": "54e982dbeb944ccbb9936f218230000d3acd1f8e33a063a909aa0ec0d1850c89"
+        },
+        {
+          "path": ".beads/reports/2026-10-29-raycast-current-mac-package/packaged-command-handoff.png",
+          "bytes": 484322,
+          "sha256": "8e4e71519646e55b3628b960312e84024d2a9d9dc292c8b95cfa4b049ea307b4"
+        },
+        {
+          "path": ".beads/reports/2026-10-29-raycast-current-mac-package/packaged-command-reopened.png",
+          "bytes": 478234,
+          "sha256": "7ed8a9ab3aae521be7134487345119091e8f542fc39a98bfed08df42b14b6cd8"
+        }
+      ],
+      "inputCount": 2472,
+      "outputs": 205,
+      "changedOutputs": 19,
+      "stageEntries": 292383,
+      "stageChanged": 1,
+      "buildActors": 26,
+      "desktopActors": 105,
+      "cleanQuits": 2,
+      "nativeUnusedConstructors": 2,
+      "installed": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -14963,6 +15010,15 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "currentMacBuild": {
+        "sourceCheckpoint": "8565c34b2b60dd30e62a825b802d129f7b1d787a",
+        "report": ".beads/reports/2026-10-29-raycast-current-mac-package.md",
+        "productBuildCheckpoint": "62d9c3a821f3ce4d487cb24009aecb2ae48c1b5e",
+        "privatePackageComposed": true,
+        "thirdPartyMatrixInPackage": false,
+        "systemInstalled": false,
+        "humanAcceptance": false
       }
     }
   ],
