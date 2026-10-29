@@ -5,7 +5,7 @@ import type { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import type { UserRaycastSavedMenu } from '../src/user-raycast-menu-state.ts'
 import { UserRaycastCommandLaunchError } from '../src/user-raycast-launch.ts'
 
-function fixture(interval: number | null = 10_000, refresh?: UserRaycastSavedMenu['refresh']) {
+function fixture(interval: number | null = 10_000, refresh?: UserRaycastSavedMenu['refresh'], discoveryAdvance = 0) {
   let now = 100_000, enabled = true, invalidPeer = false, calls = 0, peakTimers = 0, started: (() => void) | undefined
   let saved: UserRaycastSavedMenu = { command: 'menu', digest: 'a'.repeat(64), launch: { launchType: 'userInitiated', arguments: {}, launchContext: { source: 'Explicit' } }, ...(refresh ? { refresh } : {}) }
   const timers = new Map<unknown, { at: number; run: () => void }>(), errors: unknown[] = []
@@ -14,13 +14,18 @@ function fixture(interval: number | null = 10_000, refresh?: UserRaycastSavedMen
     updateMenuRefresh: (_command: string, _digest: string, _launch: unknown, refresh: NonNullable<UserRaycastSavedMenu['refresh']>) => { saved = { ...saved, refresh } },
   } as unknown as UserRaycastInstall
   let outcome = Promise.withResolvers<void>(), signal: AbortSignal | undefined, blocked = false
+  const runObserved = Promise.withResolvers<void>()
   const badInstall = { menuRecords: () => { throw Error('Unreadable Peer State') } } as unknown as UserRaycastInstall
-  const scheduler = new UserRaycastMenuRefreshScheduler({ commands: () => enabled ? [{ id: 'fixture', install, saved }, ...(invalidPeer ? [{ id: 'invalid', install: badInstall, saved }] : [])] : [], blocked: () => blocked,
+  const scheduler = new UserRaycastMenuRefreshScheduler({ commands: only => {
+    const commands = enabled ? [{ id: 'fixture', install, saved }, ...(invalidPeer ? [{ id: 'invalid', install: badInstall, saved }] : [])] : []
+    if (!discoveryAdvance || only) return commands
+    return (function* () { now += discoveryAdvance; yield commands })()
+  }, blocked: () => blocked,
     now: () => now, setTimer: (run, ms) => { const key = {}; timers.set(key, { at: now + ms, run }); peakTimers = Math.max(peakTimers, timers.size); return key }, clearTimer: key => { timers.delete(key) },
-    run: (_install, _saved, current, begin) => { calls++; signal = current; started = begin; return outcome.promise }, onError: error => errors.push(error),
+    run: (_install, _saved, current, begin) => { calls++; runObserved.resolve(); signal = current; started = begin; return outcome.promise }, onError: error => errors.push(error),
   })
   const tick = async (milliseconds: number) => { now += milliseconds; for (const [key, timer] of [...timers]) if (timer.at <= now) { timers.delete(key); timer.run() }; await new Promise<void>(resolve => setImmediate(resolve)) }
-  return { scheduler, tick, timers, errors, calls: () => calls, saved: () => saved, peakTimers: () => peakTimers, begin: () => { assert.ok(started); started() },
+  return { scheduler, tick, timers, errors, runObserved: runObserved.promise, calls: () => calls, saved: () => saved, peakTimers: () => peakTimers, begin: () => { assert.ok(started); started() },
     finish: async (error?: Error) => { if (error) outcome.reject(error); else outcome.resolve(); await new Promise<void>(resolve => setImmediate(resolve)); outcome = Promise.withResolvers<void>() },
     disable: () => { enabled = false }, invalidPeer: () => { invalidPeer = true }, signal: () => signal, block: (value: boolean) => { blocked = value }, manual: () => scheduler.recordRun({ install, command: saved.command, digest: saved.digest, launch: saved.launch }) }
 }
@@ -111,4 +116,16 @@ test('one unreadable installation cannot cancel a healthy menu refresh timer', a
     await f.tick(11_000); assert.equal(f.calls(), 1); f.begin(); await f.finish()
     assert.equal(f.timers.size, 1); assert.ok(f.errors.length > 0)
   } finally { await f.finish(); await f.scheduler.stop() }
+})
+
+test('a due refresh still starts when its own discovery takes longer than the late-wake threshold', { timeout: 3000 }, async () => {
+  const f = fixture(10_000, undefined, 2000)
+  await f.scheduler.sync()
+  let deadline: ReturnType<typeof setTimeout> | undefined
+  try {
+    await f.tick(11_000)
+    await Promise.race([f.runObserved, new Promise((_, reject) => { deadline = setTimeout(() => reject(Error('Due refresh was deferred by its own discovery')), 1000) })])
+    assert.equal(f.calls(), 1)
+    f.begin(); assert.equal(f.saved().refresh?.lastRun, 115_000)
+  } finally { clearTimeout(deadline); await f.finish(); await f.scheduler.stop() }
 })

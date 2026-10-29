@@ -2823,20 +2823,33 @@ function initializeLauncher(): void {
       },
     })
     userRaycastRefresh = new UserRaycastMenuRefreshScheduler({
-      commands: () => [...userRaycastCatalog!.iterateMenuEntries()].flatMap((item): UserRaycastRefreshCommand[] => {
-        if (!item.inventory?.enabled) return []
-        const install = userRaycastCatalog!.installation(item.id), commands: UserRaycastRefreshCommand[] = []
-        try {
-          if (item.inventory.candidate.extensionId !== 'color-picker') commands.push(...install.menuRecords().map(saved => ({ id: item.id, install, saved })))
-        } catch {
-          appendLog('desktop', 'An extension menu could not refresh. Review the installed extension and try again.')
-        }
-        try {
-          if (install.mayHaveNoViewRefreshState(item.inventory.candidate.extensionId)) commands.push(...install.noViewRefreshRecords().map(({ record: saved }) => ({ id: item.id, install, saved, kind: 'no-view' as const })))
-        }
-        catch { appendLog('desktop', 'An extension command could not refresh. Review the installed extension and try again.') }
-        return commands
-      }),
+      commands: only => {
+        const catalog = userRaycastCatalog!, owner = userRaycast
+        return (function* (): Generator<readonly UserRaycastRefreshCommand[], void> {
+          const assertCurrent = () => {
+            if (quitting || catalog !== userRaycastCatalog || owner !== userRaycast) throw new UserRaycastCommandLaunchError('cancelled')
+          }
+          assertCurrent()
+          const items = only ? [catalog.entry(catalog.idOf(only))] : catalog.iterateMenuEntries()
+          for (const item of items) {
+            const commands: UserRaycastRefreshCommand[] = []
+            if (item.inventory?.enabled) {
+              const install = catalog.installation(item.id)
+              try {
+                if (item.inventory.candidate.extensionId !== 'color-picker') commands.push(...install.menuRecords().map(saved => ({ id: item.id, install, saved })))
+              } catch {
+                appendLog('desktop', 'An extension menu could not refresh. Review the installed extension and try again.')
+              }
+              try {
+                if (install.mayHaveNoViewRefreshState(item.inventory.candidate.extensionId)) commands.push(...install.noViewRefreshRecords().map(({ record: saved }) => ({ id: item.id, install, saved, kind: 'no-view' as const })))
+              }
+              catch { appendLog('desktop', 'An extension command could not refresh. Review the installed extension and try again.') }
+            }
+            yield commands
+            assertCurrent()
+          }
+        })()
+      },
       blocked: () => quitting || userRaycastSourceBusy || userRaycastSelection?.busy === true,
       run: (install, saved, signal, started) => {
         if (!userRaycast || quitting || userRaycastSourceBusy || userRaycastSelection?.busy) throw new UserRaycastCommandLaunchError('cancelled')
@@ -4563,7 +4576,7 @@ function restoreUserRaycastMenus(): Promise<void> {
     let restored: boolean | undefined
     try { restored = await menus?.restore(current) }
     catch { failed() }
-    if (restored !== false && current()) refresh?.sync()
+    if (restored !== false && current()) await refresh?.sync()
   })().catch(failed)
 }
 

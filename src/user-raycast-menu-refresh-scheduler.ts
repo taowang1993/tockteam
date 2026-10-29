@@ -9,6 +9,7 @@ import { userRaycastRefreshDelay } from './user-raycast-refresh-policy.ts'
 type Command = Readonly<{ id: string; install: UserRaycastInstall; saved: UserRaycastSavedMenu; kind?: 'menu' }>
 type NoViewCommand = Readonly<{ id: string; install: UserRaycastInstall; saved: UserRaycastNoViewRefresh; kind: 'no-view' }>
 export type UserRaycastRefreshCommand = Command | NoViewCommand
+type CommandSource = readonly UserRaycastRefreshCommand[] | Generator<readonly UserRaycastRefreshCommand[], void>
 type Captured = (Command & { kind: 'menu'; interval: number }) | (NoViewCommand & { kind: 'no-view'; interval: number })
 type Entry = Captured & { key: string; phase: number; due: number }
 type MenuEntry = Extract<Entry, { kind: 'menu' }>
@@ -24,7 +25,9 @@ const cancelled = (error: unknown) => error instanceof UserRaycastCommandLaunchE
 /** One Desktop timer and scheduled flight over opted-in commands; the existing Owner remains the runtime. */
 export class UserRaycastMenuRefreshScheduler {
   private readonly options: Readonly<{
-    commands: () => readonly UserRaycastRefreshCommand[]
+    // A targeted read must remain synchronous for actual-start acknowledgement.
+    // Roster generators yield one authenticated installation per batch.
+    commands: (only?: UserRaycastInstall) => CommandSource
     blocked: () => boolean
     run: (install: UserRaycastInstall, saved: UserRaycastSavedMenu, signal: AbortSignal, started: () => void) => Promise<void>
     runNoView?: (install: UserRaycastInstall, saved: UserRaycastNoViewRefresh, signal: AbortSignal, started: () => void) => Promise<void>
@@ -39,6 +42,8 @@ export class UserRaycastMenuRefreshScheduler {
   private timer: { token: unknown } | undefined
   private flight: Flight | undefined
   private active = false
+  private generation = 0
+  private readonly discoveries = new Set<Promise<boolean>>()
   constructor(options: UserRaycastMenuRefreshScheduler['options']) { this.options = options }
   private now(): number {
     const now = (this.options.now ?? Date.now)()
@@ -70,74 +75,118 @@ export class UserRaycastMenuRefreshScheduler {
     }, delay) }
   }
   /** Explicit startup/management reconciliation. Discovery alone never creates an activation. */
-  sync(): void { this.active = true; this.reconcile() }
-  private reconcile(): void {
-    if (!this.active) return
+  sync(): Promise<void> { this.active = true; return Promise.resolve(this.reconcile()).then(() => {}) }
+  private reconcile(only?: UserRaycastInstall): boolean | Promise<boolean> {
+    if (!this.active) return false
+    const generation = ++this.generation, current = () => this.active && generation === this.generation
+    // A no-view flight keeps its deadline while discovery runs.
+    if (!this.flight) this.clear()
+    const failed = (error: unknown): false => {
+      if (current()) { this.clear(); this.entries.clear(); this.flight?.controller.abort(); this.report(error) }
+      return false
+    }
     try {
-      const commands = this.options.commands()
-      if (commands.filter(command => command.kind !== 'no-view').length > 64) throw new Error('Too many active menu refreshes')
-      // Existing catalog admission permits 64 owned installs plus legacy, each with 128 commands.
-      if (commands.length > 65 * 128) throw new Error('Too many active command refreshes')
-      const now = this.now(), next = new Map<string, Entry>()
+      const source = this.options.commands(only), captured: Captured[] = []
+      let menuCount = 0, commandCount = 0
       const records = new Map<UserRaycastInstall, ReturnType<UserRaycastInstall['noViewRefreshRecords']> | undefined>()
-      const remember = (captured: Captured): void => {
-        const key = JSON.stringify([captured.id, captured.saved.digest, captured.saved.command]), previous = this.entries.get(key)
-        if (next.has(key)) throw new Error('Duplicate refresh identity')
-        if (previous && previous.kind === captured.kind && previous.interval === captured.interval && previous.install.sameInstallation(captured.install)
-          && sameLaunch(previous.saved, captured.saved) && historyIdentity(previous) === historyIdentity(captured)) {
-          next.set(key, { ...previous, ...captured }); return
-        }
-        const phase = 1 + createHash('sha256').update(key).digest().readUInt32BE(0) % 1000, saved = history(captured)
-        next.set(key, { ...captured, key, phase, due: Math.min(now, saved.lastRun ?? now) + userRaycastRefreshDelay(captured.interval, saved.failures) + phase })
-      }
-      for (const command of commands) {
-        try {
-          if (command.kind === 'no-view') {
-            if (!this.options.runNoView) continue
-            const { install, saved, id } = command
-            if (!records.has(install)) {
-              try { records.set(install, install.noViewRefreshRecords()) }
-              catch (error) { records.set(install, undefined); throw error }
+      const read = (commands: readonly UserRaycastRefreshCommand[]): void => {
+        menuCount += commands.filter(command => command.kind !== 'no-view').length
+        commandCount += commands.length
+        if (menuCount > 64) throw new Error('Too many active menu refreshes')
+        if (commandCount > 65 * 128) throw new Error('Too many active command refreshes')
+        for (const command of commands) {
+          if (only && !only.sameInstallation(command.install)) continue
+          try {
+            if (command.kind === 'no-view') {
+              if (!this.options.runNoView) continue
+              const { install, saved, id } = command
+              if (!records.has(install)) {
+                try { records.set(install, install.noViewRefreshRecords()) }
+                catch (error) { records.set(install, undefined); throw error }
+              }
+              const actual = records.get(install)?.find(entry => entry.record.revision === saved.revision && sameLaunch(entry.record, saved))
+              if (actual) captured.push({ id, install, saved: actual.record, kind: 'no-view', interval: actual.interval })
+              continue
             }
-            const actual = records.get(install)?.find(entry => entry.record.revision === saved.revision && sameLaunch(entry.record, saved))
-            if (actual) remember({ id, install, saved: actual.record, kind: 'no-view', interval: actual.interval })
-            continue
-          }
-          const { install, saved, id } = command
-          const actual = install.menuRecords().find(record => sameLaunch(record, saved))
-          if (!actual) continue
-          const prepared = install.prepareCommandLaunch(saved.command, saved.launch, saved.digest)
-          if (prepared.candidate.mode !== 'menu-bar' || prepared.candidate.extensionId === 'color-picker' || prepared.interval === undefined) continue
-          remember({ id, install, saved: actual, kind: 'menu', interval: prepared.interval })
-        } catch (error) { this.report(error) }
+            const { install, saved, id } = command
+            const actual = install.menuRecords().find(record => sameLaunch(record, saved))
+            if (!actual) continue
+            const prepared = install.prepareCommandLaunch(saved.command, saved.launch, saved.digest)
+            if (prepared.candidate.mode !== 'menu-bar' || prepared.candidate.extensionId === 'color-picker' || prepared.interval === undefined) continue
+            captured.push({ id, install, saved: actual, kind: 'menu', interval: prepared.interval })
+          } catch (error) { this.report(error) }
+        }
       }
-      this.entries = next
-      if (this.flight?.origin === 'once') {
-        const flight = this.flight, { install, target, interval } = flight.entry
+      const publish = (): boolean => {
+        if (!current()) return false
+        const now = this.now(), next = only ? new Map([...this.entries].filter(([, entry]) => !entry.install.sameInstallation(only))) : new Map<string, Entry>()
+        for (const item of captured) this.remember(next, item, now)
+        if ([...next.values()].filter(entry => entry.kind === 'menu').length > 64 || next.size > 65 * 128) throw Error('Too many active command refreshes')
+        this.entries = next
+        this.validateFlight(next)
+        this.arm()
+        return true
+      }
+      if (!('next' in source)) { read(source); return publish() }
+      if (only) {
+        let published: boolean
+        try { for (const batch of source) read(batch); published = publish() }
+        finally { source.return() }
+        // Retire any older roster and restart discovery with the new run history.
+        void this.reconcile()
+        return published
+      }
+      const pending = (async (): Promise<boolean> => {
         try {
-          const actual = install.prepareNoViewRefreshNow(target.command, target.digest)
-          if (actual.interval !== interval || actual.revision !== (flight.revision ?? target.revision) || JSON.stringify(actual.launch) !== JSON.stringify(target.launch)) flight.controller.abort()
-        } catch (error) { flight.controller.abort(); this.report(error) }
-      } else if (this.flight) {
-        const current = next.get(this.flight.entry.key)
-        if (!current || current.kind !== this.flight.entry.kind || !current.install.sameInstallation(this.flight.entry.install) || !sameLaunch(current.saved, this.flight.entry.saved)
-          || current.kind === 'no-view' && this.flight.entry.kind === 'no-view' && current.saved.revision !== (this.flight.revision ?? this.flight.entry.saved.revision)) this.flight.controller.abort()
-      }
-      this.arm()
-    } catch (error) {
-      this.clear(); this.entries.clear(); this.flight?.controller.abort(); this.report(error)
+          await new Promise<void>(resolve => setImmediate(resolve))
+          while (current()) {
+            const step = source.next()
+            if (step.done) return publish()
+            read(step.value)
+            await new Promise<void>(resolve => setImmediate(resolve))
+          }
+          return false
+        } catch (error) { return failed(error) }
+        finally { source.return() }
+      })().catch(failed)
+      this.discoveries.add(pending)
+      void pending.then(() => this.discoveries.delete(pending))
+      return pending
+    } catch (error) { return failed(error) }
+  }
+  private remember(next: Map<string, Entry>, captured: Captured, now: number): void {
+    const key = JSON.stringify([captured.id, captured.saved.digest, captured.saved.command]), previous = this.entries.get(key)
+    if (next.has(key)) throw new Error('Duplicate refresh identity')
+    if (previous && previous.kind === captured.kind && previous.interval === captured.interval && previous.install.sameInstallation(captured.install)
+      && sameLaunch(previous.saved, captured.saved) && historyIdentity(previous) === historyIdentity(captured)) {
+      next.set(key, { ...previous, ...captured }); return
+    }
+    const phase = 1 + createHash('sha256').update(key).digest().readUInt32BE(0) % 1000, saved = history(captured)
+    next.set(key, { ...captured, key, phase, due: Math.min(now, saved.lastRun ?? now) + userRaycastRefreshDelay(captured.interval, saved.failures) + phase })
+  }
+  private validateFlight(next: Map<string, Entry>): void {
+    if (this.flight?.origin === 'once') {
+      const flight = this.flight, { install, target, interval } = flight.entry
+      try {
+        const actual = install.prepareNoViewRefreshNow(target.command, target.digest)
+        if (actual.interval !== interval || actual.revision !== (flight.revision ?? target.revision) || JSON.stringify(actual.launch) !== JSON.stringify(target.launch)) flight.controller.abort()
+      } catch (error) { flight.controller.abort(); this.report(error) }
+    } else if (this.flight) {
+      const current = next.get(this.flight.entry.key)
+      if (!current || current.kind !== this.flight.entry.kind || !current.install.sameInstallation(this.flight.entry.install) || !sameLaunch(current.saved, this.flight.entry.saved)
+        || current.kind === 'no-view' && this.flight.entry.kind === 'no-view' && current.saved.revision !== (this.flight.revision ?? this.flight.entry.saved.revision)) this.flight.controller.abort()
     }
   }
   /** Returns a completion writer bound to this actual run's activation and start timestamp. */
   recordRun(target: UserRaycastMenuCommand): ((error?: unknown) => void) | undefined {
     if (!this.active) return
-    this.reconcile()
+    this.reconcile(target.install)
     const entry = [...this.entries.values()].find((entry): entry is MenuEntry => entry.kind === 'menu' && entry.install.sameInstallation(target.install) && sameLaunch(entry.saved, target))
     if (!entry) return
     const lastRun = this.now(), priorFailures = entry.saved.refresh?.failures ?? 0
     entry.install.updateMenuRefresh(entry.saved.command, entry.saved.digest, entry.saved.launch, { lastRun, failures: priorFailures,
       ...(entry.saved.refresh?.lastError ? { lastError: entry.saved.refresh.lastError } : {}) })
-    this.reconcile()
+    this.reconcile(target.install)
     let finished = false
     return error => {
       if (finished) return
@@ -154,7 +203,7 @@ export class UserRaycastMenuRefreshScheduler {
   /** Manual admission persists opt-in/history independently of whether the timer was started yet. */
   recordNoViewRun(target: UserRaycastCommandRun): ((error?: unknown) => void) {
     const saved = target.install.recordNoViewManualRun(target.command, target.digest, target.launch, this.now())
-    this.reconcile()
+    this.reconcile(target.install)
     this.notifyNoViewChange()
     let finished = false
     return error => {
@@ -188,7 +237,7 @@ export class UserRaycastMenuRefreshScheduler {
         const saved = install.beginNoViewRefreshNow(target, this.now())
         flight.revision = saved.revision
         finish = error => { if (!cancelled(error)) install.finishNoViewRefresh(saved.command, saved.digest, saved.revision, error !== undefined) }
-        this.reconcile(); this.notifyNoViewChange()
+        this.reconcile(install); this.notifyNoViewChange()
         if (!this.active || controller.signal.aborted || !isCurrent()) throw new UserRaycastCommandLaunchError('cancelled')
         admission.resolve()
       })
@@ -199,21 +248,31 @@ export class UserRaycastMenuRefreshScheduler {
   private releaseFlight(flight: Flight): void {
     if (this.flight !== flight) return
     this.flight = undefined
-    this.reconcile()
-    const current = this.entries.get(flight.entry.key)
-    if (current && current.due <= this.now()) current.due = this.now() + userRaycastRefreshDelay(current.interval, history(current).failures) + current.phase
-    this.arm()
+    const pending = this.reconcile(), generation = this.generation
+    void Promise.resolve(pending).then(published => {
+      if (!published || generation !== this.generation) return
+      const current = this.entries.get(flight.entry.key)
+      if (current && current.due <= this.now()) current.due = this.now() + userRaycastRefreshDelay(current.interval, history(current).failures) + current.phase
+      this.arm()
+    }).catch(error => this.report(error))
     if (flight.origin === 'once' || flight.entry.kind === 'no-view') this.notifyNoViewChange()
   }
   private wake(expected: number): void {
     if (!this.active || this.flight) return
-    this.reconcile()
+    const wokeAt = this.now()
+    const pending = this.reconcile(), generation = this.generation
+    void Promise.resolve(pending).then(published => {
+      if (published && generation === this.generation) this.runDue(expected, wokeAt)
+    }).catch(error => this.report(error))
+  }
+  private runDue(expected: number, wokeAt: number): void {
+    if (!this.active || this.flight) return
     this.clear()
     if (!this.entries.size) return
     const now = this.now()
     if (this.options.blocked()) { this.arm(now + 1000); return }
     // Sleep/wake and a delayed event loop coalesce missed periods into one phased run per command.
-    if (now - expected > 1000) {
+    if (wokeAt - expected > 1000) {
       for (const entry of this.entries.values()) if (entry.due <= now) entry.due = now + entry.phase
       this.arm(); return
     }
@@ -240,8 +299,9 @@ export class UserRaycastMenuRefreshScheduler {
           const saved = entry.install.beginNoViewRefresh(entry.saved.command, entry.saved.digest, entry.saved.revision, this.now())
           flight.revision = saved.revision
           finish = error => { if (!cancelled(error)) entry.install.finishNoViewRefresh(saved.command, saved.digest, saved.revision, error !== undefined) }
-          this.reconcile()
+          this.reconcile(entry.install)
         }
+        if (!this.active || controller.signal.aborted) throw new UserRaycastCommandLaunchError('cancelled')
       }
       return entry.kind === 'menu' ? this.options.run(entry.install, entry.saved, controller.signal, started)
         : this.options.runNoView!(entry.install, entry.saved, controller.signal, started)
@@ -249,9 +309,9 @@ export class UserRaycastMenuRefreshScheduler {
     this.arm()
   }
   async stop(): Promise<void> {
-    this.active = false; this.clear(); this.entries.clear()
+    this.active = false; this.generation++; this.clear(); this.entries.clear()
     const flight = this.flight
     flight?.controller.abort()
-    await flight?.pending
+    await Promise.all([flight?.pending, ...this.discoveries])
   }
 }

@@ -20,7 +20,7 @@ async function until(predicate: () => boolean, label: string): Promise<void> {
 test('actual Main schedules only an activated interval menu and its native opening adopts the background child', { timeout: 20000 }, async t => {
   const time = clock(), f = await commandOwnerFixture(t, `exports.default=props=>{const[loading,setLoading]=React.useState(true);React.useEffect(()=>{void(async()=>{await api.getApplications();await api.updateCommandMetadata({subtitle:props.launchType+':'+api.environment.launchType});setLoading(false)})()},[]);return React.createElement(api.MenuBarExtra,{title:'Refresh '+props.launchType,isLoading:loading},React.createElement(api.MenuBarExtra.Item,{title:'Inspect',onAction:()=>api.updateCommandMetadata({subtitle:'Clicked '+props.launchType})}))}`, 'menu-bar', {}, 'scheduled-main', { interval: '1s', clock: time })
   assert.equal(time.timers.size, 0); await time.advance(100_000); assert.equal(f.managers.length, 0)
-  await f.open(); const first = await f.ready(); await until(() => f.owner.liveCommandCount === 0, 'manual idle cleanup')
+  await f.open(); const first = await f.ready(); await until(() => f.owner.liveCommandCount === 0 && time.timers.size === 1, 'manual idle cleanup and refresh discovery')
   assert.deepEqual(f.install.menuRecords()[0]!.refresh, { lastRun: 200_000, failures: 0 }); assert.equal(time.timers.size, 1)
   const gate = Promise.withResolvers<unknown>(); f.holdApplications(() => gate.promise)
   try {
@@ -45,7 +45,7 @@ test('actual Main schedules only an activated interval menu and its native openi
 
 test('actual Main keeps a null menu scheduled and disabling cancels its next timer', { timeout: 20000 }, async t => {
   const time = clock(), f = await commandOwnerFixture(t, `exports.default=()=>null`, 'menu-bar', {}, 'null-refresh-main', { interval: '10s', clock: time })
-  await f.open(); await until(() => f.owner.liveCommandCount === 0, 'null manual release')
+  await f.open(); await until(() => f.owner.liveCommandCount === 0 && time.timers.size === 1, 'null manual release and refresh discovery')
   assert.equal(f.install.menuRecords().length, 1); assert.equal(f.install.menuRecords()[0]!.button, undefined)
   assert.equal(f.nativeMenus.length, 0); assert.equal(time.timers.size, 1)
   await time.advance(11_000); await until(() => f.managers.length === 2 && f.owner.liveCommandCount === 0 && time.timers.size === 1, 'null scheduled release')
@@ -56,7 +56,7 @@ test('actual Main keeps a null menu scheduled and disabling cancels its next tim
 
 test('actual Main records a failed scheduled boot and keeps the approved activation on a longer retry timer', { timeout: 20000 }, async t => {
   const time = clock(), f = await commandOwnerFixture(t, `exports.default=props=>{if(props.launchType==='background')throw Error('Controlled Private Refresh Failure');return null}`, 'menu-bar', {}, 'failed-refresh-main', { interval: '10s', clock: time })
-  await f.open(); await until(() => f.owner.liveCommandCount === 0, 'manual release before failed refresh')
+  await f.open(); await until(() => f.owner.liveCommandCount === 0 && time.timers.size === 1, 'manual release and discovery before failed refresh')
   await time.advance(11_000)
   await until(() => f.managers.length === 2 && f.owner.liveCommandCount === 0 && time.timers.size === 1, 'failed scheduled boot cleanup')
   assert.deepEqual(f.install.menuRecords()[0]!.refresh, { lastRun: 111_000, failures: 1, lastError: 'The menu refresh failed. Try again later.' })
@@ -67,7 +67,7 @@ test('actual Main records a failed scheduled boot and keeps the approved activat
 
 test('actual Main disabling a running scheduled refresh stops its child before changing enablement', { timeout: 20000 }, async t => {
   const time = clock(), f = await commandOwnerFixture(t, `exports.default=props=>React.createElement(api.MenuBarExtra,{title:'Held Refresh',isLoading:props.launchType==='background'})`, 'menu-bar', {}, 'disable-refresh-main', { interval: '10s', clock: time })
-  await f.open(); const first = await f.ready(); await until(() => f.owner.liveCommandCount === 0, 'manual release before active disable')
+  await f.open(); const first = await f.ready(); await until(() => f.owner.liveCommandCount === 0 && time.timers.size === 1, 'manual release and discovery before active disable')
   await time.advance(11_000); await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== first.sessionId)
   const pid = f.managers[1]!.childPid!
   await f.mutate('disable')
@@ -86,7 +86,7 @@ test('actual Main preserves healthy refreshes when another installation has unre
   const candidate = await catalog.prepare(source, 'menu'); await catalog.approve(candidate.digest)
   const peer = catalog.selected().install; peer.enable(); peer.activateMenu('menu', {}, candidate.digest)
   const state = peer.statePath(candidate.extensionId) + '.menu-commands.v1.json'; writeFileSync(state, '{')
-  await catalog.select('legacy', f.selected.digest); f.restoreMenus()
+  await catalog.select('legacy', f.selected.digest); await f.restoreMenus()
   assert.equal(time.timers.size, 1)
   await time.advance(11_000); await until(() => f.managers.length === 2 && f.owner.liveCommandCount === 0 && time.timers.size === 1, 'healthy refresh despite unreadable peer')
   assert.equal(f.install.menuRecords()[0]!.refresh!.lastRun, 111_000); assert.ok(f.errors.length > 0)

@@ -146,7 +146,7 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
   const mutateMain = evaluate(bindings.mutate), mutate = (action: string, command?: string): Promise<unknown> => mutateMain(action, { id: catalog.selected().id, digest: selection.install.status().digest }, { webContentsId: 61 }, command), openMain = evaluate(bindings.open) as (owner: { webContentsId: number }) => Promise<void>
   t.after(async () => { try { for (const entry of waiting) { clearTimeout(entry.timer); entry.reject(Error('Fixture closed')) }; waiting.clear(); await context.userRaycastRefresh!.stop(); await owner.close(); context.destroyUserRaycastMenu!(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped command-owner groups: ' + [...pids].join(',')) } finally { rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false, 'Owned command-owner fixture root must be removed'); t.diagnostic(`Removed owned command-owner fixture root: ${root} dev=${rootStat.dev} ino=${rootStat.ino}`) } })
   runtimeCleanupRegistered = true
-  await buildUserRaycast(join(root, 'user-raycast')); context.userRaycastRefresh!.sync()
+  await buildUserRaycast(join(root, 'user-raycast')); await context.userRaycastRefresh!.sync()
   const open = () => openMain({ webContentsId: 61 })
   const ready = () => wait(message => message.type === 'ready')
   const actions = (message: UserRaycastMessage): Map<string, string> => { const result = new Map<string, string>(); const walk = (node: any): void => { if (!node || typeof node === 'string') return; if (node.props.actionEventId) result.set(node.props.title, node.props.actionEventId); for (const child of node.children) walk(child) }; walk(message.root); return result }
