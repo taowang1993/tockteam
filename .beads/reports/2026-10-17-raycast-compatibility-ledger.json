@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October 29: controlled reviewed VS Code index now shows one private test project and Actions menu at c2ab864f; real project/app/clipboard effects not invoked. Two incomplete fixture attempts and final success stopped32 observed actors,4712 protected files unchanged each.33 proof-tool/renderer checks and noEmit pass.739 source pins/37 groups/131 clauses/231 entries, all230 prior entries preserved. Translation/color/actions/provider/Linear/native/final build/installed/human/full-goal gates remain open.",
+  "checkpoint": "October 29: exact reviewed Google Translate view/no-view commands translate hello to in-memory 你好 and receive controlled copy acknowledgements at de75a743.20 proof checks/noEmit/all3refs pass; six in-memory HTTP dispatches, no real Google or clipboard. Headless4 and GUI21 observed actors stopped; protected files and9outputs unchanged.740 pins/37groups/131clauses/232 entries, all231 earlier entries preserved. Selectedcolor/actions/native/provider/Linear/finalbuild/installed/human/full-goal gates remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2997,15 +2997,15 @@
     },
     {
       "path": "scripts/user-raycast-controlled-runtime.cjs",
-      "sha256": "4db61687a95e30c405b8e9d177b544d1fb9a8ba1f75605afc961674f759b69cc"
+      "sha256": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3"
     },
     {
       "path": "tests/user-raycast-controlled-runtime.test.ts",
-      "sha256": "2cabf2472bca1499cdbeb649fd2d12b4aea25004ab6f3fe3f4c7475f981fa51a"
+      "sha256": "65b08b2f2a89a9ca2807c4fad0bd73e6f2f625e9ee09c327767bd668e17fb391"
     },
     {
       "path": "scripts/user-raycast-reviewed-command-proof.mjs",
-      "sha256": "ec260814bbe0875794f61dbf193e552108d83d0c986f6e786a143a2df31bdbcf"
+      "sha256": "fc7ac0cb730fe7cc5fb9583951acb401413e9322c80412c5e6268aba754bf332"
     },
     {
       "path": "src/user-raycast-system-icon-contract.ts",
@@ -3026,6 +3026,10 @@
     {
       "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
       "sha256": "c2fd49c97c224984b12030df057bf939f836133a64098c270c5634668e15eed2"
+    },
+    {
+      "path": "scripts/user-raycast-controlled-http.cjs",
+      "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f"
     }
   ],
   "verification": {
@@ -12866,6 +12870,38 @@
       "actorsStopped": 32,
       "focused": 33,
       "effectsInvoked": false,
+      "fullAcceptance": false
+    },
+    "approvedReviewedTranslationWithInMemoryHTTP": {
+      "issue": "tockteam-qwzg.7.28.6",
+      "sourceCheckpoint": "de75a74342a331317eaf080e3afa90eadfee3ee8",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-translation-copy.md",
+        "bytes": 3353,
+        "sha256": "2ec464e2cbeab7cc3c70dbe9e28bd341ade6e8af71e709ee604ee421ad3f035e"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-reviewed-commands/translate-copy/proof.json",
+        "bytes": 4025687,
+        "sha256": "2f11a1f44edaddd04f40b951468f68052200edaa349bfa0d4d59aaf934f2d361"
+      },
+      "captures": [
+        {
+          "path": ".beads/reports/2026-10-29-raycast-reviewed-commands/translate-copy/command-dark.png",
+          "bytes": 257008,
+          "sha256": "1bfae437e442511ad77b1ca0741a2407c437941f88a1096e1490e39b2df44681"
+        },
+        {
+          "path": ".beads/reports/2026-10-29-raycast-reviewed-commands/translate-copy/copy-dark.png",
+          "bytes": 258529,
+          "sha256": "aa90765f3e6f8940fa066c2976351d8e11bde4f5083aeabfe8e08b3d518bc672"
+        }
+      ],
+      "focused": 20,
+      "headlessActorsStopped": 4,
+      "GUIActorsStopped": 21,
+      "actualGoogleServiceUsed": false,
+      "realClipboardChanged": false,
       "fullAcceptance": false
     }
   },
