@@ -143,8 +143,12 @@ export function decodeUserRaycastSVG(source: unknown): string | undefined {
       const raw = atob(encoded); if (btoa(raw) !== encoded) return
       svg = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(raw, char => char.charCodeAt(0)))
     } else svg = decodeURIComponent(match[2]!)
-    if (new TextEncoder().encode(svg).length > USER_RAYCAST_IMAGE_BYTES || /<!DOCTYPE|<!ENTITY|<\s*(?:script|foreignObject|iframe)\b|\bon[a-z]+\s*=/i.test(svg)
-      || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u.test(svg)) return
+    if (new TextEncoder().encode(svg).length > USER_RAYCAST_IMAGE_BYTES || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u.test(svg)) return
+    // Some passive exports carry this fixed legacy header. Discard it before
+    // either XML parser sees it; never resolve a DTD or accept custom entities.
+    const header = /<!DOCTYPE[\t\n\r ]+svg[\t\n\r ]+PUBLIC[\t\n\r ]+(["'])-\/\/W3C\/\/DTD SVG 1\.1\/\/EN\1[\t\n\r ]+(["'])http:\/\/www\.w3\.org\/Graphics\/SVG\/1\.1\/DTD\/svg11\.dtd\2[\t\n\r ]*>/.exec(svg)
+    if (header && !svg.slice(0, header.index).replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*<\?xml\b[^?]*\?>/, '').trim()) svg = svg.slice(0, header.index) + svg.slice(header.index + header[0].length)
+    if (/<!DOCTYPE|<!ENTITY|<\s*(?:script|foreignObject|iframe)\b|\bon[a-z]+\s*=/i.test(svg)) return
     return svg
   } catch { return }
 }
