@@ -24,7 +24,7 @@ export function reviewedPreviewSelection(options) {
   assert.equal(hash(readFileSync(options.proof)), proofSha, 'Exact reviewed output proof changed')
   const row = read(options.proof).admissionReceipt.results.find(row => row.success && row.folder === options.folder)
   assert.ok(row && row.selectedCommands.some(command => command.command === options.command && command.mode === 'view'), 'Choose an approved view command')
-  assert.ok(['google-chrome', 'google-translate'].includes(row.folder), 'Only the two repaired view scenes are supported')
+  assert.ok(['google-chrome', 'google-translate', 'kill-process'].includes(row.folder), 'Choose a supported reviewed view scene')
   assert.equal(digestFiles(readFiles(row.built)), row.digest)
   return row
 }
@@ -50,6 +50,7 @@ export async function prepareReviewedCommandPreview(root, scope) {
   assert.equal(digestFiles(readFiles(join(root, 'command'))), row.digest)
   const wrapper = join(root, 'controlled-node'), preload = join(root, 'controlled-preload.cjs')
   const fakePrefix = join(root, 'fixture-brew')
+  if (row.folder === 'kill-process') processFixtures.push({ method: 'execFile', file: 'ps', args: ['-eo', 'pid,ppid,pcpu,rss,comm'], stdout: 'PID PPID %CPU RSS COMM\n900001 1 0.0 64 FixtureProcess\n' })
   processFixtures.push({ method: 'execSync', file: 'brew --prefix', args: [], stdout: fakePrefix + '\n' })
   save(preload, `require(${JSON.stringify(join(repo, 'scripts/user-raycast-controlled-runtime.cjs'))}).installControlledRuntime({journal:${JSON.stringify(root)}+'/controls-'+process.pid+'.jsonl',processes:${JSON.stringify(processFixtures)}})`)
   const quote = value => "'" + value.replaceAll("'", "'\\''") + "'"
@@ -61,6 +62,7 @@ export async function prepareReviewedCommandPreview(root, scope) {
   prepared.runtimeControlPins = [wrapper, preload, prepared.originalNode.path, join(repo, 'scripts/user-raycast-controlled-runtime.cjs')].map(path => ({ path, sha256: hash(readFileSync(path)) }))
   if (row.folder === 'google-chrome') prepared.chromeFixture = { path: scope.reviewed.chromeFixtures, sha256: hash(readFileSync(scope.reviewed.chromeFixtures)) }
   prepared.commandDigest = row.digest; prepared.reviewed = { folder: row.folder, command, digest: row.digest, proofSha256: proofSha }
+  if (row.folder === 'kill-process') prepared.systemImageFixture = { path: '/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/ExecutableBinaryIcon.icns', result: 'unavailable', realNativeReader: false, scope: 'Controlled absence; the actual public system-image helper is verified separately.' }
   prepared.mode = 'isolated-reviewed-command'; prepared.projectionMethod = 'Exact approved extension, controlled process/network calls, selected unchanged production Main ownership/IPC/preload, real Manager/Node child and inert renderer; no real apps/accounts/native effects or installed/human acceptance.'
   const renderer = await build({ stdin: { contents: `import{createUserRaycastView}from'./src/user-raycast-renderer.ts';const view=createUserRaycastView(document,window.fixtureBridge,()=>{});document.querySelector('main').append(view.element);window.argumentView={dispose:()=>view.dispose()};document.body.dataset.proofMode='isolated-reviewed-command';\n` + searchDropdownThemeFixture('Reviewed Extension'), resolveDir: repo, loader: 'ts' }, bundle: true, platform: 'browser', format: 'iife', write: false, metafile: true })
   writeFileSync(join(prepared.scene, 'fixture.js'), renderer.outputFiles[0].contents)
@@ -68,6 +70,17 @@ export async function prepareReviewedCommandPreview(root, scope) {
   prepared.inputPins = pins(renderer)
   prepared.files = prepared.files.map(({ name }) => { const bytes = readFileSync(join(prepared.scene, name)); return { name, bytes: bytes.length, sha256: hash(bytes) } })
   let main = commandOwnerMain(root, prepared)
+  if (row.folder === 'kill-process') {
+    const unavailableRead = "forSession:()=>async()=>{throw Error('Application reads are prohibited in this proof')}"
+    assert.equal(main.split(unavailableRead).length, 2)
+    main = main.replace(unavailableRead, "forSession:()=>async(request,current,signal)=>{assert.ok(current()&&!signal.aborted);assert.equal(request.kind,'system-icon');assert.equal(request.path,'/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/ExecutableBinaryIcon.icns');proof.applicationReads++;write();throw Error('Controlled missing system image')}")
+    const denyMode = 'trustedRaycastDenyEffectsProofEnabled=!prepared.installationSelection'
+    assert.equal(main.split(denyMode).length, 2)
+    main = main.replace(denyMode, 'trustedRaycastDenyEffectsProofEnabled=false')
+    const managerClass = 'class UserRaycastManager extends Engine{async close()'
+    assert.equal(main.split(managerClass).length, 2)
+    main = main.replace(managerClass, "class UserRaycastManager extends Engine{send(owner,event){if(event.kind==='fieldChanged'){proof.fieldTrace??=[];if(proof.fieldTrace.length<16)proof.fieldTrace.push({kind:event.kind,revision:event.revision,eventId:event.eventId,latestRevision:proof.messages.at(-1)?.revision});write()}return super.send(owner,event)}async close()")
+  }
   const files = 'for(const file of prepared.files)'
   assert.equal(main.split(files).length, 2)
   main = main.replace(files, 'for(const pin of prepared.runtimeControlPins)assert.equal(createHash(\'sha256\').update(readFileSync(pin.path)).digest(\'hex\'),pin.sha256);' + files)
@@ -115,10 +128,12 @@ export async function captureReviewedCommandPreview(root, scope) {
     await page.locator('[data-user-raycast-action="open"]').click()
     const button = name => page.getByRole('button', { name, exact: true })
     if (prepared.reviewed.folder === 'google-chrome') await page.getByText('Fixture Tab', { exact: true }).first().waitFor()
-    else await button('Language Set').waitFor()
+    else if (prepared.reviewed.folder === 'google-translate') await button('Language Set').waitFor()
+    else await page.getByText('FixtureProcess', { exact: true }).waitFor()
     const capture = async file => {
       const state = await page.evaluate(async () => { await document.fonts.ready; await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); return { geometry: [innerWidth, innerHeight, devicePixelRatio], colorScheme: document.documentElement.style.colorScheme, rootSkin: document.documentElement.dataset.tockteamSkin ?? null, mode: document.body.dataset.proofMode, route: location.pathname, text: document.body.innerText, node: typeof window.require } })
       assert.deepEqual(state.geometry, [1512, 949, 2]); assert.equal(state.colorScheme, 'dark'); assert.equal(state.rootSkin, null); assert.equal(state.mode, prepared.mode); assert.equal(state.route, new URL(url).pathname); assert.equal(state.node, 'undefined')
+      assert.ok(!/Field event is stale or busy|Error invoking remote method/.test(state.text), 'Command startup must not show an event failure')
       const bytes = Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64')
       assert.deepEqual(pngDimensions(bytes), [3024, 1898]); assert.ok(bytes.length < 8 * 1024 * 1024); save(join(output, file), bytes)
       proof.captures.push({ file, sha256: hash(bytes), bytes: bytes.length, pixels: pngDimensions(bytes), state })
@@ -128,11 +143,18 @@ export async function captureReviewedCommandPreview(root, scope) {
       await button('Actions').click(); await page.getByRole('option', { name: 'Create Quicklink', exact: true }).click()
       await page.getByRole('alert').filter({ hasText: 'Action.CreateQuicklink is unavailable in TockTeam' }).waitFor()
       await capture('unavailable-action-dark.png')
-    } else {
+    } else if (prepared.reviewed.folder === 'google-translate') {
       await button('Language Set').click(); await page.getByRole('option', { name: 'Manage language sets...', exact: true }).waitFor()
       await capture('language-set-dark.png')
+    } else {
+      assert.equal((await page.locator('body').innerText()).includes('/System/'), false)
+      await button('Actions').click()
+      await page.getByRole('option', { name: 'Kill', exact: true }).waitFor()
+      await page.getByRole('option', { name: 'Reload', exact: true }).waitFor()
+      await capture('actions-dark.png')
     }
     proof.manager = await page.evaluate(() => window.argumentProof.snapshot())
+    if (prepared.reviewed.folder === 'kill-process') assert.equal(proof.manager.applicationReads, 1)
     assert.equal(proof.manager.nativeCalls, 0); assert.deepEqual(proof.manager.errors, []); assert.deepEqual(proof.errors, []); assert.deepEqual(proof.requests, [])
     proof.themes.push({ mode: 'dark', skinId: null }); proof.captureChecksPassed = true
   } catch (error) { proof.failure = String(error); if (page && !page.isClosed()) proof.failureState = await page.locator('body').innerText().catch(() => null); throw error }
