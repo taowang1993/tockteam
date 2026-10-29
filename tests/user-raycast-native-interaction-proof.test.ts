@@ -25,12 +25,16 @@ test('the disposable native window explains every manual step without adding ren
   t.after(() => dom.window.close())
   const steps = [...dom.window.document.querySelectorAll('#guide li')].map(node => node.textContent)
   assert.equal(steps.length, 6, 'All manual steps must remain visible inside the test window')
-  assert.match(steps[0]!, /TT.*Primary Action/)
+  assert.match(steps[0]!, /TockTeam icon.*Primary Action/)
   assert.match(steps[1]!, /Command.*K/)
   assert.match(steps[2]!, /Command.*Option.*K/)
   assert.match(steps[3]!, /Nested Menu.*Nested Action/)
   assert.match(steps[4]!, /Choose Test File.*private-fixture\.txt.*Open/)
   assert.match(steps[5]!, /Cancel Test File.*Cancel/)
+  const icon = dom.window.document.querySelector('#guide img')
+  assert.equal(icon?.getAttribute('alt'), 'TockTeam menu icon')
+  assert.match(icon?.getAttribute('src') ?? '', /^data:image\/png;base64,/)
+  assert.deepEqual(Buffer.from(icon!.getAttribute('src')!.split(',')[1]!, 'base64'), readFileSync(new URL('../assets/icons/16x16.png', import.meta.url)))
   assert.equal(dom.window.document.querySelectorAll('script, button, input, a').length, 0, 'Instructions must not gain renderer authority')
 })
 
@@ -43,6 +47,7 @@ test('native interaction supplies five admitted menu actions before launching an
   assert.ok(start >= 0 && end > start)
   const message = JSON.parse(JSON.stringify(new Script(`(() => {${source.slice(start, end)}; return message})()`).runInNewContext()))
   assert.equal(isUserRaycastMenuTree(message.root), true, 'The real native menu owner must admit the fixture projection')
+  assert.equal(message.root.children[0].props.title, '', 'The compact fixture must use only its approved icon')
   const actions: string[] = []
   const visit = (node: { props: Record<string, unknown>; children: typeof node[] }) => {
     if (typeof node.props.actionEventId === 'string') actions.push(node.props.actionEventId)
