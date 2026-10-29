@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October 29: build-admission fixes cbc2c859/9283b43d pass 38 focused checks and no-emit typecheck. The owner approved the exact ten-source build batch only. All ten locked SDK builds reached admission at cbc2c859; five original admissions succeeded, and nine saved outputs passed canonical inert admission at 9283b43d. All 416 observed final-batch actors stopped; 4,690 protected files were unchanged. No finished command or account ran. Linear exceeds the existing bundle limits. All 731 pins, 37 groups and 131 clauses were reconciled; all 226 earlier verification entries remain unchanged. Four historical source findings have bounded later resolutions. Full source review, audit, native, installed, provider, human and whole-goal acceptance remain incomplete.",
+  "checkpoint": "October 29: exact nine-output runtime approval is active for controlled test data. Production72676a2a/2813cc74 fixes250-option preferences and undefined Raycast-only convenience actions;64focused/18proof-helper checks and noEmit pass. Nine commands reach ready, three require provider registration; later behavior remains separately measured. Actual Chrome and Translate selected Main/renderer scenes pass four dark screenshots with19observed actors stopped; headless69actors and one failed UI10actors also stopped.734pins/37groups/131clauses, all228old verification entries preserved. System ICNS, Linear capacity, populated data, translation/action/native/provider/installed/human/full-goal work remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -53,7 +53,7 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "229304b689dea5a3f231e5d645d14e8b9f99a716e7337e50d2575f86fefaa54a"
+      "sha256": "02bc05f7eb509f0ed30b3f24d74b1b45aaaede6ba7f063f19e5c2fd4bb2b1ca9"
     },
     {
       "path": "src/user-raycast-child.ts",
@@ -398,7 +398,7 @@
     },
     {
       "path": "tests/user-raycast-action-aliases.test.ts",
-      "sha256": "920b3ff8100ed2ad36c25234013b06dfac95138dd63ee2c572662d525e0df8c8"
+      "sha256": "8951be24dc894ee2e5aac6fb5c47cecb7df3969b3714c47c2e5d9a06b72b3058"
     },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
@@ -1128,7 +1128,7 @@
     },
     {
       "path": "src/user-raycast-preferences.ts",
-      "sha256": "aa6fee410a48b1515ab4e466e179afcbb8ffbeec902f531642776f863373bfd7"
+      "sha256": "b13cb17e0e9fb624b5b868bdff00d97435e1c845ff44fae1a0996acb383ff1cf"
     },
     {
       "path": "tests/user-raycast-preference-store.test.ts",
@@ -1144,7 +1144,7 @@
     },
     {
       "path": "tests/user-raycast-preferences.test.ts",
-      "sha256": "eafd94234ba96f9d64f71076c1244b268ae076205eca19d8bc5c882dbbcd261e"
+      "sha256": "fa466db3a54c9a0d513291ed209f964be5008280418194553dbc3c27f726a815"
     },
     {
       "path": "src/launcher-user-raycast-preferences.ts",
@@ -2955,12 +2955,12 @@
     },
     {
       "path": "scripts/user-raycast-main-display-proof.mjs",
-      "sha256": "052322b8214b7f47801eca8d6469553fb301bd33b8178dfef14c8caddfcc52f5",
+      "sha256": "ec0eb19715ed2f197aeadd1878d617f58a446d659e533f16039a0dcaa9ae1db0",
       "bytes": 13401
     },
     {
       "path": "tests/user-raycast-main-display-proof.test.ts",
-      "sha256": "de49e4a6b914eb6b9fe5868b49a60ab0e7741a9bdb376ce59162e69dde9b9a7b",
+      "sha256": "4345d4938a9b70b05285481e38cb873d15bc1fb8e63b5dfdf06d0cbaa5217671",
       "bytes": 2769
     },
     {
@@ -2994,6 +2994,18 @@
     {
       "path": "tests/tocktutor-installed-proof.test.ts",
       "sha256": "162e0f308c5dea6861c4882ac010d0a3f360d78682826af0be23c3716c776ecd"
+    },
+    {
+      "path": "scripts/user-raycast-controlled-runtime.cjs",
+      "sha256": "4db61687a95e30c405b8e9d177b544d1fb9a8ba1f75605afc961674f759b69cc"
+    },
+    {
+      "path": "tests/user-raycast-controlled-runtime.test.ts",
+      "sha256": "2cabf2472bca1499cdbeb649fd2d12b4aea25004ab6f3fe3f4c7475f981fa51a"
+    },
+    {
+      "path": "scripts/user-raycast-reviewed-command-proof.mjs",
+      "sha256": "6651b52ca424fbc3f57b3a032b1f3f2519a373f79e01bacd96b30ad9bf68011b"
     }
   ],
   "verification": {
@@ -12729,6 +12741,51 @@
         "bytes": 4086,
         "sha256": "116d4a85851ab1542359ee9ab05aa22e596a2016275364cb1f8065e10a8a2efe"
       }
+    },
+    "approvedReviewedRuntime": {
+      "issue": "tockteam-qwzg.7.28",
+      "sourceCheckpoint": "a6638644c4e4aed430127e0f6f1e6513e22a22de",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-controlled-runtime.md",
+        "bytes": 6933,
+        "sha256": "884031427add0e4b90bad4268aeaeeae0baa7f73b73ad4d3d812c8d71d5b0d58"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-controlled-runtime.json",
+        "bytes": 4318796,
+        "sha256": "cd850d34362ed2e4638b66bc85b131fbf9e5d09f5989141caf74096f7cc028c3"
+      },
+      "approval": {
+        "date": "2026-10-29",
+        "answer": "Run With Test Data (Recommended)",
+        "scope": "Nine reviewed outputs, twelve selected commands, controlled data/effects only; no real account or user-app/clipboard/process/service/Keychain/global input authority",
+        "exactOutputReview": {
+          "path": ".beads/reports/2026-10-29-raycast-runtime-review.md",
+          "bytes": 4086,
+          "sha256": "116d4a85851ab1542359ee9ab05aa22e596a2016275364cb1f8065e10a8a2efe"
+        }
+      },
+      "selectedCommands": 12,
+      "commandsReady": 9,
+      "providerPrerequisites": 3,
+      "headlessActorsStopped": 69,
+      "successfulUIActorsStopped": 19,
+      "failedUIActorsStopped": 10,
+      "captures": 4,
+      "UI": [
+        {
+          "path": ".beads/reports/2026-10-29-raycast-reviewed-commands/chrome/proof.json",
+          "bytes": 2585817,
+          "sha256": "f0774e8c4406029e9188545902de1b5a6183f7d6de086385c369a9f17fa2aafc"
+        },
+        {
+          "path": ".beads/reports/2026-10-29-raycast-reviewed-commands/translate/proof.json",
+          "bytes": 1498320,
+          "sha256": "bb347de6b1e017918b44c8a91323d83c305e5e90583c4397e005043969fffacf"
+        }
+      ],
+      "systemArtworkIssue": "tockteam-qwzg.8.7.14",
+      "fullAcceptance": false
     }
   },
   "requirements": [
