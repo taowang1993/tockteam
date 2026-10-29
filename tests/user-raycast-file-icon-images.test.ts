@@ -6,6 +6,26 @@ import { userRaycastImageResourceTarget } from '../src/user-raycast-image-resour
 import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 import { projectUserRaycastGridAccessory } from '../src/user-raycast-grid-accessory.ts'
 import { projectUserRaycastListAccessories } from '../src/user-raycast-list-accessories.ts'
+import { userRaycastSystemIconPath, USER_RAYCAST_SYSTEM_ICON_ROOT } from '../src/user-raycast-system-icon-contract.ts'
+
+test('public Mac system artwork uses a private asynchronous image target', () => {
+  const path = '/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/ExecutableBinaryIcon.icns'
+  assert.deepEqual(userRaycastImageResourceTarget(path, '/not-read'), {
+    target: { kind: 'system-icon', source: path, size: {} },
+  })
+})
+
+test('system artwork URL spelling cannot normalize traversal or broaden its fixed root', () => {
+  const path = `${USER_RAYCAST_SYSTEM_ICON_ROOT}Fixture Icon.icns`
+  assert.equal(userRaycastSystemIconPath(path), path)
+  assert.equal(userRaycastSystemIconPath(`file://${path.replace(' ', '%20')}`), path)
+  for (const value of [`file://${USER_RAYCAST_SYSTEM_ICON_ROOT}../Resources/Fixture.icns`,
+    `file://${USER_RAYCAST_SYSTEM_ICON_ROOT}%2e%2e/Resources/Fixture.icns`,
+    `file://${USER_RAYCAST_SYSTEM_ICON_ROOT}Nested%2fIcon.icns`, `file://${path}?x`, `file://${path}#x`,
+    `file://localhost${path}`, `${USER_RAYCAST_SYSTEM_ICON_ROOT}Nested\\Icon.icns`,
+    `${USER_RAYCAST_SYSTEM_ICON_ROOT}../Resources/Fixture.icns`, `${USER_RAYCAST_SYSTEM_ICON_ROOT}%ZZ.icns`,
+    `/private${path}`, `${path}\n`, null, {}]) assert.equal(userRaycastSystemIconPath(value), undefined)
+})
 
 test('public Finder artwork preserves its distinct source with tint, mask and a literal tooltip', () => {
   assert.deepEqual(projectUserRaycastGridImage({ value: { fileIcon: '/fixture/Example.app', mask: 'circle', tintColor: 'blue' }, tooltip: 'Open <App>' }), {

@@ -67,7 +67,7 @@ async function download(source: string, signal: AbortSignal, fetch: typeof globa
 }
 
 /** One bounded collection for the currently projected command tree. */
-export function createUserRaycastMarkdownImageResources(assets: string, changed: () => void, options: { fetch?: typeof globalThis.fetch; fileIcon?: (path: string, signal: AbortSignal) => Promise<unknown>; timeoutMs?: number } = {}) {
+export function createUserRaycastMarkdownImageResources(assets: string, changed: () => void, options: { fetch?: typeof globalThis.fetch; fileIcon?: (path: string, signal: AbortSignal) => Promise<unknown>; systemIcon?: (path: string, signal: AbortSignal) => Promise<unknown>; timeoutMs?: number } = {}) {
   const resources = new Map<string, Resource>()
   const reads = new Set<ImageRead>()
   let closed = false, running = 0, retainedBytes = 0, targetBytes = 0
@@ -77,7 +77,7 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
   let active = new Set<string>()
   const workBudget = { remaining: USER_RAYCAST_PROJECTION_TEXT_BYTES }
   const key = (target: UserRaycastImageTarget): string => `${target.kind}:${target.source}`
-  const asynchronous = (target: UserRaycastImageTarget): boolean => target.kind === 'remote' || target.kind === 'file-icon'
+  const asynchronous = (target: UserRaycastImageTarget): boolean => target.kind === 'remote' || target.kind === 'file-icon' || target.kind === 'system-icon'
   const store = (resource: Resource, source: string): void => {
     const bytes = Buffer.byteLength(source)
     if (retainedBytes + bytes > USER_RAYCAST_PROJECTION_TEXT_BYTES) { resource.value = unavailable; resource.blocked = 'retained'; return }
@@ -148,11 +148,12 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
       const controller = resource.controller = new AbortController()
       const timer = setTimeout(() => controller.abort(Error('Markdown image loading timed out')), timeout)
       const load = async (): Promise<string> => {
-        if (resource.target.kind !== 'file-icon') return download(resource.target.source, controller.signal, options.fetch ?? processFetch, meter)
-        if (!options.fileIcon) throw Error('File icon reader is unavailable')
+        if (resource.target.kind === 'remote') return download(resource.target.source, controller.signal, options.fetch ?? processFetch, meter)
+        const readIcon = resource.target.kind === 'system-icon' ? options.systemIcon : options.fileIcon
+        if (!readIcon) throw Error('File icon reader is unavailable')
         const value = await abortable(Promise.resolve().then(() => {
           controller.signal.throwIfAborted()
-          return options.fileIcon!(resource.target.source, controller.signal)
+          return readIcon(resource.target.source, controller.signal)
         }), controller.signal)
         controller.signal.throwIfAborted()
         const source = snapshotUserRaycastFileIcon({ source: value })

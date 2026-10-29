@@ -1,10 +1,11 @@
 import { isAbsolute } from 'node:path'
 import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'
 import { isUserRaycastFileIconPath, snapshotUserRaycastFileIcon } from './user-raycast-file-icon.ts'
+import { isUserRaycastSystemIconPath } from './user-raycast-system-icon-contract.ts'
 import { isUserRaycastApplication, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, MAX_USER_RAYCAST_APPLICATION_BYTES, type UserRaycastApplicationInfo, type UserRaycastApplicationLookup } from './user-raycast-contract.ts'
 
 export type NativeApplicationRequest = Readonly<{ kind: 'all'; roots: readonly string[] }>
-  | Readonly<{ kind: 'suitable' | 'default' | 'info' | 'file-icon'; path: string }>
+  | Readonly<{ kind: 'suitable' | 'default' | 'info' | 'file-icon' | 'system-icon'; path: string }>
   | Readonly<{ kind: 'frontmost'; excludeProcessId?: number }>
 type ApplicationRead = (request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => Promise<unknown>
 type Options = Readonly<{ helperPath: string; roots: () => unknown; platform?: NodeJS.Platform; ownProcessId?: number; query?: (request: NativeApplicationRequest, signal: AbortSignal) => Promise<unknown> }>
@@ -46,12 +47,12 @@ export function createUserRaycastApplicationReader(options: Options): Readonly<{
     active.add(work)
     return work
   }
-  const fileIcon = async (path: string, isCurrent: () => boolean, ownerSignal: AbortSignal): Promise<string> => {
+  const fileIcon = async (path: string, isCurrent: () => boolean, ownerSignal: AbortSignal, kind: 'file-icon' | 'system-icon' = 'file-icon'): Promise<string> => {
     const signal = AbortSignal.any([ownerSignal, lifetime.signal])
     check(isCurrent, signal)
-    if (!isUserRaycastFileIconPath(path)) throw Error('Invalid file icon path')
+    if (!(kind === 'system-icon' ? isUserRaycastSystemIconPath(path) : isUserRaycastFileIconPath(path))) throw Error('Invalid file icon path')
     let value: unknown
-    try { value = await run({ kind: 'file-icon', path }, signal, () => check(isCurrent, signal)) }
+    try { value = await run({ kind, path }, signal, () => check(isCurrent, signal)) }
     catch { check(isCurrent, signal); throw Error('File icon could not be read') }
     check(isCurrent, signal)
     const source = snapshotUserRaycastFileIcon(value)
@@ -96,7 +97,7 @@ export function createUserRaycastApplicationReader(options: Options): Readonly<{
         const signal = AbortSignal.any([ownerSignal, lifetime.signal])
         check(isCurrent, signal)
         if (!isUserRaycastApplicationLookup(request)) throw new Error('Invalid application lookup request')
-        if (request.kind === 'file-icon') return fileIcon(request.path, isCurrent, signal)
+        if (request.kind === 'file-icon' || request.kind === 'system-icon') return fileIcon(request.path, isCurrent, signal, request.kind)
         if (request.kind === 'frontmost' && prior) return snapshotUserRaycastApplicationInfo(prior)
         const input: NativeApplicationRequest = 'path' in request ? { ...request }
           : request.kind === 'all' ? { kind: 'all', roots: snapshotRoots(options.roots()) } : { kind: 'frontmost', excludeProcessId: ownProcessId }

@@ -9,6 +9,7 @@ import { snapshotUserRaycastHudOptions } from './user-raycast-hud-contract.ts'
 import { isUserRaycastWindowCloseRequest, isUserRaycastWindowRequestId } from './user-raycast-window-contract.ts'
 import { isUserRaycastDateValue } from './user-raycast-date.ts'
 import { isUserRaycastFileIconPath } from './user-raycast-file-icon-contract.ts'
+import { isUserRaycastSystemIconPath } from './user-raycast-system-icon-contract.ts'
 export { isUserRaycastFilePath } from './user-raycast-files.ts'
 
 export const USER_RAYCAST_PROJECTION_TEXT_BYTES = 256 * 1024
@@ -278,14 +279,15 @@ export function isUserRaycastApplication(value: unknown): value is UserRaycastAp
   return value.kind === 'name' || value.kind === 'bundleId' && /^[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(text)
 }
 export type UserRaycastApplicationInfo = Readonly<{ name: string; path: string; localizedName?: string; bundleId?: string; windowsAppId?: string }>
-export type UserRaycastApplicationLookup = Readonly<{ kind: 'all' | 'frontmost' }> | Readonly<{ kind: 'suitable' | 'default' | 'file-icon'; path: string }>
+export type UserRaycastApplicationLookup = Readonly<{ kind: 'all' | 'frontmost' }> | Readonly<{ kind: 'suitable' | 'default' | 'file-icon' | 'system-icon'; path: string }>
 export function isUserRaycastApplicationLookup(value: unknown): value is UserRaycastApplicationLookup {
   if (!record(value) || ![Object.prototype, null].includes(Object.getPrototypeOf(value))) return false
   const keys = Reflect.ownKeys(value), kind = Object.getOwnPropertyDescriptor(value, 'kind')
   if (!kind?.enumerable || !Object.hasOwn(kind, 'value')) return false
   if (kind.value === 'all' || kind.value === 'frontmost') return keys.length === 1
-  if (kind.value !== 'suitable' && kind.value !== 'default' && kind.value !== 'file-icon' || keys.length !== 2) return false
+  if (kind.value !== 'suitable' && kind.value !== 'default' && kind.value !== 'file-icon' && kind.value !== 'system-icon' || keys.length !== 2) return false
   const path = Object.getOwnPropertyDescriptor(value, 'path')
+  if (kind.value === 'system-icon') return path?.enumerable === true && Object.hasOwn(path, 'value') && isUserRaycastSystemIconPath(path.value)
   if (kind.value === 'file-icon') return path?.enumerable === true && Object.hasOwn(path, 'value') && isUserRaycastFileIconPath(path.value)
   return path?.enumerable === true && Object.hasOwn(path, 'value') && isUserRaycastFilePath(path.value)
     && (path.value === '/' || path.value.split('/').slice(1).every((part: string) => !!part && part !== '.' && part !== '..'))

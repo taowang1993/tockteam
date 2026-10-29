@@ -33,6 +33,7 @@ import { parseUserRaycastDetailContent } from './user-raycast-detail-content.ts'
 import type { UserRaycastMarkdownImageTarget } from './user-raycast-markdown-image.ts'
 import { createUserRaycastMarkdownImageResources } from './user-raycast-markdown-image-resources.ts'
 import { userRaycastImageResourceTarget, type UserRaycastImageTarget } from './user-raycast-image-resource-target.ts'
+import { userRaycastSystemIconPath } from './user-raycast-system-icon-contract.ts'
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
@@ -176,6 +177,7 @@ const toastLifecycle = (input: ToastLifecycle): void | Promise<void> => {
 const applicationReads = createUserRaycastApplicationLookup({ extensionId, sessionId, revision: () => revision }, send)
 const imageResources = createUserRaycastMarkdownImageResources(process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, () => emitAfterLayout(), {
   fileIcon: (path, signal) => applicationReads.lookup({ kind: 'file-icon', path }, signal),
+  systemIcon: (path, signal) => applicationReads.lookup({ kind: 'system-icon', path }, signal),
 })
 const clipboardReads = createUserRaycastClipboardLookup({ extensionId, sessionId, revision: () => revision }, send)
 const selectionReads = createUserRaycastSelectionLookup({ extensionId, sessionId, revision: () => revision }, send)
@@ -247,7 +249,7 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   const imageStates: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_STATE_FIELDS : itemIcon ? USER_RAYCAST_ITEM_ICON_STATE_FIELDS : undefined
   const imageFiles: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_FILE_ICON_FIELDS : itemIcon ? USER_RAYCAST_ITEM_FILE_ICON_FIELDS : undefined
   const artworkFields = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_FIELDS : itemIcon ? USER_RAYCAST_ITEM_ICON_FIELDS : []
-  const asynchronousImage = imagePairs?.some(pair => pair.some(key => Object.hasOwn(value.props, imageFiles![key]!) || typeof value.props[key] === 'string' && /^https?:/i.test(value.props[key])))
+  const asynchronousImage = imagePairs?.some(pair => pair.some(key => Object.hasOwn(value.props, imageFiles![key]!) || typeof value.props[key] === 'string' && (/^https?:/i.test(value.props[key]) || userRaycastSystemIconPath(value.props[key]) !== undefined)))
   if (imageFields && Object.values(imageFields).some(key => Object.hasOwn(value.props, key))) throw Error(`Invalid caller-supplied ${value.type === 'raycast-grid-item' ? 'Grid' : 'item icon'} image rendering mode`)
   if (imageStates && Object.values(imageStates).some(key => Object.hasOwn(value.props, key))) throw Error('Invalid caller-supplied image resource state')
   const images: Record<string, UserRaycastResolvedImage> = {}

@@ -6,8 +6,9 @@ import { userRaycastEmojiSVG } from './user-raycast-image-emoji.ts'
 import { resolveUserRaycastImageSource } from './user-raycast-image-assets.ts'
 import type { UserRaycastMarkdownImageTarget } from './user-raycast-markdown-image.ts'
 import { isUserRaycastFileIconPath } from './user-raycast-file-icon-contract.ts'
+import { userRaycastSystemIconPath } from './user-raycast-system-icon-contract.ts'
 
-export type UserRaycastImageTarget = UserRaycastMarkdownImageTarget | Readonly<{ kind: 'file-icon'; source: string; size: Readonly<Record<string, never>> }>
+export type UserRaycastImageTarget = UserRaycastMarkdownImageTarget | Readonly<{ kind: 'file-icon' | 'system-icon'; source: string; size: Readonly<Record<string, never>> }>
 
 /** Normalize a private ImageLike resource without filesystem reads or network work. */
 export function userRaycastImageResourceTarget(source: string | Readonly<{ fileIcon: string }>, assets: string): Readonly<{ target: UserRaycastImageTarget; rendering?: 'template' }> {
@@ -21,6 +22,8 @@ export function userRaycastImageResourceTarget(source: string | Readonly<{ fileI
   if (Boolean(isUserRaycastWebUrl(source))) return { target: { kind: 'remote', source, size: {} } }
   if (source.startsWith('data:')) return { target: { kind: 'data', source, size: {} } }
   if (Buffer.byteLength(source) > 4096) throw Error('Invalid image resource')
+  const systemIcon = userRaycastSystemIconPath(source)
+  if (systemIcon) return { target: { kind: 'system-icon', source: systemIcon, size: {} } }
   if (Object.hasOwn(USER_RAYCAST_BUILTIN_IMAGE_DATA, source) || userRaycastEmojiSVG(source) !== undefined) {
     const resolved = resolveUserRaycastImageSource(source, assets)
     return { target: { kind: 'data', source: resolved.source, size: {} }, ...(resolved.rendering ? { rendering: resolved.rendering } : {}) }

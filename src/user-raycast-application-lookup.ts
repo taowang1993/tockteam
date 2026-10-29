@@ -9,7 +9,7 @@ export function createUserRaycastApplicationLookup(
 ): Readonly<{ lookup: (request: UserRaycastApplicationLookup, signal?: AbortSignal) => Promise<unknown>; receive: (frame: unknown) => boolean; close: () => void }> {
   return createUserRaycastReadChannel(owner, send, {
     channel: 'application', label: 'Application lookup', isRequest: isUserRaycastApplicationLookup,
-    snapshot: (request, value) => request.kind === 'file-icon' ? snapshotUserRaycastFileIcon({ source: value }) : request.kind === 'all' || request.kind === 'suitable' ? snapshotUserRaycastApplications(value)
+    snapshot: (request, value) => request.kind === 'file-icon' || request.kind === 'system-icon' ? snapshotUserRaycastFileIcon({ source: value }) : request.kind === 'all' || request.kind === 'suitable' ? snapshotUserRaycastApplications(value)
       : value === null ? null : snapshotUserRaycastApplicationInfo(value),
   })
 }

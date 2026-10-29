@@ -40,9 +40,7 @@ static BOOL filePath(id value) {
 static BOOL keys(NSDictionary *value, NSArray<NSString *> *expected) {
   return [[NSSet setWithArray:value.allKeys] isEqualToSet:[NSSet setWithArray:expected]];
 }
-// Finder artwork is metadata from NSWorkspace, not the contents of the named file.
-static NSDictionary *fileIcon(NSString *path) {
-  NSImage *icon = [NSWorkspace.sharedWorkspace iconForFile:path];
+static NSDictionary *iconPNG(NSImage *icon) {
   if (!icon || !icon.valid) fail(4);
   const NSInteger pixels = 64;
   NSBitmapImageRep *bitmap = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL pixelsWide:pixels pixelsHigh:pixels
@@ -61,11 +59,15 @@ static NSDictionary *fileIcon(NSString *path) {
   if (!png || !png.length || png.length > 32768) fail(3);
   return @{ @"source": [@"data:image/png;base64," stringByAppendingString:[png base64EncodedStringWithOptions:0]] };
 }
-static NSData *boundedPlist(NSString *path) {
-  int fd = open(path.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+// Finder artwork is metadata from NSWorkspace, not the contents of the named file.
+static NSDictionary *fileIcon(NSString *path) {
+  return iconPNG([NSWorkspace.sharedWorkspace iconForFile:path]);
+}
+static NSData *boundedFile(int fd, BOOL systemResource) {
   if (fd < 0) fail(4);
   struct stat before, after;
-  if (fstat(fd, &before) != 0 || !S_ISREG(before.st_mode) || before.st_size < 0 || before.st_size > PlistByteLimit) { close(fd); fail(3); }
+  if (fstat(fd, &before) != 0 || !S_ISREG(before.st_mode) || before.st_size < 0 || before.st_size > PlistByteLimit
+    || (systemResource && (before.st_uid != 0 || (before.st_mode & 0022)))) { close(fd); fail(3); }
   NSMutableData *data = [NSMutableData dataWithLength:(NSUInteger)before.st_size];
   size_t offset = 0;
   while (offset < data.length) {
@@ -82,6 +84,35 @@ static NSData *boundedPlist(NSString *path) {
   close(fd);
   if (!unchanged) fail(4);
   return data;
+}
+static NSData *boundedPlist(NSString *path) {
+  return boundedFile(open(path.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC), NO);
+}
+static NSDictionary *systemIcon(NSString *path) {
+  NSString *root = @"/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/";
+  if (!filePath(path) || ![path hasPrefix:root]) fail(2);
+  NSString *name = [path substringFromIndex:root.length];
+  if (![name hasSuffix:@".icns"] || name.length < 6 || name.length > 133) fail(2);
+  NSString *stem = [name substringToIndex:name.length - 5];
+  NSCharacterSet *first = [NSCharacterSet characterSetWithCharactersInString:@"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"];
+  NSCharacterSet *allowed = [NSCharacterSet characterSetWithCharactersInString:@"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ._-"];
+  if (![first characterIsMember:[stem characterAtIndex:0]] || [stem rangeOfCharacterFromSet:allowed.invertedSet].location != NSNotFound) fail(2);
+  // Walk only the fixed root using directory FDs; no alias or writable directory
+  // can turn this public artwork read into arbitrary file decoding.
+  int directory = open("/", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+  NSArray<NSString *> *parts = @[@"System", @"Library", @"CoreServices", @"CoreTypes.bundle", @"Contents", @"Resources"];
+  for (NSUInteger index = 0; ; index++) {
+    struct stat entry;
+    if (directory < 0 || fstat(directory, &entry) != 0 || !S_ISDIR(entry.st_mode) || entry.st_uid != 0 || (entry.st_mode & 0022)) { if (directory >= 0) close(directory); fail(4); }
+    if (index == parts.count) break;
+    int next = openat(directory, parts[index].fileSystemRepresentation, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    close(directory); directory = next;
+  }
+  int fd = openat(directory, name.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+  close(directory);
+  NSData *data = boundedFile(fd, YES);
+  if (data.length < 8 || memcmp(data.bytes, "icns", 4) != 0) fail(4);
+  return iconPNG([[NSImage alloc] initWithData:data]);
 }
 static NSDictionary *application(NSURL *url) {
   NSString *path = url.path;
@@ -196,6 +227,10 @@ static id selectedFinderItems(NSDictionary *target) {
 }
 static id lookup(NSDictionary *request) {
   NSString *kind = request[@"kind"];
+  if ([kind isEqualToString:@"system-icon"]) {
+    if (!keys(request, @[@"kind", @"path"])) fail(2);
+    return systemIcon(request[@"path"]);
+  }
   if ([kind isEqualToString:@"file-icon"]) {
     if (!keys(request, @[@"kind", @"path"]) || !filePath(request[@"path"])) fail(2);
     return fileIcon(request[@"path"]);

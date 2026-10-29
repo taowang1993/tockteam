@@ -7,10 +7,39 @@ import { userRaycastImageResourceTarget } from '../src/user-raycast-image-resour
 import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 
 const target = (path: string) => userRaycastImageResourceTarget({ fileIcon: path }, '/not-read').target
+const systemTarget = userRaycastImageResourceTarget('/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/ExecutableBinaryIcon.icns', '/not-read').target
 const wait = async (check: () => boolean): Promise<void> => {
   for (let count = 0; count < 100 && !check(); count++) await turn()
   assert.ok(check())
 }
+
+test('system artwork shares image ownership and has no file-icon or network fallback', async t => {
+  let reads = 0
+  const resources = createUserRaycastMarkdownImageResources('/not-read', () => {}, {
+    systemIcon: async path => { reads++; assert.equal(path, systemTarget.source); return fileIconPNG },
+    fileIcon: async () => { throw Error('Wrong image reader') }, fetch: async () => { throw Error('Unexpected network') },
+  })
+  t.after(() => resources.close())
+  assert.equal(resources.read(systemTarget).status, 'loading')
+  resources.prepare([systemTarget]); await turn(); assert.equal(reads, 0)
+  resources.commit([systemTarget]); await wait(() => resources.read(systemTarget).status === 'ready')
+  assert.deepEqual(resources.read(systemTarget), { status: 'ready', source: fileIconPNG })
+  assert.equal(reads, 1)
+})
+
+test('missing system artwork becomes unavailable and retired reads cannot replace its owner', async t => {
+  let release!: (value: unknown) => void, signal!: AbortSignal
+  const resources = createUserRaycastMarkdownImageResources('/not-read', () => {}, {
+    systemIcon: async (_path, owner) => { signal = owner; return new Promise(resolve => { release = resolve }) },
+  })
+  t.after(() => resources.close())
+  resources.read(systemTarget); resources.commit([systemTarget]); await wait(() => !!release)
+  resources.commit([]); assert.equal(signal.aborted, true)
+  release(fileIconPNG); await turn()
+  assert.equal(resources.read(systemTarget).status, 'loading')
+  resources.commit([systemTarget]); await turn(); release(undefined)
+  await wait(() => resources.read(systemTarget).status === 'unavailable')
+})
 
 test('Finder resources deduplicate paths and start only after the owning packet commits', async t => {
   let calls = 0

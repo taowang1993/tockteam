@@ -20,6 +20,16 @@ function fixture(t: import('node:test').TestContext) {
   return { transport, frames, reply, setRevision: (value: number) => { revision = value } }
 }
 
+test('system artwork uses the same private request identity and validated PNG result', async t => {
+  const { transport, frames, reply } = fixture(t)
+  const input = { kind: 'system-icon', path: '/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/UserIcon.icns' } as const
+  const pending = transport.lookup(input)
+  assert.equal(frames.length, 1)
+  assert.deepEqual(frames[0]!.request, input)
+  reply(frames[0]!, fileIconPNG)
+  assert.equal(await pending, fileIconPNG)
+})
+
 test('file icon requests return an owned PNG data source through the private lookup channel', async t => {
   const frames: Array<Record<string, unknown>> = []
   const transport = createUserRaycastApplicationLookup({ ...owner, revision: () => 3 }, frame => {
