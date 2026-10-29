@@ -30,6 +30,7 @@ static napi_value json(napi_env env, id object) {
   napi_value result; napi_create_string_utf8(env, (const char *)bytes.bytes, bytes.length, &result); return result;
 }
 static NSArray *units(NSString *text) { NSMutableArray *values=[NSMutableArray array];for(NSUInteger i=0;i<text.length;i++)[values addObject:@([text characterAtIndex:i])];return values; }
+static NSArray *rect(NSRect value) { return @[@(value.origin.x), @(value.origin.y), @(value.size.width), @(value.size.height)]; }
 static NSArray *rows(NSMenu *menu, NSUInteger depth=0) {
   NSMutableArray *values=[NSMutableArray array];if(depth>8)return values;
   for(NSMenuItem *item in menu.itemArray) [values addObject:@{@"title":item.title?:@"",@"tooltip":item.toolTip?:@"",@"enabled":@(item.enabled),@"alternate":@(item.alternate),@"separator":@(item.separatorItem),@"keyUnits":units(item.keyEquivalent),@"modifiers":@(item.keyEquivalentModifierMask),@"targetPresent":@(item.target!=nil),@"actionPresent":@(item.action!=NULL),@"imagePresent":@(item.image!=nil),@"children":rows(item.submenu,depth+1)}];
@@ -50,8 +51,11 @@ static napi_value inspect(napi_env env, napi_callback_info) {
   @autoreleasepool {
     if(!admitted(env))return nullptr;if(!originalAdd)return failure(env,"Native observer is not installed");
     NSMutableArray *items=[NSMutableArray array];
-    for(NSDictionary *record in records){NSStatusItem *status=record[@"item"];NSRect bounds=status.button.window.frame;
-      [items addObject:@{@"removed":record[@"removed"],@"visible":@(status.visible),@"windowVisible":@(status.button.window.isVisible),@"title":status.button.title?:@"",@"tooltip":status.button.toolTip?:@"",@"length":@(status.length),@"imagePresent":@(status.button.image!=nil),@"menuAttached":@(status.menu!=nil),@"autoenablesItems":@(status.menu.autoenablesItems),@"frame":@[@(bounds.origin.x),@(bounds.origin.y),@(bounds.size.width),@(bounds.size.height)],@"displayId":status.button.window.screen.deviceDescription[@"NSScreenNumber"]?:@0,@"rows":rows(status.menu)}];
+    for(NSDictionary *record in records){NSStatusItem *status=record[@"item"];NSWindow *window=status.button.window;NSScreen *screen=window.screen;
+      NSRect button=[window convertRectToScreen:[status.button convertRect:status.button.bounds toView:nil]];
+      NSMutableDictionary *geometry=[@{@"screenFrame":rect(screen.frame),@"screenVisibleFrame":rect(screen.visibleFrame),@"buttonFrame":rect(button),@"onActiveSpace":@(window.onActiveSpace),@"occlusionVisible":@((window.occlusionState&NSWindowOcclusionStateVisible)!=0)} mutableCopy];
+      if(@available(macOS 12.0,*)){NSEdgeInsets inset=screen.safeAreaInsets;geometry[@"safeAreaInsets"]=@[@(inset.top),@(inset.left),@(inset.bottom),@(inset.right)];geometry[@"auxiliaryTopLeftArea"]=rect(screen.auxiliaryTopLeftArea);geometry[@"auxiliaryTopRightArea"]=rect(screen.auxiliaryTopRightArea);}
+      [items addObject:@{@"removed":record[@"removed"],@"visible":@(status.visible),@"windowVisible":@(window.isVisible),@"title":status.button.title?:@"",@"tooltip":status.button.toolTip?:@"",@"length":@(status.length),@"imagePresent":@(status.button.image!=nil),@"menuAttached":@(status.menu!=nil),@"autoenablesItems":@(status.menu.autoenablesItems),@"frame":rect(window.frame),@"geometry":geometry,@"displayId":screen.deviceDescription[@"NSScreenNumber"]?:@0,@"rows":rows(status.menu)}];
     }
     return json(env,@{@"records":items});
   }
