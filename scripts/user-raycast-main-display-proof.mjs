@@ -33,7 +33,7 @@ export function mainDisplayProofScene(name) {
   if (name === 'internal-links') return { script: 'user-raycast-command-owner-proof.mjs', prepare: prepareInternalLinkPreview }
   if (name === 'command-owner') return { script: 'user-raycast-command-owner-proof.mjs', prepare: prepareCommandOwnerPreview }
   if (name === 'arguments') return { script: 'user-raycast-argument-proof.mjs', prepare: prepareArgumentPreview }
-  if (name === 'native-interaction') return { script: 'user-raycast-native-interaction-proof.mjs', prepare: prepareNativeInteractionPreview }
+  if (name === 'native-interaction') return { script: 'user-raycast-native-interaction-proof.mjs', prepare: prepareNativeInteractionPreview, workMs: 30 * 60 * 1000 }
   if (name === 'native-menu') return { script: 'raycast-native-menu-proof.mjs', prepare: prepareNativeMenuPreview }
   if (name === 'reviewed-command') return { script: 'user-raycast-reviewed-command-proof.mjs', prepare: prepareReviewedCommandPreview }
   if (name === 'form-keys') return { script: 'user-raycast-form-keys-proof.mjs', prepare: prepareFormKeysPreview }
@@ -90,7 +90,7 @@ async function main() {
   const outputs = execFileSync('rg', ['--files', '--hidden', '--no-ignore', 'dist'], { cwd: repo, encoding: 'utf8' }).trim().split('\n')
   const paths = [...new Set([...tracked, ...outputs, 'scripts/user-raycast-main-display-proof.mjs', 'tests/user-raycast-main-display-proof.test.ts'])].filter(path => !lstatSync(join(repo, path)).isDirectory())
   const protectedFiles = paths.map(path => ({ path: join(repo, path), sha256: hash(readFileSync(join(repo, path))) }))
-  const now = Date.now(), scope = { workEnd: now + 600000, captureEnd: now + 540000, sourceReadonlyPins: protectedFiles.filter(pin => /\/(?:src|scripts|tests)\//u.test(pin.path) && !pin.path.includes('/plugins/')) }
+  const now = Date.now(), workMs = scene.workMs ?? 600000, scope = { workEnd: now + workMs, captureEnd: now + workMs - 60000, sourceReadonlyPins: protectedFiles.filter(pin => /\/(?:src|scripts|tests)\//u.test(pin.path) && !pin.path.includes('/plugins/')) }
   if (values.scene === 'reviewed-command') scope.reviewed = { approved: true, proof: values['reviewed-proof'], folder: values['reviewed-folder'], command: values['reviewed-command'], chromeFixtures: values['chrome-fixtures'] }
   if (values.scene === 'native-interaction') scope.nativeInteractionApproval = { approved: true, text: values['native-authorization-text'], date: values['native-authorization-date'] }
   save(join(root, 'scope.json'), scope)

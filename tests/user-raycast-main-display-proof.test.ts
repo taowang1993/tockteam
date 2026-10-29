@@ -19,6 +19,13 @@ test('a separately approved reviewed-command scene reuses the owned display supe
   assert.equal(mainDisplayProofScene('reviewed-command').script, 'user-raycast-reviewed-command-proof.mjs')
 })
 
+test('manual native checks have a bounded half hour while automated scenes keep ten minutes', () => {
+  assert.equal(mainDisplayProofScene('native-interaction').workMs, 30 * 60 * 1000)
+  for (const name of ['command-owner', 'internal-links', 'arguments', 'native-menu', 'reviewed-command', 'form-keys']) {
+    assert.equal(mainDisplayProofScene(name).workMs ?? 10 * 60 * 1000, 10 * 60 * 1000)
+  }
+})
+
 test('main-display permission alone cannot prepare reviewed extension execution', () => {
   const result = spawnSync(process.execPath, ['scripts/user-raycast-main-display-proof.mjs', '--main-display-authorized', '--authorization-text=Owned Test', '--authorization-date=2026-10-29', '--scene=reviewed-command'], { cwd: new URL('..', import.meta.url), encoding: 'utf8', timeout: 5000 })
   assert.equal(result.status, 1)
