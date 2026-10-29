@@ -42,6 +42,7 @@ import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptor
 import { createTrustedRaycastLineReader, inspectTrustedRaycastProjection } from './trusted-raycast-contract.ts'
 import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import type { UserRaycastCandidate, UserRaycastInstall } from './user-raycast-install.ts'
+import type { UserRaycastFieldEvent, UserRaycastSelectionEvent } from './user-raycast-contract.ts'
 import { createUserRaycastOAuthCredentialSession, type UserRaycastOAuthCredentialStore } from './user-raycast-oauth-credential-session.ts'
 
 export type UserRaycastOwner = Readonly<{ webContentsId: number }>
@@ -49,7 +50,8 @@ export type UserRaycastCommandLaunchOrigin = Readonly<{ extensionId: string; com
 export type UserRaycastCommandLaunchProvider = (owner: UserRaycastOwner, origin: UserRaycastCommandLaunchOrigin, request: UserRaycastCommandLaunch, isCurrent: () => boolean, signal: AbortSignal) => void | Promise<void>
 export type UserRaycastPreferenceOpenProvider = (owner: UserRaycastOwner, origin: UserRaycastCommandLaunchOrigin, isCurrent: () => boolean, signal: AbortSignal) => void | Promise<void>
 export type UserRaycastMessage = Readonly<{ extensionId: string; sessionId: string; revision: number; type: 'ready' | 'patch' | 'error' | 'outcome' | 'toast' | 'auth-url' | 'metadata' | 'launching' | 'retired' | 'feedback-expired' | 'toast-dismissed' | 'hud-close' | 'window-close'; windowRequestId?: string; windowOptions?: import('./user-raycast-hud-contract.ts').UserRaycastHudOptions; hudRequestId?: string; hudOptions?: import('./user-raycast-hud-contract.ts').UserRaycastHudOptions; disposition?: 'dismissed' | 'superseded'; feedbackPending?: true; launch?: UserRaycastLaunchInfo; mode?: 'view' | 'no-view' | 'menu-bar'; digest?: string; command?: string; subtitle?: string | null; root?: unknown; message?: string; eventId?: string; succeeded?: boolean; title?: string; style?: string; url?: string; feedbackKind?: 'toast' | 'hud' }> & Partial<UserRaycastToastProjection>
-type PendingField = { requestId: string; eventId: string; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; controller?: AbortController }
+type FieldInput = UserRaycastFieldEvent | UserRaycastSelectionEvent | Readonly<{ kind: 'searchChanged'; sessionId: string; revision: number; eventId: string; requestId: string; value: string }>
+type PendingField = { requestId: string; eventId: string; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; controller?: AbortController; retry?: { event: FieldInput; fieldKind: UserRaycastFieldKind | undefined; attempts: number } }
 type PendingRead = { revision: number; controller: AbortController; timer: ReturnType<typeof setTimeout>; completed?: true }
 type PendingWindowReceipt = { receipt: ReturnType<typeof createUserRaycastCloseReceipt>; timer: ReturnType<typeof setTimeout> }
 type ReadIdentity = Readonly<{ extensionId: string; sessionId: string; revision: number; requestId: string }>
@@ -75,6 +77,7 @@ type ToastDismissAck = Readonly<{ type: 'toast-dismiss-ack'; extensionId: string
 type PendingToastDismissal = { toastRevision: number; timer?: ReturnType<typeof setTimeout> }
 type Session = { oauth?: ReturnType<typeof createUserRaycastOAuthCredentialSession>; windowReceipts: Map<string, PendingWindowReceipt>; alerts?: ReturnType<typeof createUserRaycastAlertSession>; hudPopped?: true; hud?: ReturnType<typeof createUserRaycastHudSession>; toastDismissals: Map<string, PendingToastDismissal>; run?: AcceptedAction; runFinished?: true; feedbackExpired?: true; feedbackTimer?: ReturnType<typeof setTimeout>; toastActions: Map<string, AcceptedToastAction>; toastPresentations: Map<number, PendingToastPresentation>; toastRevision: number; toasts: Map<string, {revision: number; bytes: number; actions: Set<string>}>; menuOpen?: boolean; menuLifetime?: UserRaycastMenuLifetime; metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; selectionRead?: SelectionReadProvider; pasteClipboard?: PasteClipboardProvider; readSequences: { application: number; clipboard: number; selection: number; launch: number; preferences: number; window: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
 type FieldOutcome = { type: 'field-outcome'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string; succeeded: boolean; message: string }
+type FieldRetry = { type: 'field-retry'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string }
 type NativeRequest = { type: 'native'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string } & ({ kind: 'clipboard'; clipboard: UserRaycastClipboardWrite } | { kind: 'paste'; clipboard: UserRaycastClipboardWrite } | { kind: 'copy'; text: string } | { kind: 'openWeb'; url: string } | { kind: 'showInFinder'; path: string } | { kind: 'openFile'; path: string } | { kind: 'trash'; paths: readonly string[] } | { kind: 'openApplication'; target: string; application: UserRaycastApplication })
 const frameBytes = USER_RAYCAST_FRAME_BYTES
 const acceptedAction = (session: Session, eventId: unknown): AcceptedAction | undefined => session.run?.eventId === eventId ? session.run : session.action?.eventId === eventId ? session.action : [...session.toastActions.values()].find(action => action.eventId === eventId)
@@ -332,7 +335,7 @@ export class UserRaycastManager {
             if (this.session !== session) return
             const raw: unknown = JSON.parse(line)
             if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid extension message')
-            const message = raw as ChildViewMessage | NativeRequest | FieldOutcome | ReadMessage | ReadCancelMessage | WindowResultAck | MetadataMessage | ToastDismissAck
+            const message = raw as ChildViewMessage | NativeRequest | FieldOutcome | FieldRetry | ReadMessage | ReadCancelMessage | WindowResultAck | MetadataMessage | ToastDismissAck
             if (message.extensionId !== chosen.extensionId || message.sessionId !== id || !Number.isSafeInteger(message.revision) || message.revision < 0) throw new Error('Invalid extension message identity')
             if (session.hud?.receive(raw)) continue
             if (session.alerts?.receive(raw)) continue
@@ -520,6 +523,21 @@ export class UserRaycastManager {
               }
               this.options.onMessage(owner, message)
               if (!session.settled) { session.settled = true; session.resolve() }
+            } else if (message.type === 'field-retry') {
+              const waiting = session.field, retry = waiting?.retry
+              if (Object.keys(message).sort().join(',') !== 'eventId,extensionId,requestId,revision,sessionId,type' || !waiting || !retry
+                || message.eventId !== waiting.eventId || message.requestId !== waiting.requestId || message.revision !== session.revision
+                || message.revision <= retry.event.revision || session.action || session.run) throw new Error('Unowned field retry')
+              const event = retry.event, field = session.fields.get(event.eventId)
+              const eligible = event.kind === 'selectionChanged' ? event.eventId === session.selection?.eventId && (event.value === null || session.selection.ids.has(event.value))
+                : event.kind === 'searchChanged' ? event.eventId === 'search' && session.searchable
+                  : field && field.kind === retry.fieldKind && (event.kind !== 'fieldSearchChanged' || field.searchable)
+              if (!eligible || retry.attempts >= 4 || child.stdin.writableLength > 32768) throw new Error('Field retry is no longer available')
+              // Retain the admitted value, handle, request identity and original
+              // timeout. Only an explicit non-admission can reach this branch.
+              retry.attempts++
+              retry.event = Object.freeze({ ...event, revision: session.revision })
+              child.stdin.write(`${JSON.stringify({ type: 'event', ...retry.event })}\n`)
             } else if (message.type === 'field-outcome') {
               const waiting = session.field
               if (Object.keys(message).sort().join(',') !== 'eventId,extensionId,message,requestId,revision,sessionId,succeeded,type' || !waiting || message.eventId !== waiting.eventId || message.requestId !== waiting.requestId || message.revision !== session.revision || typeof message.succeeded !== 'boolean' || typeof message.message !== 'string' || message.message.length > 512) throw new Error('Unowned field outcome')
@@ -686,7 +704,8 @@ export class UserRaycastManager {
           delete session.field; reject(new Error('Field callback timed out'))
           if (this.session === session) void this.close().catch(error => this.options.onError?.(owner, error))
         }, 10000)
-        session.field = { requestId: event.requestId!, eventId: event.eventId, resolve, reject, timer }
+        const snapshot = Object.freeze({ ...event, ...('value' in event && Array.isArray(event.value) ? { value: Object.freeze([...event.value]) } : {}) }) as FieldInput
+        session.field = { requestId: event.requestId!, eventId: event.eventId, resolve, reject, timer, retry: { event: snapshot, fieldKind: field?.kind, attempts: 0 } }
       })
       session.child.stdin.write(`${JSON.stringify({ type: 'event', ...event })}\n`)
       return completion

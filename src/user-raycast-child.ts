@@ -705,11 +705,16 @@ process.stdin.on('data', (chunk: string) => {
       const { type: _type, ...input } = event
       const field = typeof event.eventId === 'string' ? fields.get(event.eventId) : undefined
       const respond = (succeeded: boolean, message = ''): void => send({ type: 'field-outcome', extensionId, sessionId, revision, eventId: event.eventId, requestId: event.requestId, succeeded, message })
+      const eligible = selecting ? selectionHandler && event.eventId === root.props.selectionEventId && isUserRaycastSelectionId(event.value) && (event.value === null || selectionIds.has(event.value))
+        : searching ? root.props.searchable === true && event.eventId === 'search' && isUserRaycastFieldValue('text', event.value)
+          : field && (event.kind === 'fieldSearchChanged' ? field.search && isUserRaycastFieldValue('text', event.value)
+            : field.kind === 'file' && event.kind !== 'fieldChanged' ? event.value === null : isUserRaycastFieldValue(field.kind, event.value))
+      if (isUserRaycastEvent(input) && input.sessionId === sessionId && input.revision < revision && !activeAction && !activeField && eligible) {
+        // This frame certifies non-admission: no callback or native effect ran.
+        send({ type: 'field-retry', extensionId, sessionId, revision, eventId: event.eventId, requestId: event.requestId }); continue
+      }
       if (!isUserRaycastEvent(input) || input.sessionId !== sessionId || input.revision !== revision || activeAction || activeField
-        || (selecting ? !selectionHandler || event.eventId !== root.props.selectionEventId || !isUserRaycastSelectionId(event.value) || event.value !== null && !selectionIds.has(event.value)
-          : searching ? root.props.searchable !== true || event.eventId !== 'search' || !isUserRaycastFieldValue('text', event.value)
-            : !field || !(event.kind === 'fieldSearchChanged' ? field.search && isUserRaycastFieldValue('text', event.value)
-              : field.kind === 'file' && event.kind !== 'fieldChanged' ? event.value === null : isUserRaycastFieldValue(field.kind, event.value)))) {
+        || !eligible) {
         respond(false, 'Field event is stale or busy'); continue
       }
       activeField = true
