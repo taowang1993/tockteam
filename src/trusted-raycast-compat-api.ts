@@ -648,8 +648,15 @@ const actionElement = (props: Record<string, unknown>, iconProps: Record<string,
   return element('raycast-action', { ...values, ...projectUserRaycastItemIcon(iconProps.icon) })
 }
 const action = (props: Record<string, unknown>) => actionElement({ ...props, shortcut: JSON.stringify(props.shortcut ?? null) })
+const unavailableAction = (name: string, title: string, icon: string | undefined) => (props: Record<string, unknown>) => actionElement({
+  title: props.title ?? title, icon: props.icon ?? icon, shortcut: JSON.stringify(props.shortcut ?? null),
+  onAction: () => { throw new Error(`Raycast Action.${name} is unavailable in TockTeam; this Raycast-only service is not supported.`) },
+})
 export const Action = Object.assign(action, {
   Style: { Regular: 'regular', Destructive: 'destructive' },
+  CreateQuicklink: unavailableAction('CreateQuicklink', 'Create Quicklink', Icon.Link),
+  CreateSnippet: unavailableAction('CreateSnippet', 'Create Snippet', Icon.Snippets),
+  ToggleQuickLook: unavailableAction('ToggleQuickLook', 'Quick Look', Icon.Eye),
   PickDate: Object.assign((props: Record<string, unknown>) => {
     const dateType = props.type ?? 'date_time', callback = props.onChange
     if (!isDetailText(props.title) || !props.title || typeof callback !== 'function' || dateType !== 'date' && dateType !== 'date_time') throw new Error('Invalid date action')

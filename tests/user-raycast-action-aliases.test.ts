@@ -124,6 +124,26 @@ test('legacy action component names are callable references to their canonical c
   assert.equal(legacy.ActionPanelSection, api.ActionPanel.Section)
 })
 
+test('unavailable convenience actions render normally and reject only when invoked', () => {
+  const actions = api.Action as Api['Action'] & Partial<Record<'CreateQuicklink' | 'CreateSnippet' | 'ToggleQuickLook', (props: Record<string, unknown>) => any>>
+  let callbackCalls = 0
+  for (const [name, title] of [['CreateQuicklink', 'Create Quicklink'], ['CreateSnippet', 'Create Snippet'], ['ToggleQuickLook', 'Quick Look']] as const) {
+    const component = actions[name]
+    assert.equal(typeof component, 'function', `${name} must not crash a command that renders it`)
+    const defaultAction = component!({})
+    assert.equal(React.isValidElement(defaultAction), true)
+    assert.equal(defaultAction.props.title, title)
+    const shortcut = { modifiers: ['cmd'], key: 's' }
+    const custom = component!({ title: 'Custom Action', shortcut, onCreate: () => callbackCalls++ })
+    assert.equal(custom.props.title, 'Custom Action')
+    assert.equal(custom.props.shortcut, JSON.stringify(shortcut))
+    const invoke = custom.props.onAction
+    assert.ok(typeof invoke === 'function')
+    assert.throws(() => invoke(), new RegExp(`Action\\.${name}.*unavailable.*TockTeam`))
+  }
+  assert.equal(callbackCalls, 0)
+})
+
 test('legacy action component names preserve titles, children, shortcuts and callbacks without invoking effects', () => {
   let invoked = false
   const callback = () => { invoked = true; throw Error('Effect invocation is prohibited') }
