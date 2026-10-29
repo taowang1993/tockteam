@@ -45,7 +45,9 @@ test('Main clears every opening target before closing the cleared window owner',
     appendLog: () => { throw Error('Unexpected cleanup error') }, invalidateAllLauncherProviders: () => {}, launcherOwnerGeneration: 0,
     launcherOwnerReady: Promise.resolve(), waitForLauncherProvidersIdle: async () => {}, quitting: false, rescan: async () => {},
   }
-  evaluate(bindings.selectionWindowClear, context)({ webContents: { id: 61 } })
+  // The controller captures this ID before destruction; Main must not read the dead WebContents.
+  const cleared = { get webContents(): never { throw Error('Destroyed WebContents must not be read') } }
+  evaluate(bindings.selectionWindowClear, context)(cleared, 61)
   await context.launcherOwnerReady
   assert.deepEqual(calls, ['legacy', 'applications', 'selection', 'bundled-close', 'selected-close'])
 })
