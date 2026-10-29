@@ -189,6 +189,9 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
           tag.text.textContent = option.textContent; tag.remove.setAttribute('aria-label', `Remove ${option.textContent}`); tag.remove.disabled = select.disabled
           tag.chip.querySelector('[data-slot="dropdown-icon"]')?.remove(); decorate(tag.chip, option); desired.push(tag.chip)
         }
+        // Chromium fires blur synchronously while removing a focused node. Keep
+        // that event out of token reconciliation, where it can reenter paint.
+        if (focused && !desired.some(chip => chip.contains(focused)) && current() && !select.disabled) search.focus()
         // Preserve retained removal controls; replacing the token subtree drops keyboard focus.
         let cursor = tokens.firstChild
         for (const chip of desired) { if (chip === cursor) cursor = cursor.nextSibling; else tokens.insertBefore(chip, cursor) }
