@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29: exact ColorPicker successful syntheticP3gray completes controlledcopy#333/HUD and actualfreshsiblingmenu reads privateCachehistory#333 at a952a1da; no nativehelper/screensampling/realclipboard/nativeMenu. Initialsix-digit fixtureexpectation corrected, no productbug. Two batches stopped9 observedactors, protectedbytes/9outputs unchanged.740pins37groups131clauses233entries/all232oldpreserved. Remainingactions/native/provider/Linear/finalbuild/installed/human/fullgoalopen.",
+  "checkpoint": "October29 exact reviewed Chrome/Brew/Kill/VSCode 6 representative controlled actions pass at12f935e1.3batches21actors stopped/4725protected each/9outputs unchanged.2VSCode proof corrections only;0productdefects. No real apps/services/processkill/clipboard/nativeMenus/sheets/network;1Chrome fetch refused.740pins37groups131clauses234entries/all233oldpreserved. Finalsourceaudit/provider/Linear/native/buildstagepackageinstalled/human/fullgoalopen.",
   "goal": {
     "active": true,
     "id": null,
@@ -12923,6 +12923,30 @@
       "nativeHelperExecuted": false,
       "realClipboardChanged": false,
       "nativeMenuPresented": false,
+      "fullAcceptance": false
+    },
+    "approvedReviewedRemainingActions": {
+      "issue": "tockteam-qwzg.7.28.8",
+      "sourceCheckpoint": "12f935e1763f3c23b8777800e7427e12766693a9",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-remaining-actions.md",
+        "bytes": 2905,
+        "sha256": "e26e250983f4d6a7a0c10022ccae6a7f92814a49d387f2b365329f8d8b325502"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-remaining-actions.json",
+        "bytes": 4590884,
+        "sha256": "f637057f2c7fd977ebe41afcf388b43cc4f516f98bfae29b75490c1a109dd42e"
+      },
+      "actionsPassed": 6,
+      "actorsStopped": 21,
+      "protectedCounts": [
+        4725,
+        4725,
+        4725
+      ],
+      "allOwnedRunsStopped": true,
+      "realNativeEffects": false,
       "fullAcceptance": false
     }
   },

@@ -1,0 +1,14 @@
+# Remaining Reviewed Command Actions
+
+Six representative actions now pass through the unchanged approved outputs and real compatibility children with controlled Host/process effects. [Proof](2026-10-29-raycast-remaining-actions.json) retains exact source/output pins, all three drivers, complete receipts and control journals.
+
+- Chrome copies the fixture URL, executes only the exact fake AppleScript request to focus fixture window/tab 1, and requests controlled window closure.
+- Brew executes only the fake `services start fixture-service` boundary, projects the optimistic running count, revalidates the fixed service list and shows `Started fixture-service`. Revalidation returns the fixture's original stopped state; no real service status is claimed.
+- Kill Process receives an affirmative controlled confirmation, executes only the fake `kill -9 900001` boundary, shows `Killed FixtureProcess` and removes the fixture row. No actual process is killed. Remembered choice/cancel and native-sheet behavior are outside this test.
+- VS Code copies `Fixture Project` and passes its private decoded folder path plus the selected fixture application path to the controlled open provider. The proof requires that effect and a clean child, in addition to the action outcome.
+
+Total confirmed implementation defects in this slice: **0**. Two proof-fixture corrections were needed for VS Code: its unchanged title contains a trailing space, and the Host provider takes a path-selection object rather than public application metadata. The first batch's Chrome/Brew/Kill successes remain accepted; only VS Code reran. The second attempt's early action outcome did not count as successful opening because the incorrect provider assertion rejected and the extension's unawaited open failed. The final attempt confirms the provider request and no child error.
+
+All three batches are terminal: **21 observed actors stopped**, **4725/4725/4725 protected files unchanged**, no remaining owned tree or unexpected marker match, and all nine reviewed output digests unchanged. Journals show only declared fake subprocess calls, plus one denied Chrome fetch attempt; no external network request was allowed. No worker/native-addon effect occurred. Controlled instrumentation is not OS confinement. Original output bytes remain unchanged. No retired PID was re-probed. Parent applied all three review references; no new product source or introduced finding is claimed.
+
+This closes the finite representative action task. It does not prove real application opening, clipboard writes, services, process killing, native popup/sheets, provider accounts, installed composition or human acceptance. Independent provider registrations, Linear capacity, final source audit and coordinated build/stage/package/installed verification remain open. The full goal is incomplete; the installed app is unchanged and nothing was pushed.
