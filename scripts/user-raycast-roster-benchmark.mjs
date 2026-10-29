@@ -9,8 +9,8 @@ import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
 
 const mode = process.argv[2]
-if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity') {
-  console.error('Usage: node scripts/user-raycast-roster-benchmark.mjs --smoke|--max-capacity (Node >=24)')
+if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existing-state', '--max-capacity-existing-state'].includes(mode)) {
+  console.error('Usage: node scripts/user-raycast-roster-benchmark.mjs --smoke|--max-capacity|--smoke-existing-state|--max-capacity-existing-state (Node >=24)')
   process.exitCode = 2
 } else {
   const repoRoot = realpathSync(fileURLToPath(new URL('..', import.meta.url)))
@@ -157,7 +157,8 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
       'src/main.ts', 'scripts/user-raycast-argument-proof.mjs',
       'scripts/user-raycast-roster-benchmark.mjs',
     ].map(path => [path, sourceHash(path)]))
-    const smoke = mode === '--smoke'
+    const smoke = mode === '--smoke' || mode === '--smoke-existing-state'
+    const existingState = mode === '--smoke-existing-state' || mode === '--max-capacity-existing-state'
     const keyedCount = smoke ? 2 : 64
     const largeTarget = !smoke
     const catalogRoot = join(createdRoot, 'catalog')
@@ -216,6 +217,15 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
       legacyInstall.approve(updated.digest)
       legacyInstall.enable()
       assert.equal(legacyInstall.status().hasPrevious, true)
+    }
+
+    let seededPrivateStateFolders = 0
+    if (existingState) {
+      for (const { installation, extensionId } of [...keyed.map(item => ({ installation: item.install, extensionId: item.extensionId })), { installation: legacyInstall, extensionId: legacyExtensionId }]) {
+        installation.statePath(extensionId)
+        assert.equal(installation.mayHaveSavedMenuState(), true)
+        seededPrivateStateFolders++
+      }
     }
 
     const search = createUserRaycastLauncherSearch(() => catalog)
@@ -394,7 +404,8 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
     assert.equal(catalog.selected().install.launchInfo()?.command, selectedPrimaryBefore, 'read-only measurements must preserve the saved primary command')
 
     report = {
-      mode: smoke ? 'smoke' : 'max-capacity',
+      mode: mode.slice(2),
+      scenario: existingState ? 'existing-state-without-menus' : 'original-view-only-roster',
       samples,
       baseline: 'current-working-tree',
       sourceSha256,
@@ -418,6 +429,8 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
         inertJavaScript: 'JavaScript fixtures contain comment bytes only and are never imported or executed.',
         menuFixture: 'All installed commands are view commands; there are no saved or activated menu records.',
         totalFixtureBytesOnDisk: scanOwnedTree(createdRoot).bytes,
+        seededPrivateStateFolders,
+        privateStatePayload: existingState ? 'empty canonical namespace folders for private state, created by each installation public statePath(extensionId); no files or menu records.' : 'No private state namespaces seeded by this benchmark.',
       },
       measurements: observed,
       memory: process.memoryUsage(),
