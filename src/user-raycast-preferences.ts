@@ -42,7 +42,7 @@ export function userRaycastPreferenceDefinitions(manifest: unknown, command: str
       }
       const options: Array<Readonly<{ title: string; value: string }>> = []
       if (entry.data !== undefined) {
-        if (!Array.isArray(entry.data) || entry.data.length > 128) return invalid()
+        if (!Array.isArray(entry.data) || entry.data.length > 256) return invalid()
         for (const option of entry.data) {
           if (!record(option) || !text(option.value, 512) || option.title !== undefined && !text(option.title, 512)) return invalid()
           options.push(Object.freeze({ title: option.title === undefined ? option.value : option.title as string, value: option.value }))

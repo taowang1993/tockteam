@@ -143,6 +143,23 @@ test('schema and patch limits reject oversized or unsafe inputs without running 
   assert.throws(() => userRaycastPreferenceValues(many, Object.fromEntries(many.map(({ name }) => [name, huge]))), /invalid|bound/i)
 })
 
+test('large language dropdowns admit 250 options while retaining per-dropdown and aggregate bounds', () => {
+  const options = Array.from({ length: 250 }, (_, index) => ({ title: `Language ${index}`, value: `language-${index}` }))
+  const definitions = userRaycastPreferenceDefinitions(manifest([
+    { name: 'language', type: 'dropdown', data: options },
+  ]), 'run')
+
+  assert.equal(definitions[0]?.options.length, 250)
+  assert.deepEqual(userRaycastPreferenceValues(definitions, { language: 'language-249' }), { language: 'language-249' })
+  assert.deepEqual(userRaycastInvalidPreferences(definitions, { language: 'language-249' }), [])
+  assert.throws(() => userRaycastPreferenceDefinitions(manifest([
+    { name: 'language', type: 'dropdown', data: Array.from({ length: 257 }, (_, index) => ({ title: `Language ${index}`, value: `language-${index}` })) },
+  ]), 'run'), /invalid|bound/i)
+  assert.throws(() => userRaycastPreferenceDefinitions(manifest(
+    Array.from({ length: 17 }, (_, index) => ({ name: `metadata-${index}`, description: 'x'.repeat(4096) })),
+  ), 'run'), /invalid|bound/i)
+})
+
 test('schema metadata and nested options are frozen before callers receive them', () => {
   const definitions = userRaycastPreferenceDefinitions(manifest([
     { name: 'pick', type: 'dropdown', data: [{ title: 'Choice', value: 'choice' }] },
