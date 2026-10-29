@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 current sourcebe32ac3e/c2a1917f: consolidated12command/9approvedoutputs matrix,9Ready+representative controlledactions,3providerregistrations unavailable; actualfreshColorMenu#333 copy/HUD passes4actors4731protected unchanged. Currentmechanicalsource inventories and horizontalfix documented; not full131clause acceptance.741pins37groups236entries/all235preserved. Finalsourcegates/buildstagepackageinstalled/native/provider/human/fullgoal remainopen.",
+  "checkpoint": "October29 sourcee16d2b02/c2a1917f bounded795fileroot5449total5402pass2fail45skip,1703actors stopped/allinputsoutputs unchanged. Oneoutdated capturedowner test fixed8196da17;57focused/noEmit pass, no productionsourcechangeafterroot. RemainingGraphdisplayrunnercheck blocked; no successfulpnpmtest claim.741pins37groups237entries/all236preserved; build/stage/privatepackage/installed/native/provider/human/fullgoal pending.",
   "goal": {
     "active": true,
     "id": null,
@@ -1660,7 +1660,7 @@
     },
     {
       "path": "tests/user-raycast-selected-text-main.test.ts",
-      "sha256": "c9805c5696a29750d2cdf503cf058d123101f87a01ae1b513c10fbca771401da"
+      "sha256": "599f3f74218740202f693cb2ec6d89d404f49d4101accc3731eb6fff5a19d452"
     },
     {
       "path": "tests/user-raycast-selected-text.test.ts",
@@ -12989,6 +12989,30 @@
       "providerPrerequisites": 3,
       "realNativeEffects": false,
       "finalBuildMatrix": false,
+      "fullAcceptance": false
+    },
+    "currentRootSourceChecks": {
+      "sourceCheckpoint": "e16d2b02b2b480d501689ec7992c3eeb942da7ce",
+      "testOnlyCorrection": "8196da17de46db8e526e5357303433d336a822bf",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-root-source-checks.md",
+        "sha256": "57cc9ec3383851db74b3b75d45cf466d6e83d6f496bf32329c2bc2b9e4b98546"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-root-source-checks.json",
+        "sha256": "6d7e5f7c9b3df008d72ea0a19fbb0b95c86b75a66671a83232a2eafdf8df42e0"
+      },
+      "counts": {
+        "total": 5449,
+        "passed": 5402,
+        "failed": 2,
+        "skipped": 45,
+        "cancelled": 0
+      },
+      "focusedPassed": 57,
+      "actorsStopped": 1703,
+      "remainingEnvironmentBlocked": 1,
+      "literalPnpmTestPassed": false,
       "fullAcceptance": false
     }
   },
