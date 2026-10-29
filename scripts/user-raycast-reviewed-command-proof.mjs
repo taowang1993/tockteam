@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { stringify } from 'node:querystring'
 import { build, stop } from 'esbuild'
 import { prepareCommandOwnerPreview, commandOwnerMain } from './user-raycast-command-owner-proof.mjs'
 import { searchDropdownThemeFixture } from './user-raycast-search-dropdown-proof.mjs'
@@ -17,6 +18,12 @@ const read = path => JSON.parse(readFileSync(path, 'utf8'))
 const save = (path, value) => writeFileSync(path, Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
 const pins = result => Object.keys(result.metafile.inputs).filter(name => name !== '<stdin>').map(name => ({ path: resolve(repo, name), sha256: hash(readFileSync(resolve(repo, name))) }))
 const check = scope => { assert.ok(Date.now() + 5000 < scope.workEnd); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path) }
+
+export function reviewedTranslationResponses() {
+  const url = (sl, tl) => 'https://translate.google.com/translate_a/single?' + stringify({ client: 'dict-chrome-ex', sl, tl, hl: tl, dt: ['at', 'bd', 'ex', 'ld', 'md', 'qca', 'rw', 'rm', 'ss', 't'], ie: 'UTF-8', oe: 'UTF-8', otf: 1, ssel: 0, tsel: 0, kc: 7, q: 'hello' })
+  const response = (sl, tl, text) => ({ url: url(sl, tl), body: JSON.stringify([[[text, 'hello', null, null, 1]], null, sl, null, null, null, null, null, [[sl]]]), contentType: 'application/json', ignoreToken: true, tokenPrefix: 'hello104101108108111' })
+  return [{ url: 'https://translate.google.com', body: `tkk:'${Math.floor(Date.now() / 3600000)}.123456'`, contentType: 'text/html' }, response('en', 'zh-CN', '你好'), response('zh-CN', 'en', 'hello')]
+}
 
 export function reviewedPreviewSelection(options) {
   assert.equal(options?.approved, true, 'Requires separate reviewed runtime approval')
@@ -53,14 +60,15 @@ export async function prepareReviewedCommandPreview(root, scope) {
   if (row.folder === 'kill-process') processFixtures.push({ method: 'execFile', file: 'ps', args: ['-eo', 'pid,ppid,pcpu,rss,comm'], stdout: 'PID PPID %CPU RSS COMM\n900001 1 0.0 64 FixtureProcess\n' })
   processFixtures.push({ method: 'execSync', file: 'brew --prefix', args: [], stdout: fakePrefix + '\n' })
   const seed = row.folder === 'visual-studio-code-recent-projects' ? `const fs=require('node:fs'),path=require('node:path');if(fs.existsSync('/Applications/Visual Studio Code.app/Contents/Resources/app/product.json'))throw Error('Uncontrolled installed product metadata');const home=fs.realpathSync(process.env.HOME);if(!home.includes('/tockteam-user-raycast-')||!fs.lstatSync(home).isDirectory())throw Error('Expected private child HOME');fs.mkdirSync(path.join(home,'Fixture Project'),{mode:0o700});const storage=path.join(home,'Library/Application Support/Code/User/globalStorage');fs.mkdirSync(storage,{recursive:true,mode:0o700});fs.writeFileSync(path.join(storage,'storage.json'),JSON.stringify({backupWorkspaces:{folders:[{folderUri:'file://'+home+'/Fixture%20Project'}]}}),{flag:'wx',mode:0o600});` : ''
-  save(preload, seed + `require(${JSON.stringify(join(repo, 'scripts/user-raycast-controlled-runtime.cjs'))}).installControlledRuntime({journal:${JSON.stringify(root)}+'/controls-'+process.pid+'.jsonl',processes:${JSON.stringify(processFixtures)}})`)
+  const httpResponses = row.folder === 'google-translate' ? reviewedTranslationResponses() : undefined
+  save(preload, seed + `require(${JSON.stringify(join(repo, 'scripts/user-raycast-controlled-runtime.cjs'))}).installControlledRuntime({journal:${JSON.stringify(root)}+'/controls-'+process.pid+'.jsonl',processes:${JSON.stringify(processFixtures)},httpResponses:${JSON.stringify(httpResponses)}})`)
   const quote = value => "'" + value.replaceAll("'", "'\\''") + "'"
   save(wrapper, `#!/bin/sh\nexec ${quote(prepared.nodePath)} --require ${quote(preload)} "$@"\n`)
   // The wrapper is first-party, private and executable; original extension modes and bytes stay unchanged.
   const { chmodSync } = await import('node:fs'); chmodSync(wrapper, 0o700)
   prepared.originalNode = { path: prepared.nodePath, sha256: prepared.nodeSha256 }
   prepared.nodePath = wrapper; prepared.nodeSha256 = hash(readFileSync(wrapper))
-  prepared.runtimeControlPins = [wrapper, preload, prepared.originalNode.path, join(repo, 'scripts/user-raycast-controlled-runtime.cjs')].map(path => ({ path, sha256: hash(readFileSync(path)) }))
+  prepared.runtimeControlPins = [wrapper, preload, prepared.originalNode.path, join(repo, 'scripts/user-raycast-controlled-runtime.cjs'), join(repo, 'scripts/user-raycast-controlled-http.cjs')].map(path => ({ path, sha256: hash(readFileSync(path)) }))
   if (row.folder === 'google-chrome') prepared.chromeFixture = { path: scope.reviewed.chromeFixtures, sha256: hash(readFileSync(scope.reviewed.chromeFixtures)) }
   prepared.commandDigest = row.digest; prepared.reviewed = { folder: row.folder, command, digest: row.digest, proofSha256: proofSha }
   if (row.folder === 'kill-process') prepared.systemImageFixture = { path: '/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/ExecutableBinaryIcon.icns', result: 'unavailable', realNativeReader: false, scope: 'Controlled absence; the actual public system-image helper is verified separately.' }
@@ -103,7 +111,12 @@ export async function prepareReviewedCommandPreview(root, scope) {
   if (row.folder === 'google-translate') {
     const enabled = 'userRaycastInstall.approve(selected.digest);userRaycastInstall.enable();'
     assert.equal(main.split(enabled).length, 2)
-    main = main.replace(enabled, enabled + `const prefs=userRaycastInstall.preferences(${JSON.stringify(command)},selected.digest);userRaycastInstall.updatePreferences(${JSON.stringify(command)},selected.digest,prefs.revision,{autoInput:false});`)
+    main = main.replace(enabled, enabled + `const prefs=userRaycastInstall.preferences(${JSON.stringify(command)},selected.digest);userRaycastInstall.updatePreferences(${JSON.stringify(command)},selected.digest,prefs.revision,{autoInput:false,langFrom:'en',lang1:'zh-CN',lang2:'fr',proxy:''});`)
+    const clipboard = 'clipboard={writeText:deny,readText:deny}'
+    assert.equal(main.split(clipboard).length, 2)
+    main = main.replace(clipboard, "clipboard={writeText:text=>{assert.equal(text,'你好');proof.controlledCopies??=[];proof.controlledCopies.push(text);write()},readText:()=>proof.controlledCopies?.at(-1)}")
+    const denyMode = 'trustedRaycastDenyEffectsProofEnabled=!prepared.installationSelection'
+    assert.equal(main.split(denyMode).length, 2); main = main.replace(denyMode, 'trustedRaycastDenyEffectsProofEnabled=false')
   }
   if (row.folder === 'visual-studio-code-recent-projects') {
     const enabled = 'userRaycastInstall.approve(selected.digest);userRaycastInstall.enable();'
@@ -147,7 +160,11 @@ export async function captureReviewedCommandPreview(root, scope) {
     await page.locator('[data-user-raycast-action="open"]').click()
     const button = name => page.getByRole('button', { name, exact: true })
     if (prepared.reviewed.folder === 'google-chrome') await page.getByText('Fixture Tab', { exact: true }).first().waitFor()
-    else if (prepared.reviewed.folder === 'google-translate') await button('Language Set').waitFor()
+    else if (prepared.reviewed.folder === 'google-translate') {
+      await button('Language Set').waitFor()
+      await page.getByRole('searchbox', { name: 'Search Extension', exact: true }).fill('hello')
+      await page.getByText('你好', { exact: true }).first().waitFor()
+    }
     else await page.getByText(prepared.reviewed.folder === 'kill-process' ? 'FixtureProcess' : 'Fixture Project', { exact: true }).waitFor()
     const capture = async file => {
       const state = await page.evaluate(async () => { await document.fonts.ready; await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); return { geometry: [innerWidth, innerHeight, devicePixelRatio], colorScheme: document.documentElement.style.colorScheme, rootSkin: document.documentElement.dataset.tockteamSkin ?? null, mode: document.body.dataset.proofMode, route: location.pathname, text: document.body.innerText, node: typeof window.require } })
@@ -163,8 +180,13 @@ export async function captureReviewedCommandPreview(root, scope) {
       await page.getByRole('alert').filter({ hasText: 'Action.CreateQuicklink is unavailable in TockTeam' }).waitFor()
       await capture('unavailable-action-dark.png')
     } else if (prepared.reviewed.folder === 'google-translate') {
-      await button('Language Set').click(); await page.getByRole('option', { name: 'Manage language sets...', exact: true }).waitFor()
-      await capture('language-set-dark.png')
+      await button('Copy Translation').first().click()
+      const deadline = Date.now() + 5000
+      while (Date.now() < deadline && !read(join(root, 'manager-proof.json')).messages.some(message => message.type === 'outcome')) await new Promise(resolve => setTimeout(resolve, 25))
+      const result = read(join(root, 'manager-proof.json'))
+      assert.deepEqual(result.controlledCopies, ['你好']); assert.equal(result.messages.findLast(message => message.type === 'outcome')?.succeeded, true)
+      proof.controlledCopies = result.controlledCopies
+      await capture('copy-dark.png')
     } else if (prepared.reviewed.folder === 'kill-process') {
       assert.equal((await page.locator('body').innerText()).includes('/System/'), false)
       await button('Actions').click()
