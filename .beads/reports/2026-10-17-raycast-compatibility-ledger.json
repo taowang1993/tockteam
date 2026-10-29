@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29: 751 source pins, 37 groups and 131 member clauses. Current 801-file source selection: 5,434 passes, 45 skips, one unrelated display-guard refusal. Direct noEmit passed. Native interaction approved; fixture handles fixed at c9c7a815 with 35 focused checks/noEmit, but CUA cannot expose the test status item. Both attempts stopped. Current build/package refresh, native/installed/provider/human/full-clause acceptance remain incomplete.",
+  "checkpoint": "October29 af3fd45b final private Mac package: 2,482 stable inputs, 205 outputs, 292,383 staged entries unchanged; 27 build/package and121 composed-app actors stopped. Inactive inputs/Actions/background/handoff/metadata/two clean reopen passes with four dark/no-skin screenshots. Current nine-output matrix:12commands,9Ready,3provider stops,11 controlled outcomes,53actorsstopped. Current131-member evidence index has610 validated refs; source/acceptance limits explicit. Native interaction approved but driver cannot expose status item; installed/provider/human/full acceptance incomplete. 751 pins,37groups,252verification entries.",
   "goal": {
     "active": true,
     "id": null,
@@ -13217,6 +13217,35 @@
       "proofSha256": "7ccf1d46730147763b2302f576a5a1c5bf49c477393574205840b3b28215115c",
       "result": "Native interaction approved. Invalid fixture handles fixed with real admission RED/GREEN. Corrected own app window opened and was identified, but CUA omitted the status item from AX and app-only screenshot. Both attempts fully stopped; no protected changes.",
       "limitations": "No successful native action, Option/nested callback, selection/cancel or tracking proof. No observed-success signal, native screenshot publication, installed or full-goal acceptance."
+    },
+    "currentFinalMacPackage": {
+      "date": "2026-10-29",
+      "checkpoint": "af3fd45ba206bbd15727fc4788d4991e23b6563e",
+      "issue": "tockteam-qwzg.7.3.2",
+      "report": ".beads/reports/2026-10-29-raycast-final-mac-package.md",
+      "proof": ".beads/reports/2026-10-29-raycast-final-mac-package/proof.json",
+      "proofSha256": "6d747ebd11bb53003d3296f0ca60cbcc956601328e8a28c598fa3baa2bd380a1",
+      "result": "2,482 stable inputs; 205 outputs with only Main/debug map changed; 292,383 staged entries unchanged. Signed private package and actual composed inactive Desktop flow, two clean quits/reopen, four screenshots, two unused ABI6 loads. 27 build/package and 121 app actors stopped; sealed/protected files unchanged.",
+      "limitations": "Private, ad-hoc and uninstalled. No physical native menu, real accounts, final installed smoke or whole-goal acceptance."
+    },
+    "currentFinalPackagedCommandRuntime": {
+      "date": "2026-10-29",
+      "checkpoint": "af3fd45ba206bbd15727fc4788d4991e23b6563e",
+      "report": ".beads/reports/2026-10-29-raycast-final-mac-package.md",
+      "proof": ".beads/reports/2026-10-29-raycast-final-mac-package/proof.json",
+      "proofSha256": "6d747ebd11bb53003d3296f0ca60cbcc956601328e8a28c598fa3baa2bd380a1",
+      "result": "Exact nine approved digests; 12 selected commands, nine Ready and three provider-registration stops. Eleven distinct representative controlled outcomes; actual sealed package Node/API/child plus current source Manager. All53 observed command-test actors stopped; protected files unchanged.",
+      "limitations": "Controlled data/effects, not OS confinement or real provider/native/account success. Linear not admitted or executed."
+    },
+    "currentMemberEvidenceReconciliation": {
+      "date": "2026-10-29",
+      "checkpoint": "af3fd45ba206bbd15727fc4788d4991e23b6563e",
+      "issue": "tockteam-qwzg.7.1.2",
+      "report": ".beads/reports/2026-10-29-raycast-current-member-evidence.md",
+      "proof": ".beads/reports/2026-10-29-raycast-current-member-evidence.json",
+      "proofSha256": "1575c0a057827eca32790d709fe94819633dec6fc59664c598a5c548694606cd",
+      "result": "All131 exact clauses, 610 current member-specific source/test refs checked. 121 finite covered, two partial proof/fidelity areas, five final gates, three exclusions. 386 inherited and224 refreshed evidence refs; no stale anchors or confirmed current source defect.",
+      "limitations": "Source evidence index only. Native/image fidelity, independent provider prerequisites, installed/human/full acceptance remain open; requirementAuditComplete=false."
     }
   },
   "requirements": [

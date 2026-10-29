@@ -1,0 +1,1155 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-29",
+  "issue": "tockteam-qwzg.7.3.2",
+  "sourceCheckpoint": "af3fd45ba206bbd15727fc4788d4991e23b6563e",
+  "productSourceChangedAfterBuild": false,
+  "build": {
+    "inputCount": 2482,
+    "outputs": 205,
+    "changedOutputs": [
+      "dist/main.js",
+      "dist/main.js.map"
+    ],
+    "stageEntries": 292383,
+    "changedStage": [],
+    "removedStage": [],
+    "node": {
+      "path": ".stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    "after": {
+      "path": ".cache/raycast-build-current-final-r2-20261029.noindex/after.json",
+      "sha256": "f58320eda42632a6a2ee474bab84617c9b979eefb4c442e06b9b9846f74298d6"
+    },
+    "phases": [
+      {
+        "phase": "before",
+        "exit": 0,
+        "actorsStopped": 3,
+        "cleanupPassed": true,
+        "receipt": {
+          "path": ".cache/raycast-build-current-final-r2-20261029.noindex/before-result.json",
+          "sha256": "fc1574313a70fa5746b6ef8b72471cc2a9c89140db106f2524bf216f4cc4db42"
+        }
+      },
+      {
+        "phase": "build1",
+        "exit": 0,
+        "actorsStopped": 15,
+        "cleanupPassed": true,
+        "receipt": {
+          "path": ".cache/raycast-build-current-final-r2-20261029.noindex/build1-result.json",
+          "sha256": "fca5ecdd0114157306523fff86465efd2075a4afe733d598b7e2ba42a1684f4a"
+        }
+      },
+      {
+        "phase": "stage",
+        "exit": 0,
+        "actorsStopped": 2,
+        "cleanupPassed": true,
+        "receipt": {
+          "path": ".cache/raycast-build-current-final-r2-20261029.noindex/stage-result.json",
+          "sha256": "4b39b93e5392c5f1cde14ba53a794234a092a1ff1d5cd478545f83e5cac43e91"
+        }
+      },
+      {
+        "phase": "after",
+        "exit": 0,
+        "actorsStopped": 3,
+        "cleanupPassed": true,
+        "receipt": {
+          "path": ".cache/raycast-build-current-final-r2-20261029.noindex/after-result.json",
+          "sha256": "f2780015078e609d1e96dbbb42fc5361a64c85e349ad052e9f012c16a3f28497"
+        }
+      },
+      {
+        "phase": "package",
+        "exit": 0,
+        "actorsStopped": 4,
+        "cleanupPassed": true,
+        "receipt": {
+          "path": ".cache/raycast-build-current-final-r2-20261029.noindex/package-result.json",
+          "sha256": "83940d194c883a9cb9e2a32705086da79ca99e65afe78492d9c4ff0d0b66707a"
+        }
+      }
+    ],
+    "actorsStopped": 27
+  },
+  "package": {
+    "built": true,
+    "launched": false,
+    "installed": false,
+    "work": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm",
+    "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam Desktop.app",
+    "inspection": {
+      "appId": "ai.deepseek.tockteam-desktop",
+      "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "version": "0.1.14",
+      "appPathUsesAsar": true,
+      "assetCount": 66,
+      "executable": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+      "electron": {
+        "architecture": "arm64",
+        "version": "42.3.0"
+      },
+      "node": {
+        "executed": false
+      },
+      "productName": "TockTeam Desktop",
+      "assetsVerified": true,
+      "noticesVerified": true,
+      "vendorScan": {
+        "scope": "bounded-no-follow",
+        "maxDepth": 2,
+        "maxEntries": 4096,
+        "checkedEntries": 253,
+        "forbiddenSourceFound": false,
+        "launcherSourceAbsent": true
+      },
+      "extraResources": {
+        "checkedEntries": 253,
+        "roots": [
+          "dsh-runtime",
+          "node-runtime",
+          "tockteam-desktop.png",
+          "lib/tockteam/cli.js",
+          "lib/tockteam/package.json",
+          "bin/tockteam",
+          "bin/tockteam.cmd"
+        ],
+        "vendorScan": {
+          "scope": "bounded-no-follow",
+          "maxDepth": 2,
+          "maxEntries": 4096,
+          "checkedEntries": 253,
+          "forbiddenSourceFound": false
+        }
+      }
+    },
+    "homePreserved": true,
+    "adHoc": true,
+    "notarized": false,
+    "resultEvidence": {
+      "path": ".cache/raycast-private-mac-package.noindex-OG2qrm/result.json",
+      "sha256": "30b16692262131fc7953b4e82b9a000d34621a394086028b9b72eef1da1d7106"
+    }
+  },
+  "desktop": {
+    "resultEvidence": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-asOtNO/result.json",
+      "sha256": "018053d3b5b3bd9dbaa82da5855fe6acd53df00c8a6d9962a46dfb7ed52f595c"
+    },
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "actorsStopped": 121,
+    "protectedFiles": 4772,
+    "changedProtectedFiles": [],
+    "securityAgentAppeared": false,
+    "asarUnchanged": true,
+    "nativeUnchanged": true,
+    "firstRun": {
+      "backgroundComplete": true,
+      "primaryPreserved": true,
+      "targetSubtitle": "Target Draft: Packaged Target Only 李"
+    },
+    "reopened": {
+      "selectedPrimary": "show",
+      "installed": true,
+      "enabled": true,
+      "metadataPreserved": true,
+      "commandDidNotAutoRun": true
+    },
+    "sessions": [
+      {
+        "index": 1,
+        "rootPid": 87098,
+        "args": [
+          "--use-mock-keychain",
+          "--tockteam-launcher-installed-first-use-smoke",
+          "--inspect-brk=127.0.0.1:0",
+          "--lang=en-US",
+          "--remote-debugging-address=127.0.0.1",
+          "--remote-debugging-port=49409",
+          "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-asOtNO/user-data",
+          "--tockteam-launcher-packaged-smoke"
+        ],
+        "launchTiming": {
+          "spawnedAt": "2026-10-29T03:51:41.450Z",
+          "focusReadyAfterMs": 18792,
+          "requestedReadyTimeoutMs": 60000
+        },
+        "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-asOtNO/placement-1.json",
+        "focus": {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0,
+          "windows": [
+            {
+              "focused": false,
+              "id": 1
+            }
+          ]
+        },
+        "nativeLoad": {
+          "succeeded": true,
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+          "sha256": "e0a89dccf41e659df5aabf1c605f1710919f21b71615fd9b1cb16f24685930d1",
+          "abiVersion": 6,
+          "constructorClosed": true,
+          "visibleMenuCreated": false,
+          "globalInputPosted": false
+        },
+        "afterCommands": {
+          "checkpoint": "after-real-command-flow",
+          "focusedWindowCount": 0,
+          "windows": [
+            {
+              "focused": false,
+              "id": 2
+            },
+            {
+              "focused": false,
+              "id": 1
+            }
+          ]
+        },
+        "cleanQuit": true,
+        "output": "\nDebugger listening on ws://127.0.0.1:49436/855f773f-3d72-4ae4-8a59-e7a09e647418\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:49436/855f773f-3d72-4ae4-8a59-e7a09e647418\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:49409/devtools/browser/6bdaafe7-ef0c-40d2-9f1b-a9d8c7df4e81\nError occurred in handler for 'user-raycast:event': Error: Extension closed before the field callback completed\n    at UserRaycastManager.close (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:30223:29)\n    at UserRaycastCommandOwner.retire (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:30729:54)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:30768:184\n    at Array.map (<anonymous>)\n    at UserRaycastCommandOwner.closeOwner (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:30768:165)\n    at Object.close (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:102152:100)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:35723:18\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:103515:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:103619:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+        "placement": {
+          "armedBeforeWindows": true,
+          "windows": [
+            {
+              "id": 1,
+              "visibleBeforePlacement": false,
+              "focusable": false,
+              "primaryDisplayId": 1,
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              },
+              "readyToShow": true,
+              "showAttempt": {
+                "method": "showInactive",
+                "requestedMethod": "showInactive",
+                "visibleAfterReturn": true,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 1280,
+                  "height": 840
+                }
+              },
+              "firstShow": {
+                "displayId": 1,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 1280,
+                  "height": 840
+                }
+              },
+              "closed": true
+            },
+            {
+              "id": 2,
+              "visibleBeforePlacement": false,
+              "focusable": false,
+              "primaryDisplayId": 1,
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 750,
+                "height": 475
+              },
+              "showAttempt": {
+                "method": "showInactive",
+                "requestedMethod": "showInactive",
+                "visibleAfterReturn": true,
+                "bounds": {
+                  "x": 381,
+                  "y": 146,
+                  "width": 750,
+                  "height": 475
+                }
+              },
+              "firstShow": {
+                "displayId": 1,
+                "bounds": {
+                  "x": 381,
+                  "y": 146,
+                  "width": 750,
+                  "height": 475
+                }
+              },
+              "readyToShow": true,
+              "closed": true
+            }
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "rootPid": 89165,
+        "args": [
+          "--use-mock-keychain",
+          "--tockteam-launcher-installed-first-use-smoke",
+          "--inspect-brk=127.0.0.1:0",
+          "--lang=en-US",
+          "--remote-debugging-address=127.0.0.1",
+          "--remote-debugging-port=49502",
+          "--user-data-dir=/private/tmp/raycast-packaged-desktop.noindex-asOtNO/user-data",
+          "--tockteam-launcher-packaged-smoke"
+        ],
+        "launchTiming": {
+          "spawnedAt": "2026-10-29T03:52:19.380Z",
+          "focusReadyAfterMs": 779,
+          "requestedReadyTimeoutMs": 60000
+        },
+        "placementPath": "/private/tmp/raycast-packaged-desktop.noindex-asOtNO/placement-2.json",
+        "focus": {
+          "checkpoint": "ready-2",
+          "focusedWindowCount": 0,
+          "windows": [
+            {
+              "focused": false,
+              "id": 1
+            }
+          ]
+        },
+        "nativeLoad": {
+          "succeeded": true,
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+          "sha256": "e0a89dccf41e659df5aabf1c605f1710919f21b71615fd9b1cb16f24685930d1",
+          "abiVersion": 6,
+          "constructorClosed": true,
+          "visibleMenuCreated": false,
+          "globalInputPosted": false
+        },
+        "afterReopen": {
+          "checkpoint": "after-reopen",
+          "focusedWindowCount": 0,
+          "windows": [
+            {
+              "focused": false,
+              "id": 2
+            },
+            {
+              "focused": false,
+              "id": 1
+            }
+          ]
+        },
+        "cleanQuit": true,
+        "output": "\nDebugger listening on ws://127.0.0.1:49503/12da7be7-e0c5-4ba9-8fee-091adbbb421d\nFor help, see: https://nodejs.org/en/docs/inspector\nDebugger attached.\nDebugger ending on ws://127.0.0.1:49503/12da7be7-e0c5-4ba9-8fee-091adbbb421d\nFor help, see: https://nodejs.org/en/docs/inspector\n\nDevTools listening on ws://127.0.0.1:49502/devtools/browser/c902d60e-d657-4d67-aeed-3d7be008dc40\nError occurred in handler for 'desktop:tocktutor-dispatch-next': Error: Desktop IPC sender is unavailable\n    at assertTrustedMainIpc (file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:103515:13)\n    at file:///Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/main.js:103619:5\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:116067)\n    at Session.emit (node:events:509:28)\n",
+        "placement": {
+          "armedBeforeWindows": true,
+          "windows": [
+            {
+              "id": 1,
+              "visibleBeforePlacement": false,
+              "focusable": false,
+              "primaryDisplayId": 1,
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 1280,
+                "height": 840
+              },
+              "readyToShow": true,
+              "showAttempt": {
+                "method": "showInactive",
+                "requestedMethod": "showInactive",
+                "visibleAfterReturn": true,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 1280,
+                  "height": 840
+                }
+              },
+              "firstShow": {
+                "displayId": 1,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 1280,
+                  "height": 840
+                }
+              },
+              "closed": true
+            },
+            {
+              "id": 2,
+              "visibleBeforePlacement": false,
+              "focusable": false,
+              "primaryDisplayId": 1,
+              "displayId": 1,
+              "bounds": {
+                "x": 0,
+                "y": 33,
+                "width": 750,
+                "height": 475
+              },
+              "showAttempt": {
+                "method": "showInactive",
+                "requestedMethod": "showInactive",
+                "visibleAfterReturn": true,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 750,
+                  "height": 475
+                }
+              },
+              "firstShow": {
+                "displayId": 1,
+                "bounds": {
+                  "x": 0,
+                  "y": 33,
+                  "width": 750,
+                  "height": 475
+                }
+              },
+              "readyToShow": true,
+              "closed": true
+            }
+          ]
+        }
+      }
+    ],
+    "errors": [],
+    "failedRequests": [],
+    "visibleNativeMenuCreated": false
+  },
+  "runtime": {
+    "approval": {
+      "text": "Run With Test Data (Recommended)",
+      "date": "2026-10-29",
+      "proofSha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b"
+    },
+    "approvedOutputs": 9,
+    "selectedCommands": 12,
+    "readyCommands": 9,
+    "providerPrerequisiteStops": [
+      {
+        "folder": "spotify-player",
+        "command": "nowPlayingMenuBar",
+        "reason": "Error: Error: OAuth provider registration is unavailable"
+      },
+      {
+        "folder": "slack",
+        "command": "search",
+        "reason": "Error: Error: OAuth provider registration is unavailable"
+      },
+      {
+        "folder": "notion",
+        "command": "search-page",
+        "reason": "Error: Error: OAuth provider registration is unavailable"
+      }
+    ],
+    "actions": [
+      {
+        "folder": "google-chrome",
+        "command": "new-window",
+        "title": "New Window",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "google-chrome",
+          "sessionId": "ea22e2c6-72d4-4384-acea-9358192aa60f",
+          "revision": 0,
+          "eventId": "run",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "google-chrome",
+        "command": "search-tab",
+        "title": "Copy URL",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "google-chrome",
+          "sessionId": "c0d39707-365f-4271-b271-c5c19584f46e",
+          "revision": 2,
+          "eventId": "action-3",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "google-chrome",
+        "command": "search-tab",
+        "title": "Open Tab",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "google-chrome",
+          "sessionId": "c0d39707-365f-4271-b271-c5c19584f46e",
+          "revision": 2,
+          "eventId": "action-0",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "brew",
+        "command": "services-menu",
+        "title": "Start",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "brew",
+          "sessionId": "bba16c21-4c2a-4d10-a182-2eabb4f8516f",
+          "revision": 1,
+          "eventId": "action-5",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "kill-process",
+        "command": "index",
+        "title": "Kill",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "kill-process",
+          "sessionId": "8e0f7bf1-50de-4fce-b7af-e6c65b4334dd",
+          "revision": 4,
+          "eventId": "action-0",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "visual-studio-code-recent-projects",
+        "command": "index",
+        "title": "Copy Name",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "visual-studio-code",
+          "sessionId": "740d2fe0-cfea-475a-bd56-a735cf3d1d19",
+          "revision": 3,
+          "eventId": "action-5",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "visual-studio-code-recent-projects",
+        "command": "index",
+        "title": "Open in Code",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "visual-studio-code",
+          "sessionId": "740d2fe0-cfea-475a-bd56-a735cf3d1d19",
+          "revision": 4,
+          "eventId": "action-0",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "google-translate",
+        "command": "instant-translate-copy",
+        "title": "Instant Translation",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "translate",
+          "sessionId": "a0701cab-df42-49ef-8e02-a4bb3c1b8be5",
+          "revision": 0,
+          "eventId": "run",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "google-translate",
+        "command": "translate",
+        "title": "Copy Translation",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "translate",
+          "sessionId": "59b22c13-d3c6-4331-9b2b-dd0277ee0496",
+          "revision": 4,
+          "eventId": "action-2",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "color-picker",
+        "command": "pick-color",
+        "title": "Complete Test Color Selection",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "color-picker",
+          "sessionId": "778c35d2-106b-4686-9700-3615204d6dd3",
+          "revision": 0,
+          "eventId": "run",
+          "succeeded": true,
+          "message": ""
+        }
+      },
+      {
+        "folder": "color-picker",
+        "command": "menu-bar",
+        "title": "Copy Saved Color",
+        "outcome": {
+          "type": "outcome",
+          "extensionId": "color-picker",
+          "sessionId": "82e28d6b-1ec3-46dc-ad54-cac6d594960a",
+          "revision": 0,
+          "eventId": "action-1",
+          "succeeded": true,
+          "message": ""
+        }
+      }
+    ],
+    "controlledActionCount": 11,
+    "batches": [
+      {
+        "root": ".cache/raycast-real-runs.noindex-KItA3t",
+        "resultEvidence": {
+          "path": ".cache/raycast-real-runs.noindex-KItA3t/result.json",
+          "sha256": "d68608889101b2d436b8c6da401357c83f14d6b30b9afecf73b5538b191faaef"
+        },
+        "allAttemptsTerminal": true,
+        "actorsStopped": 31,
+        "changedProtectedFiles": [],
+        "rows": [
+          {
+            "folder": "kill-process",
+            "command": "index",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "application-read",
+                "value": "system-icon"
+              }
+            ]
+          },
+          {
+            "folder": "color-picker",
+            "command": "menu-bar",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": []
+          },
+          {
+            "folder": "color-picker",
+            "command": "pick-color",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "close-window",
+                "value": "controlled"
+              }
+            ]
+          },
+          {
+            "folder": "google-chrome",
+            "command": "new-window",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "close-window",
+                "value": "controlled"
+              }
+            ]
+          },
+          {
+            "folder": "google-chrome",
+            "command": "search-tab",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": []
+          },
+          {
+            "folder": "google-translate",
+            "command": "translate",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": []
+          },
+          {
+            "folder": "google-translate",
+            "command": "instant-translate-copy",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "selected-text-read",
+                "value": "empty fixture"
+              },
+              {
+                "kind": "HUD",
+                "value": "No text selected. Please select text to translate."
+              }
+            ]
+          },
+          {
+            "folder": "spotify-player",
+            "command": "nowPlayingMenuBar",
+            "booted": false,
+            "failure": "Error: Error: OAuth provider registration is unavailable",
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": []
+          },
+          {
+            "folder": "visual-studio-code-recent-projects",
+            "command": "index",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": []
+          },
+          {
+            "folder": "slack",
+            "command": "search",
+            "booted": false,
+            "failure": "Error: Error: OAuth provider registration is unavailable",
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": []
+          },
+          {
+            "folder": "brew",
+            "command": "services-menu",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": []
+          },
+          {
+            "folder": "notion",
+            "command": "search-page",
+            "booted": false,
+            "failure": "Error: Error: OAuth provider registration is unavailable",
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": []
+          }
+        ]
+      },
+      {
+        "root": ".cache/raycast-real-runs.noindex-AqDjdO",
+        "resultEvidence": {
+          "path": ".cache/raycast-real-runs.noindex-AqDjdO/result.json",
+          "sha256": "fa64726ff925e6ce5a11d05bf5d29ab25bbcb8b9b3ee0cd1499422bfd36b65bf"
+        },
+        "allAttemptsTerminal": true,
+        "actorsStopped": 12,
+        "changedProtectedFiles": [],
+        "rows": [
+          {
+            "folder": "prepare",
+            "command": "",
+            "cleanupPassed": true
+          },
+          {
+            "folder": "google-chrome",
+            "command": "search-tab",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "clipboard-copy",
+                "value": "https://fixture.invalid/"
+              },
+              {
+                "kind": "close-window",
+                "value": "controlled"
+              }
+            ],
+            "actionOutcomes": [
+              {
+                "title": "Copy URL",
+                "succeeded": true
+              },
+              {
+                "title": "Open Tab",
+                "succeeded": true
+              }
+            ]
+          },
+          {
+            "folder": "brew",
+            "command": "services-menu",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "HUD",
+                "value": "Started fixture-service"
+              }
+            ],
+            "actionOutcomes": [
+              {
+                "title": "Start",
+                "succeeded": true
+              }
+            ]
+          },
+          {
+            "folder": "kill-process",
+            "command": "index",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "application-read",
+                "value": "system-icon"
+              },
+              {
+                "kind": "confirmation",
+                "value": {
+                  "title": "Kill FixtureProcess?",
+                  "answer": true
+                }
+              }
+            ],
+            "actionOutcomes": [
+              {
+                "title": "Kill",
+                "succeeded": true
+              }
+            ]
+          },
+          {
+            "folder": "visual-studio-code-recent-projects",
+            "command": "index",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "application-read",
+                "value": "all"
+              },
+              {
+                "kind": "application-read",
+                "value": "file-icon"
+              },
+              {
+                "kind": "application-read",
+                "value": "file-icon"
+              },
+              {
+                "kind": "clipboard-copy",
+                "value": "Fixture Project"
+              },
+              {
+                "kind": "open-application",
+                "value": {
+                  "path": "/Users/taowang/projects/tockteam/.cache/raycast-real-runs.noindex-AqDjdO/visual-studio-code-recent-projects--index/tockteam-user-raycast-2CRtrB/Fixture Project",
+                  "app": {
+                    "kind": "path",
+                    "value": "/Users/taowang/projects/tockteam/.cache/raycast-real-runs.noindex-AqDjdO/visual-studio-code-recent-projects--index/Fixture.app"
+                  }
+                }
+              }
+            ],
+            "actionOutcomes": [
+              {
+                "title": "Copy Name",
+                "succeeded": true
+              },
+              {
+                "title": "Open in Code",
+                "succeeded": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "root": ".cache/raycast-real-runs.noindex-tVVArp",
+        "resultEvidence": {
+          "path": ".cache/raycast-real-runs.noindex-tVVArp/result.json",
+          "sha256": "e154471d9e082177dfc00b3006f622d8fe50a9025be9c65aefa1e17ecb4df555"
+        },
+        "allAttemptsTerminal": true,
+        "actorsStopped": 5,
+        "changedProtectedFiles": [],
+        "rows": [
+          {
+            "folder": "prepare",
+            "command": "",
+            "cleanupPassed": true
+          },
+          {
+            "folder": "google-translate",
+            "command": "instant-translate-copy",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "selected-text-read",
+                "value": "hello fixture"
+              },
+              {
+                "kind": "HUD",
+                "value": "Translating..."
+              },
+              {
+                "kind": "clipboard-copy",
+                "value": "你好"
+              },
+              {
+                "kind": "HUD",
+                "value": "✓ Copied To Clipboard"
+              }
+            ]
+          },
+          {
+            "folder": "google-translate",
+            "command": "translate",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "clipboard-copy",
+                "value": "你好"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "root": ".cache/raycast-real-runs.noindex-gHGmr2",
+        "resultEvidence": {
+          "path": ".cache/raycast-real-runs.noindex-gHGmr2/result.json",
+          "sha256": "852b02f395db17f85ac594845ce961de20267845ad88684df015af92a10afcfd"
+        },
+        "allAttemptsTerminal": true,
+        "actorsStopped": 5,
+        "changedProtectedFiles": [],
+        "rows": [
+          {
+            "folder": "prepare",
+            "command": "",
+            "cleanupPassed": true
+          },
+          {
+            "folder": "color-picker",
+            "command": "pick-color",
+            "booted": true,
+            "cleanupPassed": true,
+            "managerClosed": true,
+            "controlledEffects": [
+              {
+                "kind": "close-window",
+                "value": "controlled"
+              },
+              {
+                "kind": "clipboard-copy",
+                "value": "#333"
+              },
+              {
+                "kind": "HUD",
+                "value": "Copied color #333 to clipboard"
+              },
+              {
+                "kind": "SDK menu launch",
+                "value": {
+                  "name": "menu-bar",
+                  "type": "background"
+                }
+              },
+              {
+                "kind": "target-clipboard-copy",
+                "value": "#333"
+              },
+              {
+                "kind": "target-HUD",
+                "value": "Copied color to clipboard"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "actorsStopped": 53,
+    "linearExecuted": false,
+    "realNativeEffects": false,
+    "GUI": false,
+    "scope": "Instrumentation and controlled fixtures are not OS confinement. Actual package Node/API/child with current source Host Manager; real third-party code ran only for the exact nine approved output digests."
+  },
+  "captures": [
+    {
+      "file": "packaged-command-inputs.png",
+      "sha256": "929c61ab566766fdcc6e5f65fdeb65ce8cfc06532aac1861a17c2edbd2b54d78",
+      "bytes": 472338,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nSearch TockTeam\nHistory\n\nCommand Arguments — Primary Command\nPrimary Query\nRequired\nPrimary Password\nRequired\nResults\nPrimary Command\nOffline Full Desktop Proof\n⌘\n1\nPrimary Command\nLocal Extensions\n\n215 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "publishedPath": ".beads/reports/2026-10-29-raycast-final-mac-package/packaged-command-inputs.png",
+      "parentVisuallyInspected": true
+    },
+    {
+      "file": "packaged-actions-open.png",
+      "sha256": "c41263edd6bab52607eccf89777639b4e20447be2ee5269d5f260fdac3882ffd",
+      "bytes": 482513,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nPrimary Command\n\nSource Command\nReady for a Sibling\nPrimary Query\n\"Full Desktop Draft\"\nStart Background\nOpen Sibling View\nActions⌘ K\nActions\nStart BackgroundOpen Sibling View"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "publishedPath": ".beads/reports/2026-10-29-raycast-final-mac-package/packaged-actions-open.png",
+      "parentVisuallyInspected": true
+    },
+    {
+      "file": "packaged-command-handoff.png",
+      "sha256": "3646d0ec85dc7c11d55e6a5ac708a24fd127311951234a84d42d0010bd5158da",
+      "bytes": 484280,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nBack to Search\nTarget Command\n\nTarget Draft: Packaged Target Only 李\n\nDraft\n\nThe source command has stopped. This draft belongs only to the target.\n\nOwned Handoff\n\nApproved sibling command, exact inputs and a new runtime. The saved primary command is unchanged."
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "publishedPath": ".beads/reports/2026-10-29-raycast-final-mac-package/packaged-command-handoff.png",
+      "parentVisuallyInspected": true
+    },
+    {
+      "file": "packaged-command-reopened.png",
+      "sha256": "7ed8a9ab3aae521be7134487345119091e8f542fc39a98bfed08df42b14b6cd8",
+      "bytes": 478234,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-OG2qrm/output/mac-arm64/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": "undefined",
+        "text": "TockLauncher\nSearch TockTeam\nHistory\n\nCommand Arguments — Target Command\nquery\nRequired\nResults\nTarget Command\nTarget Draft: Packaged Target Only 李\n⌘\n1\nTarget Command\nLocal Extensions\n\n215 indexed destinations\n\nOpen Command\n↵\nActions\n⌘\nK"
+      },
+      "geometryEmulated": true,
+      "mode": "composed-packaged-launcher",
+      "publishedPath": ".beads/reports/2026-10-29-raycast-final-mac-package/packaged-command-reopened.png",
+      "parentVisuallyInspected": true
+    }
+  ],
+  "drivers": [
+    {
+      "path": "/tmp/raycast-build-current-final-r2-20261029.mjs",
+      "sha256": "fa175144cb58a15d4446eb6a2fa30ef04ab5d4aebdce3ee1e0cea4adc1822b50"
+    },
+    {
+      "path": "/tmp/raycast-build-current-final-r2-supervisor-20261029.mjs",
+      "sha256": "a32167bf82704fd97a72d25ed56b0e8d4ae68cdb68165f48209d501afdbba2ca"
+    },
+    {
+      "path": "scripts/raycast-private-mac-package.mjs",
+      "sha256": "50f6185dc5456931b9fa33a67a368f84f9b9935db9b6e304c1d6a418c3df8592"
+    },
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "sha256": "d72cf1c7b34927081e4a4e2223258877c595a783fbd9777eca9e8b26b4521f5a"
+    },
+    {
+      "path": "/tmp/raycast-packaged-runtime-current-final-20261029.mjs",
+      "sha256": "ab99897dc6ac86ad51df86e40c245b627921fa66e36367c2b2a8c38aa009cb92"
+    },
+    {
+      "path": "/tmp/raycast-packaged-actions-l-current-final-20261029.mjs",
+      "sha256": "9e20d5f99005f727251184cf4c7c71e56571e538f536874bfd0df2186a4ad040"
+    },
+    {
+      "path": "/tmp/raycast-packaged-actions-g-current-final-20261029.mjs",
+      "sha256": "34a3c2aa2ba3230f51a44ba0d0fce9668ff41ba3a3811aa39c44a62fbb2b1508"
+    },
+    {
+      "path": "/tmp/raycast-packaged-actions-m-current-final-20261029.mjs",
+      "sha256": "3945c2d9095353cc5ad36a8c1a235185e886feaba073a1f9868818fba60028bc"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "/tmp/raycast-final-fixture-runtime-review-20261029.json",
+      "sha256": "c33d548e55c03ea4e005a1cc2caef7e201d6ee999726af6fe077c30abfa0e27d"
+    },
+    {
+      "path": "/tmp/raycast-final-action-drivers-review-20261029.json",
+      "sha256": "0afa43e8bec747cffcc5687ad251ad090d2660834d9a5e08969d2d6e41798c93"
+    }
+  ],
+  "publication": true,
+  "publishedAt": "2026-10-29T04:12:49.065Z",
+  "installedSystemAppChanged": false,
+  "installedSmokeRun": false,
+  "nativeInteractionPassed": false,
+  "fullGoalComplete": false
+}
