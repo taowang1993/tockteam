@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 actualnative interactions atae77a040: userDone/twoprimary+alternate+nested+select+cancel/8trackingpairs/nativeclose+fixtureunchanged;5actorsstopped/4784protectedunchanged. StrictcaptureFALSE due earlier rejectedwrongtestfile, no cleanobservedsignal/screenshot. Manual30/29mintimingRED->34focused/noEmit/review0.751pins37groups131clauses255verificationentries; native/provider/installed/human/fullgoal incomplete.",
+  "checkpoint": "October29 fixture-only22ac18e8: privatechooserstartsinfolderwithsoleapprovedtestfile; exactpath/approval/strictgatesunchanged. FilesystemRED->35focused/noEmit/review0; no nativeuserreplay. Prioractualall6interactions/nativeclose/5actorsstopped preserved; strictcaptureFALSE due earlier rejectedwrongtestfile.751pins37groups131clauses256verificationentries; native/provider/installed/human/fullgoal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -3065,11 +3065,13 @@
     },
     {
       "path": "scripts/user-raycast-native-interaction-proof.mjs",
-      "sha256": "5f12d96963700cf2089d20d153243387d1db22ea231575b867cfbccc7edcf6b7"
+      "sha256": "4e422e191b4e5080f12773581d1dc7d488245f076981f04383f23f0dcc393331",
+      "bytes": 23965
     },
     {
       "path": "tests/user-raycast-native-interaction-proof.test.ts",
-      "sha256": "197fad7c0be646cf6cc8d649cc74201d166fe9156c7dc3cf8c7f5f18e69334e8"
+      "sha256": "c1fbb7a941c984937c9b7d7b3ab2fbdc4ba7e50d914efa7126f8d1cfc9fae549",
+      "bytes": 7182
     },
     {
       "path": "tests/user-raycast-foreground-owner.test.ts",
@@ -13276,6 +13278,16 @@
       "proofSha256": "7f61978e2c0a2ba93ea543f7d5b5c8662c50536570c9f932ff3d66b668100759",
       "result": "UserDone and actual two primary callbacks/alternate/nested/private-file selection/cancel plus8open-closepairs; native close path completed/fixture unchanged.5actors stopped/4784protected unchanged/noSecurityAgent. Earlier partial/empty runs also5actors each stopped. Manual-only30/29minute timing RED->34focused/noEmit/review0.",
       "limitations": "Strict run remains failed: earlier wrong fixture HTML selection rejected, original error retained, guarded finish assertion, no observed-success signal or canonical screenshot. Finite interactions evidenced; native/accessibility/full Manager/installed/provider/human/whole-goal acceptance remains open."
+    },
+    "privateNativeChooserFixtureFolder": {
+      "date": "2026-10-29",
+      "checkpoint": "22ac18e8832cf620e90230ee4ec18899183203da",
+      "issue": "tockteam-qwzg.8.14.2.1.4",
+      "report": ".beads/reports/2026-10-29-raycast-native-fixture-folder.md",
+      "proof": ".beads/reports/2026-10-29-raycast-native-fixture-folder.json",
+      "proofSha256": "33a3cf9c9fa08176c7b4dfd35e8f5f26c3f11d27d0a2079b53c0a12da6ecdc8c",
+      "result": "Private approved fixture moved to its own folder; HTML guide stays outside picker initial folder. Exact-path guard, manifest hashes, approval and strict completion unchanged. Public filesystem RED->35focusedGREEN/noEmit/review0; generatedMain compiles.",
+      "limitations": "Offline preparation/compilation only; no new native/user replay. Prior actual all6 interactions preserved with strict resultfalse. Native/installed/provider/human/whole-goal acceptance remains open."
     }
   },
   "requirements": [

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-29",
+  "checkpoint": "22ac18e8832cf620e90230ee4ec18899183203da",
+  "issue": "tockteam-qwzg.8.14.2.1.4",
+  "confirmedReviewFindingsCount": 0,
+  "confirmedReviewFindings": [],
+  "sourcePins": [
+    {
+      "path": "scripts/user-raycast-native-interaction-proof.mjs",
+      "sha256": "4e422e191b4e5080f12773581d1dc7d488245f076981f04383f23f0dcc393331",
+      "bytes": 23965
+    },
+    {
+      "path": "tests/user-raycast-native-interaction-proof.test.ts",
+      "sha256": "c1fbb7a941c984937c9b7d7b3ab2fbdc4ba7e50d914efa7126f8d1cfc9fae549",
+      "bytes": 7182
+    }
+  ],
+  "change": "The approved private-fixture.txt is prepared in a private test-files child directory; receipt.html remains in the parent. The native chooser default still uses the exact fixture path. Its initial folder contains only the approved test file.",
+  "preserved": [
+    "Explicit native approval before preparation/launch",
+    "Private paths and fixture/manifest hashes",
+    "Exact selected-path refusal before admitting a selected fixture",
+    "Strict zero-error and real-callback completion gates",
+    "Inert sandboxed renderer and complete bounded cleanup"
+  ],
+  "verification": {
+    "red": {
+      "command": ".stage/node-runtime/bin/node --test --test-name-pattern='private file chooser starts' tests/user-raycast-native-interaction-proof.test.ts",
+      "result": "Selected filesystem preparation test failed because the guide and test file shared the chooser folder",
+      "log": {
+        "path": "/tmp/raycast-native-fixture-folder-red-20261029.log",
+        "sha256": "72b4cf26c882b9040fd5ba18ca4c85a927ac7cf87961f58ef036c2839014e7c6"
+      }
+    },
+    "green": {
+      "command": ".stage/node-runtime/bin/node --test tests/user-raycast-native-interaction-proof.test.ts tests/user-raycast-main-display-proof.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-mac-menu.test.ts",
+      "passed": 35,
+      "failed": 0,
+      "log": {
+        "path": "/tmp/raycast-native-fixture-folder-green-20261029.log",
+        "sha256": "09da33e80361248336245cac6a36c3623cd430783949d59b803e28bf1abc0988"
+      }
+    },
+    "typecheck": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exitCode": 0,
+      "log": {
+        "path": "/tmp/raycast-native-fixture-folder-typecheck-20261029.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "review": {
+      "path": "/tmp/raycast-native-fixture-folder-review-20261029.json",
+      "sha256": "45195891711921da33c2deb08e74273b77e79fc783a7216e7548b1e8c361ed01",
+      "confirmedFindingsCount": 0
+    }
+  },
+  "priorActualInteractions": {
+    "proof": ".beads/reports/2026-10-29-raycast-native-interactions.json",
+    "proofSha256": "7f61978e2c0a2ba93ea543f7d5b5c8662c50536570c9f932ff3d66b668100759",
+    "allSixInteractionsRecorded": true,
+    "strictRunPassed": false,
+    "historicalEvidenceUnchanged": true
+  },
+  "limitations": [
+    "The new filesystem preparation and generated Main compilation were checked offline; no Electron/native chooser or user interaction was rerun after this change.",
+    "The picker opens in a folder with only the fixture; users can still navigate elsewhere, where the unchanged exact-path guard refuses other files.",
+    "No existing failed receipt is reclassified, cleaned or replaced.",
+    "This changes disposable verification data only; product source, built outputs, installed app and exact approved third-party digests are unchanged.",
+    "The native issue and full goal remain open."
+  ]
+}
