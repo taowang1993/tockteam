@@ -1,5 +1,5 @@
 // Test instrumentation only. This does not sandbox trusted extension code.
-exports.installControlledRuntime = function installControlledRuntime({ journal, processes = [] }) {
+exports.installControlledRuntime = function installControlledRuntime({ journal, processes = [], httpResponses }) {
   const fs = require('node:fs'), child = require('node:child_process')
   const { isAbsolute } = require('node:path')
   const { EventEmitter } = require('node:events'), { PassThrough } = require('node:stream')
@@ -12,6 +12,7 @@ exports.installControlledRuntime = function installControlledRuntime({ journal, 
     if (entries++ >= 128) throw Error('Controlled runtime journal limit exceeded')
     write(fd, JSON.stringify({ pid: process.pid, ...value }) + '\n')
   }
+  if (httpResponses !== undefined) require('./user-raycast-controlled-http.cjs').installControlledHTTP(httpResponses, record)
   for (const method of ['exec', 'execSync', 'execFile', 'execFileSync', 'spawn', 'spawnSync', 'fork']) {
     child[method] = (...args) => {
       const actualArgs = Array.isArray(args[1]) ? args[1] : []

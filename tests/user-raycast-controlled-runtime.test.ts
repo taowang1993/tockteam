@@ -9,6 +9,28 @@ import { stopChildProcess } from '../scripts/process-cleanup.mjs'
 
 const controls = resolve('scripts/user-raycast-controlled-runtime.cjs')
 
+test('approved HTTP fixtures reach a captured Undici caller without enabling other network calls', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-http-controls-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const journal = join(root, 'journal.jsonl')
+  const httpResponses = [{ url: 'https://fixture.invalid/result?q=hello', body: '{"translated":"你好"}', contentType: 'application/json', ignoreToken: true }]
+  const code = `const originalFetch=globalThis.fetch;require(${JSON.stringify(controls)}).installControlledRuntime(${JSON.stringify({ journal, httpResponses })});(async()=>{const response=await originalFetch('https://fixture.invalid/result?q=hello&tk=123.456');const body=await response.json();let refused=0;for(const url of ['https://fixture.invalid/result?q=other&tk=123.456','https://elsewhere.invalid/result?q=hello&tk=123.456','https://fixture.invalid/result?q=hello&tk=invalid','https://fixture.invalid/result?q=hello','https://fixture.invalid/result?q=hello&tk=1.2&tk=3.4','https://fixture.invalid/result?q=hello&extra=1&tk=123.456'])try{await originalFetch(url)}catch{refused++}try{await originalFetch('https://fixture.invalid/result?q=hello&tk=123.456',{method:'POST',body:'fixture'})}catch{refused++}console.log(JSON.stringify({status:response.status,body,refused}));})()`
+  const result = await probe(['-e', code])
+  assert.deepEqual(result, { status: 200, body: { translated: '你好' }, refused: 7 })
+  const calls = readFileSync(journal, 'utf8').trim().split('\n').map(line => JSON.parse(line))
+  assert.equal(calls.filter(call => call.kind === 'network' && call.method === 'undici.dispatch' && call.allowed).length, 1)
+  assert.equal(calls.some(call => call.method === 'Socket.connect'), false)
+})
+
+test('a declared token prefix is exact and is never a wildcard for other request data', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-token-controls-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const journal = join(root, 'journal.jsonl')
+  const httpResponses = [{ url: 'https://fixture.invalid/result?q=hello', body: 'Fixture Response', contentType: 'text/plain', ignoreToken: true, tokenPrefix: 'hello104101108108111' }]
+  const code = `const originalFetch=globalThis.fetch;require(${JSON.stringify(controls)}).installControlledRuntime(${JSON.stringify({ journal, httpResponses })});(async()=>{const body=await(await originalFetch('https://fixture.invalid/result?q=hello&tk=hello104101108108111.123')).text();let refused=false;try{await originalFetch('https://fixture.invalid/result?q=hello&tk=other.123')}catch{refused=true}console.log(JSON.stringify({body,refused}));})()`
+  assert.deepEqual(await probe(['-e', code]), { body: 'Fixture Response', refused: true })
+})
+
 async function probe(args: string[]): Promise<any> {
   const child = spawn(process.execPath, args, { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
   let stdout = '', stderr = '', timer: ReturnType<typeof setTimeout> | undefined
