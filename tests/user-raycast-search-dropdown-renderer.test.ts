@@ -38,6 +38,8 @@ test('List and Grid display their filter, seed its owned choice once, and keep s
     try {
       assert.match(f.trigger().textContent!, /French/); assert.equal(f.trigger().getAttribute('aria-label'), 'Language')
       assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged').map(event => event.value), ['fr'])
+      const seed = f.events.find(event => event.kind === 'fieldChanged')!
+      assert.equal(seed.kind === 'fieldChanged' && seed.initialSelection, true)
       f.emit(frame(accessory(), grid)); await flush()
       assert.equal(f.events.filter(event => event.kind === 'fieldChanged').length, 1)
       f.trigger().click(); assert.equal(f.trigger().getAttribute('aria-expanded'), 'true'); assert.equal(f.document.activeElement, f.search())
@@ -45,6 +47,7 @@ test('List and Grid display their filter, seed its owned choice once, and keep s
       assert.equal(f.document.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')!.value, '')
       f.choices()[0]!.click(); await flush()
       const event = f.events.findLast(event => event.kind === 'fieldChanged')!; assert.equal(event.value, 'en'); assert.equal(event.sessionId, 'dropdown-session'); assert.equal(event.eventId, 'filter-1')
+      assert.equal(Object.hasOwn(event, 'initialSelection'), false, 'User choices must keep ordinary revision checks')
       assert.equal(f.trigger().getAttribute('aria-expanded'), 'false'); assert.equal(f.document.activeElement, f.trigger())
     } finally { f.close() }
   }

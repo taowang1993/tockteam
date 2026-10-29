@@ -600,7 +600,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (descriptions.length) field.accessory.control.setAttribute('aria-describedby', descriptions.join(' ')); else field.accessory.control.removeAttribute('aria-describedby')
     }
   }
-  const enqueueField = (field: Field, kind: UserRaycastFieldInteraction): boolean => {
+  const enqueueField = (field: Field, kind: UserRaycastFieldInteraction, initialSelection = false): boolean => {
     if (disposed || actionPending || queuedFields >= maxQueuedFields || !active || active.sessionId !== field.sessionId || fields.get(String(field.node.props.fieldEventId)) !== field || kind === 'fileRequested' && field.filePending) {
       if (kind === 'dateModeChanged' && field.allDay) field.allDay.input.checked = field.fullDay === true
       return false
@@ -639,7 +639,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     fieldQueue = fieldQueue.then(async () => {
       if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) throw new Error('Extension field is no longer open')
       const identity = { sessionId, revision: active.revision, eventId: id, requestId: `field-request-${++fieldSequence}` }
-      await bridge.userRaycastEvent(kind === 'fileRequested' ? { ...identity, kind } : { ...identity, kind, value })
+      await bridge.userRaycastEvent(kind === 'fileRequested' ? { ...identity, kind } : { ...identity, kind, value, ...(initialSelection ? { initialSelection: true as const } : {}) })
       if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) return
       clearFieldFailure(`${id}:${kind}`)
       if (kind === 'fieldChanged') {
@@ -725,7 +725,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const field = searchAccessory
     if (!field || field.seeded || field.node.props.seedSelection !== true || !field.row.isConnected || !Array.from((field.input as HTMLSelectElement).options).some(option => option.selected && option.dataset.missing !== 'true')) return
     field.seeded = true
-    if (!enqueueField(field, 'fieldChanged')) field.seeded = false
+    if (!enqueueField(field, 'fieldChanged', true)) field.seeded = false
   }
   const setActionPending = (pending: boolean): void => {
     actionPending = pending

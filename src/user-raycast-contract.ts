@@ -36,7 +36,7 @@ export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sou
 export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover' | 'reset-confirmations' | 'enable-background-refresh' | 'disable-background-refresh'
 export type UserRaycastFieldKind = 'text' | 'password' | 'textarea' | 'checkbox' | 'dropdown' | 'tagpicker' | 'date' | 'file'
 export type UserRaycastFieldValue = string | boolean | readonly string[] | null
-export type UserRaycastFieldEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fieldChanged' | 'fieldFocused' | 'fieldBlurred' | 'fieldSearchChanged'; value: UserRaycastFieldValue }>
+export type UserRaycastFieldEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fieldChanged' | 'fieldFocused' | 'fieldBlurred' | 'fieldSearchChanged'; value: UserRaycastFieldValue; initialSelection?: true }>
 export type UserRaycastSelectionEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'selectionChanged'; value: string | null }>
 export type UserRaycastDateEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'datePicked'; value: string | null }>
 export type UserRaycastFileEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fileRequested'; value?: never }>
@@ -412,9 +412,13 @@ export function isUserRaycastEvent(value: unknown): value is UserRaycastEvent {
     && (value.clickType === 'left-click' || value.clickType === 'right-click')
   if (value.kind === 'selectionChanged') return session && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind', 'value'])
     && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128 && isUserRaycastSelectionId(value.value)
-  if (value.kind === 'fieldChanged' || value.kind === 'fieldFocused' || value.kind === 'fieldBlurred' || value.kind === 'fieldSearchChanged') return session
-    && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind', 'value']) && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128
-    && (value.kind === 'fieldSearchChanged' ? isUserRaycastFieldValue('text', value.value) : isUserRaycastFieldValue('checkbox', value.value) || isUserRaycastFieldValue('text', value.value) || isUserRaycastFieldValue('tagpicker', value.value) || isUserRaycastFieldValue('date', value.value))
+  if (value.kind === 'fieldChanged' || value.kind === 'fieldFocused' || value.kind === 'fieldBlurred' || value.kind === 'fieldSearchChanged') {
+    const initial = Object.hasOwn(value, 'initialSelection')
+    return session && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind', 'value', ...(initial ? ['initialSelection'] : [])])
+      && (!initial || value.kind === 'fieldChanged' && value.initialSelection === true && typeof value.value === 'string')
+      && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128
+      && (value.kind === 'fieldSearchChanged' ? isUserRaycastFieldValue('text', value.value) : isUserRaycastFieldValue('checkbox', value.value) || isUserRaycastFieldValue('text', value.value) || isUserRaycastFieldValue('tagpicker', value.value) || isUserRaycastFieldValue('date', value.value))
+  }
   if (!exact(value, ['revision', 'eventId', 'kind', ...(Object.hasOwn(value, 'sessionId') ? ['sessionId'] : []), ...(Object.hasOwn(value, 'value') ? ['value'] : []), ...(Object.hasOwn(value, 'requestId') ? ['requestId'] : [])]) || Object.hasOwn(value, 'sessionId') && !session) return false
   if (Object.hasOwn(value, 'requestId') && (value.kind !== 'searchChanged' || !session || typeof value.requestId !== 'string' || !value.requestId || value.requestId.length > 128)) return false
   return value.kind === 'action' && !Object.hasOwn(value, 'value') || value.kind === 'searchChanged' && typeof value.value === 'string' && value.value.length <= 16384

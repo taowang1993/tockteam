@@ -83,7 +83,7 @@ let viewKey = 0
 let collectionItems = 0
 let resolvedImageBytes = 0
 let projectionBudget = { nodes: 0, text: 0, frame: 0 }
-let fields = new Map<string, { kind: unknown; value: UserRaycastFieldValue; change: ((value: UserRaycastFieldValue) => unknown) | undefined; focus: ((value: UserRaycastFieldValue) => unknown) | undefined; blur: ((value: UserRaycastFieldValue) => unknown) | undefined; search: ((value: string) => unknown) | undefined }>()
+let fields = new Map<string, { kind: unknown; value: UserRaycastFieldValue; initialSelection?: string; change: ((value: UserRaycastFieldValue) => unknown) | undefined; focus: ((value: UserRaycastFieldValue) => unknown) | undefined; blur: ((value: UserRaycastFieldValue) => unknown) | undefined; search: ((value: string) => unknown) | undefined }>()
 let activeField = false
 type ActionContext = Readonly<{ eventId: string; revision: number }>
 const actionContext = new AsyncLocalStorage<ActionContext>()
@@ -315,6 +315,7 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   }
   if ((value.type === 'raycast-text-field' || value.type === 'raycast-dropdown') && typeof value.props.fieldEventId === 'string') fields.set(value.props.fieldEventId, {
     kind: value.props.fieldKind, value: value.props.value as UserRaycastFieldValue,
+    ...(value.type === 'raycast-dropdown' && value.props.seedSelection === true && typeof value.props.value === 'string' ? { initialSelection: value.props.value } : {}),
     change: typeof value.props.onChange === 'function' ? value.props.onChange as (next: UserRaycastFieldValue) => unknown : undefined,
     focus: typeof value.props.onFocus === 'function' ? value.props.onFocus as (next: UserRaycastFieldValue) => unknown : undefined,
     blur: typeof value.props.onBlur === 'function' ? value.props.onBlur as (next: UserRaycastFieldValue) => unknown : undefined,
@@ -705,10 +706,10 @@ process.stdin.on('data', (chunk: string) => {
       const { type: _type, ...input } = event
       const field = typeof event.eventId === 'string' ? fields.get(event.eventId) : undefined
       const respond = (succeeded: boolean, message = ''): void => send({ type: 'field-outcome', extensionId, sessionId, revision, eventId: event.eventId, requestId: event.requestId, succeeded, message })
-      const eligible = selecting ? selectionHandler && event.eventId === root.props.selectionEventId && isUserRaycastSelectionId(event.value) && (event.value === null || selectionIds.has(event.value))
+      const eligible = (!Object.hasOwn(input, 'initialSelection') || field?.initialSelection === event.value) && (selecting ? selectionHandler && event.eventId === root.props.selectionEventId && isUserRaycastSelectionId(event.value) && (event.value === null || selectionIds.has(event.value))
         : searching ? root.props.searchable === true && event.eventId === 'search' && isUserRaycastFieldValue('text', event.value)
           : field && (event.kind === 'fieldSearchChanged' ? field.search && isUserRaycastFieldValue('text', event.value)
-            : field.kind === 'file' && event.kind !== 'fieldChanged' ? event.value === null : isUserRaycastFieldValue(field.kind, event.value))
+            : field.kind === 'file' && event.kind !== 'fieldChanged' ? event.value === null : isUserRaycastFieldValue(field.kind, event.value)))
       if (isUserRaycastEvent(input) && input.sessionId === sessionId && input.revision < revision && !activeAction && !activeField && eligible) {
         // This frame certifies non-admission: no callback or native effect ran.
         send({ type: 'field-retry', extensionId, sessionId, revision, eventId: event.eventId, requestId: event.requestId }); continue

@@ -7,12 +7,18 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { PassThrough, Writable } from 'node:stream'
 import { test, type TestContext } from 'node:test'
-import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
+import { isUserRaycastEvent, type UserRaycastEvent } from '../src/user-raycast-contract.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
 
 const flush = async (): Promise<void> => { await new Promise<void>(resolve => setImmediate(resolve)) }
 const extensionId = 'field-retry-fixture', eventId = 'field-1', requestId = 'request-1'
+const dropdown = (seedSelection = true, value = 'cpu') => ({ type: 'root', props: {}, children: [{ type: 'raycast-list', props: {}, children: [{
+  type: 'raycast-dropdown', props: { id: 'sort', title: 'Sort', fieldKind: 'dropdown', value, fieldEventId: eventId, focusRequest: 0,
+    tooltip: 'Sort', seedSelection, filtering: true, searchable: false }, children: [{
+    type: 'raycast-dropdown-item', props: { value: 'cpu', title: 'CPU' }, children: [],
+  }],
+}] }] })
 const form = (kind: 'text' | 'checkbox' = 'text', present = true) => ({ type: 'root', props: {}, children: [{ type: 'raycast-form', props: { formId: 'fixture-form' }, children: present ? [{
   type: 'raycast-text-field', props: { id: 'query', title: 'Query', fieldKind: kind, value: kind === 'checkbox' ? false : 'initial', fieldEventId: eventId, focusRequest: 0 }, children: [],
 }] : [] }] })
@@ -130,6 +136,45 @@ test('the Manager continues to reject stale user field events at admission', asy
   assert.equal(f.outbound.filter(value => value.type === 'event').length, 0)
   const pending = f.change()
   f.outcome(0); await flush(); await pending
+  assert.deepEqual(f.errors, [])
+})
+
+test('the initial dropdown seed event accepts its surviving current selection marker', async t => {
+  const root = dropdown(), f = await fixture(t, root)
+  f.patch(1, root); await flush()
+  const staleUserEvent = { sessionId: f.sessionId, revision: 0, eventId, requestId, kind: 'fieldChanged', value: 'cpu' } as UserRaycastEvent
+  assert.throws(() => f.send(staleUserEvent), /stale or busy/i)
+  const seedEvent = { ...staleUserEvent, initialSelection: true } as UserRaycastEvent
+  const pending = f.send(seedEvent)
+  assert.deepEqual(f.outbound.filter(value => value.type === 'event'), [
+    { type: 'event', sessionId: f.sessionId, revision: 1, eventId, requestId, kind: 'fieldChanged', value: 'cpu', initialSelection: true },
+  ])
+  f.outcome(1); await flush(); await pending
+  assert.deepEqual(f.errors, [])
+})
+
+test('only a true initial-selection marker on a string field change is a valid user event', () => {
+  const field = { sessionId: 'session', revision: 0, eventId, requestId, kind: 'fieldChanged', value: 'cpu' }
+  assert.equal(isUserRaycastEvent({ ...field, initialSelection: true }), true)
+  for (const invalid of [
+    { ...field, initialSelection: false }, { ...field, initialSelection: 'true' },
+    { ...field, kind: 'fieldFocused', initialSelection: true },
+    { ...field, value: true, initialSelection: true }, { ...field, value: ['cpu'], initialSelection: true },
+    { ...field, value: null, initialSelection: true },
+  ]) assert.equal(isUserRaycastEvent(invalid), false)
+})
+
+for (const [label, root, revision, value] of [
+  ['different value', dropdown(), 0, 'gpu'],
+  ['future revision', dropdown(), 2, 'cpu'],
+  ['disabled seed flag', dropdown(false), 0, 'cpu'],
+  ['different field kind', form(), 0, 'cpu'],
+] as const) test(`the Manager rejects an initial dropdown seed with a ${label}`, async t => {
+  const f = await fixture(t, dropdown())
+  f.patch(1, root); await flush()
+  const seedEvent = { sessionId: f.sessionId, revision, eventId, requestId, kind: 'fieldChanged', value, initialSelection: true } as UserRaycastEvent
+  assert.throws(() => f.send(seedEvent), /stale|invalid|field/i)
+  assert.equal(f.outbound.filter(item => item.type === 'event').length, 0)
   assert.deepEqual(f.errors, [])
 })
 

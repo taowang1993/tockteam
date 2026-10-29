@@ -75,7 +75,7 @@ type AcceptedToastAction = AcceptedAction & { toastId: string; timer?: ReturnTyp
 // Toast replies remain independent of the primary run/action/field lane, with one bounded callback per Toast.
 type ToastDismissAck = Readonly<{ type: 'toast-dismiss-ack'; extensionId: string; sessionId: string; revision: number; toastId: string; toastRevision: number; disposition: 'dismissed' | 'superseded' }>
 type PendingToastDismissal = { toastRevision: number; timer?: ReturnType<typeof setTimeout> }
-type Session = { oauth?: ReturnType<typeof createUserRaycastOAuthCredentialSession>; windowReceipts: Map<string, PendingWindowReceipt>; alerts?: ReturnType<typeof createUserRaycastAlertSession>; hudPopped?: true; hud?: ReturnType<typeof createUserRaycastHudSession>; toastDismissals: Map<string, PendingToastDismissal>; run?: AcceptedAction; runFinished?: true; feedbackExpired?: true; feedbackTimer?: ReturnType<typeof setTimeout>; toastActions: Map<string, AcceptedToastAction>; toastPresentations: Map<number, PendingToastPresentation>; toastRevision: number; toasts: Map<string, {revision: number; bytes: number; actions: Set<string>}>; menuOpen?: boolean; menuLifetime?: UserRaycastMenuLifetime; metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; selectionRead?: SelectionReadProvider; pasteClipboard?: PasteClipboardProvider; readSequences: { application: number; clipboard: number; selection: number; launch: number; preferences: number; window: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
+type Session = { oauth?: ReturnType<typeof createUserRaycastOAuthCredentialSession>; windowReceipts: Map<string, PendingWindowReceipt>; alerts?: ReturnType<typeof createUserRaycastAlertSession>; hudPopped?: true; hud?: ReturnType<typeof createUserRaycastHudSession>; toastDismissals: Map<string, PendingToastDismissal>; run?: AcceptedAction; runFinished?: true; feedbackExpired?: true; feedbackTimer?: ReturnType<typeof setTimeout>; toastActions: Map<string, AcceptedToastAction>; toastPresentations: Map<number, PendingToastPresentation>; toastRevision: number; toasts: Map<string, {revision: number; bytes: number; actions: Set<string>}>; menuOpen?: boolean; menuLifetime?: UserRaycastMenuLifetime; metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; selectionRead?: SelectionReadProvider; pasteClipboard?: PasteClipboardProvider; readSequences: { application: number; clipboard: number; selection: number; launch: number; preferences: number; window: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; initialSelection?: string; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
 type FieldOutcome = { type: 'field-outcome'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string; succeeded: boolean; message: string }
 type FieldRetry = { type: 'field-retry'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string }
 type NativeRequest = { type: 'native'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string } & ({ kind: 'clipboard'; clipboard: UserRaycastClipboardWrite } | { kind: 'paste'; clipboard: UserRaycastClipboardWrite } | { kind: 'copy'; text: string } | { kind: 'openWeb'; url: string } | { kind: 'showInFinder'; path: string } | { kind: 'openFile'; path: string } | { kind: 'trash'; paths: readonly string[] } | { kind: 'openApplication'; target: string; application: UserRaycastApplication })
@@ -504,6 +504,7 @@ export class UserRaycastManager {
                   if (node.props.pickDateType !== undefined) session.dateActions.set(node.props.actionEventId, { type: node.props.pickDateType, ...(typeof node.props.min === 'string' ? { min: node.props.min } : {}), ...(typeof node.props.max === 'string' ? { max: node.props.max } : {}) })
                 }
                 if ((node.type === 'raycast-text-field' || node.type === 'raycast-dropdown') && typeof node.props.fieldEventId === 'string') session.fields.set(node.props.fieldEventId, { kind: node.props.fieldKind, searchable: node.props.fieldKind === 'dropdown' && node.props.searchable === true,
+                  ...(node.type === 'raycast-dropdown' && node.props.seedSelection === true && typeof node.props.value === 'string' ? { initialSelection: node.props.value } : {}),
                   ...(node.props.fieldKind === 'file' ? { fileOptions: snapshotUserRaycastFilePickerOptions(Object.fromEntries(userRaycastFileOptionKeys.map(key => [key, node.props[key]])))! } : {}),
                 })
                 for (const entry of node.children) if (typeof entry !== 'string') collect(entry)
@@ -532,6 +533,7 @@ export class UserRaycastManager {
               const eligible = event.kind === 'selectionChanged' ? event.eventId === session.selection?.eventId && (event.value === null || session.selection.ids.has(event.value))
                 : event.kind === 'searchChanged' ? event.eventId === 'search' && session.searchable
                   : field && field.kind === retry.fieldKind && (event.kind !== 'fieldSearchChanged' || field.searchable)
+                    && (event.kind !== 'fieldChanged' || event.initialSelection !== true || field.initialSelection === event.value)
               if (!eligible || retry.attempts >= 4 || child.stdin.writableLength > 32768) throw new Error('Field retry is no longer available')
               // Retain the admitted value, handle, request identity and original
               // timeout. Only an explicit non-admission can reach this branch.
@@ -686,7 +688,16 @@ export class UserRaycastManager {
     }
     const menuClick = event.kind === 'menuAction' && session.candidate.mode === 'menu-bar'
     const toastClick = event.kind === 'toastAction'
-    if (!isUserRaycastEvent(event) || event.revision !== session.revision || !toastClick && (session.action && !menuClick || session.run || session.field)) throw new Error('Extension event is stale or busy')
+    let initialRevision: number | undefined
+    if (isUserRaycastEvent(event) && event.kind === 'fieldChanged' && event.initialSelection === true) {
+      const field = session.fields.get(event.eventId)
+      if (event.sessionId !== session.id || event.revision > session.revision || typeof event.value !== 'string' || field?.initialSelection !== event.value) throw new Error('Initial field selection is no longer current')
+      // Initialization carries no user draft. Admit only the unchanged current
+      // control and its exact projected choice; ordinary edits remain strict.
+      initialRevision = session.revision
+    }
+    const admittedRevision = initialRevision ?? event.revision
+    if (!isUserRaycastEvent(event) || admittedRevision !== session.revision || !toastClick && (session.action && !menuClick || session.run || session.field)) throw new Error('Extension event is stale or busy')
     if (!toastClick && [...session.toastActions.values()].some(action => action.eventId === event.eventId)) throw new Error('Extension event identity is busy')
     if (menuClick && session.menuQueue.length + Number(session.action !== undefined) >= USER_RAYCAST_MENU_ACTION_LIMIT) throw new Error('Menu action queue is full')
     if (session.child.stdin.writableLength > 32768) throw new Error('Extension input is busy')
@@ -704,10 +715,10 @@ export class UserRaycastManager {
           delete session.field; reject(new Error('Field callback timed out'))
           if (this.session === session) void this.close().catch(error => this.options.onError?.(owner, error))
         }, 10000)
-        const snapshot = Object.freeze({ ...event, ...('value' in event && Array.isArray(event.value) ? { value: Object.freeze([...event.value]) } : {}) }) as FieldInput
+        const snapshot = Object.freeze({ ...event, revision: admittedRevision, ...('value' in event && Array.isArray(event.value) ? { value: Object.freeze([...event.value]) } : {}) }) as FieldInput
         session.field = { requestId: event.requestId!, eventId: event.eventId, resolve, reject, timer, retry: { event: snapshot, fieldKind: field?.kind, attempts: 0 } }
       })
-      session.child.stdin.write(`${JSON.stringify({ type: 'event', ...event })}\n`)
+      session.child.stdin.write(`${JSON.stringify({ type: 'event', ...event, revision: admittedRevision })}\n`)
       return completion
     }
     if (event.kind === 'datePicked') {
