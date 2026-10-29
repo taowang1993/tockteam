@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 nativeinteractiontool81523774:code/approvalguard10checks/noEmit only;freshnativeinputquestionpending,NOAPP/NATIVEPREPARATION. InternalSDKlinks d720e36d/08606935 168affected+ownedbrowser15actorsstopped;FormBackspace7ea4b536 verified.750pins37groups243entries/all242preserved. Priorpackagedbuildpredatesnewproductfixes;131clause/native/provider/systeminstalled/human goal incomplete. LegacyAPIgraphfixtureexact3inputlist refreshed/21checks/noEmit; provisional800root interrupted andcleanuprepaired, finalretry pending.244verificationentries/all243preserved;no nativeapprovalreceived. Currentnotes reconcile obsolete group pending wording without rewriting history or37groups/131members;245verificationentries/all244preserved. Final800rootretry pending.",
+  "checkpoint": "October29 caf26ada current800file barrier:5477total5431pass1unrelatedGraphdisplayguard45skip,1802+1actorsstopped/4562tracked205dist5stage unchanged/noEmit0. 750pins37groups131members246verificationentries/all245preserved. NewMacbuild/stagepending after FormBackspace/internal-links fixes;nativeinteractionfreshapprovalpending/noapp. Full131clause/native/provider/systeminstalled/human goal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -13173,6 +13173,16 @@
       "proofSha256": "b5edc126ac0151aa9e3a111ecadccdbc75a7dd99a4d189ab50ef9ea849bc263f",
       "result": "Parent-reviewed currentnotes for13groups resolve obsolete pending-decision/build/runtime/key/link wording while preserving37groups/131exactmembers andallhistoricalevidence. Packageevidence explicitly revision-bound;Linearfiniteassessmentboundsunchanged.",
       "limitations": "Currentwordingreconciliationonly; full131clauseaudit/native/provider/systeminstalled/human/fullgoal remainsincomplete."
+    },
+    "currentRootAfterInternalLinks": {
+      "date": "2026-10-29",
+      "checkpoint": "caf26ada26dfd6f806642cd37188d71ab1c0acce",
+      "issue": "tockteam-qwzg.7.1.3",
+      "report": ".beads/reports/2026-10-29-raycast-current-root-checks.md",
+      "proof": ".beads/reports/2026-10-29-raycast-current-root-checks.json",
+      "proofSha256": "add52c73a5c3a276eed734153edb96e2cd0fdf718199ea79bb73e71d42c47be3",
+      "result": "800files selected;5477total/5431pass/1unrelatedextendedDisplayguardrefusal/45skip/0cancel. Native2prohibitedfilesexcluded;literalpnpmtestnotpassed. DirectnoEmit0;1802root+1typecheckactorsstopped;4562tracked205dist5stage unchanged.",
+      "limitations": "Guardrefusal notproductbug andnotGUIpass; remainingnative/provider/packaged/systeminstalled/human/fullgoal open. Nativeinteractionapprovalpending."
     }
   },
   "requirements": [
@@ -15296,7 +15306,8 @@
           ".beads/reports/2026-10-29-raycast-current-mac-package/proof.json",
           ".beads/reports/2026-10-29-raycast-linear-capacity.md",
           ".beads/reports/2026-10-29-raycast-native-interaction-preparation.md",
-          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.json"
+          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.json",
+          ".beads/reports/2026-10-29-raycast-current-root-checks.md"
         ],
         "historicalFieldsPreserved": true,
         "fullAcceptance": false
