@@ -13,6 +13,7 @@ import { prepareArgumentPreview } from './user-raycast-argument-proof.mjs'
 import { prepareNativeMenuPreview } from './raycast-native-menu-proof.mjs'
 import { prepareReviewedCommandPreview } from './user-raycast-reviewed-command-proof.mjs'
 import { prepareFormKeysPreview } from './user-raycast-form-keys-proof.mjs'
+import { prepareNativeInteractionPreview } from './user-raycast-native-interaction-proof.mjs'
 import { resolvePlaywrightBinding } from './capture-tocktutor.mjs'
 import { collectMainDisplayProcesses, superviseMainDisplayCapture } from './tocktutor-main-display-proof.mjs'
 import { stopChildProcess } from './process-cleanup.mjs'
@@ -32,6 +33,7 @@ export function mainDisplayProofScene(name) {
   if (name === 'internal-links') return { script: 'user-raycast-command-owner-proof.mjs', prepare: prepareInternalLinkPreview }
   if (name === 'command-owner') return { script: 'user-raycast-command-owner-proof.mjs', prepare: prepareCommandOwnerPreview }
   if (name === 'arguments') return { script: 'user-raycast-argument-proof.mjs', prepare: prepareArgumentPreview }
+  if (name === 'native-interaction') return { script: 'user-raycast-native-interaction-proof.mjs', prepare: prepareNativeInteractionPreview }
   if (name === 'native-menu') return { script: 'raycast-native-menu-proof.mjs', prepare: prepareNativeMenuPreview }
   if (name === 'reviewed-command') return { script: 'user-raycast-reviewed-command-proof.mjs', prepare: prepareReviewedCommandPreview }
   if (name === 'form-keys') return { script: 'user-raycast-form-keys-proof.mjs', prepare: prepareFormKeysPreview }
@@ -69,11 +71,15 @@ export async function bootRaycastMainDisplay(root) {
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { 'main-display-authorized': { type: 'boolean' }, 'authorization-text': { type: 'string' }, 'authorization-date': { type: 'string' }, 'playwright-module': { type: 'string' }, scene: { type: 'string', default: 'command-owner' }, 'reviewed-runtime-approved': { type: 'boolean' }, 'reviewed-proof': { type: 'string' }, 'reviewed-folder': { type: 'string' }, 'reviewed-command': { type: 'string' }, 'chrome-fixtures': { type: 'string' } } })
+  const { values } = parseArgs({ options: { 'main-display-authorized': { type: 'boolean' }, 'authorization-text': { type: 'string' }, 'authorization-date': { type: 'string' }, 'playwright-module': { type: 'string' }, scene: { type: 'string', default: 'command-owner' }, 'native-interaction-approved': { type: 'boolean' }, 'native-authorization-text': { type: 'string' }, 'native-authorization-date': { type: 'string' }, 'reviewed-runtime-approved': { type: 'boolean' }, 'reviewed-proof': { type: 'string' }, 'reviewed-folder': { type: 'string' }, 'reviewed-command': { type: 'string' }, 'chrome-fixtures': { type: 'string' } } })
   assert.equal(values['main-display-authorized'], true, 'Requires direct human main-display authorization')
   assert.ok(values['authorization-text']?.trim() && /^\d{4}-\d{2}-\d{2}$/u.test(values['authorization-date'] ?? ''), 'Record the direct human authorization text and date')
   assert.equal(process.platform, 'darwin')
   const scene = mainDisplayProofScene(values.scene)
+  if (values.scene === 'native-interaction') {
+    assert.equal(values['native-interaction-approved'], true, 'Requires separate native interaction approval')
+    assert.ok(values['native-authorization-text']?.trim() && /^\d{4}-\d{2}-\d{2}$/u.test(values['native-authorization-date'] ?? ''), 'Record the fresh native interaction approval text and date')
+  }
   if (values.scene === 'reviewed-command') {
     assert.equal(values['reviewed-runtime-approved'], true, 'Requires separate reviewed runtime approval')
     for (const name of ['reviewed-proof', 'reviewed-folder', 'reviewed-command']) assert.ok(values[name]?.trim(), `Missing ${name}`)
@@ -86,15 +92,18 @@ async function main() {
   const protectedFiles = paths.map(path => ({ path: join(repo, path), sha256: hash(readFileSync(join(repo, path))) }))
   const now = Date.now(), scope = { workEnd: now + 600000, captureEnd: now + 540000, sourceReadonlyPins: protectedFiles.filter(pin => /\/(?:src|scripts|tests)\//u.test(pin.path) && !pin.path.includes('/plugins/')) }
   if (values.scene === 'reviewed-command') scope.reviewed = { approved: true, proof: values['reviewed-proof'], folder: values['reviewed-folder'], command: values['reviewed-command'], chromeFixtures: values['chrome-fixtures'] }
+  if (values.scene === 'native-interaction') scope.nativeInteractionApproval = { approved: true, text: values['native-authorization-text'], date: values['native-authorization-date'] }
   save(join(root, 'scope.json'), scope)
   const report = { startedAt: new Date(now).toISOString(), privateRoot: root, scene: values.scene, revision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(), authorization: { text: values['authorization-text'], date: values['authorization-date'], provider: 'user-authorized-main-display', extendedDisplayGuardUsed: false }, playwright: binding.proof, launched: false, checksPassed: false, cleanupPassed: false, publication: false }
   const observed = new Map(), owned = [], output = []
   const preexistingSecurity = new Set(census().filter(row => /\/SecurityAgent(?:\s|$)/u.test(row.command)).map(identity))
-  let electronChild, captureChild, securityAgentAppeared = false
+  let electronChild, captureChild, nativeExecutable, securityAgentAppeared = false
+  if (scope.nativeInteractionApproval) report.nativeInteractionAuthorization = scope.nativeInteractionApproval
   const observe = () => {
     assert.ok(Date.now() < scope.workEnd, 'Main-display proof deadline exceeded')
     const rows = census()
     collectMainDisplayProcesses(rows, observed)
+    if (nativeExecutable && rows.some(row => (row.command === nativeExecutable || row.command.startsWith(nativeExecutable + ' ')) && (!electronChild || row.pid !== electronChild.pid))) throw Error('Another generic Electron instance prevents unique native app ownership')
     if (rows.some(row => /\/SecurityAgent(?:\s|$)/u.test(row.command) && !preexistingSecurity.has(identity(row)))) {
       securityAgentAppeared = true
       throw Error('SecurityAgent appeared; stopping the owned proof')
@@ -145,6 +154,7 @@ async function main() {
     mkdirSync(userData, { mode: 0o700 }); mkdirSync(temporary, { mode: 0o700 })
     const spec = mainDisplayLaunchSpec({ authorized: true, entry, userData, temporary, port, env: process.env })
     const executable = realpathSync(join(repo, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'))
+    if (values.scene === 'native-interaction') { nativeExecutable = executable; observe() }
     electronChild = spawn(executable, spec.args, { cwd: repo, env: spec.env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
     own(electronChild); report.launched = true
     report.launch = { executable, sha256: hash(readFileSync(executable)), args: spec.args, rootPid: electronChild.pid, preservedHome: spec.env.HOME }
@@ -157,13 +167,13 @@ async function main() {
         await wait(100)
       }
       report.display = read(join(root, 'display.json')); assert.equal(report.display.onMainDisplay, true)
-      save(join(root, 'capture-plan.json'), { playwrightModule: values['playwright-module'], captureDeadline: prepared.deadline - 15000, owned: { id: `main-display-${electronChild.pid}`, rootPid: electronChild.pid, displayId: report.display.displayId, provider: report.authorization.provider, cdpEndpoint: `http://127.0.0.1:${port}/` } })
+      save(join(root, 'capture-plan.json'), { playwrightModule: values['playwright-module'], captureDeadline: prepared.deadline - 15000, owned: { id: `main-display-${electronChild.pid}`, rootPid: electronChild.pid, displayId: report.display.displayId, provider: report.authorization.provider, ...(nativeExecutable ? { appPath: resolve(executable, '../../..') } : {}), cdpEndpoint: `http://127.0.0.1:${port}/` } })
       captureChild = spawn(process.execPath, [join(repo, 'scripts', scene.script), 'capture', root], { cwd: repo, env: spec.env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
       own(captureChild)
       console.log(JSON.stringify({ phase: 'capturing', root, rootPid: electronChild.pid }))
       await new Promise((resolve, reject) => { captureChild.once('error', reject); captureChild.once('close', (code, signal) => code === 0 && !signal ? resolve() : reject(Error(`Capture exited ${code}/${signal}: ${output.join('').slice(-8000)}`))) })
       const proof = read(join(root, 'unpublished/proof.json'))
-      assert.equal(proof.captureChecksPassed, true); assert.equal(proof.managerClosed, true)
+      assert.equal(proof.captureChecksPassed, true); assert.equal(values.scene === 'native-interaction' ? proof.nativeMenuClosed : proof.managerClosed, true)
       report.capture = { path: join(root, 'unpublished/proof.json'), sha256: hash(readFileSync(join(root, 'unpublished/proof.json'))), themes: proof.themes.length, screenshots: proof.captures.length }
       report.checksPassed = true
     } })

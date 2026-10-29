@@ -1,0 +1,241 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { build, stop } from 'esbuild'
+import { pngDimensions, resolvePlaywrightBinding } from './capture-tocktutor.mjs'
+
+const repo = resolve(import.meta.dirname, '..')
+const hash = value => createHash('sha256').update(value).digest('hex')
+const read = path => JSON.parse(readFileSync(path, 'utf8'))
+const save = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
+const approval = scope => {
+  const value = scope?.nativeInteractionApproval
+  assert.ok(value && value.approved === true && typeof value.text === 'string' && value.text.trim() && typeof value.date === 'string' && !Number.isNaN(Date.parse(value.date)), 'Native interaction proof requires explicit fresh approval')
+  return { approved: true, text: value.text, date: value.date }
+}
+
+export function nativeInteractionMain(root, prepared) {
+  assert.equal(prepared?.nativeInteraction, true, 'Native interaction proof was not prepared')
+  assert.equal(prepared?.nativeInteractionApproval?.approved, true, 'Native interaction proof requires explicit fresh approval')
+  assert.ok(typeof prepared.nativeInteractionApproval.text === 'string' && prepared.nativeInteractionApproval.text.trim() && typeof prepared.nativeInteractionApproval.date === 'string' && !Number.isNaN(Date.parse(prepared.nativeInteractionApproval.date)), 'Native interaction proof requires recorded approval')
+  const source = String.raw`import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { basename, join } from 'node:path'
+import { app, BrowserWindow, dialog, nativeTheme } from 'electron'
+import { createUserRaycastMacMenu } from './src/user-raycast-mac-menu.ts'
+import { createUserRaycastDesktopMenu } from './src/user-raycast-desktop-menu.ts'
+import { requestUserRaycastFileSelection } from './src/user-raycast-file-picker.ts'
+
+const root = ${JSON.stringify(root)}, p = ${JSON.stringify(prepared)}
+assert.equal(p.nativeInteraction, true); assert.equal(p.nativeInteractionApproval?.approved, true)
+const sha = value => createHash('sha256').update(value).digest('hex'), wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+const save = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
+const file = name => join(root, name), title = 'TT Native Interaction ' + basename(root) + ' ' + process.pid
+let window, controller, finishing = false, deadlineTimer
+const lifetime = new AbortController()
+const state = { rootPid: process.pid, title, nativeInteraction: true, events: [], tracking: [], fileSelected: false, fileCancelled: false, errors: [], closed: false, fixtureSha256: p.fixtureSha256 }
+const writeState = () => writeFileSync(file('native-interaction-state.json'), JSON.stringify(state, null, 2) + '\n', { mode: 0o600 })
+const pageReceipt = async () => {
+  if (!window || window.isDestroyed()) return
+  const receipt = { events: state.events, tracking: state.tracking, fileSelected: state.fileSelected, fileCancelled: state.fileCancelled, closed: state.closed }
+  await window.webContents.executeJavaScript('(' + ${JSON.stringify(`function(s){const root=document.getElementById('receipt');root.replaceChildren();const h=document.createElement('h1');h.textContent='Native Interaction Receipt';root.append(h);for(const [label,value]of [['Primary Action','action-0'],['Option Alternate','action-1'],['Nested Action','action-2']]){const p=document.createElement('p');p.textContent=label+': '+s.events.includes(value);root.append(p)}for(const [label,value]of [['Choose Test File',s.fileSelected],['Cancel Test File',s.fileCancelled],['Menu Open',s.tracking.includes(true)],['Menu Closed',s.tracking.includes(false)],['Native Menu Closed',s.closed]]){const p=document.createElement('p');p.textContent=label+': '+value;root.append(p)}document.body.dataset.nativeReceipt='ready'}`)}+')(' + JSON.stringify(receipt) + ')')
+}
+const recordError = error => { if (state.errors.length < 16) state.errors.push(String(error?.stack ?? error).slice(0, 2048)); writeState(); void pageReceipt().catch(() => {}) }
+const acceptOutcome = (event, succeeded = true) => controller.accept({ webContentsId: window.webContents.id }, { type: 'outcome', extensionId: 'native-interaction-proof', sessionId: 'native-interaction-session', revision: 1, eventId: event.eventId, succeeded })
+async function chooseFile(event, cancelled) {
+  try {
+    const paths = await requestUserRaycastFileSelection({ canChooseFiles: true, canChooseDirectories: false, allowMultipleSelection: false }, {
+      signal: lifetime.signal, isCurrent: () => Boolean(window && !window.isDestroyed() && !finishing && !lifetime.signal.aborted),
+      choose: options => dialog.showOpenDialog(window, { ...options, defaultPath: p.fixtureFile }),
+    })
+    if (paths === null) { if (cancelled) state.fileCancelled = true }
+    else {
+      assert.equal(paths.length, 1, 'Expected one selected proof fixture')
+      assert.equal(paths[0], p.fixtureFile, 'Only the private proof fixture is accepted')
+      if (!cancelled) state.fileSelected = true
+    }
+  } catch (error) { recordError(error) }
+  finally { acceptOutcome(event); writeState(); await pageReceipt() }
+}
+async function onEvent(owner, event) {
+  assert.deepEqual(owner, { webContentsId: window.webContents.id })
+  assert.equal(event.kind, 'menuAction'); assert.ok(state.events.length < 32, 'Native proof action limit reached'); state.events.push(event.eventId); writeState(); await pageReceipt()
+  if (event.eventId === 'action-file') return chooseFile(event, false)
+  if (event.eventId === 'action-cancel') return chooseFile(event, true)
+  assert.ok(['action-0', 'action-1', 'action-2'].includes(event.eventId), 'Unexpected proof action')
+  acceptOutcome(event); writeState(); await pageReceipt()
+}
+function exactSignal(name, keys, predicate) {
+  const path = file(name); if (!existsSync(path)) return false
+  let value
+  try { value = JSON.parse(readFileSync(path, 'utf8')) } catch { throw new Error('Malformed private ' + name) }
+  assert.ok(value && Object.getPrototypeOf(value) === Object.prototype && Object.keys(value).sort().join(',') === keys, 'Invalid private ' + name)
+  assert.ok(predicate(value), 'Unowned private ' + name); return true
+}
+async function run() {
+  assert.ok(app.commandLine.hasSwitch('use-mock-keychain'), 'Mock keychain is mandatory')
+  assert.equal(process.env.HOME, p.home, 'The user HOME must remain unchanged')
+  assert.ok(Date.now() < p.deadline, 'Native interaction proof deadline elapsed')
+  for (const pin of p.inputPins) assert.equal(sha(readFileSync(pin.path)), pin.sha256, 'Changed source input: ' + pin.path)
+  assert.equal(sha(readFileSync(p.nativePath)), p.nativeSha256, 'Native menu binary changed')
+  assert.equal(sha(readFileSync(p.fixtureFile)), p.fixtureSha256, 'Private fixture changed')
+  await app.whenReady(); nativeTheme.themeSource = 'dark'
+  window = new BrowserWindow({ show: false, width: 1512, height: 949, title, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } })
+  window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+  window.webContents.session.setPermissionRequestHandler((_contents, _permission, callback) => callback(false))
+  window.webContents.session.setPermissionCheckHandler(() => false)
+  window.on('page-title-updated', event => event.preventDefault())
+  window.on('closed', () => { if (!finishing) app.quit() })
+  await window.loadURL(${JSON.stringify(pathToFileURL(join(resolve(root), 'native-interaction-scene', 'receipt.html')).href)})
+  window.setTitle(title); assert.equal(window.getTitle(), title, 'Unique proof window title was not retained')
+  const owner = { webContentsId: window.webContents.id }
+  controller = createUserRaycastDesktopMenu({
+    createNative: (click, tracking) => createUserRaycastMacMenu(p.nativePath, click, tracking),
+    icon: () => readFileSync(${JSON.stringify(join(repo, 'assets/icons/16x16.png'))}),
+    send: (owner, event) => { void onEvent(owner, event).catch(recordError) }, onError: recordError,
+    onTracking: (_owner, sessionId, open) => { assert.equal(sessionId, 'native-interaction-session'); assert.ok(state.tracking.length < 128, 'Native proof tracking limit reached'); state.tracking.push(open); writeState(); void pageReceipt().catch(recordError) },
+  })
+  const item = (label, eventId, shortcut, alternate = false) => ({ type: 'raycast-menu-item', props: { title: label, actionEventId: eventId, ...(shortcut ? { shortcut: JSON.stringify(shortcut) } : {}), ...(alternate ? { isAlternate: true } : {}) }, children: [] })
+  const rows = [item('Primary Action', 'action-0', { key: 'k', modifiers: ['cmd'] }), item('Option Alternate', 'action-1', { key: 'k', modifiers: ['cmd', 'opt'] }, true),
+    { type: 'raycast-menu-submenu', props: { title: 'Nested Menu' }, children: [item('Nested Action', 'action-2')] },
+    item('Choose Test File', 'action-file'), item('Cancel Test File', 'action-cancel')]
+  const message = { type: 'ready', sessionId: 'native-interaction-session', extensionId: 'native-interaction-proof', revision: 1,
+    root: { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title: 'TT Native Proof', tooltip: 'Native Interaction Proof' }, children: rows }] } }
+  controller.accept(owner, message); await window.webContents.executeJavaScript('document.title=' + JSON.stringify(title)); window.showInactive()
+  save(file('native-interaction-main-ready.json'), { rootPid: process.pid, title, sourceScope: p.sourceScope, nativeInteraction: true })
+  writeState(); await pageReceipt()
+  deadlineTimer = setTimeout(() => { recordError(new Error('Native interaction proof deadline elapsed')); finishing = true; lifetime.abort(); app.quit() }, Math.max(1, p.deadline - Date.now()))
+  while (Date.now() < p.deadline) {
+    if (exactSignal('native-interaction-finish.json', 'finish,rootPid', value => value.finish === true && value.rootPid === process.pid)) break
+    await wait(250)
+  }
+  assert.ok(Date.now() < p.deadline, 'Native interaction proof deadline elapsed')
+  assert.deepEqual(state.errors, [], 'Native interaction callbacks reported errors')
+  for (const event of ['action-0', 'action-1', 'action-2']) assert.ok(state.events.includes(event), 'Missing native action ' + event)
+  assert.equal(state.fileSelected, true); assert.equal(state.fileCancelled, true)
+  assert.ok(state.tracking.includes(true) && state.tracking.includes(false), 'Native menu tracking did not open and close')
+  finishing = true; lifetime.abort(); controller.close(); controller = undefined
+  assert.equal(sha(readFileSync(p.fixtureFile)), p.fixtureSha256, 'Private proof fixture changed')
+  state.fixtureUnchanged = true; state.closed = true; writeState(); await pageReceipt()
+}
+app.on('before-quit', () => {
+  clearTimeout(deadlineTimer); finishing = true
+  lifetime.abort()
+  try { controller?.close(); controller = undefined } catch (error) { recordError(error) }
+  if (!state.closed) { try { state.fixtureUnchanged = sha(readFileSync(p.fixtureFile)) === p.fixtureSha256; assert.equal(state.fixtureUnchanged, true); state.closed = true; writeState() } catch (error) { recordError(error); state.closed = true; writeState() } }
+})
+run().catch(error => { recordError(error); app.quit() })
+`
+  return source
+}
+
+export async function prepareNativeInteractionPreview(root, scope) {
+  const approved = approval(scope)
+  assert.ok(Number.isSafeInteger(scope.workEnd) && Number.isSafeInteger(scope.captureEnd) && Date.now() + 30000 < scope.workEnd, 'Native interaction proof deadline is invalid')
+  assert.ok(typeof root === 'string' && root.startsWith('/') && existsSync(root) && lstatSync(root).isDirectory() && !lstatSync(root).isSymbolicLink(), 'Private proof root must already exist')
+  for (const pin of scope.sourceReadonlyPins ?? []) assert.equal(hash(readFileSync(pin.path)), pin.sha256, 'Changed source pin: ' + pin.path)
+  const scene = join(root, 'native-interaction-scene'); mkdirSync(scene, { mode: 0o700 })
+  const fixtureFile = join(scene, 'private-fixture.txt'), fixture = Buffer.from('Private native interaction fixture.\n')
+  writeFileSync(fixtureFile, fixture, { mode: 0o600, flag: 'wx' })
+  const html = '<!doctype html><html style="color-scheme:dark"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>Native Interaction Receipt</title><style>html,body{margin:0;width:100%;height:100%;background:#151515;color:#f5f5f5;font:16px -apple-system,sans-serif}main{padding:36px}h1{font-size:25px}p{margin:13px 0;color:#c9c9c9}</style></head><body data-proof-mode="native-interaction"><main id="receipt"><h1>Native Interaction Receipt</h1><p>Waiting for native interaction…</p></main></body></html>'
+  writeFileSync(join(scene, 'receipt.html'), html, { mode: 0o600, flag: 'wx' })
+  const nativePath = join(repo, 'dist/user-raycast/menu-native.node'), nativeBytes = readFileSync(nativePath)
+  const prepared = { nativeInteraction: true, nativeInteractionApproval: approved, scene, fixtureFile, fixtureSha256: hash(fixture), nativePath, nativeSha256: hash(nativeBytes),
+    home: process.env.HOME, deadline: Math.min(scope.captureEnd, scope.workEnd - 15000), mode: 'native-interaction', sourceScope: { workEnd: scope.workEnd, captureEnd: scope.captureEnd },
+    files: [{ name: 'receipt.html', sha256: hash(Buffer.from(html)) }, { name: 'private-fixture.txt', sha256: hash(fixture) }],
+    inputPins: [...(scope.sourceReadonlyPins ?? []).map(pin => ({ path: pin.path, sha256: pin.sha256 })), { path: fileURLToPath(import.meta.url), sha256: hash(readFileSync(fileURLToPath(import.meta.url))) }] }
+  const bundle = await build({ stdin: { contents: nativeInteractionMain(root, prepared), resolveDir: repo, loader: 'ts' }, bundle: true, platform: 'node', format: 'esm', external: ['electron'], write: false, metafile: true }).finally(() => stop())
+  const entry = bundle.outputFiles[0].contents
+  writeFileSync(join(root, 'entry.mjs'), entry, { mode: 0o600, flag: 'wx' })
+  prepared.entrySha256 = hash(entry)
+  prepared.inputPins = Object.keys(bundle.metafile.inputs).filter(path => path !== '<stdin>').map(path => ({ path: resolve(repo, path), sha256: hash(readFileSync(resolve(repo, path))) }))
+  save(join(root, 'prepared.json'), prepared)
+  return prepared
+}
+
+export async function captureNativeInteractionPreview(root, scope) {
+  approval(scope)
+  const prepared = read(join(root, 'prepared.json'))
+  assert.equal(prepared.nativeInteraction, true, 'Native interaction proof was not prepared')
+  assert.equal(prepared.nativeInteractionApproval?.approved, true, 'Native interaction proof requires explicit fresh approval')
+  const output = join(root, 'unpublished'); mkdirSync(output, { mode: 0o700 })
+  const proof = { mode: prepared.mode, captures: [], themes: [], errors: [], requests: [], nativeMenuClosed: false, captureChecksPassed: false, publication: false }
+  let browser, page, cdp, plan
+  let until = Math.min(prepared.deadline, scope.captureEnd)
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
+  const waitForFile = async (name, predicate) => {
+    while (Date.now() < until) {
+      if (existsSync(join(root, name))) { const value = read(join(root, name)); if (predicate(value)) return value }
+      await delay(250)
+    }
+    throw new Error('Timed out waiting for ' + name)
+  }
+  try {
+    assert.ok(Date.now() < prepared.deadline, 'Native interaction proof deadline elapsed')
+    plan = read(join(root, 'capture-plan.json'))
+    assert.ok(Date.now() < plan.captureDeadline && plan.captureDeadline < prepared.deadline && prepared.deadline < scope.workEnd, 'Invalid native capture deadline')
+    until = Math.min(until, plan.captureDeadline)
+    assert.deepEqual(prepared.nativeInteractionApproval, approval(scope), 'Native approval changed after preparation')
+    assert.ok(Number.isSafeInteger(plan.owned?.rootPid) && plan.owned.rootPid > 0, 'Missing owned Electron PID')
+    const endpoint = new URL(plan.owned.cdpEndpoint)
+    assert.equal(endpoint.protocol, 'http:'); assert.equal(endpoint.hostname, '127.0.0.1'); assert.ok(endpoint.port); assert.equal(endpoint.pathname, '/'); assert.equal(endpoint.username, ''); assert.equal(endpoint.password, ''); assert.equal(endpoint.search, ''); assert.equal(endpoint.hash, '')
+    for (const pin of [...(scope.sourceReadonlyPins ?? []), ...prepared.inputPins]) assert.equal(hash(readFileSync(pin.path)), pin.sha256, 'Changed capture source pin: ' + pin.path)
+    assert.equal(hash(readFileSync(join(root, 'entry.mjs'))), prepared.entrySha256, 'Generated Main changed')
+    assert.equal(hash(readFileSync(prepared.nativePath)), prepared.nativeSha256, 'Native menu binary changed')
+    for (const fixture of prepared.files) assert.equal(hash(readFileSync(join(prepared.scene, fixture.name))), fixture.sha256, 'Changed receipt scene file: ' + fixture.name)
+    const binding = resolvePlaywrightBinding(plan.playwrightModule)
+    const ready = await waitForFile('native-interaction-main-ready.json', value => value.rootPid === plan.owned.rootPid && value.nativeInteraction === true)
+    assert.ok(ready.title.includes(basename(root)))
+    const bindingProof = binding.proof
+    browser = await binding.chromium.connectOverCDP(plan.owned.cdpEndpoint, { timeout: 10000 })
+    page = browser.contexts().flatMap(context => context.pages()).find(candidate => candidate.url() === pathToFileURL(join(prepared.scene, 'receipt.html')).href)
+    assert.ok(page, 'Owned inert receipt window not found')
+    page.on('pageerror', error => proof.errors.push(String(error)))
+    page.on('console', message => { if (message.type() === 'error') proof.errors.push(message.text()) })
+    page.on('requestfailed', request => proof.errors.push(request.failure()?.errorText ?? 'request failed'))
+    page.on('request', request => { if (!prepared.files.some(fixture => request.url() === pathToFileURL(join(prepared.scene, fixture.name)).href) && !request.url().startsWith('data:')) proof.requests.push(request.url()) })
+    page.setDefaultTimeout(10000)
+    save(join(root, 'native-interaction-ready.json'), { rootPid: plan.owned.rootPid, title: ready.title, appPath: plan.owned.appPath, privateRoot: root, playwright: bindingProof })
+    const observed = await waitForFile('native-interaction-observed.json', value => value.rootPid === plan.owned.rootPid && value.observed === true)
+    assert.deepEqual(Object.keys(observed).sort(), ['observed', 'rootPid'])
+    save(join(root, 'native-interaction-finish.json'), { finish: true, rootPid: plan.owned.rootPid })
+    const state = await waitForFile('native-interaction-state.json', value => value.rootPid === plan.owned.rootPid && value.closed === true)
+    assert.equal(state.title, ready.title); assert.deepEqual(state.errors, [])
+    for (const event of ['action-0', 'action-1', 'action-2']) assert.ok(state.events.includes(event), 'Missing observed action ' + event)
+    assert.equal(state.fileSelected, true); assert.equal(state.fileCancelled, true)
+    assert.ok(state.tracking.includes(true) && state.tracking.includes(false))
+    assert.equal(hash(readFileSync(prepared.fixtureFile)), prepared.fixtureSha256, 'Private fixture changed')
+    assert.equal(state.fixtureUnchanged, true, 'Private fixture hash changed')
+    proof.nativeMenuClosed = true; proof.native = { rootPid: state.rootPid, title: state.title, events: state.events, tracking: state.tracking, fileSelected: state.fileSelected, fileCancelled: state.fileCancelled, errors: state.errors, closed: state.closed, fixtureUnchanged: state.fixtureUnchanged }
+    await page.waitForFunction(() => document.body.innerText.includes('Native Menu Closed: true'))
+    cdp = await page.context().newCDPSession(page)
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
+    const visible = await page.evaluate(async () => { await document.fonts.ready; return { geometry: [innerWidth, innerHeight, devicePixelRatio], route: location.pathname, mode: document.body.dataset.proofMode, colorScheme: document.documentElement.style.colorScheme, skin: document.documentElement.dataset.tockteamSkin ?? null, node: typeof window.require, text: document.body.innerText } })
+    assert.deepEqual(visible.geometry, [1512, 949, 2]); assert.equal(visible.mode, prepared.mode); assert.equal(visible.colorScheme, 'dark'); assert.equal(visible.skin, null); assert.equal(visible.node, 'undefined')
+    assert.equal(visible.route, new URL(pathToFileURL(join(prepared.scene, 'receipt.html')).href).pathname)
+    for (const label of ['Primary Action', 'Option Alternate', 'Nested Action', 'Choose Test File', 'Cancel Test File', 'Menu Open', 'Menu Closed', 'Native Menu Closed']) assert.ok(visible.text.includes(label + ': true'), 'Incomplete visible native receipt: ' + label)
+    proof.themes.push({ theme: { file: 'builtin-dark' }, visible })
+    const bytes = await page.screenshot({ type: 'png', animations: 'disabled', scale: 'device' })
+    assert.deepEqual(pngDimensions(bytes), [3024, 1898])
+    writeFileSync(join(output, 'native-interaction-receipt.png'), bytes, { mode: 0o600, flag: 'wx' })
+    proof.captures.push({ file: 'native-interaction-receipt.png', sha256: hash(bytes), pixels: [3024, 1898], visible, geometryEmulated: true })
+    assert.deepEqual(proof.errors, []); assert.deepEqual(proof.requests, []); proof.captureChecksPassed = true
+  } catch (error) { proof.failure = String(error); throw error }
+  finally {
+    await cdp?.detach().catch(() => {}); await browser?.close().catch(() => {})
+    save(join(output, 'proof.json'), proof)
+  }
+  return proof
+}
+
+if (resolve(process.argv[1] ?? '') === import.meta.filename) {
+  const [operation, root] = process.argv.slice(2)
+  try {
+    if (operation !== 'capture') throw new Error('Use the authorized main-display supervisor to prepare and launch this proof')
+    await captureNativeInteractionPreview(root, read(join(root, 'scope.json')))
+  } finally { stop() }
+}

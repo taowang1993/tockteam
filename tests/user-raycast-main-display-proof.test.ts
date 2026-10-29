@@ -10,6 +10,7 @@ test('main-display scenes permit only the existing offline first-party flows', (
   assert.equal(mainDisplayProofScene('internal-links').script, 'user-raycast-command-owner-proof.mjs')
   assert.equal(mainDisplayProofScene('arguments').script, 'user-raycast-argument-proof.mjs')
   assert.equal(mainDisplayProofScene('native-menu').script, 'raycast-native-menu-proof.mjs')
+  assert.equal(mainDisplayProofScene('native-interaction').script, 'user-raycast-native-interaction-proof.mjs')
   assert.equal(mainDisplayProofScene('form-keys').script, 'user-raycast-form-keys-proof.mjs')
   for (const name of ['', '../entry.mjs', 'third-party']) assert.throws(() => mainDisplayProofScene(name), /offline first-party scene/)
 })
@@ -22,6 +23,13 @@ test('main-display permission alone cannot prepare reviewed extension execution'
   const result = spawnSync(process.execPath, ['scripts/user-raycast-main-display-proof.mjs', '--main-display-authorized', '--authorization-text=Owned Test', '--authorization-date=2026-10-29', '--scene=reviewed-command'], { cwd: new URL('..', import.meta.url), encoding: 'utf8', timeout: 5000 })
   assert.equal(result.status, 1)
   assert.match(result.stderr, /separate reviewed runtime approval/)
+  assert.equal(result.stdout, '')
+})
+
+test('main-display permission alone cannot prepare native interaction', () => {
+  const result = spawnSync(process.execPath, ['scripts/user-raycast-main-display-proof.mjs', '--main-display-authorized', '--authorization-text=Owned Test', '--authorization-date=2026-10-29', '--scene=native-interaction'], { cwd: new URL('..', import.meta.url), encoding: 'utf8', timeout: 5000 })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /separate native interaction approval/)
   assert.equal(result.stdout, '')
 })
 
