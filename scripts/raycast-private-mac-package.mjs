@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { currentTarget, createPackageInput, packagedBuilderConfig, inspectPackage, findPackagedExecutable } from './launcher-packaged-smoke.mjs'
+import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
 
 const repo = resolve(import.meta.dirname, '..')
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -49,7 +50,7 @@ async function main() {
   Object.assign(process.env, { DSH_DESKTOP_SIGN_IDENTITY: '-', CSC_IDENTITY_AUTO_DISCOVERY: 'false', PNPM_CONFIG_IGNORE_SCRIPTS: 'true', PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS: 'false', PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: 'false', pnpm_config_verify_deps_before_run: 'false', PNPM_CONFIG_IGNORE_PNPMFILE: 'true', PNPM_CONFIG_UPDATE_NOTIFIER: 'false', COPYFILE_DISABLE: '1' })
   const work = realpathSync(await mkdtemp(join(repo, '.cache/raycast-private-mac-package.noindex-')))
   await mkdir(join(work, 'tmp'), { mode: 0o700 })
-  const config = privateMacPackageConfig(work), inputs = ['package.json', 'pnpm-lock.yaml', 'dsh-source.json', 'scripts/after-pack.cjs', 'scripts/launcher-packaged-smoke.mjs', import.meta.filename].map(path => pin(resolve(repo, path)))
+  const config = privateMacPackageConfig(work), inputs = ['package.json', 'pnpm-lock.yaml', 'dsh-source.json', 'scripts/after-pack.cjs', 'scripts/launcher-packaged-smoke.mjs', 'scripts/raycast-private-bundle.mjs', import.meta.filename].map(path => pin(resolve(repo, path)))
   await save(join(work, 'inputs.json'), { revision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(), inputs, node: pin(process.execPath), homePreserved: true, config })
   console.log(JSON.stringify({ phase: 'copying-private-runtime', work }))
   await cp(join(repo, '.stage'), join(work, 'stage'), { recursive: true, verbatimSymlinks: true, mode: constants.COPYFILE_FICLONE })
@@ -80,7 +81,8 @@ async function main() {
   assert.ok(privateApp.endsWith('.app') && privateApp.startsWith(work + '/'))
   execFileSync('/usr/bin/codesign', ['--verify', '--deep', '--strict', privateApp], { timeout: 60000 })
   for (const file of inputs) assert.equal(pin(file.path).sha256, file.sha256)
-  await save(join(work, 'result.json'), { built: true, launched: false, installed: false, work, executable, privateApp, inspection, homePreserved: process.env.HOME === home, adHoc: true, notarized: false })
+  const bundle = fingerprintMacBundle(privateApp)
+  await save(join(work, 'result.json'), { built: true, launched: false, installed: false, work, executable, privateApp, inspection, bundle, homePreserved: process.env.HOME === home, adHoc: true, notarized: false })
   console.log(JSON.stringify({ phase: 'package-ready', work, result: join(work, 'result.json'), executable }))
 }
 
