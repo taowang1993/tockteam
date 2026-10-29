@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 nativeinteractiontool81523774:code/approvalguard10checks/noEmit only;freshnativeinputquestionpending,NOAPP/NATIVEPREPARATION. InternalSDKlinks d720e36d/08606935 168affected+ownedbrowser15actorsstopped;FormBackspace7ea4b536 verified.750pins37groups243entries/all242preserved. Priorpackagedbuildpredatesnewproductfixes;131clause/native/provider/systeminstalled/human goal incomplete. LegacyAPIgraphfixtureexact3inputlist refreshed/21checks/noEmit; provisional800root interrupted andcleanuprepaired, finalretry pending.244verificationentries/all243preserved;no nativeapprovalreceived.",
+  "checkpoint": "October29 nativeinteractiontool81523774:code/approvalguard10checks/noEmit only;freshnativeinputquestionpending,NOAPP/NATIVEPREPARATION. InternalSDKlinks d720e36d/08606935 168affected+ownedbrowser15actorsstopped;FormBackspace7ea4b536 verified.750pins37groups243entries/all242preserved. Priorpackagedbuildpredatesnewproductfixes;131clause/native/provider/systeminstalled/human goal incomplete. LegacyAPIgraphfixtureexact3inputlist refreshed/21checks/noEmit; provisional800root interrupted andcleanuprepaired, finalretry pending.244verificationentries/all243preserved;no nativeapprovalreceived. Currentnotes reconcile obsolete group pending wording without rewriting history or37groups/131members;245verificationentries/all244preserved. Final800rootretry pending.",
   "goal": {
     "active": true,
     "id": null,
@@ -13165,6 +13165,14 @@
       "proofSha256": "70d35447687d1ed15ca10d42e08ae696b5b21d5c2615025a1a38ebb6c7c41460",
       "result": "Explicit API graph fixture adds exactly3reviewed first-party internal-link inputs; canonical21aliaschecks/externals/privateReact/archive unchanged. GuardsetupRED->21GREEN/noEmit0; no productionbug claim.",
       "provisionalRoot": "800-file run interrupted afterstaleallowlist mismatch.1450observedactorsstopped;2misseddetachedprivatecompileractorsselfexited andfollowupconfirmedzero.4558tracked205outputs5stage unchanged. Notpassingroot."
+    },
+    "currentEvidenceNotes": {
+      "date": "2026-10-29",
+      "report": ".beads/reports/2026-10-29-raycast-current-evidence-notes.md",
+      "proof": ".beads/reports/2026-10-29-raycast-current-evidence-notes.json",
+      "proofSha256": "b5edc126ac0151aa9e3a111ecadccdbc75a7dd99a4d189ab50ef9ea849bc263f",
+      "result": "Parent-reviewed currentnotes for13groups resolve obsolete pending-decision/build/runtime/key/link wording while preserving37groups/131exactmembers andallhistoricalevidence. Packageevidence explicitly revision-bound;Linearfiniteassessmentboundsunchanged.",
+      "limitations": "Currentwordingreconciliationonly; full131clauseaudit/native/provider/systeminstalled/human/fullgoal remainsincomplete."
     }
   },
   "requirements": [
@@ -13522,6 +13530,18 @@
         "sourceVerified": true,
         "appScopedBrowserVerified": true,
         "nativePhysicalAccessibilityAcceptance": false
+      },
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "The Oct29 source gap for closed dropdown/tag traversal and selected-tag Backspace is fixed and has first-party child/Manager/renderer browser proofs. Remove wording that presents those specific key behaviors as missing. Physical native keyboard/accessibility and installed/full acceptance remain open.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-form-horizontal-keys.md",
+          ".beads/reports/2026-10-29-raycast-form-horizontal-keys/proof.json",
+          ".beads/reports/2026-10-29-raycast-tag-backspace.md",
+          ".beads/reports/2026-10-29-raycast-tag-backspace/proof.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
       }
     },
     {
@@ -13732,6 +13752,15 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "The policy for unnamed forms was settled on Oct25: remember only clearly identified forms, preserve old records, and leave live editing/submission available for unidentified forms. Do not describe this behavior decision as pending; keep implementation and broader acceptance limits separate.",
+        "reportPaths": [
+          ".beads/reports/2026-10-25-raycast-form-identity.md"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
       }
     },
     {
@@ -13778,7 +13807,17 @@
       "completedMembers": [
         "Paste/PasteAction external app source route and callbacks, including default label/Icon.Clipboard, structured snapshots and original-owner callback publication. Own TockTeam browser-document target source now has separate proof; full native/installed acceptance remains incomplete.",
         "Own TockTeam rich Paste finite source bdc47a15: original opening/browser-document and action checks, canonical prepared clipboard contents, WebContents Paste before intentional blur, launcher-only hide. First-party source fixtures; actual native/installed/human acceptance remains open."
-      ]
+      ],
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "SDK open(raycast://) is now routed internally. Exact installed command links reuse current-owner and existing consent checks; only unknown or not-installed routes reopen the palette. Disabled, denied, stale, background no-view, malformed, and explicit-application cases refuse. No OS protocol registration or native/provider/installed acceptance is claimed.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-internal-links.md",
+          ".beads/reports/2026-10-29-raycast-internal-links/proof.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "actions-open-with",
@@ -13865,7 +13904,19 @@
       },
       "completedMembers": [
         "Contextual CmdK/footer panel with local title fuzzy search, sections, No Results, full admitted current action reachability and existing authenticated callbacks; source/DOM/actual first-party Main-owner child plus CSS/noEmit evidence. Guarded visual/native/installed/human acceptance remains open."
-      ]
+      ],
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "Current Oct29 controlled command evidence includes representative actions in nine Ready command rows and the saved Color Picker action; this does not imply broad action-panel parity or native menus. Preserve remaining API/native/accessibility limits.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-command-matrix.md",
+          ".beads/reports/2026-10-29-raycast-command-matrix.json",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.md",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "common-shortcuts",
@@ -14379,6 +14430,20 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "Selected admitted commands have bounded packaged-child and controlled-runtime evidence for arguments/context and handoff. Internal command URLs now have a separate finite owned-flow proof. Keep other arguments/context combinations and full installed/native acceptance open.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.md",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json",
+          ".beads/reports/2026-10-29-raycast-controlled-runtime.md",
+          ".beads/reports/2026-10-29-raycast-controlled-runtime.json",
+          ".beads/reports/2026-10-29-raycast-internal-links.md",
+          ".beads/reports/2026-10-29-raycast-internal-links/proof.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
       }
     },
     {
@@ -14454,6 +14519,18 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "Internal SDK command links and palette reopening have finite Oct29 source/first-party child evidence. Do not list internal raycast:// routing as missing. This is not OS registration or actual full Main third-party/provider/system-installed acceptance.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-internal-links.md",
+          ".beads/reports/2026-10-29-raycast-internal-links/proof.json",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.md",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
       }
     },
     {
@@ -14532,6 +14609,18 @@
           "full-images"
         ],
         "freshTestsRun": false
+      },
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "Keep native menu API behavior bounded to existing source and finite proof slices. The Oct29 preparation artifact is code-only and does not prove AppKit action/alternate/tracking behavior; do not promote it to a native pass before approval and execution.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.md",
+          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.json",
+          ".beads/reports/2026-10-29-raycast-current-mac-package.md",
+          ".beads/reports/2026-10-29-raycast-current-mac-package/proof.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
       }
     },
     {
@@ -14613,6 +14702,19 @@
           "menu-live"
         ],
         "freshTestsRun": false
+      },
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "The SDK menu restart policy was settled Oct25: SDK launch does not create durable restart activation; explicit manual activation may restore. Do not describe the policy decision as pending. The recorded private package has first-party composed command lifecycle evidence, while actual static menu interaction, popup/physical input/accessibility and installed acceptance remain open; the new native interaction fixture is prepared code only, awaiting separate approval.",
+        "reportPaths": [
+          ".beads/reports/2026-10-25-raycast-menu-restart-policy.md",
+          ".beads/reports/2026-10-29-raycast-current-mac-package.md",
+          ".beads/reports/2026-10-29-raycast-current-mac-package/proof.json",
+          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.md",
+          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
       }
     },
     {
@@ -14724,7 +14826,21 @@
       "refreshSettingsBridgeBeads": "tockteam-qwzg.8.14.11.3",
       "refreshSettingsUiBeads": "tockteam-qwzg.8.14.11.4",
       "refreshStatusBeads": "tockteam-qwzg.8.14.11.5",
-      "refreshActionsBeads": "tockteam-qwzg.8.14.11.5"
+      "refreshActionsBeads": "tockteam-qwzg.8.14.11.5",
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "The Oct29 controlled and packaged-child matrices add selected no-view action evidence. Existing background scheduler and first-party background-completion proofs retain their own recorded scopes. These command rows do not prove real service/process/native/account/provider or system-installed behavior.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-controlled-runtime.md",
+          ".beads/reports/2026-10-29-raycast-controlled-runtime.json",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.md",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json",
+          ".beads/reports/2026-10-29-raycast-command-matrix.md",
+          ".beads/reports/2026-10-29-raycast-command-matrix.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "oauth-pkce",
@@ -14914,7 +15030,21 @@
       "completedMembers": [
         "Source-lock SDK command builds retain all declared command JS and admitted general/generated helper assets through separate built approval/install/snapshot. First-party generated helper runs with Unicode/stdin and execute mode; source/build failure/cancel preserves current/previous/state."
       ],
-      "sourceBuildBeads": "tockteam-qwzg.8.31"
+      "sourceBuildBeads": "tockteam-qwzg.8.31",
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "The ten specifically reviewed source copies received build approval and completed their bounded build; nine output packages were admitted and selected commands were reviewed. Do not describe those ten source builds as still awaiting approval. Controlled third-party command evidence is recorded separately; arbitrary third-party/native/provider/system-installed acceptance is not inferred.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-reviewed-builds.md",
+          ".beads/reports/2026-10-29-raycast-reviewed-builds.json",
+          ".beads/reports/2026-10-29-raycast-controlled-runtime.md",
+          ".beads/reports/2026-10-29-raycast-controlled-runtime.json",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.md",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "native-helpers",
@@ -14976,7 +15106,19 @@
         "Mode-bound approved regular helpers through source intake, private source copy, reviewed install transfer/reopen/recovery/snapshot; actual first-party Node helper execution/failure/cancellation. No silent lifecycle execution.",
         "Source-lock SDK command builds retain all declared command JS and admitted general/generated helper assets through separate built approval/install/snapshot. First-party generated helper runs with Unicode/stdin and execute mode; source/build failure/cancel preserves current/previous/state."
       ],
-      "sourceBuildBeads": "tockteam-qwzg.8.31"
+      "sourceBuildBeads": "tockteam-qwzg.8.31",
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "The recorded private package proves ABI6 loading and unused native-menu constructor/close at its build checkpoint. Individual helper execution retains its separate recorded scope. The native interaction fixture is code-only and awaits fresh approval; no popup/chooser/input acceptance follows.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-current-mac-package.md",
+          ".beads/reports/2026-10-29-raycast-current-mac-package/proof.json",
+          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.md",
+          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "node-runtime",
@@ -15021,7 +15163,19 @@
         "First-party actual selected child has finite file/HTTP/TCP/WASM computation and incremental-stdin descendant normal-cleanup characterization; no broader Node/real-command/installed claim.",
         "Actual selected first-party child: explicit TLS trust/hostname refusal, exact2MiB HTTPS plus backpressure/abort, masked32KiB binary WebSocket fragment/close/refusal,8KiB loopback UDP and exact port release; owner-close TLS/HTTPS/WebSocket peers verified. Test-only characterization, no broad runtime/native/installed acceptance.",
         "Actual selected first-party child: finite WSS default refusal, explicit child-thread fixture CA trust, exact masked/fragmented 32 KiB echo and clean close; fresh-child isolation and timeout-free selected-view retirement. No production runtime change or broader acceptance claim."
-      ]
+      ],
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "Oct29 packaged-child evidence used the sealed package actual Node/API/child and exercised the bounded 12-command readiness matrix, with nine Ready and three external registration prerequisites. This adds finite runtime evidence only; it does not verify the full Node surface, full Main third-party execution, native effects or general network/system behavior.",
+        "reportPaths": [
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.md",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json",
+          ".beads/reports/2026-10-29-raycast-command-matrix.md",
+          ".beads/reports/2026-10-29-raycast-command-matrix.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "unsupported-services",
@@ -15123,6 +15277,29 @@
         "thirdPartyMatrixInPackage": false,
         "systemInstalled": false,
         "humanAcceptance": false
+      },
+      "currentEvidence": {
+        "date": "2026-10-29",
+        "note": "Replace stale pending-status wording with: the Oct25 unnamed-form and SDK menu-restart decisions are resolved; approval for ten reviewed source builds was exercised; Oct29 controlled runtime approval covered nine admitted outputs and twelve selected commands (nine Ready, three blocked before Ready by independent Spotify/Slack/Notion registration). The sealed Oct29 private Mac build and packaged-child check are revision-bound to their recorded checkpoints; later Backspace/internal-link source changes are not thereby proven in that package. Linear was excluded from admission due to its concrete package capacity estimate of 301 files/43 MB against 128 files/16 MiB; the finite capacity assessment is complete and current bounds remain unchanged; any increase needs separate retention and responsiveness evidence. Real OS/account/native/provider/installed/human/full-goal acceptance remains open.",
+        "reportPaths": [
+          ".beads/reports/2026-10-25-raycast-form-identity.md",
+          ".beads/reports/2026-10-25-raycast-menu-restart-policy.md",
+          ".beads/reports/2026-10-29-raycast-reviewed-builds.md",
+          ".beads/reports/2026-10-29-raycast-reviewed-builds.json",
+          ".beads/reports/2026-10-29-raycast-controlled-runtime.md",
+          ".beads/reports/2026-10-29-raycast-controlled-runtime.json",
+          ".beads/reports/2026-10-29-raycast-command-matrix.md",
+          ".beads/reports/2026-10-29-raycast-command-matrix.json",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.md",
+          ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json",
+          ".beads/reports/2026-10-29-raycast-current-mac-package.md",
+          ".beads/reports/2026-10-29-raycast-current-mac-package/proof.json",
+          ".beads/reports/2026-10-29-raycast-linear-capacity.md",
+          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.md",
+          ".beads/reports/2026-10-29-raycast-native-interaction-preparation.json"
+        ],
+        "historicalFieldsPreserved": true,
+        "fullAcceptance": false
       }
     }
   ],
