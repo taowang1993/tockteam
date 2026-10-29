@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
 import { createRequire } from 'node:module'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { Script } from 'node:vm'
 import { stop, transform } from 'esbuild'
 import { isUserRaycastMenuTree } from '../src/user-raycast-menu.ts'
@@ -11,6 +12,22 @@ import { isUserRaycastMenuTree } from '../src/user-raycast-menu.ts'
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 
 after(() => stop())
+
+test('the private file chooser starts in a folder containing only the approved test file', async t => {
+  const { prepareNativeInteractionPreview } = await import(new URL('../scripts/user-raycast-native-interaction-proof.mjs', import.meta.url).href)
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-native-files-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const now = Date.now()
+  const prepared = await prepareNativeInteractionPreview(root, {
+    nativeInteractionApproval: { approved: true, text: 'test preparation only', date: '2026-10-29' },
+    workEnd: now + 60000, captureEnd: now + 45000,
+  })
+  assert.notEqual(dirname(prepared.fixtureFile), prepared.scene, 'The chooser must not start beside the HTML guide')
+  assert.deepEqual(readdirSync(dirname(prepared.fixtureFile)), ['private-fixture.txt'])
+  for (const fixture of prepared.files) {
+    assert.equal(createHash('sha256').update(readFileSync(join(prepared.scene, fixture.name))).digest('hex'), fixture.sha256)
+  }
+})
 
 test('the disposable native window explains every manual step without adding renderer actions', async t => {
   const { prepareNativeInteractionPreview } = await import(new URL('../scripts/user-raycast-native-interaction-proof.mjs', import.meta.url).href)
