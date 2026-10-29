@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 nativeinteractiontool81523774:code/approvalguard10checks/noEmit only;freshnativeinputquestionpending,NOAPP/NATIVEPREPARATION. InternalSDKlinks d720e36d/08606935 168affected+ownedbrowser15actorsstopped;FormBackspace7ea4b536 verified.750pins37groups243entries/all242preserved. Priorpackagedbuildpredatesnewproductfixes;131clause/native/provider/systeminstalled/human goal incomplete.",
+  "checkpoint": "October29 nativeinteractiontool81523774:code/approvalguard10checks/noEmit only;freshnativeinputquestionpending,NOAPP/NATIVEPREPARATION. InternalSDKlinks d720e36d/08606935 168affected+ownedbrowser15actorsstopped;FormBackspace7ea4b536 verified.750pins37groups243entries/all242preserved. Priorpackagedbuildpredatesnewproductfixes;131clause/native/provider/systeminstalled/human goal incomplete. LegacyAPIgraphfixtureexact3inputlist refreshed/21checks/noEmit; provisional800root interrupted andcleanuprepaired, finalretry pending.244verificationentries/all243preserved;no nativeapprovalreceived.",
   "goal": {
     "active": true,
     "id": null,
@@ -398,7 +398,7 @@
     },
     {
       "path": "tests/user-raycast-action-aliases.test.ts",
-      "sha256": "9fdbd657b7fed41f8d912bf2812636f06895153838c8d30740be7e99cd7de342"
+      "sha256": "a9c2ed1c81d988da79173c52fcad86eaf69532af887f404de3b9871b118ee128"
     },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
@@ -13156,6 +13156,15 @@
       "proofSha256": "0fc61d90a72d15352addeb49b3cef9760512e9634827e0833669ea1a7d35c0c7",
       "result": "Freshapprovalgate publicRED->10source/guardchecksGREEN/noEmit0. Reusable staticnativeMenu+privateFilePicker fixture prepared as code only; native-only closure label corrected after1P2reviewfinding.",
       "limitations": "No nativepreparation/app/foreground/CUAinput run; freshuserapproval requested/pending. Current fullnative/installed/provider/human/fullgoalfalse."
+    },
+    "legacyAliasApiInputs": {
+      "date": "2026-10-29",
+      "issue": "tockteam-qwzg.7.1.3.1",
+      "report": ".beads/reports/2026-10-29-raycast-alias-inputs.md",
+      "proof": ".beads/reports/2026-10-29-raycast-alias-inputs.json",
+      "proofSha256": "70d35447687d1ed15ca10d42e08ae696b5b21d5c2615025a1a38ebb6c7c41460",
+      "result": "Explicit API graph fixture adds exactly3reviewed first-party internal-link inputs; canonical21aliaschecks/externals/privateReact/archive unchanged. GuardsetupRED->21GREEN/noEmit0; no productionbug claim.",
+      "provisionalRoot": "800-file run interrupted afterstaleallowlist mismatch.1450observedactorsstopped;2misseddetachedprivatecompileractorsselfexited andfollowupconfirmedzero.4558tracked205outputs5stage unchanged. Notpassingroot."
     }
   },
   "requirements": [

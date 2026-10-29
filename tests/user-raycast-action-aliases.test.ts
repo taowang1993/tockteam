@@ -31,6 +31,7 @@ const inputNames = [
   'src/user-raycast-clipboard-api.ts', 'src/user-raycast-clipboard-write.ts',
   'src/user-raycast-clipboard.ts', 'src/user-raycast-common-shortcuts.ts', 'src/user-raycast-contract.ts',
   'src/user-raycast-date.ts', 'src/user-raycast-file-icon-contract.ts',
+  'src/user-raycast-deep-link.ts', 'src/user-raycast-internal-link.ts', 'src/user-raycast-sdk-open.ts',
   'src/user-raycast-environment.ts', 'src/user-raycast-files.ts', 'src/user-raycast-grid-accessory.ts', 'src/user-raycast-grid-content.ts', 'src/user-raycast-detail-metadata.ts', 'src/user-raycast-empty-view.ts',
   'src/user-raycast-hud-contract.ts',
   'src/user-raycast-image-constants.ts',
