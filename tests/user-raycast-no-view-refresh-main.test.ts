@@ -10,7 +10,7 @@ test('actual Main records the first manual no-view run and refreshes headlessly 
   try {
     assert.equal(time.timers.size, 0); assert.equal(f.managers.length, 0)
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record, undefined)
-    await f.open(); await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0, 'manual completion')
+    await f.open(); await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0 && time.timers.size === 1, 'manual completion and refresh publication')
     const manual = f.install.noViewRefresh('source', f.selected.digest).record
     assert.ok(manual, 'Actual manual admission records the refresh opt-in')
     assert.equal(manual.enabled, true); assert.equal(manual.lastRun, 100_000); assert.equal(manual.failures, 0)
@@ -91,7 +91,7 @@ test('corrupt optional refresh history cannot veto an approved explicit command 
   const path = f.install.statePath(f.selected.extensionId) + '.command-refresh.v1.json', corrupt = '{preserve corrupt history'
   writeFileSync(path, corrupt)
   try {
-    f.restoreMenus()
+    await f.restoreMenus()
     await f.open()
     await f.waitRuntime(message => message.subtitle === 'Manual Still Works')
     await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0, 'manual run with corrupt optional history')
@@ -109,7 +109,7 @@ test('a due no-view tick leaves an already open foreground command alone until t
     await f.owner.startInstalledCommand({ webContentsId: 61 }, f.install, 'view', {
       arguments: { query: '  Target 李  ' }, launchContext: { source: 'Owned', nested: [false, 0, null] }, fallbackText: 'Fallback 文',
     }, f.selected.digest)
-    await f.ready(); f.restoreMenus()
+    await f.ready(); await f.restoreMenus()
     const pid = f.managers[0]!.childPid!
     await time.advance(61_000)
     assert.equal(f.managers.length, 1); assert.equal(f.owner.liveCommandCount, 1); assert.doesNotThrow(() => process.kill(-pid, 0))

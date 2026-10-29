@@ -11,6 +11,7 @@ test('actual Main enables and disables an inert command refresh choice without i
   const clock = userRaycastRefreshClock(), f = await commandOwnerFixture(t, `throw Error('A settings choice must not import this command')`, 'no-view', {}, 'refresh-settings-main', { interval: '1m', clock })
   try {
     const enabled = await f.mutate('enable-background-refresh', 'source') as UserRaycastStatus
+    await untilUserRaycastRefresh(() => clock.timers.size === 1, 'enabled refresh discovery')
     assert.equal(enabled.backgroundRefresh!.find(row => row.command === 'source')!.enabled, true)
     assert.equal(clock.timers.size, 1); assert.equal(f.managers.length, 0); assert.deepEqual(f.runtimeMessages, [])
     const disabled = await f.mutate('disable-background-refresh', 'source') as UserRaycastStatus
@@ -25,6 +26,7 @@ test('actual Main stops the scheduled child fully before publishing a per-comman
   f.holdApplications(() => read.promise)
   try {
     await f.mutate('enable-background-refresh', 'source')
+    await untilUserRaycastRefresh(() => clock.timers.size === 1, 'enabled refresh discovery before retirement')
     const due = Math.min(...[...clock.timers.values()].map(timer => timer.at))
     await clock.advance(due - clock.now())
     await f.waitRuntime(message => message.subtitle === 'Refresh Held')
@@ -54,6 +56,7 @@ test('a disappearing Settings caller cannot change the choice or leave the headl
   f.holdApplications(() => read.promise)
   try {
     await f.mutate('enable-background-refresh', 'source')
+    await untilUserRaycastRefresh(() => clock.timers.size === 1, 'enabled refresh discovery before owner loss')
     const due = Math.min(...[...clock.timers.values()].map(timer => timer.at))
     await clock.advance(due - clock.now())
     await f.waitRuntime(message => message.subtitle === 'Held Before Owner Loss')
@@ -66,6 +69,7 @@ test('a disappearing Settings caller cannot change the choice or leave the headl
       await assert.rejects(pending, /current|owner|changed/i)
       assert.deepEqual(f.install.noViewRefresh('source', f.selected.digest).record, running)
       assert.equal(f.owner.liveCommandCount, 0)
+      await untilUserRaycastRefresh(() => clock.timers.size === 1, 'restored choice after owner loss')
       assert.equal(clock.timers.size, 1, 'The unchanged saved refresh choice is restored without a Settings window')
     } finally { close.resolve(); await pending.catch(() => {}) }
   } finally { read.resolve([]); close.resolve(); await f.refreshScheduler.stop(); await f.owner.close() }
@@ -77,6 +81,7 @@ test('a post-retirement settings write failure preserves bad bytes and restores 
   f.holdApplications(() => read.promise)
   try {
     await f.mutate('enable-background-refresh', 'source')
+    await untilUserRaycastRefresh(() => clock.timers.size === 1, 'enabled refresh discovery before write failure')
     const due = Math.min(...[...clock.timers.values()].map(timer => timer.at))
     await clock.advance(due - clock.now())
     await f.waitRuntime(message => message.subtitle === 'Held Before Write')
@@ -86,7 +91,7 @@ test('a post-retirement settings write failure preserves bad bytes and restores 
     writeFileSync(join(source, 'peer.js'), 'throw Error("The peer stays inert during this settings check")')
     const candidate = await catalog.prepare(source, 'peer'), peer = await catalog.approve(candidate.digest)
     peer.install.enable(); const savedPeer = peer.install.setNoViewRefresh('peer', candidate.digest, true)
-    await catalog.select('legacy', f.selected.digest); f.restoreMenus()
+    await catalog.select('legacy', f.selected.digest); await f.restoreMenus()
     f.delayNextClose(() => { entered.resolve(); return close.promise })
     const pending = f.mutate('disable-background-refresh', 'source'); void pending.catch(() => {})
     try {
@@ -96,6 +101,7 @@ test('a post-retirement settings write failure preserves bad bytes and restores 
       await assert.rejects(pending, /refresh|state|updated|read/i)
       assert.equal(readFileSync(path, 'utf8'), corrupt); assert.deepEqual(peer.install.noViewRefresh('peer', candidate.digest).record, savedPeer)
       assert.equal(f.owner.liveCommandCount, 0); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+      await untilUserRaycastRefresh(() => clock.timers.size === 1, 'healthy peer discovery after write failure')
       assert.equal(clock.timers.size, 1, 'Healthy saved work remains scheduled after the failed mutation')
       assert.equal(f.managers.length, 1); assert.equal(f.nativeCalls(), 0)
     } finally { close.resolve(); await pending.catch(() => {}) }

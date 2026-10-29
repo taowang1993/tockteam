@@ -16,14 +16,14 @@ for (const mode of ['scheduled', 'manual'] as const) test(`actual Main republish
   readStatus = async () => { snapshots.push(await search.loadIndexedItems()) }
   try {
     if (mode === 'scheduled') {
-      f.install.setNoViewRefresh('source', f.selected.digest, true); f.restoreMenus()
+      f.install.setNoViewRefresh('source', f.selected.digest, true); await f.restoreMenus()
       const due = Math.min(...[...clock.timers.values()].map(timer => timer.at)); await clock.advance(due - clock.now())
     } else await f.open()
     await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'run' && message.succeeded === false)
     await untilUserRaycastRefresh(() => snapshots.some(rows => rows.some(row => row.backgroundRefresh?.error === 'The background refresh failed. Try again later.')), 'failure status publication without metadata')
     assert.equal(f.runtimeMessages.some(message => message.type === 'metadata'), false)
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.failures, 1)
-    await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0, 'first failed child retirement')
+    await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0 && (mode !== 'scheduled' || clock.timers.size === 1), 'first failed child retirement and refresh discovery')
     const beforeSuccess = snapshots.length
     if (mode === 'scheduled') {
       const due = Math.min(...[...clock.timers.values()].map(timer => timer.at)); await clock.advance(due - clock.now())
@@ -45,7 +45,7 @@ test('actual Main publishes unavailable refresh state after a failed history wri
   readStatus = async () => { snapshots.push(await search.loadIndexedItems()) }
   f.holdApplications(() => { entered.resolve(); return response.promise })
   try {
-    f.install.setNoViewRefresh('source', f.selected.digest, true); f.restoreMenus()
+    f.install.setNoViewRefresh('source', f.selected.digest, true); await f.restoreMenus()
     const due = Math.min(...[...clock.timers.values()].map(timer => timer.at)); await clock.advance(due - clock.now()); await entered.promise
     const path = f.install.statePath(f.selected.extensionId) + '.command-refresh.v1.json', corrupt = '{preserve invalid optional history'
     writeFileSync(path, corrupt); response.resolve([])

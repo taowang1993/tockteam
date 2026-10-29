@@ -44,7 +44,7 @@ test('restoring a saved no-view opt-in does not execute it before its scheduled 
     'no-view', {}, 'no-view-cold-restore', { interval: '1m', clock })
   try {
     const saved = f.install.setNoViewRefresh('source', f.selected.digest, true)
-    f.restoreMenus()
+    await f.restoreMenus()
     assert.deepEqual(f.install.noViewRefreshRecords(), [{ record: saved, interval: 60_000 }])
     assert.equal(clock.timers.size, 1)
     assert.equal(f.managers.length, 0, 'Restoration only schedules work')
@@ -70,7 +70,7 @@ test('a failed scheduled default keeps its saved input and backs off before retr
     'no-view', {}, 'no-view-failure-backoff', { interval: '1m', clock })
   const saved = f.install.setNoViewRefresh('source', f.selected.digest, true, { fallbackText: 'Private Fallback 文', launchContext: { source: 'Saved', value: 17 } })
   try {
-    f.restoreMenus()
+    await f.restoreMenus()
     await advanceToNextTimer(clock)
     await f.waitRuntime(message => message.type === 'outcome' && message.succeeded === false)
     await untilUserRaycastRefresh(() => f.owner.liveCommandCount === 0 && clock.timers.size === 1, 'failed default cleanup and retry scheduling')
@@ -95,7 +95,7 @@ test('disabling a running scheduled default waits for its child group before cha
   const saved = f.install.setNoViewRefresh('source', f.selected.digest, true), readGate = Promise.withResolvers<unknown>()
   f.holdApplications(() => readGate.promise)
   try {
-    f.restoreMenus()
+    await f.restoreMenus()
     await advanceToNextTimer(clock)
     await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'Held Scheduled Run')
     const pid = f.managers[0]!.childPid!
@@ -141,7 +141,7 @@ test('an unreadable peer refresh sidecar does not stop a healthy no-view install
     peer.setNoViewRefresh('source', candidate.digest, true)
     const statePath = peer.statePath(candidate.extensionId) + '.command-refresh.v1.json'
     writeFileSync(statePath, '{corrupt peer state')
-    f.restoreMenus()
+    await f.restoreMenus()
     assert.ok(f.errors.length > 0, 'The invalid peer is reported without blocking healthy entries')
     assert.equal(clock.timers.size, 1)
     assert.equal(readFileSync(statePath, 'utf8'), '{corrupt peer state')
@@ -162,7 +162,7 @@ test('a timed-out scheduled default records failure only after its child group s
   const saved = f.install.setNoViewRefresh('source', f.selected.digest, true), readGate = Promise.withResolvers<unknown>(), closeGate = Promise.withResolvers<void>()
   f.holdApplications(() => readGate.promise)
   try {
-    f.restoreMenus()
+    await f.restoreMenus()
     await advanceToNextTimer(clock)
     await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'Hung Scheduled Run')
     const pid = f.managers[0]!.childPid!

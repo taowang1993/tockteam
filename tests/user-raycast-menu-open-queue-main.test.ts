@@ -21,7 +21,7 @@ async function menus(t: TestContext) {
     f.install.activateMenu(command, launch, candidate.digest)
     f.install.updateMenuButton(candidate.extensionId, command, candidate.digest, launch, { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title }, children: [] }] })
   }
-  f.restoreMenus()
+  await f.restoreMenus()
   const first = f.nativeMenus.find(native => native.snapshots.at(-1)!.title === 'Saved First')!, second = f.nativeMenus.find(native => native.snapshots.at(-1)!.title === 'Saved Second')!
   assert.ok(first); assert.ok(second)
   return { ...f, first, second }

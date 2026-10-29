@@ -10,7 +10,7 @@ import { LauncherActionStore, launcherActionCompletion, normalizeLauncherActionR
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER } from '../src/user-raycast-launcher-search.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
-import { userRaycastRefreshClock } from './fixtures/user-raycast-refresh-clock.ts'
+import { userRaycastRefreshClock, untilUserRaycastRefresh } from './fixtures/user-raycast-refresh-clock.ts'
 
 const owner = { role: 'launcher' as const, webContentsId: 61 }
 function mainActions(f: Awaited<ReturnType<typeof commandOwnerFixture>>) {
@@ -54,6 +54,7 @@ test('actual Main applies result refresh choices to an unselected command and re
   peer.install.enable(); await main.catalog.select(peer.id, candidate.digest)
   try {
     await main.choose('Enable Background Refresh')
+    await untilUserRaycastRefresh(() => clock.timers.size === 1, 'result refresh discovery')
     assert.equal(f.install.noViewRefresh('source', f.selected.digest).record!.enabled, true)
     assert.equal(main.catalog.selected().id, peer.id); assert.equal(clock.timers.size, 1)
     await main.choose('Disable Background Refresh')
@@ -70,7 +71,7 @@ for (const loseOwner of [false, true]) test(`actual Main result Disable waits fo
   const main = mainActions(f), read = Promise.withResolvers<unknown>(), close = Promise.withResolvers<void>(), entered = Promise.withResolvers<void>()
   f.holdApplications(() => read.promise)
   try {
-    f.install.setNoViewRefresh('source', f.selected.digest, true); f.restoreMenus()
+    f.install.setNoViewRefresh('source', f.selected.digest, true); await f.restoreMenus()
     const due = Math.min(...[...clock.timers.values()].map(timer => timer.at)); await clock.advance(due - clock.now())
     await f.waitRuntime(message => message.subtitle === 'Held Root Refresh')
     const before = f.install.noViewRefresh('source', f.selected.digest).record!, pid = f.managers[0]!.childPid!
@@ -85,6 +86,7 @@ for (const loseOwner of [false, true]) test(`actual Main result Disable waits fo
       if (loseOwner) {
         await assert.rejects(pending, /current|owner|changed/i)
         assert.deepEqual(f.install.noViewRefresh('source', f.selected.digest).record, before)
+        await untilUserRaycastRefresh(() => clock.timers.size === 1, 'restored result choice after owner loss')
         assert.equal(clock.timers.size, 1, 'an unchanged choice is restored after failed caller admission')
         assert.equal(main.rescans(), 0)
       } else {

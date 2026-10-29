@@ -19,8 +19,9 @@ test('an explicit installed command launches independently of management selecti
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'root-command-fixture', title: 'Root Command Fixture', commands }))
   const values = { query: '  Étude 李 🙂  ', secret: 'Not a Real Password', category: 'notes' }
   for (const command of commands) writeFileSync(join(source, command.name + '.js'), `const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=${command.mode === 'no-view' ? 'async ' : ''}props=>{if(JSON.stringify(props.arguments)!==${JSON.stringify(JSON.stringify(values))}||props.launchType!=='userInitiated'||props.launchContext!==undefined||props.fallbackText!==undefined)throw Error('Wrong root command inputs');${command.mode === 'no-view' ? "await api.updateCommandMetadata({subtitle:'Root Input Received'});" : `return React.createElement(api.${command.mode === 'menu-bar' ? 'MenuBarExtra' : 'List'},${command.mode === 'menu-bar' ? "{title:'Root Menu'}" : "null,React.createElement(api.List.Item,{title:'Root View'})"});`}}`)
-  const install = new UserRaycastInstall(join(f.root, 'root-installed')), selected = install.prepare(source, commands[0]!.name); install.approve(selected.digest); install.enable()
-  const catalog = new UserRaycastInstallCatalog({ root: join(f.root, 'root-catalog'), legacyRoot: join(f.root, 'root-installed') }), provider = createUserRaycastLauncherSearch(() => catalog)
+  const catalog = f.catalog, selected = await catalog.prepare(source, commands[0]!.name), applied = await catalog.approve(selected.digest), install = applied.install
+  install.enable(); await catalog.select('legacy', f.selected.digest)
+  const provider = createUserRaycastLauncherSearch(() => catalog)
   const sourceCode = ts.transpileModule(`(${rootSearchMainBindings('execute')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
   const execute = runInNewContext(sourceCode, { USER_RAYCAST_SEARCH_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
   const store = new LauncherActionStore({ execute }), actionOwner = { role: 'launcher' as const, webContentsId: 61 }
