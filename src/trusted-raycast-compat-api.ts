@@ -4,6 +4,7 @@ import { userRaycastMenuSymbol } from './user-raycast-menu-symbol.ts'
 import type { PathLike } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { openUserRaycastSdkTarget } from './user-raycast-sdk-open.ts'
 import { afterSucceededEffect } from './trusted-raycast-effect-callback.ts'
 import { createUserRaycastToastApi, type ToastLifecycle } from './user-raycast-toast.ts'
 import { isUserRaycastHudTitle, snapshotUserRaycastHudOptions, type UserRaycastHudInput, type UserRaycastHudOptions } from './user-raycast-hud-contract.ts'
@@ -41,7 +42,7 @@ export { Icon, Color }
 import { createUserRaycastOAuthClients } from './user-raycast-oauth-client.ts'
 import type { UserRaycastOAuthCredentialProvider, UserRaycastOAuthRegistrationProvider, UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
 import type { UserRaycastLocalStorageValue } from './user-raycast-storage.ts'
-import { USER_RAYCAST_PROJECTION_NODE_LIMIT, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, type UserRaycastFieldKind, type UserRaycastFieldValue } from './user-raycast-contract.ts'
+import { USER_RAYCAST_PROJECTION_NODE_LIMIT, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, type UserRaycastFieldKind, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
 const element = (type: string, props: Record<string, unknown> | null, children: React.ReactNode[] = []) => React.createElement(type, props, ...children)
 const component = (type: string) => (props: Record<string, unknown>) => element(type, props, React.Children.toArray(props.children as React.ReactNode))
@@ -232,7 +233,7 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { oauthAuthorizeUrl?: UserRaycastOAuthAuthorizationProvider; oauthRegistration?: UserRaycastOAuthRegistrationProvider; oauthCredentials?: UserRaycastOAuthCredentialProvider; closeMainWindow?: (options: UserRaycastHudOptions) => void | Promise<void>; confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; finderSelection?: () => unknown; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { openInternalLink?: (url: string) => void | Promise<void>; oauthAuthorizeUrl?: UserRaycastOAuthAuthorizationProvider; oauthRegistration?: UserRaycastOAuthRegistrationProvider; oauthCredentials?: UserRaycastOAuthCredentialProvider; closeMainWindow?: (options: UserRaycastHudOptions) => void | Promise<void>; confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; finderSelection?: () => unknown; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
 let oauthCredentials: UserRaycastOAuthCredentialProvider | undefined
 let oauthRegistration: UserRaycastOAuthRegistrationProvider | undefined
@@ -241,6 +242,7 @@ let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
 let commandMetadata: Compatibility['updateCommandMetadata']
 let commandLauncher: Compatibility['launchCommand']
+let internalOpener: Compatibility['openInternalLink']
 let preferenceOpener: (() => void | Promise<void>) | undefined
 let windowCloser: Compatibility['closeMainWindow']
 let toastLifecycle: Compatibility['toastLifecycle']
@@ -273,6 +275,9 @@ export function configureCompatibility(value: Compatibility): void {
   const launcher = Object.getOwnPropertyDescriptor(value, 'launchCommand')
   if (launcher && (!Object.hasOwn(launcher, 'value') || launcher.value !== undefined && typeof launcher.value !== 'function')
     || !launcher && 'launchCommand' in value) throw new Error('Invalid command launch provider')
+  const internal = Object.getOwnPropertyDescriptor(value, 'openInternalLink')
+  if (internal && (!Object.hasOwn(internal, 'value') || internal.value !== undefined && typeof internal.value !== 'function')
+    || !internal && 'openInternalLink' in value) throw Error('Invalid internal link provider')
   const preferencesProvider = Object.getOwnPropertyDescriptor(value, 'openPreferences')
   if (preferencesProvider && (!Object.hasOwn(preferencesProvider, 'value') || preferencesProvider.value !== undefined && typeof preferencesProvider.value !== 'function')
     || !preferencesProvider && 'openPreferences' in value) throw Error('Invalid extension preferences provider')
@@ -318,6 +323,7 @@ export function configureCompatibility(value: Compatibility): void {
   clipboardRead = clipboard?.value
   commandMetadata = metadata?.value
   commandLauncher = launcher?.value
+  internalOpener = internal?.value
   preferenceOpener = preferencesProvider?.value
   windowCloser = closeProvider?.value
   toastLifecycle = toasts?.value
@@ -953,32 +959,14 @@ export async function getDefaultApplication(path: PathLike): Promise<Application
 export async function getFrontmostApplication(): Promise<Application> {
   return readApplicationLookup({ kind: 'frontmost' }, value => applicationLookupResult(value, 'frontmost'))
 }
-function applicationSelection(application: unknown): UserRaycastApplication {
-  let value: unknown = application
-  if (typeof application !== 'string') {
-    if (!application || typeof application !== 'object' || Array.isArray(application)) throw new Error('Invalid explicit application')
-    const app = application as Application
-    if (typeof app.name !== 'string' || !isUserRaycastApplication({ kind: 'name', value: app.name }) || typeof app.path !== 'string' || !app.path.startsWith('/')) throw new Error('Invalid explicit application')
-    value = app.path
-  }
-  if (typeof value !== 'string' || value.length > 4096 || !value.isWellFormed() || value.includes('\0') || Buffer.byteLength(value) > 4096) throw new Error('Invalid explicit application')
-  const selection: UserRaycastApplication = value.startsWith('/') ? { kind: 'path', value: resolve(value) }
-    : { kind: !/\.app$/i.test(value) && /^[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(value) ? 'bundleId' : 'name', value }
-  if (!isUserRaycastApplication(selection)) throw new Error('Invalid explicit application')
-  return Object.freeze(selection)
-}
 export async function open(target: string, application?: unknown): Promise<void> {
   if (process.env.TOCKTEAM_USER_RAYCAST_ID === undefined) return unsupported('open')
-  const selected = application === undefined ? undefined : applicationSelection(application)
-  if (typeof target !== 'string' || !target || target.length > 4096 || !target.isWellFormed() || target.includes('\0') || Buffer.byteLength(target) > 4096) throw new Error('Only bounded HTTP(S) browser or local filesystem targets are supported')
-  if (isUserRaycastWebUrl(target)) return compatibility.native(selected ? { kind: 'openApplication', target: new URL(target).href, application: selected } : { kind: 'openWeb', url: new URL(target).href })
-  // An invalid or unsupported URI never falls back to a relative filesystem path.
-  if (/^\s*[a-z][a-z\d+.-]*:/i.test(target) && !/^file:/i.test(target)) throw new Error('Only bounded HTTP(S) browser or local filesystem targets are supported')
-  let value: string = target
-  if (/^file:/i.test(target)) {
-    try { value = fileURLToPath(target) } catch { throw new Error('Invalid local file URL') }
-  }
-  const path = resolve(value)
-  if (!isUserRaycastFilePath(path)) throw new Error('File opening requires a bounded absolute filesystem path')
-  await compatibility.native(selected ? { kind: 'openApplication', target: path, application: selected } : { kind: 'openFile', path })
+  const provider = internalOpener, owner = compatibilityOwner
+  return openUserRaycastSdkTarget(target, application, request => compatibility.native(request), async url => {
+    if (owner !== compatibilityOwner) throw Error('Internal link owner is no longer current')
+    if (!provider) return unsupported('open internal link')
+    try { await provider(url) }
+    catch (error) { if (owner !== compatibilityOwner) throw Error('Internal link owner is no longer current'); throw error }
+    if (owner !== compatibilityOwner) throw Error('Internal link owner is no longer current')
+  })
 }

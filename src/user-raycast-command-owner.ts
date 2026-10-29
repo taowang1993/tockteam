@@ -4,7 +4,8 @@ import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch, type User
 import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
 import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import type { UserRaycastNoViewRefresh, UserRaycastNoViewRefreshTarget } from './user-raycast-no-view-refresh.ts'
-import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, UserRaycastPreferenceOpenProvider, UserRaycastManager, UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
+import type { UserRaycastCommandLaunchOrigin, UserRaycastInternalOpenProvider, UserRaycastCommandLaunchProvider, UserRaycastPreferenceOpenProvider, UserRaycastManager, UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
+import { parseUserRaycastInternalLink, isUserRaycastInternalOpenRequest } from './user-raycast-internal-link.ts'
 import { isUserRaycastWindowCloseRequest, type UserRaycastWindowCloseProvider } from './user-raycast-window-contract.ts'
 
 type Lane = 'foreground' | 'transient'
@@ -16,7 +17,7 @@ export type UserRaycastCommandLaunchApproval = Readonly<{
   target: Readonly<{ extensionId: string; command: string; digest: string; title: string; ownerOrAuthorName?: string } & UserRaycastCommandContext>
 }>
 type Target = Readonly<{ install: UserRaycastInstall; command: UserRaycastPreparedCommand; savedLaunch?: UserRaycastLaunchProps; refresh?: { signal?: AbortSignal; started?: () => void } }>
-type Callbacks = Readonly<{ onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; onSession: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand: UserRaycastCommandLaunchProvider; openPreferences: UserRaycastPreferenceOpenProvider; closeMainWindow: UserRaycastWindowCloseProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
+type Callbacks = Readonly<{ onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; onSession: (owner: UserRaycastOwner, sessionId: string) => void; openInternalLink: UserRaycastInternalOpenProvider; launchCommand: UserRaycastCommandLaunchProvider; openPreferences: UserRaycastPreferenceOpenProvider; closeMainWindow: UserRaycastWindowCloseProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
 type Transaction = { owner: UserRaycastOwner; controller: AbortController; slot?: Slot }
 type Slot = { finishRun?: (error?: unknown) => void; runSucceeded?: boolean; starting?: Promise<void>; completion?: ReturnType<typeof Promise.withResolvers<void>>; failure?: Error; savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
 type Source = { slot: Slot; origin: UserRaycastCommandLaunchOrigin; crossExtension: boolean; current: () => boolean; signal: AbortSignal }
@@ -204,6 +205,35 @@ export class UserRaycastCommandOwner {
       if (!sourceCurrent()) throw Error('Window close caller is no longer current')
     } finally { signal.removeEventListener('abort', abort) }
   }
+  private async internalLinkFromSource(slot: Slot, ...[owner, origin, request, current, signal]: Parameters<UserRaycastInternalOpenProvider>): Promise<void> {
+    const live = (): boolean => {
+      if (!this.slots.has(slot) || slot.retirement || this.closing || slot.transaction.controller.signal.aborted || signal.aborted || !current()
+        || owner.webContentsId !== slot.owner.webContentsId || origin.extensionId !== slot.command.candidate.extensionId || origin.command !== slot.command.candidate.command
+        || origin.digest !== slot.command.candidate.digest || origin.mode !== slot.context.mode || origin.launchType !== slot.context.launchType
+        || slot.sessionId !== undefined && origin.sessionId !== slot.sessionId || slot.context.mode !== 'menu-bar' && (!this.options.isOwnerCurrent(owner) || slot.context.launchType !== 'userInitiated')) return false
+      const status = slot.install.status()
+      return status.installed && status.enabled && status.digest === origin.digest
+    }
+    if (!isUserRaycastInternalOpenRequest(request) || !live()) throw new UserRaycastCommandLaunchError('cancelled')
+    slot.sessionId ??= origin.sessionId
+    const intent = parseUserRaycastInternalLink(request.url)
+    if (intent) {
+      try { await this.fromSource(slot, owner, origin, intent, live, signal); return }
+      catch (error) { if (!(error instanceof UserRaycastCommandLaunchError) || error.code !== 'not-installed') throw error }
+    }
+    // Unknown routes and absent commands reopen only our own palette. Denied,
+    // disabled, changed or failed launches never become a successful fallback.
+    if (!live()) throw new UserRaycastCommandLaunchError('cancelled')
+    const show = this.options.foregroundOwner
+    if (!show) throw new UserRaycastCommandLaunchError('unavailable')
+    const cancelled = Promise.withResolvers<never>(), abort = () => cancelled.reject(new UserRaycastCommandLaunchError('cancelled'))
+    signal.addEventListener('abort', abort, { once: true })
+    try {
+      if (!live()) throw new UserRaycastCommandLaunchError('cancelled')
+      const destination = await Promise.race([show(owner, live, signal), cancelled.promise])
+      if (!live() || !this.options.isOwnerCurrent(destination)) throw new UserRaycastCommandLaunchError('cancelled')
+    } finally { signal.removeEventListener('abort', abort) }
+  }
   private async preferencesFromSource(slot: Slot, owner: UserRaycastOwner, value: UserRaycastCommandLaunchOrigin, current: () => boolean, signal: AbortSignal): Promise<void> {
     const origin = Object.freeze({ ...value })
     const sourceCurrent = (): boolean => {
@@ -246,7 +276,8 @@ export class UserRaycastCommandOwner {
       ...(request.fallbackText === undefined ? {} : { fallbackText: request.fallbackText }),
     }, crossExtension ? undefined : origin.digest)
     if (crossExtension && (prepared.candidate.extensionId !== request.extensionName || prepared.ownerOrAuthorName !== request.ownerOrAuthorName)) throw new UserRaycastCommandLaunchError('not-installed')
-    const destination = prepared.candidate.mode === undefined && this.options.foregroundOwner ? await this.options.foregroundOwner(owner) : owner
+    const destination = prepared.candidate.mode === undefined && this.options.foregroundOwner ? await this.options.foregroundOwner(owner, current, signal) : owner
+    if (!this.slots.has(slot) || slot.retirement || signal.aborted || !current()) throw new UserRaycastCommandLaunchError('cancelled')
     const pending = this.launch(destination, { install, command: prepared }, { slot, origin, crossExtension, current, signal })
     if (this.lane(prepared) === slot.lane) slot.handoff = pending
     return pending
@@ -319,6 +350,7 @@ export class UserRaycastCommandOwner {
           slot.sessionId = sessionId
           if (lane === 'foreground' && !headless) this.options.onMessage(actual, { type: 'launching', extensionId: prepared.candidate.extensionId, sessionId, revision: 0, launch: prepared.info, mode: context.mode }, context)
         },
+        openInternalLink: (...args) => this.internalLinkFromSource(slot!, ...args),
         launchCommand: (actual, origin, request, live, signal) => this.fromSource(slot!, actual, origin, request, live, signal),
         openPreferences: (actual, origin, live, signal) => this.preferencesFromSource(slot!, actual, origin, live, signal),
         closeMainWindow: (...args) => this.windowFromSource(slot!, ...args),

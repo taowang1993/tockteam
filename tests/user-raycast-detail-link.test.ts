@@ -70,7 +70,7 @@ test('Detail links remain bound to their mounted screen and retired sessions can
 })
 
 test('open rejects unavailable files, unsupported URI targets and application overrides without issuing a browser effect', { timeout: 10000 }, async t => {
-  const calls: string[] = [], targets = ['file:///tmp/file', 'raycast://extension', 'javascript:alert(1)', 'https://user:password@example.invalid', 'https://example.invalid/\npath', 'https:example.invalid', 'https://example.invalid/' + 'x'.repeat(4096)]
+  const calls: string[] = [], targets = ['file:///tmp/file', 'com.raycast://extension', 'javascript:alert(1)', 'https://user:password@example.invalid', 'https://example.invalid/\npath', 'https:example.invalid', 'https://example.invalid/' + 'x'.repeat(4096)]
   const f = await fixture(t, `const urls=${JSON.stringify(targets)};exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,...urls.map((url,i)=>React.createElement(Action,{key:i,title:'Invalid '+i,onAction:()=>open(url)})),React.createElement(Action,{title:'Other App',onAction:()=>open('https://example.invalid','/Applications/Other.app')}))})`, (_owner, url) => { calls.push(url) })
   for (let i = 0; i < targets.length; i++) { await f.outcome(f.invoke('Invalid ' + i), false); assert.match(f.messages.findLast(message => message.type === 'outcome')!.message!, i === 0 ? /File opening is unavailable/ : /HTTP\(S\)/) }
   await f.outcome(f.invoke('Other App'), false); assert.match(f.messages.findLast(message => message.type === 'outcome')!.message!, /application/); assert.deepEqual(calls, [])
@@ -218,7 +218,7 @@ test('Open actions report failures, allow retry and do not repeat effects when t
 })
 
 test('Open convenience actions preserve unavailable-file, unsupported URI and application boundaries without success callbacks', { timeout: 15000 }, async t => {
-  const calls: string[] = [], targets = ['file:///private/invalid', '/private/invalid', 'raycast://extension', 'javascript:alert(1)', 'https://user:secret@example.invalid', 'https://example.invalid/\npath', 'https:example.invalid', 'https://example.invalid/' + 'x'.repeat(4096)]
+  const calls: string[] = [], targets = ['file:///private/invalid', '/private/invalid', 'com.raycast://extension', 'javascript:alert(1)', 'https://user:secret@example.invalid', 'https://example.invalid/\npath', 'https:example.invalid', 'https://example.invalid/' + 'x'.repeat(4096)]
   const f = await fixture(t, `const {OpenAction}=require('@raycast/api');const targets=${JSON.stringify(targets)};exports.default=()=>React.createElement(Detail,{actions:React.createElement(ActionPanel,null,
     ...targets.map((target,i)=>React.createElement(i%2?OpenAction:Action.Open,{key:i,title:'Invalid Open '+i,target,onOpen:()=>{throw Error('Unexpected success callback')}})),
     React.createElement(Action.Open,{title:'Other Application',target:'https://example.invalid',application:'com.example.Other',onOpen:()=>{throw Error('Unexpected success callback')}}),

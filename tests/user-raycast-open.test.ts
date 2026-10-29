@@ -130,7 +130,7 @@ test('failed and unavailable file opening suppress success callbacks and permit 
 })
 
 test('invalid local targets and explicit applications fail before dispatch or success callbacks', async t => {
-  const f = await fixture(t, `const targets=['',null,undefined,{},Buffer.from(fixturePath),'\\0bad','/tmp/\\ud800','/'+ '字'.repeat(1366),new URL('file:///tmp/a'),'file://remote.invalid/a','file:///tmp/a%2Fb','file:///tmp/a%00b','javascript:alert(1)','raycast://extension','https:example.invalid','https://user:secret@example.invalid','https://example.invalid/\\npath'];
+  const f = await fixture(t, `const targets=['',null,undefined,{},Buffer.from(fixturePath),'\\0bad','/tmp/\\ud800','/'+ '字'.repeat(1366),new URL('file:///tmp/a'),'file://remote.invalid/a','file:///tmp/a%2Fb','file:///tmp/a%00b','javascript:alert(1)','com.raycast://extension','https:example.invalid','https://user:secret@example.invalid','https://example.invalid/\\npath'];
     exports.default=()=>React.createElement(List,null,React.createElement(List.Item,{title:'Root',actions:React.createElement(ActionPanel,null,
       ...targets.map((target,index)=>React.createElement(Action.Open,{key:index,title:'Invalid '+index,target,onOpen:()=>showHUD('Must Not Run')})),
       ...['com.example.App',{name:'App',path:'/Applications/Fake.app'}].map((application,index)=>React.createElement(api.OpenAction,{key:'app'+index,title:'App '+index,target:fixturePath,application,onOpen:()=>showHUD('Must Not Run')})))}));`)

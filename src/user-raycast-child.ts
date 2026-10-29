@@ -17,6 +17,7 @@ import { createUserRaycastCache } from './user-raycast-cache.ts'
 import { createUserRaycastApplicationLookup } from './user-raycast-application-lookup.ts'
 import { createUserRaycastClipboardLookup } from './user-raycast-clipboard.ts'
 import { createUserRaycastSelectionLookup } from './user-raycast-selection.ts'
+import { isUserRaycastInternalOpenRequest } from './user-raycast-internal-link.ts'
 import { createUserRaycastReadChannel } from './user-raycast-read.ts'
 import { snapshotUserRaycastOAuthCredentialRequest, snapshotUserRaycastOAuthRequest, snapshotUserRaycastOAuthResult, snapshotUserRaycastOAuthAuthorizationLease, type UserRaycastOAuthCredentialRequest, type UserRaycastOAuthRequest, type UserRaycastOAuthRegistrationQuery, type UserRaycastOAuthAuthorizationQuery } from './user-raycast-oauth-credential-contract.ts'
 import { isUserRaycastPreferenceOpenRequest } from './user-raycast-preference-contract.ts'
@@ -183,6 +184,10 @@ const clipboardReads = createUserRaycastClipboardLookup({ extensionId, sessionId
 const selectionReads = createUserRaycastSelectionLookup({ extensionId, sessionId, revision: () => revision }, send)
 const metadataUpdates = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
   channel: 'metadata', label: 'Command metadata', isRequest: (value: unknown): value is UserRaycastCommandMetadata => snapshotUserRaycastCommandMetadata(value) !== undefined,
+  snapshot: (_request, value) => value === null ? null : undefined,
+})
+const internalOpens = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
+  channel: 'internal', label: 'Internal link', isRequest: isUserRaycastInternalOpenRequest,
   snapshot: (_request, value) => value === null ? null : undefined,
 })
 const commandLaunches = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
@@ -522,6 +527,7 @@ api.configureCompatibility({
   applicationLookup: applicationReads.lookup,
   clipboardRead: clipboardReads.lookup,
   updateCommandMetadata: async (metadata: UserRaycastCommandMetadata) => { await metadataUpdates.lookup(metadata) },
+  openInternalLink: async (url: string) => { await internalOpens.lookup({ url }) },
   launchCommand: async (request: UserRaycastCommandLaunch) => { await commandLaunches.lookup(request) },
   openPreferences: async () => { await preferenceOpens.lookup({}) },
   closeMainWindow: async (options: UserRaycastHudOptions) => { await windowCloses.lookup(options) },
@@ -636,7 +642,7 @@ process.stdin.on('data', (chunk: string) => {
       setImmediate(() => send({ type: 'window-result-ack', extensionId, sessionId, revision: event.revision, requestId: event.requestId }))
       continue
     }
-    if (applicationReads.receive(event) || clipboardReads.receive(event) || selectionReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || preferenceOpens.receive(event) || hudPresentations.receive(event) || alertPresentations.receive(event) || oauthCredentials.receive(event)) continue
+    if (internalOpens.receive(event) || applicationReads.receive(event) || clipboardReads.receive(event) || selectionReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || preferenceOpens.receive(event) || hudPresentations.receive(event) || alertPresentations.receive(event) || oauthCredentials.receive(event)) continue
     if (event.type === 'feedback-popped') {
       if (Object.keys(event).sort().join(',') !== 'sessionId,type' || event.sessionId !== sessionId || feedbackPopped) throw new Error('Invalid feedback retirement')
       feedbackPopped = true
@@ -768,7 +774,7 @@ process.stdin.on('end', () => {
   imageResources.close()
   for (const pending of toastPresentations.values()) pending.reject(new Error('Toast owner closed'))
   toastPresentations.clear()
-  applicationReads.close(); clipboardReads.close(); selectionReads.close(); metadataUpdates.close(); commandLaunches.close(); preferenceOpens.close(); windowCloses.close(); hudPresentations.close(); alertPresentations.close(); oauthCredentials.close(); process.exit(0)
+  internalOpens.close(); applicationReads.close(); clipboardReads.close(); selectionReads.close(); metadataUpdates.close(); commandLaunches.close(); preferenceOpens.close(); windowCloses.close(); hudPresentations.close(); alertPresentations.close(); oauthCredentials.close(); process.exit(0)
 })
 // Every imported byte is from an approved digest snapshot. No build or source probe runs before approval.
 const imported = await import(pathToFileURL(join(process.cwd(), 'source', `${command}.js`)).href)
