@@ -1,0 +1,1695 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-29",
+  "checkpoint": "6cb3b0af88336cede85542c9b1bba38f5071c621",
+  "issue": "tockteam-qwzg.8.14.2.1.4",
+  "confirmedCodeFindingsCount": 0,
+  "confirmedCodeFindings": [],
+  "guided": [
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-9B4RwK",
+      "receipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-9B4RwK/result.json",
+        "sha256": "54891100b9acf90222435c3748c65ddd939628773fdf5073a65337d5ac945ecf"
+      },
+      "startedAt": "2026-10-29T07:22:36.142Z",
+      "endedAt": "2026-10-29T07:31:21.948Z",
+      "revision": "c4a3f9d1437b3a978dad17c8a95c26299acaa5f4",
+      "scene": "native-interaction",
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "observedActors": [
+        {
+          "pid": 6947,
+          "parent": 6918,
+          "group": 6947,
+          "birth": "Thu Oct 29 15:22:36 2026",
+          "command": "<defunct>"
+        },
+        {
+          "pid": 6953,
+          "parent": 6947,
+          "group": 6947,
+          "birth": "Thu Oct 29 15:22:36 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-main-display.noindex-9B4RwK/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,13291829000147288439,8198946950145484352,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13266972633535310517,5401031686633123477,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=31"
+        },
+        {
+          "pid": 6954,
+          "parent": 6947,
+          "group": 6947,
+          "birth": "Thu Oct 29 15:22:36 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-main-display.noindex-9B4RwK/user-data --shared-files --field-trial-handle=1718379636,r,13291829000147288439,8198946950145484352,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13266972633535310517,5401031686633123477,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=33"
+        },
+        {
+          "pid": 6966,
+          "parent": 6918,
+          "group": 6966,
+          "birth": "Thu Oct 29 15:22:37 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs capture /private/tmp/raycast-main-display.noindex-9B4RwK"
+        },
+        {
+          "pid": 6956,
+          "parent": 6947,
+          "group": 6947,
+          "birth": "Thu Oct 29 15:22:37 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-main-display.noindex-9B4RwK/user-data --app-path=/private/tmp/raycast-main-display.noindex-9B4RwK --enable-sandbox --remote-debugging-port=63410 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778319520259 --launch-time-ticks=3480237579344 --shared-files --field-trial-handle=1718379636,r,13291829000147288439,8198946950145484352,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13266972633535310517,5401031686633123477,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=55"
+        }
+      ],
+      "protectedFileCount": 4782,
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "changedProtectedFiles": [],
+      "securityAgentAppeared": false,
+      "publication": false,
+      "state": {
+        "rootPid": 6947,
+        "title": "TT Native Interaction raycast-main-display.noindex-9B4RwK 6947",
+        "nativeInteraction": true,
+        "events": [],
+        "tracking": [],
+        "fileSelected": false,
+        "fileCancelled": false,
+        "errors": [],
+        "closed": true,
+        "fixtureSha256": "4ac22e530677101034902a4ce4de037a4fdb960f987e6cc54422551dfe358cba",
+        "fixtureUnchanged": true
+      },
+      "privateState": {
+        "path": "/private/tmp/raycast-main-display.noindex-9B4RwK/native-interaction-state.json",
+        "sha256": "7b3f458c0abe1fc87b5ce9e278e377e7c61d4c6ef5743ed1fe4cc10167aae7e4"
+      }
+    },
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-3TBAkU",
+      "receipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-3TBAkU/result.json",
+        "sha256": "cb9a1a527b81f24c6a358107ebb3075f4dc7178d0149b09effa24b1c6016fb9f"
+      },
+      "startedAt": "2026-10-29T07:56:54.254Z",
+      "endedAt": "2026-10-29T08:05:40.102Z",
+      "revision": "d6f3056e250154ebc088d885cf057ab7c7ee561b",
+      "scene": "native-interaction",
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "observedActors": [
+        {
+          "pid": 11056,
+          "parent": 11036,
+          "group": 11056,
+          "birth": "Thu Oct 29 15:56:54 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/raycast-main-display.noindex-3TBAkU/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=49205 /private/tmp/raycast-main-display.noindex-3TBAkU/main-display-entry.mjs"
+        },
+        {
+          "pid": 11105,
+          "parent": 11036,
+          "group": 11105,
+          "birth": "Thu Oct 29 15:56:55 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/user-raycast-native-interaction-proof.mjs capture /private/tmp/raycast-main-display.noindex-3TBAkU"
+        },
+        {
+          "pid": 11102,
+          "parent": 11056,
+          "group": 11056,
+          "birth": "Thu Oct 29 15:56:54 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-main-display.noindex-3TBAkU/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,7275590142938776406,12810364112650584470,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5046256757516694377,15732127135143532051,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=25"
+        },
+        {
+          "pid": 11103,
+          "parent": 11056,
+          "group": 11056,
+          "birth": "Thu Oct 29 15:56:54 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-main-display.noindex-3TBAkU/user-data --shared-files --field-trial-handle=1718379636,r,7275590142938776406,12810364112650584470,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5046256757516694377,15732127135143532051,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=33"
+        },
+        {
+          "pid": 11104,
+          "parent": 11056,
+          "group": 11056,
+          "birth": "Thu Oct 29 15:56:55 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-main-display.noindex-3TBAkU/user-data --app-path=/private/tmp/raycast-main-display.noindex-3TBAkU --enable-sandbox --remote-debugging-port=49205 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778319805575 --launch-time-ticks=3482295208759 --shared-files --field-trial-handle=1718379636,r,7275590142938776406,12810364112650584470,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5046256757516694377,15732127135143532051,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=55"
+        }
+      ],
+      "protectedFileCount": 4782,
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "changedProtectedFiles": [],
+      "securityAgentAppeared": false,
+      "publication": false,
+      "state": {
+        "rootPid": 11056,
+        "title": "TT Native Interaction raycast-main-display.noindex-3TBAkU 11056",
+        "nativeInteraction": true,
+        "events": [],
+        "tracking": [],
+        "fileSelected": false,
+        "fileCancelled": false,
+        "errors": [],
+        "closed": false,
+        "fixtureSha256": "4ac22e530677101034902a4ce4de037a4fdb960f987e6cc54422551dfe358cba"
+      },
+      "privateState": {
+        "path": "/private/tmp/raycast-main-display.noindex-3TBAkU/native-interaction-state.json",
+        "sha256": "ee2b4e260afe1033a4c09b5d31e4990d032d6933157a032dc3b4db9ce30ff468"
+      }
+    },
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-EvfUgU",
+      "receipt": {
+        "path": "/private/tmp/raycast-main-display.noindex-EvfUgU/result.json",
+        "sha256": "46f4656054fca6ab4f16f2e8d372e76a9434d97006355c4ad0b49c85f57a5ffb"
+      },
+      "startedAt": "2026-10-29T09:15:13.539Z",
+      "endedAt": "2026-10-29T09:23:59.659Z",
+      "revision": "d6f3056e250154ebc088d885cf057ab7c7ee561b",
+      "scene": "native-interaction",
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "observedActors": [
+        {
+          "pid": 16470,
+          "parent": 16450,
+          "group": 16470,
+          "birth": "Thu Oct 29 17:15:13 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/raycast-main-display.noindex-EvfUgU/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=53200 /private/tmp/raycast-main-display.noindex-EvfUgU/main-display-entry.mjs"
+        },
+        {
+          "pid": 16474,
+          "parent": 16470,
+          "group": 16470,
+          "birth": "Thu Oct 29 17:15:14 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-main-display.noindex-EvfUgU/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,7552473444077868291,12506262200380464853,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15517378353193885298,3862482818828507401,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=31"
+        },
+        {
+          "pid": 16476,
+          "parent": 16470,
+          "group": 16470,
+          "birth": "Thu Oct 29 17:15:14 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-main-display.noindex-EvfUgU/user-data --shared-files --field-trial-handle=1718379636,r,7552473444077868291,12506262200380464853,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15517378353193885298,3862482818828507401,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=33"
+        },
+        {
+          "pid": 16477,
+          "parent": 16470,
+          "group": 16470,
+          "birth": "Thu Oct 29 17:15:14 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-main-display.noindex-EvfUgU/user-data --app-path=/private/tmp/raycast-main-display.noindex-EvfUgU --enable-sandbox --remote-debugging-port=53200 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778319484413 --launch-time-ticks=3486994906464 --shared-files --field-trial-handle=1718379636,r,7552473444077868291,12506262200380464853,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15517378353193885298,3862482818828507401,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=55"
+        },
+        {
+          "pid": 16479,
+          "parent": 16450,
+          "group": 16479,
+          "birth": "Thu Oct 29 17:15:14 2026",
+          "command": "(node)"
+        }
+      ],
+      "protectedFileCount": 4782,
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "changedProtectedFiles": [],
+      "securityAgentAppeared": false,
+      "publication": false,
+      "state": {
+        "rootPid": 16470,
+        "title": "TT Native Interaction raycast-main-display.noindex-EvfUgU 16470",
+        "nativeInteraction": true,
+        "events": [],
+        "tracking": [],
+        "fileSelected": false,
+        "fileCancelled": false,
+        "errors": [],
+        "closed": false,
+        "fixtureSha256": "4ac22e530677101034902a4ce4de037a4fdb960f987e6cc54422551dfe358cba"
+      },
+      "privateState": {
+        "path": "/private/tmp/raycast-main-display.noindex-EvfUgU/native-interaction-state.json",
+        "sha256": "d91c4f70f72b7adc333c4f49be0cc455303969938c1b0f63656e7524b9302aa3"
+      }
+    }
+  ],
+  "diagnostic": {
+    "root": "/private/tmp/raycast-main-display.noindex-KdxhQU",
+    "receipt": {
+      "path": "/private/tmp/raycast-main-display.noindex-KdxhQU/result.json",
+      "sha256": "f6a56b24c7dc182f0a86ad8ee77532600e66d3dc591c3f5d68510ea2aaa41776"
+    },
+    "startedAt": "2026-10-29T09:37:36.865Z",
+    "endedAt": "2026-10-29T09:37:43.500Z",
+    "revision": "d6f3056e250154ebc088d885cf057ab7c7ee561b",
+    "scene": "native-menu",
+    "checksPassed": true,
+    "cleanupPassed": true,
+    "observedActors": [
+      {
+        "pid": 20531,
+        "parent": 20511,
+        "group": 20511,
+        "birth": "Thu Oct 29 17:37:37 2026",
+        "command": "/Library/Developer/CommandLineTools/usr/bin/clang++ -arch arm64 -mmacosx-version-min=12.0 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -std=c++17 -O2 -fobjc-arc -Wall -Wextra -Werror -bundle -undefined dynamic_lookup -I /Users/taowang/projects/tockteam/.stage/node-runtime/include/node -framework AppKit -framework CoreGraphics /Users/taowang/projects/tockteam/scripts/raycast-native-menu-observer.mm -o /private/tmp/raycast-main-display.noindex-KdxhQU/native-menu-observer.node"
+      },
+      {
+        "pid": 20532,
+        "parent": 20531,
+        "group": 20511,
+        "birth": "Thu Oct 29 17:37:37 2026",
+        "command": "(clang)"
+      },
+      {
+        "pid": 20547,
+        "parent": 20511,
+        "group": 20547,
+        "birth": "Thu Oct 29 17:37:38 2026",
+        "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron --use-mock-keychain --user-data-dir=/private/tmp/raycast-main-display.noindex-KdxhQU/user-data --remote-debugging-address=127.0.0.1 --remote-debugging-port=55259 /private/tmp/raycast-main-display.noindex-KdxhQU/main-display-entry.mjs"
+      },
+      {
+        "pid": 20551,
+        "parent": 20547,
+        "group": 20547,
+        "birth": "Thu Oct 29 17:37:38 2026",
+        "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=gpu-process --user-data-dir=/private/tmp/raycast-main-display.noindex-KdxhQU/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,246061618775793165,8246540310143448721,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5355594363445412642,5658533191565213433,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=31"
+      },
+      {
+        "pid": 20552,
+        "parent": 20547,
+        "group": 20547,
+        "birth": "Thu Oct 29 17:37:38 2026",
+        "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/tmp/raycast-main-display.noindex-KdxhQU/user-data --shared-files --field-trial-handle=1718379636,r,246061618775793165,8246540310143448721,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5355594363445412642,5658533191565213433,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=33"
+      },
+      {
+        "pid": 20553,
+        "parent": 20547,
+        "group": 20547,
+        "birth": "Thu Oct 29 17:37:38 2026",
+        "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer) --type=renderer --user-data-dir=/private/tmp/raycast-main-display.noindex-KdxhQU/user-data --app-path=/private/tmp/raycast-main-display.noindex-KdxhQU --enable-sandbox --remote-debugging-port=55259 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789778319306036 --launch-time-ticks=3488339336633 --shared-files --field-trial-handle=1718379636,r,246061618775793165,8246540310143448721,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,5355594363445412642,5658533191565213433,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=55"
+      },
+      {
+        "pid": 20555,
+        "parent": 20511,
+        "group": 20555,
+        "birth": "Thu Oct 29 17:37:38 2026",
+        "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/raycast-native-menu-proof.mjs capture /private/tmp/raycast-main-display.noindex-KdxhQU"
+      }
+    ],
+    "protectedFileCount": 4782,
+    "remainingOwned": [],
+    "unownedMarkerMatches": [],
+    "changedProtectedFiles": [],
+    "securityAgentAppeared": false,
+    "publication": false,
+    "nativeReceipt": {
+      "path": "/private/tmp/raycast-main-display.noindex-KdxhQU/native-proof.json",
+      "sha256": "bc8774c032a8f8ce2bf757ef3b7a51616f23f571e0e5e195786700bf5268a2f3"
+    },
+    "native": {
+      "scope": "Actual first-party production native module and Desktop menu controller; process-local AppKit observer, native object readback and locally constructed, never posted, keyboard events. Inert first-party tree; no extension, global input, Accessibility, clipboard, account, full Desktop or installed claim.",
+      "keys": [
+        {
+          "case": {
+            "name": "Base Command",
+            "key": "k",
+            "code": 40,
+            "flags": 1,
+            "eventId": "action-0"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              107
+            ],
+            "characters": [
+              107
+            ],
+            "keyCode": 40,
+            "modifiers": 1048576,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-0",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Option Alternate",
+            "key": "k",
+            "code": 40,
+            "flags": 5,
+            "eventId": "action-1",
+            "alternate": true
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              107
+            ],
+            "characters": [
+              730
+            ],
+            "keyCode": 40,
+            "modifiers": 1572864,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-1",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Return",
+            "key": "enter",
+            "code": 36,
+            "flags": 1,
+            "eventId": "action-2"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              13
+            ],
+            "characters": [
+              13
+            ],
+            "keyCode": 36,
+            "modifiers": 1048576,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-2",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Backspace",
+            "key": "delete",
+            "code": 51,
+            "flags": 1,
+            "eventId": "action-3"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              127
+            ],
+            "characters": [
+              127
+            ],
+            "keyCode": 51,
+            "modifiers": 1048576,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-3",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Forward Delete",
+            "key": "deleteforward",
+            "code": 117,
+            "flags": 1,
+            "eventId": "action-4"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              63272
+            ],
+            "characters": [
+              63272
+            ],
+            "keyCode": 117,
+            "modifiers": 9437184,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-4",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Tab",
+            "key": "tab",
+            "code": 48,
+            "flags": 1,
+            "eventId": "action-5"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              9
+            ],
+            "characters": [
+              9
+            ],
+            "keyCode": 48,
+            "modifiers": 1048576,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-5",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Escape",
+            "key": "escape",
+            "code": 53,
+            "flags": 1,
+            "eventId": "action-6"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              27
+            ],
+            "characters": [
+              27
+            ],
+            "keyCode": 53,
+            "modifiers": 1048576,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-6",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Home",
+            "key": "home",
+            "code": 115,
+            "flags": 1,
+            "eventId": "action-7"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              63273
+            ],
+            "characters": [
+              63273
+            ],
+            "keyCode": 115,
+            "modifiers": 9437184,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-7",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "End",
+            "key": "end",
+            "code": 119,
+            "flags": 1,
+            "eventId": "action-8"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              63275
+            ],
+            "characters": [
+              63275
+            ],
+            "keyCode": 119,
+            "modifiers": 9437184,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-8",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Page Up",
+            "key": "pageup",
+            "code": 116,
+            "flags": 1,
+            "eventId": "action-9"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              63276
+            ],
+            "characters": [
+              63276
+            ],
+            "keyCode": 116,
+            "modifiers": 9437184,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-9",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Page Down",
+            "key": "pagedown",
+            "code": 121,
+            "flags": 1,
+            "eventId": "action-10"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              63277
+            ],
+            "characters": [
+              63277
+            ],
+            "keyCode": 121,
+            "modifiers": 9437184,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-10",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Left Arrow",
+            "key": "arrowleft",
+            "code": 123,
+            "flags": 1,
+            "eventId": "action-11"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              63234
+            ],
+            "characters": [
+              63234
+            ],
+            "keyCode": 123,
+            "modifiers": 9437184,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-11",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Right Arrow",
+            "key": "arrowright",
+            "code": 124,
+            "flags": 1,
+            "eventId": "action-12"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              63235
+            ],
+            "characters": [
+              63235
+            ],
+            "keyCode": 124,
+            "modifiers": 9437184,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-12",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Down Arrow",
+            "key": "arrowdown",
+            "code": 125,
+            "flags": 1,
+            "eventId": "action-13"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              63233
+            ],
+            "characters": [
+              63233
+            ],
+            "keyCode": 125,
+            "modifiers": 9437184,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-13",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "Up Arrow",
+            "key": "arrowup",
+            "code": 126,
+            "flags": 1,
+            "eventId": "action-14"
+          },
+          "actual": {
+            "handled": true,
+            "charactersIgnoringModifiers": [
+              63232
+            ],
+            "characters": [
+              63232
+            ],
+            "keyCode": 126,
+            "modifiers": 9437184,
+            "postedGlobally": false
+          },
+          "events": [
+            {
+              "sessionId": "native-fixture",
+              "revision": 1,
+              "eventId": "action-14",
+              "kind": "menuAction",
+              "clickType": "left-click"
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "events": [
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-0",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-1",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-2",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-3",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-4",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-5",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-6",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-7",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-8",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-9",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-10",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-11",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-12",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-13",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        },
+        {
+          "sessionId": "native-fixture",
+          "revision": 1,
+          "eventId": "action-14",
+          "kind": "menuAction",
+          "clickType": "left-click"
+        }
+      ],
+      "errors": [],
+      "checksPassed": true,
+      "closed": true,
+      "restored": true,
+      "observer": {
+        "installed": true,
+        "scope": "Current owned process only; no global event posting or accessibility access"
+      },
+      "initial": {
+        "records": [
+          {
+            "autoenablesItems": false,
+            "frame": [
+              0,
+              -33,
+              138,
+              33
+            ],
+            "tooltip": "Owned Native Menu Verification",
+            "windowVisible": true,
+            "displayId": 0,
+            "length": 121.8447265625,
+            "removed": false,
+            "title": "TT Menu Proof",
+            "imagePresent": true,
+            "geometry": {
+              "auxiliaryTopRightArea": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "safeAreaInsets": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "screenFrame": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "screenVisibleFrame": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "auxiliaryTopLeftArea": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "buttonFrame": [
+                8,
+                -27.5,
+                122,
+                22
+              ],
+              "onActiveSpace": false,
+              "occlusionVisible": false
+            },
+            "visible": true,
+            "rows": [
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Base Command",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": true,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Option Alternate",
+                "modifiers": 1572864,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Return",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  13
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Backspace",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  8
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Forward Delete",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  127
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Tab",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  9
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Escape",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  27
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Home",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  63273
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "End",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  63275
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Page Up",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  63276
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Page Down",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  63277
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Left Arrow",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  63234
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Right Arrow",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  63235
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Down Arrow",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  63233
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Up Arrow",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  63232
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": false,
+                "children": [],
+                "separator": true,
+                "title": "",
+                "modifiers": 1048576,
+                "actionPresent": false,
+                "targetPresent": false,
+                "tooltip": "",
+                "keyUnits": [],
+                "imagePresent": false
+              },
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [
+                  {
+                    "alternate": false,
+                    "enabled": true,
+                    "children": [],
+                    "separator": false,
+                    "title": "Nested Action",
+                    "modifiers": 0,
+                    "actionPresent": true,
+                    "targetPresent": true,
+                    "tooltip": "",
+                    "keyUnits": [],
+                    "imagePresent": false
+                  }
+                ],
+                "separator": false,
+                "title": "Nested Menu",
+                "modifiers": 0,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [],
+                "imagePresent": false
+              }
+            ],
+            "menuAttached": true
+          }
+        ]
+      },
+      "invalidSnapshotPreserved": true,
+      "updated": {
+        "records": [
+          {
+            "autoenablesItems": false,
+            "frame": [
+              657,
+              949,
+              180,
+              33
+            ],
+            "tooltip": "Updated Tooltip",
+            "windowVisible": true,
+            "displayId": 1,
+            "length": 163.51708984375,
+            "removed": false,
+            "title": "Updated Native Menu",
+            "imagePresent": true,
+            "geometry": {
+              "auxiliaryTopRightArea": [
+                848,
+                950,
+                664,
+                32
+              ],
+              "safeAreaInsets": [
+                32,
+                0,
+                0,
+                0
+              ],
+              "screenFrame": [
+                0,
+                0,
+                1512,
+                982
+              ],
+              "screenVisibleFrame": [
+                0,
+                0,
+                1512,
+                949
+              ],
+              "auxiliaryTopLeftArea": [
+                0,
+                950,
+                663,
+                32
+              ],
+              "buttonFrame": [
+                665,
+                954.5,
+                163.5,
+                22
+              ],
+              "onActiveSpace": false,
+              "occlusionVisible": false
+            },
+            "visible": true,
+            "rows": [
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Base Command",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": true,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Option Alternate",
+                "modifiers": 1572864,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              }
+            ],
+            "menuAttached": true
+          }
+        ]
+      },
+      "settled": {
+        "records": [
+          {
+            "autoenablesItems": false,
+            "frame": [
+              615,
+              949,
+              180,
+              33
+            ],
+            "tooltip": "Updated Tooltip",
+            "windowVisible": true,
+            "displayId": 1,
+            "length": 163.51708984375,
+            "removed": false,
+            "title": "Updated Native Menu",
+            "imagePresent": true,
+            "geometry": {
+              "auxiliaryTopRightArea": [
+                848,
+                950,
+                664,
+                32
+              ],
+              "safeAreaInsets": [
+                32,
+                0,
+                0,
+                0
+              ],
+              "screenFrame": [
+                0,
+                0,
+                1512,
+                982
+              ],
+              "screenVisibleFrame": [
+                0,
+                0,
+                1512,
+                949
+              ],
+              "auxiliaryTopLeftArea": [
+                0,
+                950,
+                663,
+                32
+              ],
+              "buttonFrame": [
+                623,
+                954.5,
+                163.5,
+                22
+              ],
+              "onActiveSpace": false,
+              "occlusionVisible": false
+            },
+            "visible": true,
+            "rows": [
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Base Command",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": true,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Option Alternate",
+                "modifiers": 1572864,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              }
+            ],
+            "menuAttached": true
+          }
+        ]
+      },
+      "compact": {
+        "records": [
+          {
+            "autoenablesItems": false,
+            "frame": [
+              747,
+              949,
+              48,
+              33
+            ],
+            "tooltip": "Native Interaction Proof",
+            "windowVisible": true,
+            "displayId": 1,
+            "length": 32,
+            "removed": false,
+            "title": "",
+            "imagePresent": true,
+            "geometry": {
+              "auxiliaryTopRightArea": [
+                848,
+                950,
+                664,
+                32
+              ],
+              "safeAreaInsets": [
+                32,
+                0,
+                0,
+                0
+              ],
+              "screenFrame": [
+                0,
+                0,
+                1512,
+                982
+              ],
+              "screenVisibleFrame": [
+                0,
+                0,
+                1512,
+                949
+              ],
+              "auxiliaryTopLeftArea": [
+                0,
+                950,
+                663,
+                32
+              ],
+              "buttonFrame": [
+                755,
+                954.5,
+                32,
+                22
+              ],
+              "onActiveSpace": false,
+              "occlusionVisible": false
+            },
+            "visible": true,
+            "rows": [
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Base Command",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": true,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Option Alternate",
+                "modifiers": 1572864,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              }
+            ],
+            "menuAttached": true
+          }
+        ]
+      },
+      "afterClose": {
+        "records": [
+          {
+            "autoenablesItems": false,
+            "frame": [
+              747,
+              949,
+              48,
+              33
+            ],
+            "tooltip": "Native Interaction Proof",
+            "windowVisible": false,
+            "displayId": 1,
+            "length": 32,
+            "removed": true,
+            "title": "",
+            "imagePresent": true,
+            "geometry": {
+              "auxiliaryTopRightArea": [
+                848,
+                950,
+                664,
+                32
+              ],
+              "safeAreaInsets": [
+                32,
+                0,
+                0,
+                0
+              ],
+              "screenFrame": [
+                0,
+                0,
+                1512,
+                982
+              ],
+              "screenVisibleFrame": [
+                0,
+                0,
+                1512,
+                949
+              ],
+              "auxiliaryTopLeftArea": [
+                0,
+                950,
+                663,
+                32
+              ],
+              "buttonFrame": [
+                755,
+                954.5,
+                32,
+                22
+              ],
+              "onActiveSpace": false,
+              "occlusionVisible": false
+            },
+            "visible": true,
+            "rows": [
+              {
+                "alternate": false,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Base Command",
+                "modifiers": 1048576,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              },
+              {
+                "alternate": true,
+                "enabled": true,
+                "children": [],
+                "separator": false,
+                "title": "Option Alternate",
+                "modifiers": 1572864,
+                "actionPresent": true,
+                "targetPresent": true,
+                "tooltip": "",
+                "keyUnits": [
+                  107
+                ],
+                "imagePresent": false
+              }
+            ],
+            "menuAttached": true
+          }
+        ]
+      },
+      "retiredKey": {
+        "handled": true,
+        "charactersIgnoringModifiers": [
+          107
+        ],
+        "characters": [
+          107
+        ],
+        "keyCode": 40,
+        "modifiers": 1048576,
+        "postedGlobally": false
+      },
+      "retiredCallbacksBlocked": true,
+      "restoration": {
+        "removed": 1,
+        "restored": true
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/codex-clipboard-84fe85a2-91a3-4472-9b37-dba3f3a82163.png",
+      "sha256": "6ac83f785bdbf17bbb7cceca604ecd9ed6f65e738e43578425a921335fbbeec2",
+      "pixels": [
+        1744,
+        1704
+      ],
+      "source": "User-supplied screenshot; not recaptured or republished"
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/codex-clipboard-18b4464f-cec8-46fb-9e14-43ca0a56f96e.png",
+      "sha256": "a12ee633134c525f53d9c300f36aa170f190d476ac987604b0baee5f8925c1de",
+      "pixels": [
+        3022,
+        1964
+      ],
+      "source": "User-supplied screenshot; not recaptured or republished"
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/codex-clipboard-c95d5715-04e2-4be8-8379-5d005328f003.png",
+      "sha256": "e1ab200f6c0e148e74d1b8c4d1324e3e15fa829d565cf3814e368cad3a7c7c70",
+      "pixels": [
+        3024,
+        1964
+      ],
+      "source": "User-supplied screenshot; not recaptured or republished"
+    }
+  ],
+  "sources": [
+    {
+      "path": "scripts/raycast-native-menu-observer.mm",
+      "sha256": "5a8016b947912e38565543d3714d9bc62072fff5bdfd62a5b6e80d9dcc452665"
+    },
+    {
+      "path": "scripts/raycast-native-menu-proof.mjs",
+      "sha256": "8a2468dc5932f37a1a2bf773f4e9e957cea7d8ec3370af7c072242aa3aaa60ad"
+    },
+    {
+      "path": "scripts/user-raycast-native-interaction-proof.mjs",
+      "sha256": "5f12d96963700cf2089d20d153243387d1db22ea231575b867cfbccc7edcf6b7"
+    },
+    {
+      "path": "tests/user-raycast-native-interaction-proof.test.ts",
+      "sha256": "197fad7c0be646cf6cc8d649cc74201d166fe9156c7dc3cf8c7f5f18e69334e8"
+    }
+  ],
+  "diagnosis": {
+    "observed": "In the independent compact diagnostic, the button occupies x=755..787 in the top menu strip. Public AppKit auxiliary areas end at x=663 on the left and start at x=848 on the right. The entire reported button lies in that gap; occlusionVisible and onActiveSpace are false.",
+    "inference": "The camera-cutout area and crowded right-hand menu bar explain the likely missing icon. This diagnostic is a separate run, not direct instrumentation of the screenshot run. Native visible/windowVisible booleans alone do not establish human visibility.",
+    "pending": "User asked to make room by hiding a few optional menu-bar icons before a fresh supervised retry. No unrelated menu-bar settings or apps changed."
+  },
+  "verification": {
+    "focused": {
+      "command": ".stage/node-runtime/bin/node --test tests/user-raycast-native-interaction-proof.test.ts tests/user-raycast-main-display-proof.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-mac-menu.test.ts",
+      "passed": 33,
+      "failed": 0,
+      "log": {
+        "path": "/tmp/raycast-native-geometry-focused-20261029.log",
+        "sha256": "b90f5438fa36ab97cb8ecbccf2c9d85403de820e6939afc005883b95ae01f61c"
+      }
+    },
+    "typecheck": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exitCode": 0,
+      "log": {
+        "path": "/tmp/raycast-native-geometry-typecheck-20261029.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "review": {
+      "path": "/tmp/raycast-native-geometry-review-20261029.json",
+      "sha256": "e77dcef7f9d7efdd8edcd2948fbd99c3ab4576fb155cf0a19dfefdc7e5129082",
+      "confirmedFindingsCount": 0
+    },
+    "nativeCompilation": "Actual owned Electron diagnostic compiled the observer with -Wall -Wextra -Werror, loaded the unchanged production native module, and restored the observer after closing the menu.",
+    "tdd": "No product behavior was changed. This is additional read-only diagnostic instrumentation; actual native compilation/readback and existing focused checks verify it. No new synthetic unit test or product-fix RED is claimed."
+  },
+  "limitations": [
+    "The three guided runs contain no actual menu, shortcut, chooser or tracking events; no success signal was written.",
+    "The diagnostic uses local never-posted key equivalents, not physical keyboard input or popup clicks.",
+    "The latest forced guided timeout has closed=false; successful process cleanup is not native-controller-close evidence.",
+    "The native/physical/accessibility/system-installed/provider/human/full-goal requirements remain open.",
+    "Production code, installed app, prior private Mac package and the nine exact approved extension digests are unchanged."
+  ]
+}

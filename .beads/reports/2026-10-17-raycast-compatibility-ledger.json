@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 guided-native fixture707d0c80: visible760x740 window,shortTTstatuslabel,six inert onscreen steps;36focused/noEmit/review0. Guided PTGpWn/boj9eX both timedout without menu/track/file events,5actors each stopped/protected unchanged. User did not see original menu; current visibility answer pending; CUA bring-forward refused due inactive control session. Product/private package af3fd45b and prior121app/53commandactor proofs unchanged. 751sourcepins37groups131clauses253verificationentries; native/provider/installed/human/fullgoal incomplete.",
+  "checkpoint": "October29 native placement6cb3b0af: compact diagnostic button in public camera-cutout gap;15local never-posted keys/33focused/noEmit/review0. Three guided runs0real menu/tracking/file events;5actors each stopped; diagnostic7actors stopped/4782protected unchanged.751pins37groups131clauses254verificationentries; native/provider/installed/human/fullgoal incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -2973,11 +2973,11 @@
     },
     {
       "path": "scripts/raycast-native-menu-observer.mm",
-      "sha256": "8091e3808b6f53abe0028468252eb8a107efa1194666ac9ed9cf14920940ca5e"
+      "sha256": "5a8016b947912e38565543d3714d9bc62072fff5bdfd62a5b6e80d9dcc452665"
     },
     {
       "path": "scripts/raycast-native-menu-proof.mjs",
-      "sha256": "6234c09b692acf3e691731417a89bf5c45a3d5c9b1b3bd3b43014655d148ed1f"
+      "sha256": "8a2468dc5932f37a1a2bf773f4e9e957cea7d8ec3370af7c072242aa3aaa60ad"
     },
     {
       "path": "scripts/raycast-packaged-desktop-proof.mjs",
@@ -3065,11 +3065,11 @@
     },
     {
       "path": "scripts/user-raycast-native-interaction-proof.mjs",
-      "sha256": "a2c8f646a71292c035f336b7b9a12c90f02cf08990b3509b4f20c6baaa43041c"
+      "sha256": "5f12d96963700cf2089d20d153243387d1db22ea231575b867cfbccc7edcf6b7"
     },
     {
       "path": "tests/user-raycast-native-interaction-proof.test.ts",
-      "sha256": "c987f577d85ace955555bdc850294d8f897b42ce88193206b1a57d32f12faac3"
+      "sha256": "197fad7c0be646cf6cc8d649cc74201d166fe9156c7dc3cf8c7f5f18e69334e8"
     },
     {
       "path": "tests/user-raycast-foreground-owner.test.ts",
@@ -13256,6 +13256,16 @@
       "proofSha256": "7596d954bc8c25fa1e82b6a9a9fe52857203baa2a44ac9683f4a2599ebcd6e15",
       "result": "Native focus/menu/file approval and manual guidance received. Fixture guide/short title/approved visible window added with behavioral RED,36focused/noEmit/review0. Own window and guide inspected. Two guided attempts recorded no native action/tracking; both fully stopped5observed actors each with protected files unchanged.",
       "limitations": "User could not see original menu. Current window/menu visibility answer pending. Native control raise refused because tool session inactive; no required get_app_state available. No successful native menu/file/keyboard/controller-close or installed/human/full acceptance."
+    },
+    "nativeMenuPlacementDiagnostic": {
+      "date": "2026-10-29",
+      "checkpoint": "6cb3b0af88336cede85542c9b1bba38f5071c621",
+      "issue": "tockteam-qwzg.8.14.2.1.4",
+      "report": ".beads/reports/2026-10-29-raycast-native-menu-placement.md",
+      "proof": ".beads/reports/2026-10-29-raycast-native-menu-placement.json",
+      "proofSha256": "04ce3823806d4097188a16f3fbae3c662cd5d5883a2863ac973dfc3295ef97f9",
+      "result": "Independent owned AppKit geometry places compact button wholly in camera-cutout gap. 15 local never-posted keys pass; controller closed/observer restored;7actors stopped/4782protected unchanged. Three guided runs have0native interactions and5actors each stopped; user screenshots show guide window.33focused/noEmit0/independent review0. Read-only diagnostic code only.",
+      "limitations": "Separate diagnostic from screenshot runs. Reported geometry supports cutout/crowding inference, not physical visibility or native popup/keyboard/file/accessibility/human/full acceptance. Await room in menu bar and fresh real interaction."
     }
   },
   "requirements": [
