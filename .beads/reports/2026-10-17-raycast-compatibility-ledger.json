@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 fixture-only22ac18e8: privatechooserstartsinfolderwithsoleapprovedtestfile; exactpath/approval/strictgatesunchanged. FilesystemRED->35focused/noEmit/review0; no nativeuserreplay. Prioractualall6interactions/nativeclose/5actorsstopped preserved; strictcaptureFALSE due earlier rejectedwrongtestfile.751pins37groups131clauses256verificationentries; native/provider/installed/human/fullgoal incomplete.",
+  "checkpoint": "October29 existing-state baseline11c62e4d:65nearcapacityemptyprivatefolders cause2724msrestore/2791msrefresh sourceeventloop pauses;2P2unfixed,follow-up.8.13.8.1.6open. Two3.287GBfixturesremoved/2actorsstopped/allprotectedunchanged.752pins37groups131clauses257verificationentries; fullgoal false.",
   "goal": {
     "active": true,
     "id": null,
@@ -1484,7 +1484,8 @@
     },
     {
       "path": "scripts/user-raycast-roster-benchmark.mjs",
-      "sha256": "a5054973584a4e39a3d5641fbd3e5f422f3620371ca5e187b536ae149e114949"
+      "sha256": "3fa15c4551384d66056530dd913489b0ab6db6cff650db8a549b0cbe9b38c37f",
+      "bytes": 26865
     },
     {
       "path": "tests/user-raycast-install-selection.test.ts",
@@ -3077,6 +3078,11 @@
       "path": "tests/user-raycast-foreground-owner.test.ts",
       "sha256": "6e60bd0b22e350cb5f5bcd5a8e49526de133b501290b0cd25be9500cae955cc9",
       "bytes": 4565
+    },
+    {
+      "path": "tests/user-raycast-roster-benchmark.test.ts",
+      "sha256": "05aa69943fa46eb65fae26a9e228de1e021b80714af94e53f6f06f6bd54ea9c1",
+      "bytes": 1600
     }
   ],
   "verification": {
@@ -13288,6 +13294,16 @@
       "proofSha256": "33a3cf9c9fa08176c7b4dfd35e8f5f26c3f11d27d0a2079b53c0a12da6ecdc8c",
       "result": "Private approved fixture moved to its own folder; HTML guide stays outside picker initial folder. Exact-path guard, manifest hashes, approval and strict completion unchanged. Public filesystem RED->35focusedGREEN/noEmit/review0; generatedMain compiles.",
       "limitations": "Offline preparation/compilation only; no new native/user replay. Prior actual all6 interactions preserved with strict resultfalse. Native/installed/provider/human/whole-goal acceptance remains open."
+    },
+    "existingStateRosterBaseline": {
+      "date": "2026-10-29",
+      "checkpoint": "11c62e4d2006e87ad9b3c843f9e5fc09510ceefe",
+      "issue": "tockteam-qwzg.8.13.8.1.5",
+      "report": ".beads/reports/2026-10-29-raycast-existing-state-roster.md",
+      "proof": ".beads/reports/2026-10-29-raycast-existing-state-roster.json",
+      "proofSha256": "75838204fd668dfe0bd33e4d8006f6f7f29f98919c7bfdccc24112edb4252253",
+      "result": "Same-tool65nearcapacitycurrentprevious comparison: empty-state restoregap2723.9ms andMainrefresh2790.7ms, versus79.3/76.7msoriginal. Two reproducedP2 findings unfixed. Source CLI RED->smokeGREEN/noEmit/review0;2benchmarkactors stopped/both3.287GBfixtures removed/allprotectedunchanged.",
+      "limitations": "Warm plainNode source-path fixture; no GUI/native/runtime execution, active64menu/private functional metadata/installed acceptance. Full authentication must remain; yielding restore follow-up.6 open."
     }
   },
   "requirements": [
