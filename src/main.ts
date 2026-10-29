@@ -2604,8 +2604,11 @@ function initializeLauncher(): void {
       },
       isOwnerCurrent: owner => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId),
       foregroundOwner: async (_owner, isCurrent, signal) => {
+        // Authenticated inactive checks may navigate their own palette while
+        // preference, consent and native-effect providers keep their deny guards.
         const current = () => !quitting && !signal?.aborted && (isCurrent ? userRaycastSelection !== undefined && !userRaycastSelection.busy
-          && !userRaycastSelection.preferencesOpen && !userRaycastSourceBusy && !trustedRaycastDenyEffectsProofEnabled && isCurrent() : true)
+          && !userRaycastSelection.preferencesOpen && !userRaycastSourceBusy
+          && (!trustedRaycastDenyEffectsProofEnabled || launcherProofMode.installedFirstUse && launcherInactiveVisualProofEnabled) && isCurrent() : true)
         if (!current()) throw Error('Extension preferences are unavailable or already open')
         await launcherController?.show(current, { focusSearch: false })
         const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
