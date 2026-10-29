@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October 29: Mac public system ICNS, passive SVG export headers and initial dropdown selection races fixed at 07592222. Final380 focused/13 proof-helper/noEmit pass; actual reviewed Kill Process row and Actions shown with controlled missing icon, final dark Main/CDP screenshots accepted after cleanup. 738 pins, 37 groups and 131 clauses; all229 prior verification entries preserved. Four headless and six GUI attempts terminal, no reviewed output or protected file changes. VS Code fixture filter/populated row and other real-command/action/native/provider/Linear/final build/installed/human/full-goal gates remain open.",
+  "checkpoint": "October 29: controlled reviewed VS Code index now shows one private test project and Actions menu at c2ab864f; real project/app/clipboard effects not invoked. Two incomplete fixture attempts and final success stopped32 observed actors,4712 protected files unchanged each.33 proof-tool/renderer checks and noEmit pass.739 source pins/37 groups/131 clauses/231 entries, all230 prior entries preserved. Translation/color/actions/provider/Linear/native/final build/installed/human/full-goal gates remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -3005,7 +3005,7 @@
     },
     {
       "path": "scripts/user-raycast-reviewed-command-proof.mjs",
-      "sha256": "9f0327b8ad551def6173d0843cf7c535709fddd9eda4823070bab5dc7329e0bd"
+      "sha256": "ec260814bbe0875794f61dbf193e552108d83d0c986f6e786a143a2df31bdbcf"
     },
     {
       "path": "src/user-raycast-system-icon-contract.ts",
@@ -3022,6 +3022,10 @@
     {
       "path": "tests/user-raycast-field-retry-manager.test.ts",
       "sha256": "415717398558db0b46e6e8254ba10180157784c674a382995b320d2b09acae71"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "sha256": "c2fd49c97c224984b12030df057bf939f836133a64098c270c5634668e15eed2"
     }
   ],
   "verification": {
@@ -12830,6 +12834,38 @@
       "allUIActorsStopped": 66,
       "focused": 380,
       "proofHelpers": 13,
+      "fullAcceptance": false
+    },
+    "approvedReviewedVSCodeProject": {
+      "sourcePinReconciliation": "Previously unpinned existing search-dropdown-renderer test is now pinned; the final scene already protected it independently. Initial publication asserted two existing pins changed, resumed exact already published bytes after identifying this one added pin. No overwrite or repeated execution.",
+      "addedSourcePin": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "issue": "tockteam-qwzg.7.28.5",
+      "sourceCheckpoint": "c2ab864f9401b98410a23593ff2e6ab056374145",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-vscode-fixture.md",
+        "bytes": 2816,
+        "sha256": "ebdefd0ea6ba83c3025511d13a54a07a00e1432b7cb602506eaa87337cbb5d8b"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-reviewed-commands/vscode/proof.json",
+        "bytes": 3693338,
+        "sha256": "438e6cd53300f0040cff67f52d2b9eca17e60de6842ffaa1cf9b58a77b816e2a"
+      },
+      "captures": [
+        {
+          "path": ".beads/reports/2026-10-29-raycast-reviewed-commands/vscode/command-dark.png",
+          "bytes": 236939,
+          "sha256": "adea08627a4c1656c70e6cfc438085dcfa7ea3b5f70e9efd1d04e736e7880540"
+        },
+        {
+          "path": ".beads/reports/2026-10-29-raycast-reviewed-commands/vscode/actions-dark.png",
+          "bytes": 179026,
+          "sha256": "22b57a8ec0261e10221794c6fef452870ce340e39ca8412e3db2c4ac9302f480"
+        }
+      ],
+      "actorsStopped": 32,
+      "focused": 33,
+      "effectsInvoked": false,
       "fullAcceptance": false
     }
   },
