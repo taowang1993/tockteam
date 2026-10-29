@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-29",
+  "sourceCheckpoint": "c9c7a8159de5bd2aec1cf431161678ef19fdf66d",
+  "rootSourceCheckpoint": "59a82fddcc993e9c21e97b636873681a06246839",
+  "productSourceChangedAfterRoot": false,
+  "proofOnlyChangesAfterRoot": [
+    "scripts/user-raycast-native-interaction-proof.mjs",
+    "tests/user-raycast-native-interaction-proof.test.ts"
+  ],
+  "counts": {
+    "selectedFiles": 801,
+    "total": 5480,
+    "passed": 5434,
+    "failed": 1,
+    "skipped": 45,
+    "cancelled": 0
+  },
+  "root": {
+    "exitCode": 1,
+    "actorsStopped": 1829,
+    "cleanupPassed": true,
+    "remainingOwned": [],
+    "markers": [],
+    "integrity": {
+      "headUnchanged": true,
+      "status": "",
+      "counts": {
+        "tracked": 4567,
+        "outputs": 205,
+        "selectedStage": 5
+      },
+      "changes": {
+        "tracked": [],
+        "outputs": [],
+        "selectedStage": []
+      },
+      "sourceSha256": "64a4190d844803cc4474097f5d265719fb4c82ad2eec5c5e49a694ab67f7c36c"
+    },
+    "excluded": [
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "files": [
+      {
+        "path": ".cache/raycast-root-current-final-r3-20261029.noindex/selection.json",
+        "sha256": "3d975840acdff8073c381933369d2f06b62129491425b1e5425975820dfbd517"
+      },
+      {
+        "path": ".cache/raycast-root-current-final-r3-20261029.noindex/root.log",
+        "sha256": "dc115a42454e2f7839bd54bba2fda346461ffa44df8425d534f149412c97445a"
+      },
+      {
+        "path": ".cache/raycast-root-current-final-r3-20261029.noindex/root-result.json",
+        "sha256": "58cae2efe00695de56e5132f41d755ede2dd3a3f3ac850e517cd103a44a6ad0f"
+      },
+      {
+        "path": ".cache/raycast-root-current-final-r3-20261029.noindex/typecheck-result.json",
+        "sha256": "da955917a887bafab1037d17078380ea3033e008d7ae1e4bce4690b1965c3441"
+      },
+      {
+        "path": ".cache/raycast-root-current-final-r3-20261029.noindex/integrity.json",
+        "sha256": "aee7a9a7703fb49c39ba7eba9475e46e9b1365b318c0fd2ba426362b46b86230"
+      }
+    ],
+    "blockedCheck": {
+      "path": "tests/tocktutor-graph-validation-contrast.test.ts:14",
+      "reason": "Require an extended_display-owned check runner",
+      "guardBypassed": false
+    }
+  },
+  "fixtureFix": {
+    "checkpoint": "c9c7a8159de5bd2aec1cf431161678ef19fdf66d",
+    "meaningfulAdmissionRed": {
+      "path": "/tmp/raycast-native-fixture-admission-red-20261029.log",
+      "sha256": "5fbbb321513d5b68f87c26f0392212152788dfc4cd2f93edf4d867e27800b4c8"
+    },
+    "green": {
+      "path": "/tmp/raycast-native-fixture-admission-green-20261029.log",
+      "sha256": "3b1174f54841a10aa7ac96b1b5aba6b96a106af847bcabd89da398348aa1fb67"
+    },
+    "greenCount": 35,
+    "typecheckExit": 0,
+    "typecheck": {
+      "path": "/tmp/raycast-native-fixture-typecheck-20261029.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "productionValidatorUnchanged": true
+  },
+  "nativeAuthorization": {
+    "question": "May I briefly focus the disposable test app on your main display and use its own menu clicks, keyboard shortcuts, and file chooser? I’ll choose or cancel only a file created for this test.",
+    "answer": "Allow These Mac Checks",
+    "date": "2026-10-29"
+  },
+  "nativeAttempts": [
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-uFplZv",
+      "revision": "59a82fddcc993e9c21e97b636873681a06246839",
+      "result": {
+        "path": "/private/tmp/raycast-main-display.noindex-uFplZv/result.json",
+        "sha256": "defea4e3b3967fe248872173f56b486ca5cbc76e815bb4449c2904a873f60700"
+      },
+      "stopObservation": {
+        "path": "/private/tmp/raycast-main-display.noindex-uFplZv/capture-stop-observation.json",
+        "sha256": "ff5c7ac16b7c714bea149e36eb6ad272512440848aeb0ea883b93a1203bac0bb"
+      },
+      "actorsStopped": 5,
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "changedProtectedFiles": 0,
+      "securityAgentAppeared": false,
+      "disposition": "Fixture rejected nonnumeric handles before any CUA binding or input. Fixed in c9c7a815.",
+      "driverObservation": null
+    },
+    {
+      "root": "/private/tmp/raycast-main-display.noindex-XkQ2ub",
+      "revision": "c9c7a8159de5bd2aec1cf431161678ef19fdf66d",
+      "result": {
+        "path": "/private/tmp/raycast-main-display.noindex-XkQ2ub/result.json",
+        "sha256": "8a09378ecaac23d4fa529cc75ebb227d3dd74ca5a41ff1fce5e7cd2d0d74b12e"
+      },
+      "stopObservation": {
+        "path": "/private/tmp/raycast-main-display.noindex-XkQ2ub/capture-stop-observation.json",
+        "sha256": "dd949c339c72b1e84fbdd8a4be4e2ce4f65879b363d18ef207db7dcd7a1027d3"
+      },
+      "actorsStopped": 5,
+      "remainingOwned": [],
+      "unownedMarkerMatches": [],
+      "checksPassed": false,
+      "cleanupPassed": true,
+      "changedProtectedFiles": 0,
+      "securityAgentAppeared": false,
+      "disposition": "Exact app window verified. Own heading clicked and Cmd+K sent with menu closed; no action callback. CUA omitted the status item from AX and its app-only screenshot. Menu, Option/nested action and file chooser remain unverified.",
+      "driverObservation": {
+        "exactWindowTitleVerified": true,
+        "initialFullPathBindingTimedOut": true,
+        "bundleIdAmbiguous": true,
+        "fullPathRetrySucceeded": true,
+        "ownWindowHeadingClicked": true,
+        "closedMenuCmdKSent": true,
+        "callbackObserved": false,
+        "statusItemAbsentFromAppAX": true,
+        "appScreenshotExcludedMenuBar": true,
+        "systemMenuHostNotInAppInventory": true,
+        "menuClicksPerformed": false,
+        "fileDialogOpened": false
+      }
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "scripts/user-raycast-native-interaction-proof.mjs",
+      "sha256": "4ffb6ec85c99ac456d19e78d27f7369967ec058ebfdbaea4ac1d704bd3c00bc4"
+    },
+    {
+      "path": "tests/user-raycast-native-interaction-proof.test.ts",
+      "sha256": "3ab83b14daf18443feaccc2443102b93291504ae027ebd1acc1f5f8db750848d"
+    }
+  ],
+  "confirmedProductFindings": 0,
+  "fixedProofFixtureFindings": 1,
+  "installed": false,
+  "goalComplete": false
+}

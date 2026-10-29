@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 authenticatedinactivepaletteguard sourcefix+130affected/noEmit/review0. Interim e949build/quickstage passes2481inputs205outputs13changed/292383stageunchanged/23actorsstopped, nowrevision-bound pending rebuild. 751pins37groups131members247entries/all246preserved. Earlier800sourcegate predate guardfix; final801gate/build/package/native/provider/installed/human goal incomplete;nativeinputapprovalpending.",
+  "checkpoint": "October29: 751 source pins, 37 groups and 131 member clauses. Current 801-file source selection: 5,434 passes, 45 skips, one unrelated display-guard refusal. Direct noEmit passed. Native interaction approved; fixture handles fixed at c9c7a815 with 35 focused checks/noEmit, but CUA cannot expose the test status item. Both attempts stopped. Current build/package refresh, native/installed/provider/human/full-clause acceptance remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -3065,11 +3065,11 @@
     },
     {
       "path": "scripts/user-raycast-native-interaction-proof.mjs",
-      "sha256": "1c09220155c62250fc24d4df2157d25e0eba22bc876e83df146b935b05fe0e29"
+      "sha256": "4ffb6ec85c99ac456d19e78d27f7369967ec058ebfdbaea4ac1d704bd3c00bc4"
     },
     {
       "path": "tests/user-raycast-native-interaction-proof.test.ts",
-      "sha256": "0b872723a04b8f36c8973eb04fa1855ab11bfe431d300453c7a9517c5ca67b1c"
+      "sha256": "3ab83b14daf18443feaccc2443102b93291504ae027ebd1acc1f5f8db750848d"
     },
     {
       "path": "tests/user-raycast-foreground-owner.test.ts",
@@ -13198,6 +13198,25 @@
       "proofSha256": "3104dccfbe6ece34d8f1101b912173225ec907e4863213f4de7fa019cfac1890",
       "result": "PubliccurrentMainRED->130affectedGREEN/noEmit0,independentreview0. OnlyauthenticatedinstalledFirstUse+inactive maynavigateownpalette withcurrent/signal/busy guards. Native/preference/consent/capture/protocol/shortcutdenyguards retained. Livepackagefocusproofpending.",
       "limitations": "Interim e949build/quickstage2481inputs205outputs13changed/292383stageunchanged/pinnedNode passes23actorsstopped butpredatesthisnewMainfix; notfinalpackage/nativeacceptance."
+    },
+    "currentRootAfterInactivePalette": {
+      "date": "2026-10-29",
+      "checkpoint": "59a82fddcc993e9c21e97b636873681a06246839",
+      "report": ".beads/reports/2026-10-29-raycast-final-source-checks.md",
+      "proof": ".beads/reports/2026-10-29-raycast-final-source-checks.json",
+      "proofSha256": "7ccf1d46730147763b2302f576a5a1c5bf49c477393574205840b3b28215115c",
+      "result": "801 files: 5,434 passes, 45 skips, one unrelated Graph extended-display refusal, no cancelled checks. Direct noEmit passed; protected files unchanged; 1,829 observed root actors and one compiler actor stopped.",
+      "limitations": "Two prohibited native-launch files excluded. Not a full pnpm test pass. Later c9c7a815 changes proof fixture/test only; 35 focused checks and noEmit passed."
+    },
+    "nativeInteractionAttempts": {
+      "date": "2026-10-29",
+      "checkpoint": "c9c7a8159de5bd2aec1cf431161678ef19fdf66d",
+      "issue": "tockteam-qwzg.8.14.2.1.4",
+      "report": ".beads/reports/2026-10-29-raycast-final-source-checks.md",
+      "proof": ".beads/reports/2026-10-29-raycast-final-source-checks.json",
+      "proofSha256": "7ccf1d46730147763b2302f576a5a1c5bf49c477393574205840b3b28215115c",
+      "result": "Native interaction approved. Invalid fixture handles fixed with real admission RED/GREEN. Corrected own app window opened and was identified, but CUA omitted the status item from AX and app-only screenshot. Both attempts fully stopped; no protected changes.",
+      "limitations": "No successful native action, Option/nested callback, selection/cancel or tracking proof. No observed-success signal, native screenshot publication, installed or full-goal acceptance."
     }
   },
   "requirements": [
