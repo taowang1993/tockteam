@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 exact reviewed Chrome/Brew/Kill/VSCode 6 representative controlled actions pass at12f935e1.3batches21actors stopped/4725protected each/9outputs unchanged.2VSCode proof corrections only;0productdefects. No real apps/services/processkill/clipboard/nativeMenus/sheets/network;1Chrome fetch refused.740pins37groups131clauses234entries/all233oldpreserved. Finalsourceaudit/provider/Linear/native/buildstagepackageinstalled/human/fullgoalopen.",
+  "checkpoint": "October29 sourcec2a1917f fixes documented closed Form dropdown/chip horizontal keys;2behavioral REDs->23choice/126affected/6tools/noEmit green. App-scoped real offline child/Manager/renderer main-display passes1dark screenshot;10actors stopped/protected unchanged/noNativeEffects. Provisional pre-fix root interrupted942actors clean; final barrier pending.741pins37groups131clauses235entries/all234preserved/fullfalse.",
   "goal": {
     "active": true,
     "id": null,
@@ -73,7 +73,7 @@
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
-      "sha256": "900bce88d11d09cf356d99e47e3de7f06034f1b59890ca8000b948a124d2b62d"
+      "sha256": "c6105ea4313f664c8f6b3d6ecf68e408ed0d746900b15d987e924ab7de4fcb79"
     },
     {
       "path": "src/user-raycast-files.ts",
@@ -1016,7 +1016,7 @@
     },
     {
       "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
-      "sha256": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee"
+      "sha256": "f6a1bd86244b58d11014edefbd2e219c42346d3360df3bcb6ca0dbebf999ebec"
     },
     {
       "path": "tests/user-raycast-form-renderer.test.ts",
@@ -2955,12 +2955,12 @@
     },
     {
       "path": "scripts/user-raycast-main-display-proof.mjs",
-      "sha256": "ec0eb19715ed2f197aeadd1878d617f58a446d659e533f16039a0dcaa9ae1db0",
+      "sha256": "f66fe713f0dc18543341d70aaa6ca897a70d9dbf33a6df2abd5b1b43504acb61",
       "bytes": 13401
     },
     {
       "path": "tests/user-raycast-main-display-proof.test.ts",
-      "sha256": "4345d4938a9b70b05285481e38cb873d15bc1fb8e63b5dfdf06d0cbaa5217671",
+      "sha256": "43092e6eb6b4ee7421b6ac184595089a025ffc38402225b5da3dd89c34065628",
       "bytes": 2769
     },
     {
@@ -3030,6 +3030,10 @@
     {
       "path": "scripts/user-raycast-controlled-http.cjs",
       "sha256": "8235753c427b20c976b2b1a366aefc8879735280c40b4f0b0b2379cab9c65f4f"
+    },
+    {
+      "path": "scripts/user-raycast-form-keys-proof.mjs",
+      "sha256": "b9309b006578e24eb101f67c343419471395403ba68af428555944929194d0fd"
     }
   ],
   "verification": {
@@ -12948,6 +12952,26 @@
       "allOwnedRunsStopped": true,
       "realNativeEffects": false,
       "fullAcceptance": false
+    },
+    "formHorizontalKeys": {
+      "issue": "tockteam-qwzg.8.3.14.1",
+      "sourceCheckpoint": "c2a1917fc7357eaa4da06a74947805891540e278",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-form-horizontal-keys.md",
+        "sha256": "a28b96fb4c5ad68de5b7e1dca7c052f71ed991ae88b2bae434df67cfef3d3a63"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-form-horizontal-keys/proof.json",
+        "sha256": "b9a05b8dc594769d1cc0b2841d7b56756a8ce927717e3406dfb39dd69a1133ab"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-10-29-raycast-form-horizontal-keys/form-horizontal-keys-dark.png",
+        "sha256": "67b4cfbfecae9315ab0bc9cb1f9c3b097367e4724027482769b2a1bd0028b3a4"
+      },
+      "tests": 126,
+      "proofTools": 6,
+      "actorsStopped": 10,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -13298,7 +13322,14 @@
         "Current displayed primary arrows and cyclic native control Tab access, popup ownership/ShiftTab and final-composition guards; public DOM source checks only.",
         "Default first available entry focus follows current form/field order once, with empty/new-session/replacement handling and explicit-focus/draft/caret preservation; source/DOM evidence only.",
         "Open choice repeated Enter does not commit, and closed Form Dropdown/TagPicker repeated Return/keypad Enter does not reopen; fresh keys still open. Source/DOM proof only."
-      ]
+      ],
+      "currentHorizontalKeys": {
+        "sourceCheckpoint": "c2a1917fc7357eaa4da06a74947805891540e278",
+        "report": ".beads/reports/2026-10-29-raycast-form-horizontal-keys.md",
+        "sourceVerified": true,
+        "appScopedBrowserVerified": true,
+        "nativePhysicalAccessibilityAcceptance": false
+      }
     },
     {
       "id": "forms-date",
@@ -13460,7 +13491,14 @@
         "Current displayed primary arrows and cyclic native control Tab access, popup ownership/ShiftTab and final-composition guards; public DOM source checks only.",
         "Default first available entry focus follows current form/field order once, with empty/new-session/replacement handling and explicit-focus/draft/caret preservation; source/DOM evidence only.",
         "Current Form ownership handles checkbox custom Return, held Enter default/action/choice suppression and IME/prevented/AltGraph precedence at source/DOM scope; actual native keyboard acceptance remains open."
-      ]
+      ],
+      "currentHorizontalKeys": {
+        "sourceCheckpoint": "c2a1917fc7357eaa4da06a74947805891540e278",
+        "report": ".beads/reports/2026-10-29-raycast-form-horizontal-keys.md",
+        "sourceVerified": true,
+        "appScopedBrowserVerified": true,
+        "nativePhysicalAccessibilityAcceptance": false
+      }
     },
     {
       "id": "forms-remembered",
