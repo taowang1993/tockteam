@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 sourcec2a1917f fixes documented closed Form dropdown/chip horizontal keys;2behavioral REDs->23choice/126affected/6tools/noEmit green. App-scoped real offline child/Manager/renderer main-display passes1dark screenshot;10actors stopped/protected unchanged/noNativeEffects. Provisional pre-fix root interrupted942actors clean; final barrier pending.741pins37groups131clauses235entries/all234preserved/fullfalse.",
+  "checkpoint": "October29 current sourcebe32ac3e/c2a1917f: consolidated12command/9approvedoutputs matrix,9Ready+representative controlledactions,3providerregistrations unavailable; actualfreshColorMenu#333 copy/HUD passes4actors4731protected unchanged. Currentmechanicalsource inventories and horizontalfix documented; not full131clause acceptance.741pins37groups236entries/all235preserved. Finalsourcegates/buildstagepackageinstalled/native/provider/human/fullgoal remainopen.",
   "goal": {
     "active": true,
     "id": null,
@@ -12971,6 +12971,24 @@
       "tests": 126,
       "proofTools": 6,
       "actorsStopped": 10,
+      "fullAcceptance": false
+    },
+    "currentControlledCommandMatrix": {
+      "sourceCheckpoint": "be32ac3efe7cf053f6f37296a9d06301e895964b",
+      "report": {
+        "path": ".beads/reports/2026-10-29-raycast-command-matrix.md",
+        "sha256": "c07caeae37865d444a9df2210fa1f7e3bc495c4071d89c520406c3d24d24b5ed"
+      },
+      "proof": {
+        "path": ".beads/reports/2026-10-29-raycast-command-matrix.json",
+        "sha256": "9e5c913cfd566f66bbef17486945cbe20f80c95695bac7cc6219deea0693192e"
+      },
+      "selectedCommands": 12,
+      "ready": 9,
+      "controlledRepresentativeActions": 9,
+      "providerPrerequisites": 3,
+      "realNativeEffects": false,
+      "finalBuildMatrix": false,
       "fullAcceptance": false
     }
   },
