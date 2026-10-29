@@ -5,8 +5,27 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Script } from 'node:vm'
 import { stop, transform } from 'esbuild'
+import { isUserRaycastMenuTree } from '../src/user-raycast-menu.ts'
 
 after(() => stop())
+
+test('native interaction supplies five admitted menu actions before launching an app', async () => {
+  const { nativeInteractionMain } = await import(new URL('../scripts/user-raycast-native-interaction-proof.mjs', import.meta.url).href)
+  const source = nativeInteractionMain('/tmp/native-proof-fixture', {
+    nativeInteraction: true, nativeInteractionApproval: { approved: true, text: 'test approval', date: '2026-10-29' },
+  })
+  const start = source.indexOf('  const item = '), end = source.indexOf('  controller.accept(owner, message);', start)
+  assert.ok(start >= 0 && end > start)
+  const message = JSON.parse(JSON.stringify(new Script(`(() => {${source.slice(start, end)}; return message})()`).runInNewContext()))
+  assert.equal(isUserRaycastMenuTree(message.root), true, 'The real native menu owner must admit the fixture projection')
+  const actions: string[] = []
+  const visit = (node: { props: Record<string, unknown>; children: typeof node[] }) => {
+    if (typeof node.props.actionEventId === 'string') actions.push(node.props.actionEventId)
+    node.children.forEach(visit)
+  }
+  visit(message.root)
+  assert.equal(new Set(actions).size, 5, 'Every distinct fixture interaction must have an admitted action')
+})
 
 test('native interaction Main source compiles and keeps the scene finite and inert', async () => {
   const { nativeInteractionMain } = await import(new URL('../scripts/user-raycast-native-interaction-proof.mjs', import.meta.url).href)

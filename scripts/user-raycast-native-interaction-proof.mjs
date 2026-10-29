@@ -64,8 +64,8 @@ async function chooseFile(event, cancelled) {
 async function onEvent(owner, event) {
   assert.deepEqual(owner, { webContentsId: window.webContents.id })
   assert.equal(event.kind, 'menuAction'); assert.ok(state.events.length < 32, 'Native proof action limit reached'); state.events.push(event.eventId); writeState(); await pageReceipt()
-  if (event.eventId === 'action-file') return chooseFile(event, false)
-  if (event.eventId === 'action-cancel') return chooseFile(event, true)
+  if (event.eventId === 'action-3') return chooseFile(event, false)
+  if (event.eventId === 'action-4') return chooseFile(event, true)
   assert.ok(['action-0', 'action-1', 'action-2'].includes(event.eventId), 'Unexpected proof action')
   acceptOutcome(event); writeState(); await pageReceipt()
 }
@@ -102,7 +102,7 @@ async function run() {
   const item = (label, eventId, shortcut, alternate = false) => ({ type: 'raycast-menu-item', props: { title: label, actionEventId: eventId, ...(shortcut ? { shortcut: JSON.stringify(shortcut) } : {}), ...(alternate ? { isAlternate: true } : {}) }, children: [] })
   const rows = [item('Primary Action', 'action-0', { key: 'k', modifiers: ['cmd'] }), item('Option Alternate', 'action-1', { key: 'k', modifiers: ['cmd', 'opt'] }, true),
     { type: 'raycast-menu-submenu', props: { title: 'Nested Menu' }, children: [item('Nested Action', 'action-2')] },
-    item('Choose Test File', 'action-file'), item('Cancel Test File', 'action-cancel')]
+    item('Choose Test File', 'action-3'), item('Cancel Test File', 'action-4')]
   const message = { type: 'ready', sessionId: 'native-interaction-session', extensionId: 'native-interaction-proof', revision: 1,
     root: { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title: 'TT Native Proof', tooltip: 'Native Interaction Proof' }, children: rows }] } }
   controller.accept(owner, message); await window.webContents.executeJavaScript('document.title=' + JSON.stringify(title)); window.showInactive()
