@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 caf26ada current800file barrier:5477total5431pass1unrelatedGraphdisplayguard45skip,1802+1actorsstopped/4562tracked205dist5stage unchanged/noEmit0. 750pins37groups131members246verificationentries/all245preserved. NewMacbuild/stagepending after FormBackspace/internal-links fixes;nativeinteractionfreshapprovalpending/noapp. Full131clause/native/provider/systeminstalled/human goal incomplete.",
+  "checkpoint": "October29 authenticatedinactivepaletteguard sourcefix+130affected/noEmit/review0. Interim e949build/quickstage passes2481inputs205outputs13changed/292383stageunchanged/23actorsstopped, nowrevision-bound pending rebuild. 751pins37groups131members247entries/all246preserved. Earlier800sourcegate predate guardfix; final801gate/build/package/native/provider/installed/human goal incomplete;nativeinputapprovalpending.",
   "goal": {
     "active": true,
     "id": null,
@@ -36,8 +36,8 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "ccf1fb18ea001e94ec1292fac634a095e2bae88890844d6eb35ef0f0b7641865",
-      "bytes": 277856
+      "sha256": "67a1a673a8408d685cb2d3d0bf38b3e6c42dc72ec1ad11ae969dc8d45feff98a",
+      "bytes": 278099
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -3070,6 +3070,11 @@
     {
       "path": "tests/user-raycast-native-interaction-proof.test.ts",
       "sha256": "0b872723a04b8f36c8973eb04fa1855ab11bfe431d300453c7a9517c5ca67b1c"
+    },
+    {
+      "path": "tests/user-raycast-foreground-owner.test.ts",
+      "sha256": "6e60bd0b22e350cb5f5bcd5a8e49526de133b501290b0cd25be9500cae955cc9",
+      "bytes": 4565
     }
   ],
   "verification": {
@@ -13183,6 +13188,16 @@
       "proofSha256": "add52c73a5c3a276eed734153edb96e2cd0fdf718199ea79bb73e71d42c47be3",
       "result": "800files selected;5477total/5431pass/1unrelatedextendedDisplayguardrefusal/45skip/0cancel. Native2prohibitedfilesexcluded;literalpnpmtestnotpassed. DirectnoEmit0;1802root+1typecheckactorsstopped;4562tracked205dist5stage unchanged.",
       "limitations": "Guardrefusal notproductbug andnotGUIpass; remainingnative/provider/packaged/systeminstalled/human/fullgoal open. Nativeinteractionapprovalpending."
+    },
+    "authenticatedInactivePaletteGuard": {
+      "date": "2026-10-29",
+      "checkpoint": "bfb38f994d5a054e8acf42a4b2a125506d042a52",
+      "issue": "tockteam-qwzg.7.3.2.1",
+      "report": ".beads/reports/2026-10-29-raycast-inactive-palette-guard.md",
+      "proof": ".beads/reports/2026-10-29-raycast-inactive-palette-guard.json",
+      "proofSha256": "3104dccfbe6ece34d8f1101b912173225ec907e4863213f4de7fa019cfac1890",
+      "result": "PubliccurrentMainRED->130affectedGREEN/noEmit0,independentreview0. OnlyauthenticatedinstalledFirstUse+inactive maynavigateownpalette withcurrent/signal/busy guards. Native/preference/consent/capture/protocol/shortcutdenyguards retained. Livepackagefocusproofpending.",
+      "limitations": "Interim e949build/quickstage2481inputs205outputs13changed/292383stageunchanged/pinnedNode passes23actorsstopped butpredatesthisnewMainfix; notfinalpackage/nativeacceptance."
     }
   },
   "requirements": [
