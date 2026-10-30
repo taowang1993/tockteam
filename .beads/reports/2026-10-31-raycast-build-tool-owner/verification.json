@@ -1,0 +1,22 @@
+{
+  "base": "ea985a67a12a55e3614b973860dd73493486048c",
+  "parent": {
+    "tests": 70,
+    "pass": 70,
+    "fail": 0,
+    "receipt": "build-tool-owner-parent-final.tap"
+  },
+  "independent": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "receipt": "build-tool-owner-independent-recheck.tap"
+  },
+  "allThreeReviewReferences": true,
+  "confirmedFindings": 2,
+  "fixedFindings": 2,
+  "remainingConfirmedFindings": 0,
+  "actualProcesses": "Only newly owned first-party private Node/fake tool groups; all stopped",
+  "mainIntegration": false,
+  "fullGoalComplete": false
+}

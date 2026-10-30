@@ -1,0 +1,102 @@
+[
+  {
+    "path": "receipts/build-tool-owner-builder-custody-green.tap",
+    "bytes": 651,
+    "sha256": "9518c2bc8273d3a8c0dcca60a2d65046b288473d0e9330abf366921bac5a53bd"
+  },
+  {
+    "path": "receipts/build-tool-owner-builder-custody-red.tap",
+    "bytes": 2028,
+    "sha256": "7acc369bcaaffe071517cc72595f482c3d8880d25306767bbaf316bf1310e640"
+  },
+  {
+    "path": "receipts/build-tool-owner-cwd-green.tap",
+    "bytes": 219,
+    "sha256": "42daa99b791015a1bfcdc41083a6f35b8edbb868bdad5012a6dba039cdd0a930"
+  },
+  {
+    "path": "receipts/build-tool-owner-cwd-red.tap",
+    "bytes": 921,
+    "sha256": "bae180dc811836dc455fbe571cb0074b99412b88cb668f6a3be815fd3959bd38"
+  },
+  {
+    "path": "receipts/build-tool-owner-first-green.tap",
+    "bytes": 229,
+    "sha256": "77d49c4baa19b859d055ba4e186911fb405575b85fd9aafdf8ef4fffdc61ea09"
+  },
+  {
+    "path": "receipts/build-tool-owner-first-typecheck.txt",
+    "bytes": 3712,
+    "sha256": "a3af00be2b912b7bb8de0bc91bd320ba1078faa9b62b251a59cf3d840df4f702"
+  },
+  {
+    "path": "receipts/build-tool-owner-fixes-green.tap",
+    "bytes": 1150,
+    "sha256": "77f9cbb799beee77802c03dc1cdadd5e2a93a6446fbb7c66aba20987efad3ff5"
+  },
+  {
+    "path": "receipts/build-tool-owner-independent-final.tap",
+    "bytes": 380,
+    "sha256": "a0872bafba671cd78adaf1cb0edcb2f9188495c8ec18807c793f7f7715a37c66"
+  },
+  {
+    "path": "receipts/build-tool-owner-independent-final2.tap",
+    "bytes": 1757,
+    "sha256": "598aa891cd9871ac8f416fadd186f082dc12e1dfba5aa5a29c64354243affe53"
+  },
+  {
+    "path": "receipts/build-tool-owner-independent-recheck.tap",
+    "bytes": 3012,
+    "sha256": "3ca84a80ab310c77a970b576e6f83a2c019137f3df721a42983441bfaba37cb2"
+  },
+  {
+    "path": "receipts/build-tool-owner-luna-final.tap",
+    "bytes": 1476,
+    "sha256": "044394f7876371ab6c81506a68e47ff787a02bceb2174fcf0a304ab0c4c24ae6"
+  },
+  {
+    "path": "receipts/build-tool-owner-luna-final2.tap",
+    "bytes": 1492,
+    "sha256": "52d795d32ea23f397484b10120f2796cc2cef27d8aa41f45c1f11d2acde73581"
+  },
+  {
+    "path": "receipts/build-tool-owner-output-red.tap",
+    "bytes": 1055,
+    "sha256": "f188742b7aa9c005c605abe538db4080fd6e20ef3986fe86432fff51e7c4d030"
+  },
+  {
+    "path": "receipts/build-tool-owner-parent-final.tap",
+    "bytes": 11066,
+    "sha256": "53c4afe1caf17273d6204b56d13d5a9e862c281b111b0ec14ebd2588d53becf4"
+  },
+  {
+    "path": "receipts/build-tool-owner-parent-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/build-tool-owner-process-green.tap",
+    "bytes": 341,
+    "sha256": "626ce420a332471a199f4cb6f7e20f41967ede24b24538f3072dd3aeb6ff110d"
+  },
+  {
+    "path": "receipts/build-tool-owner-red.tap",
+    "bytes": 870,
+    "sha256": "b144cfbe702274670b5d8481c4dd8684a84211844365ab158a12691fc266bb09"
+  },
+  {
+    "path": "receipts/build-tool-owner-regressions-expanded.tap",
+    "bytes": 653,
+    "sha256": "7b8e95f7b918ad2d917332c195e893c0dc98b499fad91755b3c0a13c73be9b7f"
+  },
+  {
+    "path": "receipts/build-tool-owner-source-green.tap",
+    "bytes": 8324,
+    "sha256": "9c9918e12ebb2b6f2f30669af3f9ed6652a30caf20371eb164e105997fb02778"
+  },
+  {
+    "path": "receipts/build-tool-owner-types-green.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

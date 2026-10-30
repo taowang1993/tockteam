@@ -1,0 +1,20 @@
+src/user-raycast-build-tools.ts(31,66): error TS2412: Type 'undefined' is not assignable to type 'Promise<void>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+src/user-raycast-build-tools.ts(43,7): error TS2375: Type '{ child: ChildProcess; writer: Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void; }> | undefined; recorded: false; detach: () => void; }' is not assignable to type 'OwnedTool' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'writer' are incompatible.
+    Type 'Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void; }> | undefined' is not assignable to type 'Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void; }>'.
+      Type 'undefined' is not assignable to type 'Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void; }>'.
+src/user-raycast-build-tools.ts(43,79): error TS2345: Argument of type 'OwnedTool | undefined' is not assignable to parameter of type 'OwnedTool'.
+  Type 'undefined' is not assignable to type 'OwnedTool'.
+src/user-raycast-build-tools.ts(55,66): error TS18048: 'entry' is possibly 'undefined'.
+src/user-raycast-source-build.ts(47,21): error TS2379: Argument of type '{ stage: "install"; file: string; args: string[]; cwd: string; env: NodeJS.ProcessEnv; timeout: number; signal: AbortSignal | undefined; }' is not assignable to parameter of type 'Readonly<{ stage: UserRaycastBuildToolStage; file: string; args: string[]; cwd: string; env: ProcessEnv; timeout: number; signal?: AbortSignal; }>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'signal' are incompatible.
+    Type 'AbortSignal | undefined' is not assignable to type 'AbortSignal'.
+      Type 'undefined' is not assignable to type 'AbortSignal'.
+src/user-raycast-source-build.ts(53,21): error TS2379: Argument of type '{ stage: "build"; file: string; args: string[]; cwd: string; env: NodeJS.ProcessEnv; timeout: number; signal: AbortSignal | undefined; }' is not assignable to parameter of type 'Readonly<{ stage: UserRaycastBuildToolStage; file: string; args: string[]; cwd: string; env: ProcessEnv; timeout: number; signal?: AbortSignal; }>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'signal' are incompatible.
+    Type 'AbortSignal | undefined' is not assignable to type 'AbortSignal'.
+      Type 'undefined' is not assignable to type 'AbortSignal'.
+tests/user-raycast-build-tool-owner-boundaries.test.ts(50,51): error TS2322: Type '{ assertCurrent(): void; beginTool(): { spawned(): never; stopped(): void; notStarted(): void; }; release(): void; }' is not assignable to type 'Pick<Readonly<{ id: string; workspace: string; assertCurrent: () => void; beginTool: (stage: UserRaycastBuildToolStage) => Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void; }>; release: () => void; }>, "assertCurrent" | ... 1 more ... | "release">'.
+  The types returned by 'beginTool(...)' are incompatible between these types.
+    Property 'id' is missing in type '{ spawned(): never; stopped(): void; notStarted(): void; }' but required in type 'Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void; }>'.
+tests/user-raycast-build-tool-owner-boundaries.test.ts(100,23): error TS2339: Property 'write' does not exist on type 'Readable'.

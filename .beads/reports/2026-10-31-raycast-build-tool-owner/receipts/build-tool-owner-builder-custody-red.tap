@@ -1,0 +1,37 @@
+✔ a durable owner rejects another workspace before recording intent or launching its tool (37.122459ms)
+✔ a failed stop retains child custody while closing output pipes instead of draining forever (48.452208ms)
+✔ an ambiguous PID acknowledgement preserves durable running state while still stopping the actual child (47.921458ms)
+✖ changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried (34.637875ms)
+✔ a failed close retains the same child for a later close retry (48.272958ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 302.758584
+
+✖ failing tests:
+
+test at tests/user-raycast-build-tool-owner-regressions.test.ts:82:1
+✖ changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried (34.637875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /ownership changed/u. Input:
+  
+  'Error: Extension folder must be a real directory'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-tool-owner-regressions.test.ts:91:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Extension folder must be a real directory
+        at readFiles (file:///Users/taowang/projects/tockteam/src/user-raycast-install.ts:55:76)
+        at buildUserRaycastSource (file:///Users/taowang/projects/tockteam/src/user-raycast-source-build.ts:19:17)
+        at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-tool-owner-regressions.test.ts:91:24)
+        at async Test.run (node:internal/test_runner/test:1404:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /ownership changed/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }

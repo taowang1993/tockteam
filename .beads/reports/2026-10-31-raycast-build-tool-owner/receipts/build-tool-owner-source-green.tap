@@ -1,0 +1,108 @@
+✔ a synchronous launch failure records not-started without attempting stop (118.465583ms)
+✔ an asynchronous pre-PID child error is stopped before the intent becomes not-started (75.416334ms)
+✔ PID bookkeeping failure never prevents cleanup of the actual launched child (0.425625ms)
+✔ failed stop retains the exact child for retry and a completed close is idempotent (54.281ms)
+✔ close cancels and drains a live run before release, and overlapping runs are refused (59.570167ms)
+✔ bounded output, timeout and caller cancellation all stop their fake children (146.205917ms)
+✔ a build tool owner records intent before launch and completion only after its owned child stops (137.625375ms)
+✔ the real owner cancels its private first-party Node child and releases only after group cleanup (146.760625ms)
+✔ approved source builds accept both exact SDK CLI paths and reject other entries before execution (6615.73025ms)
+✔ approved source build uses the pinned SDK without lifecycle scripts and retains all commands and assets (1219.41625ms)
+ℹ fake npm pid=52978 ppid=52951; fake SDK pid=52981 ppid=52951; both process groups exited
+ℹ menu fake npm pid=52982 ppid=52951; fake SDK pid=52983 ppid=52951; both process groups exited
+✔ a selected source folder preserves its distinct package identity through review and a fake build (1767.30425ms)
+ℹ npm fixture process and group 52957 stopped
+ℹ sdk fixture process and group 52963 stopped
+ℹ Removed source identity fixture /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-source-identity-l3MUtc
+✔ source review accepts independent folder names but retains the exact public URL grammar (0.279833ms)
+✔ source build retains every declared command and approved assets through review and snapshot (1225.198625ms)
+ℹ fake npm pid=52956 ppid=52953; process and group exited
+ℹ fake ray pid=52960 ppid=52953; process and group exited
+✔ command builds omit unsupported tools and AI providers without changing approved AI metadata (1445.278125ms)
+ℹ fake npm pid=52961 ppid=52953; process and group exited
+ℹ fake ray pid=52967 ppid=52953; process and group exited
+✔ a module source manifest does not mislabel the SDK CommonJS output (1127.076959ms)
+ℹ fake npm pid=52968 ppid=52953; process and group exited
+ℹ fake ray pid=52970 ppid=52953; process and group exited
+✔ the compatibility menu icon cannot exhaust the room reserved for installation metadata (936.906417ms)
+ℹ fake npm pid=52971 ppid=52953; process and group exited
+ℹ fake ray pid=52973 ppid=52953; process and group exited
+✔ source build rejects a missing command while retaining the installed versions and private state (1118.829958ms)
+ℹ fake npm pid=52974 ppid=52953; process and group exited
+ℹ fake ray pid=52976 ppid=52953; process and group exited
+✔ source build rejects a missing approved asset while retaining the installed versions and private state (1344.754959ms)
+ℹ fake npm pid=52977 ppid=52953; process and group exited
+ℹ fake ray pid=52979 ppid=52953; process and group exited
+✔ source build rejects a changed extension identity while retaining the installed versions and private state (1161.136959ms)
+ℹ fake npm pid=52980 ppid=52953; process and group exited
+ℹ fake ray pid=52986 ppid=52953; process and group exited
+✔ source build rejects changed command declarations while retaining the installed versions and private state (665.308833ms)
+ℹ fake npm pid=52987 ppid=52953; process and group exited
+ℹ fake ray pid=52988 ppid=52953; process and group exited
+✔ source build rejects an unexpected entrypoint while retaining the installed versions and private state (727.705708ms)
+ℹ fake npm pid=52989 ppid=52953; process and group exited
+ℹ fake ray pid=52990 ppid=52953; process and group exited
+✔ source build rejects a linked command while retaining the installed versions and private state (657.72175ms)
+ℹ fake npm pid=52991 ppid=52953; process and group exited
+ℹ fake ray pid=52992 ppid=52953; process and group exited
+✔ source build rejects a linked helper asset while retaining the installed versions and private state (661.959709ms)
+ℹ fake npm pid=52993 ppid=52953; process and group exited
+ℹ fake ray pid=52994 ppid=52953; process and group exited
+✔ source build rejects a privileged helper while retaining the installed versions and private state (661.095667ms)
+ℹ fake npm pid=52995 ppid=52953; process and group exited
+ℹ fake ray pid=52996 ppid=52953; process and group exited
+✔ source build rejects an oversized command while retaining the installed versions and private state (650.399625ms)
+ℹ fake npm pid=52997 ppid=52953; process and group exited
+ℹ fake ray pid=52999 ppid=52953; process and group exited
+✔ source build rejects an oversized helper while retaining the installed versions and private state (1901.669791ms)
+ℹ fake npm pid=53001 ppid=52953; process and group exited
+ℹ fake ray pid=53004 ppid=52953; process and group exited
+✔ source build rejects an oversized command set after removing inline debug maps while retaining the installed versions and private state (667.698667ms)
+ℹ fake npm pid=53005 ppid=52953; process and group exited
+ℹ fake ray pid=53012 ppid=52953; process and group exited
+✔ source build rejects a failed SDK build while retaining the installed versions and private state (655.447333ms)
+ℹ fake npm pid=53013 ppid=52953; process and group exited
+ℹ fake ray pid=53014 ppid=52953; process and group exited
+✔ source build rejects excessive build diagnostics while retaining the installed versions and private state (661.173917ms)
+ℹ fake npm pid=53015 ppid=52953; process and group exited
+ℹ fake ray pid=53016 ppid=52953; process and group exited
+✔ source maps and help stay private even when source maps exceed the admitted bundle budget (636.28925ms)
+ℹ fake npm pid=53017 ppid=52953; process and group exited
+ℹ fake ray pid=53018 ppid=52953; process and group exited
+✔ SDK inline debug maps stay private and do not consume the installed command budget (675.930417ms)
+ℹ fake npm pid=53019 ppid=52953; process and group exited
+ℹ fake ray pid=53020 ppid=52953; process and group exited
+✔ inline source-map handling preserves CRLF and Unicode (621.796875ms)
+ℹ fake npm pid=53021 ppid=52953; process and group exited
+ℹ fake ray pid=53024 ppid=52953; process and group exited
+✔ inline source-map handling preserves a quoted lookalike (1111.005458ms)
+ℹ fake npm pid=53025 ppid=52953; process and group exited
+ℹ fake ray pid=53026 ppid=52953; process and group exited
+✔ inline source-map handling preserves a nonterminal comment (600.556417ms)
+ℹ fake npm pid=53027 ppid=52953; process and group exited
+ℹ fake ray pid=53030 ppid=52953; process and group exited
+✔ inline source-map handling preserves an invalid payload (1132.704667ms)
+ℹ fake npm pid=53031 ppid=52953; process and group exited
+ℹ fake ray pid=53032 ppid=52953; process and group exited
+✔ inline map admission bounds aggregate raw SDK reads independently from installed bytes (138.272375ms)
+✔ source build refuses a missing SDK without a manual compiler or lifecycle fallback (793.709458ms)
+ℹ fake npm pid=53033 ppid=52953; process and group exited
+✔ source build refuses an unexpected CLI without a manual compiler or lifecycle fallback (604.618208ms)
+ℹ fake npm pid=53034 ppid=52953; process and group exited
+✔ source build refuses a failed dependency installation without a manual compiler or lifecycle fallback (603.646916ms)
+ℹ fake npm pid=53036 ppid=52953; process and group exited
+✔ invalid or unbuildable command ../outside is rejected before dependency execution (2.091541ms)
+✔ invalid or unbuildable command show is rejected before dependency execution (2.393833ms)
+✔ invalid or unbuildable command missing is rejected before dependency execution (2.391167ms)
+✔ canceling a build waits for the SDK and its helper process group and publishes no candidate (749.658042ms)
+ℹ SDK descendant pid=53040 ppid=53039; worker and complete SDK group exited without later writes
+ℹ fake npm pid=53038 ppid=52953; process and group exited
+ℹ fake ray pid=53039 ppid=52953; process and group exited
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24056.675209

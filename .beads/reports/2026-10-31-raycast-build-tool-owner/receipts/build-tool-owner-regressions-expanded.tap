@@ -1,0 +1,13 @@
+✔ a durable owner rejects another workspace before recording intent or launching its tool (37.810042ms)
+✔ a failed stop retains child custody while closing output pipes instead of draining forever (48.753208ms)
+✔ an ambiguous PID acknowledgement preserves durable running state while still stopping the actual child (50.638166ms)
+✔ changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried (33.785792ms)
+✔ a failed close retains the same child for a later close retry (47.534541ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.20525

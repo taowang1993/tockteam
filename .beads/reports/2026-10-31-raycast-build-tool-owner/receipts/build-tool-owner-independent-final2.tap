@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: a synchronous launch failure records not-started without attempting stop
+ok 1 - a synchronous launch failure records not-started without attempting stop
+  ---
+  duration_ms: 58.291792
+  type: 'test'
+  ...
+# Subtest: an asynchronous pre-PID child error is stopped before the intent becomes not-started
+ok 2 - an asynchronous pre-PID child error is stopped before the intent becomes not-started
+  ---
+  duration_ms: 55.023583
+  type: 'test'
+  ...
+# Subtest: PID bookkeeping failure never prevents cleanup of the actual launched child
+ok 3 - PID bookkeeping failure never prevents cleanup of the actual launched child
+  ---
+  duration_ms: 0.232125
+  type: 'test'
+  ...
+# Subtest: failed stop retains the exact child for retry and a completed close is idempotent
+ok 4 - failed stop retains the exact child for retry and a completed close is idempotent
+  ---
+  duration_ms: 40.453208
+  type: 'test'
+  ...
+# Subtest: close cancels and drains a live run before release, and overlapping runs are refused
+ok 5 - close cancels and drains a live run before release, and overlapping runs are refused
+  ---
+  duration_ms: 45.502125
+  type: 'test'
+  ...
+# Subtest: bounded output, timeout and caller cancellation all stop their fake children
+ok 6 - bounded output, timeout and caller cancellation all stop their fake children
+  ---
+  duration_ms: 126.978833
+  type: 'test'
+  ...
+# Subtest: a build tool owner records intent before launch and completion only after its owned child stops
+ok 7 - a build tool owner records intent before launch and completion only after its owned child stops
+  ---
+  duration_ms: 85.466375
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 386.018667

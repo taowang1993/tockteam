@@ -1,0 +1,10 @@
+✔ a build tool owner records intent before launch and completion only after its owned child stops (64.193375ms)
+✔ the real owner cancels its private first-party Node child and releases only after group cleanup (79.119709ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.7605

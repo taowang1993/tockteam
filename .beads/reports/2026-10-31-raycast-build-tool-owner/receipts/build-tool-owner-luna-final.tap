@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: a synchronous launch failure records not-started without attempting stop
+ok 1 - a synchronous launch failure records not-started without attempting stop
+  ---
+  duration_ms: 39.680958
+  type: 'test'
+  ...
+# Subtest: an asynchronous pre-PID child error is stopped before the intent becomes not-started
+ok 2 - an asynchronous pre-PID child error is stopped before the intent becomes not-started
+  ---
+  duration_ms: 33.351625
+  type: 'test'
+  ...
+# Subtest: PID bookkeeping failure never prevents cleanup of the actual launched child
+ok 3 - PID bookkeeping failure never prevents cleanup of the actual launched child
+  ---
+  duration_ms: 0.209042
+  type: 'test'
+  ...
+# Subtest: failed stop retains the exact child for retry and a completed close is idempotent
+ok 4 - failed stop retains the exact child for retry and a completed close is idempotent
+  ---
+  duration_ms: 42.87425
+  type: 'test'
+  ...
+# Subtest: close cancels and drains a live run before release, and overlapping runs are refused
+ok 5 - close cancels and drains a live run before release, and overlapping runs are refused
+  ---
+  duration_ms: 44.66275
+  type: 'test'
+  ...
+# Subtest: bounded output and caller cancellation both stop their fake children
+ok 6 - bounded output and caller cancellation both stop their fake children
+  ---
+  duration_ms: 89.052834
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 307.694542

@@ -1,0 +1,29 @@
+✔ a durable owner rejects another workspace before recording intent or launching its tool (36.237542ms)
+✖ a failed stop retains child custody while closing output pipes instead of draining forever (47.236666ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.266125
+
+✖ failing tests:
+
+test at tests/user-raycast-build-tool-owner-regressions.test.ts:38:1
+✖ a failed stop retains child custody while closing output pipes instead of draining forever (47.236666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-tool-owner-regressions.test.ts:46:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
