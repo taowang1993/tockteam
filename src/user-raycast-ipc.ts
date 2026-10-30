@@ -8,6 +8,7 @@ import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapsho
 import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
 import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
 import { LauncherCommandAliasRecoveryError, LAUNCHER_COMMAND_ALIAS_RECOVERY_MESSAGE } from './launcher-command-alias-store.ts'
+import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
   guard: LauncherIpcGuard
@@ -23,6 +24,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
   close: (owner: UserRaycastOwner) => Promise<void>
   commandAliasUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandAliasUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
+  commandVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   preferencesGet?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => UserRaycastPreferenceView
   preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
   preferencesPick?: (owner: UserRaycastOwner, request: UserRaycastPreferencePick) => Promise<UserRaycastPreferencePicked>
@@ -50,6 +52,21 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     try { return args.preferencesTarget?.(owner, request) === true } catch { return false }
   }
   return registerLauncherOwnedIpcHandlers(args.ipcMain, [
+    [USER_RAYCAST_COMMAND_VISIBILITY_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastCommandVisibilityUpdate(raw)
+      if (extra.length || !request || !args.commandVisibilityUpdate) throw Error('Invalid command visibility update')
+      const state = await readState(event, owner)
+      if (!state.installed || state.selectedId !== request.id || state.digest !== request.digest
+        || state.commandVisibility?.find(command => command.command === request.command)?.visible !== request.previousVisible) throw Error('The command visibility changed. Reload the extension details.')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let next: UserRaycastStatus
+      try { next = await args.commandVisibilityUpdate(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('Command visibility could not be saved. Reload the extension details and try again.') }
+      assertOwner(event, owner)
+      if (!isUserRaycastStatus(next) || next.selectedId !== request.id || next.digest !== request.digest
+        || next.commandVisibility?.find(command => command.command === request.command)?.visible !== request.visible) throw Error('Command visibility changed before confirmation')
+      return next
+    }],
     [USER_RAYCAST_COMMAND_ALIAS_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastCommandAliasUpdate(raw)
       if (extra.length || !request || !args.commandAliasUpdate) throw Error('Invalid command nickname update')

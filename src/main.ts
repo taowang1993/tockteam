@@ -216,6 +216,7 @@ import { launcherSettingRequiresProviderRescan } from './launcher-setting-keys.t
 import { assertNoLauncherIpcArguments } from './launcher-window-contract.ts'
 import { createLauncherCoreSearch } from './launcher-core-search.ts'
 import { createLauncherCommandAliasStore } from './launcher-command-alias-store.ts'
+import { createLauncherCommandVisibilityStore } from './launcher-command-visibility-store.ts'
 import { createLauncherLocalExtensions, resolveLauncherEnabledExtensionIds } from './launcher-local-extensions.ts'
 import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, LAUNCHER_LOCAL_EXTENSION_IDS } from './launcher-local-extension-config.ts'
 import type { LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'
@@ -2572,6 +2573,11 @@ function initializeLauncher(): void {
         signal: () => launcherInvalidationController.signal,
         changed: () => launcherPersistentSetsSync?.(),
       }),
+      commandVisibility: createLauncherCommandVisibilityStore(repository, {
+        run: operation => runLauncherSettingsOperation(operation, { mutation: true }),
+        signal: () => launcherInvalidationController.signal,
+        changed: () => launcherPersistentSetsSync?.(),
+      }),
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({
@@ -3374,6 +3380,11 @@ function initializeLauncher(): void {
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     getState: isCurrent => userRaycastState(undefined, isCurrent),
+    commandVisibilityUpdate: async (_owner, request, isCurrent) => {
+      if (!userRaycastSelection) throw Error('Command visibility is unavailable')
+      const generation = launcherOwnerGeneration
+      return userRaycastSelection.updateCommandVisibility(request, () => generation === launcherOwnerGeneration && isCurrent())
+    },
     commandAliasUpdate: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Command nicknames are unavailable')
       const generation = launcherOwnerGeneration

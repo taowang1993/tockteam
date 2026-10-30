@@ -87,6 +87,11 @@ const launcherTailwindCss = await buildTailwindCss(root, [
   {
     base: root,
     negated: false,
+    pattern: 'src/launcher-user-raycast-command-visibility.ts',
+  },
+  {
+    base: root,
+    negated: false,
     pattern: 'src/user-raycast-date-renderer.ts',
   },
   {

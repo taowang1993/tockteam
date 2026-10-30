@@ -540,14 +540,10 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         return
       }
       if (excluded.has(record.argument)) throw new Error('TockLauncher item is already excluded')
-      const nextFavorites = [...favorites].filter(id => id !== record.argument)
       await options.persistSettings?.({
-        favorites: nextFavorites,
         'searchEngine.excludedItems': [...excluded, record.argument],
       })
       excluded.add(record.argument)
-      favorites.delete(record.argument)
-      favoriteOrder.splice(0, favoriteOrder.length, ...nextFavorites)
       favoriteMoves.clear()
     })
     return true

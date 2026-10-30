@@ -96,7 +96,7 @@ test('optional metadata errors expose no controls and disposed or detached choic
 test('Reload Details reads current history without starting a command or losing its draft and focus', async t => {
   const f = await fixture(t), select = f.select(); assert.ok(select)
   const draft = f.document.querySelector<HTMLInputElement>('input[aria-label="Keep This Draft"]')!; draft.value = 'Keep While Reloading'
-  const reload = [...f.view.element.querySelectorAll('button')].find(button => button.textContent === 'Reload Details')
+  const reload = f.view.element.querySelector<HTMLButtonElement>('[aria-label="Background Refresh"] button')
   assert.ok(reload, 'Settings needs a way to read history that changed while it stayed open')
   f.replace({ backgroundRefresh: [{ command: 'daily', title: 'Daily Summary 李', interval: 60_000, configured: true, enabled: true, requiresManualRun: false, lastRun: 0, lastError: 'The background refresh failed. Try again later.' }] })
   reload.focus(); reload.click(); await flush()
@@ -122,7 +122,7 @@ test('a rejected write with failed reconciliation withholds further changes unti
   assert.equal(draft.value, 'Keep After Failure'); assert.match(f.view.element.textContent!, /Could not save this choice/)
   f.view.element.append(select); f.change(select, 'off'); assert.equal(f.mutations.length, 1, 'Reinserted stale controls remain retired')
   f.failedRead(false); f.mutate(async () => {})
-  const reload = [...f.view.element.querySelectorAll('button')].find(button => button.textContent === 'Reload Details')!
+  const reload = f.view.element.querySelector<HTMLButtonElement>('[aria-label="Background Refresh"] button')!
   reload.click(); await flush()
   const current = f.select()!; assert.notEqual(current, select); assert.equal(current.value, 'default')
   f.change(current, 'off'); await flush(); assert.equal(current.value, 'off'); assert.equal(f.mutations.length, 2)
@@ -131,7 +131,7 @@ test('a rejected write with failed reconciliation withholds further changes unti
 for (const operation of ['choice', 'reload'] as const) test(`a late Settings ${operation} reply cannot retire a newer command`, async t => {
   const f = await fixture(t), gate = Promise.withResolvers<void>()
   if (operation === 'choice') { f.mutate(() => gate.promise); f.change(f.select()!, 'on') }
-  else { f.read(() => gate.promise); [...f.view.element.querySelectorAll('button')].find(button => button.textContent === 'Reload Details')!.click() }
+  else { f.read(() => gate.promise); f.view.element.querySelector<HTMLButtonElement>('[aria-label="Background Refresh"] button')!.click() }
   const identity = { extensionId: 'refresh-ui', sessionId: 'new-session', revision: 0 }
   f.emit({ ...identity, type: 'launching', mode: 'view', launch: { digest, command: 'new-command', title: 'Newer Command', arguments: [] } })
   f.emit({ ...identity, type: 'ready', root: { type: 'root', props: {}, children: [{ type: 'raycast-list', props: {}, children: [{ type: 'raycast-list-item', props: { id: 'new-row', title: 'Newer Results' }, children: [] }] }] } })
@@ -142,7 +142,7 @@ for (const operation of ['choice', 'reload'] as const) test(`a late Settings ${o
 
 test('closing Settings while a reload is pending ignores its late result', async t => {
   const f = await fixture(t), gate = Promise.withResolvers<void>(); f.read(() => gate.promise)
-  const reload = [...f.view.element.querySelectorAll('button')].find(button => button.textContent === 'Reload Details')!
+  const reload = f.view.element.querySelector<HTMLButtonElement>('[aria-label="Background Refresh"] button')!
   reload.click(); f.view.dispose(); const text = f.view.element.textContent
   gate.resolve(); await flush()
   assert.equal(f.view.element.textContent, text); assert.deepEqual(f.opens, []); assert.deepEqual(f.mutations, [])
@@ -158,7 +158,7 @@ for (const operation of ['choice', 'reload'] as const) test(`Settings ${operatio
   }
   f.replace({ candidate: { ...candidate, digest: 'e'.repeat(64) }, sourceCandidate: { ...sourceCandidate, digest: 'f'.repeat(64) } })
   if (operation === 'choice') f.change(f.select()!, 'off')
-  else [...f.view.element.querySelectorAll('button')].find(button => button.textContent === 'Reload Details')!.click()
+  else f.view.element.querySelector<HTMLButtonElement>('[aria-label="Background Refresh"] button')!.click()
   await flush()
   for (const selector of ['[data-user-raycast-built-review]', '[data-user-raycast-source-review]']) assert.equal(f.document.querySelector<HTMLInputElement>(selector)!.checked, false, 'A different source requires a fresh review')
   for (const selector of ['[data-user-raycast-action="approve"]', '[data-user-raycast-action="source-build"]']) assert.equal(f.document.querySelector<HTMLButtonElement>(selector)!.disabled, true)
@@ -170,7 +170,7 @@ test('Reload Details clears removal confirmation when the selected installation 
   const nextDigest = 'c'.repeat(64), nextId = 'b'.repeat(64)
   f.replace({ selectedId: nextId, digest: nextDigest, launch: { digest: nextDigest, command: 'other', title: 'Other Command', arguments: [] },
     installations: [{ id: nextId, digest: nextDigest, installed: true, enabled: true, hasPrevious: false, extension: { digest: nextDigest, extensionId: 'other-fixture', command: 'other', title: 'Other Extension' } }] })
-  const reload = [...f.view.element.querySelectorAll('button')].find(button => button.textContent === 'Reload Details')!
+  const reload = f.view.element.querySelector<HTMLButtonElement>('[aria-label="Background Refresh"] button')!
   reload.click(); await flush()
   assert.equal(remove().textContent, 'Remove Extension'); assert.deepEqual(f.mutations, [])
 })

@@ -520,7 +520,7 @@ test('core search serializes concurrent favorite and exclusion persistence', asy
   await Promise.all([addFavorite, exclude])
   assert.deepEqual(persisted, [
     { favorites: ['a'] },
-    { favorites: ['a'], 'searchEngine.excludedItems': ['b'] },
+    { 'searchEngine.excludedItems': ['b'] },
   ])
   const result = await core.search('', { ...options, maxSearchResultItems: 50 })
   assert.deepEqual(result.before.map(value => value.id), ['a'])
@@ -651,8 +651,8 @@ test('excluding a pinned item does not restore it when another item is pinned', 
     await core.search('', { ...options, maxSearchResultItems: 50 })
     await core.executeAction({ ...record, argument: 'b', handlerKey: LAUNCHER_CORE_ACTION_HANDLERS.addFavorite })
     assert.deepEqual(persisted, [
-      { favorites: ['c'], 'searchEngine.excludedItems': ['a'] },
-      { favorites: ['c', 'b'] },
+      { 'searchEngine.excludedItems': ['a'] },
+      { favorites: ['a', 'c', 'b'] },
     ])
     assert.deepEqual((await core.search('', { ...options, maxSearchResultItems: 50 })).before.map(value => value.id), ['c', 'b'])
   } finally { await core.close() }

@@ -31,6 +31,7 @@ import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, snapshotUserRaycastPreferenceViewEvent, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented, type UserRaycastPreferenceViewEvent } from './user-raycast-preference-contract.ts'
 import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
+import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 
 type IpcInvoker = Readonly<{
   invoke: (channel: string, args?: unknown) => Promise<unknown>
@@ -59,6 +60,7 @@ export type LauncherPreloadBridge = Readonly<{
   trustedRaycastClose: () => Promise<Readonly<{ ok: true }>>
   userRaycastState: () => Promise<UserRaycastStatus>
   userRaycastCommandAliasUpdate: (request: UserRaycastCommandAliasUpdate) => Promise<UserRaycastStatus>
+  userRaycastCommandVisibilityUpdate: (request: UserRaycastCommandVisibilityUpdate) => Promise<UserRaycastStatus>
   userRaycastChoose: () => Promise<UserRaycastCandidate | undefined>
   userRaycastSourcePrepare: (selection: Readonly<{ extensionId: string; command: string }>) => Promise<UserRaycastSourceCandidate>
   userRaycastSourceBuild: (digest: string) => Promise<UserRaycastStatus>
@@ -233,6 +235,14 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       assertArity('userRaycastState', args, 0)
       const result = await ipcRenderer.invoke(USER_RAYCAST_IPC.state)
       if (!isUserRaycastStatus(result)) throw new Error('Invalid extension state')
+      return result
+    },
+    userRaycastCommandVisibilityUpdate: async (value: UserRaycastCommandVisibilityUpdate, ...extra: unknown[]): Promise<UserRaycastStatus> => {
+      const request = snapshotUserRaycastCommandVisibilityUpdate(value)
+      if (extra.length || !request) throw Error('Invalid command visibility update')
+      const result = await ipcRenderer.invoke(USER_RAYCAST_COMMAND_VISIBILITY_IPC, request)
+      if (!isUserRaycastStatus(result) || result.selectedId !== request.id || result.digest !== request.digest
+        || result.commandVisibility?.find(command => command.command === request.command)?.visible !== request.visible) throw Error('Invalid command visibility confirmation')
       return result
     },
     userRaycastCommandAliasUpdate: async (value: UserRaycastCommandAliasUpdate, ...extra: unknown[]): Promise<UserRaycastStatus> => {
