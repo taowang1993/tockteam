@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: retired claims and actors refuse before allocating another coordination directory
+ok 1 - retired claims and actors refuse before allocating another coordination directory
+  ---
+  duration_ms: 91.051333
+  type: 'test'
+  ...
+# Subtest: a changed claim during cancellation stops before removing the remaining actor evidence
+ok 2 - a changed claim during cancellation stops before removing the remaining actor evidence
+  ---
+  duration_ms: 92.901791
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 245.47025

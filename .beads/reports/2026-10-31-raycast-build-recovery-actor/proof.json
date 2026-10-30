@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "base": "8008075ec76ebfb28d566dd5ba9b20fe11c92d69",
+  "sourceCommit": "d3145ce01d28914ff5d5614ea2d84ed4632b9bfc",
+  "pins": [
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 39238,
+      "sha256": "07be62f6d2e03f9209dde5a4cf4a08a1457474036a05f36a170f2caec65a20bb"
+    },
+    {
+      "path": "tests/user-raycast-build-recovery-actor.test.ts",
+      "bytes": 7185,
+      "sha256": "0444dd9948ece71af7adf3de6b0043b7342a516319daf4ed8a6d39346a72681e"
+    },
+    {
+      "path": "tests/user-raycast-build-recovery-actor-failures.test.ts",
+      "bytes": 7892,
+      "sha256": "585ac02da300a110f899cef1ff0fcb4288d1df5890c096bc0e61ae9ca4af51c2"
+    },
+    {
+      "path": "tests/user-raycast-build-recovery-coordination.test.ts",
+      "bytes": 1410,
+      "sha256": "6d84df803098489b5acfe0264ddca0917be36e20d9cf103e8ac7451cf1b2eef8"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "build-recovery-coordination-red.tap",
+      "bytes": 1058,
+      "sha256": "ab3042330709e3bbdaa88c8f3e71ed98e259f1865cd120a9a4bef952eb768c69"
+    },
+    {
+      "path": "build-recovery-coordination-green.tap",
+      "bytes": 4392,
+      "sha256": "8b30efaec116422607154b70ffac8eeb50165f6820e083ae734d68381b9156ac"
+    },
+    {
+      "path": "build-recovery-actor-red.tap",
+      "bytes": 893,
+      "sha256": "d95f0c21a074555cf18f0a1b9582bfb921330792e06287270d84034d1c108c83"
+    },
+    {
+      "path": "build-recovery-actor-first-green.tap",
+      "bytes": 4558,
+      "sha256": "c9ff707511ffd1c92b9f7d360bfbda635028283ba66c4783581365493c267fc9"
+    },
+    {
+      "path": "build-recovery-actor-green.tap",
+      "bytes": 2605,
+      "sha256": "dca18f5df15246e2194cc58fcedda975f536d8b1b5d62d7c39de295b765c4121"
+    },
+    {
+      "path": "build-recovery-actor-green-final.tap",
+      "bytes": 1797,
+      "sha256": "fe6ccbdf70f1ca61329f571a7df2bb28cd44f9f593d5beddd65ad7f70b78b715"
+    },
+    {
+      "path": "build-recovery-actor-failures-red.tap",
+      "bytes": 2070,
+      "sha256": "b96d640fec75697a56d58a0b8f947c30f04fdad1a5cfb14b604fcbb1f9dbdeb0"
+    },
+    {
+      "path": "build-recovery-actor-failures-corrected-red.tap",
+      "bytes": 2151,
+      "sha256": "919cbee410d204be4d96fd40e7bb211945672038cca88bb18652f75daf4c4108"
+    },
+    {
+      "path": "build-recovery-actor-failures-green.tap",
+      "bytes": 596,
+      "sha256": "6de67fd458b70de4a1f4876a74b854d37384270af5cb6be4fc357919415f8ab3"
+    },
+    {
+      "path": "build-recovery-actor-refactor-green.tap",
+      "bytes": 6553,
+      "sha256": "b6936854c25cc76cd097d9907722cb7e7a1ef2fc9f4a92832da40b0d3262f9a6"
+    },
+    {
+      "path": "build-recovery-actor-failures-expanded.tap",
+      "bytes": 1555,
+      "sha256": "9335e01fe23dddc38c2b7d9ce7853b70c72333a25889eba30fc48d8e693bce74"
+    },
+    {
+      "path": "build-recovery-actor-first-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-recovery-actor-parent-first-combined.tap",
+      "bytes": 35235,
+      "sha256": "925b5d457748af16020b6a01e6d68554a8515e510e68d63ff26f2404be1f5a45"
+    },
+    {
+      "path": "build-recovery-actor-parent-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-recovery-actor-inventory-scoped.tap",
+      "bytes": 1300,
+      "sha256": "9503d402d227a27fed5452f4a21bfe4a97a661dba0f80c6911d434de7094c717"
+    },
+    {
+      "path": "build-recovery-actor-independent-final.tap",
+      "bytes": 2981,
+      "sha256": "332afd9922a4db2e16f613e6a3b5f64d7750da1201b4775b85956e6653baee96"
+    },
+    {
+      "path": "build-recovery-actor-message-red.tap",
+      "bytes": 3340,
+      "sha256": "79f6b90a709bf44baf9a0329db22710bda3741fbb5dbaee05b19bfaf46617438"
+    },
+    {
+      "path": "build-recovery-actor-message-green.tap",
+      "bytes": 1809,
+      "sha256": "20fd81bc7215f91a722f95b482020ba247ad3293140e5f0f995edd88dde3ce29"
+    },
+    {
+      "path": "build-recovery-actor-parent-bounded-final.tap",
+      "bytes": 35213,
+      "sha256": "e4d904c417e6ae4e77329f8558d063d56739f1665e80794c455726ddbc1fffa6"
+    },
+    {
+      "path": "build-recovery-actor-parent-final-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-recovery-actor-guarded-independent-final.tap",
+      "bytes": 3095,
+      "sha256": "58b3ac59f54b4630377a511145b22da47662e75969005bf72520f31f208c9ab5"
+    }
+  ],
+  "checks": {
+    "parent": {
+      "tests": 147,
+      "pass": 147,
+      "fail": 0,
+      "cancelled": 0,
+      "concurrency": 4,
+      "receipt": "build-recovery-actor-parent-bounded-final.tap"
+    },
+    "independent": {
+      "tests": 29,
+      "pass": 29,
+      "fail": 0,
+      "cancelled": 0,
+      "receipt": "build-recovery-actor-guarded-independent-final.tap"
+    },
+    "initialParallel": {
+      "tests": 146,
+      "pass": 145,
+      "fail": 0,
+      "cancelled": 1,
+      "receipt": "build-recovery-actor-parent-first-combined.tap",
+      "reason": "Unchanged inventory-boundary fixture internal five-second timeout under concurrent filesystem load; no deadline/assertion changed"
+    },
+    "typecheckExitCode": 0,
+    "whitespaceExitCode": 0,
+    "confirmedFindingsFixed": 4,
+    "remainingFindings": 0,
+    "allThreeReviewReferences": true,
+    "workerOrGoImplemented": false,
+    "actualSavedPidProbes": false,
+    "removalImplemented": false,
+    "mainIpcUiConnected": false,
+    "fullGoalComplete": false
+  }
+}

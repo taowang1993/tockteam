@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: retired claims and actors refuse before allocating another coordination directory
+not ok 1 - retired claims and actors refuse before allocating another coordination directory
+  ---
+  duration_ms: 105.169542
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-actor-failures.test.ts:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    4 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-actor-failures.test.ts:30:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: a changed claim during cancellation stops before removing the remaining actor evidence
+not ok 2 - a changed claim during cancellation stops before removing the remaining actor evidence
+  ---
+  duration_ms: 89.519917
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-actor-failures.test.ts:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-actor-failures.test.ts:48:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 260.813292

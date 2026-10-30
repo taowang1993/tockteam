@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: retired claims and actors refuse before allocating another coordination directory
+ok 1 - retired claims and actors refuse before allocating another coordination directory
+  ---
+  duration_ms: 87.550458
+  type: 'test'
+  ...
+# Subtest: a changed claim during cancellation stops before removing the remaining actor evidence
+ok 2 - a changed claim during cancellation stops before removing the remaining actor evidence
+  ---
+  duration_ms: 102.442291
+  type: 'test'
+  ...
+# Subtest: unacknowledged actor event file or directory sync never grants or adopts its next phase
+ok 3 - unacknowledged actor event file or directory sync never grants or adopts its next phase
+  ---
+  duration_ms: 670.460625
+  type: 'test'
+  ...
+# Subtest: an interrupted cancellation resumes only its remaining exact actor metadata
+ok 4 - an interrupted cancellation resumes only its remaining exact actor metadata
+  ---
+  duration_ms: 95.958209
+  type: 'test'
+  ...
+# Subtest: a removed event filename recreated before retry is preserved without borrowing its old identity
+ok 5 - a removed event filename recreated before retry is preserved without borrowing its old identity
+  ---
+  duration_ms: 88.229833
+  type: 'test'
+  ...
+# Subtest: an orphan actor directory fences writers and new claims even without a sidecar
+ok 6 - an orphan actor directory fences writers and new claims even without a sidecar
+  ---
+  duration_ms: 64.686125
+  type: 'test'
+  ...
+# Subtest: returned claim and actor handles expose a fixed ownership message when metadata disappears
+ok 7 - returned claim and actor handles expose a fixed ownership message when metadata disappears
+  ---
+  duration_ms: 79.90275
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1251.120459

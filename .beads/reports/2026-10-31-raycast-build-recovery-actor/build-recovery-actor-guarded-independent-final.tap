@@ -1,0 +1,37 @@
+✔ retired claims and actors refuse before allocating another coordination directory (294.552292ms)
+✔ a changed claim during cancellation stops before removing the remaining actor evidence (224.293584ms)
+✔ unacknowledged actor event file or directory sync never grants or adopts its next phase (1960.246917ms)
+✔ an interrupted cancellation resumes only its remaining exact actor metadata (217.751ms)
+✔ a removed event filename recreated before retry is preserved without borrowing its old identity (231.746042ms)
+✔ an orphan actor directory fences writers and new claims even without a sidecar (136.894375ms)
+✔ returned claim and actor handles expose a fixed ownership message when metadata disappears (193.592375ms)
+✔ recovery claims can begin one durable actor intent (376.728333ms)
+✔ running actor acknowledgements are terminal, exact and do not allow claim cancellation early (368.514417ms)
+✔ a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement (369.291125ms)
+✔ a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible (256.998667ms)
+✔ unknown actor members refuse assertion and cancellation without deleting their canary (223.639917ms)
+✔ edited or identically replaced actor receipts refuse assertion and cancellation (538.149708ms)
+✔ a replaced actor directory and its canary are never adopted or removed (260.135208ms)
+✔ a failed claim file or parent sync withholds the lease and preserves uncertain metadata (379.345042ms)
+✔ failed coordination cleanup never returns a new claim or adopts its leftover lock (139.298791ms)
+✔ cancel cannot acknowledge success while its coordination cleanup remains uncertain (130.663875ms)
+✔ retrying a removed claim sync never unlinks a newer claimant (208.625083ms)
+✔ a byte-identical replacement claim is preserved because its original file identity changed (157.484458ms)
+✔ an unknown lock blocks creator assertions and writes without changing activity (108.987333ms)
+✔ a known running snapshot is only metadata coordination and cancel restores its retained writer (228.689417ms)
+✔ one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files (330.178083ms)
+✔ claims reject cloned, foreign, stale and pending recovery snapshots (270.594125ms)
+✔ a live claim fences its retained creator and cancel restores write authority (211.16325ms)
+✔ a pre-existing lock or claim sidecar is never adopted or removed (127.904333ms)
+✔ tampered claim metadata refuses assertion and cancellation without overwriting the replacement (171.086458ms)
+✔ cancel can release its exact claim after the workspace is replaced, while preserving the outside canary (145.543083ms)
+✔ namespace replacement preserves the displaced claim and refuses cancellation (115.097042ms)
+✔ a re-entering callback cannot borrow another operation coordination capability (187.199709ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3328.68475

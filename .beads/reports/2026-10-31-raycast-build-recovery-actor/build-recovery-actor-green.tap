@@ -1,0 +1,67 @@
+TAP version 13
+# Subtest: recovery claims can begin one durable actor intent
+ok 1 - recovery claims can begin one durable actor intent
+  ---
+  duration_ms: 133.732458
+  type: 'test'
+  ...
+# Subtest: running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+ok 2 - running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+  ---
+  duration_ms: 161.49
+  type: 'test'
+  ...
+# Subtest: a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+not ok 3 - a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+  ---
+  duration_ms: 129.273917
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-actor.test.ts:64:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: Spawn admission requires the original workspace pin'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-actor.test.ts:72:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+ok 4 - a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+  ---
+  duration_ms: 90.844625
+  type: 'test'
+  ...
+# Subtest: unknown actor members refuse assertion and cancellation without deleting their canary
+ok 5 - unknown actor members refuse assertion and cancellation without deleting their canary
+  ---
+  duration_ms: 70.981708
+  type: 'test'
+  ...
+# Subtest: edited or identically replaced actor receipts refuse assertion and cancellation
+ok 6 - edited or identically replaced actor receipts refuse assertion and cancellation
+  ---
+  duration_ms: 146.107042
+  type: 'test'
+  ...
+# Subtest: a replaced actor directory and its canary are never adopted or removed
+ok 7 - a replaced actor directory and its canary are never adopted or removed
+  ---
+  duration_ms: 72.846167
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 865.866667

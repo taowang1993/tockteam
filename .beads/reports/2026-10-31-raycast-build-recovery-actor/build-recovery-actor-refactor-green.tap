@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+ok 1 - a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+  ---
+  duration_ms: 239.563584
+  type: 'test'
+  ...
+# Subtest: a failed start or stop sync retains its visible evidence but revokes further journal use
+ok 2 - a failed start or stop sync retains its visible evidence but revokes further journal use
+  ---
+  duration_ms: 510.133917
+  type: 'test'
+  ...
+# Subtest: release is not acknowledged when either its file or directory sync fails
+ok 3 - release is not acknowledged when either its file or directory sync fails
+  ---
+  duration_ms: 169.141625
+  type: 'test'
+  ...
+# Subtest: retired claims and actors refuse before allocating another coordination directory
+ok 4 - retired claims and actors refuse before allocating another coordination directory
+  ---
+  duration_ms: 286.949958
+  type: 'test'
+  ...
+# Subtest: a changed claim during cancellation stops before removing the remaining actor evidence
+ok 5 - a changed claim during cancellation stops before removing the remaining actor evidence
+  ---
+  duration_ms: 269.42275
+  type: 'test'
+  ...
+# Subtest: recovery claims can begin one durable actor intent
+ok 6 - recovery claims can begin one durable actor intent
+  ---
+  duration_ms: 372.30675
+  type: 'test'
+  ...
+# Subtest: running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+ok 7 - running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+  ---
+  duration_ms: 406.565709
+  type: 'test'
+  ...
+# Subtest: a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+ok 8 - a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+  ---
+  duration_ms: 346.064833
+  type: 'test'
+  ...
+# Subtest: a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+ok 9 - a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+  ---
+  duration_ms: 215.20425
+  type: 'test'
+  ...
+# Subtest: unknown actor members refuse assertion and cancellation without deleting their canary
+ok 10 - unknown actor members refuse assertion and cancellation without deleting their canary
+  ---
+  duration_ms: 81.845959
+  type: 'test'
+  ...
+# Subtest: edited or identically replaced actor receipts refuse assertion and cancellation
+ok 11 - edited or identically replaced actor receipts refuse assertion and cancellation
+  ---
+  duration_ms: 143.934417
+  type: 'test'
+  ...
+# Subtest: a replaced actor directory and its canary are never adopted or removed
+ok 12 - a replaced actor directory and its canary are never adopted or removed
+  ---
+  duration_ms: 73.021667
+  type: 'test'
+  ...
+# Subtest: a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+ok 13 - a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+  ---
+  duration_ms: 374.459833
+  type: 'test'
+  ...
+# Subtest: failed coordination cleanup never returns a new claim or adopts its leftover lock
+ok 14 - failed coordination cleanup never returns a new claim or adopts its leftover lock
+  ---
+  duration_ms: 153.48175
+  type: 'test'
+  ...
+# Subtest: cancel cannot acknowledge success while its coordination cleanup remains uncertain
+ok 15 - cancel cannot acknowledge success while its coordination cleanup remains uncertain
+  ---
+  duration_ms: 165.69975
+  type: 'test'
+  ...
+# Subtest: retrying a removed claim sync never unlinks a newer claimant
+ok 16 - retrying a removed claim sync never unlinks a newer claimant
+  ---
+  duration_ms: 240.237458
+  type: 'test'
+  ...
+# Subtest: a byte-identical replacement claim is preserved because its original file identity changed
+ok 17 - a byte-identical replacement claim is preserved because its original file identity changed
+  ---
+  duration_ms: 134.1725
+  type: 'test'
+  ...
+# Subtest: an unknown lock blocks creator assertions and writes without changing activity
+ok 18 - an unknown lock blocks creator assertions and writes without changing activity
+  ---
+  duration_ms: 96.820875
+  type: 'test'
+  ...
+# Subtest: a known running snapshot is only metadata coordination and cancel restores its retained writer
+ok 19 - a known running snapshot is only metadata coordination and cancel restores its retained writer
+  ---
+  duration_ms: 188.12325
+  type: 'test'
+  ...
+# Subtest: one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+ok 20 - one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+  ---
+  duration_ms: 317.446333
+  type: 'test'
+  ...
+# Subtest: claims reject cloned, foreign, stale and pending recovery snapshots
+ok 21 - claims reject cloned, foreign, stale and pending recovery snapshots
+  ---
+  duration_ms: 332.362125
+  type: 'test'
+  ...
+# Subtest: a live claim fences its retained creator and cancel restores write authority
+ok 22 - a live claim fences its retained creator and cancel restores write authority
+  ---
+  duration_ms: 219.893916
+  type: 'test'
+  ...
+# Subtest: a pre-existing lock or claim sidecar is never adopted or removed
+ok 23 - a pre-existing lock or claim sidecar is never adopted or removed
+  ---
+  duration_ms: 117.829666
+  type: 'test'
+  ...
+# Subtest: tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+ok 24 - tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+  ---
+  duration_ms: 121.112375
+  type: 'test'
+  ...
+# Subtest: cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+ok 25 - cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+  ---
+  duration_ms: 129.13675
+  type: 'test'
+  ...
+# Subtest: namespace replacement preserves the displaced claim and refuses cancellation
+ok 26 - namespace replacement preserves the displaced claim and refuses cancellation
+  ---
+  duration_ms: 113.415125
+  type: 'test'
+  ...
+# Subtest: a re-entering callback cannot borrow another operation coordination capability
+ok 27 - a re-entering callback cannot borrow another operation coordination capability
+  ---
+  duration_ms: 179.158916
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1714.735
