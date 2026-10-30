@@ -1,0 +1,526 @@
+TAP version 13
+# Subtest: launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+ok 1 - launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+  ---
+  duration_ms: 1.394917
+  type: 'test'
+  ...
+# Subtest: source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+ok 2 - source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+  ---
+  duration_ms: 0.18575
+  type: 'test'
+  ...
+# Subtest: explicit cancellation is owner- and result-set-bound and single-use
+ok 3 - explicit cancellation is owner- and result-set-bound and single-use
+  ---
+  duration_ms: 5.270625
+  type: 'test'
+  ...
+# Subtest: active actions fence publication without invalidating their result set
+ok 4 - active actions fence publication without invalidating their result set
+  ---
+  duration_ms: 0.582959
+  type: 'test'
+  ...
+# Subtest: owner cleanup removes consumed active actions while their effect is settling
+ok 5 - owner cleanup removes consumed active actions while their effect is settling
+  ---
+  duration_ms: 2.774584
+  type: 'test'
+  ...
+# Subtest: only successfully completed default actions report their item identity
+ok 6 - only successfully completed default actions report their item identity
+  ---
+  duration_ms: 0.657125
+  type: 'test'
+  ...
+# Subtest: usage observation failures do not fail a successful invocation
+ok 7 - usage observation failures do not fail a successful invocation
+  ---
+  duration_ms: 0.0925
+  type: 'test'
+  ...
+# Subtest: successful default actions remain observable after invalidation clears active actions
+ok 8 - successful default actions remain observable after invalidation clears active actions
+  ---
+  duration_ms: 0.100292
+  type: 'test'
+  ...
+# Subtest: denied default action completions do not report usage
+ok 9 - denied default action completions do not report usage
+  ---
+  duration_ms: 0.093625
+  type: 'test'
+  ...
+# Subtest: invocation resolves with in-memory Recent while ranking persistence is deferred
+ok 10 - invocation resolves with in-memory Recent while ranking persistence is deferred
+  ---
+  duration_ms: 7.843
+  type: 'test'
+  ...
+# Subtest: canceled default actions do not report successful usage
+ok 11 - canceled default actions do not report successful usage
+  ---
+  duration_ms: 0.59775
+  type: 'test'
+  ...
+# Subtest: cancellation suppresses usage even when the effect settles successfully
+ok 12 - cancellation suppresses usage even when the effect settles successfully
+  ---
+  duration_ms: 0.392167
+  type: 'test'
+  ...
+# Subtest: failed launcher effects are consumed and owner cleanup removes pending actions
+ok 13 - failed launcher effects are consumed and owner cleanup removes pending actions
+  ---
+  duration_ms: 0.282584
+  type: 'test'
+  ...
+# Subtest: both search engines find a command nickname while retaining title, provider aliases and exact action
+ok 14 - both search engines find a command nickname while retaining title, provider aliases and exact action
+  ---
+  duration_ms: 4.378833
+  type: 'test'
+  ...
+# Subtest: nickname changes clear old matches, preserve exclusions and cannot customize another provider
+ok 15 - nickname changes clear old matches, preserve exclusions and cannot customize another provider
+  ---
+  duration_ms: 0.597584
+  type: 'test'
+  ...
+# Subtest: a nickname edit retires a search still waiting for an instant provider
+ok 16 - a nickname edit retires a search still waiting for an instant provider
+  ---
+  duration_ms: 0.40175
+  type: 'test'
+  ...
+# Subtest: a nickname edit lets an existing provider scan finish
+ok 17 - a nickname edit lets an existing provider scan finish
+  ---
+  duration_ms: 0.252625
+  type: 'test'
+  ...
+# Subtest: concurrent first searches share one scan without returning stale results
+ok 18 - concurrent first searches share one scan without returning stale results
+  ---
+  duration_ms: 2.733
+  type: 'test'
+  ...
+# Subtest: core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions
+ok 19 - core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions
+  ---
+  duration_ms: 8.186208
+  type: 'test'
+  ...
+# Subtest: a calculator answer leads matching files but hides unrelated matches and commands
+ok 20 - a calculator answer leads matching files but hides unrelated matches and commands
+  ---
+  duration_ms: 0.491208
+  type: 'test'
+  ...
+# Subtest: calculation also matches indexed filenames without the math symbols
+ok 21 - calculation also matches indexed filenames without the math symbols
+  ---
+  duration_ms: 0.229458
+  type: 'test'
+  ...
+# Subtest: symbolic calculations still show matching files when other results fill the limit
+ok 22 - symbolic calculations still show matching files when other results fill the limit
+  ---
+  duration_ms: 0.384709
+  type: 'test'
+  ...
+# Subtest: calculator remains available when file search finds no matches
+ok 23 - calculator remains available when file search finds no matches
+  ---
+  duration_ms: 0.146792
+  type: 'test'
+  ...
+# Subtest: excluding a calculator answer leaves ordinary search choices available
+ok 24 - excluding a calculator answer leaves ordinary search choices available
+  ---
+  duration_ms: 0.13375
+  type: 'test'
+  ...
+# Subtest: both search engines find macOS app aliases while keeping exact displayed names first
+ok 25 - both search engines find macOS app aliases while keeping exact displayed names first
+  ---
+  duration_ms: 1.246375
+  type: 'test'
+  ...
+# Subtest: typed matches use launch history only to break equal-quality ties for both engines
+ok 26 - typed matches use launch history only to break equal-quality ties for both engines
+  ---
+  duration_ms: 0.713083
+  type: 'test'
+  ...
+# Subtest: typed search does not repeat an indexed File Search action as an instant suggestion
+ok 27 - typed search does not repeat an indexed File Search action as an instant suggestion
+  ---
+  duration_ms: 0.802084
+  type: 'test'
+  ...
+# Subtest: a one-off browser address cannot be pinned, hidden, or saved in usage history
+ok 28 - a one-off browser address cannot be pinned, hidden, or saved in usage history
+  ---
+  duration_ms: 0.2335
+  type: 'test'
+  ...
+# Subtest: core exclusions suppress instant results in both provider positions
+ok 29 - core exclusions suppress instant results in both provider positions
+  ---
+  duration_ms: 0.156458
+  type: 'test'
+  ...
+# Subtest: empty search publishes decayed recent items before deduplicated command and application sections
+ok 30 - empty search publishes decayed recent items before deduplicated command and application sections
+  ---
+  duration_ms: 0.590875
+  type: 'test'
+  ...
+# Subtest: empty search publishes ordered pinned, command, and application sections without content flood
+ok 31 - empty search publishes ordered pinned, command, and application sections without content flood
+  ---
+  duration_ms: 0.82925
+  type: 'test'
+  ...
+# Subtest: successful usage updates the opening screen before persistence settles
+ok 32 - successful usage updates the opening screen before persistence settles
+  ---
+  duration_ms: 0.305875
+  type: 'test'
+  ...
+# Subtest: core search serializes a stale in-flight index write before publishing the newest write
+ok 33 - core search serializes a stale in-flight index write before publishing the newest write
+  ---
+  duration_ms: 3.043
+  type: 'test'
+  ...
+# Subtest: empty core search surfaces indexed provider status after rescan
+ok 34 - empty core search surfaces indexed provider status after rescan
+  ---
+  duration_ms: 0.103583
+  type: 'test'
+  ...
+# Subtest: core search surfaces bounded instant provider status
+ok 35 - core search surfaces bounded instant provider status
+  ---
+  duration_ms: 0.113417
+  type: 'test'
+  ...
+# Subtest: core search keeps newest instant status and index persistence after races and failures
+ok 36 - core search keeps newest instant status and index persistence after races and failures
+  ---
+  duration_ms: 0.304834
+  type: 'test'
+  ...
+# Subtest: core search persists a queued snapshot after its successor fails
+ok 37 - core search persists a queued snapshot after its successor fails
+  ---
+  duration_ms: 0.885
+  type: 'test'
+  ...
+# Subtest: favorite persistence remains unique when settings are synchronized during the write
+ok 38 - favorite persistence remains unique when settings are synchronized during the write
+  ---
+  duration_ms: 0.225458
+  type: 'test'
+  ...
+# Subtest: core search serializes concurrent favorite and exclusion persistence
+ok 39 - core search serializes concurrent favorite and exclusion persistence
+  ---
+  duration_ms: 0.469583
+  type: 'test'
+  ...
+# Subtest: persisted cache cannot publish actions when current providers fail validation
+ok 40 - persisted cache cannot publish actions when current providers fail validation
+  ---
+  duration_ms: 0.172667
+  type: 'test'
+  ...
+# Subtest: rescan start immediately revokes core actions from the previous generation
+ok 41 - rescan start immediately revokes core actions from the previous generation
+  ---
+  duration_ms: 0.137625
+  type: 'test'
+  ...
+# Subtest: core flush waits for accepted rescans and close fences new work
+ok 42 - core flush waits for accepted rescans and close fences new work
+  ---
+  duration_ms: 0.445042
+  type: 'test'
+  ...
+# Subtest: core parent cancellation fences a delayed rescan commit
+ok 43 - core parent cancellation fences a delayed rescan commit
+  ---
+  duration_ms: 0.204208
+  type: 'test'
+  ...
+# Subtest: core search rejects slow instant results from a superseded index generation
+ok 44 - core search rejects slow instant results from a superseded index generation
+  ---
+  duration_ms: 0.7795
+  type: 'test'
+  ...
+# Subtest: excluding a pinned item does not restore it when another item is pinned
+ok 45 - excluding a pinned item does not restore it when another item is pinned
+  ---
+  duration_ms: 0.183542
+  type: 'test'
+  ...
+# Subtest: invalidating the first search cannot publish unvalidated cached items
+ok 46 - invalidating the first search cannot publish unvalidated cached items
+  ---
+  duration_ms: 0.0945
+  type: 'test'
+  ...
+# Subtest: favorite moves dispatch through published actions and retain the selected result
+ok 47 - favorite moves dispatch through published actions and retain the selected result
+  ---
+  duration_ms: 97.741916
+  type: 'test'
+  ...
+# Subtest: moving a favorite swaps visible neighbors and preserves hidden and unavailable saved slots
+ok 48 - moving a favorite swaps visible neighbors and preserves hidden and unavailable saved slots
+  ---
+  duration_ms: 8.169459
+  type: 'test'
+  ...
+# Subtest: replacing saved order revokes a move from the preceding favorites screen
+ok 49 - replacing saved order revokes a move from the preceding favorites screen
+  ---
+  duration_ms: 0.760042
+  type: 'test'
+  ...
+# Subtest: fuzzysort offers moves only between the favorites visible on the empty screen
+ok 50 - fuzzysort offers moves only between the favorites visible on the empty screen
+  ---
+  duration_ms: 1.074166
+  type: 'test'
+  ...
+# Subtest: Fuse.js offers moves only between the favorites visible on the empty screen
+ok 51 - Fuse.js offers moves only between the favorites visible on the empty screen
+  ---
+  duration_ms: 1.322083
+  type: 'test'
+  ...
+# Subtest: a failed favorite move retains the displayed order and a fresh retry can save
+ok 52 - a failed favorite move retains the displayed order and a fresh retry can save
+  ---
+  duration_ms: 0.956042
+  type: 'test'
+  ...
+# Subtest: favorite moves wait for persistence and retire other moves from the preceding screen
+ok 53 - favorite moves wait for persistence and retire other moves from the preceding screen
+  ---
+  duration_ms: 0.442291
+  type: 'test'
+  ...
+# Subtest: rescan retires a move without modifying saved favorites
+ok 54 - rescan retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.45375
+  type: 'test'
+  ...
+# Subtest: invalidate retires a move without modifying saved favorites
+ok 55 - invalidate retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.225041
+  type: 'test'
+  ...
+# Subtest: visibility retires a move without modifying saved favorites
+ok 56 - visibility retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.13975
+  type: 'test'
+  ...
+# Subtest: close retires a move without modifying saved favorites
+ok 57 - close retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.169625
+  type: 'test'
+  ...
+# Subtest: a favorite move cannot be retargeted by changing its direction or argument
+ok 58 - a favorite move cannot be retargeted by changing its direction or argument
+  ---
+  duration_ms: 0.255292
+  type: 'test'
+  ...
+# Subtest: fuzzysort keeps the equally relevant pinned result when launch history is empty
+ok 59 - fuzzysort keeps the equally relevant pinned result when launch history is empty
+  ---
+  duration_ms: 2.341625
+  type: 'test'
+  ...
+# Subtest: fuzzysort applies pin and usage priority across large tied inventories
+ok 60 - fuzzysort applies pin and usage priority across large tied inventories
+  ---
+  duration_ms: 2.052916
+  type: 'test'
+  ...
+# Subtest: fuzzysort keeps a stronger ordinary match ahead of a weaker pinned match
+ok 61 - fuzzysort keeps a stronger ordinary match ahead of a weaker pinned match
+  ---
+  duration_ms: 0.21275
+  type: 'test'
+  ...
+# Subtest: Fuse.js keeps the equally relevant pinned result when launch history is empty
+ok 62 - Fuse.js keeps the equally relevant pinned result when launch history is empty
+  ---
+  duration_ms: 0.8575
+  type: 'test'
+  ...
+# Subtest: Fuse.js applies pin and usage priority across large tied inventories
+ok 63 - Fuse.js applies pin and usage priority across large tied inventories
+  ---
+  duration_ms: 1.938667
+  type: 'test'
+  ...
+# Subtest: Fuse.js keeps a stronger ordinary match ahead of a weaker pinned match
+ok 64 - Fuse.js keeps a stronger ordinary match ahead of a weaker pinned match
+  ---
+  duration_ms: 0.33425
+  type: 'test'
+  ...
+# Subtest: surface projection has bounded locale, appearance, interaction, and provider status facts
+ok 65 - surface projection has bounded locale, appearance, interaction, and provider status facts
+  ---
+  duration_ms: 1.784458
+  type: 'test'
+  ...
+# Subtest: launcher surface defaults match the Tockbot search chrome
+ok 66 - launcher surface defaults match the Tockbot search chrome
+  ---
+  duration_ms: 0.118375
+  type: 'test'
+  ...
+# Subtest: launcher shortcut matching requires exact modifiers and supports finite provider shortcuts
+ok 67 - launcher shortcut matching requires exact modifiers and supports finite provider shortcuts
+  ---
+  duration_ms: 0.123917
+  type: 'test'
+  ...
+# Subtest: the launcher capture boundary preserves IME defaults before root and nested tool handlers
+ok 68 - the launcher capture boundary preserves IME defaults before root and nested tool handlers
+  ---
+  duration_ms: 0.146292
+  type: 'test'
+  ...
+# Subtest: reopening clears a revoked trusted command instead of focusing its stale view
+ok 69 - reopening clears a revoked trusted command instead of focusing its stale view
+  ---
+  duration_ms: 0.08075
+  type: 'test'
+  ...
+# Subtest: startup theme and focus updates do not duplicate the first search
+ok 70 - startup theme and focus updates do not duplicate the first search
+  ---
+  duration_ms: 0.208583
+  type: 'test'
+  ...
+# Subtest: programmatic launcher scrolling is instant when reduced motion is active
+ok 71 - programmatic launcher scrolling is instant when reduced motion is active
+  ---
+  duration_ms: 0.039375
+  type: 'test'
+  ...
+# Subtest: new calculations select their copy result without stealing later keyboard selection
+ok 72 - new calculations select their copy result without stealing later keyboard selection
+  ---
+  duration_ms: 0.068333
+  type: 'test'
+  ...
+# Subtest: calculator uses the typed expression and main-owned answer in an accessible card
+ok 73 - calculator uses the typed expression and main-owned answer in an accessible card
+  ---
+  duration_ms: 0.288125
+  type: 'test'
+  ...
+# Subtest: root command UI uses one shared Raycast-like visual recipe
+ok 74 - root command UI uses one shared Raycast-like visual recipe
+  ---
+  duration_ms: 0.300042
+  type: 'test'
+  ...
+# Subtest: launcher renderer consumes only finite main-owned result sections
+ok 75 - launcher renderer consumes only finite main-owned result sections
+  ---
+  duration_ms: 0.152542
+  type: 'test'
+  ...
+# Subtest: launcher sections keep localized accessible headings and keyboard traversal order
+ok 76 - launcher sections keep localized accessible headings and keyboard traversal order
+  ---
+  duration_ms: 0.1375
+  type: 'test'
+  ...
+# Subtest: launcher renderer guards hidden tool focus from result shortcuts
+ok 77 - launcher renderer guards hidden tool focus from result shortcuts
+  ---
+  duration_ms: 0.056541
+  type: 'test'
+  ...
+# Subtest: launcher menus expose normalized shortcuts and focusable empty history
+ok 78 - launcher menus expose normalized shortcuts and focusable empty history
+  ---
+  duration_ms: 0.123166
+  type: 'test'
+  ...
+# Subtest: status row shows only relevant failures and collapses when empty
+ok 79 - status row shows only relevant failures and collapses when empty
+  ---
+  duration_ms: 0.04625
+  type: 'test'
+  ...
+# Subtest: document pointer dismissal preserves tool menu pointer activation
+ok 80 - document pointer dismissal preserves tool menu pointer activation
+  ---
+  duration_ms: 0.195291
+  type: 'test'
+  ...
+# Subtest: action-menu activation closes the history menu
+ok 81 - action-menu activation closes the history menu
+  ---
+  duration_ms: 0.1225
+  type: 'test'
+  ...
+# Subtest: long result and action labels retain an inspection affordance
+ok 82 - long result and action labels retain an inspection affordance
+  ---
+  duration_ms: 0.057666
+  type: 'test'
+  ...
+# Subtest: every catalog row has an explicit renderer disposition
+ok 83 - every catalog row has an explicit renderer disposition
+  ---
+  duration_ms: 0.134708
+  type: 'test'
+  ...
+# Subtest: workflow success refreshes consumed actions before allowing another invocation
+ok 84 - workflow success refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 74.225583
+  type: 'test'
+  ...
+# Subtest: workflow failure refreshes consumed actions before allowing another invocation
+ok 85 - workflow failure refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 28.663042
+  type: 'test'
+  ...
+# Subtest: workflow cancel refreshes consumed actions before allowing another invocation
+ok 86 - workflow cancel refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 24.325542
+  type: 'test'
+  ...
+1..86
+# tests 86
+# suites 0
+# pass 86
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 552.071208

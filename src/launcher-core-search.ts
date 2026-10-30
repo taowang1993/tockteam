@@ -21,6 +21,8 @@ const CONTEXTUAL_BROWSER_RESULT_ID = 'web-search:open-in-browser'
 export const LAUNCHER_CORE_ACTION_HANDLERS = Object.freeze({
   addFavorite: 'launcher-add-favorite',
   exclude: 'launcher-exclude-result',
+  moveFavoriteDown: 'launcher-move-favorite-down',
+  moveFavoriteUp: 'launcher-move-favorite-up',
   removeFavorite: 'launcher-remove-favorite',
 })
 
@@ -213,6 +215,9 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     favoriteOrder.push(id)
   }
   const knownItemIds = new Set<string>()
+  type FavoriteMove = Readonly<{ handlerKey: string; itemId: string; neighborId: string }>
+  let favoriteMoves = new Map<string, FavoriteMove>()
+  let favoriteMoveSequence = 0
   let indexGeneration = 0
   let indexWriteTail: Promise<void> = Promise.resolve()
   let settingsMutationTail: Promise<void> = Promise.resolve()
@@ -241,6 +246,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
 
   const rescan = async (parentSignal?: AbortSignal, preserveSignal?: AbortSignal): Promise<LauncherCoreStatus> => {
     knownItemIds.clear()
+    favoriteMoves.clear()
     activeRescan?.controller.abort(new Error('TockLauncher rescan was superseded'))
     const controller = new AbortController()
     const abortFromParent = (): void => { controller.abort(parentSignal?.reason instanceof Error ? parentSignal.reason : new Error('TockLauncher rescan was canceled')) }
@@ -282,7 +288,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     return status()
   }
 
-  const decorate = (item: LauncherInternalResultItem): LauncherInternalResultItem => {
+  const decorate = (item: LauncherInternalResultItem, moves: readonly LauncherInternalAction[] = []): LauncherInternalResultItem => {
     if (item.sourceExtension === 'TockTeam' && item.id === CONTEXTUAL_BROWSER_RESULT_ID) return item
     const favoriteAction = favorites.has(item.id)
       ? coreAction(
@@ -302,6 +308,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
       additionalActions: Object.freeze([
         ...(item.additionalActions ?? []),
         favoriteAction,
+        ...moves,
         coreAction(
           LAUNCHER_CORE_ACTION_HANDLERS.exclude,
           item.id,
@@ -318,6 +325,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   ): Promise<LauncherCoreSearchResult> => {
     const searchToken = Object.freeze({})
     latestSearchToken = searchToken
+    favoriteMoves.clear()
     if (!indexLoaded) {
       const pending = initialSearchRescan ??= rescan()
       try { await pending }
@@ -456,15 +464,34 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         .filter(section => section.items.length > 0)
         .map(section => Object.freeze({ id: section.id, items: Object.freeze([...section.items]) }))
     }
-    const before = Object.freeze(beforeItems.map(decorate))
+    const nextFavoriteMoves = new Map<string, FavoriteMove>()
+    const movesById = new Map<string, LauncherInternalAction[]>()
+    if (trimmedSearchTerm.length === 0) {
+      beforeItems.forEach((item, index) => {
+        const moves: LauncherInternalAction[] = []
+        for (const [offset, handlerKey, description, key] of [
+          [-1, LAUNCHER_CORE_ACTION_HANDLERS.moveFavoriteUp, 'Move Favorite Up', 'ArrowUp'],
+          [1, LAUNCHER_CORE_ACTION_HANDLERS.moveFavoriteDown, 'Move Favorite Down', 'ArrowDown'],
+        ] as const) {
+          const neighbor = beforeItems[index + offset]
+          if (neighbor === undefined) continue
+          const argument = `favorite-move:${++favoriteMoveSequence}`
+          nextFavoriteMoves.set(argument, { handlerKey, itemId: item.id, neighborId: neighbor.id })
+          moves.push(coreAction(handlerKey, argument, description, `Alt+${commandModifier}+${key}`))
+        }
+        movesById.set(item.id, moves)
+      })
+    }
+    const before = Object.freeze(beforeItems.map(item => decorate(item, movesById.get(item.id))))
     const after = Object.freeze(afterItems.map(item => fallbackIds.has(item.id) ? item : decorate(item)))
     sections = Object.freeze(sections.map(section => Object.freeze({
       id: section.id,
-      items: Object.freeze(section.items.map(item => fallbackIds.has(item.id) ? item : decorate(item))),
+      items: Object.freeze(section.items.map(item => fallbackIds.has(item.id) ? item : decorate(item, movesById.get(item.id)))),
     })))
     if (latestSearchToken === searchToken) {
       knownItemIds.clear()
       for (const item of [...before, ...after]) if (!fallbackIds.has(item.id)) knownItemIds.add(item.id)
+      favoriteMoves = nextFavoriteMoves
     }
     return Object.freeze({
       after,
@@ -478,6 +505,20 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     const handlers = Object.values(LAUNCHER_CORE_ACTION_HANDLERS) as string[]
     if (!handlers.includes(record.handlerKey)) return false
     await queueSettingsMutation(async () => {
+      if (record.handlerKey === LAUNCHER_CORE_ACTION_HANDLERS.moveFavoriteUp || record.handlerKey === LAUNCHER_CORE_ACTION_HANDLERS.moveFavoriteDown) {
+        const move = favoriteMoves.get(record.argument)
+        if (move === undefined || move.handlerKey !== record.handlerKey || !knownItemIds.has(move.itemId) || !knownItemIds.has(move.neighborId)) throw new Error('TockLauncher favorite move is no longer available')
+        const index = favoriteOrder.indexOf(move.itemId)
+        const neighborIndex = favoriteOrder.indexOf(move.neighborId)
+        if (index < 0 || neighborIndex < 0) throw new Error('TockLauncher favorite was not found')
+        const nextFavorites = [...favoriteOrder]
+        nextFavorites[index] = move.neighborId
+        nextFavorites[neighborIndex] = move.itemId
+        await options.persistSettings?.({ favorites: nextFavorites })
+        favoriteOrder.splice(0, favoriteOrder.length, ...nextFavorites)
+        favoriteMoves.clear()
+        return
+      }
       if (!knownItemIds.has(record.argument)) throw new Error('TockLauncher core item is unknown')
 
       if (record.handlerKey === LAUNCHER_CORE_ACTION_HANDLERS.addFavorite) {
@@ -486,6 +527,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         await options.persistSettings?.({ favorites: nextFavorites })
         favorites.add(record.argument)
         if (!favoriteOrder.includes(record.argument)) favoriteOrder.push(record.argument)
+        favoriteMoves.clear()
         return
       }
       if (record.handlerKey === LAUNCHER_CORE_ACTION_HANDLERS.removeFavorite) {
@@ -494,6 +536,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         await options.persistSettings?.({ favorites: nextFavorites })
         favorites.delete(record.argument)
         favoriteOrder.splice(0, favoriteOrder.length, ...nextFavorites)
+        favoriteMoves.clear()
         return
       }
       if (excluded.has(record.argument)) throw new Error('TockLauncher item is already excluded')
@@ -505,6 +548,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
       excluded.add(record.argument)
       favorites.delete(record.argument)
       favoriteOrder.splice(0, favoriteOrder.length, ...nextFavorites)
+      favoriteMoves.clear()
     })
     return true
   }
@@ -526,6 +570,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     ++indexGeneration
     latestSearchToken = undefined
     knownItemIds.clear()
+    favoriteMoves.clear()
     activeRescan?.controller.abort(new Error(reason))
   }
 
@@ -535,18 +580,22 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     commandAliases?: readonly LauncherCommandAlias[]
   }>): void => {
     const aliases = aliasMap(settings.commandAliases ?? [])
-    if (aliases.size !== commandAliases.size || [...aliases].some(([id, alias]) => commandAliases.get(id) !== alias)) {
+    const nextFavorites = [...new Set(settings.favoriteItemIds)]
+    const nextExcluded = new Set(settings.excludedItemIds)
+    if (aliases.size !== commandAliases.size || [...aliases].some(([id, alias]) => commandAliases.get(id) !== alias)
+      || nextFavorites.length !== favoriteOrder.length || nextFavorites.some((id, index) => id !== favoriteOrder[index])
+      || nextExcluded.size !== excluded.size || [...nextExcluded].some(id => !excluded.has(id))) {
       ++indexGeneration
       latestSearchToken = undefined
       knownItemIds.clear()
+      favoriteMoves.clear()
     }
     excluded.clear()
     favorites.clear()
     favoriteOrder.splice(0, favoriteOrder.length)
     commandAliases = aliases
-    settings.excludedItemIds.forEach(id => excluded.add(id))
-    settings.favoriteItemIds.forEach(id => {
-      if (favorites.has(id)) return
+    nextExcluded.forEach(id => excluded.add(id))
+    nextFavorites.forEach(id => {
       favorites.add(id)
       favoriteOrder.push(id)
     })
