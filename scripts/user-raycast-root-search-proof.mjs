@@ -18,6 +18,7 @@ export function rootSearchMainBindings(part = 'search') {
     if (part === 'shortcut-stop' && ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastInstallSelection') {
       for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'close') found.push(property.initializer.getText(source))
     }
+    if (part === 'shortcut-selection-owner' && ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastInstallSelection') found.push(node.getText(source))
     if (['shortcut-preferences-update', 'shortcut-selection'].includes(part) && ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
       const key = part === 'shortcut-selection' ? 'select' : 'preferencesUpdate'
       for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === key) found.push(property.initializer.getText(source))

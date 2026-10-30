@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: a successful nickname edit restores its registered shortcut after the selection becomes idle
+not ok 1 - a successful nickname edit restores its registered shortcut after the selection becomes idle
+  ---
+  duration_ms: 230.431958
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-settings-lifecycle.test.ts:21:38'
+  failureType: 'testCodeFailure'
+  error: |-
+    settings settlement must restore its acquired key without a scan
+    + actual - expected
+    
+    + 'unavailable'
+    - 'registered'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'registered'
+  actual: 'unavailable'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-settings-lifecycle.test.ts:63:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: a failed nickname edit restores its registered shortcut after the selection becomes idle
+not ok 2 - a failed nickname edit restores its registered shortcut after the selection becomes idle
+  ---
+  duration_ms: 136.955458
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-settings-lifecycle.test.ts:21:38'
+  failureType: 'testCodeFailure'
+  error: |-
+    settings settlement must restore its acquired key without a scan
+    + actual - expected
+    
+    + 'unavailable'
+    - 'registered'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'registered'
+  actual: 'unavailable'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-settings-lifecycle.test.ts:63:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 553.94975

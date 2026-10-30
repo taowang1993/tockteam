@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "baseCommit": "12990234f245bf0146f8825d89febd80d6ac85af",
+  "issue": "tockteam-qwzg.10.4.7",
+  "files": [
+    {
+      "path": "src/main.ts",
+      "bytes": 299152,
+      "sha256": "bf53119f5cc9e816beba536be79223412eb2c0f2b3a0b67adcfc5d9224686526"
+    },
+    {
+      "path": "src/user-raycast-install-selection.ts",
+      "bytes": 33222,
+      "sha256": "d7d641beb33064a0cd1d2c6d242fdf6deeba0fdf3ffae3cdb1464a78953aeda1"
+    },
+    {
+      "path": "scripts/user-raycast-root-search-proof.mjs",
+      "bytes": 6067,
+      "sha256": "b90df6c8d3a5b0e808d4ef208eb347ad53d35d72c8a17238f9091ddcf15cc300"
+    },
+    {
+      "path": "tests/launcher-command-shortcut-settings-lifecycle.test.ts",
+      "bytes": 6466,
+      "sha256": "d1cde1da7fefb068fb37fc1608287905de1e60b4de760809ecd5b658362e5b85"
+    }
+  ],
+  "receipts": [
+    {
+      "sourceFile": "shortcut-settings-idle-red.tap",
+      "path": ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle-red.tap",
+      "bytes": 2046,
+      "sha256": "47e8c785dcdb5548db495df11fb5b9f91f0ffff1f02d54366edd81734e5ad8d9"
+    },
+    {
+      "sourceFile": "shortcut-settings-idle-green.tap",
+      "path": ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle-green.tap",
+      "bytes": 625,
+      "sha256": "452cbfa153d1d21608634b7d03480a8119143f00d2c3698922489a8d90627e03"
+    },
+    {
+      "sourceFile": "shortcut-settings-idle-final.tap",
+      "path": ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle-final.tap",
+      "bytes": 35730,
+      "sha256": "89c70016ede6948783c81068ceb247be3b6386826e69bac661655b8f76ebc046"
+    }
+  ],
+  "parent": {
+    "command": ".stage/node-runtime/bin/node --test --test-reporter=tap tests/launcher-command-shortcut-settings-lifecycle.test.ts tests/user-raycast-command-alias-selection.test.ts tests/user-raycast-command-visibility-selection.test.ts tests/user-raycast-extension-visibility-selection.test.ts tests/user-raycast-extension-appearance-selection.test.ts tests/user-raycast-launcher-visibility-selection.test.ts tests/user-raycast-saved-text-actions-selection.test.ts tests/user-raycast-preferences-editor-owner.test.ts tests/user-raycast-install-selection.test.ts tests/launcher-command-shortcut-main.test.ts tests/launcher-command-shortcut-roundtrip.test.ts tests/launcher-command-shortcut-intents.test.ts tests/launcher-command-shortcut-intent-lifecycle.test.ts tests/launcher-command-shortcut-registrations.test.ts tests/launcher-command-shortcut-registration-failures.test.ts tests/launcher-command-settings-retirement.test.ts tests/launcher-extension-appearance-retirement.test.ts tests/launcher-command-shortcut-store.test.ts tests/launcher-command-shortcut-persistence.test.ts tests/launcher-command-shortcut-preload.test.ts tests/launcher-command-shortcut-ipc.test.ts",
+    "tests": 149,
+    "pass": 149,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0
+  },
+  "independent": {
+    "command": "./.stage/node-runtime/bin/node --test tests/launcher-command-shortcut-settings-lifecycle.test.ts tests/user-raycast-install-selection.test.ts tests/launcher-command-alias-store.test.ts tests/launcher-command-visibility-store.test.ts tests/launcher-installed-command-visibility-store.test.ts tests/launcher-extension-appearance-store.test.ts tests/launcher-command-fallback-store.test.ts tests/launcher-command-settings-retirement.test.ts tests/launcher-command-shortcut-main.test.ts",
+    "tests": 67,
+    "pass": 67,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "rawReceipt": null
+  },
+  "typecheck": {
+    "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+    "parentExitCode": 0,
+    "independentExitCode": 0
+  },
+  "review": {
+    "allThreeReferences": true,
+    "confirmedFindingsFixed": 1,
+    "remaining": 0
+  },
+  "actualNativeAcceptance": false,
+  "actualDesktopAcceptance": false,
+  "fullGoalComplete": false
+}

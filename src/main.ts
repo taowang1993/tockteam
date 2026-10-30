@@ -2622,6 +2622,7 @@ function initializeLauncher(): void {
       changed: () => launcherPersistentSetsSync?.(),
     })
     userRaycastSelection = new UserRaycastInstallSelection({ catalog: userRaycastCatalog,
+      onIdle: syncCommandShortcuts,
       close: async reason => { if (reason === 'preferences') syncCommandShortcuts(); else clearCommandShortcutAvailability(); await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
       commandAliases: createLauncherCommandAliasStore(repository, commandSettingsOperations),
       commandVisibility: createLauncherCommandVisibilityStore(repository, commandSettingsOperations),

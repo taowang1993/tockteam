@@ -30,6 +30,7 @@ export class UserRaycastInstallSelection {
   private picking: Readonly<{ owner: number; controller: AbortController; done: Promise<void> }> | undefined
   private editor: PreferenceEditor | undefined
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: (reason?: 'preferences') => Promise<void>; blocked: () => boolean;
+    onIdle?: () => void;
     commandAliases?: ReturnType<typeof createLauncherCommandAliasStore>; commandVisibility?: ReturnType<typeof createLauncherCommandVisibilityStore>;
     retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement>; launcherVisibility?: ReturnType<typeof createLauncherInstalledCommandVisibilityStore>;
     savedTextActions?: ReturnType<typeof createLauncherCommandFallbackStore>; extensionAppearance?: ReturnType<typeof createLauncherExtensionAppearanceStore> }>
@@ -229,7 +230,10 @@ export class UserRaycastInstallSelection {
   private async change<T>(operation: () => Promise<T>): Promise<T> {
     if (this.busy || this.options.blocked()) throw new Error('Local extensions are unavailable or busy')
     this.changing = true
-    try { return await operation() } finally { this.changing = false }
+    try { return await operation() } finally {
+      this.changing = false
+      try { this.options.onIdle?.() } catch { /* Bookkeeping cannot change a settled mutation's outcome. */ }
+    }
   }
   private target(value: unknown, selected = false) {
     const request = snapshotUserRaycastSelection(value)
