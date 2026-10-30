@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: Main exposes the owned recording owner capture binding
+ok 1 - Main exposes the owned recording owner capture binding
+  ---
+  duration_ms: 69.109542
+  type: 'test'
+  ...
+# Subtest: a successful nickname edit restores its registered shortcut after the selection becomes idle
+ok 2 - a successful nickname edit restores its registered shortcut after the selection becomes idle
+  ---
+  duration_ms: 348.909667
+  type: 'test'
+  ...
+# Subtest: a failed nickname edit restores its registered shortcut after the selection becomes idle
+ok 3 - a failed nickname edit restores its registered shortcut after the selection becomes idle
+  ---
+  duration_ms: 173.929583
+  type: 'test'
+  ...
+# Subtest: the real selected editor persists a shortcut, confirms registration, and clears it without disturbing other choices
+ok 4 - the real selected editor persists a shortcut, confirms registration, and clears it without disturbing other choices
+  ---
+  duration_ms: 481.765708
+  type: 'test'
+  ...
+# Subtest: a conflicting system key keeps the saved shortcut unavailable and a disabled installation remains inactive
+ok 5 - a conflicting system key keeps the saved shortcut unavailable and a disabled installation remains inactive
+  ---
+  duration_ms: 458.839375
+  type: 'test'
+  ...
+# Subtest: stale edit, invalid digest, owner loss and failed persistence leave the saved namespace untouched
+ok 6 - stale edit, invalid digest, owner loss and failed persistence leave the saved namespace untouched
+  ---
+  duration_ms: 213.077334
+  type: 'test'
+  ...
+# Subtest: a saved orphan remains visible for removal and clearing it drops only that exact record
+ok 7 - a saved orphan remains visible for removal and clearing it drops only that exact record
+  ---
+  duration_ms: 243.153709
+  type: 'test'
+  ...
+# Subtest: publishes one frozen complete enabled-command inventory before caller filters it
+ok 8 - publishes one frozen complete enabled-command inventory before caller filters it
+  ---
+  duration_ms: 264.477041
+  type: 'test'
+  ...
+# Subtest: missing catalog reports a successful frozen empty inventory; a current iteration failure clears the observer
+ok 9 - missing catalog reports a successful frozen empty inventory; a current iteration failure clears the observer
+  ---
+  duration_ms: 5.824834
+  type: 'test'
+  ...
+# Subtest: an obsolete canceled scan cannot publish or clear a newer complete inventory
+ok 10 - an obsolete canceled scan cannot publish or clear a newer complete inventory
+  ---
+  duration_ms: 109.54175
+  type: 'test'
+  ...
+# Subtest: callback failures do not corrupt provider results, while callback cancellation is rechecked before return
+ok 11 - callback failures do not corrupt provider results, while callback cancellation is rechecked before return
+  ---
+  duration_ms: 88.695917
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1666.937375

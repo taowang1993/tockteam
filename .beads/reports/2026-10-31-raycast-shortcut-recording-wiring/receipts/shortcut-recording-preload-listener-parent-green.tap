@@ -1,0 +1,90 @@
+TAP version 13
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 1 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 0.970167
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 2 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 1.838834
+  type: 'test'
+  ...
+# Subtest: begin snapshots the request and accepts only its fresh bounded lease confirmation
+ok 3 - begin snapshots the request and accepts only its fresh bounded lease confirmation
+  ---
+  duration_ms: 1.342917
+  type: 'test'
+  ...
+# Subtest: invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce
+ok 4 - invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce
+  ---
+  duration_ms: 0.441291
+  type: 'test'
+  ...
+# Subtest: a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke
+ok 5 - a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke
+  ---
+  duration_ms: 0.191625
+  type: 'test'
+  ...
+# Subtest: expired and excessively long leases are canceled using the correlated nonce
+ok 6 - expired and excessively long leases are canceled using the correlated nonce
+  ---
+  duration_ms: 0.190667
+  type: 'test'
+  ...
+# Subtest: end and acknowledgement require exact void confirmations and redact transport errors
+ok 7 - end and acknowledgement require exact void confirmations and redact transport errors
+  ---
+  duration_ms: 0.583625
+  type: 'test'
+  ...
+# Subtest: view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe
+ok 8 - view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe
+  ---
+  duration_ms: 0.301375
+  type: 'test'
+  ...
+# Subtest: retired native handlers cannot deliver into a later subscription
+ok 9 - retired native handlers cannot deliver into a later subscription
+  ---
+  duration_ms: 0.10875
+  type: 'test'
+  ...
+# Subtest: an old unsubscribe closure cannot remove a later subscription of the same callback
+not ok 10 - an old unsubscribe closure cannot remove a later subscription of the same callback
+  ---
+  duration_ms: 0.589083
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-preload.test.ts:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-preload.test.ts:128:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.128417

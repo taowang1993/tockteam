@@ -1,0 +1,102 @@
+TAP version 13
+# Subtest: superseding one owner fences only its pending search and permits a fresh search
+ok 1 - superseding one owner fences only its pending search and permits a fresh search
+  ---
+  duration_ms: 2.623666
+  type: 'test'
+  ...
+# Subtest: supersede rejects invalid owners and remains a Host-only operation
+ok 2 - supersede rejects invalid owners and remains a Host-only operation
+  ---
+  duration_ms: 0.554583
+  type: 'test'
+  ...
+# Subtest: disposal fences pending search and every captured callback before side effects
+ok 3 - disposal fences pending search and every captured callback before side effects
+  ---
+  duration_ms: 0.603625
+  type: 'test'
+  ...
+# Subtest: handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+not ok 4 - handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+  ---
+  duration_ms: 0.801958
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-ipc-owned-frame-lifecycle.test.ts:116:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    7 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 7
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-ipc-owned-frame-lifecycle.test.ts:124:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: a Host-owned command frame cannot be replaced by an earlier pending search
+ok 5 - a Host-owned command frame cannot be replaced by an earlier pending search
+  ---
+  duration_ms: 1.384167
+  type: 'test'
+  ...
+# Subtest: disposed search callbacks cannot publish another frame or reopen the Host fence
+ok 6 - disposed search callbacks cannot publish another frame or reopen the Host fence
+  ---
+  duration_ms: 0.378333
+  type: 'test'
+  ...
+# Subtest: only the current selected command shortcut can be edited through owned IPC
+ok 7 - only the current selected command shortcut can be edited through owned IPC
+  ---
+  duration_ms: 2.566084
+  type: 'test'
+  ...
+# Subtest: retained shortcut handlers and queued writes lose their owner when IPC closes
+ok 8 - retained shortcut handlers and queued writes lose their owner when IPC closes
+  ---
+  duration_ms: 0.296834
+  type: 'test'
+  ...
+# Subtest: owned recording channels snapshot exact requests and confirm begin with the exact lease
+ok 9 - owned recording channels snapshot exact requests and confirm begin with the exact lease
+  ---
+  duration_ms: 1.899083
+  type: 'test'
+  ...
+# Subtest: begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+ok 10 - begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+  ---
+  duration_ms: 0.241541
+  type: 'test'
+  ...
+# Subtest: queued begin loses authority on owner disposal and disposer closes retained callbacks first
+ok 11 - queued begin loses authority on owner disposal and disposer closes retained callbacks first
+  ---
+  duration_ms: 0.125333
+  type: 'test'
+  ...
+# Subtest: dispose removes handlers even when recording cleanup fails and preserves both errors
+ok 12 - dispose removes handlers even when recording cleanup fails and preserves both errors
+  ---
+  duration_ms: 0.232334
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.282833

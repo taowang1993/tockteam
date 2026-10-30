@@ -11,6 +11,7 @@ import type { createLauncherCommandAliasStore } from './launcher-command-alias-s
 import type { createLauncherCommandShortcutStore } from './launcher-command-shortcut-store.ts'
 import { snapshotLauncherCommandShortcuts } from './launcher-command-shortcuts.ts'
 import { snapshotUserRaycastCommandShortcutSettings, snapshotUserRaycastCommandShortcutUpdate, type UserRaycastCommandShortcutSetting, type UserRaycastCommandShortcutUpdate } from './user-raycast-command-shortcut-contract.ts'
+import { snapshotUserRaycastCommandShortcutRecordingStart, type UserRaycastCommandShortcutRecordingStart } from './user-raycast-command-shortcut-recording-contract.ts'
 import type { createLauncherCommandVisibilityStore } from './launcher-command-visibility-store.ts'
 import { isUserRaycastCommandVisibilitySettings, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 import type { createLauncherCommandSettingsRetirement } from './launcher-command-settings-retirement.ts'
@@ -30,10 +31,11 @@ type PreferenceEditor = { request?: UserRaycastPreferenceRequest; owner: number;
 /** One Desktop mutation owner over the catalog; no runtime, import or enablement on selection. */
 export class UserRaycastInstallSelection {
   private changing = false
+  private recordingEpoch: object = {}
   private picking: Readonly<{ owner: number; controller: AbortController; done: Promise<void> }> | undefined
   private editor: PreferenceEditor | undefined
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: (reason?: 'preferences') => Promise<void>; blocked: () => boolean;
-    onIdle?: () => void;
+    onIdle?: () => void; onBusy?: () => void;
     commandAliases?: ReturnType<typeof createLauncherCommandAliasStore>; commandVisibility?: ReturnType<typeof createLauncherCommandVisibilityStore>;
     commandShortcuts?: ReturnType<typeof createLauncherCommandShortcutStore>;
     retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement>; launcherVisibility?: ReturnType<typeof createLauncherInstalledCommandVisibilityStore>;
@@ -248,6 +250,23 @@ export class UserRaycastInstallSelection {
       return this.state(isCurrent)
     })
   }
+  prepareCommandShortcutRecording(value: UserRaycastCommandShortcutRecordingStart, isPreparing: () => boolean): () => boolean {
+    const request = snapshotUserRaycastCommandShortcutRecordingStart(value), epoch = this.recordingEpoch
+    if (!request || !this.options.commandShortcuts) throw Error('Invalid command shortcut recording')
+    const current = () => {
+      this.current(isPreparing)
+      if (this.busy || this.preferencesOpen || this.recordingEpoch !== epoch) throw Error('The recording selection changed')
+    }
+    current()
+    const { install } = this.target({ id: request.id, digest: request.digest }, true), inventory = install.inventory()
+    if (!inventory || inventory.candidate.digest !== request.digest
+      || !inventory.commands.some(command => command.command === request.command && command.launch)) throw Error('The recording command is unavailable')
+    const shortcuts = snapshotLauncherCommandShortcuts(this.options.commandShortcuts.read())
+    if (!shortcuts || (shortcuts.find(row => row.installationId === request.id && row.command === request.command)?.accelerator ?? '') !== request.previousAccelerator) throw Error('The recording shortcut changed')
+    current()
+    // Admission has finished. This proof deliberately does not retain the preparation-only check.
+    return () => this.recordingEpoch === epoch && !this.busy && !this.preferencesOpen && !this.options.blocked()
+  }
   updateCommandShortcut(value: UserRaycastCommandShortcutUpdate, isCurrent: () => boolean): Promise<void> {
     const request = snapshotUserRaycastCommandShortcutUpdate(value)
     if (!request) return Promise.reject(Error('Invalid command shortcut'))
@@ -284,7 +303,8 @@ export class UserRaycastInstallSelection {
   private async change<T>(operation: () => Promise<T>): Promise<T> {
     if (this.busy || this.options.blocked()) throw new Error('Local extensions are unavailable or busy')
     this.changing = true
-    try { return await operation() } finally {
+    this.recordingEpoch = {}
+    try { this.options.onBusy?.(); return await operation() } finally {
       this.changing = false
       try { this.options.onIdle?.() } catch { /* Bookkeeping cannot change a settled mutation's outcome. */ }
     }

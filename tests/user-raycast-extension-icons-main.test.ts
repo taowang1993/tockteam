@@ -59,6 +59,7 @@ function flushContext(userRaycastIconAssets: Readonly<{ close: () => Promise<voi
     destroyUserRaycastMenu: () => undefined, trustedRaycast: closed(), launcherCustomBrowser: closed(),
     discovery: closed(), fileSearch: closed(), network: closed(), os: closed(), terminal: closed(), workflow: closed(), local: closed(), coreSearch: closed(),
     userRaycastIconAssets,
+    commandShortcutRecording: undefined,
     commandShortcutIntents: undefined,
     commandShortcutRegistrations: undefined,
     launcherResultImages: undefined,

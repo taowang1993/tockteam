@@ -1,0 +1,95 @@
+✖ a valid selected disabled command yields a read-only proof that survives leaving prepare phase (89.105208ms)
+✔ stale selectors, mismatched prior binding, unknown commands and malformed current inventory never prove (81.445667ms)
+✖ a proof is bound to an active prepare phase and a later phase change cannot revive a rejected proof (71.477333ms)
+✖ a real settings change invalidates the proof before the busy callback and block toggles cannot revive it (74.850208ms)
+✖ failed or no-op shortcut mutations invalidate proof before notifying busy state (72.895417ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 482.514833
+
+✖ failing tests:
+
+test at tests/user-raycast-command-shortcut-recording-selection.test.ts:51:1
+✖ a valid selected disabled command yields a read-only proof that survives leaving prepare phase (89.105208ms)
+  AssertionError [ERR_ASSERTION]: selection provides a fresh command shortcut recording proof
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at prepare (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-selection.test.ts:41:10)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-selection.test.ts:55:17)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-command-shortcut-recording-selection.test.ts:85:1
+✖ a proof is bound to an active prepare phase and a later phase change cannot revive a rejected proof (71.477333ms)
+  AssertionError [ERR_ASSERTION]: selection provides a fresh command shortcut recording proof
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at prepare (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-selection.test.ts:41:10)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-selection.test.ts:90:16)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-command-shortcut-recording-selection.test.ts:93:1
+✖ a real settings change invalidates the proof before the busy callback and block toggles cannot revive it (74.850208ms)
+  AssertionError [ERR_ASSERTION]: selection provides a fresh command shortcut recording proof
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at prepare (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-selection.test.ts:41:10)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-selection.test.ts:95:17)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-command-shortcut-recording-selection.test.ts:108:1
+✖ failed or no-op shortcut mutations invalidate proof before notifying busy state (72.895417ms)
+  AssertionError [ERR_ASSERTION]: selection provides a fresh command shortcut recording proof
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at prepare (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-selection.test.ts:41:10)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-selection.test.ts:111:23)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

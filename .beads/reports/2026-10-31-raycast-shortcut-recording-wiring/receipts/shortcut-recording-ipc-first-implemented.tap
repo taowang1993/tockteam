@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: only the current selected command shortcut can be edited through owned IPC
+ok 1 - only the current selected command shortcut can be edited through owned IPC
+  ---
+  duration_ms: 1.876
+  type: 'test'
+  ...
+# Subtest: retained shortcut handlers and queued writes lose their owner when IPC closes
+ok 2 - retained shortcut handlers and queued writes lose their owner when IPC closes
+  ---
+  duration_ms: 0.225833
+  type: 'test'
+  ...
+# Subtest: owned recording channels snapshot exact requests and confirm begin with the exact lease
+ok 3 - owned recording channels snapshot exact requests and confirm begin with the exact lease
+  ---
+  duration_ms: 1.567708
+  type: 'test'
+  ...
+# Subtest: begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+ok 4 - begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+  ---
+  duration_ms: 0.219917
+  type: 'test'
+  ...
+# Subtest: queued begin loses authority on owner disposal and disposer closes retained callbacks first
+ok 5 - queued begin loses authority on owner disposal and disposer closes retained callbacks first
+  ---
+  duration_ms: 0.114583
+  type: 'test'
+  ...
+# Subtest: dispose removes handlers even when recording cleanup fails and preserves both errors
+not ok 6 - dispose removes handlers even when recording cleanup fails and preserves both errors
+  ---
+  duration_ms: 0.484292
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-ipc.test.ts:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    26 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 26
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-ipc.test.ts:124:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.374375

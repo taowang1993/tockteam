@@ -115,6 +115,7 @@ export class LauncherOverlayController {
     ) => void | (() => void)
     onWindowCleared?: (window: LauncherOverlayWindow, webContentsId: number) => void
     onWindowHidden?: (window: LauncherOverlayWindow, webContentsId: number) => void
+    onWindowBlurred?: (window: LauncherOverlayWindow, webContentsId: number) => void
     getLocale?: () => LauncherLocale
     getThemeProjection?: () => LauncherThemeProjection
   }>
@@ -153,6 +154,7 @@ export class LauncherOverlayController {
     ) => void | (() => void)
     onWindowCleared?: (window: LauncherOverlayWindow, webContentsId: number) => void
     onWindowHidden?: (window: LauncherOverlayWindow, webContentsId: number) => void
+    onWindowBlurred?: (window: LauncherOverlayWindow, webContentsId: number) => void
     getLocale?: () => LauncherLocale
     getThemeProjection?: () => LauncherThemeProjection
   }>) {
@@ -419,7 +421,8 @@ export class LauncherOverlayController {
     const webContentsId = this.windowOwners.get(window)!
     window.once('closed', () => { this.clearWindow(window) })
     window.on('blur', () => {
-      if (!this.disposed && this.shouldHideOn('blur')) this.hide()
+      try { if (!this.disposed && this.window === window) this.args.onWindowBlurred?.(window, webContentsId) }
+      finally { if (!this.disposed && this.window === window && this.shouldHideOn('blur')) this.hide() }
     })
     window.on('hide', () => {
       if (this.window === window) this.args.onWindowHidden?.(window, webContentsId)

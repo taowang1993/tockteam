@@ -1,0 +1,68 @@
+✖ begin snapshots the request and accepts only its fresh bounded lease confirmation (0.6225ms)
+✖ invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce (0.098875ms)
+✖ a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke (0.082584ms)
+✖ end and acknowledgement require exact void confirmations and redact transport errors (0.0825ms)
+✖ view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe (0.071708ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.842583
+
+✖ failing tests:
+
+test at tests/user-raycast-command-shortcut-recording-preload.test.ts:32:1
+✖ begin snapshots the request and accepts only its fresh bounded lease confirmation (0.6225ms)
+  TypeError: f.bridge.userRaycastCommandShortcutRecordingBegin is not a function
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-preload.test.ts:34:49)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests/user-raycast-command-shortcut-recording-preload.test.ts:42:1
+✖ invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce (0.098875ms)
+  TypeError: bad.bridge.userRaycastCommandShortcutRecordingBegin is not a function
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-preload.test.ts:44:35)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/user-raycast-command-shortcut-recording-preload.test.ts:54:1
+✖ a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke (0.082584ms)
+  TypeError: f.bridge.userRaycastCommandShortcutRecordingBegin is not a function
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-preload.test.ts:57:33)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/user-raycast-command-shortcut-recording-preload.test.ts:68:1
+✖ end and acknowledgement require exact void confirmations and redact transport errors (0.0825ms)
+  TypeError: f.bridge.userRaycastCommandShortcutRecordingEnd is not a function
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-preload.test.ts:70:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/user-raycast-command-shortcut-recording-preload.test.ts:82:1
+✖ view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe (0.071708ms)
+  TypeError: f.bridge.onUserRaycastCommandShortcutRecordingView is not a function
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-preload.test.ts:84:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

@@ -116,10 +116,11 @@ test('disposal fences pending search and every captured callback before side eff
 test('handler removal errors propagate but captured callbacks stay closed and disposal is idempotent', async () => {
   let removalCalls = 0
   const f = harness({ remove: () => { removalCalls++; if (removalCalls === 1) throw Error('remove handler failed') } })
+  const registeredChannels = f.handlers.size
   const captured = f.handlers.get(LAUNCHER_IPC_CHANNELS.commandInfo)!
   assert.throws(() => f.registration(), /remove handler failed/u)
   assert.throws(() => captured({ sender: { id: ownerA.webContentsId } }, { actionId: 'launcher-action:test', resultSetId: 'launcher-results:1' }), /failed|closed/u)
   assert.doesNotThrow(() => f.registration())
   assert.equal(f.effects.length, 0)
-  assert.equal(removalCalls, 1)
+  assert.equal(removalCalls, registeredChannels, 'Every owned handler is attempted despite an earlier removal error')
 })

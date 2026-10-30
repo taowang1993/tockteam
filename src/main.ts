@@ -27,7 +27,7 @@ import { pasteUserRaycastMacClipboard } from './user-raycast-paste.ts'
 import { USER_RAYCAST_PREFERENCE_IPC } from './user-raycast-preference-contract.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
-import { UserRaycastManager, type UserRaycastCommandLaunchOrigin } from './user-raycast-manager.ts'
+import { UserRaycastManager, type UserRaycastCommandLaunchOrigin, type UserRaycastOwner } from './user-raycast-manager.ts'
 import { createUserRaycastOAuthRegistrations } from './user-raycast-oauth-host.ts'
 import { isUserRaycastPkceAuthorizationUrl } from './user-raycast-oauth.ts'
 import type { UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'
@@ -223,11 +223,13 @@ import { createLauncherInstalledCommandVisibilityStore } from './launcher-instal
 import { createLauncherCommandFallbackStore } from './launcher-command-fallback-store.ts'
 import { createLauncherCommandShortcutStore } from './launcher-command-shortcut-store.ts'
 import { projectUserRaycastCommandShortcutState } from './user-raycast-command-shortcut-state.ts'
-import { LAUNCHER_COMMAND_SHORTCUT_SETTING } from './launcher-command-shortcuts.ts'
+import { LAUNCHER_COMMAND_SHORTCUT_SETTING, snapshotLauncherCommandShortcuts } from './launcher-command-shortcuts.ts'
 import { createLauncherCommandShortcutRegistrations } from './launcher-command-shortcut-registrations.ts'
 import { createLauncherCommandShortcutIntents, USER_RAYCAST_SHORTCUT_HANDLER, type LauncherCommandShortcutOwner } from './launcher-command-shortcut-intents.ts'
 import { LAUNCHER_COMMAND_SHORTCUT_IPC } from './launcher-command-shortcut-contract.ts'
 import { registerLauncherCommandShortcutIpc } from './launcher-command-shortcut-ipc.ts'
+import { createLauncherCommandShortcutRecording, type LauncherCommandShortcutRecordingOwner } from './launcher-command-shortcut-recording.ts'
+import { USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC } from './user-raycast-command-shortcut-recording-contract.ts'
 import { createLauncherExtensionAppearanceStore } from './launcher-extension-appearance-store.ts'
 import { LAUNCHER_EXTENSION_APPEARANCES_SETTING } from './launcher-extension-appearances.ts'
 import { createLauncherExtensionIconAssets } from './launcher-extension-icon-assets.ts'
@@ -1940,19 +1942,22 @@ function initializeLauncher(): void {
   const repository = requireLauncherPersistence()
   let commandShortcutRegistrations: ReturnType<typeof createLauncherCommandShortcutRegistrations> | undefined
   let commandShortcutIntents: ReturnType<typeof createLauncherCommandShortcutIntents> | undefined
+  let commandShortcutRecording: ReturnType<typeof createLauncherCommandShortcutRecording> | undefined
+  let commandShortcutRecordingIndexRevision: object = {}
   let commandShortcutInventoryRevision: object = {}
   const commandShortcutItemIds = new Set<string>()
   const commandShortcutsAvailable = () => process.platform === 'darwin' && !quitting && !trustedRaycastDenyEffectsProofEnabled
     && !launcherProofMode.installedFirstUse && !!userRaycast && !!userRaycastSelection
     && !userRaycastSourceBusy && !userRaycastSelection.busy && !userRaycastSelection.preferencesOpen
   const syncCommandShortcuts = (): void => {
+    try { commandShortcutRecording?.revalidate() } catch { appendLog('desktop', 'Shortcut recording cleanup could not be confirmed.') }
     try {
       commandShortcutRegistrations?.synchronize(repository.getSetting(LAUNCHER_COMMAND_SHORTCUT_SETTING, []), binding =>
         commandShortcutsAvailable() && commandShortcutItemIds.has(`user-raycast:${binding.installationId}:${binding.command}`))
     } catch { appendLog('desktop', 'Command shortcut registrations could not be confirmed.') }
     try { commandShortcutIntents?.revalidate() } catch { appendLog('desktop', 'Command shortcut cleanup could not be confirmed.') }
   }
-  const clearCommandShortcutAvailability = (): void => { commandShortcutItemIds.clear(); commandShortcutInventoryRevision = {}; syncCommandShortcuts() }
+  const clearCommandShortcutAvailability = (): void => { commandShortcutItemIds.clear(); commandShortcutInventoryRevision = {}; commandShortcutRecordingIndexRevision = {}; syncCommandShortcuts() }
   const commandFallbacks = createLauncherCommandFallbackStore(repository, {
     run: operation => runLauncherSettingsOperation(
       async () => await runLauncherMutation('launcher-command-fallback-mutation', async () => await operation()),
@@ -2625,6 +2630,7 @@ function initializeLauncher(): void {
     })
     userRaycastSelection = new UserRaycastInstallSelection({ catalog: userRaycastCatalog,
       onIdle: syncCommandShortcuts,
+      onBusy: syncCommandShortcuts,
       commandShortcuts: createLauncherCommandShortcutStore(repository, commandSettingsOperations),
       close: async reason => { if (reason === 'preferences') syncCommandShortcuts(); else clearCommandShortcutAvailability(); await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
       commandAliases: createLauncherCommandAliasStore(repository, commandSettingsOperations),
@@ -3067,6 +3073,7 @@ function initializeLauncher(): void {
     readFallbacks: () => commandFallbacks.read(),
     writeFallbacks: (choices, previous) => commandFallbacks.write(choices, previous, () => true),
     onIndexedItems: items => {
+      commandShortcutRecordingIndexRevision = {}
       commandShortcutItemIds.clear()
       for (const item of items) commandShortcutItemIds.add(item.id)
       syncCommandShortcuts()
@@ -3279,6 +3286,8 @@ function initializeLauncher(): void {
   }
   launcherRescan = rescan
   const onWindowCleared = (window: { webContents: { id: number } }, webContentsId: number): void => {
+    const owner = { role: 'launcher' as const, webContentsId }
+    try { commandShortcutRecording?.stopOwner(owner, 'closed') } catch { appendLog('desktop', 'Shortcut recording cleanup could not be confirmed.') }
     if (userRaycastLinkWindow === window) {
       userRaycastLinkWindow = undefined
       userRaycastLinks.cancel()
@@ -3286,7 +3295,6 @@ function initializeLauncher(): void {
     trustedRaycastOrigin.clear()
     userRaycastApplications.clear()
     userRaycastSelections.clear()
-    const owner = { role: 'launcher' as const, webContentsId }
     try { commandShortcutIntents?.closeOwner(owner) } catch { appendLog('desktop', 'Command shortcut cleanup could not be confirmed.') }
     launcherResultImages?.clearOwner(owner)
     trustedRaycastFirstUse?.cancel(owner.webContentsId)
@@ -3303,6 +3311,7 @@ function initializeLauncher(): void {
       if (ownerGeneration !== launcherOwnerGeneration || quitting) return
       try { await rescan() } catch { /* the next owner will surface a bounded status */ }
     })()
+    try { commandShortcutRecording?.revalidate() } catch { appendLog('desktop', 'Shortcut recording cleanup could not be confirmed.') }
   }
   const captureCommandOrigin = async (): Promise<void> => {
     if (process.platform !== 'darwin' || trustedRaycastDenyEffectsProofEnabled) { trustedRaycastOrigin.clear(); userRaycastApplications.clear(); userRaycastSelections.clear(); return }
@@ -3347,8 +3356,14 @@ function initializeLauncher(): void {
     loadWindow: window => window.loadURL(urlPolicy.entryUrl).then(() => undefined),
     onWindowCleared,
     onWindowHidden: (_window, webContentsId) => {
+      try { commandShortcutRecording?.stopOwner({ role: 'launcher', webContentsId }, 'closed') }
+      catch { appendLog('desktop', 'Shortcut recording cleanup could not be confirmed.') }
       try { commandShortcutIntents?.ownerHidden({ role: 'launcher', webContentsId }) }
       catch { appendLog('desktop', 'Command shortcut cleanup could not be confirmed.') }
+    },
+    onWindowBlurred: (_window, webContentsId) => {
+      try { commandShortcutRecording?.stopOwner({ role: 'launcher', webContentsId }, 'blurred') }
+      catch { appendLog('desktop', 'Shortcut recording cleanup could not be confirmed.') }
     },
     getThemeProjection: () => launcherThemeProjector.get(),
     platform: process.platform,
@@ -3422,7 +3437,7 @@ function initializeLauncher(): void {
       await localClose
       await coreSearch.close()
     })()
-    const cleanup = await Promise.allSettled([existingCleanup, iconCleanup, commandShortcutIntents?.close(), commandShortcutRegistrations?.close()])
+    const cleanup = await Promise.allSettled([existingCleanup, iconCleanup, commandShortcutIntents?.close(), commandShortcutRecording?.close(), commandShortcutRegistrations?.close()])
     const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
     if (errors.length === 1) throw errors[0]
     if (errors.length) throw new AggregateError(errors, 'Launcher cleanup could not be confirmed')
@@ -3500,6 +3515,32 @@ function initializeLauncher(): void {
       }
     },
   })
+  const captureCommandShortcutRecordingOwner = (owner: UserRaycastOwner, isCurrent: () => boolean): LauncherCommandShortcutRecordingOwner => {
+    const webContentsId = owner.webContentsId
+    const window = BrowserWindow.getAllWindows().find(candidate => !candidate.isDestroyed() && !candidate.webContents.isDestroyed()
+      && candidate.webContents.id === webContentsId && launcherWindowRegistry.roleOf(candidate as unknown as LauncherRegistryWindow) === 'launcher')
+    if (!window) throw Error('Recording window is unavailable')
+    const generation = launcherOwnerGeneration, contents = window.webContents, frame = contents.mainFrame, url = contents.getURL()
+    const current = (): boolean => {
+      try {
+        return !quitting && generation === launcherOwnerGeneration && isCurrent() && !window.isDestroyed() && !contents.isDestroyed()
+          && window.webContents === contents && contents.mainFrame === frame && !!frame && contents.getURL() === url && frame.url === url
+          && contents.session === launcherSession && urlPolicy.isAllowed('launcher', url)
+          && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+      } catch { return false }
+    }
+    if (!current()) throw Error('Recording document is unavailable')
+    return Object.freeze({
+      owner: Object.freeze({ role: 'launcher' as const, webContentsId }), isCurrent: current,
+      isVisible: () => !window.isDestroyed() && window.isVisible(), isFocused: () => !window.isDestroyed() && window.isFocused(),
+      hide: () => {
+        if (window.isDestroyed()) return
+        if (window.webContents !== contents) throw Error('Recording window changed')
+        nextController.hideForOwner(webContentsId)
+      },
+      send: view => { if (!current()) throw Error('Recording document changed'); contents.send(USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.view, view) },
+    })
+  }
   const presentCommandShortcuts = (state: UserRaycastStatus): UserRaycastStatus => state.commandShortcuts
     ? projectUserRaycastCommandShortcutState(state, commandShortcutRegistrations?.states() ?? []) : state
   const userRaycastState = async (snapshot?: UserRaycastStatus, isCurrent: () => boolean = () => true) => {
@@ -3514,6 +3555,22 @@ function initializeLauncher(): void {
   }
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
+    commandShortcutRecordingBegin: async (owner, request, isCurrent) => {
+      if (!commandShortcutRecording) throw Error('Shortcut recording is unavailable')
+      const context = captureCommandShortcutRecordingOwner(owner, isCurrent)
+      const lease = await commandShortcutRecording.begin(context, request)
+      if (!context.isCurrent()) { commandShortcutRecording.revalidate(); throw Error('Recording document changed') }
+      return lease
+    },
+    commandShortcutRecordingEnd: (owner, request, isCurrent) => {
+      if (!commandShortcutRecording || !isCurrent()) throw Error('Recording owner changed')
+      commandShortcutRecording.end({ role: 'launcher', webContentsId: owner.webContentsId }, request)
+    },
+    commandShortcutRecordingAck: (owner, request, isCurrent) => {
+      if (!commandShortcutRecording || !isCurrent()) throw Error('Recording owner changed')
+      commandShortcutRecording.ack({ role: 'launcher', webContentsId: owner.webContentsId }, request)
+    },
+    commandShortcutRecordingDisposed: () => { commandShortcutRecording?.revalidate() },
     reportCommandSettingsError: error => appendLog('desktop', formatLauncherCommandSettingsRecoveryError(error)),
     symbolCatalog: async (_owner, request, isCurrent) => {
       if (!userRaycastIconAssets) throw Error('Symbol choices are unavailable')
@@ -3789,6 +3846,24 @@ function initializeLauncher(): void {
       },
       execute: async (binding, isCurrent, signal) => { await commandShortcutIntents!.open(binding, isCurrent, signal) },
       onError: () => appendLog('desktop', 'This command shortcut could not be opened. Review Extensions and try again.'),
+    })
+    commandShortcutRecording = createLauncherCommandShortcutRecording({
+      isAvailable: commandShortcutsAvailable,
+      prepare: async (request, isPreparing, signal) => {
+        if (!userRaycastSelection || signal.aborted || !isPreparing()) throw Error('Recording selection changed')
+        const revision = commandShortcutRecordingIndexRevision
+        const target = userRaycastSelection.prepareCommandShortcutRecording(request, isPreparing)
+        return () => {
+          if (!target() || !commandShortcutsAvailable() || revision !== commandShortcutRecordingIndexRevision) return false
+          const shortcuts = snapshotLauncherCommandShortcuts(repository.getSetting(LAUNCHER_COMMAND_SHORTCUT_SETTING, []))
+          return !!shortcuts && (shortcuts.find(row => row.installationId === request.id && row.command === request.command)?.accelerator ?? '') === request.previousAccelerator
+        }
+      },
+      pauseRoot: paused => nextController.setShortcutPaused(paused),
+      pauseCommands: paused => { if (!commandShortcutRegistrations) throw Error('Command shortcuts are unavailable'); commandShortcutRegistrations.setPaused(paused) },
+      nonce: () => randomBytes(16).toString('hex'), now: Date.now,
+      schedule: (run, delay) => { const timer = setTimeout(run, delay); timer.unref(); return () => clearTimeout(timer) },
+      onError: () => appendLog('desktop', 'Shortcut recording cleanup could not be confirmed.'),
     })
     commandShortcutIntents = createLauncherCommandShortcutIntents({
       actions, captureBinding: value => commandShortcutRegistrations!.captureBinding(value),

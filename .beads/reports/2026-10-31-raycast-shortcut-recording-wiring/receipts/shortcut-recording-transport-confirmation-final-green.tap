@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: owned recording channels snapshot exact requests and confirm begin with the exact lease
+ok 1 - owned recording channels snapshot exact requests and confirm begin with the exact lease
+  ---
+  duration_ms: 2.788667
+  type: 'test'
+  ...
+# Subtest: begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+ok 2 - begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+  ---
+  duration_ms: 0.357583
+  type: 'test'
+  ...
+# Subtest: queued begin loses authority on owner disposal and disposer closes retained callbacks first
+ok 3 - queued begin loses authority on owner disposal and disposer closes retained callbacks first
+  ---
+  duration_ms: 0.166166
+  type: 'test'
+  ...
+# Subtest: recording handlers contain Host errors, require void end and ack confirmations, and fence queued replies
+ok 4 - recording handlers contain Host errors, require void end and ack confirmations, and fence queued replies
+  ---
+  duration_ms: 0.669917
+  type: 'test'
+  ...
+# Subtest: dispose removes handlers even when recording cleanup fails and preserves both errors
+ok 5 - dispose removes handlers even when recording cleanup fails and preserves both errors
+  ---
+  duration_ms: 0.261459
+  type: 'test'
+  ...
+# Subtest: begin snapshots the request and accepts only its fresh bounded lease confirmation
+ok 6 - begin snapshots the request and accepts only its fresh bounded lease confirmation
+  ---
+  duration_ms: 1.7045
+  type: 'test'
+  ...
+# Subtest: invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce
+ok 7 - invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce
+  ---
+  duration_ms: 0.471917
+  type: 'test'
+  ...
+# Subtest: a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke
+ok 8 - a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke
+  ---
+  duration_ms: 0.229375
+  type: 'test'
+  ...
+# Subtest: expired and excessively long leases are canceled using the correlated nonce
+ok 9 - expired and excessively long leases are canceled using the correlated nonce
+  ---
+  duration_ms: 0.2505
+  type: 'test'
+  ...
+# Subtest: end and acknowledgement require exact void confirmations and redact transport errors
+ok 10 - end and acknowledgement require exact void confirmations and redact transport errors
+  ---
+  duration_ms: 0.395458
+  type: 'test'
+  ...
+# Subtest: view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe
+ok 11 - view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe
+  ---
+  duration_ms: 0.209583
+  type: 'test'
+  ...
+# Subtest: retired native handlers cannot deliver into a later subscription
+ok 12 - retired native handlers cannot deliver into a later subscription
+  ---
+  duration_ms: 0.092
+  type: 'test'
+  ...
+# Subtest: an old unsubscribe closure cannot remove a later subscription of the same callback
+ok 13 - an old unsubscribe closure cannot remove a later subscription of the same callback
+  ---
+  duration_ms: 0.082708
+  type: 'test'
+  ...
+# Subtest: real IPC withdraws an acquired correlated lease before rejecting its malformed echo to preload
+ok 14 - real IPC withdraws an acquired correlated lease before rejecting its malformed echo to preload
+  ---
+  duration_ms: 3.5505
+  type: 'test'
+  ...
+# Subtest: a rejected echo cannot use a different request ID to cancel another recording
+ok 15 - a rejected echo cannot use a different request ID to cancel another recording
+  ---
+  duration_ms: 0.280583
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.843834

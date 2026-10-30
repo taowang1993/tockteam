@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: real IPC withdraws an acquired correlated lease before rejecting its malformed echo to preload
+ok 1 - real IPC withdraws an acquired correlated lease before rejecting its malformed echo to preload
+  ---
+  duration_ms: 2.518083
+  type: 'test'
+  ...
+# Subtest: a rejected echo cannot use a different request ID to cancel another recording
+ok 2 - a rejected echo cannot use a different request ID to cancel another recording
+  ---
+  duration_ms: 0.213542
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115.673292

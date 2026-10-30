@@ -72,14 +72,23 @@ function registerAll(
       disposers.push(registerOwnedHandler(ipcMain, channel, handler))
     }
   } catch (error) {
-    for (const dispose of disposers.reverse()) dispose()
+    const errors = [error]
+    for (const dispose of disposers.reverse()) {
+      try { dispose() } catch (cleanupError) { errors.push(cleanupError) }
+    }
+    if (errors.length > 1) throw new AggregateError(errors, 'Launcher IPC registration and cleanup failed')
     throw error
   }
   let disposed = false
   return () => {
     if (disposed) return
     disposed = true
-    for (const dispose of disposers) dispose()
+    const errors: unknown[] = []
+    for (const dispose of disposers) {
+      try { dispose() } catch (error) { errors.push(error) }
+    }
+    if (errors.length === 1) throw errors[0]
+    if (errors.length) throw new AggregateError(errors, 'Launcher IPC handler removal failed')
   }
 }
 

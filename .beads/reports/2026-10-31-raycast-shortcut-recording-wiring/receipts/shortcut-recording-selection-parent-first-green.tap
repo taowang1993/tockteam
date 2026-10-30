@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: a successful nickname edit restores its registered shortcut after the selection becomes idle
+ok 1 - a successful nickname edit restores its registered shortcut after the selection becomes idle
+  ---
+  duration_ms: 338.443125
+  type: 'test'
+  ...
+# Subtest: a failed nickname edit restores its registered shortcut after the selection becomes idle
+ok 2 - a failed nickname edit restores its registered shortcut after the selection becomes idle
+  ---
+  duration_ms: 249.928541
+  type: 'test'
+  ...
+# Subtest: a valid selected disabled command yields a read-only proof that survives leaving prepare phase
+ok 3 - a valid selected disabled command yields a read-only proof that survives leaving prepare phase
+  ---
+  duration_ms: 173.315125
+  type: 'test'
+  ...
+# Subtest: stale selectors, mismatched prior binding, unknown commands and malformed current inventory never prove
+ok 4 - stale selectors, mismatched prior binding, unknown commands and malformed current inventory never prove
+  ---
+  duration_ms: 197.274333
+  type: 'test'
+  ...
+# Subtest: a proof is bound to an active prepare phase and a later phase change cannot revive a rejected proof
+ok 5 - a proof is bound to an active prepare phase and a later phase change cannot revive a rejected proof
+  ---
+  duration_ms: 163.478917
+  type: 'test'
+  ...
+# Subtest: a real settings change invalidates the proof before the busy callback and block toggles cannot revive it
+ok 6 - a real settings change invalidates the proof before the busy callback and block toggles cannot revive it
+  ---
+  duration_ms: 185.189209
+  type: 'test'
+  ...
+# Subtest: failed or no-op shortcut mutations invalidate proof before notifying busy state
+ok 7 - failed or no-op shortcut mutations invalidate proof before notifying busy state
+  ---
+  duration_ms: 124.891208
+  type: 'test'
+  ...
+# Subtest: selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+ok 8 - selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+  ---
+  duration_ms: 144.939208
+  type: 'test'
+  ...
+# Subtest: the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+ok 9 - the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+  ---
+  duration_ms: 313.706917
+  type: 'test'
+  ...
+# Subtest: the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+ok 10 - the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+  ---
+  duration_ms: 180.379667
+  type: 'test'
+  ...
+# Subtest: a saved orphan can be cleared but cannot be assigned a new shortcut
+ok 11 - a saved orphan can be cleared but cannot be assigned a new shortcut
+  ---
+  duration_ms: 155.38075
+  type: 'test'
+  ...
+# Subtest: failed persistence and owner loss during a queued write preserve prior choices
+ok 12 - failed persistence and owner loss during a queued write preserve prior choices
+  ---
+  duration_ms: 98.12025
+  type: 'test'
+  ...
+# Subtest: shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+ok 13 - shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+  ---
+  duration_ms: 101.947042
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1103.223458

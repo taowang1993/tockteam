@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: superseding one owner fences only its pending search and permits a fresh search
+ok 1 - superseding one owner fences only its pending search and permits a fresh search
+  ---
+  duration_ms: 3.110333
+  type: 'test'
+  ...
+# Subtest: supersede rejects invalid owners and remains a Host-only operation
+ok 2 - supersede rejects invalid owners and remains a Host-only operation
+  ---
+  duration_ms: 0.891875
+  type: 'test'
+  ...
+# Subtest: disposal fences pending search and every captured callback before side effects
+ok 3 - disposal fences pending search and every captured callback before side effects
+  ---
+  duration_ms: 1.035
+  type: 'test'
+  ...
+# Subtest: handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+ok 4 - handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+  ---
+  duration_ms: 0.199375
+  type: 'test'
+  ...
+# Subtest: a Host-owned command frame cannot be replaced by an earlier pending search
+ok 5 - a Host-owned command frame cannot be replaced by an earlier pending search
+  ---
+  duration_ms: 1.665167
+  type: 'test'
+  ...
+# Subtest: disposed search callbacks cannot publish another frame or reopen the Host fence
+ok 6 - disposed search callbacks cannot publish another frame or reopen the Host fence
+  ---
+  duration_ms: 0.736
+  type: 'test'
+  ...
+# Subtest: only the current selected command shortcut can be edited through owned IPC
+ok 7 - only the current selected command shortcut can be edited through owned IPC
+  ---
+  duration_ms: 2.414959
+  type: 'test'
+  ...
+# Subtest: retained shortcut handlers and queued writes lose their owner when IPC closes
+ok 8 - retained shortcut handlers and queued writes lose their owner when IPC closes
+  ---
+  duration_ms: 0.387959
+  type: 'test'
+  ...
+# Subtest: owned recording channels snapshot exact requests and confirm begin with the exact lease
+ok 9 - owned recording channels snapshot exact requests and confirm begin with the exact lease
+  ---
+  duration_ms: 2.334917
+  type: 'test'
+  ...
+# Subtest: begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+ok 10 - begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+  ---
+  duration_ms: 0.317917
+  type: 'test'
+  ...
+# Subtest: queued begin loses authority on owner disposal and disposer closes retained callbacks first
+ok 11 - queued begin loses authority on owner disposal and disposer closes retained callbacks first
+  ---
+  duration_ms: 0.2245
+  type: 'test'
+  ...
+# Subtest: dispose removes handlers even when recording cleanup fails and preserves both errors
+ok 12 - dispose removes handlers even when recording cleanup fails and preserves both errors
+  ---
+  duration_ms: 0.265833
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.938084

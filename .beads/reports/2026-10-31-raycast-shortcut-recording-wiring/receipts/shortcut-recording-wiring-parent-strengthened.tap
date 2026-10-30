@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: preload begin and complete pause real selected backend owners without saving until explicit selection update
+ok 1 - preload begin and complete pause real selected backend owners without saving until explicit selection update
+  ---
+  duration_ms: 332.945167
+  type: 'test'
+  ...
+# Subtest: selection busy epoch stops an active recording, forwards stop, rejects stale completion, and restores only after matching ACK
+ok 2 - selection busy epoch stops an active recording, forwards stop, rejects stale completion, and restores only after matching ACK
+  ---
+  duration_ms: 246.335167
+  type: 'test'
+  ...
+# Subtest: document replacement restores an abandoned lease and an old nonce cannot affect its replacement
+ok 3 - document replacement restores an abandoned lease and an old nonce cannot affect its replacement
+  ---
+  duration_ms: 193.944375
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1031.961792

@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-30/read/work",
+  "files": [
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-fixture-tests.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-fixture-tests.tap",
+      "bytes": 3642,
+      "sha256": "36cb45dfef6ecedfd24036a7bf46c6ca187fdab139d75b9f00a02c2664667e23"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-ipc-cleanup-regressions-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-ipc-cleanup-regressions-green.tap",
+      "bytes": 2836,
+      "sha256": "b5085aa3f0b9a2dbbdb67d3d43d5975a4b2b3194382c5800d5b59fb62f3f0a89"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-ipc-dispose-final-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-ipc-dispose-final-green.tap",
+      "bytes": 2911,
+      "sha256": "1175307a4c3833b2db1e0e615664a81321c6919254402c86ee157f2f19df4a48"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-ipc-dispose-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-ipc-dispose-green.tap",
+      "bytes": 3739,
+      "sha256": "d46f3c1b1dc58b0a75f1335eeefd875eefc5015c3d13f8f5cc8fea6c2677773c"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-ipc-first-implemented.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-ipc-first-implemented.tap",
+      "bytes": 2383,
+      "sha256": "18dbd8dcc6b75b1f3279c3dd0e9e2252c5d68911513c64c5e7e83e0882637481"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-ipc-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-ipc-green.tap",
+      "bytes": 1378,
+      "sha256": "ea7a71c05adee90ee5887799da370363b4182e5a0c65d3fe73e99c4f9a0a23d5"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-ipc-red-corrected.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-ipc-red-corrected.tap",
+      "bytes": 4737,
+      "sha256": "e3e2cef83baa676ccf55e9a75839bcf9504b8785218d61f20d41c455b7186b95"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-ipc-red.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-ipc-red.tap",
+      "bytes": 4737,
+      "sha256": "2571c5518ed70eef8ce26c686367c58f94b87cf063d5008454a87149c6dffba0"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-main-first-applied.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-main-first-applied.tap",
+      "bytes": 2939,
+      "sha256": "19f212a3917146e8ee9577b28e82d9db604f72205044de2794c34c2727875496"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-main-green-2.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-main-green-2.tap",
+      "bytes": 1239,
+      "sha256": "b9fc8a515504f46a2614e8972c0b94ccc1792548c553cd373a0bccb259b819cd"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-main-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-main-green.tap",
+      "bytes": 1240,
+      "sha256": "24fc8116b1105f4a8cfacdde17e4c8c7c10eea5e733a75d7ae0ba3e97f39a049"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-main-red.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-main-red.tap",
+      "bytes": 1830,
+      "sha256": "7f35c9c813756a074aa29bff63b60b3ee36d506a04516f78042a68aaf6e59883"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-preload-disposer-corrected-red.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-preload-disposer-corrected-red.tap",
+      "bytes": 2910,
+      "sha256": "1a09b9589bb84b1ef658c3463cfeb61bd40bd69493c7fdd03a6f90f2b02c8ea2"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-preload-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-preload-green.tap",
+      "bytes": 963,
+      "sha256": "024cac6b984681d4f1fbaabc57f909ce192572b031ec6a1598cfd75a9da2917d"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-preload-listener-final-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-preload-listener-final-green.tap",
+      "bytes": 2538,
+      "sha256": "44b2fa61b54e54f0cd826c8664a475a1f13a63f54d791bbd68cb7a106cb73f32"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-preload-listener-parent-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-preload-listener-parent-green.tap",
+      "bytes": 3386,
+      "sha256": "1433c7cc328a29cbee18d7b1515e55c0e26805c1010ff7fd506415a87f104960"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-preload-listener-red-final.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-preload-listener-red-final.tap",
+      "bytes": 2844,
+      "sha256": "d08e93930b06dae7e905eb6b0c6c504e89f1f5c3fe962929e8c9e0d52e399be0"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-preload-listener-red.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-preload-listener-red.tap",
+      "bytes": 1842,
+      "sha256": "fd91bb35b7a29bb592c290de60e1a9453a5aa853292c60e59c3db0d47604d3af"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-preload-listener-split-red.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-preload-listener-split-red.tap",
+      "bytes": 2660,
+      "sha256": "1852a64656b7a5b9e9853b6055af89e2d1a3d850caf395d644644cadd4f33ccb"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-preload-listener-verified-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-preload-listener-verified-green.tap",
+      "bytes": 1146,
+      "sha256": "64df13affc22c59d6de8fc3a8167c88f181387e501c273ddaf37e08295b7a3d0"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-preload-red.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-preload-red.tap",
+      "bytes": 4590,
+      "sha256": "0eb3279588415482576eb9f2ff1802eff6956618001d21e6853b06b38ed983ef"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-retired-blur-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-retired-blur-green.tap",
+      "bytes": 11308,
+      "sha256": "8018a749088f52cbdc6479f1953891023a71cd6fc5ee879d88332dd74ddf972f"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-retired-blur-red.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-retired-blur-red.tap",
+      "bytes": 9786,
+      "sha256": "e7b051264406dae40b3e08f1d84172cfaea5dcb2782a787e39523bd5fe429abc"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-selection-green-final.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-selection-green-final.tap",
+      "bytes": 690,
+      "sha256": "085893282794a1764845a20ac931c1c23f243ea1db7fc62c4482a14d3ec8bc6c"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-selection-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-selection-green.tap",
+      "bytes": 1845,
+      "sha256": "8541b91474eb2ef2c0a3eb9af23efe6b84af084cb9a102898b8731558afaf9af"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-selection-parent-first-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-selection-parent-first-green.tap",
+      "bytes": 3569,
+      "sha256": "3210cdd28186d47299b7ff9361cd177647977443397b525f8074d66ba82f077b"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-selection-red-corrected.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-selection-red-corrected.tap",
+      "bytes": 4413,
+      "sha256": "16659bf43cff48bd4f86b815d4ff512097d6686fbf52a684d22387b63d95df1f"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-selection-red.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-selection-red.tap",
+      "bytes": 5341,
+      "sha256": "9d72c611aa87e98692ea7f57bd1c281165b81404545b3e2da2fd0b7a96f0a7f6"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-transport-confirmation-final-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-transport-confirmation-final-green.tap",
+      "bytes": 3818,
+      "sha256": "5784ad4bbd20abce54e03dfc8340f8854ad97624a3cf22397fe252295f682ec7"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-transport-confirmation-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-transport-confirmation-green.tap",
+      "bytes": 4432,
+      "sha256": "5998c1d0ed5a6f473589e647342d29633c0be07f5bd617e68d9dab91a2c84373"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-transport-confirmation-red.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-transport-confirmation-red.tap",
+      "bytes": 1547,
+      "sha256": "6e37d990af9c81f1a6bcb922777d12cc611320f287b9ee6e709f317573213245"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-transport-owner-type-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-transport-owner-type-green.tap",
+      "bytes": 603,
+      "sha256": "bca5592286d9f6e3f6d769574fcab6de638e8302d16018e36521127f30ceaf69"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-green-3.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-green-3.tap",
+      "bytes": 994,
+      "sha256": "847bbacc23fa3ab71420383b682e4dc9b8eadeed44ede2f0d0eb2a74ad3ba5ab"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-green.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-green.tap",
+      "bytes": 995,
+      "sha256": "a2a29415264eff4cd8a16258a5d48b594217dfc75c286fea7aa1c8eb4cd82ffc"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-after-fixtures.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-after-fixtures.tap",
+      "bytes": 26746,
+      "sha256": "450a384af30241c4f623ae4524348d594228ed8a43bc6b66c2af661a5bc67c18",
+      "validity": "unstable-copy-not-evidence",
+      "note": "Active source changed during initial archive copy; preserved copied bytes unchanged."
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-first-final.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-first-final.tap",
+      "bytes": 136583,
+      "sha256": "6f67bbce8382438d8834a169951b5e49d0491f8b9161cfe8b58c8e18bbfc4847"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-selection.json",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-selection.json",
+      "bytes": 4453,
+      "sha256": "bdc24cf624bed3c67a233035465dc485df5c76c37cacb1d81a5067b5d155c07f"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-typecheck.txt",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-typecheck.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-after-fixtures.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-after-fixtures-settled.tap",
+      "bytes": 121445,
+      "sha256": "5387eb3b4e691632b7cb4d50488824dd70c4820e5ea7286d84ebf27a5e8895da"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-after-fixtures-selection.json",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-after-fixtures-selection.json",
+      "bytes": 4471,
+      "sha256": "c37ab3ba285000d78faa06aa47970c04e5cdc7b42dd769a7aab9b67cb8322387"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-strengthened.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-strengthened.tap",
+      "bytes": 995,
+      "sha256": "dce94bbdfc0323af0a8440b2f00f75614328c5ce6c37aee93dd8e9d986f91215"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-final.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-final.tap",
+      "bytes": 122352,
+      "sha256": "d7c96ff96774a5dff0242c21cad26c0c77c5700c354ef52a7588e6e7c9c4603d"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-final-selection.json",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-final-selection.json",
+      "bytes": 4539,
+      "sha256": "14214739cc5052b0e97fe445b4ffa8dfc75b1fa0b2278891144e59d221eca254"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-final-typecheck.txt",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-final-typecheck.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recording-wiring-parent-after-strengthening-typecheck.txt",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-parent-after-strengthening-typecheck.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/projects/tockteam/work/shortcut-recording-wiring-independent-final.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-wiring-independent-final.tap",
+      "bytes": 994,
+      "sha256": "8b95d912c5016eaf8f65075edcf31193ee37fbee6110ddab8d8e6f4dd6446e5a"
+    },
+    {
+      "originalAbsolutePath": "/tmp/shortcut-recording-selection-independent-final.tap",
+      "archiveRelativePath": "receipts/shortcut-recording-selection-independent-final.tap",
+      "bytes": 4460,
+      "sha256": "018300fdbb2b9b2429ce45ed8a986af6b1adc0758dd4b5165e90b2ceb6ad3d97"
+    }
+  ]
+}

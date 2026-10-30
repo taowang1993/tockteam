@@ -7,9 +7,9 @@ export function rootSearchMainBindings(part = 'search') {
   const source = ts.createSourceFile('main.ts', readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true)
   const found = []
   const visit = node => {
-    const shortcutNames = { 'shortcut-available': 'commandShortcutsAvailable', 'shortcut-sync': 'syncCommandShortcuts', 'shortcut-clear': 'clearCommandShortcutAvailability', 'shortcut-owner': 'prepareCommandShortcutOwner', 'shortcut-failure': 'notifyCommandShortcutFailure', 'shortcut-status-projection': 'presentCommandShortcuts', 'shortcut-management-state': 'userRaycastState' }
+    const shortcutNames = { 'shortcut-available': 'commandShortcutsAvailable', 'shortcut-sync': 'syncCommandShortcuts', 'shortcut-clear': 'clearCommandShortcutAvailability', 'shortcut-owner': 'prepareCommandShortcutOwner', 'shortcut-failure': 'notifyCommandShortcutFailure', 'shortcut-status-projection': 'presentCommandShortcuts', 'shortcut-management-state': 'userRaycastState', 'recording-owner': 'captureCommandShortcutRecordingOwner' }
     if (shortcutNames[part] && ts.isVariableDeclaration(node) && node.name.getText(source) === shortcutNames[part]) found.push(node.initializer.getText(source))
-    const shortcutFactories = { 'shortcut-registrations': 'createLauncherCommandShortcutRegistrations', 'shortcut-intents': 'createLauncherCommandShortcutIntents', 'shortcut-ipc': 'registerLauncherCommandShortcutIpc' }
+    const shortcutFactories = { 'shortcut-registrations': 'createLauncherCommandShortcutRegistrations', 'shortcut-intents': 'createLauncherCommandShortcutIntents', 'shortcut-ipc': 'registerLauncherCommandShortcutIpc', 'recording-factory': 'createLauncherCommandShortcutRecording' }
     if (shortcutFactories[part] && ts.isCallExpression(node) && node.expression.getText(source) === shortcutFactories[part]) found.push(node.getText(source))
     if (['shortcut-command-info', 'shortcut-search-permission'].includes(part) && ts.isCallExpression(node) && node.expression.getText(source) === 'registerLauncherIpcHandlers') {
       const key = part === 'shortcut-command-info' ? 'commandInfo' : 'allowPublication'
@@ -19,8 +19,8 @@ export function rootSearchMainBindings(part = 'search') {
       for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'close') found.push(property.initializer.getText(source))
     }
     if (part === 'shortcut-selection-owner' && ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastInstallSelection') found.push(node.getText(source))
-    if (['shortcut-preferences-update', 'shortcut-selection', 'shortcut-alias-update', 'shortcut-edit'].includes(part) && ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
-      const key = { 'shortcut-selection': 'select', 'shortcut-preferences-update': 'preferencesUpdate', 'shortcut-alias-update': 'commandAliasUpdate', 'shortcut-edit': 'commandShortcutUpdate' }[part]
+    if (['shortcut-preferences-update', 'shortcut-selection', 'shortcut-alias-update', 'shortcut-edit', 'recording-begin', 'recording-end', 'recording-ack', 'recording-disposed'].includes(part) && ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
+      const key = { 'shortcut-selection': 'select', 'shortcut-preferences-update': 'preferencesUpdate', 'shortcut-alias-update': 'commandAliasUpdate', 'shortcut-edit': 'commandShortcutUpdate', 'recording-begin': 'commandShortcutRecordingBegin', 'recording-end': 'commandShortcutRecordingEnd', 'recording-ack': 'commandShortcutRecordingAck', 'recording-disposed': 'commandShortcutRecordingDisposed' }[part]
       for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === key) found.push(property.initializer.getText(source))
     }
     if (part === 'search' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'coreSearch') found.push(node.initializer.getText(source))

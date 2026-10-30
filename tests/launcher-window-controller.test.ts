@@ -602,6 +602,34 @@ test('renderer failure and disposal reject an in-flight load and destroy only la
   releaseOnDispose?.()
 })
 
+test('blur observers run with a captured owner when hiding on blur is disabled', async () => {
+  const window = new FakeWindow(), blurred: number[] = []
+  const controller = new LauncherOverlayController({
+    createWindow: () => window, getDisplayWorkArea: () => ({ x: 0, y: 0, width: 1200, height: 800 }),
+    globalShortcut: { register: () => false, unregister: () => {} },
+    loadWindow: async () => {}, platform: 'darwin', registerWindow: () => {}, getHideWindowOn: () => [],
+    onWindowBlurred: (actual, id) => { assert.equal(actual, window); blurred.push(id) },
+  })
+  try {
+    await controller.show()
+    Object.defineProperty(window.webContents, 'id', { get: () => { throw Error('destroyed contents ID') } })
+    window.emit('blur')
+    assert.deepEqual(blurred, [77]); assert.equal(window.visible, true)
+  } finally { controller.dispose() }
+})
+
+test('a retired window blur cannot hide the replacement launcher', async () => {
+  const f = setup('darwin')
+  try {
+    const retired = await f.controller.prepare() as FakeWindow
+    f.controller.destroyWindow(); await f.controller.show()
+    const current = f.windows[1]!
+    assert.equal(current.visible, true)
+    retired.emit('blur')
+    assert.equal(current.visible, true)
+  } finally { f.controller.dispose() }
+})
+
 test('window preferences apply live and shortcut enablement stays owner-scoped', async () => {
   const result = setup()
   result.controller.registerShortcut()

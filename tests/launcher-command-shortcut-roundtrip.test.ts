@@ -78,6 +78,7 @@ async function fixture(t: TestContext, options: { arguments?: boolean; mode?: 'v
   const context: Record<string, any> = { process: { platform: 'darwin' }, quitting: false, trustedRaycastDenyEffectsProofEnabled: false, launcherProofMode: { installedFirstUse: false },
     userRaycastCatalog: catalog, userRaycastIconAssets: undefined, userRaycastSelection: { busy: false, preferencesOpen: false }, userRaycastSourceBusy: false,
     commandFallbacks: { read: () => [], write: () => { throw Error('must not write settings') } }, commandShortcutItemIds: new Set<string>(),
+    commandShortcutRecordingIndexRevision: {}, commandShortcutRecording: undefined,
     repository: { getSetting: (key: string, fallback: unknown) => key === LAUNCHER_COMMAND_SHORTCUT_SETTING ? chosen : fallback },
     LAUNCHER_COMMAND_SHORTCUT_SETTING, LAUNCHER_COMMAND_SHORTCUT_IPC, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER,
     createUserRaycastLauncherSearch, createLauncherCommandShortcutRegistrations, createLauncherCommandShortcutIntents, registerLauncherCommandShortcutIpc,

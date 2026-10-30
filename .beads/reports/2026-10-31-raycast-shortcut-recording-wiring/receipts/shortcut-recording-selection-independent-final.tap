@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: a queued write snapshots the complete next and prior shortcut rosters
+ok 1 - a queued write snapshots the complete next and prior shortcut rosters
+  ---
+  duration_ms: 1.330292
+  type: 'test'
+  ...
+# Subtest: a stale full prior roster rejects before writing or publishing changed settings
+ok 2 - a stale full prior roster rejects before writing or publishing changed settings
+  ---
+  duration_ms: 0.467584
+  type: 'test'
+  ...
+# Subtest: invalid, duplicate, and reserved bindings are rejected before entering the settings queue
+ok 3 - invalid, duplicate, and reserved bindings are rejected before entering the settings queue
+  ---
+  duration_ms: 0.285333
+  type: 'test'
+  ...
+# Subtest: retired owner or aborted signal before queued dispatch causes no write
+ok 4 - retired owner or aborted signal before queued dispatch causes no write
+  ---
+  duration_ms: 0.240333
+  type: 'test'
+  ...
+# Subtest: lost ownership after persistence reports uncertainty but retains the durable choice
+ok 5 - lost ownership after persistence reports uncertainty but retains the durable choice
+  ---
+  duration_ms: 1.035833
+  type: 'test'
+  ...
+# Subtest: failed persistence calls changed and preserves prior bindings; clearing one retains the rest
+ok 6 - failed persistence calls changed and preserves prior bindings; clearing one retains the rest
+  ---
+  duration_ms: 0.345542
+  type: 'test'
+  ...
+# Subtest: a valid selected disabled command yields a read-only proof that survives leaving prepare phase
+ok 7 - a valid selected disabled command yields a read-only proof that survives leaving prepare phase
+  ---
+  duration_ms: 175.013834
+  type: 'test'
+  ...
+# Subtest: stale selectors, mismatched prior binding, unknown commands and malformed current inventory never prove
+ok 8 - stale selectors, mismatched prior binding, unknown commands and malformed current inventory never prove
+  ---
+  duration_ms: 182.002083
+  type: 'test'
+  ...
+# Subtest: a proof is bound to an active prepare phase and a later phase change cannot revive a rejected proof
+ok 9 - a proof is bound to an active prepare phase and a later phase change cannot revive a rejected proof
+  ---
+  duration_ms: 115.700166
+  type: 'test'
+  ...
+# Subtest: a real settings change invalidates the proof before the busy callback and block toggles cannot revive it
+ok 10 - a real settings change invalidates the proof before the busy callback and block toggles cannot revive it
+  ---
+  duration_ms: 166.017833
+  type: 'test'
+  ...
+# Subtest: failed or no-op shortcut mutations invalidate proof before notifying busy state
+ok 11 - failed or no-op shortcut mutations invalidate proof before notifying busy state
+  ---
+  duration_ms: 161.199167
+  type: 'test'
+  ...
+# Subtest: selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+ok 12 - selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+  ---
+  duration_ms: 157.486875
+  type: 'test'
+  ...
+# Subtest: the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+ok 13 - the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+  ---
+  duration_ms: 304.030042
+  type: 'test'
+  ...
+# Subtest: the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+ok 14 - the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+  ---
+  duration_ms: 159.692041
+  type: 'test'
+  ...
+# Subtest: a saved orphan can be cleared but cannot be assigned a new shortcut
+ok 15 - a saved orphan can be cleared but cannot be assigned a new shortcut
+  ---
+  duration_ms: 167.573959
+  type: 'test'
+  ...
+# Subtest: failed persistence and owner loss during a queued write preserve prior choices
+ok 16 - failed persistence and owner loss during a queued write preserve prior choices
+  ---
+  duration_ms: 106.992125
+  type: 'test'
+  ...
+# Subtest: shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+ok 17 - shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+  ---
+  duration_ms: 126.973292
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1147.702208

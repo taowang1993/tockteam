@@ -41,6 +41,7 @@ import { snapshotLauncherExtensionAppearance, type LauncherExtensionAppearance }
 import { USER_RAYCAST_SYMBOL_PICKER_IPC, snapshotUserRaycastSymbolCatalogRequest, snapshotUserRaycastSymbolCatalogPage, snapshotUserRaycastSymbolPreview, type UserRaycastSymbolCatalogRequest, type UserRaycastSymbolCatalogPage, type UserRaycastSymbolPreview } from './user-raycast-symbol-picker-contract.ts'
 import { LAUNCHER_COMMAND_SHORTCUT_IPC, snapshotLauncherCommandShortcutRequest, snapshotLauncherCommandShortcutViewEvent, type LauncherCommandShortcutOpenFrame, type LauncherCommandShortcutRequest, type LauncherCommandShortcutViewEvent } from './launcher-command-shortcut-contract.ts'
 import { USER_RAYCAST_COMMAND_SHORTCUT_IPC, snapshotUserRaycastCommandShortcutUpdate, type UserRaycastCommandShortcutUpdate } from './user-raycast-command-shortcut-contract.ts'
+import { USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC, snapshotUserRaycastCommandShortcutRecordingAck, snapshotUserRaycastCommandShortcutRecordingEnd, snapshotUserRaycastCommandShortcutRecordingLease, snapshotUserRaycastCommandShortcutRecordingStart, snapshotUserRaycastCommandShortcutRecordingView, type UserRaycastCommandShortcutRecordingAck, type UserRaycastCommandShortcutRecordingEnd, type UserRaycastCommandShortcutRecordingLease, type UserRaycastCommandShortcutRecordingStart, type UserRaycastCommandShortcutRecordingView } from './user-raycast-command-shortcut-recording-contract.ts'
 
 type IpcInvoker = Readonly<{
   invoke: (channel: string, args?: unknown) => Promise<unknown>
@@ -97,6 +98,10 @@ export type LauncherPreloadBridge = Readonly<{
   userRaycastPreferencesDismiss: (request: UserRaycastPreferenceDismiss) => Promise<void>
   onUserRaycastPreferencesView: (listener: (message: UserRaycastPreferenceViewEvent) => void) => () => void
   onUserRaycastView: (listener: (message: UserRaycastMessage) => void) => () => void
+  userRaycastCommandShortcutRecordingBegin: (request: UserRaycastCommandShortcutRecordingStart) => Promise<UserRaycastCommandShortcutRecordingLease>
+  userRaycastCommandShortcutRecordingEnd: (request: UserRaycastCommandShortcutRecordingEnd) => Promise<void>
+  userRaycastCommandShortcutRecordingAck: (request: UserRaycastCommandShortcutRecordingAck) => Promise<void>
+  onUserRaycastCommandShortcutRecordingView: (listener: (message: UserRaycastCommandShortcutRecordingView) => void) => () => void
 }>
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -115,6 +120,8 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
   const userRaycastListeners = new Set<(message: UserRaycastMessage) => void>()
   const preferenceListeners = new Set<(message: UserRaycastPreferenceViewEvent) => void>()
   const commandShortcutListeners = new Set<(event: LauncherCommandShortcutViewEvent) => void>()
+  const shortcutRecordingListeners = new Set<(message: UserRaycastCommandShortcutRecordingView) => void>()
+  let receiveShortcutRecordingView: ((event: unknown, raw: unknown, ...extra: unknown[]) => void) | undefined
   let latestPreferenceView: UserRaycastPreferenceViewEvent | undefined
   let latestCommandShortcutView: LauncherCommandShortcutViewEvent | undefined
   let latestLocale: import('./launcher-contract.ts').LauncherLocale | undefined
@@ -341,6 +348,45 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       if (confirmed ? confirmed.accelerator !== request.accelerator : request.accelerator !== '') throw Error('Invalid command shortcut confirmation')
       return result
     },
+    userRaycastCommandShortcutRecordingBegin: async (value: UserRaycastCommandShortcutRecordingStart, ...extra: unknown[]): Promise<UserRaycastCommandShortcutRecordingLease> => {
+      const request = snapshotUserRaycastCommandShortcutRecordingStart(value)
+      if (extra.length || !request) throw Error('Invalid command shortcut recording request')
+      let raw: unknown
+      try { raw = await ipcRenderer.invoke(USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.begin, request) }
+      catch { throw Error('Command shortcut recording could not be started. Try again.') }
+      const lease = snapshotUserRaycastCommandShortcutRecordingLease(raw)
+      const now = lease ? Date.now() : 0
+      const matches = lease !== undefined && lease.requestId === request.requestId && lease.id === request.id
+        && lease.digest === request.digest && lease.command === request.command && lease.previousAccelerator === request.previousAccelerator
+        && now < lease.expiresAt && lease.expiresAt <= now + 30_000
+      if (!matches) {
+        if (lease?.requestId === request.requestId) {
+          const cancel = snapshotUserRaycastCommandShortcutRecordingEnd({ type: 'cancel', requestId: lease.requestId, nonce: lease.nonce })
+          if (cancel) {
+            try { void Promise.resolve(ipcRenderer.invoke(USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.end, cancel)).catch(() => {}) }
+            catch { /* A best-effort lease withdrawal cannot replace the confirmation error. */ }
+          }
+        }
+        throw Error('Command shortcut recording could not be confirmed. Reload the extension details and try again.')
+      }
+      return lease
+    },
+    userRaycastCommandShortcutRecordingEnd: async (value: UserRaycastCommandShortcutRecordingEnd, ...extra: unknown[]): Promise<void> => {
+      const request = snapshotUserRaycastCommandShortcutRecordingEnd(value)
+      if (extra.length || !request) throw Error('Invalid command shortcut recording end')
+      try {
+        const result = await ipcRenderer.invoke(USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.end, request)
+        if (result !== undefined) throw Error()
+      } catch { throw Error('Command shortcut recording could not be ended. Reload the extension details and try again.') }
+    },
+    userRaycastCommandShortcutRecordingAck: async (value: UserRaycastCommandShortcutRecordingAck, ...extra: unknown[]): Promise<void> => {
+      const request = snapshotUserRaycastCommandShortcutRecordingAck(value)
+      if (extra.length || !request) throw Error('Invalid command shortcut recording acknowledgement')
+      try {
+        const result = await ipcRenderer.invoke(USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.ack, request)
+        if (result !== undefined) throw Error()
+      } catch { throw Error('Command shortcut recording acknowledgement could not be confirmed. Reload the extension details and try again.') }
+    },
     userRaycastSymbolCatalog: async (value: UserRaycastSymbolCatalogRequest, ...extra: unknown[]): Promise<UserRaycastSymbolCatalogPage> => {
       const request = snapshotUserRaycastSymbolCatalogRequest(value)
       if (extra.length || !request) throw Error('Invalid symbol catalog request')
@@ -477,6 +523,38 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
         if (preferenceListeners.has(listener) && latestPreferenceView === pending) { try { listener(pending) } catch { /* Match live delivery isolation. */ } }
       })
       return () => { preferenceListeners.delete(listener) }
+    },
+    onUserRaycastCommandShortcutRecordingView: (listener: (message: UserRaycastCommandShortcutRecordingView) => void, ...extra: unknown[]): (() => void) => {
+      assertArity('onUserRaycastCommandShortcutRecordingView', [listener, ...extra], 1)
+      if (typeof listener !== 'function') throw Error('Invalid command shortcut recording listener')
+      shortcutRecordingListeners.add(listener)
+      if (!receiveShortcutRecordingView) {
+        const receive = (_event: unknown, raw: unknown, ...unexpected: unknown[]): void => {
+          if (receiveShortcutRecordingView !== receive || unexpected.length) return
+          const message = snapshotUserRaycastCommandShortcutRecordingView(raw)
+          if (!message) return
+          for (const subscribed of shortcutRecordingListeners) {
+            try { subscribed(message) } catch { /* A broken listener cannot block another from observing lease revocation. */ }
+          }
+        }
+        receiveShortcutRecordingView = receive
+        try { ipcRenderer.on?.(USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.view, receive) }
+        catch {
+          shortcutRecordingListeners.delete(listener); receiveShortcutRecordingView = undefined
+          throw Error('Command shortcut recording notifications are unavailable.')
+        }
+      }
+      let subscribed = true
+      return () => {
+        if (!subscribed) return
+        subscribed = false
+        shortcutRecordingListeners.delete(listener)
+        if (shortcutRecordingListeners.size === 0 && receiveShortcutRecordingView) {
+          const receive = receiveShortcutRecordingView
+          receiveShortcutRecordingView = undefined
+          try { ipcRenderer.removeListener?.(USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.view, receive) } catch { /* The set fence remains active if removal fails. */ }
+        }
+      }
     },
     onCommandShortcutView: (listener: (event: LauncherCommandShortcutViewEvent) => void, ...extra: unknown[]): (() => void) => {
       assertArity('onCommandShortcutView', [listener, ...extra], 1)

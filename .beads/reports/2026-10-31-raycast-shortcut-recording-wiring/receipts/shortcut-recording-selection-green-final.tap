@@ -1,0 +1,13 @@
+✔ a valid selected disabled command yields a read-only proof that survives leaving prepare phase (100.698417ms)
+✔ stale selectors, mismatched prior binding, unknown commands and malformed current inventory never prove (99.251542ms)
+✔ a proof is bound to an active prepare phase and a later phase change cannot revive a rejected proof (72.129916ms)
+✔ a real settings change invalidates the proof before the busy callback and block toggles cannot revive it (90.670792ms)
+✔ failed or no-op shortcut mutations invalidate proof before notifying busy state (88.538291ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 544.852583

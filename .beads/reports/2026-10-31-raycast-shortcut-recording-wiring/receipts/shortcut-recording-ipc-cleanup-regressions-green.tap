@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: a batch attempts every owned removal while preserving each failure and leaving another batch alone
+ok 1 - a batch attempts every owned removal while preserving each failure and leaving another batch alone
+  ---
+  duration_ms: 1.02525
+  type: 'test'
+  ...
+# Subtest: failed registration rolls back every acquired handler and preserves the original and cleanup causes
+ok 2 - failed registration rolls back every acquired handler and preserves the original and cleanup causes
+  ---
+  duration_ms: 0.145291
+  type: 'test'
+  ...
+# Subtest: superseding one owner fences only its pending search and permits a fresh search
+ok 3 - superseding one owner fences only its pending search and permits a fresh search
+  ---
+  duration_ms: 2.146875
+  type: 'test'
+  ...
+# Subtest: supersede rejects invalid owners and remains a Host-only operation
+ok 4 - supersede rejects invalid owners and remains a Host-only operation
+  ---
+  duration_ms: 0.498666
+  type: 'test'
+  ...
+# Subtest: disposal fences pending search and every captured callback before side effects
+ok 5 - disposal fences pending search and every captured callback before side effects
+  ---
+  duration_ms: 0.670833
+  type: 'test'
+  ...
+# Subtest: handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+ok 6 - handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+  ---
+  duration_ms: 0.179125
+  type: 'test'
+  ...
+# Subtest: owned recording channels snapshot exact requests and confirm begin with the exact lease
+ok 7 - owned recording channels snapshot exact requests and confirm begin with the exact lease
+  ---
+  duration_ms: 1.630833
+  type: 'test'
+  ...
+# Subtest: begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+ok 8 - begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+  ---
+  duration_ms: 0.245
+  type: 'test'
+  ...
+# Subtest: queued begin loses authority on owner disposal and disposer closes retained callbacks first
+ok 9 - queued begin loses authority on owner disposal and disposer closes retained callbacks first
+  ---
+  duration_ms: 0.195167
+  type: 'test'
+  ...
+# Subtest: recording handlers contain Host errors, require void end and ack confirmations, and fence queued replies
+ok 10 - recording handlers contain Host errors, require void end and ack confirmations, and fence queued replies
+  ---
+  duration_ms: 0.35375
+  type: 'test'
+  ...
+# Subtest: dispose removes handlers even when recording cleanup fails and preserves both errors
+ok 11 - dispose removes handlers even when recording cleanup fails and preserves both errors
+  ---
+  duration_ms: 0.186791
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.161291

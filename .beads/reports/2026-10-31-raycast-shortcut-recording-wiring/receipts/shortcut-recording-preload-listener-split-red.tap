@@ -1,0 +1,50 @@
+✔ begin snapshots the request and accepts only its fresh bounded lease confirmation (1.203542ms)
+✔ invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce (0.322333ms)
+✔ a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke (0.161458ms)
+✔ expired and excessively long leases are canceled using the correlated nonce (0.194959ms)
+✔ end and acknowledgement require exact void confirmations and redact transport errors (0.248708ms)
+✔ view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe (0.133791ms)
+✖ retired native handlers cannot deliver into a later subscription (0.348333ms)
+✖ an old unsubscribe closure cannot remove a later subscription of the same callback (0.065208ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.908375
+
+✖ failing tests:
+
+test at tests/user-raycast-command-shortcut-recording-preload.test.ts:107:1
+✖ retired native handlers cannot deliver into a later subscription (0.348333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-preload.test.ts:116:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-command-shortcut-recording-preload.test.ts:119:1
+✖ an old unsubscribe closure cannot remove a later subscription of the same callback (0.065208ms)
+  TypeError: currentHandler is not a function
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-preload.test.ts:127:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

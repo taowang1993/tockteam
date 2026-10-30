@@ -1,0 +1,16 @@
+✔ launcher preload forwards validated theme events and ignores stale revisions (0.916209ms)
+✔ launcher preload exposes only the finite renderer operations still used by the launcher (1.501458ms)
+✔ begin snapshots the request and accepts only its fresh bounded lease confirmation (1.351417ms)
+✔ invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce (0.363583ms)
+✔ a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke (0.174833ms)
+✔ expired and excessively long leases are canceled using the correlated nonce (0.18375ms)
+✔ end and acknowledgement require exact void confirmations and redact transport errors (0.253083ms)
+✔ view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe (0.136208ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.687

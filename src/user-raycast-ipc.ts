@@ -8,6 +8,10 @@ import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapsho
 import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
 import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
 import { USER_RAYCAST_COMMAND_SHORTCUT_IPC, snapshotUserRaycastCommandShortcutUpdate, type UserRaycastCommandShortcutUpdate } from './user-raycast-command-shortcut-contract.ts'
+import { USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC, snapshotUserRaycastCommandShortcutRecordingStart, snapshotUserRaycastCommandShortcutRecordingLease,
+  snapshotUserRaycastCommandShortcutRecordingEnd, snapshotUserRaycastCommandShortcutRecordingAck,
+  type UserRaycastCommandShortcutRecordingStart, type UserRaycastCommandShortcutRecordingLease,
+  type UserRaycastCommandShortcutRecordingEnd, type UserRaycastCommandShortcutRecordingAck } from './user-raycast-command-shortcut-recording-contract.ts'
 import { LauncherCommandSettingsRecoveryError, LAUNCHER_COMMAND_SETTINGS_RECOVERY_MESSAGE } from './launcher-command-settings-retirement.ts'
 import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 import { USER_RAYCAST_EXTENSION_VISIBILITY_IPC, snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
@@ -32,6 +36,10 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   close: (owner: UserRaycastOwner) => Promise<void>
   commandAliasUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandAliasUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   commandShortcutUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandShortcutUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
+  commandShortcutRecordingBegin?: (owner: UserRaycastOwner, request: UserRaycastCommandShortcutRecordingStart, isCurrent: () => boolean) => Promise<UserRaycastCommandShortcutRecordingLease>
+  commandShortcutRecordingEnd?: (owner: UserRaycastOwner, request: UserRaycastCommandShortcutRecordingEnd, isCurrent: () => boolean) => void | Promise<void>
+  commandShortcutRecordingAck?: (owner: UserRaycastOwner, request: UserRaycastCommandShortcutRecordingAck, isCurrent: () => boolean) => void | Promise<void>
+  commandShortcutRecordingDisposed?: () => void
   commandVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   extensionVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastExtensionVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   launcherVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastLauncherVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
@@ -53,6 +61,11 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     if (disposed) throw Error('Extension IPC is unavailable')
     if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId) throw new Error('Extension owner changed')
   }
+  const recordingOwner = (event: unknown): UserRaycastOwner => {
+    if (disposed) throw Error('Extension IPC is unavailable')
+    return args.guard.assert(event, 'launcher')
+  }
+  const recordingCurrent = (event: unknown, owner: UserRaycastOwner) => () => { try { assertOwner(event, owner); return true } catch { return false } }
   const readState = async (event: unknown, owner: UserRaycastOwner): Promise<UserRaycastStatus> => {
     const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
     let result: UserRaycastStatus
@@ -182,6 +195,42 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       if (!isUserRaycastStatus(next) || next.selectedId !== request.id || next.digest !== request.digest
         || next.commandAliases?.find(command => command.command === request.command)?.alias !== request.alias) throw Error('Command nickname changed before confirmation')
       return next
+    }],
+    [USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.begin, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = recordingOwner(event), request = snapshotUserRaycastCommandShortcutRecordingStart(raw)
+      if (extra.length || !request || !args.commandShortcutRecordingBegin) throw Error('Invalid shortcut recording request')
+      let value: unknown
+      try { value = await args.commandShortcutRecordingBegin(owner, request, recordingCurrent(event, owner)) }
+      catch { assertOwner(event, owner); throw Error('Command shortcut recording could not be started. Try again.') }
+      assertOwner(event, owner)
+      const lease = snapshotUserRaycastCommandShortcutRecordingLease(value)
+      if (!lease || !(['requestId', 'id', 'digest', 'command', 'previousAccelerator'] as const).every(key => lease[key] === request[key])) {
+        if (lease?.requestId === request.requestId && args.commandShortcutRecordingEnd) {
+          const cancel = snapshotUserRaycastCommandShortcutRecordingEnd({ type: 'cancel', requestId: request.requestId, nonce: lease.nonce })!
+          try { void Promise.resolve(args.commandShortcutRecordingEnd(owner, cancel, recordingCurrent(event, owner))).catch(() => {}) }
+          catch { /* Withdrawing this lease must not replace the confirmation error. */ }
+        }
+        throw Error('Shortcut recording changed before confirmation')
+      }
+      return lease
+    }],
+    [USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.end, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = recordingOwner(event), request = snapshotUserRaycastCommandShortcutRecordingEnd(raw)
+      if (extra.length || !request || !args.commandShortcutRecordingEnd) throw Error('Invalid shortcut recording completion')
+      let result: unknown
+      try { result = await args.commandShortcutRecordingEnd(owner, request, recordingCurrent(event, owner)) }
+      catch { assertOwner(event, owner); throw Error('Command shortcut recording could not be ended. Try again.') }
+      assertOwner(event, owner)
+      if (result !== undefined) throw Error('Invalid shortcut recording completion confirmation')
+    }],
+    [USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.ack, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = recordingOwner(event), request = snapshotUserRaycastCommandShortcutRecordingAck(raw)
+      if (extra.length || !request || !args.commandShortcutRecordingAck) throw Error('Invalid shortcut recording acknowledgement')
+      let result: unknown
+      try { result = await args.commandShortcutRecordingAck(owner, request, recordingCurrent(event, owner)) }
+      catch { assertOwner(event, owner); throw Error('Command shortcut recording acknowledgement could not be confirmed. Try again.') }
+      assertOwner(event, owner)
+      if (result !== undefined) throw Error('Invalid shortcut recording acknowledgement confirmation')
     }],
     [USER_RAYCAST_COMMAND_SHORTCUT_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastCommandShortcutUpdate(raw)
@@ -345,5 +394,13 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       return Object.freeze({ ok: true as const })
     }],
   ])
-  return () => { if (!disposed) { disposed = true; dispose() } }
+  return () => {
+    if (disposed) return
+    disposed = true
+    const errors: unknown[] = []
+    try { args.commandShortcutRecordingDisposed?.() } catch (error) { errors.push(error) }
+    try { dispose() } catch (error) { errors.push(error) }
+    if (errors.length === 1) throw errors[0]
+    if (errors.length) throw new AggregateError(errors, 'Extension IPC cleanup could not be confirmed')
+  }
 }
