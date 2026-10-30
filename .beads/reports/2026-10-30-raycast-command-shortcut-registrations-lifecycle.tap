@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: a configured available shortcut registers and dispatches its immutable choice
+ok 1 - a configured available shortcut registers and dispatches its immutable choice
+  ---
+  duration_ms: 2.381125
+  type: 'test'
+  ...
+# Subtest: edits replace only the changed binding and retained callbacks cannot acquire a new command
+ok 2 - edits replace only the changed binding and retained callbacks cannot acquire a new command
+  ---
+  duration_ms: 0.734791
+  type: 'test'
+  ...
+# Subtest: inactive choices remain configured and availability changes retire only their owned registrations
+ok 3 - inactive choices remain configured and availability changes retire only their owned registrations
+  ---
+  duration_ms: 0.504875
+  type: 'test'
+  ...
+# Subtest: one admitted dispatch coalesces repeated shortcuts and changing its binding aborts its owner
+ok 4 - one admitted dispatch coalesces repeated shortcuts and changing its binding aborts its owner
+  ---
+  duration_ms: 0.350959
+  type: 'test'
+  ...
+# Subtest: a callback retired before its queued dispatch starts cannot invoke the command owner
+ok 5 - a callback retired before its queued dispatch starts cannot invoke the command owner
+  ---
+  duration_ms: 0.223708
+  type: 'test'
+  ...
+# Subtest: pause releases only owned keys and resume creates fresh callbacks without changing saved choices
+ok 6 - pause releases only owned keys and resume creates fresh callbacks without changing saved choices
+  ---
+  duration_ms: 0.239084
+  type: 'test'
+  ...
+# Subtest: close revokes keys immediately and awaits the cancelled admitted dispatch
+ok 7 - close revokes keys immediately and awaits the cancelled admitted dispatch
+  ---
+  duration_ms: 0.376
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.30025
