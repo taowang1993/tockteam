@@ -1,0 +1,1330 @@
+TAP version 13
+# Subtest: a nickname edit does not rediscover installed commands or native providers
+ok 1 - a nickname edit does not rediscover installed commands or native providers
+  ---
+  duration_ms: 0.430792
+  type: 'test'
+  ...
+# Subtest: command nicknames round-trip through settings without becoming a generic renderer write
+ok 2 - command nicknames round-trip through settings without becoming a generic renderer write
+  ---
+  duration_ms: 1.228166
+  type: 'test'
+  ...
+# Subtest: saved command nicknames survive cold settings reopen and reset without changing favorites
+ok 3 - saved command nicknames survive cold settings reopen and reset without changing favorites
+  ---
+  duration_ms: 118.932542
+  type: 'test'
+  ...
+# Subtest: both search engines find a command nickname while retaining title, provider aliases and exact action
+ok 4 - both search engines find a command nickname while retaining title, provider aliases and exact action
+  ---
+  duration_ms: 4.090833
+  type: 'test'
+  ...
+# Subtest: nickname changes clear old matches, preserve exclusions and cannot customize another provider
+ok 5 - nickname changes clear old matches, preserve exclusions and cannot customize another provider
+  ---
+  duration_ms: 0.646416
+  type: 'test'
+  ...
+# Subtest: a nickname edit retires a search still waiting for an instant provider
+ok 6 - a nickname edit retires a search still waiting for an instant provider
+  ---
+  duration_ms: 0.410708
+  type: 'test'
+  ...
+# Subtest: a nickname edit lets an existing provider scan finish
+ok 7 - a nickname edit lets an existing provider scan finish
+  ---
+  duration_ms: 0.271667
+  type: 'test'
+  ...
+# Subtest: an edit queued behind a settings replacement preserves the replacement
+ok 8 - an edit queued behind a settings replacement preserves the replacement
+  ---
+  duration_ms: 51.853958
+  type: 'test'
+  ...
+# Subtest: a queued nickname write snapshots caller data and refuses a retired owner
+ok 9 - a queued nickname write snapshots caller data and refuses a retired owner
+  ---
+  duration_ms: 21.344459
+  type: 'test'
+  ...
+# Subtest: failed or cancelled persistence keeps the current nickname choices
+ok 10 - failed or cancelled persistence keeps the current nickname choices
+  ---
+  duration_ms: 0.364917
+  type: 'test'
+  ...
+# Subtest: snapshots a valid command alias without retaining caller data
+ok 11 - snapshots a valid command alias without retaining caller data
+  ---
+  duration_ms: 0.860291
+  type: 'test'
+  ...
+# Subtest: accepts Unicode aliases within both bounds and plain or null-prototype records
+ok 12 - accepts Unicode aliases within both bounds and plain or null-prototype records
+  ---
+  duration_ms: 0.202416
+  type: 'test'
+  ...
+# Subtest: rejects invalid selectors, aliases, duplicate selectors, and oversized input
+ok 13 - rejects invalid selectors, aliases, duplicate selectors, and oversized input
+  ---
+  duration_ms: 0.245292
+  type: 'test'
+  ...
+# Subtest: rejects sparse, subclassed, extended, symbol-keyed, and accessor arrays without invoking getters
+ok 14 - rejects sparse, subclassed, extended, symbol-keyed, and accessor arrays without invoking getters
+  ---
+  duration_ms: 0.110208
+  type: 'test'
+  ...
+# Subtest: rejects records with extra or symbol keys
+ok 15 - rejects records with extra or symbol keys
+  ---
+  duration_ms: 0.063709
+  type: 'test'
+  ...
+# Subtest: explicit removal retires all owned display choices while retaining other installation slots
+ok 16 - explicit removal retires all owned display choices while retaining other installation slots
+  ---
+  duration_ms: 457.901334
+  type: 'test'
+  ...
+# Subtest: queued removal revalidates selected installation before publishing display-choice cleanup
+ok 17 - queued removal revalidates selected installation before publishing display-choice cleanup
+  ---
+  duration_ms: 699.122834
+  type: 'test'
+  ...
+# Subtest: retirement removes only matching command display choices in one settings update
+ok 18 - retirement removes only matching command display choices in one settings update
+  ---
+  duration_ms: 1.569458
+  type: 'test'
+  ...
+# Subtest: failed removal restores each unchanged field without overwriting a newer field
+ok 19 - failed removal restores each unchanged field without overwriting a newer field
+  ---
+  duration_ms: 0.490916
+  type: 'test'
+  ...
+# Subtest: settings persistence failure prevents installation removal
+ok 20 - settings persistence failure prevents installation removal
+  ---
+  duration_ms: 0.241292
+  type: 'test'
+  ...
+# Subtest: retirement rejects an already stale owner and restores settings if ownership changes after preparation
+ok 21 - retirement rejects an already stale owner and restores settings if ownership changes after preparation
+  ---
+  duration_ms: 0.279334
+  type: 'test'
+  ...
+# Subtest: recovery read and write failures retain both the removal cause and recovery diagnostic
+    # Subtest: read failure
+    ok 1 - read failure
+      ---
+      duration_ms: 0.334166
+      type: 'test'
+      ...
+    # Subtest: write failure
+    ok 2 - write failure
+      ---
+      duration_ms: 0.197834
+      type: 'test'
+      ...
+    1..2
+ok 22 - recovery read and write failures retain both the removal cause and recovery diagnostic
+  ---
+  duration_ms: 0.78375
+  type: 'test'
+  ...
+# Subtest: recovery error message is a stable user-facing diagnostic
+ok 23 - recovery error message is a stable user-facing diagnostic
+  ---
+  duration_ms: 0.066292
+  type: 'test'
+  ...
+# Subtest: removing an installation without display references does not write unrelated settings
+ok 24 - removing an installation without display references does not write unrelated settings
+  ---
+  duration_ms: 0.198
+  type: 'test'
+  ...
+# Subtest: unreadable display choices and an aborted settings owner prevent deletion
+ok 25 - unreadable display choices and an aborted settings owner prevent deletion
+  ---
+  duration_ms: 1.251916
+  type: 'test'
+  ...
+# Subtest: a failed settings notification retains write and recovery diagnostics without deleting the installation
+ok 26 - a failed settings notification retains write and recovery diagnostics without deleting the installation
+  ---
+  duration_ms: 0.478
+  type: 'test'
+  ...
+# Subtest: a queued visibility edit preserves a newer settings snapshot
+ok 27 - a queued visibility edit preserves a newer settings snapshot
+  ---
+  duration_ms: 1.460666
+  type: 'test'
+  ...
+# Subtest: visibility writes snapshot the request and retain unrelated exclusion keys
+ok 28 - visibility writes snapshot the request and retain unrelated exclusion keys
+  ---
+  duration_ms: 0.324583
+  type: 'test'
+  ...
+# Subtest: a retired owner cannot start a queued visibility write
+ok 29 - a retired owner cannot start a queued visibility write
+  ---
+  duration_ms: 0.154125
+  type: 'test'
+  ...
+# Subtest: a retired signal cannot start a queued visibility write
+ok 30 - a retired signal cannot start a queued visibility write
+  ---
+  duration_ms: 0.111917
+  type: 'test'
+  ...
+# Subtest: failed persistence synchronizes the actual settings without claiming a saved result
+ok 31 - failed persistence synchronizes the actual settings without claiming a saved result
+  ---
+  duration_ms: 0.193583
+  type: 'test'
+  ...
+# Subtest: exclusion snapshots reject sparse or accessor arrays and oversized values without reading getters
+ok 32 - exclusion snapshots reject sparse or accessor arrays and oversized values without reading getters
+  ---
+  duration_ms: 0.86875
+  type: 'test'
+  ...
+# Subtest: a mismatched prior visibility is rejected before queue admission
+ok 33 - a mismatched prior visibility is rejected before queue admission
+  ---
+  duration_ms: 0.1285
+  type: 'test'
+  ...
+# Subtest: hiding and showing a command preserves its favorite slot, nickname and usage
+ok 34 - hiding and showing a command preserves its favorite slot, nickname and usage
+  ---
+  duration_ms: 18.725291
+  type: 'test'
+  ...
+# Subtest: concurrent first searches share one scan without returning stale results
+ok 35 - concurrent first searches share one scan without returning stale results
+  ---
+  duration_ms: 2.81575
+  type: 'test'
+  ...
+# Subtest: core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions
+ok 36 - core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions
+  ---
+  duration_ms: 9.274
+  type: 'test'
+  ...
+# Subtest: a calculator answer leads matching files but hides unrelated matches and commands
+ok 37 - a calculator answer leads matching files but hides unrelated matches and commands
+  ---
+  duration_ms: 0.41225
+  type: 'test'
+  ...
+# Subtest: calculation also matches indexed filenames without the math symbols
+ok 38 - calculation also matches indexed filenames without the math symbols
+  ---
+  duration_ms: 0.175875
+  type: 'test'
+  ...
+# Subtest: symbolic calculations still show matching files when other results fill the limit
+ok 39 - symbolic calculations still show matching files when other results fill the limit
+  ---
+  duration_ms: 0.315792
+  type: 'test'
+  ...
+# Subtest: calculator remains available when file search finds no matches
+ok 40 - calculator remains available when file search finds no matches
+  ---
+  duration_ms: 0.11375
+  type: 'test'
+  ...
+# Subtest: excluding a calculator answer leaves ordinary search choices available
+ok 41 - excluding a calculator answer leaves ordinary search choices available
+  ---
+  duration_ms: 0.111584
+  type: 'test'
+  ...
+# Subtest: both search engines find macOS app aliases while keeping exact displayed names first
+ok 42 - both search engines find macOS app aliases while keeping exact displayed names first
+  ---
+  duration_ms: 0.853167
+  type: 'test'
+  ...
+# Subtest: typed matches use launch history only to break equal-quality ties for both engines
+ok 43 - typed matches use launch history only to break equal-quality ties for both engines
+  ---
+  duration_ms: 0.568125
+  type: 'test'
+  ...
+# Subtest: typed search does not repeat an indexed File Search action as an instant suggestion
+ok 44 - typed search does not repeat an indexed File Search action as an instant suggestion
+  ---
+  duration_ms: 0.44125
+  type: 'test'
+  ...
+# Subtest: a one-off browser address cannot be pinned, hidden, or saved in usage history
+ok 45 - a one-off browser address cannot be pinned, hidden, or saved in usage history
+  ---
+  duration_ms: 0.171875
+  type: 'test'
+  ...
+# Subtest: core exclusions suppress instant results in both provider positions
+ok 46 - core exclusions suppress instant results in both provider positions
+  ---
+  duration_ms: 0.114416
+  type: 'test'
+  ...
+# Subtest: empty search publishes decayed recent items before deduplicated command and application sections
+ok 47 - empty search publishes decayed recent items before deduplicated command and application sections
+  ---
+  duration_ms: 0.399833
+  type: 'test'
+  ...
+# Subtest: empty search publishes ordered pinned, command, and application sections without content flood
+ok 48 - empty search publishes ordered pinned, command, and application sections without content flood
+  ---
+  duration_ms: 3.107667
+  type: 'test'
+  ...
+# Subtest: successful usage updates the opening screen before persistence settles
+ok 49 - successful usage updates the opening screen before persistence settles
+  ---
+  duration_ms: 0.288291
+  type: 'test'
+  ...
+# Subtest: core search serializes a stale in-flight index write before publishing the newest write
+ok 50 - core search serializes a stale in-flight index write before publishing the newest write
+  ---
+  duration_ms: 3.498375
+  type: 'test'
+  ...
+# Subtest: empty core search surfaces indexed provider status after rescan
+ok 51 - empty core search surfaces indexed provider status after rescan
+  ---
+  duration_ms: 0.156542
+  type: 'test'
+  ...
+# Subtest: core search surfaces bounded instant provider status
+ok 52 - core search surfaces bounded instant provider status
+  ---
+  duration_ms: 0.088042
+  type: 'test'
+  ...
+# Subtest: core search keeps newest instant status and index persistence after races and failures
+ok 53 - core search keeps newest instant status and index persistence after races and failures
+  ---
+  duration_ms: 0.2525
+  type: 'test'
+  ...
+# Subtest: core search persists a queued snapshot after its successor fails
+ok 54 - core search persists a queued snapshot after its successor fails
+  ---
+  duration_ms: 1.056125
+  type: 'test'
+  ...
+# Subtest: favorite persistence remains unique when settings are synchronized during the write
+ok 55 - favorite persistence remains unique when settings are synchronized during the write
+  ---
+  duration_ms: 0.256375
+  type: 'test'
+  ...
+# Subtest: core search serializes concurrent favorite and exclusion persistence
+ok 56 - core search serializes concurrent favorite and exclusion persistence
+  ---
+  duration_ms: 2.114667
+  type: 'test'
+  ...
+# Subtest: persisted cache cannot publish actions when current providers fail validation
+ok 57 - persisted cache cannot publish actions when current providers fail validation
+  ---
+  duration_ms: 0.603583
+  type: 'test'
+  ...
+# Subtest: rescan start immediately revokes core actions from the previous generation
+ok 58 - rescan start immediately revokes core actions from the previous generation
+  ---
+  duration_ms: 0.456584
+  type: 'test'
+  ...
+# Subtest: core flush waits for accepted rescans and close fences new work
+ok 59 - core flush waits for accepted rescans and close fences new work
+  ---
+  duration_ms: 0.705916
+  type: 'test'
+  ...
+# Subtest: core parent cancellation fences a delayed rescan commit
+ok 60 - core parent cancellation fences a delayed rescan commit
+  ---
+  duration_ms: 0.302166
+  type: 'test'
+  ...
+# Subtest: core search rejects slow instant results from a superseded index generation
+ok 61 - core search rejects slow instant results from a superseded index generation
+  ---
+  duration_ms: 1.603292
+  type: 'test'
+  ...
+# Subtest: excluding a pinned item does not restore it when another item is pinned
+ok 62 - excluding a pinned item does not restore it when another item is pinned
+  ---
+  duration_ms: 0.24625
+  type: 'test'
+  ...
+# Subtest: invalidating the first search cannot publish unvalidated cached items
+ok 63 - invalidating the first search cannot publish unvalidated cached items
+  ---
+  duration_ms: 0.1235
+  type: 'test'
+  ...
+# Subtest: the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+ok 64 - the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+  ---
+  duration_ms: 626.783458
+  type: 'test'
+  ...
+# Subtest: favorite moves dispatch through published actions and retain the selected result
+ok 65 - favorite moves dispatch through published actions and retain the selected result
+  ---
+  duration_ms: 152.865
+  type: 'test'
+  ...
+# Subtest: moving a favorite swaps visible neighbors and preserves hidden and unavailable saved slots
+ok 66 - moving a favorite swaps visible neighbors and preserves hidden and unavailable saved slots
+  ---
+  duration_ms: 8.724791
+  type: 'test'
+  ...
+# Subtest: replacing saved order revokes a move from the preceding favorites screen
+ok 67 - replacing saved order revokes a move from the preceding favorites screen
+  ---
+  duration_ms: 0.479166
+  type: 'test'
+  ...
+# Subtest: fuzzysort offers moves only between the favorites visible on the empty screen
+ok 68 - fuzzysort offers moves only between the favorites visible on the empty screen
+  ---
+  duration_ms: 0.7025
+  type: 'test'
+  ...
+# Subtest: Fuse.js offers moves only between the favorites visible on the empty screen
+ok 69 - Fuse.js offers moves only between the favorites visible on the empty screen
+  ---
+  duration_ms: 0.872792
+  type: 'test'
+  ...
+# Subtest: a failed favorite move retains the displayed order and a fresh retry can save
+ok 70 - a failed favorite move retains the displayed order and a fresh retry can save
+  ---
+  duration_ms: 0.300667
+  type: 'test'
+  ...
+# Subtest: favorite moves wait for persistence and retire other moves from the preceding screen
+ok 71 - favorite moves wait for persistence and retire other moves from the preceding screen
+  ---
+  duration_ms: 0.235291
+  type: 'test'
+  ...
+# Subtest: rescan retires a move without modifying saved favorites
+ok 72 - rescan retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.185417
+  type: 'test'
+  ...
+# Subtest: invalidate retires a move without modifying saved favorites
+ok 73 - invalidate retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.156417
+  type: 'test'
+  ...
+# Subtest: visibility retires a move without modifying saved favorites
+ok 74 - visibility retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.138583
+  type: 'test'
+  ...
+# Subtest: close retires a move without modifying saved favorites
+ok 75 - close retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.152167
+  type: 'test'
+  ...
+# Subtest: a favorite move cannot be retargeted by changing its direction or argument
+ok 76 - a favorite move cannot be retargeted by changing its direction or argument
+  ---
+  duration_ms: 0.192667
+  type: 'test'
+  ...
+# Subtest: fuzzysort keeps the equally relevant pinned result when launch history is empty
+ok 77 - fuzzysort keeps the equally relevant pinned result when launch history is empty
+  ---
+  duration_ms: 2.28275
+  type: 'test'
+  ...
+# Subtest: fuzzysort applies pin and usage priority across large tied inventories
+ok 78 - fuzzysort applies pin and usage priority across large tied inventories
+  ---
+  duration_ms: 12.539375
+  type: 'test'
+  ...
+# Subtest: fuzzysort keeps a stronger ordinary match ahead of a weaker pinned match
+ok 79 - fuzzysort keeps a stronger ordinary match ahead of a weaker pinned match
+  ---
+  duration_ms: 0.206291
+  type: 'test'
+  ...
+# Subtest: Fuse.js keeps the equally relevant pinned result when launch history is empty
+ok 80 - Fuse.js keeps the equally relevant pinned result when launch history is empty
+  ---
+  duration_ms: 0.670041
+  type: 'test'
+  ...
+# Subtest: Fuse.js applies pin and usage priority across large tied inventories
+ok 81 - Fuse.js applies pin and usage priority across large tied inventories
+  ---
+  duration_ms: 2.233625
+  type: 'test'
+  ...
+# Subtest: Fuse.js keeps a stronger ordinary match ahead of a weaker pinned match
+ok 82 - Fuse.js keeps a stronger ordinary match ahead of a weaker pinned match
+  ---
+  duration_ms: 0.414917
+  type: 'test'
+  ...
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 83 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 0.985209
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 84 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 2.12375
+  type: 'test'
+  ...
+# Subtest: TockLauncher keeps the generated 100-row catalog and exact 104-key runtime manifest
+ok 85 - TockLauncher keeps the generated 100-row catalog and exact 104-key runtime manifest
+  ---
+  duration_ms: 0.743542
+  type: 'test'
+  ...
+# Subtest: full generated catalog metadata stays locked to its reviewed golden digest
+ok 86 - full generated catalog metadata stays locked to its reviewed golden digest
+  ---
+  duration_ms: 0.417542
+  type: 'test'
+  ...
+# Subtest: every catalog default resolves or remains absent across bounded platform contexts
+ok 87 - every catalog default resolves or remains absent across bounded platform contexts
+  ---
+  duration_ms: 3.408625
+  type: 'test'
+  ...
+# Subtest: every manifest representative passes its bounded validator and malformed values fail
+ok 88 - every manifest representative passes its bounded validator and malformed values fail
+  ---
+  duration_ms: 1.6945
+  type: 'test'
+  ...
+# Subtest: snapshot parser rejects secret, browser identity, invalid values, and mutable output
+ok 89 - snapshot parser rejects secret, browser identity, invalid values, and mutable output
+  ---
+  duration_ms: 0.300167
+  type: 'test'
+  ...
+# Subtest: Windows network folder settings survive updates, disk parsing and snapshots
+ok 90 - Windows network folder settings survive updates, disk parsing and snapshots
+  ---
+  duration_ms: 0.27525
+  type: 'test'
+  ...
+# Subtest: settings strings have Chinese translations instead of English fallback text
+ok 91 - settings strings have Chinese translations instead of English fallback text
+  ---
+  duration_ms: 0.48775
+  type: 'test'
+  ...
+# Subtest: renders and explicitly submits a command nickname
+ok 92 - renders and explicitly submits a command nickname
+  ---
+  duration_ms: 59.086292
+  type: 'test'
+  ...
+# Subtest: clears a saved nickname with the exact current previous value
+ok 93 - clears a saved nickname with the exact current previous value
+  ---
+  duration_ms: 9.376709
+  type: 'test'
+  ...
+# Subtest: keeps invalid nickname drafts and announces the validation failure
+ok 94 - keeps invalid nickname drafts and announces the validation failure
+  ---
+  duration_ms: 8.820042
+  type: 'test'
+  ...
+# Subtest: preserves a dirty draft, node, and focus across unrelated refreshes
+ok 95 - preserves a dirty draft, node, and focus across unrelated refreshes
+  ---
+  duration_ms: 6.810625
+  type: 'test'
+  ...
+# Subtest: marks external saved changes as conflicts until the user reloads the nickname
+ok 96 - marks external saved changes as conflicts until the user reloads the nickname
+  ---
+  duration_ms: 7.836125
+  type: 'test'
+  ...
+# Subtest: submit followed by an immediate identity switch does not dispatch the retired save
+ok 97 - submit followed by an immediate identity switch does not dispatch the retired save
+  ---
+  duration_ms: 12.605791
+  type: 'test'
+  ...
+# Subtest: late save completion cannot change another selected installation
+ok 98 - late save completion cannot change another selected installation
+  ---
+  duration_ms: 7.746958
+  type: 'test'
+  ...
+# Subtest: blocked, detached, and disposed controls cannot save or reload
+ok 99 - blocked, detached, and disposed controls cannot save or reload
+  ---
+  duration_ms: 10.77675
+  type: 'test'
+  ...
+# Subtest: late save completion preserves a newer draft and accepts a matching state update
+ok 100 - late save completion preserves a newer draft and accepts a matching state update
+  ---
+  duration_ms: 7.625125
+  type: 'test'
+  ...
+# Subtest: save failures preserve the draft and announce recovery
+ok 101 - save failures preserve the draft and announce recovery
+  ---
+  duration_ms: 8.586792
+  type: 'test'
+  ...
+# Subtest: a temporarily unreadable nickname list releases a successful save before reload
+ok 102 - a temporarily unreadable nickname list releases a successful save before reload
+  ---
+  duration_ms: 10.825833
+  type: 'test'
+  ...
+# Subtest: a temporarily unreadable nickname list releases a failed save before reload
+ok 103 - a temporarily unreadable nickname list releases a failed save before reload
+  ---
+  duration_ms: 6.640292
+  type: 'test'
+  ...
+# Subtest: renders visibility as inert metadata and explicitly saves hide and show for disabled extensions
+ok 104 - renders visibility as inert metadata and explicitly saves hide and show for disabled extensions
+  ---
+  duration_ms: 65.48525
+  type: 'test'
+  ...
+# Subtest: blocked, detached, and retired rows cannot dispatch deferred changes
+ok 105 - blocked, detached, and retired rows cannot dispatch deferred changes
+  ---
+  duration_ms: 17.800083
+  type: 'test'
+  ...
+# Subtest: a blocked refresh with unchanged metadata keeps the pending requested checkbox value
+ok 106 - a blocked refresh with unchanged metadata keeps the pending requested checkbox value
+  ---
+  duration_ms: 8.810458
+  type: 'test'
+  ...
+# Subtest: a rejected save restores confirmed visibility, announces generic recovery, and permits retry
+ok 107 - a rejected save restores confirmed visibility, announces generic recovery, and permits retry
+  ---
+  duration_ms: 16.10875
+  type: 'test'
+  ...
+# Subtest: a failed save error is retired when another installation becomes selected
+ok 108 - a failed save error is retired when another installation becomes selected
+  ---
+  duration_ms: 11.419542
+  type: 'test'
+  ...
+# Subtest: late save completion cannot overwrite a different installation identity
+ok 109 - late save completion cannot overwrite a different installation identity
+  ---
+  duration_ms: 9.456
+  type: 'test'
+  ...
+# Subtest: a metadata error hides the list but retains and settles a successful save
+ok 110 - a metadata error hides the list but retains and settles a successful save
+  ---
+  duration_ms: 7.148833
+  type: 'test'
+  ...
+# Subtest: a metadata error hides the list but retains and settles a failed save
+ok 111 - a metadata error hides the list but retains and settles a failed save
+  ---
+  duration_ms: 6.273125
+  type: 'test'
+  ...
+# Subtest: external confirmed state wins over a later pending completion and focus survives updates
+ok 112 - external confirmed state wins over a later pending completion and focus survives updates
+  ---
+  duration_ms: 7.162708
+  type: 'test'
+  ...
+# Subtest: reload details respects blocking and focus targets a current available checkbox
+ok 113 - reload details respects blocking and focus targets a current available checkbox
+  ---
+  duration_ms: 6.981125
+  type: 'test'
+  ...
+# Subtest: reload stays hidden without an error and is blocked while any row save is pending
+ok 114 - reload stays hidden without an error and is blocked while any row save is pending
+  ---
+  duration_ms: 6.67075
+  type: 'test'
+  ...
+# Subtest: the production launcher CSS includes the action panel positioning, size and scroll utilities
+ok 115 - the production launcher CSS includes the action panel positioning, size and scroll utilities
+  ---
+  duration_ms: 119.437542
+  type: 'test'
+  ...
+# Subtest: closed panels stay visually hidden when the production flex utility is loaded
+ok 116 - closed panels stay visually hidden when the production flex utility is loaded
+  ---
+  duration_ms: 170.6435
+  type: 'test'
+  ...
+# Subtest: snapshots a valid user command alias update
+ok 117 - snapshots a valid user command alias update
+  ---
+  duration_ms: 2.4815
+  type: 'test'
+  ...
+# Subtest: accepts valid alias settings with an empty alias
+ok 118 - accepts valid alias settings with an empty alias
+  ---
+  duration_ms: 0.176666
+  type: 'test'
+  ...
+# Subtest: snapshots empty aliases, valid installed selectors, and immutable output
+ok 119 - snapshots empty aliases, valid installed selectors, and immutable output
+  ---
+  duration_ms: 0.128958
+  type: 'test'
+  ...
+# Subtest: rejects invalid update selectors, digest, nicknames, and record shapes
+ok 120 - rejects invalid update selectors, digest, nicknames, and record shapes
+  ---
+  duration_ms: 0.199334
+  type: 'test'
+  ...
+# Subtest: accepts bounded Unicode settings and rejects invalid, duplicate, or oversized settings
+ok 121 - accepts bounded Unicode settings and rejects invalid, duplicate, or oversized settings
+  ---
+  duration_ms: 0.263125
+  type: 'test'
+  ...
+# Subtest: rejects malformed arrays and getters without invoking them
+ok 122 - rejects malformed arrays and getters without invoking them
+  ---
+  duration_ms: 0.835167
+  type: 'test'
+  ...
+# Subtest: rejects update accessors without invoking them
+ok 123 - rejects update accessors without invoking them
+  ---
+  duration_ms: 0.10425
+  type: 'test'
+  ...
+# Subtest: nickname updates use a guarded current-command endpoint and retire its handler
+ok 124 - nickname updates use a guarded current-command endpoint and retire its handler
+  ---
+  duration_ms: 1.979292
+  type: 'test'
+  ...
+# Subtest: removal reports failed command display-choice recovery without exposing private storage errors
+ok 125 - removal reports failed command display-choice recovery without exposing private storage errors
+  ---
+  duration_ms: 0.910459
+  type: 'test'
+  ...
+# Subtest: preload copies bounded nickname requests and requires the exact saved command reply
+ok 126 - preload copies bounded nickname requests and requires the exact saved command reply
+  ---
+  duration_ms: 2.042083
+  type: 'test'
+  ...
+# Subtest: a nickname travels from the management view through preload and IPC to storage and real command search
+ok 127 - a nickname travels from the management view through preload and IPC to storage and real command search
+  ---
+  duration_ms: 567.744583
+  type: 'test'
+  ...
+# Subtest: extension management lists current command nicknames even while the installation is disabled
+ok 128 - extension management lists current command nicknames even while the installation is disabled
+  ---
+  duration_ms: 401.327583
+  type: 'test'
+  ...
+# Subtest: nickname edits refuse stale targets, stale owners and storage failures
+ok 129 - nickname edits refuse stale targets, stale owners and storage failures
+  ---
+  duration_ms: 434.821542
+  type: 'test'
+  ...
+# Subtest: unreadable nickname metadata leaves ordinary extension management available
+ok 130 - unreadable nickname metadata leaves ordinary extension management available
+  ---
+  duration_ms: 304.411791
+  type: 'test'
+  ...
+# Subtest: saving and clearing a nickname preserves other commands and refuses an overwritten draft
+ok 131 - saving and clearing a nickname preserves other commands and refuses an overwritten draft
+  ---
+  duration_ms: 299.631
+  type: 'test'
+  ...
+# Subtest: explicit removal retires only that installation nicknames after stopping its commands
+ok 132 - explicit removal retires only that installation nicknames after stopping its commands
+  ---
+  duration_ms: 274.943583
+  type: 'test'
+  ...
+# Subtest: failed installation removal restores its nickname and leaves the command available
+ok 133 - failed installation removal restores its nickname and leaves the command available
+  ---
+  duration_ms: 200.597166
+  type: 'test'
+  ...
+# Subtest: extension management saves a nickname without running or enabling the command
+ok 134 - extension management saves a nickname without running or enabling the command
+  ---
+  duration_ms: 95.347125
+  type: 'test'
+  ...
+# Subtest: normal recovery records Host diagnostics before sanitizing its IPC failure
+ok 135 - normal recovery records Host diagnostics before sanitizing its IPC failure
+  ---
+  duration_ms: 36.907584
+  type: 'test'
+  ...
+# Subtest: retired-owner recovery records Host diagnostics before sanitizing its IPC failure
+ok 136 - retired-owner recovery records Host diagnostics before sanitizing its IPC failure
+  ---
+  duration_ms: 0.325917
+  type: 'test'
+  ...
+# Subtest: failed-sink recovery records Host diagnostics before sanitizing its IPC failure
+ok 137 - failed-sink recovery records Host diagnostics before sanitizing its IPC failure
+  ---
+  duration_ms: 0.176458
+  type: 'test'
+  ...
+# Subtest: Host error formatting is bounded and avoids accessors, custom inspection and cycles
+ok 138 - Host error formatting is bounded and avoids accessors, custom inspection and cycles
+  ---
+  duration_ms: 1.040875
+  type: 'test'
+  ...
+# Subtest: Host diagnostics retain nested causes and tolerate unreadable error descriptors
+ok 139 - Host diagnostics retain nested causes and tolerate unreadable error descriptors
+  ---
+  duration_ms: 0.181375
+  type: 'test'
+  ...
+# Subtest: command visibility update snapshots exact valid legacy and digest selectors
+ok 140 - command visibility update snapshots exact valid legacy and digest selectors
+  ---
+  duration_ms: 1.052459
+  type: 'test'
+  ...
+# Subtest: update rejects invalid selectors, digest, booleans, and extra record fields
+ok 141 - update rejects invalid selectors, digest, booleans, and extra record fields
+  ---
+  duration_ms: 0.230875
+  type: 'test'
+  ...
+# Subtest: update requires enumerable own data fields and never invokes accessors
+ok 142 - update requires enumerable own data fields and never invokes accessors
+  ---
+  duration_ms: 0.163292
+  type: 'test'
+  ...
+# Subtest: settings accept dense exact arrays with unique commands and bounded valid titles
+ok 143 - settings accept dense exact arrays with unique commands and bounded valid titles
+  ---
+  duration_ms: 2.39975
+  type: 'test'
+  ...
+# Subtest: settings reject malformed arrays, duplicate commands, and invalid title bounds
+ok 144 - settings reject malformed arrays, duplicate commands, and invalid title bounds
+  ---
+  duration_ms: 0.276792
+  type: 'test'
+  ...
+# Subtest: installed command visibility metadata is a bounded status field independent of nicknames
+ok 145 - installed command visibility metadata is a bounded status field independent of nicknames
+  ---
+  duration_ms: 0.899667
+  type: 'test'
+  ...
+# Subtest: visibility IPC rejects stale requests before writing and disposes its finite endpoint
+ok 146 - visibility IPC rejects stale requests before writing and disposes its finite endpoint
+  ---
+  duration_ms: 1.562083
+  type: 'test'
+  ...
+# Subtest: visibility IPC revalidates the owner after an asynchronous state read
+ok 147 - visibility IPC revalidates the owner after an asynchronous state read
+  ---
+  duration_ms: 0.599833
+  type: 'test'
+  ...
+# Subtest: visibility IPC masks storage details and refuses unconfirmed or retired-owner replies
+ok 148 - visibility IPC masks storage details and refuses unconfirmed or retired-owner replies
+  ---
+  duration_ms: 0.490916
+  type: 'test'
+  ...
+# Subtest: preload snapshots visibility requests and checks the exact target confirmation
+ok 149 - preload snapshots visibility requests and checks the exact target confirmation
+  ---
+  duration_ms: 1.03075
+  type: 'test'
+  ...
+# Subtest: management visibility travels through preload, IPC and persistence to both command search engines
+ok 150 - management visibility travels through preload, IPC and persistence to both command search engines
+  ---
+  duration_ms: 691.993708
+  type: 'test'
+  ...
+# Subtest: management lists current launchable command visibility while its installation is disabled
+ok 151 - management lists current launchable command visibility while its installation is disabled
+  ---
+  duration_ms: 325.927459
+  type: 'test'
+  ...
+# Subtest: hiding and showing changes only excluded items and retains other saved choices
+ok 152 - hiding and showing changes only excluded items and retains other saved choices
+  ---
+  duration_ms: 697.214292
+  type: 'test'
+  ...
+# Subtest: visibility edits reject stale owners, installations, commands and prior values
+ok 153 - visibility edits reject stale owners, installations, commands and prior values
+  ---
+  duration_ms: 201.73025
+  type: 'test'
+  ...
+# Subtest: visibility edits cannot target an installation after a different selection takes ownership
+ok 154 - visibility edits cannot target an installation after a different selection takes ownership
+  ---
+  duration_ms: 295.168458
+  type: 'test'
+  ...
+# Subtest: corrupt visibility exclusions do not hide ordinary management or nickname state
+ok 155 - corrupt visibility exclusions do not hide ordinary management or nickname state
+  ---
+  duration_ms: 198.32225
+  type: 'test'
+  ...
+# Subtest: a Raycast command name may use camelCase without changing the extension ID rule
+ok 156 - a Raycast command name may use camelCase without changing the extension ID rule
+  ---
+  duration_ms: 0.550792
+  type: 'test'
+  ...
+# Subtest: menu-bar identity crosses only the same finite source, candidate and status checks
+ok 157 - menu-bar identity crosses only the same finite source, candidate and status checks
+  ---
+  duration_ms: 0.312125
+  type: 'test'
+  ...
+# Subtest: only the owning launcher may choose, approve and open a user extension
+ok 158 - only the owning launcher may choose, approve and open a user extension
+  ---
+  duration_ms: 1.166583
+  type: 'test'
+  ...
+# Subtest: only the owning launcher can fetch a selected source and build its reviewed digest
+ok 159 - only the owning launcher can fetch a selected source and build its reviewed digest
+  ---
+  duration_ms: 0.671
+  type: 'test'
+  ...
+# Subtest: public status admits bounded inert no-view refresh settings for the selected installation
+ok 160 - public status admits bounded inert no-view refresh settings for the selected installation
+  ---
+  duration_ms: 1.253375
+  type: 'test'
+  ...
+# Subtest: public status rejects malformed, duplicate, out-of-range, and private refresh fields
+ok 161 - public status rejects malformed, duplicate, out-of-range, and private refresh fields
+  ---
+  duration_ms: 0.554125
+  type: 'test'
+  ...
+# Subtest: refresh settings mutations carry only exact selected install, digest, and command authority
+ok 162 - refresh settings mutations carry only exact selected install, digest, and command authority
+  ---
+  duration_ms: 0.486333
+  type: 'test'
+  ...
+# Subtest: existing install mutations keep their no-command form and confirmation reset remains command-scoped
+ok 163 - existing install mutations keep their no-command form and confirmation reset remains command-scoped
+  ---
+  duration_ms: 0.128666
+  type: 'test'
+  ...
+# Subtest: preload and guarded IPC forward exact command-scoped refresh actions to the owning launcher
+ok 164 - preload and guarded IPC forward exact command-scoped refresh actions to the owning launcher
+  ---
+  duration_ms: 2.492167
+  type: 'test'
+  ...
+# Subtest: refresh mutations reject implicit targets, malformed authority, extras, stale state, and lost owners
+ok 165 - refresh mutations reject implicit targets, malformed authority, extras, stale state, and lost owners
+  ---
+  duration_ms: 8.967166
+  type: 'test'
+  ...
+# Subtest: public status returns only validated refresh settings and rejects malformed Host projection
+ok 166 - public status returns only validated refresh settings and rejects malformed Host projection
+  ---
+  duration_ms: 0.809666
+  type: 'test'
+  ...
+# Subtest: refresh callback failures are sanitized and legacy installation mutations remain compatible
+ok 167 - refresh callback failures are sanitized and legacy installation mutations remain compatible
+  ---
+  duration_ms: 0.490375
+  type: 'test'
+  ...
+# Subtest: production launcher CSS includes the refresh controls and their layout utilities
+ok 168 - production launcher CSS includes the refresh controls and their layout utilities
+  ---
+  duration_ms: 113.024042
+  type: 'test'
+  ...
+# Subtest: an installation or digest update retires old controls even when a stale control is reinserted
+ok 169 - an installation or digest update retires old controls even when a stale control is reinserted
+  ---
+  duration_ms: 69.674792
+  type: 'test'
+  ...
+# Subtest: reordering saved settings keeps the existing focused control and follows displayed row order
+ok 170 - reordering saved settings keeps the existing focused control and follows displayed row order
+  ---
+  duration_ms: 10.115667
+  type: 'test'
+  ...
+# Subtest: unavailable On changes are refused while explicit Off remains available and busy changes stay blocked
+ok 171 - unavailable On changes are refused while explicit Off remains available and busy changes stay blocked
+  ---
+  duration_ms: 13.960084
+  type: 'test'
+  ...
+# Subtest: empty, uninstalled, and unreadable settings keep their management states distinct
+ok 172 - empty, uninstalled, and unreadable settings keep their management states distinct
+  ---
+  duration_ms: 5.154167
+  type: 'test'
+  ...
+# Subtest: disposed controls and reload actions cannot call back, including after a stale control is reinserted
+ok 173 - disposed controls and reload actions cannot call back, including after a stale control is reinserted
+  ---
+  duration_ms: 5.363375
+  type: 'test'
+  ...
+# Subtest: actual Main enables and disables an inert command refresh choice without importing it
+ok 174 - actual Main enables and disables an inert command refresh choice without importing it
+  ---
+  duration_ms: 784.253875
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-J18lD8 dev=16777234 ino=518975925
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-J18lD8 dev=16777234 ino=518975925
+# Subtest: actual Main stops the scheduled child fully before publishing a per-command off choice
+ok 175 - actual Main stops the scheduled child fully before publishing a per-command off choice
+  ---
+  duration_ms: 952.851584
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-jOf2Tm dev=16777234 ino=518976337
+# Stopped command-owner groups: 77574
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-jOf2Tm dev=16777234 ino=518976337
+# Subtest: a disappearing Settings caller cannot change the choice or leave the headless scheduler stopped
+ok 176 - a disappearing Settings caller cannot change the choice or leave the headless scheduler stopped
+  ---
+  duration_ms: 386.108958
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-mHf80v dev=16777234 ino=518978463
+# Stopped command-owner groups: 77588
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-mHf80v dev=16777234 ino=518978463
+# Subtest: a post-retirement settings write failure preserves bad bytes and restores a healthy peer schedule
+ok 177 - a post-retirement settings write failure preserves bad bytes and restores a healthy peer schedule
+  ---
+  duration_ms: 494.638541
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-jKiONh dev=16777234 ino=518980299
+# Stopped command-owner groups: 77592
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-jKiONh dev=16777234 ino=518980299
+# Subtest: Settings distinguishes the first-run default from a saved off choice, including required-input commands
+ok 178 - Settings distinguishes the first-run default from a saved off choice, including required-input commands
+  ---
+  duration_ms: 98.542791
+  type: 'test'
+  ...
+# Subtest: refresh choices are single-flight and retain the current control and keyboard focus
+ok 179 - refresh choices are single-flight and retain the current control and keyboard focus
+  ---
+  duration_ms: 18.559958
+  type: 'test'
+  ...
+# Subtest: a failed choice reconciles a published result and leaves a readable error without losing its draft
+ok 180 - a failed choice reconciles a published result and leaves a readable error without losing its draft
+  ---
+  duration_ms: 13.299709
+  type: 'test'
+  ...
+# Subtest: refresh settings render bounded text, interval/history and errors, while disabled installs can still choose off
+ok 181 - refresh settings render bounded text, interval/history and errors, while disabled installs can still choose off
+  ---
+  duration_ms: 11.632333
+  type: 'test'
+  ...
+# Subtest: optional metadata errors expose no controls and disposed or detached choices cannot mutate
+ok 182 - optional metadata errors expose no controls and disposed or detached choices cannot mutate
+  ---
+  duration_ms: 16.281917
+  type: 'test'
+  ...
+# Subtest: Reload Details reads current history without starting a command or losing its draft and focus
+ok 183 - Reload Details reads current history without starting a command or losing its draft and focus
+  ---
+  duration_ms: 9.791916
+  type: 'test'
+  ...
+# Subtest: a rejected write with failed reconciliation withholds further changes until details can be read
+ok 184 - a rejected write with failed reconciliation withholds further changes until details can be read
+  ---
+  duration_ms: 10.872875
+  type: 'test'
+  ...
+# Subtest: a late Settings choice reply cannot retire a newer command
+ok 185 - a late Settings choice reply cannot retire a newer command
+  ---
+  duration_ms: 12.440458
+  type: 'test'
+  ...
+# Subtest: a late Settings reload reply cannot retire a newer command
+ok 186 - a late Settings reload reply cannot retire a newer command
+  ---
+  duration_ms: 8.175125
+  type: 'test'
+  ...
+# Subtest: closing Settings while a reload is pending ignores its late result
+ok 187 - closing Settings while a reload is pending ignores its late result
+  ---
+  duration_ms: 6.170333
+  type: 'test'
+  ...
+# Subtest: Settings choice clears review consent when the next source changes
+ok 188 - Settings choice clears review consent when the next source changes
+  ---
+  duration_ms: 8.66725
+  type: 'test'
+  ...
+# Subtest: Settings reload clears review consent when the next source changes
+ok 189 - Settings reload clears review consent when the next source changes
+  ---
+  duration_ms: 7.194625
+  type: 'test'
+  ...
+# Subtest: Reload Details clears removal confirmation when the selected installation changes
+ok 190 - Reload Details clears removal confirmation when the selected installation changes
+  ---
+  duration_ms: 10.53325
+  type: 'test'
+  ...
+# Subtest: command surfaces do not mount management refresh controls
+ok 191 - command surfaces do not mount management refresh controls
+  ---
+  duration_ms: 3.541375
+  type: 'test'
+  ...
+# Subtest: feedback surfaces do not mount management refresh controls
+ok 192 - feedback surfaces do not mount management refresh controls
+  ---
+  duration_ms: 3.00225
+  type: 'test'
+  ...
+# Subtest: selected refresh settings stay inert and expose only built interval no-view choices without private inputs
+ok 193 - selected refresh settings stay inert and expose only built interval no-view choices without private inputs
+  ---
+  duration_ms: 180.119584
+  type: 'test'
+  ...
+# Owned refresh settings fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-9eD0NE","dev":16777234,"ino":518975792}
+# Removed refresh settings fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-9eD0NE
+# Subtest: selected command refresh choices use current identity, preserve explicit off and validate before closing
+ok 194 - selected command refresh choices use current identity, preserve explicit off and validate before closing
+  ---
+  duration_ms: 290.343459
+  type: 'test'
+  ...
+# Owned refresh settings fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-GNNstK","dev":16777234,"ino":518975884}
+# Removed refresh settings fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-GNNstK
+# Subtest: a refresh choice waits for retirement and cannot commit after its caller goes away
+ok 195 - a refresh choice waits for retirement and cannot commit after its caller goes away
+  ---
+  duration_ms: 302.842
+  type: 'test'
+  ...
+# Owned refresh settings fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-39Fng7","dev":16777234,"ino":518976046}
+# Removed refresh settings fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-39Fng7
+# Subtest: corrupt refresh settings stay preserved while installation management and manual launch details remain available
+ok 196 - corrupt refresh settings stay preserved while installation management and manual launch details remain available
+  ---
+  duration_ms: 140.147292
+  type: 'test'
+  ...
+# Owned refresh settings fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-YqoJZ5","dev":16777234,"ino":518976179}
+# Removed refresh settings fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-YqoJZ5
+# Subtest: indexes enabled commands by exact installation namespace without importing command files
+ok 197 - indexes enabled commands by exact installation namespace without importing command files
+  ---
+  duration_ms: 418.012417
+  type: 'test'
+  ...
+# Subtest: re-admits an action against disable, update, removal, and trust digest tampering
+ok 198 - re-admits an action against disable, update, removal, and trust digest tampering
+  ---
+  duration_ms: 584.045542
+  type: 'test'
+  ...
+# Subtest: keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+ok 199 - keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+  ---
+  duration_ms: 177.17075
+  type: 'test'
+  ...
+# Subtest: indexes only declared commands when installed manifests also contain tools and an AI provider
+ok 200 - indexes only declared commands when installed manifests also contain tools and an AI provider
+  ---
+  duration_ms: 169.039208
+  type: 'test'
+  ...
+# Subtest: a tools-only manifest cannot replace or publish over the current approved command installation
+ok 201 - a tools-only manifest cannot replace or publish over the current approved command installation
+  ---
+  duration_ms: 162.1775
+  type: 'test'
+  ...
+# Subtest: turns a corrupt cold catalog into an empty generic result without leaking paths
+ok 202 - turns a corrupt cold catalog into an empty generic result without leaking paths
+  ---
+  duration_ms: 5.115291
+  type: 'test'
+  ...
+# Subtest: roster discovery yields to launcher cancellation before publishing stale installed commands
+ok 203 - roster discovery yields to launcher cancellation before publishing stale installed commands
+  ---
+  duration_ms: 211.413625
+  type: 'test'
+  ...
+# Subtest: getSelectedText preserves exact whitespace and Unicode returned by its configured provider
+ok 204 - getSelectedText preserves exact whitespace and Unicode returned by its configured provider
+  ---
+  duration_ms: 0.699458
+  type: 'test'
+  ...
+# Subtest: getSelectedText accepts only nonempty well-formed text within its serialized UTF-8 bound
+ok 205 - getSelectedText accepts only nonempty well-formed text within its serialized UTF-8 bound
+  ---
+  duration_ms: 0.89175
+  type: 'test'
+  ...
+# Subtest: getSelectedText retains its provider identity across a pending success
+ok 206 - getSelectedText retains its provider identity across a pending success
+  ---
+  duration_ms: 1.00425
+  type: 'test'
+  ...
+# Subtest: getSelectedText reports provider failures unless its original owner became stale
+ok 207 - getSelectedText reports provider failures unless its original owner became stale
+  ---
+  duration_ms: 0.550875
+  type: 'test'
+  ...
+# Subtest: a selected no-view command receives exact selected text through the current Main owner
+ok 208 - a selected no-view command receives exact selected text through the current Main owner
+  ---
+  duration_ms: 1511.844125
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-sV96Cr dev=16777234 ino=518976019
+# Stopped command-owner groups: 77573
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-sV96Cr dev=16777234 ino=518976019
+# Subtest: selected-text reads do not consume the action clipboard slot
+ok 209 - selected-text reads do not consume the action clipboard slot
+  ---
+  duration_ms: 348.123084
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-RI6e1D dev=16777234 ino=518978441
+# Stopped command-owner groups: 77587
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-RI6e1D dev=16777234 ino=518978441
+# Subtest: an empty selection fails truthfully and a later action can read and copy successfully
+ok 210 - an empty selection fails truthfully and a later action can read and copy successfully
+  ---
+  duration_ms: 311.496125
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ATaT7O dev=16777234 ino=518980276
+# Stopped command-owner groups: 77590
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ATaT7O dev=16777234 ino=518980276
+# Subtest: a held selection read cannot publish after the window loses its owner
+ok 211 - a held selection read cannot publish after the window loses its owner
+  ---
+  duration_ms: 341.868375
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Rgv4Ex dev=16777234 ino=518982106
+# Stopped command-owner groups: 77594
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Rgv4Ex dev=16777234 ino=518982106
+# Subtest: a late old-session selection cannot update or write through a reopened command session
+ok 212 - a late old-session selection cannot update or write through a reopened command session
+  ---
+  duration_ms: 481.593584
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-uM2fSP dev=16777234 ino=518983047
+# Stopped command-owner groups: 77596,77600
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-uM2fSP dev=16777234 ino=518983047
+1..212
+# tests 214
+# suites 0
+# pass 214
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3955.271209

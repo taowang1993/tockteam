@@ -9,6 +9,7 @@ import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
 import { LAUNCHER_COMMAND_ALIAS_SETTING } from '../src/launcher-command-aliases.ts'
 import { isUserRaycastStatus } from '../src/user-raycast-contract.ts'
 import { createLauncherCommandAliasStore } from '../src/launcher-command-alias-store.ts'
+import { createLauncherCommandSettingsRetirement } from '../src/launcher-command-settings-retirement.ts'
 
 async function fixture(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-command-nicknames-'))
@@ -27,7 +28,8 @@ async function fixture(t: TestContext) {
   const commandAliases = { ...createLauncherCommandAliasStore(repository, {
     run: async operation => await operation(), signal: () => new AbortController().signal, changed: () => {},
   }) }
-  const selection = new UserRaycastInstallSelection({ catalog, close: async () => { closes++ }, blocked: () => false, commandAliases })
+  const selection = new UserRaycastInstallSelection({ catalog, close: async () => { closes++ }, blocked: () => false, commandAliases,
+    retireCommandSettings: createLauncherCommandSettingsRetirement(repository, { run: async operation => await operation(), signal: () => new AbortController().signal, changed: () => {} }) })
   return { root, source, marker, repository, catalog, installed, selection, commandAliases, closes: () => closes }
 }
 

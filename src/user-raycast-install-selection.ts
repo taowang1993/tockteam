@@ -10,6 +10,7 @@ import { isUserRaycastCommandAliasSettings, snapshotUserRaycastCommandAliasUpdat
 import type { createLauncherCommandAliasStore } from './launcher-command-alias-store.ts'
 import type { createLauncherCommandVisibilityStore } from './launcher-command-visibility-store.ts'
 import { isUserRaycastCommandVisibilitySettings, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
+import type { createLauncherCommandSettingsRetirement } from './launcher-command-settings-retirement.ts'
 
 type PreferenceEditorOptions = Readonly<{ owner: number; editorId: string; isCurrent: () => boolean; signal: AbortSignal; publish: (view: UserRaycastPreferencePresentation) => void; close: (editorId: string) => void }>
 type PreferenceEditor = { request?: UserRaycastPreferenceRequest; owner: number; editorId: string; close: (editorId: string) => void;
@@ -21,7 +22,8 @@ export class UserRaycastInstallSelection {
   private picking: Readonly<{ owner: number; controller: AbortController; done: Promise<void> }> | undefined
   private editor: PreferenceEditor | undefined
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean;
-    commandAliases?: ReturnType<typeof createLauncherCommandAliasStore>; commandVisibility?: ReturnType<typeof createLauncherCommandVisibilityStore> }>
+    commandAliases?: ReturnType<typeof createLauncherCommandAliasStore>; commandVisibility?: ReturnType<typeof createLauncherCommandVisibilityStore>;
+    retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement> }>
   constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
   get busy(): boolean { return this.changing || this.editor?.pending !== undefined }
   get preferencesOpen(): boolean { return this.editor !== undefined }
@@ -336,7 +338,9 @@ export class UserRaycastInstallSelection {
       else if (action === 'disable') install.disable()
       else if (action === 'remove') {
         const remove = async () => { this.current(isCurrent); this.target(request, true); await this.options.catalog.remove(request.id) }
-        if (this.options.commandAliases) await this.options.commandAliases.retireInstallation(request.id, () => !this.options.blocked() && isCurrent(), remove)
+        const currentRemoval = () => { try { this.current(isCurrent); this.target(request, true); return true } catch { return false } }
+        if (this.options.retireCommandSettings) await this.options.retireCommandSettings.retireInstallation(request.id, currentRemoval, remove)
+        else if (this.options.commandAliases || this.options.commandVisibility) throw Error('Command display cleanup is unavailable')
         else await remove()
       }
       else if (action === 'reset-confirmations') install.resetConfirmationDialogs(command!, request.digest)

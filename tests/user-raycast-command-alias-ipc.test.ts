@@ -3,7 +3,9 @@ import { test } from 'node:test'
 import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
 import { USER_RAYCAST_COMMAND_ALIAS_IPC } from '../src/user-raycast-command-alias-contract.ts'
 import { USER_RAYCAST_IPC, isUserRaycastStatus, type UserRaycastStatus } from '../src/user-raycast-contract.ts'
-import { createLauncherCommandAliasStore } from '../src/launcher-command-alias-store.ts'
+import { createLauncherCommandSettingsRetirement } from '../src/launcher-command-settings-retirement.ts'
+import { LAUNCHER_COMMAND_ALIAS_SETTING } from '../src/launcher-command-aliases.ts'
+import { LAUNCHER_COMMAND_VISIBILITY_SETTING } from '../src/launcher-command-visibility-store.ts'
 
 test('nickname updates use a guarded current-command endpoint and retire its handler', async () => {
   const handlers = new Map<string, (...args: any[]) => unknown>()
@@ -43,28 +45,40 @@ test('nickname updates use a guarded current-command endpoint and retire its han
   assert.equal(handlers.size, 0)
 })
 
-test('removal reports failed nickname recovery without exposing private storage errors', async () => {
+test('removal reports failed command display-choice recovery without exposing private storage errors', async () => {
   const handlers = new Map<string, (...args: any[]) => unknown>(), digest = 'a'.repeat(64)
   const extension = { command: 'run', digest, extensionId: 'fixture', title: 'Fixture' }
   const state: UserRaycastStatus = { digest, installed: true, enabled: false, hasPrevious: false, selectedId: 'legacy',
     installations: [{ id: 'legacy', digest, installed: true, enabled: false, hasPrevious: false, extension }] }
-  let saved = [{ installationId: 'legacy', command: 'run', alias: 'Retain' }], writes = 0
-  const store = createLauncherCommandAliasStore({ getSetting: <T>(_key: string, _fallback: T) => saved as T,
-    updateSetting: async (_key: string, value: unknown) => { if (++writes === 1) saved = value as typeof saved; else throw Error('/private/storage-details') },
+  const values: Record<string, unknown> = {
+    [LAUNCHER_COMMAND_ALIAS_SETTING]: [{ installationId: 'legacy', command: 'run', alias: 'Retain' }],
+    favorites: ['user-raycast:legacy:run'],
+    [LAUNCHER_COMMAND_VISIBILITY_SETTING]: ['user-raycast:legacy:hidden'],
+  }
+  let writes = 0
+  const retirement = createLauncherCommandSettingsRetirement({
+    getSetting: <T>(key: string, fallback: T) => Object.hasOwn(values, key) ? values[key] as T : fallback,
+    updateSettings: async next => { if (++writes === 1) Object.assign(values, next); else throw Error('/private/storage-details') },
   }, { run: async operation => await operation(), signal: () => new AbortController().signal, changed: () => {} })
+  const diagnostics: unknown[] = []
   const dispose = registerUserRaycastIpcHandlers({
     guard: { assert: () => ({ role: 'launcher', webContentsId: 42 }) } as any,
     ipcMain: { handle: (name: string, handler: (...args: any[]) => unknown) => { handlers.set(name, handler) }, removeHandler: (name: string) => { handlers.delete(name) } } as any,
     getState: () => state, choose: async () => undefined, sourcePrepare: async () => { throw Error('unused') }, sourceBuild: async () => state,
-    approve: async () => state, mutate: async () => { await store.retireInstallation('legacy', () => true, async () => { throw Error('/private/removal-details') }); return state },
+    approve: async () => state, mutate: async () => { await retirement.retireInstallation('legacy', () => true, async () => { throw Error('/private/removal-details') }); return state },
+    reportCommandSettingsError: error => { diagnostics.push(error) },
     open: async () => {}, send: () => {}, close: async () => {},
   })
   try {
     await assert.rejects(async () => await handlers.get(USER_RAYCAST_IPC.mutate)!({}, { action: 'remove', id: 'legacy', digest }), error => {
       assert.ok(error instanceof Error)
-      assert.match(error.message, /nicknames could not be restored/i)
+      assert.match(error.message, /command display choices could not be restored/i)
       assert.doesNotMatch(error.message, /private|storage-details|removal-details/i)
       return true
     })
+    assert.equal(diagnostics.length, 1, 'The Host diagnostic sink must retain the original recovery failure')
+    assert.ok(diagnostics[0] instanceof AggregateError)
+    assert.match(String(diagnostics[0].errors[0]), /private\/removal-details/u)
+    assert.match(String(diagnostics[0].errors[1]), /private\/storage-details/u)
   } finally { dispose() }
 })

@@ -7,7 +7,7 @@ import { registerLauncherOwnedIpcHandlers } from './launcher-window-ipc.ts'
 import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
 import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
-import { LauncherCommandAliasRecoveryError, LAUNCHER_COMMAND_ALIAS_RECOVERY_MESSAGE } from './launcher-command-alias-store.ts'
+import { LauncherCommandSettingsRecoveryError, LAUNCHER_COMMAND_SETTINGS_RECOVERY_MESSAGE } from './launcher-command-settings-retirement.ts'
 import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
@@ -25,6 +25,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   close: (owner: UserRaycastOwner) => Promise<void>
   commandAliasUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandAliasUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   commandVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
+  reportCommandSettingsError?: (error: LauncherCommandSettingsRecoveryError) => void
   preferencesGet?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => UserRaycastPreferenceView
   preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
   preferencesPick?: (owner: UserRaycastOwner, request: UserRaycastPreferencePick) => Promise<UserRaycastPreferencePicked>
@@ -191,8 +192,11 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       let result: UserRaycastStatus
       try { result = await args.mutate(action, selection, owner, request?.command) }
       catch (error) {
+        if (error instanceof LauncherCommandSettingsRecoveryError) {
+          try { args.reportCommandSettingsError?.(error) } catch { /* Diagnostics cannot replace the original owned failure. */ }
+        }
         assertOwner(event, owner)
-        if (error instanceof LauncherCommandAliasRecoveryError) throw Error(LAUNCHER_COMMAND_ALIAS_RECOVERY_MESSAGE)
+        if (error instanceof LauncherCommandSettingsRecoveryError) throw Error(LAUNCHER_COMMAND_SETTINGS_RECOVERY_MESSAGE)
         throw new Error('The extension change could not be completed. Refresh the list and try again.')
       }
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid extension result or owner')
