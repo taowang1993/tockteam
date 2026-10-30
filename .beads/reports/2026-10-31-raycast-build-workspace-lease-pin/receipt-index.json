@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-lease-pin-green.tap",
+      "path": "receipts/build-workspace-lease-pin-green.tap",
+      "bytes": 2388,
+      "sha256": "f2f9ee5d0c3c3802b081d0d2ba78976150bf88fac93fab3b76cf03e41c3a4d30"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-lease-pin-independent-final.tap",
+      "path": "receipts/build-workspace-lease-pin-independent-final.tap",
+      "bytes": 2638,
+      "sha256": "d94065306ec6b3822a67b0de9bf76df4da7bedc056af063e68b29fcf86feb60d"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-lease-pin-parent-final.tap",
+      "path": "receipts/build-workspace-lease-pin-parent-final.tap",
+      "bytes": 2634,
+      "sha256": "a3e6f0129c9ef8c74968bf39992c926009bb6cd747187db4d6f3074db8b1dc44"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-lease-pin-red.tap",
+      "path": "receipts/build-workspace-lease-pin-red.tap",
+      "bytes": 2799,
+      "sha256": "3afbabe54c341c44e1e978719607a54ea4cf3c27ed46b0b21a96ab3b5f4563c3"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-lease-pin-relocation-green.tap",
+      "path": "receipts/build-workspace-lease-pin-relocation-green.tap",
+      "bytes": 2635,
+      "sha256": "e4e5a6119f3f3f4e3571310df252d311d40a7c4b00aa74f40ca46dfa345d1a95"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-lease-pin-typecheck.txt",
+      "path": "receipts/build-workspace-lease-pin-typecheck.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

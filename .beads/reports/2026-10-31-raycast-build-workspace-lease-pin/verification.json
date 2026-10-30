@@ -1,0 +1,53 @@
+{
+  "baseCommit": "31fe641a6024cbc87273d2d7b35eb173588def3f",
+  "parent": {
+    "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "tests/user-raycast-build-workspaces.test.ts",
+      "tests/user-raycast-build-workspace-ownership.test.ts"
+    ],
+    "exitCode": 0,
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "skip": 0,
+    "tapSha256": "a3e6f0129c9ef8c74968bf39992c926009bb6cd747187db4d6f3074db8b1dc44",
+    "typecheck": {
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "exitCode": 0
+    }
+  },
+  "independent": {
+    "tests": 11,
+    "pass": 11,
+    "tapSha256": "d94065306ec6b3822a67b0de9bf76df4da7bedc056af063e68b29fcf86feb60d",
+    "allThreeReviewReferences": true,
+    "remainingFindings": 0
+  },
+  "findings": {
+    "fixed": 1,
+    "priority": "P2"
+  },
+  "files": 6,
+  "pins": 3,
+  "scope": {
+    "newUnusedHostModule": true,
+    "processProbes": false,
+    "actors": false,
+    "buildIntegration": false,
+    "recovery": false,
+    "removal": false,
+    "gui": false,
+    "native": false,
+    "build": false,
+    "installed": false,
+    "fullGoalComplete": false
+  }
+}

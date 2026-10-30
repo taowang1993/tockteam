@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import { existsSync, linkSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync, chmodSync } from 'node:fs'
+import { existsSync, linkSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync, chmodSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { createUserRaycastBuildWorkspaceStore } from '../src/user-raycast-build-workspaces.ts'
 
@@ -122,4 +122,35 @@ test('malformed IDs, source records and identity factories fail before creating 
   reject(() => badClock.create(source)); assert.equal(existsSync(f.registryRoot), false)
   const badRandom = createUserRaycastBuildWorkspaceStore({ ...f.options, randomId: () => '../outside' })
   reject(() => badRandom.create(source)); assert.equal(existsSync(f.registryRoot), false)
+})
+
+test('a retained lease rejects a consistently rewritten pair instead of accepting new metadata', t => {
+  const f = fixture(t), lease = f.store.create(source)
+  const identity = join(f.registryRoot, 'entries', lease.id, 'identity.json'), marker = join(lease.workspace, '.tockteam-build-workspace.json')
+  const original = readFileSync(identity), changed = JSON.parse(original.toString('utf8'))
+  changed.title = 'Changed by Another Owner'
+  const bytes = Buffer.from(`${JSON.stringify(changed)}\n`)
+  writeFileSync(identity, bytes); writeFileSync(marker, bytes)
+  // A fresh consistency read can inspect the pair; an existing capability cannot silently change.
+  assert.equal(createUserRaycastBuildWorkspaceStore(f.options).read(lease.id).title, changed.title)
+  reject(() => lease.assertCurrent())
+  assert.deepEqual(readFileSync(identity), bytes)
+  assert.deepEqual(readFileSync(marker), bytes)
+})
+
+test('a valid relocated pair cannot bless the original lease path after it becomes a symlink', t => {
+  const f = fixture(t), lease = f.store.create(source), identity = join(f.registryRoot, 'entries', lease.id, 'identity.json')
+  const parent = join(f.root, 'moved-parent'), outside = join(f.root, 'outside')
+  mkdirSync(parent, { mode: 0o700 }); mkdirSync(outside, { mode: 0o700 }); writeFileSync(join(outside, 'canary'), 'keep')
+  const moved = join(parent, basename(lease.workspace))
+  renameSync(lease.workspace, moved); symlinkSync(outside, lease.workspace)
+  const metadata = JSON.parse(readFileSync(identity, 'utf8')), stat = lstatSync(parent, { bigint: true })
+  metadata.temporaryRoot = realpathSync(parent)
+  metadata.parent = { dev: String(stat.dev), ino: String(stat.ino), birth: String(stat.birthtimeNs), uid: String(stat.uid), mode: String(stat.mode) }
+  const bytes = Buffer.from(`${JSON.stringify(metadata)}\n`)
+  writeFileSync(identity, bytes); writeFileSync(join(moved, '.tockteam-build-workspace.json'), bytes)
+  assert.equal(createUserRaycastBuildWorkspaceStore(f.options).read(lease.id).workspace, realpathSync(moved))
+  reject(() => lease.assertCurrent())
+  assert.equal(readFileSync(join(outside, 'canary'), 'utf8'), 'keep')
+  assert.equal(lstatSync(lease.workspace).isSymbolicLink(), true)
 })

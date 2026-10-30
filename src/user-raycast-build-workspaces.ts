@@ -145,10 +145,12 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     captured ??= bytes
     return value
   }
-  const readWorkspace = (id: string): UserRaycastBuildWorkspaceInfo => {
+  const readWorkspace = (id: string, expectedRecord?: Buffer): UserRaycastBuildWorkspaceInfo => {
     if (!ID.test(id)) throw failure()
     const ns = loadNamespace(false), entry = join(entriesRoot, id), entryProof = directory(entry, true)
-    const bytes = read(join(entry, 'identity.json')), value = workspace(json(bytes))
+    const bytes = read(join(entry, 'identity.json'))
+    if (expectedRecord && !expectedRecord.equals(bytes)) throw failure()
+    const value = workspace(json(bytes))
     if (value.namespace !== ns.id || value.id !== id || !same(entryProof, value.entry) || realpathSync(value.temporaryRoot) !== value.temporaryRoot) throw failure()
     directory(value.temporaryRoot, false, value.parent)
     const path = join(value.temporaryRoot, `tockteam-raycast-build-v1-${ns.id}-${id}`)
@@ -158,8 +160,8 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     directory(entry, true, value.entry); loadNamespace(false)
     return Object.freeze({ id, workspace: path, digest: value.digest, command: value.command, title: value.title, ownerPid: value.ownerPid, createdAt: value.createdAt })
   }
-  const readOwned = (id: string): UserRaycastBuildWorkspaceInfo => {
-    try { if (typeof id !== 'string') throw failure(); return readWorkspace(id) }
+  const readOwned = (id: string, expectedRecord?: Buffer): UserRaycastBuildWorkspaceInfo => {
+    try { if (typeof id !== 'string') throw failure(); return readWorkspace(id, expectedRecord) }
     catch { throw failure() }
   }
   return Object.freeze({
@@ -174,14 +176,15 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
         createUserRaycastDirectory(path); const root = directory(path, true)
         const metadata: Workspace = { version: 1, kind: 'tockteam-build-workspace', namespace: ns.id, id, ...selected,
           ownerPid, createdAt, temporaryRoot, parent: temporaryProof, root, entry: entryProof }
+        const expectedRecord = Buffer.from(`${JSON.stringify(metadata)}\n`)
         write(join(path, MARKER), metadata, path, root)
         write(join(entry, 'identity.json'), metadata, entry, entryProof)
         syncDirectory(temporaryRoot, temporaryProof, false)
         syncDirectory(entriesRoot, ns.entries)
-        const info = readOwned(id)
-        return Object.freeze({ id, workspace: info.workspace, assertCurrent: () => { readOwned(id) } })
+        const info = readOwned(id, expectedRecord)
+        return Object.freeze({ id, workspace: info.workspace, assertCurrent: () => { readOwned(id, expectedRecord) } })
       } catch { throw failure() }
     },
-    read: readOwned,
+    read: (id: string) => readOwned(id),
   })
 }

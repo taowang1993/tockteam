@@ -1,0 +1,74 @@
+TAP version 13
+# Subtest: unknown existing registry files and registry symlinks are preserved and refused
+ok 1 - unknown existing registry files and registry symlinks are preserved and refused
+  ---
+  duration_ms: 6.556083
+  type: 'test'
+  ...
+# Subtest: a removed or replaced cached registry is never recreated or adopted
+ok 2 - a removed or replaced cached registry is never recreated or adopted
+  ---
+  duration_ms: 34.137625
+  type: 'test'
+  ...
+# Subtest: entries and individual entry directories are identity-bound
+ok 3 - entries and individual entry directories are identity-bound
+  ---
+  duration_ms: 28.651583
+  type: 'test'
+  ...
+# Subtest: workspace replacement and symlink redirection cannot adopt another target
+ok 4 - workspace replacement and symlink redirection cannot adopt another target
+  ---
+  duration_ms: 13.6685
+  type: 'test'
+  ...
+# Subtest: marker and entry identity tampering or absence refuse ownership without touching canaries
+ok 5 - marker and entry identity tampering or absence refuse ownership without touching canaries
+  ---
+  duration_ms: 62.269458
+  type: 'test'
+  ...
+# Subtest: ownership records reject links, oversized files and non-private modes
+ok 6 - ownership records reject links, oversized files and non-private modes
+  ---
+  duration_ms: 103.048042
+  type: 'test'
+  ...
+# Subtest: malformed IDs, source records and identity factories fail before creating registry state
+ok 7 - malformed IDs, source records and identity factories fail before creating registry state
+  ---
+  duration_ms: 0.810916
+  type: 'test'
+  ...
+# Subtest: a retained lease rejects a consistently rewritten pair instead of accepting new metadata
+not ok 8 - a retained lease rejects a consistently rewritten pair instead of accepting new metadata
+  ---
+  duration_ms: 13.297666
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-workspace-ownership.test.ts:127:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    reject (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-workspace-ownership.test.ts:18:49)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-workspace-ownership.test.ts:136:3)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 333.951459

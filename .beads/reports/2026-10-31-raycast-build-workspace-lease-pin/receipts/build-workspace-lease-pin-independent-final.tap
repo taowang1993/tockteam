@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: unknown existing registry files and registry symlinks are preserved and refused
+ok 1 - unknown existing registry files and registry symlinks are preserved and refused
+  ---
+  duration_ms: 11.37475
+  type: 'test'
+  ...
+# Subtest: a removed or replaced cached registry is never recreated or adopted
+ok 2 - a removed or replaced cached registry is never recreated or adopted
+  ---
+  duration_ms: 79.381333
+  type: 'test'
+  ...
+# Subtest: entries and individual entry directories are identity-bound
+ok 3 - entries and individual entry directories are identity-bound
+  ---
+  duration_ms: 22.937625
+  type: 'test'
+  ...
+# Subtest: workspace replacement and symlink redirection cannot adopt another target
+ok 4 - workspace replacement and symlink redirection cannot adopt another target
+  ---
+  duration_ms: 12.481084
+  type: 'test'
+  ...
+# Subtest: marker and entry identity tampering or absence refuse ownership without touching canaries
+ok 5 - marker and entry identity tampering or absence refuse ownership without touching canaries
+  ---
+  duration_ms: 46.354125
+  type: 'test'
+  ...
+# Subtest: ownership records reject links, oversized files and non-private modes
+ok 6 - ownership records reject links, oversized files and non-private modes
+  ---
+  duration_ms: 109.660583
+  type: 'test'
+  ...
+# Subtest: malformed IDs, source records and identity factories fail before creating registry state
+ok 7 - malformed IDs, source records and identity factories fail before creating registry state
+  ---
+  duration_ms: 0.792375
+  type: 'test'
+  ...
+# Subtest: a retained lease rejects a consistently rewritten pair instead of accepting new metadata
+ok 8 - a retained lease rejects a consistently rewritten pair instead of accepting new metadata
+  ---
+  duration_ms: 12.411791
+  type: 'test'
+  ...
+# Subtest: a valid relocated pair cannot bless the original lease path after it becomes a symlink
+ok 9 - a valid relocated pair cannot bless the original lease path after it becomes a symlink
+  ---
+  duration_ms: 13.326917
+  type: 'test'
+  ...
+# Subtest: a new private build folder can be reopened only through its durable ownership record
+ok 10 - a new private build folder can be reopened only through its durable ownership record
+  ---
+  duration_ms: 33.05425
+  type: 'test'
+  ...
+# Subtest: a shared system temp parent still creates an exclusively owned private workspace
+ok 11 - a shared system temp parent still creates an exclusively owned private workspace
+  ---
+  duration_ms: 51.520459
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 369.639584
