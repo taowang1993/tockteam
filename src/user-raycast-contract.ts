@@ -13,6 +13,7 @@ import { isUserRaycastSystemIconPath } from './user-raycast-system-icon-contract
 import { isUserRaycastCommandAliasSettings, type UserRaycastCommandAliasSetting } from './user-raycast-command-alias-contract.ts'
 import { isUserRaycastCommandVisibilitySettings, type UserRaycastCommandVisibilitySetting } from './user-raycast-command-visibility-contract.ts'
 import { snapshotUserRaycastSavedTextActions, type UserRaycastSavedTextAction } from './user-raycast-saved-text-actions-contract.ts'
+import { snapshotLauncherExtensionAppearance, type LauncherExtensionAppearance } from './launcher-extension-appearances.ts'
 export { isUserRaycastFilePath } from './user-raycast-files.ts'
 
 export const USER_RAYCAST_PROJECTION_TEXT_BYTES = 256 * 1024
@@ -35,7 +36,7 @@ export type UserRaycastSelection = Readonly<{ id: string; digest: string }>
 export type UserRaycastRefreshStatus = Readonly<{ state: 'on' | 'off' | 'unavailable'; error?: string }>
 export type UserRaycastInstallation = Readonly<UserRaycastSelection & { installed: boolean; enabled: boolean; hasPrevious: boolean; extension?: UserRaycastCandidate; ownerOrAuthorName?: string }>
 export type UserRaycastRefreshSetting = Readonly<{ command: string; title: string; interval: number; configured: boolean; enabled: boolean; requiresManualRun: boolean; lastRun?: number; lastError?: string }>
-export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar'; selectedId?: string; installations?: readonly UserRaycastInstallation[]; backgroundRefresh?: readonly UserRaycastRefreshSetting[]; backgroundRefreshError?: string; commandAliases?: readonly UserRaycastCommandAliasSetting[]; commandAliasError?: string; commandVisibility?: readonly UserRaycastCommandVisibilitySetting[]; commandVisibilityError?: string; launcherCommandsVisible?: boolean; launcherVisibilityError?: string; savedTextActions?: readonly UserRaycastSavedTextAction[]; savedTextActionError?: string }>
+export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar'; selectedId?: string; installations?: readonly UserRaycastInstallation[]; backgroundRefresh?: readonly UserRaycastRefreshSetting[]; backgroundRefreshError?: string; commandAliases?: readonly UserRaycastCommandAliasSetting[]; commandAliasError?: string; commandVisibility?: readonly UserRaycastCommandVisibilitySetting[]; commandVisibilityError?: string; launcherCommandsVisible?: boolean; launcherVisibilityError?: string; savedTextActions?: readonly UserRaycastSavedTextAction[]; savedTextActionError?: string; extensionAppearance?: LauncherExtensionAppearance | null; extensionAppearanceError?: string }>
 export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover' | 'reset-confirmations' | 'enable-background-refresh' | 'disable-background-refresh'
 export type UserRaycastFieldKind = 'text' | 'password' | 'textarea' | 'checkbox' | 'dropdown' | 'tagpicker' | 'date' | 'file'
 export type UserRaycastFieldValue = string | boolean | readonly string[] | null
@@ -241,7 +242,7 @@ function isUserRaycastRefreshSetting(value: unknown): value is UserRaycastRefres
     && (!Object.hasOwn(value, 'lastError') || argumentText(value.lastError, 512) && value.lastError.length > 0)
 }
 export function isUserRaycastStatus(value: unknown): value is UserRaycastStatus {
-  if (!argumentRecord(value) || !exact(value, ['digest', 'enabled', 'hasPrevious', 'installed', ...(['candidate', 'sourceCandidate', 'mode', 'launch', 'launchError', 'selectedId', 'installations', 'backgroundRefresh', 'backgroundRefreshError', 'commandAliases', 'commandAliasError', 'commandVisibility', 'commandVisibilityError', 'launcherCommandsVisible', 'launcherVisibilityError', 'savedTextActions', 'savedTextActionError'] as const).filter(key => Object.hasOwn(value, key))])
+  if (!argumentRecord(value) || !exact(value, ['digest', 'enabled', 'hasPrevious', 'installed', ...(['candidate', 'sourceCandidate', 'mode', 'launch', 'launchError', 'selectedId', 'installations', 'backgroundRefresh', 'backgroundRefreshError', 'commandAliases', 'commandAliasError', 'commandVisibility', 'commandVisibilityError', 'launcherCommandsVisible', 'launcherVisibilityError', 'savedTextActions', 'savedTextActionError', 'extensionAppearance', 'extensionAppearanceError'] as const).filter(key => Object.hasOwn(value, key))])
     || !(value.digest === '' || digest(value.digest)) || typeof value.enabled !== 'boolean' || typeof value.hasPrevious !== 'boolean' || typeof value.installed !== 'boolean'
     || !(value.mode === undefined || value.mode === 'no-view' || value.mode === 'menu-bar')
     || Object.hasOwn(value, 'candidate') && !isUserRaycastCandidate(value.candidate)
@@ -256,6 +257,8 @@ export function isUserRaycastStatus(value: unknown): value is UserRaycastStatus 
     || Object.hasOwn(value, 'launcherVisibilityError') && !(argumentText(value.launcherVisibilityError, 512) && value.launcherVisibilityError.length > 0)
     || Object.hasOwn(value, 'savedTextActions') && !(!Object.hasOwn(value, 'savedTextActionError') && snapshotUserRaycastSavedTextActions(value.savedTextActions))
     || Object.hasOwn(value, 'savedTextActionError') && !(argumentText(value.savedTextActionError, 512) && value.savedTextActionError.length > 0)
+    || Object.hasOwn(value, 'extensionAppearance') && !(value.installed === true && digest(value.digest) && !Object.hasOwn(value, 'extensionAppearanceError') && (value.extensionAppearance === null || snapshotLauncherExtensionAppearance(value.extensionAppearance)))
+    || Object.hasOwn(value, 'extensionAppearanceError') && !(value.installed === true && digest(value.digest) && argumentText(value.extensionAppearanceError, 512) && value.extensionAppearanceError.length > 0)
     || Object.hasOwn(value, 'backgroundRefreshError') && !(value.installed === true && digest(value.digest) && !Object.hasOwn(value, 'backgroundRefresh') && argumentText(value.backgroundRefreshError, 512) && value.backgroundRefreshError.length > 0)
     || Object.hasOwn(value, 'backgroundRefresh') && !(value.installed === true && digest(value.digest) && argumentArray(value.backgroundRefresh, 128) && value.backgroundRefresh.every(isUserRaycastRefreshSetting)
       && new Set(value.backgroundRefresh.map(entry => entry.command)).size === value.backgroundRefresh.length && new TextEncoder().encode(JSON.stringify(value.backgroundRefresh)).byteLength <= 262144)) return false

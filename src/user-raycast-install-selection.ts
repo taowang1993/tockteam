@@ -16,6 +16,9 @@ import type { createLauncherInstalledCommandVisibilityStore } from './launcher-i
 import { snapshotUserRaycastLauncherVisibilityUpdate, type UserRaycastLauncherVisibilityUpdate } from './user-raycast-launcher-visibility-contract.ts'
 import type { createLauncherCommandFallbackStore } from './launcher-command-fallback-store.ts'
 import { snapshotUserRaycastSavedTextActions, snapshotUserRaycastSavedTextActionRemoval, type UserRaycastSavedTextActionRemoval } from './user-raycast-saved-text-actions-contract.ts'
+import type { createLauncherExtensionAppearanceStore } from './launcher-extension-appearance-store.ts'
+import { snapshotLauncherExtensionAppearance } from './launcher-extension-appearances.ts'
+import { snapshotUserRaycastExtensionAppearanceUpdate, type UserRaycastExtensionAppearanceUpdate } from './user-raycast-extension-appearance-contract.ts'
 
 type PreferenceEditorOptions = Readonly<{ owner: number; editorId: string; isCurrent: () => boolean; signal: AbortSignal; publish: (view: UserRaycastPreferencePresentation) => void; close: (editorId: string) => void }>
 type PreferenceEditor = { request?: UserRaycastPreferenceRequest; owner: number; editorId: string; close: (editorId: string) => void;
@@ -29,7 +32,7 @@ export class UserRaycastInstallSelection {
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean;
     commandAliases?: ReturnType<typeof createLauncherCommandAliasStore>; commandVisibility?: ReturnType<typeof createLauncherCommandVisibilityStore>;
     retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement>; launcherVisibility?: ReturnType<typeof createLauncherInstalledCommandVisibilityStore>;
-    savedTextActions?: ReturnType<typeof createLauncherCommandFallbackStore> }>
+    savedTextActions?: ReturnType<typeof createLauncherCommandFallbackStore>; extensionAppearance?: ReturnType<typeof createLauncherExtensionAppearanceStore> }>
   constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
   get busy(): boolean { return this.changing || this.editor?.pending !== undefined }
   get preferencesOpen(): boolean { return this.editor !== undefined }
@@ -73,6 +76,14 @@ export class UserRaycastInstallSelection {
       catch { result = { ...result, launcherVisibilityError: 'Launcher visibility could not be read. Reload the extension details.' } }
     }
     if (status.installed) {
+      if (this.options.extensionAppearance) {
+        try {
+          const saved = this.options.extensionAppearance.read().find(row => row.installationId === selected.id)
+          const extensionAppearance = saved ? snapshotLauncherExtensionAppearance({ symbol: saved.symbol, tint: saved.tint }) : null
+          if (extensionAppearance === undefined) throw Error('Extension appearance is unavailable')
+          result = { ...result, extensionAppearance }
+        } catch { result = { ...result, extensionAppearanceError: 'Extension icon choices could not be read. Reload the extension details.' } }
+      }
       if (this.options.commandVisibility) {
         try {
           const excluded = new Set(this.options.commandVisibility.read())
@@ -138,6 +149,23 @@ export class UserRaycastInstallSelection {
       this.current(isCurrent)
       await this.options.savedTextActions.remove(request, current)
       this.current(isCurrent)
+      return this.state(isCurrent)
+    })
+  }
+  updateExtensionAppearance(value: UserRaycastExtensionAppearanceUpdate, isCurrent: () => boolean): Promise<UserRaycastStatus> {
+    const request = snapshotUserRaycastExtensionAppearanceUpdate(value)
+    if (!request) return Promise.reject(Error('Invalid extension icon choice'))
+    return this.change(async () => {
+      if (!this.options.extensionAppearance) throw Error('Extension icon choices are unavailable')
+      const current = () => {
+        this.current(isCurrent)
+        const { install } = this.target({ id: request.id, digest: request.digest }, true), identity = install.installedIdentity()
+        if (!identity || identity.candidate.digest !== request.digest) throw Error('The installed extension changed. Reload its icon choices.')
+      }
+      current()
+      const previous = this.options.extensionAppearance.read()
+      await this.options.extensionAppearance.write(request, () => { try { current(); return true } catch { return false } }, previous)
+      current()
       return this.state(isCurrent)
     })
   }
@@ -406,7 +434,7 @@ export class UserRaycastInstallSelection {
         const remove = async () => { this.current(isCurrent); this.target(request, true); await this.options.catalog.remove(request.id) }
         const currentRemoval = () => { try { this.current(isCurrent); this.target(request, true); return true } catch { return false } }
         if (this.options.retireCommandSettings) await this.options.retireCommandSettings.retireInstallation(request.id, currentRemoval, remove)
-        else if (this.options.commandAliases || this.options.commandVisibility) throw Error('Command display cleanup is unavailable')
+        else if (this.options.commandAliases || this.options.commandVisibility || this.options.extensionAppearance) throw Error('Command display cleanup is unavailable')
         else await remove()
       }
       else if (action === 'reset-confirmations') install.resetConfirmationDialogs(command!, request.digest)

@@ -220,6 +220,7 @@ import { createLauncherCommandVisibilityStore } from './launcher-command-visibil
 import { createLauncherCommandSettingsRetirement, formatLauncherCommandSettingsRecoveryError } from './launcher-command-settings-retirement.ts'
 import { createLauncherInstalledCommandVisibilityStore } from './launcher-installed-command-visibility-store.ts'
 import { createLauncherCommandFallbackStore } from './launcher-command-fallback-store.ts'
+import { createLauncherExtensionAppearanceStore } from './launcher-extension-appearance-store.ts'
 import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from './launcher-installed-command-visibility.ts'
 import { createLauncherLocalExtensions, resolveLauncherEnabledExtensionIds } from './launcher-local-extensions.ts'
 import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, LAUNCHER_LOCAL_EXTENSION_IDS } from './launcher-local-extension-config.ts'
@@ -2590,6 +2591,7 @@ function initializeLauncher(): void {
       retireCommandSettings: createLauncherCommandSettingsRetirement(repository, commandSettingsOperations),
       launcherVisibility: createLauncherInstalledCommandVisibilityStore(repository, commandSettingsOperations),
       savedTextActions: commandFallbacks,
+      extensionAppearance: createLauncherExtensionAppearanceStore(repository, commandSettingsOperations),
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({

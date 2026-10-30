@@ -2,6 +2,7 @@ import { LAUNCHER_SETTINGS_CATALOG } from './launcher-setting-catalog.ts'
 import { LAUNCHER_COMMAND_FALLBACK_SETTING } from './launcher-command-fallbacks.ts'
 import { LAUNCHER_COMMAND_ALIAS_SETTING } from './launcher-command-aliases.ts'
 import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from './launcher-installed-command-visibility.ts'
+import { LAUNCHER_EXTENSION_APPEARANCES_SETTING } from './launcher-extension-appearances.ts'
 
 /** Runtime setting names accepted by the launcher owner, in manifest order. */
 const CATALOG_KEYS = LAUNCHER_SETTINGS_CATALOG.map(entry => entry.key)
@@ -13,6 +14,7 @@ export const LAUNCHER_RUNTIME_SETTING_KEYS = Object.freeze([
   LAUNCHER_COMMAND_FALLBACK_SETTING,
   LAUNCHER_COMMAND_ALIAS_SETTING,
   LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING,
+  LAUNCHER_EXTENSION_APPEARANCES_SETTING,
 ] as const)
 
 export const LAUNCHER_UPSTREAM_SETTING_KEYS = Object.freeze(CATALOG_KEYS as string[])
@@ -22,6 +24,7 @@ export const LAUNCHER_INTERNAL_SETTING_KEYS = Object.freeze([
   LAUNCHER_COMMAND_FALLBACK_SETTING,
   LAUNCHER_COMMAND_ALIAS_SETTING,
   LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING,
+  LAUNCHER_EXTENSION_APPEARANCES_SETTING,
 ] as const)
 
 export const LAUNCHER_SENSITIVE_SETTING_KEYS = Object.freeze([
@@ -33,7 +36,7 @@ export const LAUNCHER_MAIN_OWNED_SETTING_KEYS = Object.freeze([
   'general.browser.customWebBrowserName',
 ] as const)
 
-export const LAUNCHER_RUNTIME_SETTING_KEY_COUNT = 105 as const
+export const LAUNCHER_RUNTIME_SETTING_KEY_COUNT = 106 as const
 
 if (LAUNCHER_SETTINGS_CATALOG.length !== 100
   || LAUNCHER_RUNTIME_SETTING_KEYS.length !== LAUNCHER_RUNTIME_SETTING_KEY_COUNT
