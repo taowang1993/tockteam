@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: recording pauses both real shortcut owners and completion restores fresh callbacks without changing the Root preference
+ok 1 - recording pauses both real shortcut owners and completion restores fresh callbacks without changing the Root preference
+  ---
+  duration_ms: 3.608084
+  type: 'test'
+  ...
+# Subtest: disabled Root preference stays disabled through recording; enabling during pause waits for restoration
+ok 2 - disabled Root preference stays disabled through recording; enabling during pause waits for restoration
+  ---
+  duration_ms: 0.505
+  type: 'test'
+  ...
+# Subtest: failed and borrowed registrations are not unregistered, while withheld stop acknowledgement hides Root before restoring keys
+ok 3 - failed and borrowed registrations are not unregistered, while withheld stop acknowledgement hides Root before restoring keys
+  ---
+  duration_ms: 0.414375
+  type: 'test'
+  ...
+# Subtest: a confirmed lease pauses both owners and completion only restores after exact owner and nonce checks
+ok 4 - a confirmed lease pauses both owners and completion only restores after exact owner and nonce checks
+  ---
+  duration_ms: 2.337417
+  type: 'test'
+  ...
+# Subtest: cancelling a preparing begin leaves late validation inert and never pauses shortcuts
+ok 5 - cancelling a preparing begin leaves late validation inert and never pauses shortcuts
+  ---
+  duration_ms: 2.3575
+  type: 'test'
+  ...
+# Subtest: a target change stops capture before restore and the same document may acknowledge after target loss
+ok 6 - a target change stops capture before restore and the same document may acknowledge after target loss
+  ---
+  duration_ms: 0.551125
+  type: 'test'
+  ...
+# Subtest: expiry waits for stop acknowledgement then hides the exact visible owner before restoring on timeout
+ok 7 - expiry waits for stop acknowledgement then hides the exact visible owner before restoring on timeout
+  ---
+  duration_ms: 0.349875
+  type: 'test'
+  ...
+# Subtest: failed hide retains the pause and retries instead of restoring beneath a stale visible recorder
+ok 8 - failed hide retains the pause and retries instead of restoring beneath a stale visible recorder
+  ---
+  duration_ms: 0.27675
+  type: 'test'
+  ...
+# Subtest: pause failure rolls back both owners and retains every failure cause
+ok 9 - pause failure rolls back both owners and retains every failure cause
+  ---
+  duration_ms: 0.340833
+  type: 'test'
+  ...
+# Subtest: hidden or destroyed owners restore immediately and stale completion cannot release a later lease
+ok 10 - hidden or destroyed owners restore immediately and stale completion cannot release a later lease
+  ---
+  duration_ms: 0.223417
+  type: 'test'
+  ...
+# Subtest: an unreadable visibility state does not authorize restore under a possibly visible recorder
+ok 11 - an unreadable visibility state does not authorize restore under a possibly visible recorder
+  ---
+  duration_ms: 0.116
+  type: 'test'
+  ...
+# Subtest: invalid document identity still hides its physically visible window before restoring keys
+ok 12 - invalid document identity still hides its physically visible window before restoring keys
+  ---
+  duration_ms: 0.124167
+  type: 'test'
+  ...
+# Subtest: a never-settling preparation expires without blocking a later recording or shutdown
+ok 13 - a never-settling preparation expires without blocking a later recording or shutdown
+  ---
+  duration_ms: 1.274292
+  type: 'test'
+  ...
+# Subtest: preparation time consumes the fixed lease deadline instead of extending it
+ok 14 - preparation time consumes the fixed lease deadline instead of extending it
+  ---
+  duration_ms: 0.355041
+  type: 'test'
+  ...
+# Subtest: IPC names and valid starts are exact, frozen snapshots for legacy and hashed installations
+ok 15 - IPC names and valid starts are exact, frozen snapshots for legacy and hashed installations
+  ---
+  duration_ms: 1.236042
+  type: 'test'
+  ...
+# Subtest: leases detach and freeze the complete start request with a bounded-shape nonce and expiry
+ok 16 - leases detach and freeze the complete start request with a bounded-shape nonce and expiry
+  ---
+  duration_ms: 0.324209
+  type: 'test'
+  ...
+# Subtest: end, acknowledgement, and view messages accept only exact discriminated records
+ok 17 - end, acknowledgement, and view messages accept only exact discriminated records
+  ---
+  duration_ms: 0.303291
+  type: 'test'
+  ...
+# Subtest: start and lease reject malformed identifiers, selectors, accelerators, and extra authority fields
+ok 18 - start and lease reject malformed identifiers, selectors, accelerators, and extra authority fields
+  ---
+  duration_ms: 0.268833
+  type: 'test'
+  ...
+# Subtest: record parsers never invoke accessors and fail closed on exotic or hostile records
+ok 19 - record parsers never invoke accessors and fail closed on exotic or hostile records
+  ---
+  duration_ms: 0.283541
+  type: 'test'
+  ...
+# Subtest: all successful message snapshots are detached and frozen
+ok 20 - all successful message snapshots are detached and frozen
+  ---
+  duration_ms: 0.69725
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.721833

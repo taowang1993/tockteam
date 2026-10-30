@@ -1,0 +1,127 @@
+[
+  {
+    "path": "receipts/shortcut-recording-contract-green.tap",
+    "bytes": 714,
+    "sha256": "bba1500e19657df39dcec4c154299a04112bcb4ad0188887f5f4960fbd4c87bc"
+  },
+  {
+    "path": "receipts/shortcut-recording-contract-red.tap",
+    "bytes": 4924,
+    "sha256": "cab461101fd642e78adf9f650bcc6112c43e8a525cbe74abdb25705dfd1ab379"
+  },
+  {
+    "path": "receipts/shortcut-recording-lifecycle-expanded-green.tap",
+    "bytes": 6320,
+    "sha256": "0bfb62423476379d6cdc236e1908de0296a8411383087a8dc345db25a9735a31"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-cancel-authority-green.tap",
+    "bytes": 6653,
+    "sha256": "a69ebe28dc0fa2e78b015ca5f06e8e0ba846ca76cb3915c4457826067b07f738"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-cancel-authority-red.tap",
+    "bytes": 7940,
+    "sha256": "7c61e4a42f8d129ddc0ede36be8a808796df36661480013c03218c02ad882145"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-corrected-red.tap",
+    "bytes": 7943,
+    "sha256": "c7aa8c803f92782b903d3a8e2d36792e4ab7ae99f616e945c1a391dd615691d5"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-first-green.tap",
+    "bytes": 3314,
+    "sha256": "9f0883525976ab93ab840b48e0b7403bccc2905080fb65f17e7e802e4f4ef7f4"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-initial-behavior-red.tap",
+    "bytes": 7301,
+    "sha256": "ec18a46bd0fd725f84f8db96493a0f289f4b6ac59f8ea00287df8386048d4a29"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-prepare-bound-green.tap",
+    "bytes": 5178,
+    "sha256": "b0316ac6e090a04ab01ff707875397d3a9dfd86e4ae5fe57c22ac4888b46bc76"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-prepare-bound-red.tap",
+    "bytes": 4771,
+    "sha256": "e62474624ac37865847d55342f30037d0c74045693fcf8154584a16e26ffc8ab"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-red.tap",
+    "bytes": 7942,
+    "sha256": "b32f653223d4f22caaf7aeb15145b56542c2750cd5a3e1f0bb0fa8f11d40dac0"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-stale-document-green.tap",
+    "bytes": 4721,
+    "sha256": "b8f0d5395f9536345685c53a8104f7a2997b11bcf9efc77ac2b9ab80f004e75e"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-stale-document-red.tap",
+    "bytes": 3239,
+    "sha256": "ad048c9edbbd9a52ec329a3f08f042a96934626d4c4a823686da43dd945e32fe"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-typecheck-final-after-cancel.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-typecheck-final.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-visibility-green.tap",
+    "bytes": 3568,
+    "sha256": "3244f575697d05facd6bbb44caef1511e5e802097fd8e85649d664112f75ca8a"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-visibility-red.tap",
+    "bytes": 2760,
+    "sha256": "06c3455bb01dad511d18f9af554ae5f6bc5e0a55e985f09f39931215b0fdc320"
+  },
+  {
+    "path": "receipts/shortcut-recording-parent-final-after-cancel.tap",
+    "bytes": 24344,
+    "sha256": "02a55112b7e9589b75d9adf49f5617284905f18efa94b4a7f3d18ff8e9cd737e"
+  },
+  {
+    "path": "receipts/shortcut-recording-parent-final.tap",
+    "bytes": 23996,
+    "sha256": "0ad8ebd3b6a6d7490d2184e22efb63646c5ec84339d7d877563b2edbf17ea652"
+  },
+  {
+    "path": "receipts/shortcut-recording-parent-strengthened-green.tap",
+    "bytes": 5183,
+    "sha256": "8a6d90d65e94f3958b03992b060d578f25a93b2055a4e5839b7a8286a7d1e174"
+  },
+  {
+    "path": "receipts/shortcut-recording-roundtrip-green-2.tap",
+    "bytes": 1019,
+    "sha256": "7c778524893b708c77b847821d10d39717388da14d6571b9d5ced8b26c77b02f"
+  },
+  {
+    "path": "receipts/shortcut-recording-roundtrip-green.tap",
+    "bytes": 2243,
+    "sha256": "be24b3cbd68f4b186e5dfa3ffbbd0432e30e9b59ca4f9c99eba7b7efe5e97aeb"
+  },
+  {
+    "path": "receipts/shortcut-recording-contract-independent-before-cancel.tap",
+    "bytes": 1528,
+    "sha256": "a26c08b76b8b7e4ae8c5911569c3d0a9ea2034f221dd304bdef5bb76115f9fdd"
+  },
+  {
+    "path": "receipts/shortcut-recording-owner-independent-final.tap",
+    "bytes": 6675,
+    "sha256": "915cc7ff1227c16a1931b3dc51aa56a13ea2ea8bc11b124dd3240139ccf92da2"
+  }
+]

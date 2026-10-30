@@ -1,0 +1,144 @@
+TAP version 13
+# Subtest: a confirmed lease pauses both owners and completion only restores after exact owner and nonce checks
+not ok 1 - a confirmed lease pauses both owners and completion only restores after exact owner and nonce checks
+  ---
+  duration_ms: 0.482833
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:37:1'
+  failureType: 'testCodeFailure'
+  error: 'Recording is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.begin (file:///Users/taowang/projects/tockteam/src/launcher-command-shortcut-recording.ts:25:145)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:39:35)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: cancelling a preparing begin leaves late validation inert and never pauses shortcuts
+not ok 2 - cancelling a preparing begin leaves late validation inert and never pauses shortcuts
+  ---
+  duration_ms: 3.155
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:50:1'
+  failureType: 'testCodeFailure'
+  error: 'Recording is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.end (file:///Users/taowang/projects/tockteam/src/launcher-command-shortcut-recording.ts:26:74)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:55:15)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: a target change stops capture before restore and the same document may acknowledge after target loss
+not ok 3 - a target change stops capture before restore and the same document may acknowledge after target loss
+  ---
+  duration_ms: 0.48925
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:61:1'
+  failureType: 'testCodeFailure'
+  error: 'Recording is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.begin (file:///Users/taowang/projects/tockteam/src/launcher-command-shortcut-recording.ts:25:145)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:62:48)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: expiry waits for stop acknowledgement then hides the exact visible owner before restoring on timeout
+not ok 4 - expiry waits for stop acknowledgement then hides the exact visible owner before restoring on timeout
+  ---
+  duration_ms: 0.099875
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:72:1'
+  failureType: 'testCodeFailure'
+  error: 'Recording is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.begin (file:///Users/taowang/projects/tockteam/src/launcher-command-shortcut-recording.ts:25:145)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:73:40)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: failed hide retains the pause and retries instead of restoring beneath a stale visible recorder
+not ok 5 - failed hide retains the pause and retries instead of restoring beneath a stale visible recorder
+  ---
+  duration_ms: 0.106459
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:81:1'
+  failureType: 'testCodeFailure'
+  error: 'Recording is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.begin (file:///Users/taowang/projects/tockteam/src/launcher-command-shortcut-recording.ts:25:145)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:82:40)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: pause failure rolls back both owners and retains every failure cause
+not ok 6 - pause failure rolls back both owners and retains every failure cause
+  ---
+  duration_ms: 2.721291
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(error instanceof AggregateError)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:92:79)
+    expectedException (node:assert:578:17)
+    expectsError (node:assert:703:21)
+    strict.rejects (node:assert:769:3)
+    async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:92:3)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: hidden or destroyed owners restore immediately and stale completion cannot release a later lease
+not ok 7 - hidden or destroyed owners restore immediately and stale completion cannot release a later lease
+  ---
+  duration_ms: 0.103042
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:100:1'
+  failureType: 'testCodeFailure'
+  error: 'Recording is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.begin (file:///Users/taowang/projects/tockteam/src/launcher-command-shortcut-recording.ts:25:145)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording.test.ts:101:46)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.864083

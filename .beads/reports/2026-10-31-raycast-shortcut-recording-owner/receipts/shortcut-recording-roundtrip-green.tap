@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: recording pauses both real shortcut owners and completion restores fresh callbacks without changing the Root preference
+not ok 1 - recording pauses both real shortcut owners and completion restores fresh callbacks without changing the Root preference
+  ---
+  duration_ms: 3.575208
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording-roundtrip.test.ts:81:1'
+  failureType: 'testCodeFailure'
+  error: 'The recording target changed'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.end (file:///Users/taowang/projects/tockteam/src/launcher-command-shortcut-recording.ts:168:104)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording-roundtrip.test.ts:95:17)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: disabled Root preference stays disabled through recording; enabling during pause waits for restoration
+not ok 2 - disabled Root preference stays disabled through recording; enabling during pause waits for restoration
+  ---
+  duration_ms: 0.886667
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording-roundtrip.test.ts:116:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-recording-roundtrip.test.ts:123:12)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: failed and borrowed registrations are not unregistered, while withheld stop acknowledgement hides Root before restoring keys
+ok 3 - failed and borrowed registrations are not unregistered, while withheld stop acknowledgement hides Root before restoring keys
+  ---
+  duration_ms: 0.313125
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.467125

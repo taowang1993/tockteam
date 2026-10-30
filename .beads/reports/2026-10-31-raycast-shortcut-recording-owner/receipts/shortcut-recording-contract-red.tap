@@ -1,0 +1,100 @@
+✖ IPC names and valid starts are exact, frozen snapshots for legacy and hashed installations (0.99625ms)
+✖ leases detach and freeze the complete start request with a bounded-shape nonce and expiry (0.150583ms)
+✖ end, acknowledgement, and view messages accept only exact discriminated records (0.104208ms)
+✔ start and lease reject malformed identifiers, selectors, accelerators, and extra authority fields (0.091375ms)
+✔ record parsers never invoke accessors and fail closed on exotic or hostile records (0.094042ms)
+✔ all successful message snapshots are detached and frozen (0.051375ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 3
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.695
+
+✖ failing tests:
+
+test at tests/user-raycast-command-shortcut-recording-contract.test.ts:15:1
+✖ IPC names and valid starts are exact, frozen snapshots for legacy and hashed installations (0.99625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   command: 'open',
+  -   digest: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  -   id: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+  -   previousAccelerator: 'Command+K',
+  -   requestId: 'cccccccccccccccccccccccccccccccc'
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-contract.test.ts:19:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { requestId: 'cccccccccccccccccccccccccccccccc', id: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', digest: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', command: 'open', previousAccelerator: 'Command+K' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-command-shortcut-recording-contract.test.ts:24:1
+✖ leases detach and freeze the complete start request with a bounded-shape nonce and expiry (0.150583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   command: 'open',
+  -   digest: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  -   expiresAt: 123456,
+  -   id: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+  -   nonce: 'dddddddddddddddddddddddddddddddd',
+  -   previousAccelerator: 'Command+K',
+  -   requestId: 'cccccccccccccccccccccccccccccccc'
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-contract.test.ts:28:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { requestId: 'cccccccccccccccccccccccccccccccc', id: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', digest: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', command: 'open', previousAccelerator: 'Command+K', nonce: 'dddddddddddddddddddddddddddddddd', expiresAt: 123456 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-command-shortcut-recording-contract.test.ts:33:1
+✖ end, acknowledgement, and view messages accept only exact discriminated records (0.104208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   requestId: 'cccccccccccccccccccccccccccccccc',
+  -   type: 'cancel'
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-contract.test.ts:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { type: 'cancel', requestId: 'cccccccccccccccccccccccccccccccc' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,14 @@
+✔ IPC names and valid starts are exact, frozen snapshots for legacy and hashed installations (0.844792ms)
+✔ leases detach and freeze the complete start request with a bounded-shape nonce and expiry (0.18775ms)
+✔ end, acknowledgement, and view messages accept only exact discriminated records (0.213292ms)
+✔ start and lease reject malformed identifiers, selectors, accelerators, and extra authority fields (0.081958ms)
+✔ record parsers never invoke accessors and fail closed on exotic or hostile records (0.498333ms)
+✔ all successful message snapshots are detached and frozen (0.111625ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.505834

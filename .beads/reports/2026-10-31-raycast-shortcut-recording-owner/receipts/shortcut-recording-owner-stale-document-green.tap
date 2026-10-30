@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: recording pauses both real shortcut owners and completion restores fresh callbacks without changing the Root preference
+ok 1 - recording pauses both real shortcut owners and completion restores fresh callbacks without changing the Root preference
+  ---
+  duration_ms: 3.502333
+  type: 'test'
+  ...
+# Subtest: disabled Root preference stays disabled through recording; enabling during pause waits for restoration
+ok 2 - disabled Root preference stays disabled through recording; enabling during pause waits for restoration
+  ---
+  duration_ms: 0.346667
+  type: 'test'
+  ...
+# Subtest: failed and borrowed registrations are not unregistered, while withheld stop acknowledgement hides Root before restoring keys
+ok 3 - failed and borrowed registrations are not unregistered, while withheld stop acknowledgement hides Root before restoring keys
+  ---
+  duration_ms: 0.368459
+  type: 'test'
+  ...
+# Subtest: a confirmed lease pauses both owners and completion only restores after exact owner and nonce checks
+ok 4 - a confirmed lease pauses both owners and completion only restores after exact owner and nonce checks
+  ---
+  duration_ms: 1.969041
+  type: 'test'
+  ...
+# Subtest: cancelling a preparing begin leaves late validation inert and never pauses shortcuts
+ok 5 - cancelling a preparing begin leaves late validation inert and never pauses shortcuts
+  ---
+  duration_ms: 2.383
+  type: 'test'
+  ...
+# Subtest: a target change stops capture before restore and the same document may acknowledge after target loss
+ok 6 - a target change stops capture before restore and the same document may acknowledge after target loss
+  ---
+  duration_ms: 0.462
+  type: 'test'
+  ...
+# Subtest: expiry waits for stop acknowledgement then hides the exact visible owner before restoring on timeout
+ok 7 - expiry waits for stop acknowledgement then hides the exact visible owner before restoring on timeout
+  ---
+  duration_ms: 0.268417
+  type: 'test'
+  ...
+# Subtest: failed hide retains the pause and retries instead of restoring beneath a stale visible recorder
+ok 8 - failed hide retains the pause and retries instead of restoring beneath a stale visible recorder
+  ---
+  duration_ms: 0.282458
+  type: 'test'
+  ...
+# Subtest: pause failure rolls back both owners and retains every failure cause
+ok 9 - pause failure rolls back both owners and retains every failure cause
+  ---
+  duration_ms: 0.310375
+  type: 'test'
+  ...
+# Subtest: hidden or destroyed owners restore immediately and stale completion cannot release a later lease
+ok 10 - hidden or destroyed owners restore immediately and stale completion cannot release a later lease
+  ---
+  duration_ms: 0.29325
+  type: 'test'
+  ...
+# Subtest: an unreadable visibility state does not authorize restore under a possibly visible recorder
+ok 11 - an unreadable visibility state does not authorize restore under a possibly visible recorder
+  ---
+  duration_ms: 0.185917
+  type: 'test'
+  ...
+# Subtest: invalid document identity still hides its physically visible window before restoring keys
+ok 12 - invalid document identity still hides its physically visible window before restoring keys
+  ---
+  duration_ms: 0.149083
+  type: 'test'
+  ...
+# Subtest: IPC names and valid starts are exact, frozen snapshots for legacy and hashed installations
+ok 13 - IPC names and valid starts are exact, frozen snapshots for legacy and hashed installations
+  ---
+  duration_ms: 1.055791
+  type: 'test'
+  ...
+# Subtest: leases detach and freeze the complete start request with a bounded-shape nonce and expiry
+ok 14 - leases detach and freeze the complete start request with a bounded-shape nonce and expiry
+  ---
+  duration_ms: 0.3625
+  type: 'test'
+  ...
+# Subtest: end, acknowledgement, and view messages accept only exact discriminated records
+ok 15 - end, acknowledgement, and view messages accept only exact discriminated records
+  ---
+  duration_ms: 0.331083
+  type: 'test'
+  ...
+# Subtest: start and lease reject malformed identifiers, selectors, accelerators, and extra authority fields
+ok 16 - start and lease reject malformed identifiers, selectors, accelerators, and extra authority fields
+  ---
+  duration_ms: 0.093333
+  type: 'test'
+  ...
+# Subtest: record parsers never invoke accessors and fail closed on exotic or hostile records
+ok 17 - record parsers never invoke accessors and fail closed on exotic or hostile records
+  ---
+  duration_ms: 0.661875
+  type: 'test'
+  ...
+# Subtest: all successful message snapshots are detached and frozen
+ok 18 - all successful message snapshots are detached and frozen
+  ---
+  duration_ms: 0.150542
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.620042

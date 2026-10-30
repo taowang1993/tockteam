@@ -1,0 +1,635 @@
+TAP version 13
+# Subtest: recording pauses both real shortcut owners and completion restores fresh callbacks without changing the Root preference
+ok 1 - recording pauses both real shortcut owners and completion restores fresh callbacks without changing the Root preference
+  ---
+  duration_ms: 4.430792
+  type: 'test'
+  ...
+# Subtest: disabled Root preference stays disabled through recording; enabling during pause waits for restoration
+ok 2 - disabled Root preference stays disabled through recording; enabling during pause waits for restoration
+  ---
+  duration_ms: 0.650917
+  type: 'test'
+  ...
+# Subtest: failed and borrowed registrations are not unregistered, while withheld stop acknowledgement hides Root before restoring keys
+ok 3 - failed and borrowed registrations are not unregistered, while withheld stop acknowledgement hides Root before restoring keys
+  ---
+  duration_ms: 0.676541
+  type: 'test'
+  ...
+# Subtest: a confirmed lease pauses both owners and completion only restores after exact owner and nonce checks
+ok 4 - a confirmed lease pauses both owners and completion only restores after exact owner and nonce checks
+  ---
+  duration_ms: 2.8805
+  type: 'test'
+  ...
+# Subtest: cancelling a preparing begin leaves late validation inert and never pauses shortcuts
+ok 5 - cancelling a preparing begin leaves late validation inert and never pauses shortcuts
+  ---
+  duration_ms: 2.829417
+  type: 'test'
+  ...
+# Subtest: a target change stops capture before restore and the same document may acknowledge after target loss
+ok 6 - a target change stops capture before restore and the same document may acknowledge after target loss
+  ---
+  duration_ms: 0.421292
+  type: 'test'
+  ...
+# Subtest: expiry waits for stop acknowledgement then hides the exact visible owner before restoring on timeout
+ok 7 - expiry waits for stop acknowledgement then hides the exact visible owner before restoring on timeout
+  ---
+  duration_ms: 0.241916
+  type: 'test'
+  ...
+# Subtest: failed hide retains the pause and retries instead of restoring beneath a stale visible recorder
+ok 8 - failed hide retains the pause and retries instead of restoring beneath a stale visible recorder
+  ---
+  duration_ms: 0.227833
+  type: 'test'
+  ...
+# Subtest: pause failure rolls back both owners and retains every failure cause
+ok 9 - pause failure rolls back both owners and retains every failure cause
+  ---
+  duration_ms: 0.302084
+  type: 'test'
+  ...
+# Subtest: hidden or destroyed owners restore immediately and stale completion cannot release a later lease
+ok 10 - hidden or destroyed owners restore immediately and stale completion cannot release a later lease
+  ---
+  duration_ms: 0.187125
+  type: 'test'
+  ...
+# Subtest: an unreadable visibility state does not authorize restore under a possibly visible recorder
+ok 11 - an unreadable visibility state does not authorize restore under a possibly visible recorder
+  ---
+  duration_ms: 0.137083
+  type: 'test'
+  ...
+# Subtest: invalid document identity still hides its physically visible window before restoring keys
+ok 12 - invalid document identity still hides its physically visible window before restoring keys
+  ---
+  duration_ms: 0.111375
+  type: 'test'
+  ...
+# Subtest: a never-settling preparation expires without blocking a later recording or shutdown
+ok 13 - a never-settling preparation expires without blocking a later recording or shutdown
+  ---
+  duration_ms: 2.960041
+  type: 'test'
+  ...
+# Subtest: preparation time consumes the fixed lease deadline instead of extending it
+ok 14 - preparation time consumes the fixed lease deadline instead of extending it
+  ---
+  duration_ms: 0.843292
+  type: 'test'
+  ...
+# Subtest: a competing begin and premature stop ACK cannot release the active lease
+ok 15 - a competing begin and premature stop ACK cannot release the active lease
+  ---
+  duration_ms: 0.22675
+  type: 'test'
+  ...
+# Subtest: hide retries are bounded and a later hidden lifecycle event can still restore the pause
+ok 16 - hide retries are bounded and a later hidden lifecycle event can still restore the pause
+  ---
+  duration_ms: 0.112709
+  type: 'test'
+  ...
+# Subtest: a synchronous stop ACK does not leave a stale grace timer
+ok 17 - a synchronous stop ACK does not leave a stale grace timer
+  ---
+  duration_ms: 0.145833
+  type: 'test'
+  ...
+# Subtest: cancellation inside pause acquisition waits until both managers were attempted before rollback
+ok 18 - cancellation inside pause acquisition waits until both managers were attempted before rollback
+  ---
+  duration_ms: 0.07925
+  type: 'test'
+  ...
+# Subtest: shutdown promptly settles an abandoned preparation without waiting for its result
+ok 19 - shutdown promptly settles an abandoned preparation without waiting for its result
+  ---
+  duration_ms: 1.457292
+  type: 'test'
+  ...
+# Subtest: a false registration stays unavailable and never unregisters an unowned accelerator
+ok 20 - a false registration stays unavailable and never unregisters an unowned accelerator
+  ---
+  duration_ms: 1.501
+  type: 'test'
+  ...
+# Subtest: an accelerator already registered by this app is left untouched and cannot dispatch
+ok 21 - an accelerator already registered by this app is left untouched and cannot dispatch
+  ---
+  duration_ms: 2.645959
+  type: 'test'
+  ...
+# Subtest: thrown registration checks are reported safely and never expose a live callback
+ok 22 - thrown registration checks are reported safely and never expose a live callback
+  ---
+  duration_ms: 4.386666
+  type: 'test'
+  ...
+# Subtest: availability failures keep choices inactive and a later sync can register them
+ok 23 - availability failures keep choices inactive and a later sync can register them
+  ---
+  duration_ms: 1.23925
+  type: 'test'
+  ...
+# Subtest: failed unregistration revokes callbacks immediately and close can retry cleanup
+ok 24 - failed unregistration revokes callbacks immediately and close can retry cleanup
+  ---
+  duration_ms: 0.715791
+  type: 'test'
+  ...
+# Subtest: invalid snapshots retire callbacks without dispatching or persisting choices
+ok 25 - invalid snapshots retire callbacks without dispatching or persisting choices
+  ---
+  duration_ms: 0.6965
+  type: 'test'
+  ...
+# Subtest: pause makes captured callbacks inert through unregister failure and retries cleanup
+ok 26 - pause makes captured callbacks inert through unregister failure and retries cleanup
+  ---
+  duration_ms: 0.543333
+  type: 'test'
+  ...
+# Subtest: synchronous register callbacks wait for success and closing cannot be undone
+ok 27 - synchronous register callbacks wait for success and closing cannot be undone
+  ---
+  duration_ms: 0.448708
+  type: 'test'
+  ...
+# Subtest: a configured available shortcut registers and dispatches its immutable choice
+ok 28 - a configured available shortcut registers and dispatches its immutable choice
+  ---
+  duration_ms: 4.035667
+  type: 'test'
+  ...
+# Subtest: edits replace only the changed binding and retained callbacks cannot acquire a new command
+ok 29 - edits replace only the changed binding and retained callbacks cannot acquire a new command
+  ---
+  duration_ms: 1.558208
+  type: 'test'
+  ...
+# Subtest: inactive choices remain configured and availability changes retire only their owned registrations
+ok 30 - inactive choices remain configured and availability changes retire only their owned registrations
+  ---
+  duration_ms: 0.740959
+  type: 'test'
+  ...
+# Subtest: one admitted dispatch coalesces repeated shortcuts and changing its binding aborts its owner
+ok 31 - one admitted dispatch coalesces repeated shortcuts and changing its binding aborts its owner
+  ---
+  duration_ms: 0.708875
+  type: 'test'
+  ...
+# Subtest: a callback retired before its queued dispatch starts cannot invoke the command owner
+ok 32 - a callback retired before its queued dispatch starts cannot invoke the command owner
+  ---
+  duration_ms: 0.37325
+  type: 'test'
+  ...
+# Subtest: pause releases only owned keys and resume creates fresh callbacks without changing saved choices
+ok 33 - pause releases only owned keys and resume creates fresh callbacks without changing saved choices
+  ---
+  duration_ms: 0.580875
+  type: 'test'
+  ...
+# Subtest: close revokes keys immediately and awaits the cancelled admitted dispatch
+ok 34 - close revokes keys immediately and awaits the cancelled admitted dispatch
+  ---
+  duration_ms: 1.070833
+  type: 'test'
+  ...
+# Subtest: a pending input intent remains bound to its exact registration after dispatch and cannot revive after replacement
+ok 35 - a pending input intent remains bound to its exact registration after dispatch and cannot revive after replacement
+  ---
+  duration_ms: 0.465917
+  type: 'test'
+  ...
+# Subtest: normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+ok 36 - normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+  ---
+  duration_ms: 0.816875
+  type: 'test'
+  ...
+# Subtest: rejects ambiguous, incomplete, unsafe and unsupported accelerators
+ok 37 - rejects ambiguous, incomplete, unsafe and unsupported accelerators
+  ---
+  duration_ms: 0.156042
+  type: 'test'
+  ...
+# Subtest: covers the finite key set and maps US shifted punctuation without a second Shift
+ok 38 - covers the finite key set and maps US shifted punctuation without a second Shift
+  ---
+  duration_ms: 2.218916
+  type: 'test'
+  ...
+# Subtest: snapshots exact canonical rows into detached frozen records
+ok 39 - snapshots exact canonical rows into detached frozen records
+  ---
+  duration_ms: 0.708
+  type: 'test'
+  ...
+# Subtest: accepts the bounded 512-entry roster and rejects 513 entries
+ok 40 - accepts the bounded 512-entry roster and rejects 513 entries
+  ---
+  duration_ms: 1.767417
+  type: 'test'
+  ...
+# Subtest: rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+ok 41 - rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+  ---
+  duration_ms: 0.424916
+  type: 'test'
+  ...
+# Subtest: rejects hostile input traps without invoking row getters
+ok 42 - rejects hostile input traps without invoking row getters
+  ---
+  duration_ms: 0.105292
+  type: 'test'
+  ...
+# Subtest: pausing releases the owned shortcut and stale callbacks stay inert after resume
+ok 43 - pausing releases the owned shortcut and stale callbacks stay inert after resume
+  ---
+  duration_ms: 2.587084
+  type: 'test'
+  ...
+# Subtest: persisted disabled preference is independent of pause and enabling while paused waits for resume
+ok 44 - persisted disabled preference is independent of pause and enabling while paused waits for resume
+  ---
+  duration_ms: 0.189166
+  type: 'test'
+  ...
+# Subtest: failed or borrowed registration is never unregistered by pause or disposal
+ok 45 - failed or borrowed registration is never unregistered by pause or disposal
+  ---
+  duration_ms: 0.083542
+  type: 'test'
+  ...
+# Subtest: throwing unregister retires the captured callback and preserves ownership for cleanup retry
+ok 46 - throwing unregister retires the captured callback and preserves ownership for cleanup retry
+  ---
+  duration_ms: 0.919042
+  type: 'test'
+  ...
+# Subtest: pausing revokes a queued shortcut before it creates a window
+ok 47 - pausing revokes a queued shortcut before it creates a window
+  ---
+  duration_ms: 0.514625
+  type: 'test'
+  ...
+# Subtest: an opening shortcut cannot show its window after pause and resume
+ok 48 - an opening shortcut cannot show its window after pause and resume
+  ---
+  duration_ms: 0.553959
+  type: 'test'
+  ...
+# Subtest: failed shortcut cleanup still destroys its window and disposal can retry the owned key
+ok 49 - failed shortcut cleanup still destroys its window and disposal can retry the owned key
+  ---
+  duration_ms: 0.527541
+  type: 'test'
+  ...
+# Subtest: disposal preserves native and window cleanup failures while retiring every owner
+ok 50 - disposal preserves native and window cleanup failures while retiring every owner
+  ---
+  duration_ms: 0.365958
+  type: 'test'
+  ...
+# Subtest: failed window load retains its original error and still destroys the window after cleanup callbacks fail
+ok 51 - failed window load retains its original error and still destroys the window after cleanup callbacks fail
+  ---
+  duration_ms: 0.267291
+  type: 'test'
+  ...
+# Subtest: only the live launcher reports hiding, using its captured web contents owner
+ok 52 - only the live launcher reports hiding, using its captured web contents owner
+  ---
+  duration_ms: 1.17225
+  type: 'test'
+  ...
+# Subtest: destroyed launcher cleanup retains its captured owner without native getters
+ok 53 - destroyed launcher cleanup retains its captured owner without native getters
+  ---
+  duration_ms: 0.146375
+  type: 'test'
+  ...
+# Subtest: showing a command host can preserve its active view instead of resetting search
+ok 54 - showing a command host can preserve its active view instead of resetting search
+  ---
+  duration_ms: 0.1995
+  type: 'test'
+  ...
+# Subtest: prepare creates, loads, registers, and reuses one hidden launcher window without opening it
+ok 55 - prepare creates, loads, registers, and reuses one hidden launcher window without opening it
+  ---
+  duration_ms: 0.17525
+  type: 'test'
+  ...
+# Subtest: prepare on an already visible launcher preserves its focus and sends no open signals
+ok 56 - prepare on an already visible launcher preserves its focus and sends no open signals
+  ---
+  duration_ms: 0.11875
+  type: 'test'
+  ...
+# Subtest: prepare does not create a window when its caller is already obsolete
+ok 57 - prepare does not create a window when its caller is already obsolete
+  ---
+  duration_ms: 0.05325
+  type: 'test'
+  ...
+# Subtest: prepare returns undefined when its caller becomes obsolete during document load
+ok 58 - prepare returns undefined when its caller becomes obsolete during document load
+  ---
+  duration_ms: 3.148666
+  type: 'test'
+  ...
+# Subtest: hide while prepare is loading invalidates the prepared result without showing it
+ok 59 - hide while prepare is loading invalidates the prepared result without showing it
+  ---
+  duration_ms: 0.42125
+  type: 'test'
+  ...
+# Subtest: concurrent prepares share one loaded and registered hidden window
+ok 60 - concurrent prepares share one loaded and registered hidden window
+  ---
+  duration_ms: 0.39575
+  type: 'test'
+  ...
+# Subtest: destroying or disposing a launcher during prepare rejects without creating a replacement
+    # Subtest: close
+    ok 1 - close
+      ---
+      duration_ms: 0.525125
+      type: 'test'
+      ...
+    # Subtest: dispose
+    ok 2 - dispose
+      ---
+      duration_ms: 0.300917
+      type: 'test'
+      ...
+    1..2
+ok 61 - destroying or disposing a launcher during prepare rejects without creating a replacement
+  ---
+  duration_ms: 1.099791
+  type: 'test'
+  ...
+# Subtest: prepare rejects a failed load and a later retry creates one replacement window
+ok 62 - prepare rejects a failed load and a later retry creates one replacement window
+  ---
+  duration_ms: 0.14375
+  type: 'test'
+  ...
+# Subtest: main-frame navigation revokes document ownership without discarding the reusable window
+ok 63 - main-frame navigation revokes document ownership without discarding the reusable window
+  ---
+  duration_ms: 0.083083
+  type: 'test'
+  ...
+# Subtest: every opening captures its current originating app before focus changes
+ok 64 - every opening captures its current originating app before focus changes
+  ---
+  duration_ms: 0.157916
+  type: 'test'
+  ...
+# Subtest: hiding during a pending before-show capture cannot reopen the launcher
+ok 65 - hiding during a pending before-show capture cannot reopen the launcher
+  ---
+  duration_ms: 0.447417
+  type: 'test'
+  ...
+# Subtest: launcher shortcut and geometry use the platform contract
+ok 66 - launcher shortcut and geometry use the platform contract
+  ---
+  duration_ms: 0.079416
+  type: 'test'
+  ...
+# Subtest: smoke placement prefers a connected non-primary display with a safe cursor-display fallback
+ok 67 - smoke placement prefers a connected non-primary display with a safe cursor-display fallback
+  ---
+  duration_ms: 0.091792
+  type: 'test'
+  ...
+# Subtest: macOS activates the app before showing the launcher
+ok 68 - macOS activates the app before showing the launcher
+  ---
+  duration_ms: 0.051959
+  type: 'test'
+  ...
+# Subtest: bounded visual proof can show without activating or focusing the app
+ok 69 - bounded visual proof can show without activating or focusing the app
+  ---
+  duration_ms: 0.035
+  type: 'test'
+  ...
+# Subtest: bounded visual proof fails closed without inactive window support
+ok 70 - bounded visual proof fails closed without inactive window support
+  ---
+  duration_ms: 0.0505
+  type: 'test'
+  ...
+# Subtest: launcher lazily creates and reuses one focused, rebound window
+ok 71 - launcher lazily creates and reuses one focused, rebound window
+  ---
+  duration_ms: 0.63275
+  type: 'test'
+  ...
+# Subtest: concurrent shows wait for the shared load and reject together when it fails
+ok 72 - concurrent shows wait for the shared load and reject together when it fails
+  ---
+  duration_ms: 0.3115
+  type: 'test'
+  ...
+# Subtest: concurrent toggles preserve both intents while the launcher loads
+ok 73 - concurrent toggles preserve both intents while the launcher loads
+  ---
+  duration_ms: 0.254209
+  type: 'test'
+  ...
+# Subtest: renderer owns Escape while the controller still hides on blur
+ok 74 - renderer owns Escape while the controller still hides on blur
+  ---
+  duration_ms: 0.091333
+  type: 'test'
+  ...
+# Subtest: window clear aborts an OS confirmation before renderer ownership is revoked
+ok 75 - window clear aborts an OS confirmation before renderer ownership is revoked
+  ---
+  duration_ms: 0.936208
+  type: 'test'
+  ...
+# Subtest: renderer cleanup notifies the action owner exactly once
+ok 76 - renderer cleanup notifies the action owner exactly once
+  ---
+  duration_ms: 0.106041
+  type: 'test'
+  ...
+# Subtest: failed load or renderer death destroys ownership and allows retry
+ok 77 - failed load or renderer death destroys ownership and allows retry
+  ---
+  duration_ms: 0.135875
+  type: 'test'
+  ...
+# Subtest: renderer failure and disposal reject an in-flight load and destroy only launcher ownership
+ok 78 - renderer failure and disposal reject an in-flight load and destroy only launcher ownership
+  ---
+  duration_ms: 0.130334
+  type: 'test'
+  ...
+# Subtest: window preferences apply live and shortcut enablement stays owner-scoped
+ok 79 - window preferences apply live and shortcut enablement stays owner-scoped
+  ---
+  duration_ms: 0.108375
+  type: 'test'
+  ...
+# Subtest: shortcut conflicts preserve fallback and disposal unregisters only owned shortcut
+ok 80 - shortcut conflicts preserve fallback and disposal unregisters only owned shortcut
+  ---
+  duration_ms: 0.089
+  type: 'test'
+  ...
+# Subtest: an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it
+ok 81 - an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it
+  ---
+  duration_ms: 0.101334
+  type: 'test'
+  ...
+# Subtest: dialog visibility ownership does not survive window replacement or prevent explicit destruction
+ok 82 - dialog visibility ownership does not survive window replacement or prevent explicit destruction
+  ---
+  duration_ms: 0.096333
+  type: 'test'
+  ...
+# Subtest: an invalid launcher opener is rejected before window admission
+ok 83 - an invalid launcher opener is rejected before window admission
+  ---
+  duration_ms: 0.083667
+  type: 'test'
+  ...
+# Subtest: an opener invalidated while the initial document loads cannot focus or show
+ok 84 - an opener invalidated while the initial document loads cannot focus or show
+  ---
+  duration_ms: 1.313041
+  type: 'test'
+  ...
+# Subtest: an opener invalidated during before-show capture cannot focus the app or launcher
+ok 85 - an opener invalidated during before-show capture cannot focus the app or launcher
+  ---
+  duration_ms: 0.205417
+  type: 'test'
+  ...
+# Subtest: owner hide admission requires the exact live window and no dialog hold
+ok 86 - owner hide admission requires the exact live window and no dialog hold
+  ---
+  duration_ms: 0.146625
+  type: 'test'
+  ...
+# Subtest: owner hide rejects foreign, held, and destroyed targets without changing visibility
+ok 87 - owner hide rejects foreign, held, and destroyed targets without changing visibility
+  ---
+  duration_ms: 0.175417
+  type: 'test'
+  ...
+# Subtest: owner hide hides only the captured window and rejects if hide refuses or replaces it
+ok 88 - owner hide hides only the captured window and rejects if hide refuses or replaces it
+  ---
+  duration_ms: 0.124375
+  type: 'test'
+  ...
+# Subtest: owner hide advances visibility ownership so an in-flight show cannot reappear
+ok 89 - owner hide advances visibility ownership so an in-flight show cannot reappear
+  ---
+  duration_ms: 0.486375
+  type: 'test'
+  ...
+# Subtest: maps ordinary and shifted key events to canonical accelerators
+ok 90 - maps ordinary and shifted key events to canonical accelerators
+  ---
+  duration_ms: 0.916583
+  type: 'test'
+  ...
+# Subtest: uses physical US keys for Option-generated punctuation and dead or non-ASCII characters
+ok 91 - uses physical US keys for Option-generated punctuation and dead or non-ASCII characters
+  ---
+  duration_ms: 0.177834
+  type: 'test'
+  ...
+# Subtest: maps function and numpad keys without inferring unavailable platform layout
+ok 92 - maps function and numpad keys without inferring unavailable platform layout
+  ---
+  duration_ms: 0.128375
+  type: 'test'
+  ...
+# Subtest: rejects unmodified printable keys, reserved shortcuts and non-bindable events
+ok 93 - rejects unmodified printable keys, reserved shortcuts and non-bindable events
+  ---
+  duration_ms: 0.112375
+  type: 'test'
+  ...
+# Subtest: hostile event getters fail closed
+ok 94 - hostile event getters fail closed
+  ---
+  duration_ms: 0.075792
+  type: 'test'
+  ...
+# Subtest: physical Space fallback supports additional modifiers while preserving the reserved shortcut
+ok 95 - physical Space fallback supports additional modifiers while preserving the reserved shortcut
+  ---
+  duration_ms: 0.064292
+  type: 'test'
+  ...
+# Subtest: unsupported keypad positions do not silently become a different shortcut
+ok 96 - unsupported keypad positions do not silently become a different shortcut
+  ---
+  duration_ms: 0.051916
+  type: 'test'
+  ...
+# Subtest: IPC names and valid starts are exact, frozen snapshots for legacy and hashed installations
+ok 97 - IPC names and valid starts are exact, frozen snapshots for legacy and hashed installations
+  ---
+  duration_ms: 2.1625
+  type: 'test'
+  ...
+# Subtest: leases detach and freeze the complete start request with a bounded-shape nonce and expiry
+ok 98 - leases detach and freeze the complete start request with a bounded-shape nonce and expiry
+  ---
+  duration_ms: 0.271458
+  type: 'test'
+  ...
+# Subtest: end, acknowledgement, and view messages accept only exact discriminated records
+ok 99 - end, acknowledgement, and view messages accept only exact discriminated records
+  ---
+  duration_ms: 0.331958
+  type: 'test'
+  ...
+# Subtest: start and lease reject malformed identifiers, selectors, accelerators, and extra authority fields
+ok 100 - start and lease reject malformed identifiers, selectors, accelerators, and extra authority fields
+  ---
+  duration_ms: 0.219167
+  type: 'test'
+  ...
+# Subtest: record parsers never invoke accessors and fail closed on exotic or hostile records
+ok 101 - record parsers never invoke accessors and fail closed on exotic or hostile records
+  ---
+  duration_ms: 0.229625
+  type: 'test'
+  ...
+# Subtest: all successful message snapshots are detached and frozen
+ok 102 - all successful message snapshots are detached and frozen
+  ---
+  duration_ms: 5.238083
+  type: 'test'
+  ...
+1..102
+# tests 104
+# suites 0
+# pass 104
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120.131375

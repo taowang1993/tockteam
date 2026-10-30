@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "base": "b51cd698e42c11bcbc8f45baaa8ac1da567bd847",
+  "parent": {
+    "command": ".stage/node-runtime/bin/node --test --test-reporter=tap tests/launcher-command-shortcut-recording.test.ts tests/user-raycast-command-shortcut-recording-contract.test.ts tests/launcher-command-shortcut-recording-roundtrip.test.ts tests/launcher-shortcut-pause.test.ts tests/launcher-window-controller.test.ts tests/launcher-command-shortcut-registrations.test.ts tests/launcher-command-shortcut-registration-failures.test.ts tests/user-raycast-command-shortcut-key.test.ts tests/launcher-command-shortcuts.test.ts",
+    "selectors": 9,
+    "tests": 106,
+    "pass": 106,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "receipt": "receipts/shortcut-recording-parent-final-after-cancel.tap"
+  },
+  "independent": {
+    "selectors": 3,
+    "tests": 27,
+    "pass": 27,
+    "exitCode": 0,
+    "receipt": "receipts/shortcut-recording-owner-independent-final.tap"
+  },
+  "typecheck": {
+    "parentExitCode": 0,
+    "independentExitCode": 0,
+    "receipt": "receipts/shortcut-recording-owner-typecheck-final-after-cancel.txt"
+  },
+  "review": {
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "confirmedFindingsFixed": 4,
+    "remainingInPrimitive": 0
+  },
+  "ownerFactorySourcePrivateComplete": true,
+  "mainSelectionIpcPreloadWiring": false,
+  "recorderUiComplete": false,
+  "desktopAcceptance": false,
+  "nativeAcceptance": false,
+  "fullGoalComplete": false
+}

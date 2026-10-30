@@ -1,0 +1,27 @@
+[
+  {
+    "path": "src/launcher-command-shortcut-recording.ts",
+    "bytes": 13055,
+    "sha256": "07dc62fbadb781491fd93450067c5115638dce56fe180a81fd84d3dc690f9ddf"
+  },
+  {
+    "path": "tests/launcher-command-shortcut-recording.test.ts",
+    "bytes": 14436,
+    "sha256": "dfdd1a998b9ac24ea97108187aa524fa2148632e07574bbc04a6ec540f0dbfa4"
+  },
+  {
+    "path": "src/user-raycast-command-shortcut-recording-contract.ts",
+    "bytes": 6909,
+    "sha256": "850355ed4a45be70db694db131ac05993dcde690cb9ccedfa44ae75b57678ea9"
+  },
+  {
+    "path": "tests/user-raycast-command-shortcut-recording-contract.test.ts",
+    "bytes": 5925,
+    "sha256": "0c8c29e2d3bd42830745bba120439b555f65bad6eed10a25d0e780a4e2932bc3"
+  },
+  {
+    "path": "tests/launcher-command-shortcut-recording-roundtrip.test.ts",
+    "bytes": 8819,
+    "sha256": "1944e7290fa1ad2972ea3319df2868eb3f94e113ad52aae080e4db9bed06167d"
+  }
+]
