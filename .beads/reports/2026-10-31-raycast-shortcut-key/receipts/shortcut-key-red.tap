@@ -1,0 +1,80 @@
+✖ maps ordinary and shifted key events to canonical accelerators (0.624584ms)
+✖ uses physical US keys for Option-generated punctuation and dead or non-ASCII characters (0.105708ms)
+✖ maps function and numpad keys without inferring unavailable platform layout (0.0645ms)
+✔ rejects unmodified printable keys, reserved shortcuts and non-bindable events (0.082125ms)
+✔ hostile event getters fail closed (0.040958ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.503333
+
+✖ failing tests:
+
+test at tests/user-raycast-command-shortcut-key.test.ts:7:1
+✖ maps ordinary and shifted key events to canonical accelerators (0.624584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Command+K'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-key.test.ts:8:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Command+K',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-command-shortcut-key.test.ts:15:1
+✖ uses physical US keys for Option-generated punctuation and dead or non-ASCII characters (0.105708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Alt+3'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-key.test.ts:16:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Alt+3',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-command-shortcut-key.test.ts:22:1
+✖ maps function and numpad keys without inferring unavailable platform layout (0.0645ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 'F13'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-key.test.ts:23:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'F13',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

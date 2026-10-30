@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: maps ordinary and shifted key events to canonical accelerators
+ok 1 - maps ordinary and shifted key events to canonical accelerators
+  ---
+  duration_ms: 0.634
+  type: 'test'
+  ...
+# Subtest: uses physical US keys for Option-generated punctuation and dead or non-ASCII characters
+ok 2 - uses physical US keys for Option-generated punctuation and dead or non-ASCII characters
+  ---
+  duration_ms: 0.132375
+  type: 'test'
+  ...
+# Subtest: maps function and numpad keys without inferring unavailable platform layout
+ok 3 - maps function and numpad keys without inferring unavailable platform layout
+  ---
+  duration_ms: 0.081292
+  type: 'test'
+  ...
+# Subtest: rejects unmodified printable keys, reserved shortcuts and non-bindable events
+ok 4 - rejects unmodified printable keys, reserved shortcuts and non-bindable events
+  ---
+  duration_ms: 0.063542
+  type: 'test'
+  ...
+# Subtest: hostile event getters fail closed
+ok 5 - hostile event getters fail closed
+  ---
+  duration_ms: 0.057958
+  type: 'test'
+  ...
+# Subtest: physical Space fallback supports additional modifiers while preserving the reserved shortcut
+not ok 6 - physical Space fallback supports additional modifiers while preserving the reserved shortcut
+  ---
+  duration_ms: 0.370458
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-key.test.ts:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'Command+Alt+Space'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Command+Alt+Space'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-key.test.ts:46:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: unsupported keypad positions do not silently become a different shortcut
+not ok 7 - unsupported keypad positions do not silently become a different shortcut
+  ---
+  duration_ms: 0.087917
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-key.test.ts:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'Command+='
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: 'Command+='
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-key.test.ts:51:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.614416

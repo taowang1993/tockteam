@@ -1,0 +1,12 @@
+[
+  {
+    "path": "src/user-raycast-command-shortcut-key.ts",
+    "bytes": 2355,
+    "sha256": "92d0a12b3de4400b19ae9486872caf135b4cc60b6e6cb88714fe104b122aa728"
+  },
+  {
+    "path": "tests/user-raycast-command-shortcut-key.test.ts",
+    "bytes": 4017,
+    "sha256": "7a545a2d1bfdf1926b5da00caa901dad9006b8f4f0541262cd3867a0cea12b8a"
+  }
+]

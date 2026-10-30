@@ -1,0 +1,13 @@
+✔ maps ordinary and shifted key events to canonical accelerators (0.555291ms)
+✔ uses physical US keys for Option-generated punctuation and dead or non-ASCII characters (0.093167ms)
+✔ maps function and numpad keys without inferring unavailable platform layout (0.084ms)
+✔ rejects unmodified printable keys, reserved shortcuts and non-bindable events (0.07525ms)
+✔ hostile event getters fail closed (0.060709ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.502541

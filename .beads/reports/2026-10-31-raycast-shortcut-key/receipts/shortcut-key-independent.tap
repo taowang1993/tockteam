@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: maps ordinary and shifted key events to canonical accelerators
+ok 1 - maps ordinary and shifted key events to canonical accelerators
+  ---
+  duration_ms: 0.953291
+  type: 'test'
+  ...
+# Subtest: uses physical US keys for Option-generated punctuation and dead or non-ASCII characters
+ok 2 - uses physical US keys for Option-generated punctuation and dead or non-ASCII characters
+  ---
+  duration_ms: 0.173583
+  type: 'test'
+  ...
+# Subtest: maps function and numpad keys without inferring unavailable platform layout
+ok 3 - maps function and numpad keys without inferring unavailable platform layout
+  ---
+  duration_ms: 0.101584
+  type: 'test'
+  ...
+# Subtest: rejects unmodified printable keys, reserved shortcuts and non-bindable events
+ok 4 - rejects unmodified printable keys, reserved shortcuts and non-bindable events
+  ---
+  duration_ms: 0.069542
+  type: 'test'
+  ...
+# Subtest: hostile event getters fail closed
+ok 5 - hostile event getters fail closed
+  ---
+  duration_ms: 0.054958
+  type: 'test'
+  ...
+# Subtest: physical Space fallback supports additional modifiers while preserving the reserved shortcut
+ok 6 - physical Space fallback supports additional modifiers while preserving the reserved shortcut
+  ---
+  duration_ms: 0.070541
+  type: 'test'
+  ...
+# Subtest: unsupported keypad positions do not silently become a different shortcut
+ok 7 - unsupported keypad positions do not silently become a different shortcut
+  ---
+  duration_ms: 0.064167
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.098417

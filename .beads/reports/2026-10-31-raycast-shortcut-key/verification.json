@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "base": "7c605a60471d754f88555639d1bf7ac59f9e8f12",
+  "parent": {
+    "command": ".stage/node-runtime/bin/node --test --test-reporter=tap tests/user-raycast-command-shortcut-key.test.ts tests/launcher-command-shortcuts.test.ts tests/launcher-command-shortcut-contract.test.ts tests/user-raycast-shortcut-proof.test.ts",
+    "selectors": 4,
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "receipt": "receipts/shortcut-key-fallback-green.tap"
+  },
+  "independent": {
+    "tests": 7,
+    "pass": 7,
+    "exitCode": 0,
+    "receipt": "receipts/shortcut-key-independent.tap"
+  },
+  "typecheck": {
+    "parentExitCode": 0,
+    "independentExitCode": 0
+  },
+  "review": {
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "confirmedFindingsFixed": 2,
+    "remaining": 0
+  },
+  "converterComplete": true,
+  "hostRecordingLeaseComplete": false,
+  "recorderUiComplete": false,
+  "nativeKeyboardLayoutAcceptance": false,
+  "desktopAcceptance": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: exports the fixed event names and snapshots automatic open and close events
+ok 1 - exports the fixed event names and snapshots automatic open and close events
+  ---
+  duration_ms: 1.277375
+  type: 'test'
+  ...
+# Subtest: review frames can preserve declared arguments and save-input metadata
+ok 2 - review frames can preserve declared arguments and save-input metadata
+  ---
+  duration_ms: 0.244833
+  type: 'test'
+  ...
+# Subtest: snapshots exact dismiss requests into frozen detached copies
+ok 3 - snapshots exact dismiss requests into frozen detached copies
+  ---
+  duration_ms: 0.102625
+  type: 'test'
+  ...
+# Subtest: rejects mismatched command activation, target, source, fallback, nonce and exact shape
+ok 4 - rejects mismatched command activation, target, source, fallback, nonce and exact shape
+  ---
+  duration_ms: 0.453125
+  type: 'test'
+  ...
+# Subtest: rejects sparse arrays, custom prototypes, symbols and accessors without invoking getters
+ok 5 - rejects sparse arrays, custom prototypes, symbols and accessors without invoking getters
+  ---
+  duration_ms: 0.235125
+  type: 'test'
+  ...
+# Subtest: enforces bounded safe JSON data before calling public-item and command-info validators
+ok 6 - enforces bounded safe JSON data before calling public-item and command-info validators
+  ---
+  duration_ms: 0.3865
+  type: 'test'
+  ...
+# Subtest: rejects oversized strings and keys before asking TextEncoder to encode them
+ok 7 - rejects oversized strings and keys before asking TextEncoder to encode them
+  ---
+  duration_ms: 0.197917
+  type: 'test'
+  ...
+# Subtest: normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+ok 8 - normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+  ---
+  duration_ms: 0.794458
+  type: 'test'
+  ...
+# Subtest: rejects ambiguous, incomplete, unsafe and unsupported accelerators
+ok 9 - rejects ambiguous, incomplete, unsafe and unsupported accelerators
+  ---
+  duration_ms: 0.163792
+  type: 'test'
+  ...
+# Subtest: covers the finite key set and maps US shifted punctuation without a second Shift
+ok 10 - covers the finite key set and maps US shifted punctuation without a second Shift
+  ---
+  duration_ms: 0.790292
+  type: 'test'
+  ...
+# Subtest: snapshots exact canonical rows into detached frozen records
+ok 11 - snapshots exact canonical rows into detached frozen records
+  ---
+  duration_ms: 0.77725
+  type: 'test'
+  ...
+# Subtest: accepts the bounded 512-entry roster and rejects 513 entries
+ok 12 - accepts the bounded 512-entry roster and rejects 513 entries
+  ---
+  duration_ms: 1.96325
+  type: 'test'
+  ...
+# Subtest: rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+ok 13 - rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+  ---
+  duration_ms: 0.195125
+  type: 'test'
+  ...
+# Subtest: rejects hostile input traps without invoking row getters
+ok 14 - rejects hostile input traps without invoking row getters
+  ---
+  duration_ms: 0.163083
+  type: 'test'
+  ...
+# Subtest: maps ordinary and shifted key events to canonical accelerators
+ok 15 - maps ordinary and shifted key events to canonical accelerators
+  ---
+  duration_ms: 0.788375
+  type: 'test'
+  ...
+# Subtest: uses physical US keys for Option-generated punctuation and dead or non-ASCII characters
+ok 16 - uses physical US keys for Option-generated punctuation and dead or non-ASCII characters
+  ---
+  duration_ms: 0.1495
+  type: 'test'
+  ...
+# Subtest: maps function and numpad keys without inferring unavailable platform layout
+ok 17 - maps function and numpad keys without inferring unavailable platform layout
+  ---
+  duration_ms: 0.228375
+  type: 'test'
+  ...
+# Subtest: rejects unmodified printable keys, reserved shortcuts and non-bindable events
+ok 18 - rejects unmodified printable keys, reserved shortcuts and non-bindable events
+  ---
+  duration_ms: 0.18325
+  type: 'test'
+  ...
+# Subtest: hostile event getters fail closed
+ok 19 - hostile event getters fail closed
+  ---
+  duration_ms: 0.104792
+  type: 'test'
+  ...
+# Subtest: physical Space fallback supports additional modifiers while preserving the reserved shortcut
+ok 20 - physical Space fallback supports additional modifiers while preserving the reserved shortcut
+  ---
+  duration_ms: 0.152542
+  type: 'test'
+  ...
+# Subtest: unsupported keypad positions do not silently become a different shortcut
+ok 21 - unsupported keypad positions do not silently become a different shortcut
+  ---
+  duration_ms: 0.064375
+  type: 'test'
+  ...
+# Subtest: the isolated keyboard helper emits a separately labeled parseable first-party command
+ok 22 - the isolated keyboard helper emits a separately labeled parseable first-party command
+  ---
+  duration_ms: 0.800209
+  type: 'test'
+  ...
+# Subtest: the common shortcut helper uses the public table in a parseable first-party List and Form without native effects
+ok 23 - the common shortcut helper uses the public table in a parseable first-party List and Form without native effects
+  ---
+  duration_ms: 0.274291
+  type: 'test'
+  ...
+# Subtest: the keyboard renderer identity does not reuse the Open, Push or Pop labels
+ok 24 - the keyboard renderer identity does not reuse the Open, Push or Pop labels
+  ---
+  duration_ms: 0.318542
+  type: 'test'
+  ...
+# Subtest: the keyboard fixture callbacks have zero arguments and reject the intentional failure without native effects
+ok 25 - the keyboard fixture callbacks have zero arguments and reject the intentional failure without native effects
+  ---
+  duration_ms: 0.950042
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.238542

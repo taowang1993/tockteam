@@ -1,0 +1,32 @@
+[
+  {
+    "path": "receipts/shortcut-key-red.tap",
+    "bytes": 3275,
+    "sha256": "ebdf04a28c614015e6f9d237106fe6afc7b61e7b8f8f47808e048b31e502eb79"
+  },
+  {
+    "path": "receipts/shortcut-key-green.tap",
+    "bytes": 534,
+    "sha256": "4a70db34980838a716e60e3e5acbde65ce0bf3e5170fcbbe2f8a1182ad764623"
+  },
+  {
+    "path": "receipts/shortcut-key-fallback-red.tap",
+    "bytes": 3342,
+    "sha256": "3a39e3d7264b14bffd1ac053792f7c3779837b07cfdaa4f27aed84549e3687f1"
+  },
+  {
+    "path": "receipts/shortcut-key-fallback-green.tap",
+    "bytes": 5749,
+    "sha256": "54f692a716cd956f6e1cc728c32a066d4f2a24efbc1c497e874d849ae82ac519"
+  },
+  {
+    "path": "receipts/shortcut-key-parent-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/shortcut-key-independent.tap",
+    "bytes": 1611,
+    "sha256": "0d31e36ea74fee490a4a3e95fd349458ed40da5bb69b3a6684d5b37bca11bbff"
+  }
+]
