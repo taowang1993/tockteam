@@ -75,7 +75,7 @@ export function createUserRaycastBuildStorageOwner(options: Readonly<{
           observed.stopIO(); child.off('error', error); child.off('close', close)
           for (const pipe of [child.stdin, child.stdout, child.stderr]) { pipe?.off('error', error); pipe?.on('error', () => {}) }
         }
-        child.once('error', error); child.once('close', close)
+        child.on('error', error); child.once('close', close)
         child.stdout?.on('data', output); child.stderr?.on('data', diagnostic)
         for (const pipe of [child.stdin, child.stdout, child.stderr]) pipe?.on('error', error)
       })

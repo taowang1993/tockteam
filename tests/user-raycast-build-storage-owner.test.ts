@@ -166,3 +166,18 @@ test('the Host deadline stops an owned unresponsive first-party worker before re
   assert.equal(children.length, 1); assert.ok(children[0]!.signalCode !== null || children[0]!.exitCode !== null)
   assert.throws(() => process.kill(-children[0]!.pid!, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')
 })
+
+test('retained storage children keep an error listener alive through failed-stop retries', async t => {
+  const f = fixture(t), child = fakeChild(); let stops = 0
+  child.stdin!.once('data', () => queueMicrotask(() => child.emit('error', Error('First owned reader error'))))
+  const owner = f.owner({ launch: () => child, stop: async actual => {
+    assert.equal(actual, child)
+    if (++stops === 1) throw Error('Fixture reader stop awaits retry')
+    if (stops === 2) assert.doesNotThrow(() => child.emit('error', Error('Repeated owned reader error during retry')))
+    Object.assign(child, { exitCode: 0 }); child.emit('close', 0)
+  } })
+  await assert.rejects(owner.measure([f.lease.id]), AggregateError)
+  await assert.rejects(owner.measure([f.lease.id]), /unavailable|busy/u)
+  await owner.close()
+  assert.equal(stops, 2)
+})
