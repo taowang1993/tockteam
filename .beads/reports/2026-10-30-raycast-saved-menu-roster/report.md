@@ -2,7 +2,12 @@
 
 The full saved-menu fixture completed three warm samples at `daa5bfa9`: 64 keyed installations plus legacy, 64 saved buttons, 8,125 functional subtitle records, 65 saved preference namespaces, and near-16 MiB current and previous bundles for all 65 installations. Source files include a required menu icon, so each manifest declares 128 commands with 125 built and three intentionally unbuilt; manifest padding reaches 128 KiB and remains inert. Saved preferences, activation, arguments/context, button data and refresh history were written and verified through public APIs.
 
-**P2 finding 3 remains open:** restoring all 64 saved buttons blocked the event loop for 3.0–3.2 seconds. The final synchronous validation/publication loop is a credible source lead; this run measured the whole operation, without separately timing that tail or proving metadata-read fanout causality. Follow-up is `tockteam-qwzg.8.13.8.1.9`. No product optimization was made.
+Four findings were confirmed in this work: one open product finding and three fixed verification-tool findings. The product finding is the third confirmed roster-path finding overall.
+
+1. **P1 — An unobserved benchmark child could leak.** The initial census in `/Users/taowang/Documents/Codex/2026-10-29/r/work/raycast-saved-roster-supervisor-20261030.mjs` could miss the new process and falsely report cleanup. Fixed before maximum execution by polling fresh identity and requiring the owned child to close; independent static review passed.
+2. **P2 — Restoring 64 saved buttons blocks the event loop for 3.0–3.2 seconds.** The final synchronous validation/publication loop in `/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts` is a credible source lead. This run measured the whole operation, without separately timing that tail or proving metadata-read fanout causality. Open in `tockteam-qwzg.8.13.8.1.9`; no product optimization was made.
+3. **P2 — Recursive fixture removal could delete unexpected files.** `/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs` now checks the captured inventory, unlinks selected files individually and removes directories nonrecursively. Fixed before maximum execution; added-file, replacement, link and late-file regressions pass.
+4. **P2 — Root recreation could leave a false cleanup success.** The same fixture helper could return incomplete removal without making the CLI fail. It now rejects a surviving root and preserves its replacement payload. Fixed before maximum execution; the public recreation regression passes.
 
 | Operation | Median Wall Time (ms) | Largest Event-Loop Pause (ms) |
 | --- | ---: | ---: |
