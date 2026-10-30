@@ -3,6 +3,7 @@ import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync,
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { spawnSync } from 'node:child_process'
 import { test, type TestContext } from 'node:test'
 
 const helperUrl=new URL('../scripts/user-raycast-roster-saved-state.mjs',import.meta.url).href
@@ -112,4 +113,53 @@ test('saved-roster capture refuses an arbitrary nonfixture root without changing
   writeFileSync(file,'Preserve arbitrary root data')
   assert.throws(()=>capture(root))
   assert.equal(readFileSync(file,'utf8'),'Preserve arbitrary root data')
+})
+
+test('saved-roster removal rechecks inventory at the first destructive filesystem boundary',()=>{
+  const program=`
+    import assert from 'node:assert/strict'
+    import fs from 'node:fs'
+    import { syncBuiltinESMExports } from 'node:module'
+    import { tmpdir } from 'node:os'
+    import { join, resolve, sep } from 'node:path'
+    import { randomUUID } from 'node:crypto'
+    const helper=await import(${JSON.stringify(helperUrl)})
+    assert.equal(typeof helper.captureRosterFixture,'function','captureRosterFixture is public')
+    assert.equal(typeof helper.removeRosterFixture,'function','removeRosterFixture is public')
+    const root=join(tmpdir(),'tockteam-user-raycast-roster-'+randomUUID()+'.noindex')
+    const real={rmSync:fs.rmSync,unlinkSync:fs.unlinkSync,rmdirSync:fs.rmdirSync,writeFileSync:fs.writeFileSync,readFileSync:fs.readFileSync}
+    let armed=false,injected=false
+    const inside=target=>{const path=resolve(String(target));return path===root||path.startsWith(root+sep)}
+    for(const name of ['rmSync','unlinkSync','rmdirSync']){
+      fs[name]=(...args)=>{
+        if(armed&&!injected&&inside(args[0])){
+          injected=true
+          real.writeFileSync(join(root,'late.txt'),'Preserve late boundary payload',{flag:'wx',mode:0o600})
+        }
+        return real[name](...args)
+      }
+    }
+    syncBuiltinESMExports()
+    try{
+      fs.mkdirSync(root,{mode:0o700});fs.chmodSync(root,0o700)
+      fs.writeFileSync(join(root,'fixture.json'),'Original captured payload',{flag:'wx',mode:0o600})
+      const snapshot=helper.captureRosterFixture(root)
+      armed=true
+      assert.throws(()=>helper.removeRosterFixture(root,snapshot),'Late entry must invalidate the captured inventory')
+      assert.equal(injected,true,'The file is injected synchronously at the first destructive operation')
+      assert.equal(real.readFileSync(join(root,'late.txt'),'utf8'),'Preserve late boundary payload')
+      console.log(JSON.stringify({injected,lateFilePreserved:true,rootPreserved:fs.existsSync(root)}))
+    }finally{
+      armed=false
+      fs.rmSync=real.rmSync;fs.unlinkSync=real.unlinkSync;fs.rmdirSync=real.rmdirSync
+      syncBuiltinESMExports()
+      real.rmSync(root,{recursive:true,force:true})
+    }
+  `
+  const result=spawnSync(process.execPath,['--input-type=module','-e',program],{encoding:'utf8',timeout:10_000})
+  assert.equal(result.status,0,result.stderr||result.stdout)
+  const report=JSON.parse(result.stdout.trim().split('\n').at(-1)!)
+  assert.equal(report.injected,true)
+  assert.equal(report.lateFilePreserved,true)
+  assert.equal(report.rootPreserved,true)
 })

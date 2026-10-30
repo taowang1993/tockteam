@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { closeSync, constants, existsSync, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, rmSync } from 'node:fs'
+import { closeSync, constants, existsSync, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, rmdirSync, unlinkSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 
 const fixtureName = /^tockteam-user-raycast-roster-[A-Za-z0-9-]+\.noindex$/u
@@ -65,7 +65,33 @@ export function removeRosterFixture(root, expected) {
   assert.equal(root, expected.root, 'Fixture receipt belongs to a different path')
   const actual = captureRosterFixture(root)
   assert.deepEqual(actual, expected, 'Fixture contents or identity changed; preserving data')
-  rmSync(root, { recursive: true, force: false })
+  const directories = new Map(expected.entries.filter(entry => entry.kind === 'directory').map(entry => [entry.path, entry]))
+  const checkDirectory = relative => {
+    const selected = directories.get(relative), stat = lstatSync(join(root, relative), { bigint: true })
+    assert.ok(selected && stat.isDirectory() && !stat.isSymbolicLink(), 'Fixture directory changed; preserving data')
+    assert.deepEqual(identity(stat), identity(selected), 'Fixture directory identity changed; preserving data')
+  }
+  const checkAncestors = relative => {
+    checkDirectory('')
+    let parent = dirname(relative)
+    while (parent !== '.') { checkDirectory(parent); parent = dirname(parent) }
+  }
+  // Never recurse over a newly discovered entry. Unexpected additions make rmdir
+  // fail and remain available; each selected leaf is checked again before unlink.
+  for (const selected of expected.entries.filter(entry => entry.kind === 'file')) {
+    checkAncestors(selected.path)
+    const path = join(root, selected.path), stat = lstatSync(path, { bigint: true })
+    assert.ok(stat.isFile() && !stat.isSymbolicLink(), 'Fixture file changed; preserving data')
+    assert.deepEqual(identity(stat), identity(selected), 'Fixture file identity changed; preserving data')
+    assert.equal(String(stat.ctimeNs), selected.ctimeNs, 'Fixture file changed; preserving data')
+    assert.equal(Number(stat.size), selected.bytes, 'Fixture file changed; preserving data')
+    unlinkSync(path)
+  }
+  for (const relative of [...directories.keys()].sort((a, b) => b.split('/').length - a.split('/').length || b.length - a.length)) {
+    if (relative) checkAncestors(relative)
+    checkDirectory(relative)
+    rmdirSync(join(root, relative))
+  }
   return { removed: !existsSync(root), verifiedIdentity: true, verifiedContents: true, inventorySha256: expected.sha256, ...actual.totals }
 }
 
