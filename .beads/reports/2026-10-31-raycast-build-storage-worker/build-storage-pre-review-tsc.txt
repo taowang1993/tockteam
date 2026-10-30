@@ -1,0 +1,2 @@
+tests/user-raycast-build-storage-owner.test.ts(38,42): error TS2339: Property 'write' does not exist on type 'Readable'.
+tests/user-raycast-build-storage-owner.test.ts(104,70): error TS2339: Property 'write' does not exist on type 'Readable'.

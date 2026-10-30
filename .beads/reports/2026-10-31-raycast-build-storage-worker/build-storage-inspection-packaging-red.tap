@@ -1,0 +1,126 @@
+TAP version 13
+# Subtest: inspection returns a frozen stable base-record and workspace-root pin without creating missing storage
+not ok 1 - inspection returns a frozen stable base-record and workspace-root pin without creating missing storage
+  ---
+  duration_ms: 18.474541
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:21:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.inspect is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:22:45)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: inspection pins paired complete bytes even when an edit retains the same file size
+not ok 2 - inspection pins paired complete bytes even when an edit retains the same file size
+  ---
+  duration_ms: 15.502875
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:44:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.inspect is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:45:45)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: inspection and retained writers reject replaced namespaces while preserving the displaced records
+not ok 3 - inspection and retained writers reject replaced namespaces while preserving the displaced records
+  ---
+  duration_ms: 15.471583
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:58:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.inspect is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:59:45)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: inspection rejects replacement of the selected workspace root without following a symlink
+not ok 4 - inspection rejects replacement of the selected workspace root without following a symlink
+  ---
+  duration_ms: 18.084125
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:74:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.inspect is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:75:45)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: released records remain inspectable, but their original writer is retired
+not ok 5 - released records remain inspectable, but their original writer is retired
+  ---
+  duration_ms: 38.302416
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:82:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.inspect is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-inspection.test.ts:84:29)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: the approved first-party packaging entry emits the separate build storage worker
+not ok 6 - the approved first-party packaging entry emits the separate build storage worker
+  ---
+  duration_ms: 150.429292
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-packaging.test.ts:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The packaged Host needs its isolated first-party build storage worker
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-packaging.test.ts:13:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 216.89325

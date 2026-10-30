@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: request snapshots accept bounded pins and detach and freeze every copied layer
+ok 1 - request snapshots accept bounded pins and detach and freeze every copied layer
+  ---
+  duration_ms: 1.348833
+  type: 'test'
+  ...
+# Subtest: request validation rejects forged schemas, roots, identifiers, and digests
+ok 2 - request validation rejects forged schemas, roots, identifiers, and digests
+  ---
+  duration_ms: 0.185417
+  type: 'test'
+  ...
+# Subtest: request record accessors are rejected without invoking their getters
+ok 3 - request record accessors are rejected without invoking their getters
+  ---
+  duration_ms: 0.073459
+  type: 'test'
+  ...
+# Subtest: request target arrays reject accessor elements without invoking them
+ok 4 - request target arrays reject accessor elements without invoking them
+  ---
+  duration_ms: 0.074333
+  type: 'test'
+  ...
+# Subtest: request target arrays that change length during inspection are refused
+ok 5 - request target arrays that change length during inspection are refused
+  ---
+  duration_ms: 0.06575
+  type: 'test'
+  ...
+# Subtest: limits require exact safe integer fields within each declared range
+ok 6 - limits require exact safe integer fields within each declared range
+  ---
+  duration_ms: 0.396625
+  type: 'test'
+  ...
+# Subtest: response snapshots preserve request ordering and bound measured counters
+ok 7 - response snapshots preserve request ordering and bound measured counters
+  ---
+  duration_ms: 0.256916
+  type: 'test'
+  ...
+# Subtest: response arrays reject getters and sparse results before using any element
+ok 8 - response arrays reject getters and sparse results before using any element
+  ---
+  duration_ms: 0.08875
+  type: 'test'
+  ...
+# Subtest: frame encoding and decoding round-trip valid snapshots and reject malformed framing
+ok 9 - frame encoding and decoding round-trip valid snapshots and reject malformed framing
+  ---
+  duration_ms: 0.34525
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.505041

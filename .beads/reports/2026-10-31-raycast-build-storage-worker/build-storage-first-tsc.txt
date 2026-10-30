@@ -1,0 +1,1 @@
+tests/user-raycast-build-storage-packaging.test.ts(7,34): error TS7016: Could not find a declaration file for module '../scripts/user-raycast-build.mjs'. '/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs' implicitly has an 'any' type.

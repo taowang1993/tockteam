@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "base": "4b967436f2bf6f98c7950cb3b81102fb32749ad2",
+  "pins": [
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 26709,
+      "sha256": "c616a81758aa2ca6a23e0b53b255011e9d66f9140db22476cb67ee9827d42bcc"
+    },
+    {
+      "path": "src/user-raycast-build-storage-protocol.ts",
+      "bytes": 7235,
+      "sha256": "84d17b4e86f39f53d7c2439200df24670955a1786151b00282342a64b1f35483"
+    },
+    {
+      "path": "src/user-raycast-build-storage-walk.ts",
+      "bytes": 6020,
+      "sha256": "64c3d024046176f53403c2372d50392c6266e1ed898189d899b86fb205211bb4"
+    },
+    {
+      "path": "src/user-raycast-build-storage-worker.ts",
+      "bytes": 2156,
+      "sha256": "ddc1f6911422ed6c9fcbff1c1445ade1f7aaff7fdf9489fe5eec9bc92a474cb8"
+    },
+    {
+      "path": "src/user-raycast-build-storage-owner.ts",
+      "bytes": 10527,
+      "sha256": "da5eaad1551293d16572b0922406905d8601afd64119b510b681947c2516733b"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "bytes": 6114,
+      "sha256": "aff36219dd0313bc481669a0786a4d3fcfd40128525fc277fe1b7d63fb4b2851"
+    },
+    {
+      "path": "tests/user-raycast-build-inspection.test.ts",
+      "bytes": 7340,
+      "sha256": "08359f06775b5fe071e9cb3c7b01929460293c2c53b24897ba9b781e430446a2"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-protocol.test.ts",
+      "bytes": 9979,
+      "sha256": "d998a1d8a156bd6b2935717fac77a6bdf1dbf6541cf0ce18b92969334ef7570e"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-walk.test.ts",
+      "bytes": 8805,
+      "sha256": "f804694d1e99342118276c61e61282954d64f4b3d26c65b070c55b1b149e6390"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-worker.test.ts",
+      "bytes": 7187,
+      "sha256": "761fb927237a6ed8ac8f368b2685e8e009cebd5a06ceae08bd31619099536734"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-owner.test.ts",
+      "bytes": 11368,
+      "sha256": "6c8a21cc4fc17f0947eb1cdb312617fb665cfadaa62106c05779ac6c61ee4fcf"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-packaging.test.ts",
+      "bytes": 1001,
+      "sha256": "b4747b53564618943228295d2ef11e009bd4395bd84df490a4ac1a1854e088d5"
+    }
+  ],
+  "commits": [
+    "27debef14c5decc88f39c5b3f54b95d6a1274260",
+    "45938a4e864a40cc56e0c252b25cb61d511a8279",
+    "407f141cb3cec15b26d7ed55e2c8685799161adb"
+  ]
+}

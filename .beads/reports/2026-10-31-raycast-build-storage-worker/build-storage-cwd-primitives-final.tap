@@ -1,0 +1,12 @@
+✔ relative reads remain on the opened directory after its original path becomes a symlink (1.845ms)
+✔ a redirected child fails identity validation before any content traversal (1.015666ms)
+✔ returning through a moved child fails the held parent identity check (0.781916ms)
+✔ opening an already-symlinked directory refuses its final component (0.605583ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39.11125

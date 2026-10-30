@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: walk measures lstat metadata sizes only and never follows a directory symlink
+ok 1 - walk measures lstat metadata sizes only and never follows a directory symlink
+  ---
+  duration_ms: 24.774791
+  type: 'test'
+  ...
+# Subtest: root replacement after opening returns unavailable without following the replacement
+ok 2 - root replacement after opening returns unavailable without following the replacement
+  ---
+  duration_ms: 15.891583
+  type: 'test'
+  ...
+# Subtest: child replacement immediately after open returns unavailable and leaves the outside target untouched
+ok 3 - child replacement immediately after open returns unavailable and leaves the outside target untouched
+  ---
+  duration_ms: 16.535542
+  type: 'test'
+  ...
+# Subtest: moving a child after traversal but before returning is detected as unavailable
+ok 4 - moving a child after traversal but before returning is detected as unavailable
+  ---
+  duration_ms: 15.560084
+  type: 'test'
+  ...
+# Subtest: a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+ok 5 - a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+  ---
+  duration_ms: 19.295875
+  type: 'test'
+  ...
+# Subtest: depth, entry and aggregate-byte budgets return limited
+ok 6 - depth, entry and aggregate-byte budgets return limited
+  ---
+  duration_ms: 19.960833
+  type: 'test'
+  ...
+# Subtest: abort at an owned checkpoint rejects and restores the caller working directory
+ok 7 - abort at an owned checkpoint rejects and restores the caller working directory
+  ---
+  duration_ms: 14.663125
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 190.264041

@@ -1,0 +1,152 @@
+TAP version 13
+# Subtest: the real fixed worker counts a private recorded tree and its actual group is stopped
+ok 1 - the real fixed worker counts a private recorded tree and its actual group is stopped
+  ---
+  duration_ms: 105.870791
+  type: 'test'
+  ...
+# Subtest: close owns preparation before the first await and rejects further work without spawning
+ok 2 - close owns preparation before the first await and rejects further work without spawning
+  ---
+  duration_ms: 31.785458
+  type: 'test'
+  ...
+# Subtest: invalid and unknown IDs never spawn and uncertain records stay unavailable
+ok 3 - invalid and unknown IDs never spawn and uncertain records stay unavailable
+  ---
+  duration_ms: 43.420291
+  type: 'test'
+  ...
+# Subtest: cancel waits for the actual child stop even after its folder marker changes
+ok 4 - cancel waits for the actual child stop even after its folder marker changes
+  ---
+  duration_ms: 28.32625
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for close retries and block another scan
+ok 5 - failed stops retain the exact child for close retries and block another scan
+  ---
+  duration_ms: 35.877
+  type: 'test'
+  ...
+# Subtest: oversized output closes both read pipes while a failed stop remains retained
+ok 6 - oversized output closes both read pipes while a failed stop remains retained
+  ---
+  duration_ms: 37.148083
+  type: 'test'
+  ...
+# Subtest: forged responses are rejected and still stop the owned handle
+ok 7 - forged responses are rejected and still stop the owned handle
+  ---
+  duration_ms: 32.109458
+  type: 'test'
+  ...
+# Subtest: ownership changed during cleanup cannot publish a successful measurement
+ok 8 - ownership changed during cleanup cannot publish a successful measurement
+  ---
+  duration_ms: 14.496875
+  type: 'test'
+  ...
+# Subtest: target count is captured and bounded before inspecting proxy-backed input arrays
+not ok 9 - target count is captured and bounded before inspecting proxy-backed input arrays
+  ---
+  duration_ms: 13.703
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-owner.test.ts:127:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-owner.test.ts:132:3)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: walk measures lstat metadata sizes only and never follows a directory symlink
+ok 10 - walk measures lstat metadata sizes only and never follows a directory symlink
+  ---
+  duration_ms: 46.877916
+  type: 'test'
+  ...
+# Subtest: root replacement after opening returns unavailable without following the replacement
+ok 11 - root replacement after opening returns unavailable without following the replacement
+  ---
+  duration_ms: 24.860666
+  type: 'test'
+  ...
+# Subtest: child replacement immediately after open returns unavailable and leaves the outside target untouched
+ok 12 - child replacement immediately after open returns unavailable and leaves the outside target untouched
+  ---
+  duration_ms: 15.95975
+  type: 'test'
+  ...
+# Subtest: moving a child after traversal but before returning is detected as unavailable
+ok 13 - moving a child after traversal but before returning is detected as unavailable
+  ---
+  duration_ms: 33.707667
+  type: 'test'
+  ...
+# Subtest: a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+ok 14 - a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+  ---
+  duration_ms: 61.914209
+  type: 'test'
+  ...
+# Subtest: depth, entry and aggregate-byte budgets return limited
+ok 15 - depth, entry and aggregate-byte budgets return limited
+  ---
+  duration_ms: 38.655833
+  type: 'test'
+  ...
+# Subtest: a single metadata entry above the byte budget is limited rather than unavailable
+not ok 16 - a single metadata entry above the byte budget is limited rather than unavailable
+  ---
+  duration_ms: 44.519667
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-walk.test.ts:112:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        {
+          id: '00000000000000000000000000000001',
+    +     state: 'unavailable'
+    -     state: 'limited'
+        }
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      id: '00000000000000000000000000000001'
+      state: 'limited'
+  actual:
+    0:
+      id: '00000000000000000000000000000001'
+      state: 'unavailable'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-walk.test.ts:115:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: abort at an owned checkpoint rejects and restores the caller working directory
+ok 17 - abort at an owned checkpoint rejects and restores the caller working directory
+  ---
+  duration_ms: 44.082875
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 15
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 407.242209

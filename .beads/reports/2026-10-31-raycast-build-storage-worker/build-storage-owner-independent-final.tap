@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: inspection returns a frozen stable base-record and workspace-root pin without creating missing storage
+ok 1 - inspection returns a frozen stable base-record and workspace-root pin without creating missing storage
+  ---
+  duration_ms: 72.49025
+  type: 'test'
+  ...
+# Subtest: inspection pins paired complete bytes even when an edit retains the same file size
+ok 2 - inspection pins paired complete bytes even when an edit retains the same file size
+  ---
+  duration_ms: 53.3295
+  type: 'test'
+  ...
+# Subtest: inspection and retained writers reject replaced namespaces while preserving the displaced records
+ok 3 - inspection and retained writers reject replaced namespaces while preserving the displaced records
+  ---
+  duration_ms: 157.712417
+  type: 'test'
+  ...
+# Subtest: inspection pins exact namespace bytes across a same-size canonical replacement
+ok 4 - inspection pins exact namespace bytes across a same-size canonical replacement
+  ---
+  duration_ms: 80.516083
+  type: 'test'
+  ...
+# Subtest: inspection rejects replacement of the selected workspace root without following a symlink
+ok 5 - inspection rejects replacement of the selected workspace root without following a symlink
+  ---
+  duration_ms: 93.795166
+  type: 'test'
+  ...
+# Subtest: released records remain inspectable, but their original writer is retired
+ok 6 - released records remain inspectable, but their original writer is retired
+  ---
+  duration_ms: 131.914916
+  type: 'test'
+  ...
+# Subtest: an unmatched marker or registry member invalidates inspection without repairing either copy
+ok 7 - an unmatched marker or registry member invalidates inspection without repairing either copy
+  ---
+  duration_ms: 133.013167
+  type: 'test'
+  ...
+# Subtest: the real fixed worker counts a private recorded tree and its actual group is stopped
+ok 8 - the real fixed worker counts a private recorded tree and its actual group is stopped
+  ---
+  duration_ms: 145.975375
+  type: 'test'
+  ...
+# Subtest: close owns preparation before the first await and rejects further work without spawning
+ok 9 - close owns preparation before the first await and rejects further work without spawning
+  ---
+  duration_ms: 66.212334
+  type: 'test'
+  ...
+# Subtest: invalid and unknown IDs never spawn and uncertain records stay unavailable
+ok 10 - invalid and unknown IDs never spawn and uncertain records stay unavailable
+  ---
+  duration_ms: 81.339375
+  type: 'test'
+  ...
+# Subtest: cancel waits for the actual child stop even after its folder marker changes
+ok 11 - cancel waits for the actual child stop even after its folder marker changes
+  ---
+  duration_ms: 91.206625
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for close retries and block another scan
+ok 12 - failed stops retain the exact child for close retries and block another scan
+  ---
+  duration_ms: 86.379791
+  type: 'test'
+  ...
+# Subtest: oversized output closes both read pipes while a failed stop remains retained
+ok 13 - oversized output closes both read pipes while a failed stop remains retained
+  ---
+  duration_ms: 57.082458
+  type: 'test'
+  ...
+# Subtest: forged responses are rejected and still stop the owned handle
+ok 14 - forged responses are rejected and still stop the owned handle
+  ---
+  duration_ms: 57.595708
+  type: 'test'
+  ...
+# Subtest: ownership changed during cleanup cannot publish a successful measurement
+ok 15 - ownership changed during cleanup cannot publish a successful measurement
+  ---
+  duration_ms: 50.665625
+  type: 'test'
+  ...
+# Subtest: target count is captured and bounded before inspecting proxy-backed input arrays
+ok 16 - target count is captured and bounded before inspecting proxy-backed input arrays
+  ---
+  duration_ms: 66.761
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker never receives signals through its former numeric group
+ok 17 - an already-closed fixed worker never receives signals through its former numeric group
+  ---
+  duration_ms: 63.446125
+  type: 'test'
+  ...
+# Subtest: the Host deadline stops an owned unresponsive first-party worker before returning
+ok 18 - the Host deadline stops an owned unresponsive first-party worker before returning
+  ---
+  duration_ms: 2027.962667
+  type: 'test'
+  ...
+# Subtest: the approved first-party packaging entry emits the separate build storage worker
+ok 19 - the approved first-party packaging entry emits the separate build storage worker
+  ---
+  duration_ms: 356.708083
+  type: 'test'
+  ...
+# Subtest: request snapshots accept bounded pins and detach and freeze every copied layer
+ok 20 - request snapshots accept bounded pins and detach and freeze every copied layer
+  ---
+  duration_ms: 3.580791
+  type: 'test'
+  ...
+# Subtest: request validation rejects forged schemas, roots, identifiers, and digests
+ok 21 - request validation rejects forged schemas, roots, identifiers, and digests
+  ---
+  duration_ms: 0.218417
+  type: 'test'
+  ...
+# Subtest: request record accessors are rejected without invoking their getters
+ok 22 - request record accessors are rejected without invoking their getters
+  ---
+  duration_ms: 0.170709
+  type: 'test'
+  ...
+# Subtest: request target arrays reject accessor elements without invoking them
+ok 23 - request target arrays reject accessor elements without invoking them
+  ---
+  duration_ms: 0.096417
+  type: 'test'
+  ...
+# Subtest: request target arrays that change length during inspection are refused
+ok 24 - request target arrays that change length during inspection are refused
+  ---
+  duration_ms: 0.083042
+  type: 'test'
+  ...
+# Subtest: limits require exact safe integer fields within each declared range
+ok 25 - limits require exact safe integer fields within each declared range
+  ---
+  duration_ms: 0.43925
+  type: 'test'
+  ...
+# Subtest: response snapshots preserve request ordering and bound measured counters
+ok 26 - response snapshots preserve request ordering and bound measured counters
+  ---
+  duration_ms: 0.434416
+  type: 'test'
+  ...
+# Subtest: response arrays reject getters and sparse results before using any element
+ok 27 - response arrays reject getters and sparse results before using any element
+  ---
+  duration_ms: 0.150208
+  type: 'test'
+  ...
+# Subtest: response totals respect the shared request entry and byte budgets
+ok 28 - response totals respect the shared request entry and byte budgets
+  ---
+  duration_ms: 0.139209
+  type: 'test'
+  ...
+# Subtest: frame encoding and decoding round-trip valid snapshots and reject malformed framing
+ok 29 - frame encoding and decoding round-trip valid snapshots and reject malformed framing
+  ---
+  duration_ms: 0.453708
+  type: 'test'
+  ...
+# Subtest: walk measures lstat metadata sizes only and never follows a directory symlink
+ok 30 - walk measures lstat metadata sizes only and never follows a directory symlink
+  ---
+  duration_ms: 103.095666
+  type: 'test'
+  ...
+# Subtest: root replacement after opening returns unavailable without following the replacement
+ok 31 - root replacement after opening returns unavailable without following the replacement
+  ---
+  duration_ms: 75.23875
+  type: 'test'
+  ...
+# Subtest: child replacement immediately after open returns unavailable and leaves the outside target untouched
+ok 32 - child replacement immediately after open returns unavailable and leaves the outside target untouched
+  ---
+  duration_ms: 93.521916
+  type: 'test'
+  ...
+# Subtest: moving a child after traversal but before returning is detected as unavailable
+ok 33 - moving a child after traversal but before returning is detected as unavailable
+  ---
+  duration_ms: 91.856209
+  type: 'test'
+  ...
+# Subtest: a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+ok 34 - a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+  ---
+  duration_ms: 167.585625
+  type: 'test'
+  ...
+# Subtest: depth, entry and aggregate-byte budgets return limited
+ok 35 - depth, entry and aggregate-byte budgets return limited
+  ---
+  duration_ms: 95.924666
+  type: 'test'
+  ...
+# Subtest: a single metadata entry above the byte budget is limited rather than unavailable
+ok 36 - a single metadata entry above the byte budget is limited rather than unavailable
+  ---
+  duration_ms: 55.765416
+  type: 'test'
+  ...
+# Subtest: abort at an owned checkpoint rejects and restores the caller working directory
+ok 37 - abort at an owned checkpoint rejects and restores the caller working directory
+  ---
+  duration_ms: 67.791084
+  type: 'test'
+  ...
+# Subtest: worker accepts a split frame with a live parent pipe and returns only bounded opaque results
+ok 38 - worker accepts a split frame with a live parent pipe and returns only bounded opaque results
+  ---
+  duration_ms: 145.928417
+  type: 'test'
+  ...
+# Subtest: parent pipe EOF cancels a complete request before a larger private tree finishes
+ok 39 - parent pipe EOF cancels a complete request before a larger private tree finishes
+  ---
+  duration_ms: 579.03875
+  type: 'test'
+  ...
+# Subtest: malformed, oversized and extra framed input exit without publishing metadata
+ok 40 - malformed, oversized and extra framed input exit without publishing metadata
+  ---
+  duration_ms: 150.093542
+  type: 'test'
+  ...
+# Subtest: an incomplete frame expires even while the parent retains the pipe
+ok 41 - an incomplete frame expires even while the parent retains the pipe
+  ---
+  duration_ms: 2051.365792
+  type: 'test'
+  ...
+# Subtest: a changed pin receives unavailable and an exhausted byte budget receives limited
+ok 42 - a changed pin receives unavailable and an exhausted byte budget receives limited
+  ---
+  duration_ms: 81.071792
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3087.237583

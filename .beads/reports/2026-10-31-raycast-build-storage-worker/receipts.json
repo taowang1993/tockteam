@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "receipts": [
+    {
+      "path": "build-storage-cwd-primitives.test.mjs",
+      "bytes": 3715,
+      "sha256": "e390875dd4d8e8bc71dc85825e31c2435bbc8dd50760d3c1ce8f7e840e9cb822"
+    },
+    {
+      "path": "build-storage-cwd-primitives.tap",
+      "bytes": 396,
+      "sha256": "6d8e7edc665c6aa82ad6019e1f69873e9e67e49fd1ede20ab40d9b1879375383"
+    },
+    {
+      "path": "build-storage-cwd-primitives-final.tap",
+      "bytes": 476,
+      "sha256": "25bc0520b8d26fb74e25ff9c6fe50fc7cc77658fed8cfe70eb9c34c29c4ba977"
+    },
+    {
+      "path": "build-storage-cwd-primitives-independent-final-rerun.tap",
+      "bytes": 990,
+      "sha256": "859ae7e911279795922eeb13de69a38960718da750e267f2a460559765f3a613"
+    },
+    {
+      "path": "build-storage-inspection-packaging-red.tap",
+      "bytes": 5802,
+      "sha256": "f50ce1001375f09d37423b4a966e0080a3e510a867fc7ac7ae8ebd694a06c4d8"
+    },
+    {
+      "path": "build-storage-inspection-green.tap",
+      "bytes": 1365,
+      "sha256": "33586bd17b5e4c48982bb0c733f5135697974041115bfc03e36bedf0048ae5f6"
+    },
+    {
+      "path": "build-storage-inspection-green-final.tap",
+      "bytes": 1592,
+      "sha256": "8b04f57eeedf2f02ed8ecbbc74222b33bdeb78e396690743bc10a6533292c1c0"
+    },
+    {
+      "path": "build-storage-inspection-package-green.tap",
+      "bytes": 1825,
+      "sha256": "eb8dad8c5c20cbbf7c44395c1111b1c3a4a5b9d3b0208bab47115d71d9d8537b"
+    },
+    {
+      "path": "build-storage-inspection-packaging-green.tap",
+      "bytes": 1825,
+      "sha256": "649c4e5010b0112117ec2799fce0281958dbcc169d8e3231f806b6c6e62ed8b9"
+    },
+    {
+      "path": "build-storage-inspect-independent.tap",
+      "bytes": 1592,
+      "sha256": "6c3c38628fc6fe86f4b4597a69f27fc5a72a858805e096ddf898ef941770000b"
+    },
+    {
+      "path": "build-storage-first-tsc.txt",
+      "bytes": 250,
+      "sha256": "3d4bcb9030d274e71192af7aa1617e82107481ae01820266cd15da4078bc33fd"
+    },
+    {
+      "path": "build-storage-owner-first-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-storage-pre-review-tsc.txt",
+      "bytes": 243,
+      "sha256": "d5cb87fae7a8c70aec0e32915c919d42a73f052a042a01856c614512dcabc4ad"
+    },
+    {
+      "path": "build-storage-protocol-tests.tap",
+      "bytes": 3441,
+      "sha256": "ec441ec58327410981c73b6c690338e8eb1cd9c2ed0046e3119c94671abd8078"
+    },
+    {
+      "path": "build-storage-protocol-tests-corrected.tap",
+      "bytes": 2755,
+      "sha256": "09efbd77bf8df6f46076e55d72538c8ff1f6729cdc31b71aa46cdee2cba7a689"
+    },
+    {
+      "path": "build-storage-protocol-parent-red.tap",
+      "bytes": 5183,
+      "sha256": "0aa81ff94aeb42d68e1a5239942b80e10a914635b720c54cf28c2c005f5ff35d"
+    },
+    {
+      "path": "build-storage-protocol-parent-corrected-red.tap",
+      "bytes": 4415,
+      "sha256": "53524d3d38d0d6f36b766ff65498e6b140581699dce95363fd143dfe6956a359"
+    },
+    {
+      "path": "build-storage-protocol-green.tap",
+      "bytes": 2062,
+      "sha256": "d1837ff7292a70622ed80fe0c599ab9d7c72331113aac15f00e9d548bfb5f3af"
+    },
+    {
+      "path": "build-storage-owner-first.tap",
+      "bytes": 2919,
+      "sha256": "d5474c0f23b2512b483f345c02c426f9d7394828dae5a24ca31f3f36f1cd426b"
+    },
+    {
+      "path": "build-storage-owner-green.tap",
+      "bytes": 1905,
+      "sha256": "dffd93001d4f39e1040e4d61ca9d0b33eae0f03e36bcbb71efb746d0ae7d34a0"
+    },
+    {
+      "path": "build-storage-walk-first.tap",
+      "bytes": 1741,
+      "sha256": "dc16c378f8adbc1daf0391e26337e34933e69a27e1368719b57fe4aae1bd2566"
+    },
+    {
+      "path": "build-storage-budget-count-red.tap",
+      "bytes": 5430,
+      "sha256": "d1e1b3121af6f6e8a8a36d27d8f5e61443cd0a3e54cfccdd4a969eaaafafe05b"
+    },
+    {
+      "path": "build-storage-budget-count-green.tap",
+      "bytes": 4002,
+      "sha256": "73ea12dd23ec2c664d797a64f25bc346abcc298ab63bfccbf59e2150988dcf96"
+    },
+    {
+      "path": "build-storage-worker-first.tap",
+      "bytes": 1264,
+      "sha256": "4a534e62cdc3911b271f54d70aa0b7a3b5e3ff359ad518e5e9d4755e9f49df29"
+    },
+    {
+      "path": "build-storage-parent-first-combined.tap",
+      "bytes": 18828,
+      "sha256": "d02177f9b024e8159d7491a04b881787e3c96c29fd81f00f5196943a96097ae8"
+    },
+    {
+      "path": "build-storage-parent-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-storage-parent-final.tap",
+      "bytes": 18848,
+      "sha256": "f4460a3e245a3832e1c69e25d5e14aed7055deafa8fcf3722df832b1032e4ae8"
+    },
+    {
+      "path": "build-storage-parent-final-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-storage-global-budget-red.tap",
+      "bytes": 3030,
+      "sha256": "91a3fd2291e881fe90e5e61a04e602f8a0cbad284b357b1e700ab9dcfaa2d8c6"
+    },
+    {
+      "path": "build-storage-global-budget-green.tap",
+      "bytes": 2267,
+      "sha256": "ff69ed0627c3f9b3c0837a31a1d2d5b97c2384e44b3b6d9f13f94b263d902d5f"
+    },
+    {
+      "path": "build-storage-retired-group-red.tap",
+      "bytes": 3345,
+      "sha256": "d914e2aad48f58b70b5eb810588ac527d99f8cd7b94ba0148ad181a1aa48e89c"
+    },
+    {
+      "path": "build-storage-retired-group-green.tap",
+      "bytes": 2381,
+      "sha256": "9b8dde7808c0512d87569ecb6a0b57b6ae3be76883bc4950c1ef6e0a3c699bd2"
+    },
+    {
+      "path": "build-storage-final-boundaries.tap",
+      "bytes": 6162,
+      "sha256": "4221d581397bfc3f37932b11a81108eaa9c4b8750c4ca30a1c7640b16ba7260c"
+    },
+    {
+      "path": "build-storage-parent-final-r2.tap",
+      "bytes": 19523,
+      "sha256": "f6579d30e0319d76ab7529c793438a6635aea2f3fb27c856bafe8208c6f71311"
+    },
+    {
+      "path": "build-storage-parent-final-r2-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-storage-final-syntax.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-storage-final-whitespace.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-storage-owner-independent-final.tap",
+      "bytes": 9767,
+      "sha256": "84a5820e1f3e917166c2c32f8054434dd8c48a16df7cf3e3cf010e6fcd82f7f7"
+    }
+  ]
+}

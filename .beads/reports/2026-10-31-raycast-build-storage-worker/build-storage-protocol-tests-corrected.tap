@@ -1,0 +1,54 @@
+✔ request snapshots accept bounded pins and detach and freeze every copied layer (1.212416ms)
+✔ request validation rejects forged schemas, roots, identifiers, and digests (0.164417ms)
+✔ request record accessors are rejected without invoking their getters (0.0645ms)
+✖ request target arrays reject accessor elements without invoking them (0.256625ms)
+✖ request target arrays that change length during inspection are refused (0.090333ms)
+✔ limits require exact safe integer fields within each declared range (0.362916ms)
+✔ response snapshots preserve request ordering and bound measured counters (0.208542ms)
+✔ frame encoding and decoding round-trip valid snapshots and reject malformed framing (0.289792ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.196541
+
+✖ failing tests:
+
+test at tests/user-raycast-build-storage-protocol.test.ts:57:1
+✖ request target arrays reject accessor elements without invoking them (0.256625ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-protocol.test.ts:61:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Invalid build storage measurement/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-build-storage-protocol.test.ts:65:1
+✖ request target arrays that change length during inspection are refused (0.090333ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: An array that changes length during inspection is rejected
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-protocol.test.ts:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Invalid build storage measurement/u,
+    operator: 'throws',
+    diff: 'simple'
+  }

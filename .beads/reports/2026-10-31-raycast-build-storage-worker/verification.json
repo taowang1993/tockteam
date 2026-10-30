@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "parent": {
+    "tests": 83,
+    "pass": 83,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "receipt": "build-storage-parent-final-r2.tap",
+    "exitCode": 0
+  },
+  "independent": {
+    "tests": 42,
+    "pass": 42,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "receipt": "build-storage-owner-independent-final.tap",
+    "exitCode": 0
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "receipt": "build-storage-parent-final-r2-tsc.txt"
+  },
+  "syntax": {
+    "exitCode": 0,
+    "receipt": "build-storage-final-syntax.txt"
+  },
+  "whitespace": {
+    "exitCode": 0,
+    "receipt": "build-storage-final-whitespace.txt",
+    "beforeEvidenceStaging": true
+  },
+  "privatePrimitive": {
+    "parent": 4,
+    "independent": 4,
+    "notDeletionEvidence": true
+  },
+  "preserved": [
+    {
+      "path": "src/main.ts",
+      "sha256": "93c88f081f62a0efadf03853b8543df6ea94e77135363f8ce80760fe39f5edff"
+    },
+    {
+      "path": ".stage/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+      "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70"
+    }
+  ],
+  "sourcePins": 12,
+  "receipts": 38,
+  "fullGoalComplete": false,
+  "measurementMainIpcUiConnected": false,
+  "removalImplemented": false
+}

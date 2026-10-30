@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: the real fixed worker counts a private recorded tree and its actual group is stopped
+ok 1 - the real fixed worker counts a private recorded tree and its actual group is stopped
+  ---
+  duration_ms: 63.372541
+  type: 'test'
+  ...
+# Subtest: close owns preparation before the first await and rejects further work without spawning
+ok 2 - close owns preparation before the first await and rejects further work without spawning
+  ---
+  duration_ms: 14.007
+  type: 'test'
+  ...
+# Subtest: invalid and unknown IDs never spawn and uncertain records stay unavailable
+ok 3 - invalid and unknown IDs never spawn and uncertain records stay unavailable
+  ---
+  duration_ms: 13.605458
+  type: 'test'
+  ...
+# Subtest: cancel waits for the actual child stop even after its folder marker changes
+ok 4 - cancel waits for the actual child stop even after its folder marker changes
+  ---
+  duration_ms: 14.733875
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for close retries and block another scan
+ok 5 - failed stops retain the exact child for close retries and block another scan
+  ---
+  duration_ms: 14.915416
+  type: 'test'
+  ...
+# Subtest: oversized output closes both read pipes while a failed stop remains retained
+ok 6 - oversized output closes both read pipes while a failed stop remains retained
+  ---
+  duration_ms: 13.901167
+  type: 'test'
+  ...
+# Subtest: forged responses are rejected and still stop the owned handle
+ok 7 - forged responses are rejected and still stop the owned handle
+  ---
+  duration_ms: 14.310375
+  type: 'test'
+  ...
+# Subtest: ownership changed during cleanup cannot publish a successful measurement
+ok 8 - ownership changed during cleanup cannot publish a successful measurement
+  ---
+  duration_ms: 15.30375
+  type: 'test'
+  ...
+# Subtest: target count is captured and bounded before inspecting proxy-backed input arrays
+ok 9 - target count is captured and bounded before inspecting proxy-backed input arrays
+  ---
+  duration_ms: 13.487708
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker never receives signals through its former numeric group
+ok 10 - an already-closed fixed worker never receives signals through its former numeric group
+  ---
+  duration_ms: 15.965084
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 257.061958

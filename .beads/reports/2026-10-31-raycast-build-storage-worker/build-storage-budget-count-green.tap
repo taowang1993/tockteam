@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: the real fixed worker counts a private recorded tree and its actual group is stopped
+ok 1 - the real fixed worker counts a private recorded tree and its actual group is stopped
+  ---
+  duration_ms: 96.746958
+  type: 'test'
+  ...
+# Subtest: close owns preparation before the first await and rejects further work without spawning
+ok 2 - close owns preparation before the first await and rejects further work without spawning
+  ---
+  duration_ms: 41.561209
+  type: 'test'
+  ...
+# Subtest: invalid and unknown IDs never spawn and uncertain records stay unavailable
+ok 3 - invalid and unknown IDs never spawn and uncertain records stay unavailable
+  ---
+  duration_ms: 34.999541
+  type: 'test'
+  ...
+# Subtest: cancel waits for the actual child stop even after its folder marker changes
+ok 4 - cancel waits for the actual child stop even after its folder marker changes
+  ---
+  duration_ms: 39.967125
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for close retries and block another scan
+ok 5 - failed stops retain the exact child for close retries and block another scan
+  ---
+  duration_ms: 42.126583
+  type: 'test'
+  ...
+# Subtest: oversized output closes both read pipes while a failed stop remains retained
+ok 6 - oversized output closes both read pipes while a failed stop remains retained
+  ---
+  duration_ms: 40.863917
+  type: 'test'
+  ...
+# Subtest: forged responses are rejected and still stop the owned handle
+ok 7 - forged responses are rejected and still stop the owned handle
+  ---
+  duration_ms: 35.601875
+  type: 'test'
+  ...
+# Subtest: ownership changed during cleanup cannot publish a successful measurement
+ok 8 - ownership changed during cleanup cannot publish a successful measurement
+  ---
+  duration_ms: 14.966208
+  type: 'test'
+  ...
+# Subtest: target count is captured and bounded before inspecting proxy-backed input arrays
+ok 9 - target count is captured and bounded before inspecting proxy-backed input arrays
+  ---
+  duration_ms: 13.087416
+  type: 'test'
+  ...
+# Subtest: walk measures lstat metadata sizes only and never follows a directory symlink
+ok 10 - walk measures lstat metadata sizes only and never follows a directory symlink
+  ---
+  duration_ms: 49.640417
+  type: 'test'
+  ...
+# Subtest: root replacement after opening returns unavailable without following the replacement
+ok 11 - root replacement after opening returns unavailable without following the replacement
+  ---
+  duration_ms: 21.903958
+  type: 'test'
+  ...
+# Subtest: child replacement immediately after open returns unavailable and leaves the outside target untouched
+ok 12 - child replacement immediately after open returns unavailable and leaves the outside target untouched
+  ---
+  duration_ms: 16.594625
+  type: 'test'
+  ...
+# Subtest: moving a child after traversal but before returning is detected as unavailable
+ok 13 - moving a child after traversal but before returning is detected as unavailable
+  ---
+  duration_ms: 41.805375
+  type: 'test'
+  ...
+# Subtest: a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+ok 14 - a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+  ---
+  duration_ms: 75.143708
+  type: 'test'
+  ...
+# Subtest: depth, entry and aggregate-byte budgets return limited
+ok 15 - depth, entry and aggregate-byte budgets return limited
+  ---
+  duration_ms: 42.001209
+  type: 'test'
+  ...
+# Subtest: a single metadata entry above the byte budget is limited rather than unavailable
+ok 16 - a single metadata entry above the byte budget is limited rather than unavailable
+  ---
+  duration_ms: 30.131333
+  type: 'test'
+  ...
+# Subtest: abort at an owned checkpoint rejects and restores the caller working directory
+ok 17 - abort at an owned checkpoint rejects and restores the caller working directory
+  ---
+  duration_ms: 43.714417
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 426.761625

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: request snapshots accept bounded pins and detach and freeze every copied layer
+ok 1 - request snapshots accept bounded pins and detach and freeze every copied layer
+  ---
+  duration_ms: 1.32925
+  type: 'test'
+  ...
+# Subtest: request validation rejects forged schemas, roots, identifiers, and digests
+ok 2 - request validation rejects forged schemas, roots, identifiers, and digests
+  ---
+  duration_ms: 0.160292
+  type: 'test'
+  ...
+# Subtest: request record accessors are rejected without invoking their getters
+ok 3 - request record accessors are rejected without invoking their getters
+  ---
+  duration_ms: 0.067542
+  type: 'test'
+  ...
+# Subtest: request target arrays reject accessor elements without invoking them
+ok 4 - request target arrays reject accessor elements without invoking them
+  ---
+  duration_ms: 0.062667
+  type: 'test'
+  ...
+# Subtest: request target arrays that change length during inspection are refused
+ok 5 - request target arrays that change length during inspection are refused
+  ---
+  duration_ms: 0.064375
+  type: 'test'
+  ...
+# Subtest: limits require exact safe integer fields within each declared range
+ok 6 - limits require exact safe integer fields within each declared range
+  ---
+  duration_ms: 0.3785
+  type: 'test'
+  ...
+# Subtest: response snapshots preserve request ordering and bound measured counters
+ok 7 - response snapshots preserve request ordering and bound measured counters
+  ---
+  duration_ms: 0.251708
+  type: 'test'
+  ...
+# Subtest: response arrays reject getters and sparse results before using any element
+ok 8 - response arrays reject getters and sparse results before using any element
+  ---
+  duration_ms: 0.088583
+  type: 'test'
+  ...
+# Subtest: response totals respect the shared request entry and byte budgets
+ok 9 - response totals respect the shared request entry and byte budgets
+  ---
+  duration_ms: 0.192958
+  type: 'test'
+  ...
+# Subtest: frame encoding and decoding round-trip valid snapshots and reject malformed framing
+ok 10 - frame encoding and decoding round-trip valid snapshots and reject malformed framing
+  ---
+  duration_ms: 0.384291
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.829458
