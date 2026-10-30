@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: recovery inspection returns a frozen stable full-custody pin and journal digest
+ok 1 - recovery inspection returns a frozen stable full-custody pin and journal digest
+  ---
+  duration_ms: 30.690208
+  type: 'test'
+  ...
+# Subtest: each valid activity transition invalidates the preceding exact recovery snapshot
+ok 2 - each valid activity transition invalidates the preceding exact recovery snapshot
+  ---
+  duration_ms: 58.516709
+  type: 'test'
+  ...
+# Subtest: deleted or malformed journal receipts cannot produce a recovery snapshot
+ok 3 - deleted or malformed journal receipts cannot produce a recovery snapshot
+  ---
+  duration_ms: 44.517417
+  type: 'test'
+  ...
+# Subtest: paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+ok 4 - paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+  ---
+  duration_ms: 71.766
+  type: 'test'
+  ...
+# Subtest: malformed IDs and absent registries fail without creating inspection state
+ok 5 - malformed IDs and absent registries fail without creating inspection state
+  ---
+  duration_ms: 0.782917
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 268.543792

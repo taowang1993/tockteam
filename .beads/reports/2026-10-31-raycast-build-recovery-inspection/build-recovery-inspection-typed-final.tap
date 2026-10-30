@@ -1,0 +1,14 @@
+✔ recovery inspection returns a frozen stable full-custody pin and journal digest (28.909042ms)
+✔ each valid activity transition invalidates the preceding exact recovery snapshot (75.135ms)
+✔ deleted or malformed journal receipts cannot produce a recovery snapshot (45.328209ms)
+✔ advisory readiness across an awaited presence check cannot keep changed activity current (41.142417ms)
+✔ paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot (77.858ms)
+✔ malformed IDs and absent registries fail without creating inspection state (0.733667ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 327.964958

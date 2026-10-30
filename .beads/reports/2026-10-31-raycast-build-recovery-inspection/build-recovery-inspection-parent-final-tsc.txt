@@ -1,0 +1,4 @@
+tests/user-raycast-build-recovery-inspection.test.ts(81,122): error TS2322: Type '() => Promise<string>' is not assignable to type 'Probe'.
+  Type 'Promise<string>' is not assignable to type '"unknown" | "absent" | "present" | Promise<"unknown" | "absent" | "present">'.
+    Type 'Promise<string>' is not assignable to type 'Promise<"unknown" | "absent" | "present">'.
+      Type 'string' is not assignable to type '"unknown" | "absent" | "present"'.

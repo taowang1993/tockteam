@@ -1,0 +1,29 @@
+✔ rejected tool transitions leave the private journal unchanged (92.223458ms)
+✔ release works with no tools, is idempotent, and sequential tool IDs are unique (202.537625ms)
+✔ a journal append from another writer invalidates the retained writer without overwriting it (46.657667ms)
+✔ malformed, linked, oversized, noncanonical, partial and conflicting journals report unknown (372.185541ms)
+✔ missing or malformed base ownership still throws, while deleted release history becomes unknown (65.212417ms)
+✔ valid-looking receipts cannot change tool identity, process group or sequential ownership (245.339417ms)
+✔ new activity operations remain pinned to the original ownership pair (20.265166ms)
+✔ build activity is durable before a tool launches and releases only after every tool is terminal (173.1585ms)
+✔ inspection returns a frozen stable base-record and workspace-root pin without creating missing storage (53.948292ms)
+✔ inspection pins paired complete bytes even when an edit retains the same file size (56.567708ms)
+✔ inspection and retained writers reject replaced namespaces while preserving the displaced records (91.74275ms)
+✔ inspection pins exact namespace bytes across a same-size canonical replacement (43.279875ms)
+✔ inspection rejects replacement of the selected workspace root without following a symlink (74.975291ms)
+✔ released records remain inspectable, but their original writer is retired (98.926667ms)
+✔ an unmatched marker or registry member invalidates inspection without repairing either copy (106.903667ms)
+✔ recovery inspection returns a frozen stable full-custody pin and journal digest (67.48225ms)
+✔ each valid activity transition invalidates the preceding exact recovery snapshot (133.059083ms)
+✔ deleted or malformed journal receipts cannot produce a recovery snapshot (94.567208ms)
+✔ advisory readiness across an awaited presence check cannot keep changed activity current (85.055875ms)
+✔ paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot (209.225083ms)
+✔ malformed IDs and absent registries fail without creating inspection state (1.039ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1108.432

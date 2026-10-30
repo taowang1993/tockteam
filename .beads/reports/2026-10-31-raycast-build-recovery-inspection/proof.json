@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "base": "07e122dbdf919328a8dbe666ce0056de68654546",
+  "pins": [
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 27889,
+      "sha256": "b27717602ccda2cf28f9cf370b11abc459d3dbf39abf415205e3f546e626a6b7"
+    },
+    {
+      "path": "tests/user-raycast-build-recovery-inspection.test.ts",
+      "bytes": 8573,
+      "sha256": "162a65bbf2a036e2e84b9db277d13788e7044f6cab9a028927f6a05fc8158f4d"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "build-recovery-inspection-red.tap",
+      "bytes": 6815,
+      "sha256": "a7ab4a967bab5e2fbbdf5a3c393a992d2e01789a25614f9b0941d59131c77b64"
+    },
+    {
+      "path": "build-recovery-inspection-green.tap",
+      "bytes": 2262,
+      "sha256": "975807ce90904919dd06d1305590022dd14369836f980224ad9920ed86ba3518"
+    },
+    {
+      "path": "build-recovery-inspection-final.tap",
+      "bytes": 1313,
+      "sha256": "3c320741e19cb76486462dada968730664d5b59dd2a5f185f1b4e906df13a969"
+    },
+    {
+      "path": "build-recovery-inspection-parent.tap",
+      "bytes": 19286,
+      "sha256": "8561a9b6b2d49403692825446d2d06e347b42d39a171614532cb2ea134c4a60b"
+    },
+    {
+      "path": "build-recovery-inspection-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-recovery-inspection-parent-integration.tap",
+      "bytes": 1563,
+      "sha256": "bd50c928d21ff9e787770333f907062332507da2dc9b400e26ba40bcec49db38"
+    },
+    {
+      "path": "build-recovery-inspection-parent-final.tap",
+      "bytes": 22378,
+      "sha256": "bb08344b718d60e18edb5ac7dafee3cb4c546b7f34ca05d9b54966748dbb293d"
+    },
+    {
+      "path": "build-recovery-inspection-parent-final-tsc.txt",
+      "bytes": 451,
+      "sha256": "5cc51ca47b044b0194cbdbb996d3d7c3db90651125709f4050c0b37e5c521698"
+    },
+    {
+      "path": "build-recovery-inspection-parent-final-r2.tap",
+      "bytes": 22392,
+      "sha256": "15b796df7a09126294cb874493385715acbece5c6dc54975154eb7a38bcf83cc"
+    },
+    {
+      "path": "build-recovery-inspection-parent-final-r2-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-recovery-inspection-independent-final.tap",
+      "bytes": 2300,
+      "sha256": "27b220f2b2e2c75b5bfd8a30e188c4007dc9b00f0085d2e9156a427a4b4b2b19"
+    },
+    {
+      "path": "build-recovery-inspection-typed-final.tap",
+      "bytes": 729,
+      "sha256": "cd723e31e32bbbb86843e588fe8dc3215eb83e7429fe4953cfb55666878b0956"
+    }
+  ],
+  "checks": {
+    "parent": 95,
+    "independent": 21,
+    "typeOnlyFollowup": 6,
+    "typecheckExitCode": 0,
+    "whitespaceExitCode": 0,
+    "sourceFindings": 0,
+    "testFindingsFixed": 2,
+    "allThreeReviewReferences": true,
+    "actualOsPresenceChecked": false,
+    "claimsImplemented": false,
+    "removalImplemented": false,
+    "fullGoalComplete": false
+  }
+}
