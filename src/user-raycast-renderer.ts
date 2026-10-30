@@ -4,6 +4,7 @@ import { createUserRaycastToasts } from './user-raycast-toast-renderer.ts'
 import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts'
 import { createUserRaycastInstallations } from './launcher-user-raycast-installations.ts'
 import { createUserRaycastRefreshSettings } from './launcher-user-raycast-refresh-settings.ts'
+import { createUserRaycastCommandAliases } from './launcher-user-raycast-command-aliases.ts'
 import { createUserRaycastPreferencesEditor } from './launcher-user-raycast-preferences.ts'
 import { createUserRaycastAllDayControl, createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
 import { isUserRaycastFileNames } from './user-raycast-files.ts'
@@ -188,6 +189,29 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       } finally { selecting = false }
     })
   })
+  const reloadDetails = () => {
+    if (disposed || busy || preferencesBusy || preferences.opened) return
+    void execute(async () => {
+      const operation = operationRevision
+      let next: UserRaycastStatus
+      try { next = await bridge.userRaycastState() }
+      catch (error) { if (!disposed && operation === operationRevision) markRefreshSettingsUnavailable(); throw error }
+      if (disposed || operation !== operationRevision) return
+      if (next.selectedId !== state.selectedId || next.digest !== state.digest || next.enabled !== state.enabled || next.installed !== state.installed) applyInstallation(next)
+      else {
+        if (next.candidate?.digest !== state.candidate?.digest || next.sourceCandidate?.digest !== state.sourceCandidate?.digest) reviewed = reviewedSource = removing = false
+        state = next
+      }
+    })
+  }
+  const commandAliases = createUserRaycastCommandAliases(document, async request => {
+    if (disposed || busy || preferencesBusy || preferences.opened) throw Error('The nickname editor is unavailable')
+    await execute(async () => {
+      const operation = operationRevision
+      const next = await bridge.userRaycastCommandAliasUpdate(request)
+      if (!disposed && operation === operationRevision) applyInstallation(next)
+    }, { rethrow: true })
+  }, reloadDetails)
   const refreshSettings = createUserRaycastRefreshSettings(document, (selection, command, enabled) => {
     if (disposed || busy || preferencesBusy || preferences.opened) return
     void execute(async () => {
@@ -203,24 +227,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         throw error
       }
     })
-  }, () => {
-    if (disposed || busy || preferencesBusy || preferences.opened) return
-    void execute(async () => {
-      const operation = operationRevision
-      let next: UserRaycastStatus
-      try { next = await bridge.userRaycastState() }
-      catch (error) { if (!disposed && operation === operationRevision) markRefreshSettingsUnavailable(); throw error }
-      if (disposed || operation !== operationRevision) return
-      if (next.selectedId !== state.selectedId || next.digest !== state.digest || next.enabled !== state.enabled || next.installed !== state.installed) applyInstallation(next)
-      else {
-        if (next.candidate?.digest !== state.candidate?.digest || next.sourceCandidate?.digest !== state.sourceCandidate?.digest) reviewed = reviewedSource = removing = false
-        state = next
-      }
-    })
-  })
+  }, reloadDetails)
   if (options.presentation === 'feedback') element.append(feedback)
   else if (options.presentation === 'command') element.append(close, title, commandSubtitle, preferences.element, feedback, rendered)
-  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, refreshSettings.element, preferences.element, feedback, rendered)
+  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, commandAliases.element, refreshSettings.element, preferences.element, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false, selecting = false, acceptViews = true
   let operationRevision = 0
@@ -306,15 +316,29 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     error: error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') },
   })
   element.append(toasts.element)
-  const execute = async (action: () => Promise<unknown> | void): Promise<void> => {
+  const execute = async (action: () => Promise<unknown> | void, execution: Readonly<{ rethrow?: boolean }> = {}): Promise<void> => {
     const argumentFocus = argumentInputs.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const installationFocus = installations.element.contains(document.activeElement)
     const refreshFocus = refreshSettings.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
+    const aliasFocus = commandAliases.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const feedbackAtStart = feedbackRevision, operation = ++operationRevision
     busy = true; paint()
     try { await action(); if (!disposed && operation === operationRevision && feedbackRevision === feedbackAtStart && (!state.enabled || runtimeMode() !== 'menu-bar') && !(runtimeMode() === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error], [data-item-icon-error], [data-action-icon-error]')) setFeedback('') }
-    catch (error) { if (!disposed && operation === operationRevision) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed', 'alert') }
-    finally { if (!disposed && operation === operationRevision) { busy = false; paint(); if (document.activeElement === document.body) { if (argumentFocus?.isConnected) argumentFocus.focus(); else if (refreshFocus?.isConnected && refreshSettings.element.contains(refreshFocus)) refreshFocus.focus(); else if (refreshFocus) refreshSettings.focus(); else if (installationFocus) installations.focus() } } }
+    catch (error) {
+      if (!disposed && operation === operationRevision) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed', 'alert')
+      if (execution.rethrow) throw error
+    } finally {
+      if (!disposed && operation === operationRevision) {
+        busy = false; paint()
+        if (document.activeElement === document.body) {
+          if (argumentFocus?.isConnected) argumentFocus.focus()
+          else if (aliasFocus?.isConnected) aliasFocus.focus()
+          else if (refreshFocus?.isConnected && refreshSettings.element.contains(refreshFocus)) refreshFocus.focus()
+          else if (refreshFocus) refreshSettings.focus()
+          else if (installationFocus) installations.focus()
+        }
+      }
+    }
   }
   const paintSubtitle = (): void => {
     const launch = running?.launch ?? state.launch
@@ -331,6 +355,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     toasts.setBlocked(!active || preferences.opened)
     paintSubtitle()
     if (options.presentation) return
+    commandAliases.update(state, busy || preferencesBusy || preferences.opened)
+    if (preferences.opened) commandAliases.element.hidden = true
     refreshSettings.update(state, busy || preferencesBusy || preferences.opened)
     if (preferences.opened) refreshSettings.element.hidden = true
     argumentInputs.update(state.launch, busy || preferencesBusy || !state.installed || !state.enabled, state.launchError)
@@ -1644,5 +1670,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; commandAliases.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }
