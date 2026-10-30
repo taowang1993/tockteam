@@ -178,3 +178,29 @@ test('close revokes keys immediately and awaits the cancelled admitted dispatch'
     assert.throws(() => f.registrations.synchronize([first], () => true), /closed/i)
   } finally { gate.resolve(); await f.registrations.close() }
 })
+
+test('a pending input intent remains bound to its exact registration after dispatch and cannot revive after replacement', async () => {
+  const f = fixture(async () => {})
+  try {
+    f.registrations.synchronize([first, second], () => true)
+    const current = f.registrations.captureBinding(first)
+    assert.equal(typeof current, 'function')
+    f.callbacks.get(first.accelerator)!()
+    await tick()
+    assert.equal(current!(), true, 'a completed dispatch can leave a current form awaiting input')
+    f.registrations.synchronize([second, first], () => true)
+    assert.equal(current!(), true)
+    f.registrations.synchronize([second], () => true)
+    assert.equal(current!(), false)
+    f.registrations.synchronize([first, second], () => true)
+    assert.equal(current!(), false, 'readding the same spelling creates another registration owner')
+    const fresh = f.registrations.captureBinding(first)!
+    assert.equal(fresh(), true)
+    f.registrations.setPaused(true)
+    assert.equal(fresh(), false)
+    f.registrations.setPaused(false)
+    assert.equal(fresh(), false)
+    assert.equal(f.registrations.captureBinding({ ...first, command: 'unregistered' }), undefined)
+    assert.equal(f.registrations.captureBinding({ ...first, accelerator: 'cmd+alt+t' }), undefined)
+  } finally { await f.registrations.close() }
+})

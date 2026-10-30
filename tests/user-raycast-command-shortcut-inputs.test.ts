@@ -45,6 +45,18 @@ test('an explicit shortcut prepares the fresh command row and inputs without sel
   assert.equal(existsSync(f.marker), false)
 })
 
+test('shortcut preparation returns one coherent immutable target and input definition snapshot', async t => {
+  const f = await fixture(t), prepared = await f.provider.prepareShortcut(f.choice, () => true)
+  assert.equal(prepared.mode, 'view')
+  assert.equal(prepared.info.installationId, f.choice.installationId)
+  assert.equal(prepared.info.launch.command, f.choice.command)
+  assert.equal(prepared.info.fallback, false)
+  assert.deepEqual(JSON.parse(prepared.item.defaultAction.argument), { installationId: prepared.info.installationId, command: prepared.info.launch.command, digest: prepared.info.launch.digest })
+  assert.equal(prepared.info.launch.arguments.length, 3)
+  assert.ok(Object.isFrozen(prepared) && Object.isFrozen(prepared.info) && Object.isFrozen(prepared.info.launch.arguments))
+  assert.equal(existsSync(f.marker), false)
+})
+
 test('a hidden shortcut target uses opaque actions and the existing required, dropdown and password input path', async t => {
   const f = await fixture(t), otherSource = mkdtempSync(join(f.root, 'other-source-'))
   writeFileSync(join(otherSource, 'package.json'), JSON.stringify({ name: 'other-management', title: 'Other Management', commands: [{ name: 'other', mode: 'view' }] }))

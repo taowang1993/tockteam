@@ -5,6 +5,7 @@ import { snapshotLauncherCommandShortcuts } from './launcher-command-shortcuts.t
 import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import type { UserRaycastInstalledCommand } from './user-raycast-install.ts'
 import { isLauncherImageUrl } from './launcher-image-url.ts'
+import { snapshotUserRaycastRootCommandInfo, type UserRaycastRootCommandInfo } from './user-raycast-contract.ts'
 
 export const USER_RAYCAST_SEARCH_SOURCE = 'User Extensions'
 export const USER_RAYCAST_SEARCH_HANDLER = 'user-raycast-command'
@@ -15,6 +16,11 @@ const ENABLE_REFRESH = 'user-raycast-enable-refresh', DISABLE_REFRESH = 'user-ra
 const REFRESH_NOW = 'user-raycast-refresh-now'
 type CommandTarget = LauncherCommandFallback & Readonly<{ digest: string }>
 type AvailableCommand = Extract<UserRaycastInstalledCommand, { launch: unknown }>
+export type UserRaycastShortcutTarget = Readonly<{
+  item: LauncherInternalResultItem
+  info: UserRaycastRootCommandInfo
+  mode: 'view' | 'no-view' | 'menu-bar'
+}>
 type IconScan = Readonly<{ image: (png: Buffer | undefined, isCurrent: () => boolean) => Promise<string | undefined> }>
 type Options = Readonly<{
   readFallbacks: () => unknown
@@ -127,23 +133,30 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
         handlerKey: fallback ? USER_RAYCAST_FALLBACK_HANDLER : USER_RAYCAST_SEARCH_HANDLER, acceptsCommandInput: true }),
     })
   }
+  /** The Host caller still owns saved-binding and window fences at publication and launch. */
+  const prepareShortcut = async (value: unknown, isCurrent: () => boolean): Promise<UserRaycastShortcutTarget> => {
+    const choice = snapshotLauncherCommandShortcuts([value])?.[0]
+    if (!choice || typeof isCurrent !== 'function') throw Error('Invalid command shortcut')
+    const current = () => { if (!isCurrent()) throw Error('Shortcut command owner changed') }
+    current()
+    const scan = iconScan(), inventory = (scan ? catalog()?.entry(choice.installationId, { launcherArtwork: true }) : catalog()?.entry(choice.installationId))?.inventory
+    current()
+    if (!inventory?.enabled) throw Error('Shortcut command is unavailable')
+    const command = inventory.commands.find(command => command.command === choice.command && command.launch)
+    if (!command?.launch || !command.mode) throw Error('Shortcut command is unavailable')
+    const imageUrl = await originalIcon(command, scan, current)
+    current()
+    const info = snapshotUserRaycastRootCommandInfo({ installationId: choice.installationId, launch: command.launch, fallback: false,
+      ...(command.mode === 'menu-bar' ? { savesInputs: true } : {}) })
+    if (!info) throw Error('Shortcut command metadata is unavailable')
+    // This explicit target shares ordinary input/admission; it does not retire either search scan.
+    return Object.freeze({ item: row(choice.installationId, inventory.candidate.title, command, undefined, false, imageUrl), info, mode: command.mode })
+  }
   return Object.freeze({
     get lastError() { return lastError },
-    /** The Host caller still owns saved-binding and window fences at publication and launch. */
+    prepareShortcut,
     async shortcutRow(value: unknown, isCurrent: () => boolean): Promise<LauncherInternalResultItem> {
-      const choice = snapshotLauncherCommandShortcuts([value])?.[0]
-      if (!choice || typeof isCurrent !== 'function') throw Error('Invalid command shortcut')
-      const current = () => { if (!isCurrent()) throw Error('Shortcut command owner changed') }
-      current()
-      const scan = iconScan(), inventory = (scan ? catalog()?.entry(choice.installationId, { launcherArtwork: true }) : catalog()?.entry(choice.installationId))?.inventory
-      current()
-      if (!inventory?.enabled) throw Error('Shortcut command is unavailable')
-      const command = inventory.commands.find(command => command.command === choice.command && command.launch)
-      if (!command?.launch || !command.mode) throw Error('Shortcut command is unavailable')
-      const imageUrl = await originalIcon(command, scan, current)
-      current()
-      // This explicit target shares ordinary input/admission; it does not retire either search scan.
-      return row(choice.installationId, inventory.candidate.title, command, undefined, false, imageUrl)
+      return (await prepareShortcut(value, isCurrent)).item
     },
     async loadIndexedItems(signal?: AbortSignal): Promise<readonly LauncherInternalResultItem[]> {
       const sequence = ++scanSequence

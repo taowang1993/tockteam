@@ -1,0 +1,24 @@
+TAP version 13
+# Subtest: a registered shortcut opens one owned frame and transfers its admitted action to the existing command preparation
+not ok 1 - a registered shortcut opens one owned frame and transfers its admitted action to the existing command preparation
+  ---
+  duration_ms: 89.030833
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-intents.test.ts:13:1'
+  failureType: 'testCodeFailure'
+  error: 'Shortcut intent is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.open (file:///Users/taowang/projects/tockteam/src/launcher-command-shortcut-intents.ts:34:138)
+    Object.execute (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-intents.test.ts:23:42)
+    file:///Users/taowang/projects/tockteam/src/launcher-command-shortcut-registrations.ts:37:38
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 187.13675

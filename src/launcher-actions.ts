@@ -212,6 +212,12 @@ export class LauncherActionStore {
     return this.currentResultSets.get(ownerKey(owner))
   }
 
+  /** Host publication can require an idle owner without changing accepted actions. */
+  hasActive(owner: LauncherActionOwner): boolean {
+    assertOwner(owner)
+    return [...this.activeActions.values()].some(record => sameOwner(record.owner, owner))
+  }
+
   /** Read-only metadata uses the same unconsumed action lease as invocation. */
   inspect(input: Readonly<{ actionId: string; owner: LauncherActionOwner; resultSetId: string }>): LauncherActionRecord {
     if (typeof input.resultSetId !== 'string' || !RESULT_SET_ID_PATTERN.test(input.resultSetId) || input.resultSetId.length > MAX_RESULT_SET_ID_LENGTH) throw new Error('Malformed launcher result set ID')

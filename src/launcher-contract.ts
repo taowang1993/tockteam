@@ -358,7 +358,7 @@ function parsePublicAction(value: unknown): asserts value is LauncherPublicActio
   }
 }
 
-function parsePublicItem(value: unknown): asserts value is LauncherPublicResultItem {
+export function parsePublicItem(value: unknown): asserts value is LauncherPublicResultItem {
   const refreshDescriptor = isRecord(value) && Object.hasOwn(value, 'backgroundRefresh')
     ? Object.getOwnPropertyDescriptor(value, 'backgroundRefresh')
     : undefined
@@ -403,6 +403,10 @@ function parseLauncherSearchSection(value: unknown): LauncherSearchSection {
     id: value.id as LauncherSearchSectionId,
     items: Object.freeze(value.items),
   })
+}
+
+export function isLauncherResultSetId(value: unknown): value is string {
+  return typeof value === 'string' && value.length <= MAX_RESULT_SET_ID_LENGTH && RESULT_SET_ID_PATTERN.test(value)
 }
 
 export function parseLauncherSearchResponse(value: unknown): LauncherSearchResponse {

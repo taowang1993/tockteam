@@ -80,6 +80,13 @@ export function createLauncherCommandShortcutRegistrations(options: Options) {
     if (errors.length) throw new AggregateError(errors, 'Command shortcut cleanup could not be confirmed')
   }
   return Object.freeze({
+    /** Pending Host input can outlive dispatch, while retaining this exact acquired registration. */
+    captureBinding: (value: unknown): (() => boolean) | undefined => {
+      const binding = snapshotLauncherCommandShortcuts([value])?.[0]
+      const registration = binding && owned.get(binding.accelerator)
+      if (!binding || !registration || !sameCommand(binding, registration.binding) || !current(registration)) return
+      return () => current(registration)
+    },
     synchronize: (value: unknown, isAvailable: (binding: LauncherCommandShortcut) => boolean): readonly LauncherCommandShortcutRegistration[] => {
       if (closed) throw Error('Command shortcuts are closed')
       const snapshot = snapshotLauncherCommandShortcuts(value)
