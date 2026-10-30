@@ -1,0 +1,16 @@
+✖ saved command shortcuts survive backup, restore and cold reopen without changing the launcher shortcut (3.632959ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.175208
+
+✖ failing tests:
+
+test at tests/launcher-command-shortcut-persistence.test.ts:10:1
+✖ saved command shortcuts survive backup, restore and cold reopen without changing the launcher shortcut (3.632959ms)
+  Error: Invalid TockLauncher setting update
+      at file:///Users/taowang/projects/tockteam/src/launcher-persistence.ts:595:160

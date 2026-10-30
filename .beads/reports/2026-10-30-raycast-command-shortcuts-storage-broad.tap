@@ -1,0 +1,647 @@
+TAP version 13
+# Subtest: a nickname edit does not rediscover installed commands or native providers
+ok 1 - a nickname edit does not rediscover installed commands or native providers
+  ---
+  duration_ms: 0.44275
+  type: 'test'
+  ...
+# Subtest: command nicknames round-trip through settings without becoming a generic renderer write
+ok 2 - command nicknames round-trip through settings without becoming a generic renderer write
+  ---
+  duration_ms: 1.186917
+  type: 'test'
+  ...
+# Subtest: saved command nicknames survive cold settings reopen and reset without changing favorites
+ok 3 - saved command nicknames survive cold settings reopen and reset without changing favorites
+  ---
+  duration_ms: 130.559291
+  type: 'test'
+  ...
+# Subtest: an edit queued behind a settings replacement preserves the replacement
+ok 4 - an edit queued behind a settings replacement preserves the replacement
+  ---
+  duration_ms: 51.77725
+  type: 'test'
+  ...
+# Subtest: a queued nickname write snapshots caller data and refuses a retired owner
+ok 5 - a queued nickname write snapshots caller data and refuses a retired owner
+  ---
+  duration_ms: 47.249
+  type: 'test'
+  ...
+# Subtest: failed or cancelled persistence keeps the current nickname choices
+ok 6 - failed or cancelled persistence keeps the current nickname choices
+  ---
+  duration_ms: 0.383083
+  type: 'test'
+  ...
+# Subtest: snapshots a valid command alias without retaining caller data
+ok 7 - snapshots a valid command alias without retaining caller data
+  ---
+  duration_ms: 0.836125
+  type: 'test'
+  ...
+# Subtest: accepts Unicode aliases within both bounds and plain or null-prototype records
+ok 8 - accepts Unicode aliases within both bounds and plain or null-prototype records
+  ---
+  duration_ms: 0.1805
+  type: 'test'
+  ...
+# Subtest: rejects invalid selectors, aliases, duplicate selectors, and oversized input
+ok 9 - rejects invalid selectors, aliases, duplicate selectors, and oversized input
+  ---
+  duration_ms: 0.226667
+  type: 'test'
+  ...
+# Subtest: rejects sparse, subclassed, extended, symbol-keyed, and accessor arrays without invoking getters
+ok 10 - rejects sparse, subclassed, extended, symbol-keyed, and accessor arrays without invoking getters
+  ---
+  duration_ms: 0.111375
+  type: 'test'
+  ...
+# Subtest: rejects records with extra or symbol keys
+ok 11 - rejects records with extra or symbol keys
+  ---
+  duration_ms: 0.0805
+  type: 'test'
+  ...
+# Subtest: explicit removal retires all owned display choices while retaining other installation slots
+ok 12 - explicit removal retires all owned display choices while retaining other installation slots
+  ---
+  duration_ms: 451.768083
+  type: 'test'
+  ...
+# Subtest: queued removal revalidates selected installation before publishing display-choice cleanup
+ok 13 - queued removal revalidates selected installation before publishing display-choice cleanup
+  ---
+  duration_ms: 354.458709
+  type: 'test'
+  ...
+# Subtest: retirement removes only matching command display choices in one settings update
+ok 14 - retirement removes only matching command display choices in one settings update
+  ---
+  duration_ms: 2.033416
+  type: 'test'
+  ...
+# Subtest: failed removal restores each unchanged field without overwriting a newer field
+ok 15 - failed removal restores each unchanged field without overwriting a newer field
+  ---
+  duration_ms: 0.569709
+  type: 'test'
+  ...
+# Subtest: settings persistence failure prevents installation removal
+ok 16 - settings persistence failure prevents installation removal
+  ---
+  duration_ms: 0.280542
+  type: 'test'
+  ...
+# Subtest: retirement rejects an already stale owner and restores settings if ownership changes after preparation
+ok 17 - retirement rejects an already stale owner and restores settings if ownership changes after preparation
+  ---
+  duration_ms: 0.299667
+  type: 'test'
+  ...
+# Subtest: recovery read and write failures retain both the removal cause and recovery diagnostic
+    # Subtest: read failure
+    ok 1 - read failure
+      ---
+      duration_ms: 0.810167
+      type: 'test'
+      ...
+    # Subtest: write failure
+    ok 2 - write failure
+      ---
+      duration_ms: 0.248417
+      type: 'test'
+      ...
+    1..2
+ok 18 - recovery read and write failures retain both the removal cause and recovery diagnostic
+  ---
+  duration_ms: 1.293375
+  type: 'test'
+  ...
+# Subtest: recovery error message is a stable user-facing diagnostic
+ok 19 - recovery error message is a stable user-facing diagnostic
+  ---
+  duration_ms: 0.075375
+  type: 'test'
+  ...
+# Subtest: removing an installation without display references does not write unrelated settings
+ok 20 - removing an installation without display references does not write unrelated settings
+  ---
+  duration_ms: 0.150417
+  type: 'test'
+  ...
+# Subtest: unreadable display choices and an aborted settings owner prevent deletion
+ok 21 - unreadable display choices and an aborted settings owner prevent deletion
+  ---
+  duration_ms: 0.24225
+  type: 'test'
+  ...
+# Subtest: failed removal preserves newer shortcut choices while recovering other unchanged fields
+ok 22 - failed removal preserves newer shortcut choices while recovering other unchanged fields
+  ---
+  duration_ms: 0.289375
+  type: 'test'
+  ...
+# Subtest: invalid saved shortcut choices prevent removal before settings or installation changes
+ok 23 - invalid saved shortcut choices prevent removal before settings or installation changes
+  ---
+  duration_ms: 0.19975
+  type: 'test'
+  ...
+# Subtest: a failed settings notification retains write and recovery diagnostics without deleting the installation
+ok 24 - a failed settings notification retains write and recovery diagnostics without deleting the installation
+  ---
+  duration_ms: 0.368334
+  type: 'test'
+  ...
+# Subtest: command shortcuts are typed backup metadata with a dedicated write owner
+ok 25 - command shortcuts are typed backup metadata with a dedicated write owner
+  ---
+  duration_ms: 1.776292
+  type: 'test'
+  ...
+# Subtest: saved command shortcuts survive backup, restore and cold reopen without changing the launcher shortcut
+ok 26 - saved command shortcuts survive backup, restore and cold reopen without changing the launcher shortcut
+  ---
+  duration_ms: 216.432833
+  type: 'test'
+  ...
+# Subtest: invalid imported command shortcuts cannot partially replace settings or saved choices
+ok 27 - invalid imported command shortcuts cannot partially replace settings or saved choices
+  ---
+  duration_ms: 116.967458
+  type: 'test'
+  ...
+# Subtest: a queued write snapshots the complete next and prior shortcut rosters
+ok 28 - a queued write snapshots the complete next and prior shortcut rosters
+  ---
+  duration_ms: 1.477917
+  type: 'test'
+  ...
+# Subtest: a stale full prior roster rejects before writing or publishing changed settings
+ok 29 - a stale full prior roster rejects before writing or publishing changed settings
+  ---
+  duration_ms: 0.421084
+  type: 'test'
+  ...
+# Subtest: invalid, duplicate, and reserved bindings are rejected before entering the settings queue
+ok 30 - invalid, duplicate, and reserved bindings are rejected before entering the settings queue
+  ---
+  duration_ms: 0.273125
+  type: 'test'
+  ...
+# Subtest: retired owner or aborted signal before queued dispatch causes no write
+ok 31 - retired owner or aborted signal before queued dispatch causes no write
+  ---
+  duration_ms: 0.228375
+  type: 'test'
+  ...
+# Subtest: lost ownership after persistence reports uncertainty but retains the durable choice
+ok 32 - lost ownership after persistence reports uncertainty but retains the durable choice
+  ---
+  duration_ms: 0.7595
+  type: 'test'
+  ...
+# Subtest: failed persistence calls changed and preserves prior bindings; clearing one retains the rest
+ok 33 - failed persistence calls changed and preserves prior bindings; clearing one retains the rest
+  ---
+  duration_ms: 0.276792
+  type: 'test'
+  ...
+# Subtest: normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+ok 34 - normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+  ---
+  duration_ms: 0.842625
+  type: 'test'
+  ...
+# Subtest: rejects ambiguous, incomplete, unsafe and unsupported accelerators
+ok 35 - rejects ambiguous, incomplete, unsafe and unsupported accelerators
+  ---
+  duration_ms: 0.1435
+  type: 'test'
+  ...
+# Subtest: covers the finite key set and maps US shifted punctuation without a second Shift
+ok 36 - covers the finite key set and maps US shifted punctuation without a second Shift
+  ---
+  duration_ms: 11.935
+  type: 'test'
+  ...
+# Subtest: snapshots exact canonical rows into detached frozen records
+ok 37 - snapshots exact canonical rows into detached frozen records
+  ---
+  duration_ms: 0.725167
+  type: 'test'
+  ...
+# Subtest: accepts the bounded 512-entry roster and rejects 513 entries
+ok 38 - accepts the bounded 512-entry roster and rejects 513 entries
+  ---
+  duration_ms: 1.829166
+  type: 'test'
+  ...
+# Subtest: rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+ok 39 - rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+  ---
+  duration_ms: 0.468417
+  type: 'test'
+  ...
+# Subtest: rejects hostile input traps without invoking row getters
+ok 40 - rejects hostile input traps without invoking row getters
+  ---
+  duration_ms: 0.095291
+  type: 'test'
+  ...
+# Subtest: explicit removal prunes only the exact installation appearance and preserves the other display choices
+ok 41 - explicit removal prunes only the exact installation appearance and preserves the other display choices
+  ---
+  duration_ms: 1.656292
+  type: 'test'
+  ...
+# Subtest: failed removal restores unchanged settings but preserves a newer appearance choice
+ok 42 - failed removal restores unchanged settings but preserves a newer appearance choice
+  ---
+  duration_ms: 0.757167
+  type: 'test'
+  ...
+# Subtest: malformed saved appearance blocks deletion before persistence
+ok 43 - malformed saved appearance blocks deletion before persistence
+  ---
+  duration_ms: 0.249125
+  type: 'test'
+  ...
+# Subtest: removal with no owned appearance or display references performs no settings write
+ok 44 - removal with no owned appearance or display references performs no settings write
+  ---
+  duration_ms: 0.144708
+  type: 'test'
+  ...
+# Subtest: extension appearance choices are backed-up internal metadata with an owned update route
+ok 45 - extension appearance choices are backed-up internal metadata with an owned update route
+  ---
+  duration_ms: 1.485
+  type: 'test'
+  ...
+# Subtest: appearance choices default empty, update and reset one installation, and survive cold reopen
+ok 46 - appearance choices default empty, update and reset one installation, and survive cold reopen
+  ---
+  duration_ms: 161.66875
+  type: 'test'
+  ...
+# Subtest: a full appearance roster can update and reset existing choices before admitting another installation
+ok 47 - a full appearance roster can update and reset existing choices before admitting another installation
+  ---
+  duration_ms: 172.39275
+  type: 'test'
+  ...
+# Subtest: queued appearance writes snapshot caller data and reject full-roster or prior-value conflicts
+ok 48 - queued appearance writes snapshot caller data and reject full-roster or prior-value conflicts
+  ---
+  duration_ms: 95.757459
+  type: 'test'
+  ...
+# Subtest: stale and aborted owners prevent appearance persistence
+ok 49 - stale and aborted owners prevent appearance persistence
+  ---
+  duration_ms: 30.775416
+  type: 'test'
+  ...
+# Subtest: prepare receives an immutable snapshot, then rechecks owner and complete settings state
+ok 50 - prepare receives an immutable snapshot, then rechecks owner and complete settings state
+  ---
+  duration_ms: 57.859708
+  type: 'test'
+  ...
+# Subtest: a preparation result is discarded if the complete saved roster changed before persistence
+ok 51 - a preparation result is discarded if the complete saved roster changed before persistence
+  ---
+  duration_ms: 69.318166
+  type: 'test'
+  ...
+# Subtest: failed storage and lost post-write confirmation notify the actual appearance state
+ok 52 - failed storage and lost post-write confirmation notify the actual appearance state
+  ---
+  duration_ms: 23.024333
+  type: 'test'
+  ...
+# Subtest: ranking persistence survives restart, recovers its validated backup, and resets independently
+ok 53 - ranking persistence survives restart, recovers its validated backup, and resets independently
+  ---
+  duration_ms: 250.208042
+  type: 'test'
+  ...
+# Subtest: reset recovery never restores cleared secrets, history, or favorites
+ok 54 - reset recovery never restores cleared secrets, history, or favorites
+  ---
+  duration_ms: 236.333333
+  type: 'test'
+  ...
+# Subtest: app name aliases survive restart while malformed alias data is rejected
+ok 55 - app name aliases survive restart while malformed alias data is rejected
+  ---
+  duration_ms: 22.892083
+  type: 'test'
+  ...
+# Subtest: reset fences a queued ranking write from restoring cleared usage
+ok 56 - reset fences a queued ranking write from restoring cleared usage
+  ---
+  duration_ms: 71.913208
+  type: 'test'
+  ...
+# Subtest: a reset canceled before it starts preserves Recent history and later usage across restart
+ok 57 - a reset canceled before it starts preserves Recent history and later usage across restart
+  ---
+  duration_ms: 63.032458
+  type: 'test'
+  ...
+# Subtest: usage queued behind a reset survives cancellation but cannot undo an accepted reset
+ok 58 - usage queued behind a reset survives cancellation but cannot undo an accepted reset
+  ---
+  duration_ms: 66.916292
+  type: 'test'
+  ...
+# Subtest: invalid ranking persistence falls back to empty without damaging other launcher artifacts
+ok 59 - invalid ranking persistence falls back to empty without damaging other launcher artifacts
+  ---
+  duration_ms: 42.887125
+  type: 'test'
+  ...
+# Subtest: startup removes stale negligible ranking entries from the managed artifact
+ok 60 - startup removes stale negligible ranking entries from the managed artifact
+  ---
+  duration_ms: 47.880208
+  type: 'test'
+  ...
+# Subtest: persistence tolerates only unsupported Windows directory fsync after committing the file
+ok 61 - persistence tolerates only unsupported Windows directory fsync after committing the file
+  ---
+  duration_ms: 0.199292
+  type: 'test'
+  ...
+# Subtest: settings export preserves user directory permissions and rejects symlink parents
+ok 62 - settings export preserves user directory permissions and rejects symlink parents
+  ---
+  duration_ms: 14.718542
+  type: 'test'
+  ...
+# Subtest: managed persistence rejects a pre-existing launcher symlink
+ok 63 - managed persistence rejects a pre-existing launcher symlink
+  ---
+  duration_ms: 2.967375
+  type: 'test'
+  ...
+# Subtest: persistence survives restart, encrypts secrets, strips index image data, and recovers backups
+ok 64 - persistence survives restart, encrypts secrets, strips index image data, and recovers backups
+  ---
+  duration_ms: 72.639
+  type: 'test'
+  ...
+# Subtest: external settings accepts regular files, preserves replacement, and fails closed on unsupported writes
+ok 65 - external settings accepts regular files, preserves replacement, and fails closed on unsupported writes
+  ---
+  duration_ms: 126.724042
+  type: 'test'
+  ...
+# Subtest: external settings cannot be exported over the active grant or a hard-link alias
+ok 66 - external settings cannot be exported over the active grant or a hard-link alias
+  ---
+  duration_ms: 12.6165
+  type: 'test'
+  ...
+# Subtest: exports cannot overwrite managed launcher state or adopt it as an external file
+ok 67 - exports cannot overwrite managed launcher state or adopt it as an external file
+  ---
+  duration_ms: 7.762209
+  type: 'test'
+  ...
+# Subtest: same-inode external edits are preserved and revoke stale launcher state
+ok 68 - same-inode external edits are preserved and revoke stale launcher state
+  ---
+  duration_ms: 27.396541
+  type: 'test'
+  ...
+# Subtest: startup rejects an external grant whose canonical parent metadata changed
+ok 69 - startup rejects an external grant whose canonical parent metadata changed
+  ---
+  duration_ms: 11.619416
+  type: 'test'
+  ...
+# Subtest: startup completes a journaled external settings replacement
+ok 70 - startup completes a journaled external settings replacement
+  ---
+  duration_ms: 28.903458
+  type: 'test'
+  ...
+# Subtest: external folder grant drift falls back to managed folders before later writes
+ok 71 - external folder grant drift falls back to managed folders before later writes
+  ---
+  duration_ms: 33.29175
+  type: 'test'
+  ...
+# Subtest: history records serialize and disabled history rejects injected or imported queries
+ok 72 - history records serialize and disabled history rejects injected or imported queries
+  ---
+  duration_ms: 75.154
+  type: 'test'
+  ...
+# Subtest: provider log text stays readable in settings and survives restart
+ok 73 - provider log text stays readable in settings and survives restart
+  ---
+  duration_ms: 23.758291
+  type: 'test'
+  ...
+# Subtest: logs recover independently when the primary contains renderer-unsafe text
+ok 74 - logs recover independently when the primary contains renderer-unsafe text
+  ---
+  duration_ms: 10.696084
+  type: 'test'
+  ...
+# Subtest: artifact backups retain the last validated settings bytes
+ok 75 - artifact backups retain the last validated settings bytes
+  ---
+  duration_ms: 45.376333
+  type: 'test'
+  ...
+# Subtest: index and external recovery retain only last validated artifacts
+ok 76 - index and external recovery retain only last validated artifacts
+  ---
+  duration_ms: 164.69
+  type: 'test'
+  ...
+# Subtest: secure storage failure is fail-closed and reset removes the envelope
+ok 77 - secure storage failure is fail-closed and reset removes the envelope
+  ---
+  duration_ms: 17.51775
+  type: 'test'
+  ...
+# Subtest: TockLauncher keeps the generated 100-row catalog and exact 107-key runtime manifest
+ok 78 - TockLauncher keeps the generated 100-row catalog and exact 107-key runtime manifest
+  ---
+  duration_ms: 10.506417
+  type: 'test'
+  ...
+# Subtest: full generated catalog metadata stays locked to its reviewed golden digest
+ok 79 - full generated catalog metadata stays locked to its reviewed golden digest
+  ---
+  duration_ms: 0.433208
+  type: 'test'
+  ...
+# Subtest: every catalog default resolves or remains absent across bounded platform contexts
+ok 80 - every catalog default resolves or remains absent across bounded platform contexts
+  ---
+  duration_ms: 7.289666
+  type: 'test'
+  ...
+# Subtest: every manifest representative passes its bounded validator and malformed values fail
+ok 81 - every manifest representative passes its bounded validator and malformed values fail
+  ---
+  duration_ms: 1.659916
+  type: 'test'
+  ...
+# Subtest: snapshot parser rejects secret, browser identity, invalid values, and mutable output
+ok 82 - snapshot parser rejects secret, browser identity, invalid values, and mutable output
+  ---
+  duration_ms: 0.33225
+  type: 'test'
+  ...
+# Subtest: Windows network folder settings survive updates, disk parsing and snapshots
+ok 83 - Windows network folder settings survive updates, disk parsing and snapshots
+  ---
+  duration_ms: 0.313083
+  type: 'test'
+  ...
+# Subtest: settings strings have Chinese translations instead of English fallback text
+ok 84 - settings strings have Chinese translations instead of English fallback text
+  ---
+  duration_ms: 0.514917
+  type: 'test'
+  ...
+# Subtest: settings model projects bounded renderer interaction preferences
+ok 85 - settings model projects bounded renderer interaction preferences
+  ---
+  duration_ms: 0.885875
+  type: 'test'
+  ...
+# Subtest: settings model starts with the Tockbot search chrome
+ok 86 - settings model starts with the Tockbot search chrome
+  ---
+  duration_ms: 0.17675
+  type: 'test'
+  ...
+# Subtest: settings snapshot merge preserves dirty values over an external reload
+ok 87 - settings snapshot merge preserves dirty values over an external reload
+  ---
+  duration_ms: 0.079209
+  type: 'test'
+  ...
+# Subtest: settings model never projects queries while history is disabled
+ok 88 - settings model never projects queries while history is disabled
+  ---
+  duration_ms: 0.065833
+  type: 'test'
+  ...
+# Subtest: settings replacement fences accepted core action persistence
+ok 89 - settings replacement fences accepted core action persistence
+  ---
+  duration_ms: 8.11275
+  type: 'test'
+  ...
+# Subtest: canceled settings replacement leaves later mutations available
+ok 90 - canceled settings replacement leaves later mutations available
+  ---
+  duration_ms: 0.14925
+  type: 'test'
+  ...
+# Subtest: failed secure relaunch recovery reopens the settings mutation gate
+ok 91 - failed secure relaunch recovery reopens the settings mutation gate
+  ---
+  duration_ms: 0.186083
+  type: 'test'
+  ...
+# Subtest: presentation settings skip provider rescans while provider settings retain them
+ok 92 - presentation settings skip provider rescans while provider settings retain them
+  ---
+  duration_ms: 0.081417
+  type: 'test'
+  ...
+# Subtest: settings operation bounds queued mutation work
+ok 93 - settings operation bounds queued mutation work
+  ---
+  duration_ms: 2.134167
+  type: 'test'
+  ...
+# Subtest: settings operation close drains accepted work and rejects new work
+ok 94 - settings operation close drains accepted work and rejects new work
+  ---
+  duration_ms: 0.521417
+  type: 'test'
+  ...
+# Subtest: launcher extension settings destination is finite and never executes a command
+ok 95 - launcher extension settings destination is finite and never executes a command
+  ---
+  duration_ms: 1.69825
+  type: 'test'
+  ...
+# Subtest: launcher IPC registration owns only dismiss and disposes idempotently
+ok 96 - launcher IPC registration owns only dismiss and disposes idempotently
+  ---
+  duration_ms: 0.407792
+  type: 'test'
+  ...
+# Subtest: launcher theme and settings operations remain owner-bound and strict
+ok 97 - launcher theme and settings operations remain owner-bound and strict
+  ---
+  duration_ms: 0.257542
+  type: 'test'
+  ...
+# Subtest: workbench settings handlers guard before parsing and keep native effects argument-free
+ok 98 - workbench settings handlers guard before parsing and keep native effects argument-free
+  ---
+  duration_ms: 0.565167
+  type: 'test'
+  ...
+# Subtest: workbench settings handlers replace path-bearing operation errors with a fixed renderer-safe failure
+ok 99 - workbench settings handlers replace path-bearing operation errors with a fixed renderer-safe failure
+  ---
+  duration_ms: 0.278458
+  type: 'test'
+  ...
+# Subtest: workbench launcher handlers deliver readiness, locale, and finite theme facts
+ok 100 - workbench launcher handlers deliver readiness, locale, and finite theme facts
+  ---
+  duration_ms: 0.183333
+  type: 'test'
+  ...
+# Subtest: stale workbench frames cannot mark the current generation ready or sync theme
+ok 101 - stale workbench frames cannot mark the current generation ready or sync theme
+  ---
+  duration_ms: 0.277875
+  type: 'test'
+  ...
+# Subtest: workbench launcher handlers guard before side effects and reject arguments
+ok 102 - workbench launcher handlers guard before side effects and reject arguments
+  ---
+  duration_ms: 0.231875
+  type: 'test'
+  ...
+# Subtest: a nickname travels from the management view through preload and IPC to storage and real command search
+ok 103 - a nickname travels from the management view through preload and IPC to storage and real command search
+  ---
+  duration_ms: 275.625833
+  type: 'test'
+  ...
+# Subtest: private disabled-install appearance roundtrip uses real preload, IPC, settings, selection and cached asset service
+ok 104 - private disabled-install appearance roundtrip uses real preload, IPC, settings, selection and cached asset service
+  ---
+  duration_ms: 489.550958
+  type: 'test'
+  ...
+1..104
+# tests 106
+# suites 0
+# pass 106
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1645.507292

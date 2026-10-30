@@ -44,7 +44,7 @@ const SETTINGS_STRINGS = [
 test('settings strings have Chinese translations instead of English fallback text', () => {
   for (const string of SETTINGS_STRINGS) assert.notEqual(launcherFixedText(string, 'zh-CN'), string, string)
   assert.equal(launcherCountText('zh-CN', 'savedSearches', 3, '3 saved searches currently visible to TockLauncher.'), 'TockLauncher 当前可见 3 条已保存搜索。')
-  assert.equal(launcherCountText('zh-CN', 'catalogRows', 100, '100 Rows · 106 Runtime Keys'), '100 行 · 106 个运行时键')
+  assert.equal(launcherCountText('zh-CN', 'catalogRows', 100, '100 Rows · 107 Runtime Keys'), '100 行 · 107 个运行时键')
   assert.match(settingsPage, /launcherCountText\(localeTag\(locale\), 'savedSearches'/u)
   assert.match(settingsPage, /launcherFixedText\('Current Version'\)/u)
   assert.equal(settingsPage.includes('>Save Key<'), false)

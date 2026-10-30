@@ -5,6 +5,7 @@ import { launcherTerminalDefaults, type LauncherTerminalId } from './launcher-te
 import { LAUNCHER_SETTINGS_CATALOG, launcherSettingCatalogEntry } from './launcher-setting-catalog.ts'
 import { LAUNCHER_HIDE_WINDOW_ON_DEFAULT } from './launcher-contract.ts'
 import { LAUNCHER_COMMAND_FALLBACK_SETTING } from './launcher-command-fallbacks.ts'
+import { LAUNCHER_COMMAND_SHORTCUT_SETTING } from './launcher-command-shortcuts.ts'
 
 export type LauncherDefaultContext = Readonly<{
   appDataPath?: string
@@ -31,6 +32,7 @@ export function resolveLauncherSettingDefault(key: string, context: LauncherDefa
   const discovery = LAUNCHER_DISCOVERY_DEFAULTS(context.platform, context.homePath, context.appDataPath ?? '', context.environment)
   switch (key) {
     case LAUNCHER_COMMAND_FALLBACK_SETTING: return []
+    case LAUNCHER_COMMAND_SHORTCUT_SETTING: return []
     case 'extension[ApplicationSearch].includeWindowsStoreApps': return discovery.ApplicationSearch.includeWindowsStoreApps
     case 'extension[ApplicationSearch].linuxFolders': return clone(discovery.ApplicationSearch.linuxFolders)
     case 'extension[ApplicationSearch].macOsFolders': return clone(discovery.ApplicationSearch.macOsFolders)

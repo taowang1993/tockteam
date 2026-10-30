@@ -1,0 +1,263 @@
+TAP version 13
+# Subtest: explicit removal retires all owned display choices while retaining other installation slots
+ok 1 - explicit removal retires all owned display choices while retaining other installation slots
+  ---
+  duration_ms: 173.178541
+  type: 'test'
+  ...
+# Subtest: queued removal revalidates selected installation before publishing display-choice cleanup
+ok 2 - queued removal revalidates selected installation before publishing display-choice cleanup
+  ---
+  duration_ms: 149.956833
+  type: 'test'
+  ...
+# Subtest: retirement removes only matching command display choices in one settings update
+ok 3 - retirement removes only matching command display choices in one settings update
+  ---
+  duration_ms: 2.332333
+  type: 'test'
+  ...
+# Subtest: failed removal restores each unchanged field without overwriting a newer field
+ok 4 - failed removal restores each unchanged field without overwriting a newer field
+  ---
+  duration_ms: 0.852833
+  type: 'test'
+  ...
+# Subtest: settings persistence failure prevents installation removal
+ok 5 - settings persistence failure prevents installation removal
+  ---
+  duration_ms: 0.31375
+  type: 'test'
+  ...
+# Subtest: retirement rejects an already stale owner and restores settings if ownership changes after preparation
+ok 6 - retirement rejects an already stale owner and restores settings if ownership changes after preparation
+  ---
+  duration_ms: 0.341875
+  type: 'test'
+  ...
+# Subtest: recovery read and write failures retain both the removal cause and recovery diagnostic
+    # Subtest: read failure
+    ok 1 - read failure
+      ---
+      duration_ms: 0.902458
+      type: 'test'
+      ...
+    # Subtest: write failure
+    ok 2 - write failure
+      ---
+      duration_ms: 0.293291
+      type: 'test'
+      ...
+    1..2
+ok 7 - recovery read and write failures retain both the removal cause and recovery diagnostic
+  ---
+  duration_ms: 1.461542
+  type: 'test'
+  ...
+# Subtest: recovery error message is a stable user-facing diagnostic
+ok 8 - recovery error message is a stable user-facing diagnostic
+  ---
+  duration_ms: 0.059
+  type: 'test'
+  ...
+# Subtest: removing an installation without display references does not write unrelated settings
+ok 9 - removing an installation without display references does not write unrelated settings
+  ---
+  duration_ms: 0.12525
+  type: 'test'
+  ...
+# Subtest: unreadable display choices and an aborted settings owner prevent deletion
+ok 10 - unreadable display choices and an aborted settings owner prevent deletion
+  ---
+  duration_ms: 0.202875
+  type: 'test'
+  ...
+# Subtest: failed removal preserves newer shortcut choices while recovering other unchanged fields
+ok 11 - failed removal preserves newer shortcut choices while recovering other unchanged fields
+  ---
+  duration_ms: 0.219917
+  type: 'test'
+  ...
+# Subtest: invalid saved shortcut choices prevent removal before settings or installation changes
+ok 12 - invalid saved shortcut choices prevent removal before settings or installation changes
+  ---
+  duration_ms: 0.250708
+  type: 'test'
+  ...
+# Subtest: a failed settings notification retains write and recovery diagnostics without deleting the installation
+ok 13 - a failed settings notification retains write and recovery diagnostics without deleting the installation
+  ---
+  duration_ms: 0.439375
+  type: 'test'
+  ...
+# Subtest: command shortcuts are typed backup metadata with a dedicated write owner
+ok 14 - command shortcuts are typed backup metadata with a dedicated write owner
+  ---
+  duration_ms: 1.848958
+  type: 'test'
+  ...
+# Subtest: saved command shortcuts survive backup, restore and cold reopen without changing the launcher shortcut
+ok 15 - saved command shortcuts survive backup, restore and cold reopen without changing the launcher shortcut
+  ---
+  duration_ms: 69.714292
+  type: 'test'
+  ...
+# Subtest: invalid imported command shortcuts cannot partially replace settings or saved choices
+ok 16 - invalid imported command shortcuts cannot partially replace settings or saved choices
+  ---
+  duration_ms: 42.157833
+  type: 'test'
+  ...
+# Subtest: a queued write snapshots the complete next and prior shortcut rosters
+ok 17 - a queued write snapshots the complete next and prior shortcut rosters
+  ---
+  duration_ms: 1.320333
+  type: 'test'
+  ...
+# Subtest: a stale full prior roster rejects before writing or publishing changed settings
+ok 18 - a stale full prior roster rejects before writing or publishing changed settings
+  ---
+  duration_ms: 0.386542
+  type: 'test'
+  ...
+# Subtest: invalid, duplicate, and reserved bindings are rejected before entering the settings queue
+ok 19 - invalid, duplicate, and reserved bindings are rejected before entering the settings queue
+  ---
+  duration_ms: 0.251
+  type: 'test'
+  ...
+# Subtest: retired owner or aborted signal before queued dispatch causes no write
+ok 20 - retired owner or aborted signal before queued dispatch causes no write
+  ---
+  duration_ms: 0.965083
+  type: 'test'
+  ...
+# Subtest: lost ownership after persistence reports uncertainty but retains the durable choice
+ok 21 - lost ownership after persistence reports uncertainty but retains the durable choice
+  ---
+  duration_ms: 0.131208
+  type: 'test'
+  ...
+# Subtest: failed persistence calls changed and preserves prior bindings; clearing one retains the rest
+ok 22 - failed persistence calls changed and preserves prior bindings; clearing one retains the rest
+  ---
+  duration_ms: 0.199416
+  type: 'test'
+  ...
+# Subtest: normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+ok 23 - normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+  ---
+  duration_ms: 0.764458
+  type: 'test'
+  ...
+# Subtest: rejects ambiguous, incomplete, unsafe and unsupported accelerators
+ok 24 - rejects ambiguous, incomplete, unsafe and unsupported accelerators
+  ---
+  duration_ms: 0.137042
+  type: 'test'
+  ...
+# Subtest: covers the finite key set and maps US shifted punctuation without a second Shift
+ok 25 - covers the finite key set and maps US shifted punctuation without a second Shift
+  ---
+  duration_ms: 2.107292
+  type: 'test'
+  ...
+# Subtest: snapshots exact canonical rows into detached frozen records
+ok 26 - snapshots exact canonical rows into detached frozen records
+  ---
+  duration_ms: 0.703
+  type: 'test'
+  ...
+# Subtest: accepts the bounded 512-entry roster and rejects 513 entries
+ok 27 - accepts the bounded 512-entry roster and rejects 513 entries
+  ---
+  duration_ms: 1.704084
+  type: 'test'
+  ...
+# Subtest: rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+ok 28 - rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+  ---
+  duration_ms: 0.453792
+  type: 'test'
+  ...
+# Subtest: rejects hostile input traps without invoking row getters
+ok 29 - rejects hostile input traps without invoking row getters
+  ---
+  duration_ms: 0.102333
+  type: 'test'
+  ...
+# Subtest: explicit removal prunes only the exact installation appearance and preserves the other display choices
+ok 30 - explicit removal prunes only the exact installation appearance and preserves the other display choices
+  ---
+  duration_ms: 2.272167
+  type: 'test'
+  ...
+# Subtest: failed removal restores unchanged settings but preserves a newer appearance choice
+ok 31 - failed removal restores unchanged settings but preserves a newer appearance choice
+  ---
+  duration_ms: 0.681458
+  type: 'test'
+  ...
+# Subtest: malformed saved appearance blocks deletion before persistence
+ok 32 - malformed saved appearance blocks deletion before persistence
+  ---
+  duration_ms: 0.325667
+  type: 'test'
+  ...
+# Subtest: removal with no owned appearance or display references performs no settings write
+ok 33 - removal with no owned appearance or display references performs no settings write
+  ---
+  duration_ms: 0.22025
+  type: 'test'
+  ...
+# Subtest: TockLauncher keeps the generated 100-row catalog and exact 107-key runtime manifest
+ok 34 - TockLauncher keeps the generated 100-row catalog and exact 107-key runtime manifest
+  ---
+  duration_ms: 0.905375
+  type: 'test'
+  ...
+# Subtest: full generated catalog metadata stays locked to its reviewed golden digest
+ok 35 - full generated catalog metadata stays locked to its reviewed golden digest
+  ---
+  duration_ms: 0.541333
+  type: 'test'
+  ...
+# Subtest: every catalog default resolves or remains absent across bounded platform contexts
+ok 36 - every catalog default resolves or remains absent across bounded platform contexts
+  ---
+  duration_ms: 4.020041
+  type: 'test'
+  ...
+# Subtest: every manifest representative passes its bounded validator and malformed values fail
+ok 37 - every manifest representative passes its bounded validator and malformed values fail
+  ---
+  duration_ms: 1.394834
+  type: 'test'
+  ...
+# Subtest: snapshot parser rejects secret, browser identity, invalid values, and mutable output
+ok 38 - snapshot parser rejects secret, browser identity, invalid values, and mutable output
+  ---
+  duration_ms: 0.24525
+  type: 'test'
+  ...
+# Subtest: Windows network folder settings survive updates, disk parsing and snapshots
+ok 39 - Windows network folder settings survive updates, disk parsing and snapshots
+  ---
+  duration_ms: 0.281291
+  type: 'test'
+  ...
+# Subtest: settings strings have Chinese translations instead of English fallback text
+ok 40 - settings strings have Chinese translations instead of English fallback text
+  ---
+  duration_ms: 0.497667
+  type: 'test'
+  ...
+1..40
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 441.422625

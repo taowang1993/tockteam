@@ -28,11 +28,13 @@ test('explicit removal retires all owned display choices while retaining other i
   await repository.updateSettings({
     favorites: [other, own, 'unavailable:kept'], 'searchEngine.excludedItems': [own, other, lookalike],
     'searchEngine.commandAliases': [{ installationId: installed.id, command: 'run', alias: 'Remove This' }, { installationId: 'b'.repeat(64), command: 'run', alias: 'Keep This' }],
+    'searchEngine.commandShortcuts': [{ installationId: installed.id, command: 'run', accelerator: 'Command+Alt+R' }, { installationId: 'b'.repeat(64), command: 'run', accelerator: 'Command+Alt+K' }],
   })
   await selection.mutate('remove', { id: installed.id, digest: prepared.digest }, () => true)
   assert.deepEqual(repository.getSetting('favorites', []), [other, 'unavailable:kept'])
   assert.deepEqual(repository.getSetting('searchEngine.excludedItems', []), [other, lookalike])
   assert.deepEqual(repository.getSetting('searchEngine.commandAliases', []), [{ installationId: 'b'.repeat(64), command: 'run', alias: 'Keep This' }])
+  assert.deepEqual(repository.getSetting('searchEngine.commandShortcuts', []), [{ installationId: 'b'.repeat(64), command: 'run', accelerator: 'Command+Alt+K' }])
   assert.equal(stopped, true)
   assert.equal(installed.install.status().installed, false)
   assert.equal(existsSync(marker), false)

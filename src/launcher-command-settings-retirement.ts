@@ -2,19 +2,21 @@ import type { LauncherPersistenceRepository } from './launcher-persistence.ts'
 import { LAUNCHER_COMMAND_ALIAS_SETTING, snapshotLauncherCommandAliases, type LauncherCommandAlias } from './launcher-command-aliases.ts'
 import { LAUNCHER_COMMAND_VISIBILITY_SETTING, snapshotLauncherExcludedItems } from './launcher-command-visibility-store.ts'
 import { LAUNCHER_EXTENSION_APPEARANCES_SETTING, snapshotLauncherExtensionAppearances, type LauncherExtensionAppearanceSetting } from './launcher-extension-appearances.ts'
+import { LAUNCHER_COMMAND_SHORTCUT_SETTING, snapshotLauncherCommandShortcuts, type LauncherCommandShortcut } from './launcher-command-shortcuts.ts'
 
 type Snapshot = Readonly<{
   favorites: readonly string[]
   'searchEngine.commandAliases': readonly LauncherCommandAlias[]
   'searchEngine.excludedItems': readonly string[]
   'searchEngine.extensionAppearances': readonly LauncherExtensionAppearanceSetting[]
+  'searchEngine.commandShortcuts': readonly LauncherCommandShortcut[]
 }>
 type Options = Readonly<{
   run: (operation: () => Promise<void>) => Promise<void>
   signal: () => AbortSignal
   changed: () => void
 }>
-const FIELDS = ['favorites', LAUNCHER_COMMAND_ALIAS_SETTING, LAUNCHER_COMMAND_VISIBILITY_SETTING, LAUNCHER_EXTENSION_APPEARANCES_SETTING] as const
+const FIELDS = ['favorites', LAUNCHER_COMMAND_ALIAS_SETTING, LAUNCHER_COMMAND_VISIBILITY_SETTING, LAUNCHER_EXTENSION_APPEARANCES_SETTING, LAUNCHER_COMMAND_SHORTCUT_SETTING] as const
 const equal = (left: unknown, right: unknown): boolean => JSON.stringify(left) === JSON.stringify(right)
 
 export const LAUNCHER_COMMAND_SETTINGS_RECOVERY_MESSAGE = 'Extension removal failed, and command display choices could not be restored. Reload the extension details before trying again.'
@@ -60,8 +62,9 @@ export function createLauncherCommandSettingsRetirement(repository: Pick<Launche
     const aliases = snapshotLauncherCommandAliases(repository.getSetting<unknown>(LAUNCHER_COMMAND_ALIAS_SETTING, []))
     const excluded = snapshotLauncherExcludedItems(repository.getSetting<unknown>(LAUNCHER_COMMAND_VISIBILITY_SETTING, []))
     const appearances = snapshotLauncherExtensionAppearances(repository.getSetting<unknown>(LAUNCHER_EXTENSION_APPEARANCES_SETTING, []))
-    if (!favorites || !aliases || !excluded || !appearances) throw Error('Command display choices could not be read before removal')
-    return { favorites, [LAUNCHER_COMMAND_ALIAS_SETTING]: aliases, [LAUNCHER_COMMAND_VISIBILITY_SETTING]: excluded, [LAUNCHER_EXTENSION_APPEARANCES_SETTING]: appearances }
+    const shortcuts = snapshotLauncherCommandShortcuts(repository.getSetting<unknown>(LAUNCHER_COMMAND_SHORTCUT_SETTING, []))
+    if (!favorites || !aliases || !excluded || !appearances || !shortcuts) throw Error('Command display choices could not be read before removal')
+    return { favorites, [LAUNCHER_COMMAND_ALIAS_SETTING]: aliases, [LAUNCHER_COMMAND_VISIBILITY_SETTING]: excluded, [LAUNCHER_EXTENSION_APPEARANCES_SETTING]: appearances, [LAUNCHER_COMMAND_SHORTCUT_SETTING]: shortcuts }
   }
   const persist = async (patch: Readonly<Record<string, unknown>>, signal?: AbortSignal): Promise<void> => {
     const failures: unknown[] = []
@@ -83,6 +86,7 @@ export function createLauncherCommandSettingsRetirement(repository: Pick<Launche
           [LAUNCHER_COMMAND_ALIAS_SETTING]: previous[LAUNCHER_COMMAND_ALIAS_SETTING].filter(alias => alias.installationId !== installationId),
           [LAUNCHER_COMMAND_VISIBILITY_SETTING]: previous[LAUNCHER_COMMAND_VISIBILITY_SETTING].filter(id => !id.startsWith(prefix)),
           [LAUNCHER_EXTENSION_APPEARANCES_SETTING]: previous[LAUNCHER_EXTENSION_APPEARANCES_SETTING].filter(row => row.installationId !== installationId),
+          [LAUNCHER_COMMAND_SHORTCUT_SETTING]: previous[LAUNCHER_COMMAND_SHORTCUT_SETTING].filter(row => row.installationId !== installationId),
         }
         const changed = FIELDS.filter(key => !equal(previous[key], next[key]))
         current()

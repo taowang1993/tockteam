@@ -8,6 +8,7 @@ import { LAUNCHER_COMMAND_FALLBACK_SETTING, snapshotLauncherCommandFallbacks } f
 import { LAUNCHER_COMMAND_ALIAS_SETTING, snapshotLauncherCommandAliases } from './launcher-command-aliases.ts'
 import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from './launcher-installed-command-visibility.ts'
 import { LAUNCHER_EXTENSION_APPEARANCES_SETTING, snapshotLauncherExtensionAppearances } from './launcher-extension-appearances.ts'
+import { LAUNCHER_COMMAND_SHORTCUT_SETTING, snapshotLauncherCommandShortcuts } from './launcher-command-shortcuts.ts'
 
 export { LAUNCHER_INTERNAL_SETTING_KEYS, LAUNCHER_SENSITIVE_SETTING_KEYS, LAUNCHER_MAIN_OWNED_SETTING_KEYS, LAUNCHER_RUNTIME_SETTING_KEYS }
 
@@ -256,6 +257,7 @@ export function isLauncherRendererSettingValue(key: string, value: unknown): boo
     case LAUNCHER_COMMAND_ALIAS_SETTING: return snapshotLauncherCommandAliases(value) !== undefined
     case LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING: return typeof value === 'boolean'
     case LAUNCHER_EXTENSION_APPEARANCES_SETTING: return snapshotLauncherExtensionAppearances(value) !== undefined
+    case LAUNCHER_COMMAND_SHORTCUT_SETTING: return snapshotLauncherCommandShortcuts(value) !== undefined
     case 'favorites':
     case 'searchEngine.excludedItems': return boundedStringArray(value, 50_000)
     default: return safeScalar(value)

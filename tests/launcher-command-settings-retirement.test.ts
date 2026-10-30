@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { LAUNCHER_COMMAND_ALIAS_SETTING } from '../src/launcher-command-aliases.ts'
 import { LAUNCHER_COMMAND_VISIBILITY_SETTING } from '../src/launcher-command-visibility-store.ts'
+import { LAUNCHER_COMMAND_SHORTCUT_SETTING } from '../src/launcher-command-shortcuts.ts'
 import { createLauncherCommandSettingsRetirement, LAUNCHER_COMMAND_SETTINGS_RECOVERY_MESSAGE } from '../src/launcher-command-settings-retirement.ts'
 
 const FAVORITES = 'favorites'
@@ -16,6 +17,10 @@ function fixture(overrides: Record<string, unknown> = {}) {
     ],
     [FAVORITES]: [commandId(id, 'run'), 'destination:keep'],
     [LAUNCHER_COMMAND_VISIBILITY_SETTING]: [commandId(id, 'hidden'), 'other-provider:hidden'],
+    [LAUNCHER_COMMAND_SHORTCUT_SETTING]: [
+      { installationId: id, command: 'run', accelerator: 'Command+Alt+R' },
+      { installationId: 'b'.repeat(64), command: 'run', accelerator: 'Command+Alt+K' },
+    ],
     ...overrides,
   }
   let updates = 0, changes = 0
@@ -37,6 +42,7 @@ test('retirement removes only matching command display choices in one settings u
     assert.deepEqual(f.values[LAUNCHER_COMMAND_ALIAS_SETTING], [{ installationId: 'b'.repeat(64), command: 'run', alias: 'Other Nickname' }])
     assert.deepEqual(f.values[FAVORITES], ['destination:keep'])
     assert.deepEqual(f.values[LAUNCHER_COMMAND_VISIBILITY_SETTING], ['other-provider:hidden'])
+    assert.deepEqual(f.values[LAUNCHER_COMMAND_SHORTCUT_SETTING], [{ installationId: 'b'.repeat(64), command: 'run', accelerator: 'Command+Alt+K' }])
   })
   assert.equal(removed, true)
   assert.equal(f.updates(), 1)
@@ -56,6 +62,10 @@ test('failed removal restores each unchanged field without overwriting a newer f
   ])
   assert.deepEqual(f.values[FAVORITES], newerFavorites)
   assert.deepEqual(f.values[LAUNCHER_COMMAND_VISIBILITY_SETTING], [commandId(id, 'hidden'), 'other-provider:hidden'])
+  assert.deepEqual(f.values[LAUNCHER_COMMAND_SHORTCUT_SETTING], [
+    { installationId: id, command: 'run', accelerator: 'Command+Alt+R' },
+    { installationId: 'b'.repeat(64), command: 'run', accelerator: 'Command+Alt+K' },
+  ])
   assert.equal(f.updates(), 2)
 })
 
@@ -125,7 +135,7 @@ test('recovery error message is a stable user-facing diagnostic', () => {
 })
 
 test('removing an installation without display references does not write unrelated settings', async () => {
-  const f = fixture({ [FAVORITES]: ['destination:keep'], [LAUNCHER_COMMAND_ALIAS_SETTING]: [], [LAUNCHER_COMMAND_VISIBILITY_SETTING]: ['other-provider:hidden'] })
+  const f = fixture({ [FAVORITES]: ['destination:keep'], [LAUNCHER_COMMAND_ALIAS_SETTING]: [], [LAUNCHER_COMMAND_VISIBILITY_SETTING]: ['other-provider:hidden'], [LAUNCHER_COMMAND_SHORTCUT_SETTING]: [] })
   let removed = false
   await f.retirement.retireInstallation(id, () => true, async () => { removed = true })
   assert.equal(removed, true)
@@ -145,6 +155,27 @@ test('unreadable display choices and an aborted settings owner prevent deletion'
   const store = createLauncherCommandSettingsRetirement(f.repository, { run: async operation => await operation(), signal: () => signal.signal, changed: () => {} })
   await assert.rejects(store.retireInstallation(id, () => true, async () => { removed = true }), /owner changed/u)
   assert.equal(removed, false)
+})
+
+test('failed removal preserves newer shortcut choices while recovering other unchanged fields', async () => {
+  const f = fixture(), previousFavorites = structuredClone(f.values[FAVORITES])
+  const newer = [{ installationId: 'legacy', command: 'other', accelerator: 'Control+Alt+O' }]
+  await assert.rejects(f.retirement.retireInstallation(id, () => true, async () => {
+    f.values[LAUNCHER_COMMAND_SHORTCUT_SETTING] = newer
+    throw Error('Removal failed')
+  }), /removal failed/i)
+  assert.deepEqual(f.values[LAUNCHER_COMMAND_SHORTCUT_SETTING], newer)
+  assert.deepEqual(f.values[FAVORITES], previousFavorites)
+  assert.equal(f.updates(), 2)
+})
+
+test('invalid saved shortcut choices prevent removal before settings or installation changes', async () => {
+  const f = fixture({ [LAUNCHER_COMMAND_SHORTCUT_SETTING]: [{ installationId: id, command: 'run', accelerator: 'Alt+Space' }] })
+  let removed = false
+  await assert.rejects(f.retirement.retireInstallation(id, () => true, async () => { removed = true }), /could not be read/u)
+  assert.equal(removed, false)
+  assert.equal(f.updates(), 0)
+  assert.equal(f.changes(), 0)
 })
 
 test('a failed settings notification retains write and recovery diagnostics without deleting the installation', async () => {

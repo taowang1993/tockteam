@@ -120,13 +120,14 @@ const valid: Readonly<Record<string, unknown>> = {
   'searchEngine.commandAliases': [],
   'searchEngine.showInstalledCommands': true,
   'searchEngine.extensionAppearances': [],
+  'searchEngine.commandShortcuts': [],
 }
 
-test('TockLauncher keeps the generated 100-row catalog and exact 106-key runtime manifest', () => {
+test('TockLauncher keeps the generated 100-row catalog and exact 107-key runtime manifest', () => {
   assert.equal(LAUNCHER_SETTINGS_CATALOG.length, 100)
-  assert.equal(LAUNCHER_RUNTIME_SETTING_KEYS.length, 106)
-  assert.equal(new Set(LAUNCHER_RUNTIME_SETTING_KEYS).size, 106)
-  assert.deepEqual(LAUNCHER_RUNTIME_SETTING_KEYS.slice(-6), ['favorites', 'searchEngine.excludedItems', 'searchEngine.commandFallbacks', 'searchEngine.commandAliases', 'searchEngine.showInstalledCommands', 'searchEngine.extensionAppearances'])
+  assert.equal(LAUNCHER_RUNTIME_SETTING_KEYS.length, 107)
+  assert.equal(new Set(LAUNCHER_RUNTIME_SETTING_KEYS).size, 107)
+  assert.deepEqual(LAUNCHER_RUNTIME_SETTING_KEYS.slice(-7), ['favorites', 'searchEngine.excludedItems', 'searchEngine.commandFallbacks', 'searchEngine.commandAliases', 'searchEngine.showInstalledCommands', 'searchEngine.extensionAppearances', 'searchEngine.commandShortcuts'])
   for (const key of LAUNCHER_RUNTIME_SETTING_KEYS) assert.ok(Object.hasOwn(valid, key), key)
 })
 
