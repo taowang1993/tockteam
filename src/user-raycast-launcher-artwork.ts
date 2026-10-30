@@ -9,12 +9,15 @@ function assetPath(value: unknown): string | undefined {
   return `assets/${value}`
 }
 
-function png(bytes: Buffer | undefined): Buffer | undefined {
-  if (!bytes || bytes.length < 45 || bytes.length > 65536) return
-  const width = bytes.readUInt32BE(16), height = bytes.readUInt32BE(20)
-  if (!width || !height || width > 1024 || height > 1024) return
-  const image = userRaycastMenuImageData(`data:image/png;base64,${bytes.toString('base64')}`, 4096)
-  return image?.encoded.startsWith('data:image/png;base64,') ? Buffer.from(image.encoded.slice(22), 'base64') : undefined
+export function snapshotUserRaycastLauncherPNG(value: unknown): Buffer | undefined {
+  try {
+    if (!Buffer.isBuffer(value) || !ArrayBuffer.isView(value) || value.length < 45 || value.length > 65536) return
+    const bytes = Buffer.from(value)
+    const width = bytes.readUInt32BE(16), height = bytes.readUInt32BE(20)
+    if (!width || !height || width > 1024 || height > 1024) return
+    const image = userRaycastMenuImageData(`data:image/png;base64,${bytes.toString('base64')}`, 4096)
+    return image?.encoded.startsWith('data:image/png;base64,') ? Buffer.from(image.encoded.slice(22), 'base64') : undefined
+  } catch { return }
 }
 
 /** Inert display bytes from one already authenticated snapshot; never reads a path. */
@@ -23,7 +26,7 @@ export function createUserRaycastLauncherArtwork(files: ReadonlyMap<string, Buff
   const read = (icon: unknown): Buffer | undefined => {
     const path = assetPath(icon)
     if (path === undefined) return
-    if (!cached.has(path)) cached.set(path, png(files.get(path)))
+    if (!cached.has(path)) cached.set(path, snapshotUserRaycastLauncherPNG(files.get(path)))
     return cached.get(path)
   }
   return (command: Readonly<{ icon?: unknown }>): UserRaycastLauncherArtwork => {

@@ -1,0 +1,502 @@
+TAP version 13
+# Subtest: appearance catalog exposes the pinned palette and snapshots a strict inert choice
+ok 1 - appearance catalog exposes the pinned palette and snapshots a strict inert choice
+  ---
+  duration_ms: 0.993875
+  type: 'test'
+  ...
+# Subtest: saved appearance list is detached, frozen, dense, bounded, and unique by installation
+ok 2 - saved appearance list is detached, frozen, dense, bounded, and unique by installation
+  ---
+  duration_ms: 1.138541
+  type: 'test'
+  ...
+# Subtest: appearance snapshots reject invalid selectors, symbols, tints, descriptors, arrays and hostile traps
+ok 3 - appearance snapshots reject invalid selectors, symbols, tints, descriptors, arrays and hostile traps
+  ---
+  duration_ms: 0.22875
+  type: 'test'
+  ...
+# Subtest: artwork rendering snapshots and sanitizes one PNG argument before native admission
+ok 4 - artwork rendering snapshots and sanitizes one PNG argument before native admission
+  ---
+  duration_ms: 2.651334
+  type: 'test'
+  ...
+# Subtest: bad artwork ABI or entry point disables only artwork while retaining symbol rendering
+ok 5 - bad artwork ABI or entry point disables only artwork while retaining symbol rendering
+  ---
+  duration_ms: 2.812334
+  type: 'test'
+  ...
+# Subtest: platform, process, path and packaged-file gates precede native loading
+ok 6 - platform, process, path and packaged-file gates precede native loading
+  ---
+  duration_ms: 2.269667
+  type: 'test'
+  ...
+# Subtest: invalid input, extra arguments and lost currentness never leak data or admit stale work
+ok 7 - invalid input, extra arguments and lost currentness never leak data or admit stale work
+  ---
+  duration_ms: 3.452292
+  type: 'test'
+  ...
+# Subtest: native throws and malformed image output resolve to a fixed generic failure
+ok 8 - native throws and malformed image output resolve to a fixed generic failure
+  ---
+  duration_ms: 2.998917
+  type: 'test'
+  ...
+# Subtest: loads the gated packaged bridge and returns canonical PNG data for an immutable symbol request
+ok 9 - loads the gated packaged bridge and returns canonical PNG data for an immutable symbol request
+  ---
+  duration_ms: 2.302666
+  type: 'test'
+  ...
+# Subtest: platform, process type, path, file identity and size gates fail before native load
+ok 10 - platform, process type, path, file identity and size gates fail before native load
+  ---
+  duration_ms: 3.372125
+  type: 'test'
+  ...
+# Subtest: ABI and entry-point validation happens after guarded native loading but before rendering
+ok 11 - ABI and entry-point validation happens after guarded native loading but before rendering
+  ---
+  duration_ms: 1.449084
+  type: 'test'
+  ...
+# Subtest: rejects malformed appearance data and checks currentness before and after asynchronous rendering
+ok 12 - rejects malformed appearance data and checks currentness before and after asynchronous rendering
+  ---
+  duration_ms: 2.643333
+  type: 'test'
+  ...
+# Subtest: invalid native image results are rejected with a fixed generic error
+ok 13 - invalid native image results are rejected with a fixed generic error
+  ---
+  duration_ms: 3.420208
+  type: 'test'
+  ...
+# Subtest: a separately approved extension survives cold selection without replacing or moving the existing installation
+ok 14 - a separately approved extension survives cold selection without replacing or moving the existing installation
+  ---
+  duration_ms: 191.53375
+  type: 'test'
+  ...
+# Subtest: cold selection preserves each installation’s enabled decision, private state, support and command subtitle
+ok 15 - cold selection preserves each installation’s enabled decision, private state, support and command subtitle
+  ---
+  duration_ms: 250.985375
+  type: 'test'
+  ...
+# Subtest: updating, recovering and removing one catalog member never touches another install or the legacy capsule
+ok 16 - updating, recovering and removing one catalog member never touches another install or the legacy capsule
+  ---
+  duration_ms: 470.095292
+  type: 'test'
+  ...
+# Subtest: a pre-existing legacy candidate for another namespace transfers reviewed bytes without rotating or relocating legacy data
+ok 17 - a pre-existing legacy candidate for another namespace transfers reviewed bytes without rotating or relocating legacy data
+  ---
+  duration_ms: 82.949417
+  type: 'test'
+  ...
+# Subtest: identical extension slugs with different declared creators have independent roots and exact resolution
+ok 18 - identical extension slugs with different declared creators have independent roots and exact resolution
+  ---
+  duration_ms: 84.186833
+  type: 'test'
+  ...
+# Subtest: historical legacy recovery cannot silently shadow an already installed exact namespace
+ok 19 - historical legacy recovery cannot silently shadow an already installed exact namespace
+  ---
+  duration_ms: 101.033625
+  type: 'test'
+  ...
+# Subtest: changed staged bytes and declined or stale digests cannot replace the active selection
+ok 20 - changed staged bytes and declined or stale digests cannot replace the active selection
+  ---
+  duration_ms: 59.572792
+  type: 'test'
+  ...
+# Subtest: a failed selected-pointer publication retains the approved disabled member and can retry without rotating it again
+ok 21 - a failed selected-pointer publication retains the approved disabled member and can retry without rotating it again
+  ---
+  duration_ms: 85.620917
+  type: 'test'
+  ...
+# Subtest: a legacy-origin same-namespace approval retries before-selection without repeating its rotation
+ok 22 - a legacy-origin same-namespace approval retries before-selection without repeating its rotation
+  ---
+  duration_ms: 80.573584
+  type: 'test'
+  ...
+# Subtest: a legacy-origin same-namespace approval retries after-selection without repeating its rotation
+ok 23 - a legacy-origin same-namespace approval retries after-selection without repeating its rotation
+  ---
+  duration_ms: 93.375917
+  type: 'test'
+  ...
+# Subtest: a legacy-origin different-namespace approval retries before-selection without repeating its rotation
+ok 24 - a legacy-origin different-namespace approval retries before-selection without repeating its rotation
+  ---
+  duration_ms: 194.059458
+  type: 'test'
+  ...
+# Subtest: a legacy-origin different-namespace approval retries after-selection without repeating its rotation
+ok 25 - a legacy-origin different-namespace approval retries after-selection without repeating its rotation
+  ---
+  duration_ms: 212.002458
+  type: 'test'
+  ...
+# Subtest: an unowned incomplete member does not hide known installations and is never adopted or overwritten on retry
+ok 26 - an unowned incomplete member does not hide known installations and is never adopted or overwritten on retry
+  ---
+  duration_ms: 67.881334
+  type: 'test'
+  ...
+# Subtest: concurrent review requests serialize their snapshots and a stale approval cannot replace the latest candidate
+ok 27 - concurrent review requests serialize their snapshots and a stale approval cannot replace the latest candidate
+  ---
+  duration_ms: 113.395917
+  type: 'test'
+  ...
+# Subtest: a blank catalog is read-only and never creates installation or state folders
+ok 28 - a blank catalog is read-only and never creates installation or state folders
+  ---
+  duration_ms: 14.98825
+  type: 'test'
+  ...
+# Subtest: an existing foreign catalog folder is never adopted, chmodded, replaced or cleaned up
+ok 29 - an existing foreign catalog folder is never adopted, chmodded, replaced or cleaned up
+  ---
+  duration_ms: 16.137959
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject base-link before changing any installation
+ok 30 - catalog mutations reject base-link before changing any installation
+  ---
+  duration_ms: 84.935875
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject selected-link before changing any installation
+ok 31 - catalog mutations reject selected-link before changing any installation
+  ---
+  duration_ms: 83.060875
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject pending-link before changing any installation
+ok 32 - catalog mutations reject pending-link before changing any installation
+  ---
+  duration_ms: 82.463084
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject selected-shape before changing any installation
+ok 33 - catalog mutations reject selected-shape before changing any installation
+  ---
+  duration_ms: 84.094958
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject pending-shape before changing any installation
+ok 34 - catalog mutations reject pending-shape before changing any installation
+  ---
+  duration_ms: 100.882542
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject member-link before changing any installation
+ok 35 - catalog mutations reject member-link before changing any installation
+  ---
+  duration_ms: 78.906417
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject ancestor-link before changing any installation
+ok 36 - catalog mutations reject ancestor-link before changing any installation
+  ---
+  duration_ms: 77.48775
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject oversized-selection before changing any installation
+ok 37 - catalog mutations reject oversized-selection before changing any installation
+  ---
+  duration_ms: 81.989375
+  type: 'test'
+  ...
+# Subtest: a copied member receipt cannot adopt a replacement directory with different native identity
+ok 38 - a copied member receipt cannot adopt a replacement directory with different native identity
+  ---
+  duration_ms: 80.166541
+  type: 'test'
+  ...
+# Subtest: a cold retry after approval and selection publication preserves the real previous version
+ok 39 - a cold retry after approval and selection publication preserves the real previous version
+  ---
+  duration_ms: 138.04925
+  type: 'test'
+  ...
+# Subtest: removal preserves unrelated loose files instead of recursively discarding an otherwise owned member folder
+ok 40 - removal preserves unrelated loose files instead of recursively discarding an otherwise owned member folder
+  ---
+  duration_ms: 94.058625
+  type: 'test'
+  ...
+# Subtest: valid but staged bytes from another namespace cannot be admitted into a bound member
+ok 41 - valid but staged bytes from another namespace cannot be admitted into a bound member
+  ---
+  duration_ms: 64.135458
+  type: 'test'
+  ...
+# Subtest: valid but applied bytes from another namespace cannot be admitted into a bound member
+ok 42 - valid but applied bytes from another namespace cannot be admitted into a bound member
+  ---
+  duration_ms: 90.565167
+  type: 'test'
+  ...
+# Subtest: an updated legacy review routes a different namespace into its own member instead of replacing legacy current
+ok 43 - an updated legacy review routes a different namespace into its own member instead of replacing legacy current
+  ---
+  duration_ms: 89.578959
+  type: 'test'
+  ...
+# Subtest: catalog identity and explicit selection do not depend on mutable private command state being readable
+ok 44 - catalog identity and explicit selection do not depend on mutable private command state being readable
+  ---
+  duration_ms: 98.430292
+  type: 'test'
+  ...
+# Subtest: catalog growth preserves readable installations at 95 entries with existing owned records
+ok 45 - catalog growth preserves readable installations at 95 entries with existing owned records
+  ---
+  duration_ms: 158.612916
+  type: 'test'
+  ...
+# Subtest: catalog growth preserves readable installations at 95 entries with missing owned records
+ok 46 - catalog growth preserves readable installations at 95 entries with missing owned records
+  ---
+  duration_ms: 106.852875
+  type: 'test'
+  ...
+# Subtest: catalog growth preserves readable installations at 96 entries with existing owned records
+ok 47 - catalog growth preserves readable installations at 96 entries with existing owned records
+  ---
+  duration_ms: 110.492875
+  type: 'test'
+  ...
+# Subtest: catalog growth preserves readable installations at 96 entries with missing owned records
+ok 48 - catalog growth preserves readable installations at 96 entries with missing owned records
+  ---
+  duration_ms: 106.102417
+  type: 'test'
+  ...
+# Subtest: legacy approval reserves both initially absent pointer records before consuming its stage at 95 entries
+ok 49 - legacy approval reserves both initially absent pointer records before consuming its stage at 95 entries
+  ---
+  duration_ms: 56.8345
+  type: 'test'
+  ...
+# Subtest: legacy approval reserves both initially absent pointer records before consuming its stage at 96 entries
+ok 50 - legacy approval reserves both initially absent pointer records before consuming its stage at 96 entries
+  ---
+  duration_ms: 58.30775
+  type: 'test'
+  ...
+# Subtest: the bounded catalog rejects extra installations without losing the current choice and explicit removal releases a slot
+ok 51 - the bounded catalog rejects extra installations without losing the current choice and explicit removal releases a slot
+  ---
+  duration_ms: 3750.549083
+  type: 'test'
+  ...
+# Subtest: discovery is bounded even when foreign directory entries are numerous and never prunes them automatically
+ok 52 - discovery is bounded even when foreign directory entries are numerous and never prunes them automatically
+  ---
+  duration_ms: 69.267208
+  type: 'test'
+  ...
+# Subtest: reviewed transfer pins staged bytes, invokes no command, and refuses changed input without replacing a receiver candidate
+ok 53 - reviewed transfer pins staged bytes, invokes no command, and refuses changed input without replacing a receiver candidate
+  ---
+  duration_ms: 27.526333
+  type: 'test'
+  ...
+# Subtest: an unknown creator is not silently resolved through the ignored author when an own owner is invalid
+ok 54 - an unknown creator is not silently resolved through the ignored author when an own owner is invalid
+  ---
+  duration_ms: 74.85425
+  type: 'test'
+  ...
+# Subtest: catalog roots cannot physically overlap through the supported macOS /tmp alias
+ok 55 - catalog roots cannot physically overlap through the supported macOS /tmp alias
+  ---
+  duration_ms: 15.831541
+  type: 'test'
+  ...
+# Subtest: catalog roots cannot physically overlap through the supported macOS /var alias
+ok 56 - catalog roots cannot physically overlap through the supported macOS /var alias
+  ---
+  duration_ms: 16.744708
+  type: 'test'
+  ...
+# Subtest: catalog roots cannot overlap or replace the legacy data tree
+ok 57 - catalog roots cannot overlap or replace the legacy data tree
+  ---
+  duration_ms: 15.750333
+  type: 'test'
+  ...
+# Subtest: reviewed commands are listed without execution, enablement or mutation of the saved primary
+ok 58 - reviewed commands are listed without execution, enablement or mutation of the saved primary
+  ---
+  duration_ms: 42.817125
+  type: 'test'
+  ...
+# Subtest: unbuilt and unsupported commands receive inert reasons without hiding healthy commands
+ok 59 - unbuilt and unsupported commands receive inert reasons without hiding healthy commands
+  ---
+  duration_ms: 24.328667
+  type: 'test'
+  ...
+# Subtest: legacy launch metadata still rejects invalid declared inputs before reading unrelated private state
+ok 60 - legacy launch metadata still rejects invalid declared inputs before reading unrelated private state
+  ---
+  duration_ms: 30.535584
+  type: 'test'
+  ...
+# Subtest: inventory refuses changed-target without adopting or rewriting it
+ok 61 - inventory refuses changed-target without adopting or rewriting it
+  ---
+  duration_ms: 34.588625
+  type: 'test'
+  ...
+# Subtest: inventory refuses changed-namespace without adopting or rewriting it
+ok 62 - inventory refuses changed-namespace without adopting or rewriting it
+  ---
+  duration_ms: 43.158292
+  type: 'test'
+  ...
+# Subtest: inventory refuses invalid-selection without adopting or rewriting it
+ok 63 - inventory refuses invalid-selection without adopting or rewriting it
+  ---
+  duration_ms: 31.292583
+  type: 'test'
+  ...
+# Subtest: inventory refuses extra-file without adopting or rewriting it
+ok 64 - inventory refuses extra-file without adopting or rewriting it
+  ---
+  duration_ms: 36.877167
+  type: 'test'
+  ...
+# Subtest: inventory refuses wrong-trust without adopting or rewriting it
+ok 65 - inventory refuses wrong-trust without adopting or rewriting it
+  ---
+  duration_ms: 38.681
+  type: 'test'
+  ...
+# Subtest: inventory refuses linked-trust without adopting or rewriting it
+ok 66 - inventory refuses linked-trust without adopting or rewriting it
+  ---
+  duration_ms: 37.035917
+  type: 'test'
+  ...
+# Subtest: namespace discovery preserves exact admitted owner precedence without inventing an author fallback
+ok 67 - namespace discovery preserves exact admitted owner precedence without inventing an author fallback
+  ---
+  duration_ms: 206.038417
+  type: 'test'
+  ...
+# Subtest: inventory snapshots and nested argument choices cannot be changed by their reader
+ok 68 - inventory snapshots and nested argument choices cannot be changed by their reader
+  ---
+  duration_ms: 40.058083
+  type: 'test'
+  ...
+# Subtest: cold inventory, update and recovery preserve existing state/support/cache ownership and command subtitle separation
+ok 69 - cold inventory, update and recovery preserve existing state/support/cache ownership and command subtitle separation
+  ---
+  duration_ms: 98.2545
+  type: 'test'
+  ...
+# Subtest: unreadable private subtitle data is not followed, overwritten, or mistaken for successful launch metadata
+ok 70 - unreadable private subtitle data is not followed, overwritten, or mistaken for successful launch metadata
+  ---
+  duration_ms: 21.014041
+  type: 'test'
+  ...
+# Subtest: invalid saved subtitles are distinguished from invalid manifest metadata without hiding healthy commands
+ok 71 - invalid saved subtitles are distinguished from invalid manifest metadata without hiding healthy commands
+  ---
+  duration_ms: 23.764833
+  type: 'test'
+  ...
+# Subtest: the complete bounded manifest is inventoried from one approved large bundle without importing commands
+ok 72 - the complete bounded manifest is inventoried from one approved large bundle without importing commands
+  ---
+  duration_ms: 292.922917
+  type: 'test'
+  ...
+# Subtest: artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+ok 73 - artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+  ---
+  duration_ms: 56.466541
+  type: 'test'
+  ...
+# Subtest: malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+ok 74 - malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+  ---
+  duration_ms: 43.715791
+  type: 'test'
+  ...
+# Subtest: artwork strips ancillary PNG metadata while preserving the admitted original file
+ok 75 - artwork strips ancillary PNG metadata while preserving the admitted original file
+  ---
+  duration_ms: 45.69475
+  type: 'test'
+  ...
+# Subtest: opt-in artwork performs the same file reads as ordinary fresh inventory
+ok 76 - opt-in artwork performs the same file reads as ordinary fresh inventory
+  ---
+  duration_ms: 34.478791
+  type: 'test'
+  ...
+# Subtest: unsafe icon locations never escape assets or use root fallback
+ok 77 - unsafe icon locations never escape assets or use root fallback
+  ---
+  duration_ms: 239.260209
+  type: 'test'
+  ...
+# Subtest: tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+ok 78 - tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+  ---
+  duration_ms: 37.472583
+  type: 'test'
+  ...
+# Subtest: catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+ok 79 - catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+  ---
+  duration_ms: 192.643291
+  type: 'test'
+  ...
+# Subtest: menu image defaults retain the 256-pixel raster limit while SVG callers can opt into 4096
+ok 80 - menu image defaults retain the 256-pixel raster limit while SVG callers can opt into 4096
+  ---
+  duration_ms: 1.569959
+  type: 'test'
+  ...
+# Subtest: PNG image data accepts the explicit 4096 side limit and rejects values beyond it
+ok 81 - PNG image data accepts the explicit 4096 side limit and rejects values beyond it
+  ---
+  duration_ms: 0.870583
+  type: 'test'
+  ...
+# Subtest: image data and raster helpers reject unsupported dimension options and malformed sources
+ok 82 - image data and raster helpers reject unsupported dimension options and malformed sources
+  ---
+  duration_ms: 0.20875
+  type: 'test'
+  ...
+1..82
+# tests 82
+# suites 0
+# pass 82
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8134.581791

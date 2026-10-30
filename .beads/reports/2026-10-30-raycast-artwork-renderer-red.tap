@@ -1,0 +1,65 @@
+✖ artwork rendering snapshots and sanitizes one PNG argument before native admission (1.49875ms)
+✖ missing artwork ABI disables only artwork while retaining symbol rendering (0.33075ms)
+✔ platform, process, path and packaged-file gates precede native loading (1.660209ms)
+✖ invalid input, extra arguments and lost currentness never leak data or admit stale work (0.485875ms)
+✖ native throws and malformed image output resolve to a fixed generic failure (0.40425ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97.338125
+
+✖ failing tests:
+
+test at tests/launcher-mac-artwork-renderer.test.ts:95:1
+✖ artwork rendering snapshots and sanitizes one PNG argument before native admission (1.49875ms)
+  TypeError: instance.renderArtwork is not a function
+      at Object.renderArtwork (file:///Users/taowang/projects/tockteam/tests/launcher-mac-artwork-renderer.test.ts:82:24)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-mac-artwork-renderer.test.ts:102:30)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests/launcher-mac-artwork-renderer.test.ts:115:1
+✖ missing artwork ABI disables only artwork while retaining symbol rendering (0.33075ms)
+  TypeError: instance.renderArtwork is not a function
+      at Object.renderArtwork (file:///Users/taowang/projects/tockteam/tests/launcher-mac-artwork-renderer.test.ts:82:24)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-mac-artwork-renderer.test.ts:117:35)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/launcher-mac-artwork-renderer.test.ts:137:1
+✖ invalid input, extra arguments and lost currentness never leak data or admit stale work (0.485875ms)
+  TypeError: instance.renderArtwork is not a function
+      at Object.renderArtwork (file:///Users/taowang/projects/tockteam/tests/launcher-mac-artwork-renderer.test.ts:82:24)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-mac-artwork-renderer.test.ts:146:37)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/launcher-mac-artwork-renderer.test.ts:156:1
+✖ native throws and malformed image output resolve to a fixed generic failure (0.40425ms)
+  TypeError: instance.renderArtwork is not a function
+      at Object.renderArtwork (file:///Users/taowang/projects/tockteam/tests/launcher-mac-artwork-renderer.test.ts:82:24)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-mac-artwork-renderer.test.ts:162:37)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
