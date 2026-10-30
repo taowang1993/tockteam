@@ -27,6 +27,14 @@ export type UserRaycastBuildRecoveryInspection = Readonly<UserRaycastBuildInspec
 /** Exclusive metadata coordination only; no worker, process or build-folder removal authority. */
 export type UserRaycastBuildRecoveryActorWriter = Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void }>
 export type UserRaycastBuildRecoveryClaim = Readonly<{ id: string; nonce: string; assertCurrent: () => void; beginActor: () => UserRaycastBuildRecoveryActorWriter; cancel: () => void }>
+export type UserRaycastBuildFileIdentity = Readonly<{ dev: string; ino: string; birth: string; uid: string; mode: string; nlink: string; size: string; modified: string; changed: string }>
+export type UserRaycastBuildRecoveryActor = Readonly<{ phase: 'none' }> | Readonly<{ phase: 'pending' | 'not-started'; id: string }>
+  | Readonly<{ phase: 'running' | 'stopped'; id: string; pid: number }>
+export type UserRaycastBuildRecoveryAdmissionPin = Readonly<{ id: string; nonce: string; base: UserRaycastBuildInspectionPin; activityDigest: string; evidenceDigest: string
+  claim: UserRaycastBuildFileIdentity; actorDirectory: UserRaycastBuildDirectoryIdentity; files: readonly Readonly<{ name: string; file: UserRaycastBuildFileIdentity }>[] }>
+/** Read-only correlation for a fresh worker; never a writer, process or cleanup capability. */
+export type UserRaycastBuildRecoveryAdmission = Readonly<{ info: UserRaycastBuildWorkspaceInfo; claimantPid: number; actor: UserRaycastBuildRecoveryActor
+  pin: UserRaycastBuildRecoveryAdmissionPin; assertCurrent: () => void }>
 type DirectoryIdentity = UserRaycastBuildDirectoryIdentity
 type Namespace = Readonly<{ version: 1; kind: 'tockteam-build-registry'; id: string; root: DirectoryIdentity; entries: DirectoryIdentity }>
 type Workspace = Readonly<UserRaycastBuildWorkspaceSource & { version: 1; kind: 'tockteam-build-workspace'; namespace: string; id: string
@@ -37,6 +45,7 @@ const validPid = (value: unknown): value is number => Number.isSafeInteger(value
 const validStage = (value: unknown): value is UserRaycastBuildToolStage => value === 'install' || value === 'build'
 const activity = (state: UserRaycastBuildActivity['state'], tools: readonly UserRaycastBuildToolInfo[]): UserRaycastBuildActivity => Object.freeze({ state, tools: Object.freeze([...tools]) })
 const failure = () => Error('Build workspace ownership changed or is unavailable')
+const guarded = <T>(work: () => T): T => { try { return work() } catch (cause) { throw Error(failure().message, { cause }) } }
 const same = (left: DirectoryIdentity, right: DirectoryIdentity) => left.dev === right.dev && left.ino === right.ino && left.birth === right.birth && left.uid === right.uid && left.mode === right.mode
 
 function record(value: unknown, keys: readonly string[]): Record<string, unknown> {
@@ -54,6 +63,12 @@ function identity(value: unknown): DirectoryIdentity {
   const row = record(value, ['dev', 'ino', 'birth', 'uid', 'mode'])
   if (Object.values(row).some(item => typeof item !== 'string' || !/^\d{1,30}$/u.test(item))) throw failure()
   return Object.freeze({ dev: row.dev as string, ino: row.ino as string, birth: row.birth as string, uid: row.uid as string, mode: row.mode as string })
+}
+function inspectionPin(value: unknown): UserRaycastBuildInspectionPin {
+  const row = record(value, ['id', 'namespaceDigest', 'recordDigest', 'root'])
+  if (typeof row.id !== 'string' || row.id.length !== 32 || !ID.test(row.id)
+    || ![row.namespaceDigest, row.recordDigest].every(value => typeof value === 'string' && value.length === 64 && DIGEST.test(value))) throw failure()
+  return Object.freeze({ id: row.id, namespaceDigest: row.namespaceDigest as string, recordDigest: row.recordDigest as string, root: identity(row.root) })
 }
 function source(value: unknown): UserRaycastBuildWorkspaceSource {
   const row = record(value, ['digest', 'command', 'title'])
@@ -117,7 +132,8 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
       || current.size !== stat.size || current.mode !== stat.mode || current.uid !== stat.uid || current.nlink !== stat.nlink) throw failure()
     return stat
   }
-  const read = (path: string): Buffer => {
+  type OwnedFile = Readonly<{ bytes: Buffer; proof: ReturnType<typeof checkedFile> }>
+  const readPinned = (path: string): OwnedFile => {
     const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
     try {
       const stat = checkedFile(fd, path), bytes = Buffer.alloc(Number(stat.size))
@@ -125,9 +141,15 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
       while (offset < bytes.length) { const count = readSync(fd, bytes, offset, bytes.length - offset, null); if (count === 0) throw failure(); offset += count }
       const current = checkedFile(fd, path)
       if (current.dev !== stat.dev || current.ino !== stat.ino || current.size !== stat.size || current.mtimeNs !== stat.mtimeNs || current.ctimeNs !== stat.ctimeNs) throw failure()
-      return bytes
+      return { bytes, proof: current }
     } finally { closeSync(fd) }
   }
+  const read = (path: string): Buffer => readPinned(path).bytes
+  const sameFile = (left: ReturnType<typeof checkedFile>, right: ReturnType<typeof checkedFile>) => left.dev === right.dev && left.ino === right.ino
+    && left.birthtimeNs === right.birthtimeNs && left.mode === right.mode && left.uid === right.uid && left.nlink === right.nlink
+    && left.size === right.size && left.mtimeNs === right.mtimeNs && left.ctimeNs === right.ctimeNs
+  const fileIdentity = (stat: ReturnType<typeof checkedFile>): UserRaycastBuildFileIdentity => Object.freeze({ dev: String(stat.dev), ino: String(stat.ino), birth: String(stat.birthtimeNs),
+    uid: String(stat.uid), mode: String(stat.mode), nlink: String(stat.nlink), size: String(stat.size), modified: String(stat.mtimeNs), changed: String(stat.ctimeNs) })
   const json = (bytes: Buffer): unknown => {
     const value: unknown = JSON.parse(bytes.toString('utf8'))
     if (!Buffer.from(`${JSON.stringify(value)}\n`).equals(bytes)) throw failure()
@@ -147,7 +169,6 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     syncDirectory(parentPath, proof)
     return written!
   }
-  type OwnedFile = Readonly<{ bytes: Buffer; proof: ReturnType<typeof checkedFile> }>
   const exactFile = (path: string, expected: OwnedFile) => {
     const check = () => {
       const stat = lstatSync(path, { bigint: true }), proof = expected.proof
@@ -334,6 +355,66 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     if (errors.length > 1) throw new AggregateError(errors, failure().message)
     return result!
   }
+  const inspectRecovery = (id: string): UserRaycastBuildRecoveryInspection => guarded(() => {
+    const base = inspectBase(id), selected = inspectActivity(id), files = selected.files
+    base.assertCurrent()
+    if (!files) throw failure()
+    const hash = createHash('sha256')
+    for (const [name, bytes] of [...files].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)) hash.update(`${name.length}:`).update(name).update(`${bytes.length}:`).update(bytes)
+    const inspected = Object.freeze({ info: base.info, pin: base.pin, activity: selected.value, activityDigest: hash.digest('hex'),
+      assertCurrent: () => {
+        base.assertCurrent()
+        const current = inspectActivity(id)
+        if (!current.files || !equalFiles(files, current.files)) throw failure()
+        base.assertCurrent()
+      } })
+    recoverySnapshots.add(inspected)
+    return inspected
+  })
+  const readActorFiles = (path: string, proof: DirectoryIdentity): Map<string, OwnedFile> => {
+    directory(path, true, proof)
+    const dir = opendirSync(path), names: string[] = []
+    try {
+      for (let row = dir.readSync(); row; row = dir.readSync()) {
+        if (names.length === 4 || !/^(?:intent|started|stopped|not-started)\.json$/u.test(row.name)) throw failure()
+        names.push(row.name)
+      }
+    } finally { dir.closeSync() }
+    const files = new Map(names.sort().map(name => [name, readPinned(join(path, name))]))
+    directory(path, true, proof)
+    return files
+  }
+  const decodeActor = (id: string, nonce: string, namespaceId: string, files: ReadonlyMap<string, OwnedFile>): UserRaycastBuildRecoveryActor => {
+    if (!files.size) return Object.freeze({ phase: 'none' })
+    const used = new Set<string>()
+    const event = (name: string, phase: string, withPid = false) => {
+      const file = files.get(name)
+      if (!file) throw failure()
+      const row = record(json(file.bytes), ['version', 'kind', 'namespace', 'workspace', 'claim', 'id', 'event', ...(withPid ? ['pid'] : [])])
+      if (row.version !== 1 || row.kind !== 'tockteam-build-recovery-actor' || row.namespace !== namespaceId || row.workspace !== id || row.claim !== nonce
+        || typeof row.id !== 'string' || row.id.length !== 32 || !ID.test(row.id) || row.event !== phase || withPid && !validPid(row.pid)) throw failure()
+      used.add(name)
+      return { id: row.id, ...(withPid ? { pid: row.pid as number } : {}) }
+    }
+    const intent = event('intent.json', 'intent')
+    let actor: UserRaycastBuildRecoveryActor = { phase: 'pending', id: intent.id }
+    if (files.has('started.json')) {
+      const started = event('started.json', 'started', true)
+      if (started.id !== intent.id) throw failure()
+      actor = { phase: 'running', id: intent.id, pid: started.pid! }
+      if (files.has('stopped.json')) {
+        const stopped = event('stopped.json', 'stopped', true)
+        if (stopped.id !== intent.id || stopped.pid !== started.pid) throw failure()
+        actor = { ...actor, phase: 'stopped' }
+      }
+    } else if (files.has('not-started.json')) {
+      const stopped = event('not-started.json', 'not-started')
+      if (stopped.id !== intent.id) throw failure()
+      actor = { phase: 'not-started', id: intent.id }
+    }
+    if (used.size !== files.size) throw failure()
+    return Object.freeze(actor)
+  }
   return Object.freeze({
     create(value: UserRaycastBuildWorkspaceSource): UserRaycastBuildWorkspaceLease {
       try {
@@ -410,26 +491,30 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     },
     read: (id: string) => readOwned(id),
     inspect: inspectBase,
-    inspectRecovery(id: string): UserRaycastBuildRecoveryInspection {
-      try {
-        const base = inspectBase(id), selected = inspectActivity(id), files = selected.files
-        base.assertCurrent()
-        if (!files) throw failure()
-        const hash = createHash('sha256')
-        for (const [name, bytes] of [...files].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)) {
-          hash.update(`${name.length}:`).update(name).update(`${bytes.length}:`).update(bytes)
-        }
-        const inspected = Object.freeze({ info: base.info, pin: base.pin, activity: selected.value, activityDigest: hash.digest('hex'),
-          assertCurrent: () => {
-            base.assertCurrent()
-            const current = inspectActivity(id)
-            if (!current.files || !equalFiles(files, current.files)) throw failure()
-            base.assertCurrent()
-          } })
-        recoverySnapshots.add(inspected)
-        return inspected
-      } catch { throw failure() }
-    },
+    inspectRecovery,
+    inspectRecoveryActor: (id: string, nonce: string): UserRaycastBuildRecoveryAdmission => guarded(() => {
+      if (typeof id !== 'string' || id.length !== 32 || !ID.test(id) || typeof nonce !== 'string' || nonce.length !== 32 || !ID.test(nonce)) throw failure()
+      const ns = loadNamespace(false), path = claimPath(id), claimFile = readPinned(path)
+      const row = record(json(claimFile.bytes), ['version', 'kind', 'namespace', 'workspace', 'nonce', 'claimantPid', 'createdAt', 'pin', 'activityDigest', 'actorDirectory'])
+      if (row.version !== 2 || row.kind !== 'tockteam-build-recovery-claim' || row.namespace !== ns.id || row.workspace !== id || row.nonce !== nonce
+        || !validPid(row.claimantPid) || !Number.isSafeInteger(row.createdAt) || (row.createdAt as number) < 0
+        || typeof row.activityDigest !== 'string' || row.activityDigest.length !== 64 || !DIGEST.test(row.activityDigest)) throw failure()
+      const base = inspectRecovery(id), selected = inspectionPin(row.pin), actorProof = identity(row.actorDirectory), folder = actorPath(id)
+      if (JSON.stringify(selected) !== JSON.stringify(base.pin) || row.activityDigest !== base.activityDigest) throw failure()
+      const files = readActorFiles(folder, actorProof), actor = decodeActor(id, nonce, ns.id, files)
+      const hash = createHash('sha256').update(`${claimFile.bytes.length}:`).update(claimFile.bytes)
+      for (const [name, file] of files) hash.update(`${name.length}:`).update(name).update(`${file.bytes.length}:`).update(file.bytes)
+      const pin = Object.freeze({ id, nonce, base: base.pin, activityDigest: base.activityDigest, evidenceDigest: hash.digest('hex'), claim: fileIdentity(claimFile.proof),
+        actorDirectory: actorProof, files: Object.freeze([...files].map(([name, file]) => Object.freeze({ name, file: fileIdentity(file.proof) }))) })
+      const assertCurrent = () => guarded(() => {
+        base.assertCurrent(); loadNamespace(false); exactFile(path, claimFile)
+        const current = readActorFiles(folder, actorProof)
+        if (current.size !== files.size || [...files].some(([name, file]) => !current.get(name)?.bytes.equals(file.bytes) || !sameFile(current.get(name)!.proof, file.proof))) throw failure()
+        exactFile(path, claimFile); base.assertCurrent(); loadNamespace(false)
+      })
+      assertCurrent()
+      return Object.freeze({ info: base.info, claimantPid: row.claimantPid as number, actor, pin, assertCurrent })
+    }),
     claimRecovery(snapshot: UserRaycastBuildRecoveryInspection): UserRaycastBuildRecoveryClaim {
       if (!snapshot || !recoverySnapshots.has(snapshot) || snapshot.activity.state === 'unknown'
         || snapshot.activity.tools.some(tool => tool.phase === 'pending')) throw failure()
@@ -477,9 +562,6 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
           const fullCurrent = () => {
             if (state !== 'active') throw failure()
             snapshot.assertCurrent(); metadataCurrent(); snapshot.assertCurrent()
-          }
-          const guarded = <T>(work: () => T): T => {
-            try { return work() } catch (cause) { throw Error(failure().message, { cause }) }
           }
           const appendActor = (name: string, value: unknown, coordination: Coordination) => {
             checkCoordination(id, coordination); metadataCurrent()
