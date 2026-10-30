@@ -218,6 +218,8 @@ import { createLauncherCoreSearch } from './launcher-core-search.ts'
 import { createLauncherCommandAliasStore } from './launcher-command-alias-store.ts'
 import { createLauncherCommandVisibilityStore } from './launcher-command-visibility-store.ts'
 import { createLauncherCommandSettingsRetirement, formatLauncherCommandSettingsRecoveryError } from './launcher-command-settings-retirement.ts'
+import { createLauncherInstalledCommandVisibilityStore } from './launcher-installed-command-visibility-store.ts'
+import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from './launcher-installed-command-visibility.ts'
 import { createLauncherLocalExtensions, resolveLauncherEnabledExtensionIds } from './launcher-local-extensions.ts'
 import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, LAUNCHER_LOCAL_EXTENSION_IDS } from './launcher-local-extension-config.ts'
 import type { LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'
@@ -1850,6 +1852,7 @@ function syncLauncherPersistentSets(core: ReturnType<typeof createLauncherCoreSe
     excludedItemIds: Array.isArray(excluded) ? excluded.filter(item => typeof item === 'string') : [],
     favoriteItemIds: Array.isArray(favorites) ? favorites.filter(item => typeof item === 'string') : [],
     commandAliases: repository.getSetting('searchEngine.commandAliases', []),
+    installedCommandsVisible: repository.getSetting(LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING, true),
   })
 }
 
@@ -2567,23 +2570,17 @@ function initializeLauncher(): void {
   const canIUseTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'can-i-use')
   if (process.platform === 'darwin') {
     userRaycastCatalog = new UserRaycastInstallCatalog({ root: join(app.getPath('userData'), 'launcher', 'user-raycast-catalog'), legacyRoot: join(app.getPath('userData'), 'launcher', 'user-raycast-install') })
+    const commandSettingsOperations = Object.freeze({
+      run: (operation: () => Promise<void>) => runLauncherSettingsOperation(operation, { mutation: true }),
+      signal: () => launcherInvalidationController.signal,
+      changed: () => launcherPersistentSetsSync?.(),
+    })
     userRaycastSelection = new UserRaycastInstallSelection({ catalog: userRaycastCatalog,
       close: async () => { await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
-      commandAliases: createLauncherCommandAliasStore(repository, {
-        run: operation => runLauncherSettingsOperation(operation, { mutation: true }),
-        signal: () => launcherInvalidationController.signal,
-        changed: () => launcherPersistentSetsSync?.(),
-      }),
-      commandVisibility: createLauncherCommandVisibilityStore(repository, {
-        run: operation => runLauncherSettingsOperation(operation, { mutation: true }),
-        signal: () => launcherInvalidationController.signal,
-        changed: () => launcherPersistentSetsSync?.(),
-      }),
-      retireCommandSettings: createLauncherCommandSettingsRetirement(repository, {
-        run: operation => runLauncherSettingsOperation(operation, { mutation: true }),
-        signal: () => launcherInvalidationController.signal,
-        changed: () => launcherPersistentSetsSync?.(),
-      }),
+      commandAliases: createLauncherCommandAliasStore(repository, commandSettingsOperations),
+      commandVisibility: createLauncherCommandVisibilityStore(repository, commandSettingsOperations),
+      retireCommandSettings: createLauncherCommandSettingsRetirement(repository, commandSettingsOperations),
+      launcherVisibility: createLauncherInstalledCommandVisibilityStore(repository, commandSettingsOperations),
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({
@@ -3019,6 +3016,7 @@ function initializeLauncher(): void {
     initialExcludedItemIds: repository.getSetting('searchEngine.excludedItems', []),
     initialFavoriteItemIds: repository.getSetting('favorites', []),
     initialCommandAliases: repository.getSetting('searchEngine.commandAliases', []),
+    initialInstalledCommandsVisible: repository.getSetting(LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING, true),
     initialIndexedItems: repository.readIndex().filter(item => !item.id.startsWith('trusted-raycast:') && item.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE),
     initialRanking: repository.readRanking(),
     appendLog: async (_level, message) => { await repository.appendLog('ERROR', message) },
@@ -3041,7 +3039,8 @@ function initializeLauncher(): void {
           : { lastError: networkResults.lastError }),
       })
     },
-    searchFallbacks: searchTerm => userRaycastSearch.searchFallbacks(searchTerm),
+    searchFallbacks: searchTerm => repository.getSetting(LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING, true)
+      ? userRaycastSearch.searchFallbacks(searchTerm) : [],
     getIndexedError: () => userRaycastSearch.lastError,
     persistIndex: async items => { await repository.writeIndex(items.filter(item => item.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE)) },
     persistUsage: async (itemId, timestamp) => { await repository.recordUsage(itemId, timestamp) },
@@ -3386,6 +3385,11 @@ function initializeLauncher(): void {
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     reportCommandSettingsError: error => appendLog('desktop', formatLauncherCommandSettingsRecoveryError(error)),
+    launcherVisibilityUpdate: async (_owner, request, isCurrent) => {
+      if (!userRaycastSelection) throw Error('Launcher visibility is unavailable')
+      const generation = launcherOwnerGeneration
+      return userRaycastSelection.updateLauncherVisibility(request, () => generation === launcherOwnerGeneration && isCurrent())
+    },
     extensionVisibilityUpdate: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Extension visibility is unavailable')
       const generation = launcherOwnerGeneration

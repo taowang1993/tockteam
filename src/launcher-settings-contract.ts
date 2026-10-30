@@ -6,6 +6,7 @@ import { LAUNCHER_TERMINALS, isLauncherTerminalIds, isLauncherTerminalPrefix } f
 import { isLauncherWorkflowSettings } from './launcher-workflow-contract.ts'
 import { LAUNCHER_COMMAND_FALLBACK_SETTING, snapshotLauncherCommandFallbacks } from './launcher-command-fallbacks.ts'
 import { LAUNCHER_COMMAND_ALIAS_SETTING, snapshotLauncherCommandAliases } from './launcher-command-aliases.ts'
+import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from './launcher-installed-command-visibility.ts'
 
 export { LAUNCHER_INTERNAL_SETTING_KEYS, LAUNCHER_SENSITIVE_SETTING_KEYS, LAUNCHER_MAIN_OWNED_SETTING_KEYS, LAUNCHER_RUNTIME_SETTING_KEYS }
 
@@ -252,6 +253,7 @@ export function isLauncherRendererSettingValue(key: string, value: unknown): boo
     case 'window.vibrancy': return typeof value === 'string' && VIBRANCY.has(value)
     case LAUNCHER_COMMAND_FALLBACK_SETTING: return snapshotLauncherCommandFallbacks(value) !== undefined
     case LAUNCHER_COMMAND_ALIAS_SETTING: return snapshotLauncherCommandAliases(value) !== undefined
+    case LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING: return typeof value === 'boolean'
     case 'favorites':
     case 'searchEngine.excludedItems': return boundedStringArray(value, 50_000)
     default: return safeScalar(value)

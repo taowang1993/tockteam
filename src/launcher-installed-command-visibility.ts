@@ -1,0 +1,1 @@
+export const LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING = 'searchEngine.showInstalledCommands'

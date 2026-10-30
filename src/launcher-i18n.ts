@@ -566,7 +566,7 @@ const FIXED_ZH: Readonly<Record<string, string>> = Object.freeze({
   'UUID search result formats could not be saved.': 'UUID 搜索结果格式无法保存。',
   'Automatic updates are only available in packaged production builds.': '自动更新仅适用于打包的生产构建。',
   'Automatic updates are not configured for this build.': '此构建未配置自动更新。',
-  '100 Rows · 104 Runtime Keys': '100 行 · 104 个运行时键',
+  '100 Rows · 105 Runtime Keys': '100 行 · 105 个运行时键',
   'File Search Input': '文件搜索输入',
   'File Search Results': '文件搜索结果',
   'Network requests and browser effects are owned by Electron main. Renderer controls submit only validated settings and bounded typed text.': '网络请求和浏览器效果由 Electron 主进程所有。渲染器控件仅提交经过验证的设置和受限的文本。',

@@ -17,6 +17,10 @@ import { createLauncherCoreSearch } from '../src/launcher-core-search.ts'
 import { createUserRaycastLauncherSearch } from '../src/user-raycast-launcher-search.ts'
 import { USER_RAYCAST_COMMAND_VISIBILITY_IPC } from '../src/user-raycast-command-visibility-contract.ts'
 import { USER_RAYCAST_EXTENSION_VISIBILITY_IPC } from '../src/user-raycast-extension-visibility-contract.ts'
+import { USER_RAYCAST_LAUNCHER_VISIBILITY_IPC } from '../src/user-raycast-launcher-visibility-contract.ts'
+import { createLauncherInstalledCommandVisibilityStore } from '../src/launcher-installed-command-visibility-store.ts'
+import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from '../src/launcher-installed-command-visibility.ts'
+import { LAUNCHER_COMMAND_FALLBACK_SETTING } from '../src/launcher-command-fallbacks.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 
@@ -45,29 +49,33 @@ test('management visibility travels through preload, IPC and persistence to both
   const prepared = await catalog.prepare(source, 'run'), installed = await catalog.approve(prepared.digest)
   installed.install.enable(); await catalog.select(installed.id, prepared.digest)
   const id = `user-raycast:${installed.id}:run`, aliases = [{ installationId: installed.id, command: 'run', alias: 'My Command' }]
-  await repo.updateSettings({ favorites: [id], 'searchEngine.excludedItems': ['unavailable:other'], 'searchEngine.commandAliases': aliases })
+  const savedTextActions = [{ installationId: installed.id, command: 'run' }, { installationId: installed.id, command: 'second' }, { installationId: 'b'.repeat(64), command: 'gone' }]
+  await repo.updateSettings({ favorites: [id], 'searchEngine.excludedItems': ['unavailable:other'], 'searchEngine.commandAliases': aliases, [LAUNCHER_COMMAND_FALLBACK_SETTING]: savedTextActions })
   await repo.recordUsage(id, 10_000)
   const ranking = repo.readRanking()
-  const provider = createUserRaycastLauncherSearch(() => catalog)
-  let scans = 0, closes = 0, saved = 0, extensionsSaved = 0
+  const provider = createUserRaycastLauncherSearch(() => catalog, { readFallbacks: () => repo.getSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, []), writeFallbacks: async choices => { await repo.updateSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, choices) } })
+  let scans = 0, closes = 0, saved = 0, extensionsSaved = 0, launcherSaved = 0
   core = createLauncherCoreSearch({
     initialFavoriteItemIds: [id], initialExcludedItemIds: ['unavailable:other'], initialCommandAliases: aliases, initialRanking: ranking,
     loadIndexedItems: async signal => { scans++; return provider.loadIndexedItems(signal) },
+    searchFallbacks: query => provider.searchFallbacks(query),
   })
   const search = core
   const storeOptions = {
     run: (operation: () => Promise<void>) => queue.run(operation, { mutation: true }),
     signal: () => new AbortController().signal,
-    changed: () => search.replacePersistentSettings({ excludedItemIds: repo.getSetting('searchEngine.excludedItems', []), favoriteItemIds: repo.getSetting('favorites', []), commandAliases: repo.getSetting('searchEngine.commandAliases', []) }),
+    changed: () => search.replacePersistentSettings({ excludedItemIds: repo.getSetting('searchEngine.excludedItems', []), favoriteItemIds: repo.getSetting('favorites', []), commandAliases: repo.getSetting('searchEngine.commandAliases', []), installedCommandsVisible: repo.getSetting(LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING, true) }),
   }
   const visibility = createLauncherCommandVisibilityStore(repo, storeOptions)
-  const selection = new UserRaycastInstallSelection({ catalog, commandVisibility: visibility, commandAliases: createLauncherCommandAliasStore(repo, storeOptions), blocked: () => false, close: async () => { closes++ } })
+  const launcherVisibility = createLauncherInstalledCommandVisibilityStore(repo, storeOptions)
+  const selection = new UserRaycastInstallSelection({ catalog, commandVisibility: visibility, launcherVisibility, commandAliases: createLauncherCommandAliasStore(repo, storeOptions), blocked: () => false, close: async () => { closes++ } })
   const handlers = new Map<string, (...args: any[]) => unknown>(), sender = { id: 42 }, event = { sender }
   disposeIpc = registerUserRaycastIpcHandlers({
     guard: { assert(raw: unknown) { assert.equal((raw as typeof event).sender, sender); return { role: 'launcher', webContentsId: sender.id } } } as any,
     ipcMain: { handle: (name: string, handler: (...args: any[]) => unknown) => { handlers.set(name, handler) }, removeHandler: (name: string) => { handlers.delete(name) } } as any,
     getState: current => selection.state(current), commandVisibilityUpdate: (_owner, request, current) => selection.updateCommandVisibility(request, current),
     extensionVisibilityUpdate: (_owner, request, current) => selection.updateExtensionVisibility(request, current),
+    launcherVisibilityUpdate: (_owner, request, current) => selection.updateLauncherVisibility(request, current),
     choose: async () => undefined, sourcePrepare: async () => { throw Error('Unexpected source preparation') },
     sourceBuild: async () => { throw Error('Unexpected source build') }, approve: async () => { throw Error('Unexpected approval') },
     mutate: () => { throw Error('Unexpected enablement or mutation') }, open: async () => { throw Error('Unexpected command execution') },
@@ -78,6 +86,7 @@ test('management visibility travels through preload, IPC and persistence to both
     const result = await handler(event, ...(input === undefined ? [] : [input]))
     if (channel === USER_RAYCAST_COMMAND_VISIBILITY_IPC) saved++
     if (channel === USER_RAYCAST_EXTENSION_VISIBILITY_IPC) extensionsSaved++
+    if (channel === USER_RAYCAST_LAUNCHER_VISIBILITY_IPC) launcherSaved++
     return result
   } })
   assert.deepEqual((await bridge.userRaycastState()).commandVisibility, [{ command: 'run', title: 'Run Command', visible: true }, { command: 'second', title: 'Second Command', visible: true }])
@@ -104,6 +113,7 @@ test('management visibility travels through preload, IPC and persistence to both
   for (const searchEngineId of ['fuzzysort', 'Fuse.js'] as const) {
     const hidden = await search.search('My Command', { ...options, searchEngineId })
     assert.equal(hidden.sections.some(section => section.items.some(item => item.id === id)), false)
+    assert.equal(hidden.sections.some(section => section.items.some(item => item.id === `user-raycast-fallback:${installed.id}:run`)), false)
   }
   control.checked = true; control.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
   await waitFor(() => saved === 2 && !control.disabled)
@@ -131,6 +141,33 @@ test('management visibility travels through preload, IPC and persistence to both
   const shown = await search.search('', options)
   assert.deepEqual(shown.before.map(item => item.id), [id])
   assert.ok(shown.after.some(item => item.id === `user-raycast:${installed.id}:second`))
+  assert.deepEqual(repo.getSetting('favorites', []), [id])
+  assert.deepEqual(repo.getSetting('searchEngine.commandAliases', []), aliases)
+  assert.deepEqual(repo.readRanking(), ranking)
+  const launcherControl = document.querySelector<HTMLInputElement>('[aria-label="Show Installed Extension Commands"]')!
+  assert.ok(launcherControl)
+  launcherControl.focus(); launcherControl.checked = false; launcherControl.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
+  await waitFor(() => launcherSaved === 1 && !launcherControl.disabled)
+  assert.equal(launcherControl.checked, false)
+  assert.equal(launcherVisibility.read(), false)
+  assert.equal(document.activeElement, launcherControl)
+  for (const searchEngineId of ['fuzzysort', 'Fuse.js'] as const) {
+    const hidden = await search.search('Saved text', { ...options, searchEngineId })
+    assert.equal(hidden.sections.some(section => section.items.some(item => item.sourceExtension === 'User Extensions')), false, 'Global hiding includes saved available and unavailable text-action rows')
+    assert.equal(hidden.status.indexedItemCount, 2)
+  }
+  control.checked = false; control.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
+  await waitFor(() => saved === 3 && !control.disabled)
+  assert.equal(launcherVisibility.read(), false, 'Individual edits preserve the global display choice')
+  control.checked = true; control.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
+  await waitFor(() => saved === 4 && !control.disabled)
+  assert.equal(launcherVisibility.read(), false)
+  assert.deepEqual(repo.getSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, []), savedTextActions)
+  launcherControl.focus(); launcherControl.checked = true; launcherControl.dispatchEvent(new dom.window.Event('change', { bubbles: true }))
+  await waitFor(() => launcherSaved === 2 && !launcherControl.disabled)
+  const restoredTextActions = (await search.search('Saved text', options)).sections.find(section => section.id === 'fallbacks')?.items
+  assert.equal(restoredTextActions?.length, 3)
+  assert.equal(launcherVisibility.read(), true)
   assert.deepEqual(repo.getSetting('favorites', []), [id])
   assert.deepEqual(repo.getSetting('searchEngine.commandAliases', []), aliases)
   assert.deepEqual(repo.readRanking(), ranking)

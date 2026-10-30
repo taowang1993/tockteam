@@ -12,6 +12,8 @@ import type { createLauncherCommandVisibilityStore } from './launcher-command-vi
 import { isUserRaycastCommandVisibilitySettings, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 import type { createLauncherCommandSettingsRetirement } from './launcher-command-settings-retirement.ts'
 import { snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
+import type { createLauncherInstalledCommandVisibilityStore } from './launcher-installed-command-visibility-store.ts'
+import { snapshotUserRaycastLauncherVisibilityUpdate, type UserRaycastLauncherVisibilityUpdate } from './user-raycast-launcher-visibility-contract.ts'
 
 type PreferenceEditorOptions = Readonly<{ owner: number; editorId: string; isCurrent: () => boolean; signal: AbortSignal; publish: (view: UserRaycastPreferencePresentation) => void; close: (editorId: string) => void }>
 type PreferenceEditor = { request?: UserRaycastPreferenceRequest; owner: number; editorId: string; close: (editorId: string) => void;
@@ -24,7 +26,7 @@ export class UserRaycastInstallSelection {
   private editor: PreferenceEditor | undefined
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean;
     commandAliases?: ReturnType<typeof createLauncherCommandAliasStore>; commandVisibility?: ReturnType<typeof createLauncherCommandVisibilityStore>;
-    retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement> }>
+    retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement>; launcherVisibility?: ReturnType<typeof createLauncherInstalledCommandVisibilityStore> }>
   constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
   get busy(): boolean { return this.changing || this.editor?.pending !== undefined }
   get preferencesOpen(): boolean { return this.editor !== undefined }
@@ -50,6 +52,10 @@ export class UserRaycastInstallSelection {
     const pending = catalog.pending(), base: UserRaycastStatus = { ...status, enabled: status.installed && status.enabled, selectedId: selected.id, installations: Object.freeze(installations), ...(pending ? { candidate: pending } : {}) }
     await setImmediate(); current()
     let result = base
+    if (this.options.launcherVisibility) {
+      try { result = { ...result, launcherCommandsVisible: this.options.launcherVisibility.read() } }
+      catch { result = { ...result, launcherVisibilityError: 'Launcher visibility could not be read. Reload the extension details.' } }
+    }
     if (status.installed) {
       if (this.options.commandVisibility) {
         try {
@@ -94,6 +100,18 @@ export class UserRaycastInstallSelection {
     const aliases = snapshotLauncherCommandAliases(this.options.commandAliases?.read())
     if (!aliases) throw Error('Command nicknames could not be read')
     return aliases
+  }
+  updateLauncherVisibility(value: UserRaycastLauncherVisibilityUpdate, isCurrent: () => boolean): Promise<UserRaycastStatus> {
+    const request = snapshotUserRaycastLauncherVisibilityUpdate(value)
+    if (!request) return Promise.reject(Error('Invalid launcher visibility'))
+    return this.change(async () => {
+      if (!this.options.launcherVisibility) throw Error('Launcher visibility is unavailable')
+      const current = () => { try { this.current(isCurrent); return true } catch { return false } }
+      this.current(isCurrent)
+      await this.options.launcherVisibility.write(request, current)
+      this.current(isCurrent)
+      return this.state(isCurrent)
+    })
   }
   updateExtensionVisibility(value: UserRaycastExtensionVisibilityUpdate, isCurrent: () => boolean): Promise<UserRaycastStatus> {
     const request = snapshotUserRaycastExtensionVisibilityUpdate(value)

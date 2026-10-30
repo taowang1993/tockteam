@@ -85,6 +85,7 @@ export type LauncherCoreSearchOptions = Readonly<{
   initialExcludedItemIds?: readonly string[]
   initialFavoriteItemIds?: readonly string[]
   initialCommandAliases?: readonly LauncherCommandAlias[]
+  initialInstalledCommandsVisible?: boolean
   initialIndexedItems?: readonly LauncherInternalResultItem[]
   initialRanking?: readonly LauncherRankingEntry[]
   getIndexedError?: () => string | undefined
@@ -185,6 +186,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     excludedItemIds: readonly string[]
     favoriteItemIds: readonly string[]
     commandAliases?: readonly LauncherCommandAlias[]
+    installedCommandsVisible?: boolean
   }>) => void
   rescan: (signal?: AbortSignal, preserveSignal?: AbortSignal) => Promise<LauncherCoreStatus>
   search: (searchTerm: string, searchOptions: LauncherSearchOptions) => Promise<LauncherCoreSearchResult>
@@ -208,6 +210,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     return new Map(aliases.map(alias => [`user-raycast:${alias.installationId}:${alias.command}`, alias.alias]))
   }
   let commandAliases = aliasMap(options.initialCommandAliases ?? [])
+  let installedCommandsVisible = options.initialInstalledCommandsVisible ?? true
   const favoriteOrder: string[] = []
   for (const id of options.initialFavoriteItemIds ?? []) {
     if (favorites.has(id)) continue
@@ -229,6 +232,13 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     ...(lastError === undefined ? null : { lastError }),
     rescanStatus,
   })
+
+  const isInstalledCommandVisible = (item: LauncherInternalResultItem): boolean => {
+    if (item.sourceExtension !== 'User Extensions') return true
+    const fallbackPrefix = 'user-raycast-fallback:'
+    const id = item.id.startsWith(fallbackPrefix) ? `user-raycast:${item.id.slice(fallbackPrefix.length)}` : item.id
+    return installedCommandsVisible && !excluded.has(id)
+  }
 
   const queueIndexPersistence = (items: readonly LauncherInternalResultItem[]): Promise<void> => {
     const write = indexWriteTail
@@ -334,7 +344,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     }
 
     const searchGeneration = indexGeneration
-    const available = indexedItems.filter(({ id }) => !excluded.has(id)).map(item => {
+    const available = indexedItems.filter(item => !excluded.has(item.id) && isInstalledCommandVisible(item)).map(item => {
       const alias = item.sourceExtension === 'User Extensions' ? commandAliases.get(item.id) : undefined
       return alias === undefined ? item : { ...item, searchAliases: [...(item.searchAliases ?? []), alias] }
     })
@@ -395,9 +405,9 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
       : [calculation, ...[...instantAfter, ...filtered, ...indexedFiles].filter(item =>
         (item.sourceExtension === 'FileSearch' && item.id.startsWith('file-search-result:'))
         || (item.sourceExtension === 'SimpleFileSearch' && item.id.startsWith('simple-file-search:')))])
-      .filter(({ id }) => {
-        if (excluded.has(id) || seen.has(id)) return false
-        seen.add(id)
+      .filter(item => {
+        if (excluded.has(item.id) || seen.has(item.id) || !isInstalledCommandVisible(item)) return false
+        seen.add(item.id)
         return true
       })
       .slice(0, calculation === undefined
@@ -413,6 +423,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         const unique: LauncherInternalResultItem[] = []
         for (const item of requestedFallbacks) {
           if (unique.length >= fallbackLimit) break
+          if (!isInstalledCommandVisible(item)) continue
           if (existingIds.has(item.id)) continue
           existingIds.add(item.id)
           unique.push(item)
@@ -574,13 +585,16 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     excludedItemIds: readonly string[]
     favoriteItemIds: readonly string[]
     commandAliases?: readonly LauncherCommandAlias[]
+    installedCommandsVisible?: boolean
   }>): void => {
     const aliases = aliasMap(settings.commandAliases ?? [])
     const nextFavorites = [...new Set(settings.favoriteItemIds)]
     const nextExcluded = new Set(settings.excludedItemIds)
+    const nextInstalledCommandsVisible = settings.installedCommandsVisible ?? true
     if (aliases.size !== commandAliases.size || [...aliases].some(([id, alias]) => commandAliases.get(id) !== alias)
       || nextFavorites.length !== favoriteOrder.length || nextFavorites.some((id, index) => id !== favoriteOrder[index])
-      || nextExcluded.size !== excluded.size || [...nextExcluded].some(id => !excluded.has(id))) {
+      || nextExcluded.size !== excluded.size || [...nextExcluded].some(id => !excluded.has(id))
+      || nextInstalledCommandsVisible !== installedCommandsVisible) {
       ++indexGeneration
       latestSearchToken = undefined
       knownItemIds.clear()
@@ -590,6 +604,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     favorites.clear()
     favoriteOrder.splice(0, favoriteOrder.length)
     commandAliases = aliases
+    installedCommandsVisible = nextInstalledCommandsVisible
     nextExcluded.forEach(id => excluded.add(id))
     nextFavorites.forEach(id => {
       favorites.add(id)
