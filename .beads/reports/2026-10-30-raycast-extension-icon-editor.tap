@@ -1,0 +1,694 @@
+TAP version 13
+# Subtest: a fallback sends the original search text transiently without adding it to enabled history
+ok 1 - a fallback sends the original search text transiently without adding it to enabled history
+  ---
+  duration_ms: 127.637583
+  type: 'test'
+  ...
+# Subtest: removing an unavailable fallback also keeps its query out of search history
+ok 2 - removing an unavailable fallback also keeps its query out of search history
+  ---
+  duration_ms: 38.543709
+  type: 'test'
+  ...
+# Subtest: an installed command reveals bounded fields and Enter focuses a missing required value
+ok 3 - an installed command reveals bounded fields and Enter focuses a missing required value
+  ---
+  duration_ms: 46.797125
+  type: 'test'
+  ...
+# Subtest: failed invocation keeps draft values and password for a fresh retry, then success clears the password
+ok 4 - failed invocation keeps draft values and password for a fresh retry, then success clears the password
+  ---
+  duration_ms: 48.700041
+  type: 'test'
+  ...
+# Subtest: view launch opens the existing extension view and repeated submits are single-flight
+ok 5 - view launch opens the existing extension view and repeated submits are single-flight
+  ---
+  duration_ms: 58.385666
+  type: 'test'
+  ...
+# Subtest: no-view launch keeps the launcher root visible and blocks a second invocation while pending
+ok 6 - no-view launch keeps the launcher root visible and blocks a second invocation while pending
+  ---
+  duration_ms: 41.805834
+  type: 'test'
+  ...
+# Subtest: a no-view search command presents its toast and acknowledges it while root search stays visible
+ok 7 - a no-view search command presents its toast and acknowledges it while root search stays visible
+  ---
+  duration_ms: 45.385708
+  type: 'test'
+  ...
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 8 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 1.087
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 9 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 2.154541
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing compact rows without rerendering
+ok 10 - late command image patches update existing compact rows without rerendering
+  ---
+  duration_ms: 133.914417
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing detailed rows without rerendering
+ok 11 - late command image patches update existing detailed rows without rerendering
+  ---
+  duration_ms: 45.811792
+  type: 'test'
+  ...
+# Subtest: an image patch received before the matching search response is applied to that response
+ok 12 - an image patch received before the matching search response is applied to that response
+  ---
+  duration_ms: 33.8115
+  type: 'test'
+  ...
+# Subtest: failed searches discard image patches waiting for their result nonce
+ok 13 - failed searches discard image patches waiting for their result nonce
+  ---
+  duration_ms: 27.06625
+  type: 'test'
+  ...
+# Subtest: renders and explicitly submits a command nickname
+ok 14 - renders and explicitly submits a command nickname
+  ---
+  duration_ms: 82.599375
+  type: 'test'
+  ...
+# Subtest: clears a saved nickname with the exact current previous value
+ok 15 - clears a saved nickname with the exact current previous value
+  ---
+  duration_ms: 23.848625
+  type: 'test'
+  ...
+# Subtest: keeps invalid nickname drafts and announces the validation failure
+ok 16 - keeps invalid nickname drafts and announces the validation failure
+  ---
+  duration_ms: 9.446792
+  type: 'test'
+  ...
+# Subtest: preserves a dirty draft, node, and focus across unrelated refreshes
+ok 17 - preserves a dirty draft, node, and focus across unrelated refreshes
+  ---
+  duration_ms: 7.395834
+  type: 'test'
+  ...
+# Subtest: marks external saved changes as conflicts until the user reloads the nickname
+ok 18 - marks external saved changes as conflicts until the user reloads the nickname
+  ---
+  duration_ms: 35.041625
+  type: 'test'
+  ...
+# Subtest: submit followed by an immediate identity switch does not dispatch the retired save
+ok 19 - submit followed by an immediate identity switch does not dispatch the retired save
+  ---
+  duration_ms: 28.61675
+  type: 'test'
+  ...
+# Subtest: late save completion cannot change another selected installation
+ok 20 - late save completion cannot change another selected installation
+  ---
+  duration_ms: 36.53725
+  type: 'test'
+  ...
+# Subtest: blocked, detached, and disposed controls cannot save or reload
+ok 21 - blocked, detached, and disposed controls cannot save or reload
+  ---
+  duration_ms: 34.576041
+  type: 'test'
+  ...
+# Subtest: late save completion preserves a newer draft and accepts a matching state update
+ok 22 - late save completion preserves a newer draft and accepts a matching state update
+  ---
+  duration_ms: 10.07925
+  type: 'test'
+  ...
+# Subtest: save failures preserve the draft and announce recovery
+ok 23 - save failures preserve the draft and announce recovery
+  ---
+  duration_ms: 8.25475
+  type: 'test'
+  ...
+# Subtest: a temporarily unreadable nickname list releases a successful save before reload
+ok 24 - a temporarily unreadable nickname list releases a successful save before reload
+  ---
+  duration_ms: 8.169167
+  type: 'test'
+  ...
+# Subtest: a temporarily unreadable nickname list releases a failed save before reload
+ok 25 - a temporarily unreadable nickname list releases a failed save before reload
+  ---
+  duration_ms: 8.001209
+  type: 'test'
+  ...
+# Subtest: renders visibility as inert metadata and explicitly saves hide and show for disabled extensions
+ok 26 - renders visibility as inert metadata and explicitly saves hide and show for disabled extensions
+  ---
+  duration_ms: 113.3635
+  type: 'test'
+  ...
+# Subtest: blocked, detached, and retired rows cannot dispatch deferred changes
+ok 27 - blocked, detached, and retired rows cannot dispatch deferred changes
+  ---
+  duration_ms: 23.083875
+  type: 'test'
+  ...
+# Subtest: a blocked refresh with unchanged metadata keeps the pending requested checkbox value
+ok 28 - a blocked refresh with unchanged metadata keeps the pending requested checkbox value
+  ---
+  duration_ms: 19.519917
+  type: 'test'
+  ...
+# Subtest: a rejected save restores confirmed visibility, announces generic recovery, and permits retry
+ok 29 - a rejected save restores confirmed visibility, announces generic recovery, and permits retry
+  ---
+  duration_ms: 55.987042
+  type: 'test'
+  ...
+# Subtest: a failed save error is retired when another installation becomes selected
+ok 30 - a failed save error is retired when another installation becomes selected
+  ---
+  duration_ms: 17.955292
+  type: 'test'
+  ...
+# Subtest: late save completion cannot overwrite a different installation identity
+ok 31 - late save completion cannot overwrite a different installation identity
+  ---
+  duration_ms: 14.597833
+  type: 'test'
+  ...
+# Subtest: a metadata error hides the list but retains and settles a successful save
+ok 32 - a metadata error hides the list but retains and settles a successful save
+  ---
+  duration_ms: 21.882542
+  type: 'test'
+  ...
+# Subtest: a metadata error hides the list but retains and settles a failed save
+ok 33 - a metadata error hides the list but retains and settles a failed save
+  ---
+  duration_ms: 13.080167
+  type: 'test'
+  ...
+# Subtest: external confirmed state wins over a later pending completion and focus survives updates
+ok 34 - external confirmed state wins over a later pending completion and focus survives updates
+  ---
+  duration_ms: 8.531458
+  type: 'test'
+  ...
+# Subtest: reload details respects blocking and focus targets a current available checkbox
+ok 35 - reload details respects blocking and focus targets a current available checkbox
+  ---
+  duration_ms: 6.65675
+  type: 'test'
+  ...
+# Subtest: reload stays hidden without an error and is blocked while any row save is pending
+ok 36 - reload stays hidden without an error and is blocked while any row save is pending
+  ---
+  duration_ms: 30.002042
+  type: 'test'
+  ...
+# Subtest: disabled installations can browse, preview and save a confirmed icon choice
+ok 37 - disabled installations can browse, preview and save a confirmed icon choice
+  ---
+  duration_ms: 184.498583
+  type: 'test'
+  ...
+# Subtest: an external appearance change blocks a stale save while retaining the local draft
+ok 38 - an external appearance change blocks a stale save while retaining the local draft
+  ---
+  duration_ms: 76.983959
+  type: 'test'
+  ...
+# Subtest: disconnected controls cannot start new catalog or preview requests
+ok 39 - disconnected controls cannot start new catalog or preview requests
+  ---
+  duration_ms: 194.026417
+  type: 'test'
+  ...
+# Subtest: a blocked editor starts no new preview or catalog work until it becomes available
+ok 40 - a blocked editor starts no new preview or catalog work until it becomes available
+  ---
+  duration_ms: 191.824083
+  type: 'test'
+  ...
+# Subtest: a new identity defers its initial catalog and saved preview until the manager unblocks
+ok 41 - a new identity defers its initial catalog and saved preview until the manager unblocks
+  ---
+  duration_ms: 10.006458
+  type: 'test'
+  ...
+# Subtest: an empty catalog page has an understandable result label
+ok 42 - an empty catalog page has an understandable result label
+  ---
+  duration_ms: 6.105125
+  type: 'test'
+  ...
+# Subtest: a query change retires the old catalog response before the debounce delay ends
+ok 43 - a query change retires the old catalog response before the debounce delay ends
+  ---
+  duration_ms: 191.996667
+  type: 'test'
+  ...
+# Subtest: an unavailable preview is retried only for an explicit choice rather than unrelated state repaints
+ok 44 - an unavailable preview is retried only for an explicit choice rather than unrelated state repaints
+  ---
+  duration_ms: 8.15625
+  type: 'test'
+  ...
+# Subtest: queued save and reload operations do not dispatch after their editor is detached or hidden
+ok 45 - queued save and reload operations do not dispatch after their editor is detached or hidden
+  ---
+  duration_ms: 13.808834
+  type: 'test'
+  ...
+# Subtest: Use Original skips preview and saves an exact reset, while a new unsaved draft can cancel locally
+ok 46 - Use Original skips preview and saves an exact reset, while a new unsaved draft can cancel locally
+  ---
+  duration_ms: 15.060542
+  type: 'test'
+  ...
+# Subtest: a newer color preview wins while older preview work is pending
+ok 47 - a newer color preview wins while older preview work is pending
+  ---
+  duration_ms: 7.144459
+  type: 'test'
+  ...
+# Subtest: search debounce and bounded catalog pages retain the requested category and offset
+ok 48 - search debounce and bounded catalog pages retain the requested category and offset
+  ---
+  duration_ms: 190.692
+  type: 'test'
+  ...
+# Subtest: identity changes retire a late catalog reply and initialize a clean draft for the new digest
+ok 49 - identity changes retire a late catalog reply and initialize a clean draft for the new digest
+  ---
+  duration_ms: 7.371625
+  type: 'test'
+  ...
+# Subtest: temporary metadata loss preserves the draft and requires an explicit confirmed reload before save
+ok 50 - temporary metadata loss preserves the draft and requires an explicit confirmed reload before save
+  ---
+  duration_ms: 9.052917
+  type: 'test'
+  ...
+# Subtest: uncertain save cannot retry until an explicit reload confirms metadata
+ok 51 - uncertain save cannot retry until an explicit reload confirms metadata
+  ---
+  duration_ms: 11.183208
+  type: 'test'
+  ...
+# Subtest: blocked updates retain controls and values, and completion does not steal newer focus
+ok 52 - blocked updates retain controls and values, and completion does not steal newer focus
+  ---
+  duration_ms: 8.465458
+  type: 'test'
+  ...
+# Subtest: same-identity refreshes do not replace a dirty draft, and disposed editors ignore late callbacks
+ok 53 - same-identity refreshes do not replace a dirty draft, and disposed editors ignore late callbacks
+  ---
+  duration_ms: 6.352958
+  type: 'test'
+  ...
+# Subtest: older finite states hide an unsupported editor until metadata is explicitly reported
+ok 54 - older finite states hide an unsupported editor until metadata is explicitly reported
+  ---
+  duration_ms: 4.938416
+  type: 'test'
+  ...
+# Subtest: unconfirmed save and failed reload remain uncertain until exact identity metadata is returned
+ok 55 - unconfirmed save and failed reload remain uncertain until exact identity metadata is returned
+  ---
+  duration_ms: 8.544458
+  type: 'test'
+  ...
+# Subtest: an identity change before save dispatch retires the queued callback
+ok 56 - an identity change before save dispatch retires the queued callback
+  ---
+  duration_ms: 7.639167
+  type: 'test'
+  ...
+# Subtest: focused own mutation restores focus after a blur but does not override a newer focus target
+ok 57 - focused own mutation restores focus after a blur but does not override a newer focus target
+  ---
+  duration_ms: 8.2565
+  type: 'test'
+  ...
+# Subtest: bulk hide and show submit the complete ordered prior roster, including disabled installations
+ok 58 - bulk hide and show submit the complete ordered prior roster, including disabled installations
+  ---
+  duration_ms: 86.817667
+  type: 'test'
+  ...
+# Subtest: pending requests survive same-roster blocked refresh and duplicate synthetic change
+ok 59 - pending requests survive same-roster blocked refresh and duplicate synthetic change
+  ---
+  duration_ms: 75.573833
+  type: 'test'
+  ...
+# Subtest: blocked, detached, retired, and disposed controls cannot dispatch deferred callbacks
+ok 60 - blocked, detached, retired, and disposed controls cannot dispatch deferred callbacks
+  ---
+  duration_ms: 74.0195
+  type: 'test'
+  ...
+# Subtest: a newer same-identity roster retires a deferred callback before it dispatches
+ok 61 - a newer same-identity roster retires a deferred callback before it dispatches
+  ---
+  duration_ms: 18.898833
+  type: 'test'
+  ...
+# Subtest: metadata becoming uncertain before dispatch prevents a new save from starting
+ok 62 - metadata becoming uncertain before dispatch prevents a new save from starting
+  ---
+  duration_ms: 8.609625
+  type: 'test'
+  ...
+# Subtest: newer roster confirmation wins over a late save completion and identity changes retire errors
+ok 63 - newer roster confirmation wins over a late save completion and identity changes retire errors
+  ---
+  duration_ms: 17.72425
+  type: 'test'
+  ...
+# Subtest: temporary metadata hiding retains and settles a successful save
+ok 64 - temporary metadata hiding retains and settles a successful save
+  ---
+  duration_ms: 5.900625
+  type: 'test'
+  ...
+# Subtest: temporary metadata hiding retains and settles a failed save
+ok 65 - temporary metadata hiding retains and settles a failed save
+  ---
+  duration_ms: 8.418166
+  type: 'test'
+  ...
+# Subtest: reload is hidden without uncertainty, gated during pending work, and focus remains stable
+ok 66 - reload is hidden without uncertainty, gated during pending work, and focus remains stable
+  ---
+  duration_ms: 6.997167
+  type: 'test'
+  ...
+# Subtest: global launcher visibility works without installations and on disabled selected installations
+ok 67 - global launcher visibility works without installations and on disabled selected installations
+  ---
+  duration_ms: 93.924625
+  type: 'test'
+  ...
+# Subtest: the section hides without a value or error and safely withholds the checkbox on metadata error
+ok 68 - the section hides without a value or error and safely withholds the checkbox on metadata error
+  ---
+  duration_ms: 8.922
+  type: 'test'
+  ...
+# Subtest: pending intent survives same-value refresh, blocking, and selected-installation changes
+ok 69 - pending intent survives same-value refresh, blocking, and selected-installation changes
+  ---
+  duration_ms: 42.216375
+  type: 'test'
+  ...
+# Subtest: a changed global confirmation before deferred dispatch prevents the stale write
+ok 70 - a changed global confirmation before deferred dispatch prevents the stale write
+  ---
+  duration_ms: 33.105708
+  type: 'test'
+  ...
+# Subtest: newer confirmed boolean wins over a later failed save completion
+ok 71 - newer confirmed boolean wins over a later failed save completion
+  ---
+  duration_ms: 14.038584
+  type: 'test'
+  ...
+# Subtest: temporary metadata errors retain already-started saves and settle success or failure
+ok 72 - temporary metadata errors retain already-started saves and settle success or failure
+  ---
+  duration_ms: 45.766417
+  type: 'test'
+  ...
+# Subtest: failed saves restore confirmed value, expose guarded reload, and permit retry while preserving focus
+ok 73 - failed saves restore confirmed value, expose guarded reload, and permit retry while preserving focus
+  ---
+  duration_ms: 26.786334
+  type: 'test'
+  ...
+# Subtest: deferred saves are blocked by missing metadata, blocking, detachment, or disposal
+ok 74 - deferred saves are blocked by missing metadata, blocking, detachment, or disposal
+  ---
+  duration_ms: 26.684125
+  type: 'test'
+  ...
+# Subtest: removal sends the exact ordered choices across installations and blocks duplicate clicks
+ok 75 - removal sends the exact ordered choices across installations and blocks duplicate clicks
+  ---
+  duration_ms: 99.63525
+  type: 'test'
+  ...
+# Subtest: failed removal retains the saved choice and shows only generic recovery text
+ok 76 - failed removal retains the saved choice and shows only generic recovery text
+  ---
+  duration_ms: 15.012833
+  type: 'test'
+  ...
+# Subtest: changed ordered choices before deferred dispatch cancel, while matching choices accept refreshed names
+ok 77 - changed ordered choices before deferred dispatch cancel, while matching choices accept refreshed names
+  ---
+  duration_ms: 23.436042
+  type: 'test'
+  ...
+# Subtest: metadata errors before dispatch withhold removal, but do not cancel a removal already started
+ok 78 - metadata errors before dispatch withhold removal, but do not cancel a removal already started
+  ---
+  duration_ms: 74.269
+  type: 'test'
+  ...
+# Subtest: newer confirmed choices are not overwritten by an older removal reply
+ok 79 - newer confirmed choices are not overwritten by an older removal reply
+  ---
+  duration_ms: 36.320667
+  type: 'test'
+  ...
+# Subtest: blocked, detached and disposed controls cannot dispatch removal or reload
+ok 80 - blocked, detached and disposed controls cannot dispatch removal or reload
+  ---
+  duration_ms: 21.052959
+  type: 'test'
+  ...
+# Subtest: successful removal advances focus through remaining actions and then to the heading
+ok 81 - successful removal advances focus through remaining actions and then to the heading
+  ---
+  duration_ms: 10.1185
+  type: 'test'
+  ...
+# Subtest: removal completion does not steal focus from an unrelated control
+ok 82 - removal completion does not steal focus from an unrelated control
+  ---
+  duration_ms: 7.366583
+  type: 'test'
+  ...
+# Subtest: a nickname travels from the management view through preload and IPC to storage and real command search
+ok 83 - a nickname travels from the management view through preload and IPC to storage and real command search
+  ---
+  duration_ms: 413.280167
+  type: 'test'
+  ...
+# Subtest: management visibility travels through preload, IPC and persistence to both command search engines
+ok 84 - management visibility travels through preload, IPC and persistence to both command search engines
+  ---
+  duration_ms: 949.524541
+  type: 'test'
+  ...
+# Subtest: editing an extension icon leaves the active SDK view and session intact
+ok 85 - editing an extension icon leaves the active SDK view and session intact
+  ---
+  duration_ms: 212.994708
+  type: 'test'
+  ...
+# Subtest: management icon editor saves and resets through renderer, preload, IPC and persistence while disabled
+ok 86 - management icon editor saves and resets through renderer, preload, IPC and persistence while disabled
+  ---
+  duration_ms: 864.412958
+  type: 'test'
+  ...
+# Subtest: preload snapshots picker and appearance requests before asynchronous invoke and validates confirmations
+ok 87 - preload snapshots picker and appearance requests before asynchronous invoke and validates confirmations
+  ---
+  duration_ms: 2.14175
+  type: 'test'
+  ...
+# Subtest: preload rejects malformed requests and extra arguments before invoking IPC
+ok 88 - preload rejects malformed requests and extra arguments before invoking IPC
+  ---
+  duration_ms: 0.545458
+  type: 'test'
+  ...
+# Subtest: preload rejects echoed request, preview appearance, and mutation identity or value mismatches
+ok 89 - preload rejects echoed request, preview appearance, and mutation identity or value mismatches
+  ---
+  duration_ms: 0.497667
+  type: 'test'
+  ...
+# Subtest: preload does not leak private paths from preview transport errors
+ok 90 - preload does not leak private paths from preview transport errors
+  ---
+  duration_ms: 0.202583
+  type: 'test'
+  ...
+# Subtest: private disabled-install appearance roundtrip uses real preload, IPC, settings, selection and cached asset service
+ok 91 - private disabled-install appearance roundtrip uses real preload, IPC, settings, selection and cached asset service
+  ---
+  duration_ms: 535.544542
+  type: 'test'
+  ...
+# Subtest: the Desktop launcher exposes the local-extension review without Web or TUI authority
+ok 92 - the Desktop launcher exposes the local-extension review without Web or TUI authority
+  ---
+  duration_ms: 0.967125
+  type: 'test'
+  ...
+# Subtest: an interrupted update exposes recovery even when current bytes are invalid
+ok 93 - an interrupted update exposes recovery even when current bytes are invalid
+  ---
+  duration_ms: 111.2495
+  type: 'test'
+  ...
+# Subtest: a no-view command reports completion without a misleading empty List
+ok 94 - a no-view command reports completion without a misleading empty List
+  ---
+  duration_ms: 17.8705
+  type: 'test'
+  ...
+# Subtest: a Linear sign-in link stays user-controlled and disappears after the command responds
+ok 95 - a Linear sign-in link stays user-controlled and disappears after the command responds
+  ---
+  duration_ms: 18.731292
+  type: 'test'
+  ...
+# Subtest: a reviewed menu command activates separately and stays out of the List view
+ok 96 - a reviewed menu command activates separately and stays out of the List view
+  ---
+  duration_ms: 12.864458
+  type: 'test'
+  ...
+# Subtest: a real List empty view and search input survive a projected patch
+ok 97 - a real List empty view and search input survive a projected patch
+  ---
+  duration_ms: 23.571208
+  type: 'test'
+  ...
+# Subtest: local extension approval shows account authority and does not run before separate enablement
+ok 98 - local extension approval shows account authority and does not run before separate enablement
+  ---
+  duration_ms: 23.834417
+  type: 'test'
+  ...
+# Subtest: public source needs a separate build review, built review, and enablement before running
+ok 99 - public source needs a separate build review, built review, and enablement before running
+  ---
+  duration_ms: 17.728459
+  type: 'test'
+  ...
+# Subtest: picker IPC names and request snapshots are frozen, bounded, and authority-free
+ok 100 - picker IPC names and request snapshots are frozen, bounded, and authority-free
+  ---
+  duration_ms: 0.939292
+  type: 'test'
+  ...
+# Subtest: real suggested catalog pages preserve pagination, categories and copied nested data
+ok 101 - real suggested catalog pages preserve pagination, categories and copied nested data
+  ---
+  duration_ms: 3.110375
+  type: 'test'
+  ...
+# Subtest: catalog pages reject bad echoed requests, inconsistent pagination and unlisted categories
+ok 102 - catalog pages reject bad echoed requests, inconsistent pagination and unlisted categories
+  ---
+  duration_ms: 0.482916
+  type: 'test'
+  ...
+# Subtest: page parser enforces row/category bounds and accepts a full boundary page
+ok 103 - page parser enforces row/category bounds and accepts a full boundary page
+  ---
+  duration_ms: 37.522708
+  type: 'test'
+  ...
+# Subtest: strict snapshots reject accessors, sparse/exotic arrays and hostile proxy traps
+ok 104 - strict snapshots reject accessors, sparse/exotic arrays and hostile proxy traps
+  ---
+  duration_ms: 0.568333
+  type: 'test'
+  ...
+# Subtest: preview snapshots require only a palette appearance and bounded PNG data URL syntax
+ok 105 - preview snapshots require only a palette appearance and bounded PNG data URL syntax
+  ---
+  duration_ms: 0.756583
+  type: 'test'
+  ...
+# Subtest: catalog and preview are readonly owner-bound operations without requiring an installed extension
+ok 106 - catalog and preview are readonly owner-bound operations without requiring an installed extension
+  ---
+  duration_ms: 2.068208
+  type: 'test'
+  ...
+# Subtest: catalog and preview reject invalid or mismatched replies and mask callback failures
+ok 107 - catalog and preview reject invalid or mismatched replies and mask callback failures
+  ---
+  duration_ms: 1.272875
+  type: 'test'
+  ...
+# Subtest: appearance saves are allowed while disabled, confirm exact state, and support reset to null
+ok 108 - appearance saves are allowed while disabled, confirm exact state, and support reset to null
+  ---
+  duration_ms: 0.891459
+  type: 'test'
+  ...
+# Subtest: appearance updates reject stale prior data, wrong identity or digest, no install, and uncertain metadata before callback
+ok 109 - appearance updates reject stale prior data, wrong identity or digest, no install, and uncertain metadata before callback
+  ---
+  duration_ms: 0.472792
+  type: 'test'
+  ...
+# Subtest: appearance mutation requires an exact saved confirmation and masks uncertain callback failures
+ok 110 - appearance mutation requires an exact saved confirmation and masks uncertain callback failures
+  ---
+  duration_ms: 1.1085
+  type: 'test'
+  ...
+# Subtest: deferred catalog, preview, and appearance callbacks cannot publish after owner retirement
+ok 111 - deferred catalog, preview, and appearance callbacks cannot publish after owner retirement
+  ---
+  duration_ms: 2.971125
+  type: 'test'
+  ...
+# Subtest: actual Main symbol callbacks paginate without native rendering and bind previews and updates to current generation
+ok 112 - actual Main symbol callbacks paginate without native rendering and bind previews and updates to current generation
+  ---
+  duration_ms: 269.641667
+  type: 'test'
+  ...
+# Subtest: actual Main callbacks fail with a fixed message when Darwin icon assets are unavailable
+ok 113 - actual Main callbacks fail with a fixed message when Darwin icon assets are unavailable
+  ---
+  duration_ms: 134.304167
+  type: 'test'
+  ...
+# Subtest: actual Main retires catalog and preview replies when generation or quitting changes during the wait
+ok 114 - actual Main retires catalog and preview replies when generation or quitting changes during the wait
+  ---
+  duration_ms: 76.266333
+  type: 'test'
+  ...
+1..114
+# tests 114
+# suites 0
+# pass 114
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1928.979375

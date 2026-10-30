@@ -5,6 +5,7 @@ import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts
 import { createUserRaycastInstallations } from './launcher-user-raycast-installations.ts'
 import { createUserRaycastRefreshSettings } from './launcher-user-raycast-refresh-settings.ts'
 import { createUserRaycastCommandAliases } from './launcher-user-raycast-command-aliases.ts'
+import { createUserRaycastExtensionAppearance } from './launcher-user-raycast-extension-appearance.ts'
 import { createUserRaycastCommandVisibility } from './launcher-user-raycast-command-visibility.ts'
 import { createUserRaycastExtensionVisibility } from './launcher-user-raycast-extension-visibility.ts'
 import { createUserRaycastLauncherVisibility } from './launcher-user-raycast-launcher-visibility.ts'
@@ -232,6 +233,44 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!disposed && operation === operationRevision) applyInstallation(next)
     }, { rethrow: true })
   }, reloadDetails)
+  const assertAppearanceEditor = (): void => {
+    if (disposed || busy || preferencesBusy || preferences.opened) throw Error('The icon editor is unavailable')
+  }
+  const extensionAppearance = createUserRaycastExtensionAppearance(document, {
+    catalog: async request => { assertAppearanceEditor(); return bridge.userRaycastSymbolCatalog(request) },
+    preview: async appearance => { assertAppearanceEditor(); return bridge.userRaycastSymbolPreview(appearance) },
+    save: async request => {
+      assertAppearanceEditor()
+      let confirmed: UserRaycastStatus | undefined
+      await execute(async () => {
+        const operation = operationRevision
+        const next = await bridge.userRaycastExtensionAppearanceUpdate(request)
+        if (disposed || operation !== operationRevision || state.selectedId !== request.id || state.digest !== request.digest) throw Error('The icon editor changed. Reload its details.')
+        // Appearance replies refresh selected metadata; keep the independent source review on screen.
+        const sourceCandidate = next.sourceCandidate ?? state.sourceCandidate
+        state = confirmed = sourceCandidate ? { ...next, sourceCandidate } : next
+      }, { rethrow: true })
+      if (!confirmed) throw Error('The icon choice could not be confirmed. Reload its details.')
+      return confirmed
+    },
+    reload: async () => {
+      assertAppearanceEditor()
+      let confirmed: UserRaycastStatus | undefined
+      await execute(async () => {
+        const operation = operationRevision
+        const next = await bridge.userRaycastState()
+        if (disposed || operation !== operationRevision) throw Error('The icon editor changed. Reload its details.')
+        if (next.selectedId !== state.selectedId || next.digest !== state.digest || next.enabled !== state.enabled || next.installed !== state.installed) applyInstallation(next)
+        else state = next
+        confirmed = next
+      }, { rethrow: true })
+      if (!confirmed) throw Error('The icon details could not be confirmed. Try again.')
+      return confirmed
+    },
+  })
+  const appearanceRegion = document.createElement('div')
+  appearanceRegion.className = 'min-w-0'
+  appearanceRegion.append(extensionAppearance.element)
   const extensionVisibility = createUserRaycastExtensionVisibility(document, async request => {
     if (disposed || busy || preferencesBusy || preferences.opened) throw Error('The visibility editor is unavailable')
     await execute(async () => {
@@ -266,7 +305,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }, reloadDetails)
   if (options.presentation === 'feedback') element.append(feedback)
   else if (options.presentation === 'command') element.append(close, title, commandSubtitle, preferences.element, feedback, rendered)
-  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, launcherVisibility.element, savedTextActions.element, commandVisibility.element, commandAliases.element, refreshSettings.element, preferences.element, feedback, rendered)
+  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, launcherVisibility.element, savedTextActions.element, commandVisibility.element, commandAliases.element, appearanceRegion, refreshSettings.element, preferences.element, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false, selecting = false, acceptViews = true
   let operationRevision = 0
@@ -357,6 +396,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const installationFocus = installations.element.contains(document.activeElement)
     const refreshFocus = refreshSettings.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const aliasFocus = commandAliases.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
+    const appearanceFocus = extensionAppearance.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const visibilityFocus = commandVisibility.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const launcherVisibilityFocus = launcherVisibility.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const savedTextActionsFocus = savedTextActions.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
@@ -376,6 +416,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           else if (savedTextActionsFocus) savedTextActions.focus()
           else if (visibilityFocus?.isConnected) visibilityFocus.focus()
           else if (aliasFocus?.isConnected) aliasFocus.focus()
+          else if (appearanceFocus?.isConnected && !appearanceFocus.matches(':disabled') && !appearanceFocus.closest('[hidden]')) appearanceFocus.focus()
+          else if (appearanceFocus) extensionAppearance.focus()
           else if (refreshFocus?.isConnected && refreshSettings.element.contains(refreshFocus)) refreshFocus.focus()
           else if (refreshFocus) refreshSettings.focus()
           else if (installationFocus) installations.focus()
@@ -408,6 +450,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (preferences.opened) commandVisibility.element.hidden = true
     commandAliases.update(state, busy || preferencesBusy || preferences.opened)
     if (preferences.opened) commandAliases.element.hidden = true
+    appearanceRegion.hidden = preferences.opened
+    extensionAppearance.update(state, busy || preferencesBusy || preferences.opened)
+    appearanceRegion.hidden = preferences.opened || extensionAppearance.element.hidden
     refreshSettings.update(state, busy || preferencesBusy || preferences.opened)
     if (preferences.opened) refreshSettings.element.hidden = true
     argumentInputs.update(state.launch, busy || preferencesBusy || !state.installed || !state.enabled, state.launchError)
@@ -1721,5 +1766,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

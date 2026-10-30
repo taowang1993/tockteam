@@ -1,0 +1,163 @@
+TAP version 13
+# Subtest: disabled installations can browse, preview and save a confirmed icon choice
+ok 1 - disabled installations can browse, preview and save a confirmed icon choice
+  ---
+  duration_ms: 64.670583
+  type: 'test'
+  ...
+# Subtest: an external appearance change blocks a stale save while retaining the local draft
+ok 2 - an external appearance change blocks a stale save while retaining the local draft
+  ---
+  duration_ms: 10.381792
+  type: 'test'
+  ...
+# Subtest: disconnected controls cannot start new catalog or preview requests
+ok 3 - disconnected controls cannot start new catalog or preview requests
+  ---
+  duration_ms: 188.88975
+  type: 'test'
+  ...
+# Subtest: a blocked editor starts no new preview or catalog work until it becomes available
+ok 4 - a blocked editor starts no new preview or catalog work until it becomes available
+  ---
+  duration_ms: 190.039625
+  type: 'test'
+  ...
+# Subtest: a new identity defers its initial catalog and saved preview until the manager unblocks
+ok 5 - a new identity defers its initial catalog and saved preview until the manager unblocks
+  ---
+  duration_ms: 6.457375
+  type: 'test'
+  ...
+# Subtest: an empty catalog page has an understandable result label
+ok 6 - an empty catalog page has an understandable result label
+  ---
+  duration_ms: 4.5985
+  type: 'test'
+  ...
+# Subtest: Use Original skips preview and saves an exact reset, while a new unsaved draft can cancel locally
+ok 7 - Use Original skips preview and saves an exact reset, while a new unsaved draft can cancel locally
+  ---
+  duration_ms: 13.501709
+  type: 'test'
+  ...
+# Subtest: a newer color preview wins while older preview work is pending
+not ok 8 - a newer color preview wins while older preview work is pending
+  ---
+  duration_ms: 6.513958
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-user-raycast-extension-appearance.test.ts:168:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   'blue',
+        'pink'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'blue'
+    1: 'pink'
+  actual:
+    0: 'pink'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-user-raycast-extension-appearance.test.ts:177:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: search debounce and bounded catalog pages retain the requested category and offset
+ok 9 - search debounce and bounded catalog pages retain the requested category and offset
+  ---
+  duration_ms: 190.55175
+  type: 'test'
+  ...
+# Subtest: identity changes retire a late catalog reply and initialize a clean draft for the new digest
+ok 10 - identity changes retire a late catalog reply and initialize a clean draft for the new digest
+  ---
+  duration_ms: 5.945792
+  type: 'test'
+  ...
+# Subtest: temporary metadata loss preserves the draft and requires an explicit confirmed reload before save
+ok 11 - temporary metadata loss preserves the draft and requires an explicit confirmed reload before save
+  ---
+  duration_ms: 6.244458
+  type: 'test'
+  ...
+# Subtest: uncertain save cannot retry until an explicit reload confirms metadata
+ok 12 - uncertain save cannot retry until an explicit reload confirms metadata
+  ---
+  duration_ms: 6.205208
+  type: 'test'
+  ...
+# Subtest: blocked updates retain controls and values, and completion does not steal newer focus
+ok 13 - blocked updates retain controls and values, and completion does not steal newer focus
+  ---
+  duration_ms: 6.472708
+  type: 'test'
+  ...
+# Subtest: same-identity refreshes do not replace a dirty draft, and disposed editors ignore late callbacks
+not ok 14 - same-identity refreshes do not replace a dirty draft, and disposed editors ignore late callbacks
+  ---
+  duration_ms: 4.723917
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-user-raycast-extension-appearance.test.ts:277:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-user-raycast-extension-appearance.test.ts:289:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: older finite states hide an unsupported editor until metadata is explicitly reported
+ok 15 - older finite states hide an unsupported editor until metadata is explicitly reported
+  ---
+  duration_ms: 3.669667
+  type: 'test'
+  ...
+# Subtest: unconfirmed save and failed reload remain uncertain until exact identity metadata is returned
+ok 16 - unconfirmed save and failed reload remain uncertain until exact identity metadata is returned
+  ---
+  duration_ms: 8.332792
+  type: 'test'
+  ...
+# Subtest: an identity change before save dispatch retires the queued callback
+ok 17 - an identity change before save dispatch retires the queued callback
+  ---
+  duration_ms: 5.083417
+  type: 'test'
+  ...
+# Subtest: focused own mutation restores focus after a blur but does not override a newer focus target
+ok 18 - focused own mutation restores focus after a blur but does not override a newer focus target
+  ---
+  duration_ms: 5.377625
+  type: 'test'
+  ...
+# Subtest: management icon editor saves and resets through renderer, preload, IPC and persistence while disabled
+ok 19 - management icon editor saves and resets through renderer, preload, IPC and persistence while disabled
+  ---
+  duration_ms: 408.251916
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 17
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 995.153583

@@ -1,0 +1,161 @@
+TAP version 13
+# Subtest: disabled installations can browse, preview and save a confirmed icon choice
+ok 1 - disabled installations can browse, preview and save a confirmed icon choice
+  ---
+  duration_ms: 78.985917
+  type: 'test'
+  ...
+# Subtest: an external appearance change blocks a stale save while retaining the local draft
+ok 2 - an external appearance change blocks a stale save while retaining the local draft
+  ---
+  duration_ms: 14.81325
+  type: 'test'
+  ...
+# Subtest: disconnected controls cannot start new catalog or preview requests
+ok 3 - disconnected controls cannot start new catalog or preview requests
+  ---
+  duration_ms: 191.196042
+  type: 'test'
+  ...
+# Subtest: a blocked editor starts no new preview or catalog work until it becomes available
+ok 4 - a blocked editor starts no new preview or catalog work until it becomes available
+  ---
+  duration_ms: 190.149333
+  type: 'test'
+  ...
+# Subtest: a new identity defers its initial catalog and saved preview until the manager unblocks
+ok 5 - a new identity defers its initial catalog and saved preview until the manager unblocks
+  ---
+  duration_ms: 6.082417
+  type: 'test'
+  ...
+# Subtest: an empty catalog page has an understandable result label
+ok 6 - an empty catalog page has an understandable result label
+  ---
+  duration_ms: 4.482417
+  type: 'test'
+  ...
+# Subtest: a query change retires the old catalog response before the debounce delay ends
+ok 7 - a query change retires the old catalog response before the debounce delay ends
+  ---
+  duration_ms: 190.727542
+  type: 'test'
+  ...
+# Subtest: an unavailable preview is retried only for an explicit choice rather than unrelated state repaints
+ok 8 - an unavailable preview is retried only for an explicit choice rather than unrelated state repaints
+  ---
+  duration_ms: 10.897959
+  type: 'test'
+  ...
+# Subtest: queued save and reload operations do not dispatch after their editor is detached or hidden
+ok 9 - queued save and reload operations do not dispatch after their editor is detached or hidden
+  ---
+  duration_ms: 17.875875
+  type: 'test'
+  ...
+# Subtest: Use Original skips preview and saves an exact reset, while a new unsaved draft can cancel locally
+ok 10 - Use Original skips preview and saves an exact reset, while a new unsaved draft can cancel locally
+  ---
+  duration_ms: 16.354375
+  type: 'test'
+  ...
+# Subtest: a newer color preview wins while older preview work is pending
+ok 11 - a newer color preview wins while older preview work is pending
+  ---
+  duration_ms: 10.383334
+  type: 'test'
+  ...
+# Subtest: search debounce and bounded catalog pages retain the requested category and offset
+ok 12 - search debounce and bounded catalog pages retain the requested category and offset
+  ---
+  duration_ms: 192.414
+  type: 'test'
+  ...
+# Subtest: identity changes retire a late catalog reply and initialize a clean draft for the new digest
+ok 13 - identity changes retire a late catalog reply and initialize a clean draft for the new digest
+  ---
+  duration_ms: 7.151709
+  type: 'test'
+  ...
+# Subtest: temporary metadata loss preserves the draft and requires an explicit confirmed reload before save
+ok 14 - temporary metadata loss preserves the draft and requires an explicit confirmed reload before save
+  ---
+  duration_ms: 8.186417
+  type: 'test'
+  ...
+# Subtest: uncertain save cannot retry until an explicit reload confirms metadata
+ok 15 - uncertain save cannot retry until an explicit reload confirms metadata
+  ---
+  duration_ms: 13.242125
+  type: 'test'
+  ...
+# Subtest: blocked updates retain controls and values, and completion does not steal newer focus
+ok 16 - blocked updates retain controls and values, and completion does not steal newer focus
+  ---
+  duration_ms: 8.646416
+  type: 'test'
+  ...
+# Subtest: same-identity refreshes do not replace a dirty draft, and disposed editors ignore late callbacks
+ok 17 - same-identity refreshes do not replace a dirty draft, and disposed editors ignore late callbacks
+  ---
+  duration_ms: 6.820625
+  type: 'test'
+  ...
+# Subtest: older finite states hide an unsupported editor until metadata is explicitly reported
+ok 18 - older finite states hide an unsupported editor until metadata is explicitly reported
+  ---
+  duration_ms: 4.403333
+  type: 'test'
+  ...
+# Subtest: unconfirmed save and failed reload remain uncertain until exact identity metadata is returned
+ok 19 - unconfirmed save and failed reload remain uncertain until exact identity metadata is returned
+  ---
+  duration_ms: 7.726625
+  type: 'test'
+  ...
+# Subtest: an identity change before save dispatch retires the queued callback
+ok 20 - an identity change before save dispatch retires the queued callback
+  ---
+  duration_ms: 9.218208
+  type: 'test'
+  ...
+# Subtest: focused own mutation restores focus after a blur but does not override a newer focus target
+ok 21 - focused own mutation restores focus after a blur but does not override a newer focus target
+  ---
+  duration_ms: 8.443958
+  type: 'test'
+  ...
+# Subtest: editing an extension icon leaves the active SDK view and session intact
+ok 22 - editing an extension icon leaves the active SDK view and session intact
+  ---
+  duration_ms: 151.826833
+  type: 'test'
+  ...
+# Subtest: management icon editor saves and resets through renderer, preload, IPC and persistence while disabled
+not ok 23 - management icon editor saves and resets through renderer, preload, IPC and persistence while disabled
+  ---
+  duration_ms: 4189.212084
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-extension-appearance-editor-roundtrip.test.ts:45:1'
+  failureType: 'testCodeFailure'
+  error: 'icon editor and suggested symbol should load'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    waitFor (file:///Users/taowang/projects/tockteam/tests/user-raycast-extension-appearance-editor-roundtrip.test.ts:135:12)
+    async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-extension-appearance-editor-roundtrip.test.ts:146:3)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 22
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4646.331625
