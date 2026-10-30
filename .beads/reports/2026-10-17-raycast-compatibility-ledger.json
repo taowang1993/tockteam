@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October29 current Mac package at c98ba9c9 includes restorationcc180a2d and refresha40ed481.2484stableinputs205outputs2Mainchanges292383stageunchanged;24build/package+116inactiveDesktop+57controlledmatrixactorsstopped.5470rootpass45skip1unrelateddisplayrefusal0cancel/tsc0.9Ready3providerstops11controlledoutcomes.753pins37groups131clauses264verificationentries; native/provider/installed/human/fullgoal incomplete.",
+  "checkpoint": "October30: proof-only checkpoint 98e00911 preserves the prior 205 compiled outputs and 292383 staged entries. Fresh sealed private package passed two inactive Desktop sessions across install/reinstall/forced rollback; all observed actors stopped and copied apps/backups removed. 73 focused passes/tsc0 plus 2 package-helper passes. System/native/provider/human/full goal acceptance remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -2970,7 +2970,8 @@
     },
     {
       "path": "scripts/raycast-private-mac-package.mjs",
-      "sha256": "50f6185dc5456931b9fa33a67a368f84f9b9935db9b6e304c1d6a418c3df8592"
+      "sha256": "69462c25ea4ca4af3db48c0e710dec48b59d4a233a3081883aba3fc867e79752",
+      "bytes": 6738
     },
     {
       "path": "tests/raycast-private-mac-package.test.ts",
@@ -2986,11 +2987,13 @@
     },
     {
       "path": "scripts/raycast-packaged-desktop-proof.mjs",
-      "sha256": "d72cf1c7b34927081e4a4e2223258877c595a783fbd9777eca9e8b26b4521f5a"
+      "sha256": "87d064a2d90c4f37c69dc91650b0f4d66edaf8c525c96dea3a8bd4a9a192a5aa",
+      "bytes": 23548
     },
     {
       "path": "tests/raycast-packaged-desktop-proof.test.ts",
-      "sha256": "60071197e86ef26f633808e12497496cd12babf802234eca1dc316858a9c6ffb"
+      "sha256": "bfc06b7d761839f5c98a01007e5d009cef81bfc741182c278edc3063618478f3",
+      "bytes": 18367
     },
     {
       "path": "scripts/tocktutor-installed-proof.mjs",
@@ -3091,6 +3094,21 @@
     {
       "path": "tests/user-raycast-refresh-discovery.test.ts",
       "sha256": "312215935b1743aeb825261e25c66a2a47026dff239747ddddd89749e48d7d64"
+    },
+    {
+      "path": "scripts/raycast-private-bundle.mjs",
+      "sha256": "49fac1aa4adf26b052da5223a720491e11366fdf9ca2c2ad0e03a3c2032208c9",
+      "bytes": 1941
+    },
+    {
+      "path": "scripts/raycast-private-installation.mjs",
+      "sha256": "4624dbcf5b8814bf24b1ea3b74ef8bd46a900d482816b3d3ce4e9989b505ecea",
+      "bytes": 7563
+    },
+    {
+      "path": "tests/raycast-private-bundle.test.ts",
+      "sha256": "894785fb582da59398871ec9269565a9bcafdab68f9043f562ad3ec5e781fb54",
+      "bytes": 4028
     }
   ],
   "verification": {
@@ -13402,6 +13420,34 @@
       "typecheckExitCode": 0,
       "rootActorsStopped": 1686,
       "wholeRootPass": false
+    },
+    "privateMacInstallTransitions": {
+      "checkpoint": "98e009114cdf9d8c580407e7242d482e1aac7438",
+      "report": ".beads/reports/2026-10-30-raycast-private-install-transitions/report.md",
+      "proof": ".beads/reports/2026-10-30-raycast-private-install-transitions/proof.json",
+      "proofSha256": "f960dc4f8b3ca5da7badb30334bbf04d7dce38af7e5295896d1d4a10e73c2f84",
+      "focusedPassed": 73,
+      "typecheckExitCode": 0,
+      "extraPackageTestsPassed": 2,
+      "compiledOutputsUnchanged": 205,
+      "stageEntriesUnchanged": 292383,
+      "packageSeal": {
+        "schemaVersion": 1,
+        "sha256": "10a8bd584d898da6771ceec58bdea371e45689042ce9a4c94af0eddbd50cebc7",
+        "files": 233155,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3100616932
+      },
+      "cleanQuits": 2,
+      "appActorsStopped": 108,
+      "outerActorsStopped": 887,
+      "privateInstall": true,
+      "sameArtifactReinstall": true,
+      "forcedRollback": true,
+      "systemInstalled": false,
+      "crossVersionMigration": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -15614,6 +15660,14 @@
         "composedDesktop": true,
         "controlledMatrix": true,
         "installed": false,
+        "fullAcceptance": false
+      },
+      "privateInstalledTransitions": {
+        "checkpoint": "98e009114cdf9d8c580407e7242d482e1aac7438",
+        "report": ".beads/reports/2026-10-30-raycast-private-install-transitions/report.md",
+        "privateScopePassed": true,
+        "systemInstallAccepted": false,
+        "crossVersionMigrationAccepted": false,
         "fullAcceptance": false
       }
     }
