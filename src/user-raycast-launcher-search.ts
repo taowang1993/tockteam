@@ -13,7 +13,7 @@ const ENABLE_REFRESH = 'user-raycast-enable-refresh', DISABLE_REFRESH = 'user-ra
 const REFRESH_NOW = 'user-raycast-refresh-now'
 type CommandTarget = LauncherCommandFallback & Readonly<{ digest: string }>
 type AvailableCommand = Extract<UserRaycastInstalledCommand, { launch: unknown }>
-type Options = Readonly<{ readFallbacks: () => unknown; writeFallbacks: (choices: readonly LauncherCommandFallback[]) => void | Promise<void> }>
+type Options = Readonly<{ readFallbacks: () => unknown; writeFallbacks: (choices: readonly LauncherCommandFallback[], previous: readonly LauncherCommandFallback[]) => void | Promise<void> }>
 const sameChoice = (left: LauncherCommandFallback, right: LauncherCommandFallback) => left.installationId === right.installationId && left.command === right.command
 
 function targetFrom(argument: string, hasDigest = true): CommandTarget {
@@ -172,7 +172,7 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
             ;[next[index], next[adjacent]] = [next[adjacent]!, next[index]!]
           }
         }
-        await options.writeFallbacks(Object.freeze(next))
+        await options.writeFallbacks(Object.freeze(next), choices)
         return true
       })
       mutationTail = pending.catch(() => undefined)

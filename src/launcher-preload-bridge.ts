@@ -34,6 +34,7 @@ import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, 
 import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 import { USER_RAYCAST_EXTENSION_VISIBILITY_IPC, snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
 import { USER_RAYCAST_LAUNCHER_VISIBILITY_IPC, snapshotUserRaycastLauncherVisibilityUpdate, type UserRaycastLauncherVisibilityUpdate } from './user-raycast-launcher-visibility-contract.ts'
+import { USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, snapshotUserRaycastSavedTextActionRemoval, type UserRaycastSavedTextActionRemoval } from './user-raycast-saved-text-actions-contract.ts'
 
 type IpcInvoker = Readonly<{
   invoke: (channel: string, args?: unknown) => Promise<unknown>
@@ -65,6 +66,7 @@ export type LauncherPreloadBridge = Readonly<{
   userRaycastCommandVisibilityUpdate: (request: UserRaycastCommandVisibilityUpdate) => Promise<UserRaycastStatus>
   userRaycastExtensionVisibilityUpdate: (request: UserRaycastExtensionVisibilityUpdate) => Promise<UserRaycastStatus>
   userRaycastLauncherVisibilityUpdate: (request: UserRaycastLauncherVisibilityUpdate) => Promise<UserRaycastStatus>
+  userRaycastSavedTextActionRemove: (request: UserRaycastSavedTextActionRemoval) => Promise<UserRaycastStatus>
   userRaycastChoose: () => Promise<UserRaycastCandidate | undefined>
   userRaycastSourcePrepare: (selection: Readonly<{ extensionId: string; command: string }>) => Promise<UserRaycastSourceCandidate>
   userRaycastSourceBuild: (digest: string) => Promise<UserRaycastStatus>
@@ -239,6 +241,16 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       assertArity('userRaycastState', args, 0)
       const result = await ipcRenderer.invoke(USER_RAYCAST_IPC.state)
       if (!isUserRaycastStatus(result)) throw new Error('Invalid extension state')
+      return result
+    },
+    userRaycastSavedTextActionRemove: async (value: UserRaycastSavedTextActionRemoval, ...extra: unknown[]): Promise<UserRaycastStatus> => {
+      const request = snapshotUserRaycastSavedTextActionRemoval(value)
+      if (extra.length || !request) throw Error('Invalid saved text-action removal')
+      let result: unknown
+      try { result = await ipcRenderer.invoke(USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, request) }
+      catch { throw Error('Saved text-action removal could not be confirmed. Reload the extension details and try again.') }
+      const expected = request.previousChoices.filter(choice => choice.installationId !== request.installationId || choice.command !== request.command)
+      if (!isUserRaycastStatus(result) || JSON.stringify(result.savedTextActions?.map(({ installationId, command }) => ({ installationId, command }))) !== JSON.stringify(expected)) throw Error('Invalid saved text-action removal confirmation')
       return result
     },
     userRaycastLauncherVisibilityUpdate: async (value: UserRaycastLauncherVisibilityUpdate, ...extra: unknown[]): Promise<UserRaycastStatus> => {

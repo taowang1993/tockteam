@@ -10,6 +10,8 @@ export function rootSearchMainBindings(part = 'search') {
     if (part === 'search' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'coreSearch') found.push(node.initializer.getText(source))
     if (part === 'provider' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastSearch'
       && ts.isCallExpression(node.initializer) && node.initializer.expression.getText(source) === 'createUserRaycastLauncherSearch') found.push(node.initializer.getText(source))
+    if (part === 'fallback-store' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'commandFallbacks'
+      && ts.isCallExpression(node.initializer) && node.initializer.expression.getText(source) === 'createLauncherCommandFallbackStore') found.push(node.initializer.getText(source))
     if (part === 'actions' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'actions' && ts.isNewExpression(node.initializer) && node.initializer.expression.getText(source) === 'LauncherActionStore') found.push(node.initializer.getText(source))
     if (part === 'execute' && ts.isNewExpression(node) && node.expression.getText(source) === 'LauncherActionStore') {
       for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'execute') found.push(property.initializer.getText(source))

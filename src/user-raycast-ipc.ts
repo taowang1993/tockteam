@@ -11,6 +11,7 @@ import { LauncherCommandSettingsRecoveryError, LAUNCHER_COMMAND_SETTINGS_RECOVER
 import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 import { USER_RAYCAST_EXTENSION_VISIBILITY_IPC, snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
 import { USER_RAYCAST_LAUNCHER_VISIBILITY_IPC, snapshotUserRaycastLauncherVisibilityUpdate, type UserRaycastLauncherVisibilityUpdate } from './user-raycast-launcher-visibility-contract.ts'
+import { USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, snapshotUserRaycastSavedTextActionRemoval, type UserRaycastSavedTextActionRemoval } from './user-raycast-saved-text-actions-contract.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
   guard: LauncherIpcGuard
@@ -29,6 +30,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   commandVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   extensionVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastExtensionVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   launcherVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastLauncherVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
+  savedTextActionRemove?: (owner: UserRaycastOwner, request: UserRaycastSavedTextActionRemoval, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   reportCommandSettingsError?: (error: LauncherCommandSettingsRecoveryError) => void
   preferencesGet?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => UserRaycastPreferenceView
   preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
@@ -57,6 +59,21 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     try { return args.preferencesTarget?.(owner, request) === true } catch { return false }
   }
   return registerLauncherOwnedIpcHandlers(args.ipcMain, [
+    [USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastSavedTextActionRemoval(raw)
+      if (extra.length || !request || !args.savedTextActionRemove) throw Error('Invalid saved text-action removal')
+      const state = await readState(event, owner)
+      const choices = state.savedTextActions?.map(({ installationId, command }) => ({ installationId, command }))
+      if (JSON.stringify(choices) !== JSON.stringify(request.previousChoices)) throw Error('Saved text actions changed. Reload their details.')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let next: UserRaycastStatus
+      try { next = await args.savedTextActionRemove(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('Saved text-action removal could not be confirmed. Reload the extension details and try again.') }
+      assertOwner(event, owner)
+      const expected = request.previousChoices.filter(choice => choice.installationId !== request.installationId || choice.command !== request.command)
+      if (!isUserRaycastStatus(next) || JSON.stringify(next.savedTextActions?.map(({ installationId, command }) => ({ installationId, command }))) !== JSON.stringify(expected)) throw Error('Saved text actions changed before confirmation')
+      return next
+    }],
     [USER_RAYCAST_LAUNCHER_VISIBILITY_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastLauncherVisibilityUpdate(raw)
       if (extra.length || !request || !args.launcherVisibilityUpdate) throw Error('Invalid launcher visibility update')

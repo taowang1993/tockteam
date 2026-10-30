@@ -7,6 +7,7 @@ import { test, type TestContext } from 'node:test'
 import type { LauncherActionRecord } from '../src/launcher-actions.ts'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
 import { LAUNCHER_COMMAND_FALLBACK_SETTING } from '../src/launcher-command-fallbacks.ts'
+import { createLauncherCommandFallbackStore } from '../src/launcher-command-fallback-store.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_SOURCE } from '../src/user-raycast-launcher-search.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 // @ts-expect-error This proof deliberately extracts one production initializer without importing Main or Electron.
@@ -41,8 +42,10 @@ async function fixture(t: TestContext) {
   approved.install.enable()
   const settingsOperations: Array<Readonly<{ mutation?: boolean }>> = []
   const mutationReasons: string[] = [], mutationOptions: Array<Readonly<{ invalidate?: boolean; rescan?: boolean }> | null> = [], signals: AbortSignal[] = []
+  let beforeWrite = async () => {}
   const runLauncherSettingsOperation = async <T>(operation: () => Promise<T>, options: Readonly<{ mutation?: boolean }> = {}): Promise<T> => {
     settingsOperations.push(options)
+    await beforeWrite()
     return await operation()
   }
   const runLauncherMutation = async <T>(reason: string, operation: (signal: AbortSignal) => Promise<T>, options?: Readonly<{ invalidate?: boolean; rescan?: boolean }>): Promise<T> => {
@@ -52,12 +55,38 @@ async function fixture(t: TestContext) {
     return await operation(controller.signal)
   }
   const assertLauncherSignal = (signal: AbortSignal): void => { if (signal.aborted) throw new Error('fixture mutation canceled') }
-  const providerFor = (repository: LauncherPersistenceRepository, catalog: UserRaycastInstallCatalog) => runInNewContext(rootSearchMainBindings('provider'), {
-    createUserRaycastLauncherSearch, userRaycastCatalog: catalog, repository,
-    LAUNCHER_COMMAND_FALLBACK_SETTING, runLauncherSettingsOperation, runLauncherMutation, assertLauncherSignal,
-  }) as ReturnType<typeof createUserRaycastLauncherSearch>
-  return { root, source, userDataPath, catalog, approved, settingsOperations, mutationReasons, mutationOptions, signals, providerFor, repository: () => repository, replaceRepository: (next: LauncherPersistenceRepository) => { repository = next } }
+  const providerFor = (repository: LauncherPersistenceRepository, catalog: UserRaycastInstallCatalog) => {
+    const commandFallbacks = runInNewContext(rootSearchMainBindings('fallback-store'), {
+      createLauncherCommandFallbackStore, repository, runLauncherSettingsOperation, runLauncherMutation,
+      launcherInvalidationController: { get signal() { return signals.at(-1) ?? new AbortController().signal } },
+      launcherPersistentSetsSync: () => {},
+    }) as ReturnType<typeof createLauncherCommandFallbackStore>
+    return runInNewContext(rootSearchMainBindings('provider'), {
+      createUserRaycastLauncherSearch, userRaycastCatalog: catalog, repository, commandFallbacks,
+      LAUNCHER_COMMAND_FALLBACK_SETTING, runLauncherSettingsOperation, runLauncherMutation, assertLauncherSignal,
+    }) as ReturnType<typeof createUserRaycastLauncherSearch>
+  }
+  return { root, source, userDataPath, catalog, approved, settingsOperations, mutationReasons, mutationOptions, signals, providerFor, repository: () => repository, replaceRepository: (next: LauncherPersistenceRepository) => { repository = next }, beforeWrite: (next: typeof beforeWrite) => { beforeWrite = next } }
 }
+
+test('a queued Main search action cannot restore a saved text choice removed by a newer settings update', async t => {
+  const f = await fixture(t), repository = f.repository(), provider = f.providerFor(repository, f.catalog)
+  const original = [{ installationId: f.approved.id, command: 'alpha' }]
+  await repository.updateSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, original)
+  const beta = (await provider.loadIndexedItems()).find(row => row.id === `user-raycast:${f.approved.id}:beta`)!
+  const add = beta.additionalActions!.find(candidate => candidate.handlerKey === 'user-raycast-add-fallback')!
+  const started = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
+  f.beforeWrite(async () => { started.resolve(); await release.promise })
+  const pending = provider.executeAction(action(add.argument, add.handlerKey, beta.id))
+  const rejected = assert.rejects(pending, /changed|reload/i)
+  try {
+    await started.promise
+    await repository.updateSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, [])
+    release.resolve()
+    await rejected
+    assert.deepEqual(repository.getSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, []), [])
+  } finally { release.resolve() }
+})
 
 test('the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state', async t => {
   const f = await fixture(t)

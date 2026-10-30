@@ -219,6 +219,7 @@ import { createLauncherCommandAliasStore } from './launcher-command-alias-store.
 import { createLauncherCommandVisibilityStore } from './launcher-command-visibility-store.ts'
 import { createLauncherCommandSettingsRetirement, formatLauncherCommandSettingsRecoveryError } from './launcher-command-settings-retirement.ts'
 import { createLauncherInstalledCommandVisibilityStore } from './launcher-installed-command-visibility-store.ts'
+import { createLauncherCommandFallbackStore } from './launcher-command-fallback-store.ts'
 import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from './launcher-installed-command-visibility.ts'
 import { createLauncherLocalExtensions, resolveLauncherEnabledExtensionIds } from './launcher-local-extensions.ts'
 import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, LAUNCHER_LOCAL_EXTENSION_IDS } from './launcher-local-extension-config.ts'
@@ -227,7 +228,6 @@ import { isLauncherRendererSettingValue } from './launcher-settings-contract.ts'
 import { LAUNCHER_COMPOSITION, LAUNCHER_HIDE_WINDOW_ON_DEFAULT, normalizeLauncherLocale, type LauncherLocale, type LauncherProviderStatus } from './launcher-contract.ts'
 import { registerLauncherIpcHandlers } from './launcher-ipc.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SEARCH_SOURCE } from './user-raycast-launcher-search.ts'
-import { LAUNCHER_COMMAND_FALLBACK_SETTING } from './launcher-command-fallbacks.ts'
 import {
   executeTockTeamDestination,
   createTockTeamDestinationResults,
@@ -1923,6 +1923,14 @@ function initializeLauncher(): void {
   resetLauncherWorkflowFixtureMarker()
   resetLauncherBrowserFixtureMarker()
   const repository = requireLauncherPersistence()
+  const commandFallbacks = createLauncherCommandFallbackStore(repository, {
+    run: operation => runLauncherSettingsOperation(
+      async () => await runLauncherMutation('launcher-command-fallback-mutation', async () => await operation()),
+      { mutation: true },
+    ),
+    signal: () => launcherInvalidationController.signal,
+    changed: () => launcherPersistentSetsSync?.(),
+  })
   const launcherSession = session.fromPartition(LAUNCHER_SESSION_PARTITION)
   applyLauncherSessionPolicy(launcherSession)
   const urlPolicy = createLauncherUrlPolicy({ launcherHtmlPath })
@@ -2581,6 +2589,7 @@ function initializeLauncher(): void {
       commandVisibility: createLauncherCommandVisibilityStore(repository, commandSettingsOperations),
       retireCommandSettings: createLauncherCommandSettingsRetirement(repository, commandSettingsOperations),
       launcherVisibility: createLauncherInstalledCommandVisibilityStore(repository, commandSettingsOperations),
+      savedTextActions: commandFallbacks,
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({
@@ -3003,14 +3012,8 @@ function initializeLauncher(): void {
     }
   })
   const userRaycastSearch = createUserRaycastLauncherSearch(() => userRaycastCatalog, {
-    readFallbacks: () => repository.getSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, []),
-    writeFallbacks: async choices => await runLauncherSettingsOperation(
-      async () => await runLauncherMutation('launcher-command-fallback-mutation', async signal => {
-        await repository.updateSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, choices, signal)
-        assertLauncherSignal(signal)
-      }),
-      { mutation: true },
-    ),
+    readFallbacks: () => commandFallbacks.read(),
+    writeFallbacks: (choices, previous) => commandFallbacks.write(choices, previous, () => true),
   })
   const coreSearch = createLauncherCoreSearch({
     initialExcludedItemIds: repository.getSetting('searchEngine.excludedItems', []),
@@ -3385,6 +3388,11 @@ function initializeLauncher(): void {
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     reportCommandSettingsError: error => appendLog('desktop', formatLauncherCommandSettingsRecoveryError(error)),
+    savedTextActionRemove: async (_owner, request, isCurrent) => {
+      if (!userRaycastSelection) throw Error('Saved text actions are unavailable')
+      const generation = launcherOwnerGeneration
+      return userRaycastSelection.removeSavedTextAction(request, () => generation === launcherOwnerGeneration && isCurrent())
+    },
     launcherVisibilityUpdate: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Launcher visibility is unavailable')
       const generation = launcherOwnerGeneration

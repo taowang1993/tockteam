@@ -14,6 +14,8 @@ import type { createLauncherCommandSettingsRetirement } from './launcher-command
 import { snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
 import type { createLauncherInstalledCommandVisibilityStore } from './launcher-installed-command-visibility-store.ts'
 import { snapshotUserRaycastLauncherVisibilityUpdate, type UserRaycastLauncherVisibilityUpdate } from './user-raycast-launcher-visibility-contract.ts'
+import type { createLauncherCommandFallbackStore } from './launcher-command-fallback-store.ts'
+import { snapshotUserRaycastSavedTextActions, snapshotUserRaycastSavedTextActionRemoval, type UserRaycastSavedTextActionRemoval } from './user-raycast-saved-text-actions-contract.ts'
 
 type PreferenceEditorOptions = Readonly<{ owner: number; editorId: string; isCurrent: () => boolean; signal: AbortSignal; publish: (view: UserRaycastPreferencePresentation) => void; close: (editorId: string) => void }>
 type PreferenceEditor = { request?: UserRaycastPreferenceRequest; owner: number; editorId: string; close: (editorId: string) => void;
@@ -26,7 +28,8 @@ export class UserRaycastInstallSelection {
   private editor: PreferenceEditor | undefined
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean;
     commandAliases?: ReturnType<typeof createLauncherCommandAliasStore>; commandVisibility?: ReturnType<typeof createLauncherCommandVisibilityStore>;
-    retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement>; launcherVisibility?: ReturnType<typeof createLauncherInstalledCommandVisibilityStore> }>
+    retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement>; launcherVisibility?: ReturnType<typeof createLauncherInstalledCommandVisibilityStore>;
+    savedTextActions?: ReturnType<typeof createLauncherCommandFallbackStore> }>
   constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
   get busy(): boolean { return this.changing || this.editor?.pending !== undefined }
   get preferencesOpen(): boolean { return this.editor !== undefined }
@@ -39,9 +42,11 @@ export class UserRaycastInstallSelection {
     await setImmediate(); current()
     const installations: UserRaycastInstallation[] = []
     let selectedInventory: UserRaycastInstalledInventory | undefined
+    const inventories = new Map<string, UserRaycastInstalledInventory>()
     for (const entry of catalog.iterateEntries()) {
       if (entry.inventory || entry.recoveryAvailable) {
         const inventory = entry.inventory, install = catalog.installation(entry.id)
+        if (inventory) inventories.set(entry.id, inventory)
         if (entry.id === selected.id) selectedInventory = inventory
         const entryStatus = inventory ? { digest: inventory.candidate.digest, hasPrevious: install.previousIdentity() !== undefined } : install.status()
         installations.push(Object.freeze({ id: entry.id, digest: entryStatus.digest, enabled: inventory?.enabled ?? false, installed: !!inventory, hasPrevious: entryStatus.hasPrevious,
@@ -52,6 +57,17 @@ export class UserRaycastInstallSelection {
     const pending = catalog.pending(), base: UserRaycastStatus = { ...status, enabled: status.installed && status.enabled, selectedId: selected.id, installations: Object.freeze(installations), ...(pending ? { candidate: pending } : {}) }
     await setImmediate(); current()
     let result = base
+    if (this.options.savedTextActions) {
+      try {
+        const savedTextActions = snapshotUserRaycastSavedTextActions(this.options.savedTextActions.read().map(choice => {
+          const inventory = inventories.get(choice.installationId), command = inventory?.commands.find(command => command.command === choice.command)
+          return { ...choice, title: command?.launch?.title ?? choice.command, extensionTitle: inventory?.candidate.title ?? 'Unavailable Extension',
+            available: inventory?.enabled === true && !!command?.launch && command.mode !== 'menu-bar' }
+        }))
+        if (!savedTextActions) throw Error('Saved text actions are unavailable')
+        result = { ...result, savedTextActions }
+      } catch { result = { ...result, savedTextActionError: 'Saved text actions could not be read. Reload the extension details.' } }
+    }
     if (this.options.launcherVisibility) {
       try { result = { ...result, launcherCommandsVisible: this.options.launcherVisibility.read() } }
       catch { result = { ...result, launcherVisibilityError: 'Launcher visibility could not be read. Reload the extension details.' } }
@@ -109,6 +125,18 @@ export class UserRaycastInstallSelection {
       const current = () => { try { this.current(isCurrent); return true } catch { return false } }
       this.current(isCurrent)
       await this.options.launcherVisibility.write(request, current)
+      this.current(isCurrent)
+      return this.state(isCurrent)
+    })
+  }
+  removeSavedTextAction(value: UserRaycastSavedTextActionRemoval, isCurrent: () => boolean): Promise<UserRaycastStatus> {
+    const request = snapshotUserRaycastSavedTextActionRemoval(value)
+    if (!request) return Promise.reject(Error('Invalid saved text-action removal'))
+    return this.change(async () => {
+      if (!this.options.savedTextActions) throw Error('Saved text actions are unavailable')
+      const current = () => { try { this.current(isCurrent); return true } catch { return false } }
+      this.current(isCurrent)
+      await this.options.savedTextActions.remove(request, current)
       this.current(isCurrent)
       return this.state(isCurrent)
     })
