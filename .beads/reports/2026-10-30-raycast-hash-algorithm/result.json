@@ -1,0 +1,57 @@
+{
+  "scope": "Finite in-memory identical-buffer algorithm comparison, not a file/read/restore or concurrency benchmark; no product speedup established",
+  "node": "v24.20.0",
+  "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "prototypeSourceSha256": "772f7b6ec3616f7b00d6a66281593ee3d42f41dd7a2a827adec8f05e2cc92f27",
+  "prototypeModuleSha256": "59ae38398d630c570f85b6d122e6d22c2ac7be78dea922812ec834246ff89f94",
+  "measurementSourceSha256": "9f9d00d19a92334e54ee139b50c08605ae5d346249c03f260531d76eb992480f",
+  "bytesPerHash": 16750319,
+  "parts": 256,
+  "expected": "e1c639a27924e2c600cd1bc741605e6e18b81236016a70e6e39606073e5789d1",
+  "samples": [
+    {
+      "sample": 1,
+      "algorithm": "node-openssl",
+      "elapsedMs": 369.418542,
+      "hashes": 64,
+      "bytes": 1072020416
+    },
+    {
+      "sample": 1,
+      "algorithm": "common-crypto",
+      "elapsedMs": 367.86191599999995,
+      "hashes": 64,
+      "bytes": 1072020416
+    },
+    {
+      "sample": 2,
+      "algorithm": "common-crypto",
+      "elapsedMs": 358.03170899999986,
+      "hashes": 64,
+      "bytes": 1072020416
+    },
+    {
+      "sample": 2,
+      "algorithm": "node-openssl",
+      "elapsedMs": 366.7360839999999,
+      "hashes": 64,
+      "bytes": 1072020416
+    },
+    {
+      "sample": 3,
+      "algorithm": "node-openssl",
+      "elapsedMs": 367.658375,
+      "hashes": 64,
+      "bytes": 1072020416
+    },
+    {
+      "sample": 3,
+      "algorithm": "common-crypto",
+      "elapsedMs": 367.04787499999975,
+      "hashes": 64,
+      "bytes": 1072020416
+    }
+  ],
+  "checksPassed": true,
+  "endedAt": "2026-10-30T06:44:14.971Z"
+}
