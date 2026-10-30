@@ -7,6 +7,7 @@ import type { UserRaycastInstall } from './user-raycast-install.ts'
 import type { UserRaycastInstalledInventory } from './user-raycast-install.ts'
 import { snapshotLauncherCommandAliases, type LauncherCommandAlias } from './launcher-command-aliases.ts'
 import { isUserRaycastCommandAliasSettings, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
+import type { createLauncherCommandAliasStore } from './launcher-command-alias-store.ts'
 
 type PreferenceEditorOptions = Readonly<{ owner: number; editorId: string; isCurrent: () => boolean; signal: AbortSignal; publish: (view: UserRaycastPreferencePresentation) => void; close: (editorId: string) => void }>
 type PreferenceEditor = { request?: UserRaycastPreferenceRequest; owner: number; editorId: string; close: (editorId: string) => void;
@@ -18,7 +19,7 @@ export class UserRaycastInstallSelection {
   private picking: Readonly<{ owner: number; controller: AbortController; done: Promise<void> }> | undefined
   private editor: PreferenceEditor | undefined
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean;
-    commandAliases?: Readonly<{ read: () => unknown; write: (aliases: readonly LauncherCommandAlias[], isCurrent: () => boolean, previous: readonly LauncherCommandAlias[]) => Promise<void> }> }>
+    commandAliases?: ReturnType<typeof createLauncherCommandAliasStore> }>
   constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
   get busy(): boolean { return this.changing || this.editor?.pending !== undefined }
   get preferencesOpen(): boolean { return this.editor !== undefined }
@@ -302,7 +303,11 @@ export class UserRaycastInstallSelection {
       const { install } = this.target(request, true)
       if (action === 'enable') install.enable()
       else if (action === 'disable') install.disable()
-      else if (action === 'remove') await this.options.catalog.remove(request.id)
+      else if (action === 'remove') {
+        const remove = async () => { this.current(isCurrent); this.target(request, true); await this.options.catalog.remove(request.id) }
+        if (this.options.commandAliases) await this.options.commandAliases.retireInstallation(request.id, () => !this.options.blocked() && isCurrent(), remove)
+        else await remove()
+      }
       else if (action === 'reset-confirmations') install.resetConfirmationDialogs(command!, request.digest)
       else await this.options.catalog.recover(request.id, request.digest)
       return this.state(() => !this.options.blocked() && isCurrent())

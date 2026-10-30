@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
 import { USER_RAYCAST_COMMAND_ALIAS_IPC } from '../src/user-raycast-command-alias-contract.ts'
-import { isUserRaycastStatus, type UserRaycastStatus } from '../src/user-raycast-contract.ts'
+import { USER_RAYCAST_IPC, isUserRaycastStatus, type UserRaycastStatus } from '../src/user-raycast-contract.ts'
+import { createLauncherCommandAliasStore } from '../src/launcher-command-alias-store.ts'
 
 test('nickname updates use a guarded current-command endpoint and retire its handler', async () => {
   const handlers = new Map<string, (...args: any[]) => unknown>()
@@ -40,4 +41,30 @@ test('nickname updates use a guarded current-command endpoint and retire its han
     assert.equal(calls, 1)
   } finally { dispose() }
   assert.equal(handlers.size, 0)
+})
+
+test('removal reports failed nickname recovery without exposing private storage errors', async () => {
+  const handlers = new Map<string, (...args: any[]) => unknown>(), digest = 'a'.repeat(64)
+  const extension = { command: 'run', digest, extensionId: 'fixture', title: 'Fixture' }
+  const state: UserRaycastStatus = { digest, installed: true, enabled: false, hasPrevious: false, selectedId: 'legacy',
+    installations: [{ id: 'legacy', digest, installed: true, enabled: false, hasPrevious: false, extension }] }
+  let saved = [{ installationId: 'legacy', command: 'run', alias: 'Retain' }], writes = 0
+  const store = createLauncherCommandAliasStore({ getSetting: <T>(_key: string, _fallback: T) => saved as T,
+    updateSetting: async (_key: string, value: unknown) => { if (++writes === 1) saved = value as typeof saved; else throw Error('/private/storage-details') },
+  }, { run: async operation => await operation(), signal: () => new AbortController().signal, changed: () => {} })
+  const dispose = registerUserRaycastIpcHandlers({
+    guard: { assert: () => ({ role: 'launcher', webContentsId: 42 }) } as any,
+    ipcMain: { handle: (name: string, handler: (...args: any[]) => unknown) => { handlers.set(name, handler) }, removeHandler: (name: string) => { handlers.delete(name) } } as any,
+    getState: () => state, choose: async () => undefined, sourcePrepare: async () => { throw Error('unused') }, sourceBuild: async () => state,
+    approve: async () => state, mutate: async () => { await store.retireInstallation('legacy', () => true, async () => { throw Error('/private/removal-details') }); return state },
+    open: async () => {}, send: () => {}, close: async () => {},
+  })
+  try {
+    await assert.rejects(async () => await handlers.get(USER_RAYCAST_IPC.mutate)!({}, { action: 'remove', id: 'legacy', digest }), error => {
+      assert.ok(error instanceof Error)
+      assert.match(error.message, /nicknames could not be restored/i)
+      assert.doesNotMatch(error.message, /private|storage-details|removal-details/i)
+      return true
+    })
+  } finally { dispose() }
 })

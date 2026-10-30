@@ -1,0 +1,195 @@
+✔ a nickname edit does not rediscover installed commands or native providers (0.429833ms)
+✔ command nicknames round-trip through settings without becoming a generic renderer write (1.099541ms)
+✔ saved command nicknames survive cold settings reopen and reset without changing favorites (100.201833ms)
+✔ both search engines find a command nickname while retaining title, provider aliases and exact action (4.136375ms)
+✔ nickname changes clear old matches, preserve exclusions and cannot customize another provider (0.612834ms)
+✔ a nickname edit retires a search still waiting for an instant provider (0.391875ms)
+✔ a nickname edit lets an existing provider scan finish (0.258042ms)
+✔ an edit queued behind a settings replacement preserves the replacement (22.771417ms)
+✔ a queued nickname write snapshots caller data and refuses a retired owner (35.496334ms)
+✔ failed or cancelled persistence keeps the current nickname choices (0.358083ms)
+✔ failed removal restores only its still-current nickname retirement (129.505125ms)
+✔ cancelled removal restores preferences before any installation deletion (103.946708ms)
+✔ preference and recovery failures are reported without concealing removal failure (0.401583ms)
+✔ snapshots a valid command alias without retaining caller data (0.870417ms)
+✔ accepts Unicode aliases within both bounds and plain or null-prototype records (0.1885ms)
+✔ rejects invalid selectors, aliases, duplicate selectors, and oversized input (0.234542ms)
+✔ rejects sparse, subclassed, extended, symbol-keyed, and accessor arrays without invoking getters (0.110458ms)
+✔ rejects records with extra or symbol keys (0.064334ms)
+✔ concurrent first searches share one scan without returning stale results (2.658292ms)
+✔ core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions (10.109667ms)
+✔ a calculator answer leads matching files but hides unrelated matches and commands (0.507917ms)
+✔ calculation also matches indexed filenames without the math symbols (0.180834ms)
+✔ symbolic calculations still show matching files when other results fill the limit (0.3985ms)
+✔ calculator remains available when file search finds no matches (0.15625ms)
+✔ excluding a calculator answer leaves ordinary search choices available (0.125209ms)
+✔ both search engines find macOS app aliases while keeping exact displayed names first (1.114875ms)
+✔ typed matches use launch history only to break equal-quality ties for both engines (0.693291ms)
+✔ typed search does not repeat an indexed File Search action as an instant suggestion (0.563916ms)
+✔ a one-off browser address cannot be pinned, hidden, or saved in usage history (0.249041ms)
+✔ core exclusions suppress instant results in both provider positions (0.172208ms)
+✔ empty search publishes decayed recent items before deduplicated command and application sections (0.540583ms)
+✔ empty search publishes ordered pinned, command, and application sections without content flood (0.275ms)
+✔ successful usage updates the opening screen before persistence settles (0.26925ms)
+✔ core search serializes a stale in-flight index write before publishing the newest write (8.395792ms)
+✔ empty core search surfaces indexed provider status after rescan (0.175417ms)
+✔ core search surfaces bounded instant provider status (0.101208ms)
+✔ core search keeps newest instant status and index persistence after races and failures (0.273833ms)
+✔ core search persists a queued snapshot after its successor fails (1.09675ms)
+✔ favorite persistence remains unique when settings are synchronized during the write (0.332792ms)
+✔ core search serializes concurrent favorite and exclusion persistence (0.699ms)
+✔ persisted cache cannot publish actions when current providers fail validation (0.58575ms)
+✔ rescan start immediately revokes core actions from the previous generation (0.431583ms)
+✔ core flush waits for accepted rescans and close fences new work (1.252041ms)
+✔ core parent cancellation fences a delayed rescan commit (0.280959ms)
+✔ core search rejects slow instant results from a superseded index generation (1.535042ms)
+✔ excluding a pinned item does not restore it when another item is pinned (0.28125ms)
+✔ invalidating the first search cannot publish unvalidated cached items (0.139417ms)
+✔ the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state (487.45475ms)
+✔ fuzzysort keeps the equally relevant pinned result when launch history is empty (2.541ms)
+✔ fuzzysort applies pin and usage priority across large tied inventories (2.1405ms)
+✔ fuzzysort keeps a stronger ordinary match ahead of a weaker pinned match (0.238042ms)
+✔ Fuse.js keeps the equally relevant pinned result when launch history is empty (0.89225ms)
+✔ Fuse.js applies pin and usage priority across large tied inventories (1.868083ms)
+✔ Fuse.js keeps a stronger ordinary match ahead of a weaker pinned match (0.34425ms)
+✔ launcher preload forwards validated theme events and ignores stale revisions (1.064584ms)
+✔ launcher preload exposes only the finite renderer operations still used by the launcher (1.871458ms)
+✔ TockLauncher keeps the generated 100-row catalog and exact 104-key runtime manifest (0.8165ms)
+✔ full generated catalog metadata stays locked to its reviewed golden digest (0.389458ms)
+✔ every catalog default resolves or remains absent across bounded platform contexts (4.456959ms)
+✔ every manifest representative passes its bounded validator and malformed values fail (1.495875ms)
+✔ snapshot parser rejects secret, browser identity, invalid values, and mutable output (0.347416ms)
+✔ Windows network folder settings survive updates, disk parsing and snapshots (0.323958ms)
+✔ settings strings have Chinese translations instead of English fallback text (0.488458ms)
+✔ renders and explicitly submits a command nickname (59.659ms)
+✔ clears a saved nickname with the exact current previous value (9.618917ms)
+✔ keeps invalid nickname drafts and announces the validation failure (7.015667ms)
+✔ preserves a dirty draft, node, and focus across unrelated refreshes (6.069917ms)
+✔ marks external saved changes as conflicts until the user reloads the nickname (7.278166ms)
+✔ submit followed by an immediate identity switch does not dispatch the retired save (7.457125ms)
+✔ late save completion cannot change another selected installation (11.618208ms)
+✔ blocked, detached, and disposed controls cannot save or reload (7.118084ms)
+✔ late save completion preserves a newer draft and accepts a matching state update (11.088375ms)
+✔ save failures preserve the draft and announce recovery (7.897916ms)
+✔ a temporarily unreadable nickname list releases a successful save before reload (7.60575ms)
+✔ a temporarily unreadable nickname list releases a failed save before reload (6.494584ms)
+✔ the production launcher CSS includes the action panel positioning, size and scroll utilities (118.932625ms)
+✔ closed panels stay visually hidden when the production flex utility is loaded (167.832583ms)
+✔ snapshots a valid user command alias update (1.021458ms)
+✔ accepts valid alias settings with an empty alias (0.157166ms)
+✔ snapshots empty aliases, valid installed selectors, and immutable output (0.1175ms)
+✔ rejects invalid update selectors, digest, nicknames, and record shapes (0.165416ms)
+✔ accepts bounded Unicode settings and rejects invalid, duplicate, or oversized settings (0.197334ms)
+✔ rejects malformed arrays and getters without invoking them (11.2635ms)
+✔ rejects update accessors without invoking them (0.1155ms)
+✔ nickname updates use a guarded current-command endpoint and retire its handler (2.380583ms)
+✔ removal reports failed nickname recovery without exposing private storage errors (0.741667ms)
+✔ preload copies bounded nickname requests and requires the exact saved command reply (2.525292ms)
+✔ a nickname travels from the management view through preload and IPC to storage and real command search (399.429375ms)
+✔ extension management lists current command nicknames even while the installation is disabled (350.350625ms)
+✔ nickname edits refuse stale targets, stale owners and storage failures (253.960542ms)
+✔ unreadable nickname metadata leaves ordinary extension management available (178.354875ms)
+✔ saving and clearing a nickname preserves other commands and refuses an overwritten draft (271.228708ms)
+✔ explicit removal retires only that installation nicknames after stopping its commands (282.482708ms)
+✔ failed installation removal restores its nickname and leaves the command available (197.443875ms)
+✔ extension management saves a nickname without running or enabling the command (98.560125ms)
+✔ a Raycast command name may use camelCase without changing the extension ID rule (0.5825ms)
+✔ menu-bar identity crosses only the same finite source, candidate and status checks (0.298583ms)
+✔ only the owning launcher may choose, approve and open a user extension (1.072958ms)
+✔ only the owning launcher can fetch a selected source and build its reviewed digest (0.615583ms)
+✔ public status admits bounded inert no-view refresh settings for the selected installation (1.052833ms)
+✔ public status rejects malformed, duplicate, out-of-range, and private refresh fields (0.556792ms)
+✔ refresh settings mutations carry only exact selected install, digest, and command authority (0.533042ms)
+✔ existing install mutations keep their no-command form and confirmation reset remains command-scoped (0.150208ms)
+✔ preload and guarded IPC forward exact command-scoped refresh actions to the owning launcher (2.569333ms)
+✔ refresh mutations reject implicit targets, malformed authority, extras, stale state, and lost owners (1.36175ms)
+✔ public status returns only validated refresh settings and rejects malformed Host projection (0.709417ms)
+✔ refresh callback failures are sanitized and legacy installation mutations remain compatible (0.499166ms)
+✔ production launcher CSS includes the refresh controls and their layout utilities (167.253375ms)
+✔ an installation or digest update retires old controls even when a stale control is reinserted (58.035292ms)
+✔ reordering saved settings keeps the existing focused control and follows displayed row order (9.56875ms)
+✔ unavailable On changes are refused while explicit Off remains available and busy changes stay blocked (14.404708ms)
+✔ empty, uninstalled, and unreadable settings keep their management states distinct (5.356334ms)
+✔ disposed controls and reload actions cannot call back, including after a stale control is reinserted (6.997875ms)
+✔ actual Main enables and disables an inert command refresh choice without importing it (521.316792ms)
+ℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-6Tk4ux dev=16777234 ino=518926552
+ℹ Stopped command-owner groups: 
+ℹ Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-6Tk4ux dev=16777234 ino=518926552
+✔ actual Main stops the scheduled child fully before publishing a per-command off choice (853.923333ms)
+ℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-h8OXTd dev=16777234 ino=518927032
+ℹ Stopped command-owner groups: 64354
+ℹ Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-h8OXTd dev=16777234 ino=518927032
+✔ a disappearing Settings caller cannot change the choice or leave the headless scheduler stopped (413.410416ms)
+ℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-oBDCJe dev=16777234 ino=518928893
+ℹ Stopped command-owner groups: 64358
+ℹ Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-oBDCJe dev=16777234 ino=518928893
+✔ a post-retirement settings write failure preserves bad bytes and restores a healthy peer schedule (537.368083ms)
+ℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-FWEFnU dev=16777234 ino=518930938
+ℹ Stopped command-owner groups: 64362
+ℹ Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-FWEFnU dev=16777234 ino=518930938
+✔ Settings distinguishes the first-run default from a saved off choice, including required-input commands (106.091583ms)
+✔ refresh choices are single-flight and retain the current control and keyboard focus (19.553917ms)
+✔ a failed choice reconciles a published result and leaves a readable error without losing its draft (13.45825ms)
+✔ refresh settings render bounded text, interval/history and errors, while disabled installs can still choose off (13.000541ms)
+✔ optional metadata errors expose no controls and disposed or detached choices cannot mutate (21.740042ms)
+✔ Reload Details reads current history without starting a command or losing its draft and focus (13.871959ms)
+✔ a rejected write with failed reconciliation withholds further changes until details can be read (12.023583ms)
+✔ a late Settings choice reply cannot retire a newer command (12.10175ms)
+✔ a late Settings reload reply cannot retire a newer command (10.605166ms)
+✔ closing Settings while a reload is pending ignores its late result (7.828625ms)
+✔ Settings choice clears review consent when the next source changes (10.898959ms)
+✔ Settings reload clears review consent when the next source changes (8.641333ms)
+✔ Reload Details clears removal confirmation when the selected installation changes (14.457584ms)
+✔ command surfaces do not mount management refresh controls (4.020667ms)
+✔ feedback surfaces do not mount management refresh controls (4.335041ms)
+✔ selected refresh settings stay inert and expose only built interval no-view choices without private inputs (136.314708ms)
+ℹ Owned refresh settings fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-ynV1az","dev":16777234,"ino":518926402}
+ℹ Removed refresh settings fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-ynV1az
+✔ selected command refresh choices use current identity, preserve explicit off and validate before closing (238.331625ms)
+ℹ Owned refresh settings fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-jj18wV","dev":16777234,"ino":518926484}
+ℹ Removed refresh settings fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-jj18wV
+✔ a refresh choice waits for retirement and cannot commit after its caller goes away (109.6905ms)
+ℹ Owned refresh settings fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-4z85Sx","dev":16777234,"ino":518926627}
+ℹ Removed refresh settings fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-4z85Sx
+✔ corrupt refresh settings stay preserved while installation management and manual launch details remain available (117.103625ms)
+ℹ Owned refresh settings fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-v2JhZP","dev":16777234,"ino":518926690}
+ℹ Removed refresh settings fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-v2JhZP
+✔ indexes enabled commands by exact installation namespace without importing command files (303.1895ms)
+✔ re-admits an action against disable, update, removal, and trust digest tampering (384.661666ms)
+✔ keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles (145.647084ms)
+✔ indexes only declared commands when installed manifests also contain tools and an AI provider (116.397042ms)
+✔ a tools-only manifest cannot replace or publish over the current approved command installation (216.813791ms)
+✔ turns a corrupt cold catalog into an empty generic result without leaking paths (1.819042ms)
+✔ roster discovery yields to launcher cancellation before publishing stale installed commands (200.160875ms)
+✔ getSelectedText preserves exact whitespace and Unicode returned by its configured provider (0.749834ms)
+✔ getSelectedText accepts only nonempty well-formed text within its serialized UTF-8 bound (1.105583ms)
+✔ getSelectedText retains its provider identity across a pending success (0.191916ms)
+✔ getSelectedText reports provider failures unless its original owner became stale (0.485334ms)
+✔ a selected no-view command receives exact selected text through the current Main owner (1255.759375ms)
+ℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-a0COsQ dev=16777234 ino=518926575
+ℹ Stopped command-owner groups: 64353
+ℹ Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-a0COsQ dev=16777234 ino=518926575
+✔ selected-text reads do not consume the action clipboard slot (355.734542ms)
+ℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bA6MDc dev=16777234 ino=518928871
+ℹ Stopped command-owner groups: 64356
+ℹ Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bA6MDc dev=16777234 ino=518928871
+✔ an empty selection fails truthfully and a later action can read and copy successfully (351.992792ms)
+ℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-5c9uXY dev=16777234 ino=518930703
+ℹ Stopped command-owner groups: 64360
+ℹ Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-5c9uXY dev=16777234 ino=518930703
+✔ a held selection read cannot publish after the window loses its owner (377.384709ms)
+ℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-qcArDr dev=16777234 ino=518932250
+ℹ Stopped command-owner groups: 64364
+ℹ Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-qcArDr dev=16777234 ino=518932250
+✔ a late old-session selection cannot update or write through a reopened command session (479.824ms)
+ℹ Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-k7HrS2 dev=16777234 ino=518933476
+ℹ Stopped command-owner groups: 64366,64368
+ℹ Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-k7HrS2 dev=16777234 ino=518933476
+ℹ tests 152
+ℹ suites 0
+ℹ pass 152
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3459.031417

@@ -7,6 +7,7 @@ import { registerLauncherOwnedIpcHandlers } from './launcher-window-ipc.ts'
 import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
 import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
+import { LauncherCommandAliasRecoveryError, LAUNCHER_COMMAND_ALIAS_RECOVERY_MESSAGE } from './launcher-command-alias-store.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
   guard: LauncherIpcGuard
@@ -172,7 +173,11 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       if (state.selectedId === undefined ? selection !== undefined : !selection || selection.id !== state.selectedId || selection.digest !== state.digest) throw new Error('The installed selection changed. Refresh it again.')
       let result: UserRaycastStatus
       try { result = await args.mutate(action, selection, owner, request?.command) }
-      catch { throw new Error('The extension change could not be completed. Refresh the list and try again.') }
+      catch (error) {
+        assertOwner(event, owner)
+        if (error instanceof LauncherCommandAliasRecoveryError) throw Error(LAUNCHER_COMMAND_ALIAS_RECOVERY_MESSAGE)
+        throw new Error('The extension change could not be completed. Refresh the list and try again.')
+      }
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid extension result or owner')
       return result
     }],

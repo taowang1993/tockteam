@@ -6,8 +6,9 @@ import { test, type TestContext } from 'node:test'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from '../src/user-raycast-install-selection.ts'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
-import { LAUNCHER_COMMAND_ALIAS_SETTING, type LauncherCommandAlias } from '../src/launcher-command-aliases.ts'
+import { LAUNCHER_COMMAND_ALIAS_SETTING } from '../src/launcher-command-aliases.ts'
 import { isUserRaycastStatus } from '../src/user-raycast-contract.ts'
+import { createLauncherCommandAliasStore } from '../src/launcher-command-alias-store.ts'
 
 async function fixture(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-command-nicknames-'))
@@ -23,13 +24,9 @@ async function fixture(t: TestContext) {
   const prepared = await catalog.prepare(source, 'alpha'), installed = await catalog.approve(prepared.digest)
   await catalog.select(installed.id, prepared.digest)
   let closes = 0
-  const commandAliases = {
-    read: () => repository.getSetting<unknown>(LAUNCHER_COMMAND_ALIAS_SETTING, []),
-    write: async (aliases: readonly LauncherCommandAlias[], isCurrent: () => boolean) => {
-      if (!isCurrent()) throw Error('Nickname owner changed')
-      await repository.updateSetting(LAUNCHER_COMMAND_ALIAS_SETTING, aliases)
-    },
-  }
+  const commandAliases = { ...createLauncherCommandAliasStore(repository, {
+    run: async operation => await operation(), signal: () => new AbortController().signal, changed: () => {},
+  }) }
   const selection = new UserRaycastInstallSelection({ catalog, close: async () => { closes++ }, blocked: () => false, commandAliases })
   return { root, source, marker, repository, catalog, installed, selection, commandAliases, closes: () => closes }
 }
@@ -86,5 +83,30 @@ test('saving and clearing a nickname preserves other commands and refuses an ove
   assert.equal(f.catalog.selected().id, f.installed.id)
   assert.equal(f.installed.install.status().enabled, false)
   assert.equal(f.closes(), 0)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('explicit removal retires only that installation nicknames after stopping its commands', async t => {
+  const f = await fixture(t)
+  const other = { installationId: 'b'.repeat(64), command: 'run', alias: 'Other Installation' }
+  await f.repository.updateSetting(LAUNCHER_COMMAND_ALIAS_SETTING, [
+    { installationId: f.installed.id, command: 'alpha', alias: 'First' },
+    { installationId: f.installed.id, command: 'beta', alias: 'Second' }, other,
+  ])
+  await f.selection.mutate('remove', { id: f.installed.id, digest: f.installed.install.status().digest }, () => true)
+  assert.deepEqual(f.repository.getSetting(LAUNCHER_COMMAND_ALIAS_SETTING, []), [other])
+  assert.equal(f.closes(), 1)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('failed installation removal restores its nickname and leaves the command available', async t => {
+  const f = await fixture(t)
+  const previous = [{ installationId: f.installed.id, command: 'alpha', alias: 'My Command' }]
+  await f.repository.updateSetting(LAUNCHER_COMMAND_ALIAS_SETTING, previous)
+  f.catalog.remove = async () => { throw Error('Installation removal refused') }
+  await assert.rejects(f.selection.mutate('remove', { id: f.installed.id, digest: f.installed.install.status().digest }, () => true), /removal refused/i)
+  assert.deepEqual(f.repository.getSetting(LAUNCHER_COMMAND_ALIAS_SETTING, []), previous)
+  assert.equal((await f.selection.state()).commandAliases?.[0]?.alias, 'My Command')
+  assert.equal(f.installed.install.status().installed, true)
   assert.equal(existsSync(f.marker), false)
 })
