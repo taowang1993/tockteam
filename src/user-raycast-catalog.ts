@@ -4,7 +4,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'nod
 import { atomicWrite } from './launcher-persistence.ts'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { isUserRaycastCreatorName } from './user-raycast-environment.ts'
-import { UserRaycastInstall, type UserRaycastCandidate, type UserRaycastInstalledInventory, type UserRaycastInstallIdentity } from './user-raycast-install.ts'
+import { UserRaycastInstall, type UserRaycastCandidate, type UserRaycastInstalledInventory, type UserRaycastInstallIdentity, type UserRaycastSavedMenuSnapshot } from './user-raycast-install.ts'
 import { canonicalSupportRoot, directoryIdentity } from './user-raycast-owned-directory.ts'
 
 type Identity = ReturnType<typeof directoryIdentity>
@@ -15,6 +15,7 @@ type Member = Readonly<Base & { kind: 'extension' | 'review'; namespace?: Namesp
 type Pending = Readonly<{ id: string; digest: string }>
 export type UserRaycastCatalogEntry = Readonly<{ id: string; inventory?: UserRaycastInstalledInventory; recoveryAvailable?: true }>
 export type UserRaycastCatalogIdentityEntry = Readonly<{ id: string; identity?: UserRaycastInstallIdentity }>
+type SavedMenuEntry = Readonly<{ id: string; snapshot?: UserRaycastSavedMenuSnapshot }>
 const SHA = /^[a-f0-9]{64}$/
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
@@ -166,6 +167,12 @@ export class UserRaycastInstallCatalog {
     }
     return Object.freeze({ id, ...(install.status().hasPrevious ? { recoveryAvailable: true as const } : {}) })
   }
+  /** Read current menu data once, with the same fresh owned-member and namespace checks. */
+  savedMenuSnapshot(id: string): UserRaycastSavedMenuSnapshot | undefined {
+    const snapshot = this.installation(id).savedMenuSnapshot()
+    if (snapshot) this.assertNamespace(id, snapshot)
+    return snapshot
+  }
   private *entryIds(requireOwned = false): Generator<string> {
     const base = this.base(), ids = ['legacy', ...(base ? this.keys(base) : [])]
     for (const id of ids) {
@@ -187,6 +194,14 @@ export class UserRaycastInstallCatalog {
       if (!this.installation(id).mayHaveSavedMenuState()) continue
       const entry = this.entry(id)
       if (entry.inventory || entry.recoveryAvailable) yield entry
+    }
+  }
+  /** Preserve discovery boundaries for current snapshots and recoverable installations. */
+  *iterateSavedMenuSnapshots(): Generator<SavedMenuEntry> {
+    for (const id of this.entryIds()) {
+      if (!this.installation(id).mayHaveSavedMenuState()) continue
+      const snapshot = this.savedMenuSnapshot(id)
+      if (snapshot || this.installation(id).status().hasPrevious) yield Object.freeze({ id, ...(snapshot ? { snapshot } : {}) })
     }
   }
   resolveInstall(request: Readonly<{ extensionName: string; ownerOrAuthorName: string }>): UserRaycastInstall | undefined {

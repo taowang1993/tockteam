@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import fs, { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -60,6 +61,105 @@ test('saved menu restoration yields before publishing its authenticated batch', 
   assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'Saved Run')
   assert.deepEqual(view.opens, [])
   assert.deepEqual(view.errors, [])
+})
+
+test('saved menu restoration authenticates one bundle per discovery and reads no unrelated subtitles', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  for (const command of ['run', 'other']) f.install.updateCommandMetadata(f.candidate.extensionId, command, f.candidate.digest, { subtitle: `Private ${command} subtitle` })
+
+  const opened: string[] = [], originalOpenSync = fs.openSync
+  const injected = t.mock.method(fs, 'openSync', ((file: fs.PathLike, ...args: unknown[]) => {
+    const path = String(file)
+    if (path.endsWith('/current/run.js')) opened.push(path)
+    if (path.endsWith('.command-metadata.v1.json')) opened.push(path)
+    return (originalOpenSync as (...args: unknown[]) => number)(file, ...args)
+  }) as typeof fs.openSync)
+  syncBuiltinESMExports()
+  try {
+    await view.menus.restore()
+  } finally {
+    injected.mock.restore()
+    syncBuiltinESMExports()
+  }
+
+  assert.deepEqual({
+    installedBundleReads: opened.filter(path => path.endsWith('/current/run.js')).length,
+    subtitleStoreReads: opened.filter(path => path.endsWith('.command-metadata.v1.json')).length,
+  }, { installedBundleReads: 2, subtitleStoreReads: 0 }, 'Discovery and final authorization authenticate once each without reading unrelated command subtitles')
+  assert.equal(view.natives.length, 1)
+  assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'Saved Run')
+  assert.equal(view.natives[0]!.closes, 0)
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+  assert.deepEqual(view.errors, [])
+  view.menus.close()
+  assert.equal(view.natives[0]!.closes, 1)
+})
+
+test('malformed saved menu state is reported once and skips cold button restoration', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const sidecar = f.install.statePath(f.candidate.extensionId) + '.menu-commands.v1.json', malformed = Buffer.from('{malformed saved menu state')
+  writeFileSync(sidecar, malformed)
+
+  assert.equal(await view.menus.restore(), true)
+  assert.equal(view.natives.length, 0)
+  assert.equal(view.errors.length, 1)
+  assert.match(view.errors[0]!.message, /state/i)
+  assert.deepEqual(readFileSync(sidecar), malformed)
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+})
+
+test('malformed saved menu state at final authorization rejects before any button publication', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const sidecar = f.install.statePath(f.candidate.extensionId) + '.menu-commands.v1.json', malformed = Buffer.from('{malformed final saved menu state')
+  const restoring = view.menus.restore()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  writeFileSync(sidecar, malformed)
+
+  await assert.rejects(restoring, /state/i)
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual(view.errors, [])
+  assert.deepEqual(readFileSync(sidecar), malformed)
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+})
+
+test('disabled installs keep malformed saved menu state inert during restoration', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  f.install.disable()
+  const sidecar = f.install.statePath(f.candidate.extensionId) + '.menu-commands.v1.json', malformed = Buffer.from('{disabled malformed state')
+  writeFileSync(sidecar, malformed)
+
+  assert.equal(await view.menus.restore(), true)
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual(view.errors, [])
+  assert.deepEqual(readFileSync(sidecar), malformed)
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
+})
+
+test('a foreign approved namespace still rejects malformed saved state before button or error publication', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog)
+  t.after(() => view.menus.close())
+  const manifestPath = join(f.source, 'package.json'), manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  manifest.name = 'foreign-fixture'; manifest.author = 'Foreign Author'
+  writeFileSync(manifestPath, JSON.stringify(manifest))
+  const replacement = f.install.prepare(f.source, 'run')
+  f.install.approve(replacement.digest); f.install.enable()
+  const sidecar = f.install.statePath(replacement.extensionId) + '.menu-commands.v1.json', malformed = Buffer.from('{foreign malformed state')
+  writeFileSync(sidecar, malformed)
+
+  await assert.rejects(view.menus.restore(), /namespace/i)
+  assert.equal(view.natives.length, 0)
+  assert.deepEqual(view.errors, [])
+  assert.deepEqual(readFileSync(sidecar), malformed)
+  assert.deepEqual(view.opens, [])
+  assert.deepEqual(view.sends, [])
 })
 
 for (const reason of ['close', 'session close', 'caller retirement'] as const) test(`pending saved menu restoration stops after ${reason}`, async t => {

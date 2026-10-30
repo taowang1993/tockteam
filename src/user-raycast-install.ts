@@ -37,6 +37,9 @@ export type UserRaycastInstalledCommand = Readonly<
 >
 export type UserRaycastInstalledInventory = Readonly<{ candidate: UserRaycastCandidate; enabled: boolean; ownerOrAuthorName?: string; commands: readonly UserRaycastInstalledCommand[] }>
 export type UserRaycastInstallIdentity = Readonly<{ candidate: UserRaycastCandidate; ownerOrAuthorName?: string }>
+export type UserRaycastSavedMenuSnapshot = UserRaycastInstallIdentity & Readonly<{
+  enabled: boolean; records: readonly UserRaycastSavedMenu[]; icon?: Buffer; error?: Error
+}>
 type InstallSnapshot = { candidate: UserRaycastCandidate; files: UserRaycastFiles }
 type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown; interval?: unknown }
 type Decision = { digest: string; enabled: boolean }
@@ -394,12 +397,30 @@ export class UserRaycastInstall {
   menuRecords(): readonly UserRaycastSavedMenu[] {
     const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
     if (!snapshot || !decision.enabled || decision.digest !== snapshot.candidate.digest) return Object.freeze([])
+    return this.snapshotMenuRecords(snapshot)
+  }
+  private snapshotMenuRecords(snapshot: InstallSnapshot): readonly UserRaycastSavedMenu[] {
     const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
     return Object.freeze((this.menuState(snapshot.candidate.extensionId)?.read() ?? []).filter(entry => entry.digest === snapshot.candidate.digest).map(entry => {
       const command = manifest.commands.find(item => item.name === entry.command)
-      if (!command || candidate(snapshot.files, entry.command).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
+      if (!command || candidate(snapshot.files, entry.command, snapshot.candidate.digest).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
       return entry
     }))
+  }
+  /** One fresh authenticated read for cold restoration, without unrelated command inventory metadata. */
+  savedMenuSnapshot(): UserRaycastSavedMenuSnapshot | undefined {
+    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    if (!snapshot || decision.digest !== snapshot.candidate.digest) return
+    const identity = installationIdentity(snapshot)
+    if (!decision.enabled) return Object.freeze({ ...identity, enabled: false, records: Object.freeze([]) })
+    try {
+      const records = this.snapshotMenuRecords(snapshot)
+      const icon = records.some(record => record.button) ? Buffer.from(snapshot.files.get('icon.png')!) : undefined
+      return Object.freeze({ ...identity, enabled: true, records, ...(icon ? { icon } : {}) })
+    } catch (error) {
+      // Catalog membership/namespace must still be checked before callers handle a state error.
+      return Object.freeze({ ...identity, enabled: true, records: Object.freeze([]), error: error instanceof Error ? error : new Error('Saved extension menus are unavailable') })
+    }
   }
   /** Authenticated inert artwork for cold native buttons; never reads or imports a module. */
   menuIcon(command: string, expectedDigest: string): Buffer {
