@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October 30: source 46463044 shares one fresh authenticated saved-menu snapshot per phase; 244 focused checks and TypeScript pass, with all three review references applied. The same 64-button benchmark measured a largest pause of 3223.0 to 735.3 ms and median wall time of 6895.7 to 1539.7 ms. P2 .1.9 remains in progress. The 510 member anchors across 37 groups and 131 clauses are reconciled, with historical root-test flags qualified. All 205 outputs are unchanged and predate this source; no new build, package, native, provider or human acceptance is claimed. The goal stays active and incomplete.",
+  "checkpoint": "October 30: source 46463044 shares one fresh authenticated saved-menu snapshot per phase; 244 focused checks and TypeScript pass, with all three review references applied. The same 64-button benchmark measured a largest pause of 3223.0 to 735.3 ms and median wall time of 6895.7 to 1539.7 ms. P2 .1.9 remains in progress. The 510 member anchors across 37 groups and 131 clauses are reconciled, with historical root-test flags qualified. All 205 outputs are unchanged and predate this source; no new build, package, native, provider or human acceptance is claimed. The goal stays active and incomplete. Full saved64 I/O attribution now archives a zero-drop three-sample trace plus the explicitly rejected capped trace. Each final pass hashes about 1.07 GB. No additional product change; next is a fresh build/private package, with P2 and whole-goal completion still false.",
   "goal": {
     "active": true,
     "id": null,
@@ -13711,6 +13711,31 @@
       "productCodeChanged": false,
       "fullPerformanceAccepted": false,
       "remainingIssue": "tockteam-qwzg.8.13.8.1.9"
+    },
+    "menuFullCanonicalIoDiagnostic": {
+      "report": ".beads/reports/2026-10-30-raycast-menu-full-io-diagnostic/report.md",
+      "proof": {
+        "path": ".beads/reports/2026-10-30-raycast-menu-full-io-diagnostic/proof.json",
+        "bytes": 7287808,
+        "sha256": "bf8d9a76931b1e853bc8816b6764cf96e93226d8f276f78a51e6bb0675434297"
+      },
+      "productSourceCheckpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+      "executionCheckpoint": "21452d351a7540589152154070fd6f3da7ae8b9b",
+      "acceptedTrace": "/Users/taowang/projects/tockteam/.cache/raycast-saved-roster-phases.noindex-1So610",
+      "truncatedTraceRetained": "/Users/taowang/projects/tockteam/.cache/raycast-saved-roster-phases.noindex-2rPIYq",
+      "samples": 3,
+      "droppedEvents": 0,
+      "droppedHashRows": 0,
+      "droppedGc": 0,
+      "finalHashBytesPerSample": 1073631616,
+      "existingPerformanceIssueComplete": false,
+      "fullGoalComplete": false,
+      "noProductChange": true,
+      "sourcePinsValidated": 758,
+      "requirementsPreserved": 37,
+      "clausesPreserved": 131,
+      "newBuildRequired": true,
+      "reportSha256": "a52f3e2527956ac3563e5ec276624d942b1d563d34b8214e64870fee4d7ddf60"
     }
   },
   "requirements": [
