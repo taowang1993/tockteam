@@ -1,0 +1,23 @@
+✔ invalid cursors and limits reject; pre-canceled and missing inspections never create storage (47.294166ms)
+✔ unknown names and one unreadable member do not hide or rewrite healthy records (53.209666ms)
+✔ namespace and entries-root replacement return unavailable without recreating or following canaries (43.181541ms)
+✔ a fresh list observes a changed but consistent title pair rather than a prior read cache (15.784625ms)
+✔ oversized directory listing is bounded and non-mutating (237.176625ms)
+✔ recorded build inventory is read-only when missing and pages fresh ownership/activity records (127.579ms)
+✔ active recovery checks the owner first and then every recorded actor PID and group (1.151208ms)
+✔ released recovery ignores the owner but checks stopped actors; empty activity needs no probe (0.228708ms)
+✔ pending, malformed and invalid PID data stay unknown without invoking the probe (0.341375ms)
+✔ present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown (0.304666ms)
+✔ abort before a probe or during an awaited probe returns unknown (0.701083ms)
+✔ all-absent maximum activity makes no more than five sequential probes (0.174708ms)
+✔ the classifier probes the same owner PID that it validated (0.145709ms)
+✔ actor PID and group checks use one captured value per field (0.284834ms)
+✔ abort settles an in-flight asynchronous probe even if that probe never resolves (0.186458ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 460.087458

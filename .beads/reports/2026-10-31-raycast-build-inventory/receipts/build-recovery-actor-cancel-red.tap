@@ -1,0 +1,65 @@
+✔ active recovery checks the owner first and then every recorded actor PID and group (0.792959ms)
+✔ released recovery ignores the owner but checks stopped actors; empty activity needs no probe (0.120917ms)
+✔ pending, malformed and invalid PID data stay unknown without invoking the probe (0.151458ms)
+✔ present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown (0.120541ms)
+✔ abort before a probe or during an awaited probe returns unknown (0.09725ms)
+✔ all-absent maximum activity makes no more than five sequential probes (0.446791ms)
+✔ the classifier probes the same owner PID that it validated (0.105ms)
+✖ actor PID and group checks use one captured value per field (0.63925ms)
+✖ abort settles an in-flight asynchronous probe even if that probe never resolves (32.408166ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.149125
+
+✖ failing tests:
+
+test at tests/user-raycast-build-recovery.test.ts:84:1
+✖ actor PID and group checks use one captured value per field (0.63925ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        group: false,
+  +     pid: 0
+  -     pid: 1201
+      },
+      {
+        group: true,
+        pid: 1201
+      }
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery.test.ts:91:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: 0, group: false }, { pid: 1201, group: true } ],
+    expected: [ { pid: 1201, group: false }, { pid: 1201, group: true } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-build-recovery.test.ts:96:1
+✖ abort settles an in-flight asynchronous probe even if that probe never resolves (32.408166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'stalled'
+  - 'unknown'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery.test.ts:101:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'stalled',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

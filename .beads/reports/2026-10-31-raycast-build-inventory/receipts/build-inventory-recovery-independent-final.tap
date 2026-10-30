@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: rejected tool transitions leave the private journal unchanged
+ok 1 - rejected tool transitions leave the private journal unchanged
+  ---
+  duration_ms: 161.959417
+  type: 'test'
+  ...
+# Subtest: release works with no tools, is idempotent, and sequential tool IDs are unique
+ok 2 - release works with no tools, is idempotent, and sequential tool IDs are unique
+  ---
+  duration_ms: 235.35
+  type: 'test'
+  ...
+# Subtest: a journal append from another writer invalidates the retained writer without overwriting it
+ok 3 - a journal append from another writer invalidates the retained writer without overwriting it
+  ---
+  duration_ms: 68.195708
+  type: 'test'
+  ...
+# Subtest: malformed, linked, oversized, noncanonical, partial and conflicting journals report unknown
+ok 4 - malformed, linked, oversized, noncanonical, partial and conflicting journals report unknown
+  ---
+  duration_ms: 531.731334
+  type: 'test'
+  ...
+# Subtest: missing or malformed base ownership still throws, while deleted release history becomes unknown
+ok 5 - missing or malformed base ownership still throws, while deleted release history becomes unknown
+  ---
+  duration_ms: 70.49525
+  type: 'test'
+  ...
+# Subtest: valid-looking receipts cannot change tool identity, process group or sequential ownership
+ok 6 - valid-looking receipts cannot change tool identity, process group or sequential ownership
+  ---
+  duration_ms: 255.222917
+  type: 'test'
+  ...
+# Subtest: new activity operations remain pinned to the original ownership pair
+ok 7 - new activity operations remain pinned to the original ownership pair
+  ---
+  duration_ms: 21.3155
+  type: 'test'
+  ...
+# Subtest: a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+ok 8 - a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+  ---
+  duration_ms: 202.154541
+  type: 'test'
+  ...
+# Subtest: a failed start or stop sync retains its visible evidence but revokes further journal use
+ok 9 - a failed start or stop sync retains its visible evidence but revokes further journal use
+  ---
+  duration_ms: 370.594125
+  type: 'test'
+  ...
+# Subtest: release is not acknowledged when either its file or directory sync fails
+ok 10 - release is not acknowledged when either its file or directory sync fails
+  ---
+  duration_ms: 132.225167
+  type: 'test'
+  ...
+# Subtest: build activity is durable before a tool launches and releases only after every tool is terminal
+ok 11 - build activity is durable before a tool launches and releases only after every tool is terminal
+  ---
+  duration_ms: 208.256542
+  type: 'test'
+  ...
+# Subtest: recorded build inventory is read-only when missing and pages fresh ownership/activity records
+ok 12 - recorded build inventory is read-only when missing and pages fresh ownership/activity records
+  ---
+  duration_ms: 222.110209
+  type: 'test'
+  ...
+# Subtest: active recovery checks the owner first and then every recorded actor PID and group
+ok 13 - active recovery checks the owner first and then every recorded actor PID and group
+  ---
+  duration_ms: 1.124167
+  type: 'test'
+  ...
+# Subtest: released recovery ignores the owner but checks stopped actors; empty activity needs no probe
+ok 14 - released recovery ignores the owner but checks stopped actors; empty activity needs no probe
+  ---
+  duration_ms: 0.203417
+  type: 'test'
+  ...
+# Subtest: pending, malformed and invalid PID data stay unknown without invoking the probe
+ok 15 - pending, malformed and invalid PID data stay unknown without invoking the probe
+  ---
+  duration_ms: 0.213917
+  type: 'test'
+  ...
+# Subtest: present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown
+ok 16 - present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown
+  ---
+  duration_ms: 0.188375
+  type: 'test'
+  ...
+# Subtest: abort before a probe or during an awaited probe returns unknown
+ok 17 - abort before a probe or during an awaited probe returns unknown
+  ---
+  duration_ms: 0.187917
+  type: 'test'
+  ...
+# Subtest: all-absent maximum activity makes no more than five sequential probes
+ok 18 - all-absent maximum activity makes no more than five sequential probes
+  ---
+  duration_ms: 0.167291
+  type: 'test'
+  ...
+# Subtest: the classifier probes the same owner PID that it validated
+ok 19 - the classifier probes the same owner PID that it validated
+  ---
+  duration_ms: 0.133292
+  type: 'test'
+  ...
+# Subtest: actor PID and group checks use one captured value per field
+ok 20 - actor PID and group checks use one captured value per field
+  ---
+  duration_ms: 0.153375
+  type: 'test'
+  ...
+# Subtest: abort settles an in-flight asynchronous probe even if that probe never resolves
+ok 21 - abort settles an in-flight asynchronous probe even if that probe never resolves
+  ---
+  duration_ms: 0.136917
+  type: 'test'
+  ...
+# Subtest: unknown existing registry files and registry symlinks are preserved and refused
+ok 22 - unknown existing registry files and registry symlinks are preserved and refused
+  ---
+  duration_ms: 57.46725
+  type: 'test'
+  ...
+# Subtest: a removed or replaced cached registry is never recreated or adopted
+ok 23 - a removed or replaced cached registry is never recreated or adopted
+  ---
+  duration_ms: 166.774167
+  type: 'test'
+  ...
+# Subtest: entries and individual entry directories are identity-bound
+ok 24 - entries and individual entry directories are identity-bound
+  ---
+  duration_ms: 103.769334
+  type: 'test'
+  ...
+# Subtest: workspace replacement and symlink redirection cannot adopt another target
+ok 25 - workspace replacement and symlink redirection cannot adopt another target
+  ---
+  duration_ms: 65.8
+  type: 'test'
+  ...
+# Subtest: marker and entry identity tampering or absence refuse ownership without touching canaries
+ok 26 - marker and entry identity tampering or absence refuse ownership without touching canaries
+  ---
+  duration_ms: 244.284167
+  type: 'test'
+  ...
+# Subtest: ownership records reject links, oversized files and non-private modes
+ok 27 - ownership records reject links, oversized files and non-private modes
+  ---
+  duration_ms: 280.2825
+  type: 'test'
+  ...
+# Subtest: malformed IDs, source records and identity factories fail before creating registry state
+ok 28 - malformed IDs, source records and identity factories fail before creating registry state
+  ---
+  duration_ms: 7.498666
+  type: 'test'
+  ...
+# Subtest: a retained lease rejects a consistently rewritten pair instead of accepting new metadata
+ok 29 - a retained lease rejects a consistently rewritten pair instead of accepting new metadata
+  ---
+  duration_ms: 31.120667
+  type: 'test'
+  ...
+# Subtest: a valid relocated pair cannot bless the original lease path after it becomes a symlink
+ok 30 - a valid relocated pair cannot bless the original lease path after it becomes a symlink
+  ---
+  duration_ms: 29.076166
+  type: 'test'
+  ...
+# Subtest: a new private build folder can be reopened only through its durable ownership record
+ok 31 - a new private build folder can be reopened only through its durable ownership record
+  ---
+  duration_ms: 90.141708
+  type: 'test'
+  ...
+# Subtest: a shared system temp parent still creates an exclusively owned private workspace
+ok 32 - a shared system temp parent still creates an exclusively owned private workspace
+  ---
+  duration_ms: 96.80675
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1417.649875

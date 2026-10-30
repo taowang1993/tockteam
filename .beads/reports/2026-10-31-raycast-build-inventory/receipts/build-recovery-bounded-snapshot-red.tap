@@ -1,0 +1,37 @@
+✔ active recovery checks the owner first and then every recorded actor PID and group (0.8505ms)
+✔ released recovery ignores the owner but checks stopped actors; empty activity needs no probe (0.159208ms)
+✔ pending, malformed and invalid PID data stay unknown without invoking the probe (0.184166ms)
+✔ present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown (0.220167ms)
+✔ abort before a probe or during an awaited probe returns unknown (0.495667ms)
+✔ all-absent maximum activity makes no more than five sequential probes (0.10475ms)
+✔ the classifier probes the same owner PID that it validated (0.141208ms)
+✔ actor PID and group checks use one captured value per field (0.239708ms)
+✔ abort settles an in-flight asynchronous probe even if that probe never resolves (0.163666ms)
+✖ metadata mutation during validation cannot expand the bounded probe set (0.472834ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.650125
+
+✖ failing tests:
+
+test at tests/user-raycast-build-recovery.test.ts:107:1
+✖ metadata mutation during validation cannot expand the bounded probe set (0.472834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'ready' !== 'unknown'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery.test.ts:114:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ready',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

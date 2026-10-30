@@ -1,0 +1,48 @@
+✔ rejected tool transitions leave the private journal unchanged (247.572042ms)
+✔ release works with no tools, is idempotent, and sequential tool IDs are unique (284.725084ms)
+✔ a journal append from another writer invalidates the retained writer without overwriting it (103.664666ms)
+✔ malformed, linked, oversized, noncanonical, partial and conflicting journals report unknown (700.02ms)
+✔ missing or malformed base ownership still throws, while deleted release history becomes unknown (152.367459ms)
+✔ valid-looking receipts cannot change tool identity, process group or sequential ownership (436.311458ms)
+✔ new activity operations remain pinned to the original ownership pair (47.032625ms)
+✔ a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease (272.739042ms)
+✔ a failed start or stop sync retains its visible evidence but revokes further journal use (475.745375ms)
+✔ release is not acknowledged when either its file or directory sync fails (145.344042ms)
+✔ build activity is durable before a tool launches and releases only after every tool is terminal (296.374541ms)
+✔ invalid cursors and limits reject; pre-canceled and missing inspections never create storage (134.729792ms)
+✔ unknown names and one unreadable member do not hide or rewrite healthy records (194.768416ms)
+✔ namespace and entries-root replacement return unavailable without recreating or following canaries (186.949125ms)
+✔ a fresh list observes a changed but consistent title pair rather than a prior read cache (83.287375ms)
+✔ oversized directory listing is bounded and non-mutating (1410.800083ms)
+✔ recorded build inventory is read-only when missing and pages fresh ownership/activity records (313.311083ms)
+✔ active recovery checks the owner first and then every recorded actor PID and group (1.013459ms)
+✔ released recovery ignores the owner but checks stopped actors; empty activity needs no probe (0.19775ms)
+✔ pending, malformed and invalid PID data stay unknown without invoking the probe (0.350958ms)
+✔ present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown (4.000084ms)
+✔ abort before a probe or during an awaited probe returns unknown (0.212542ms)
+✔ all-absent maximum activity makes no more than five sequential probes (0.1095ms)
+✔ the classifier probes the same owner PID that it validated (0.110958ms)
+✔ actor PID and group checks use one captured value per field (0.314833ms)
+✔ abort settles an in-flight asynchronous probe even if that probe never resolves (0.404417ms)
+✔ metadata mutation during validation cannot expand the bounded probe set (0.202083ms)
+✔ group presence, inconclusive groups and invalid released activity are all preserved (0.193ms)
+✔ asynchronous probes stay sequential and abort retires their listener (3.157ms)
+✔ unknown existing registry files and registry symlinks are preserved and refused (89.512208ms)
+✔ a removed or replaced cached registry is never recreated or adopted (212.981584ms)
+✔ entries and individual entry directories are identity-bound (163.939167ms)
+✔ workspace replacement and symlink redirection cannot adopt another target (94.038209ms)
+✔ marker and entry identity tampering or absence refuse ownership without touching canaries (300.073375ms)
+✔ ownership records reject links, oversized files and non-private modes (408.974625ms)
+✔ malformed IDs, source records and identity factories fail before creating registry state (1.368417ms)
+✔ a retained lease rejects a consistently rewritten pair instead of accepting new metadata (44.677459ms)
+✔ a valid relocated pair cannot bless the original lease path after it becomes a symlink (51.495958ms)
+✔ a new private build folder can be reopened only through its durable ownership record (136.028708ms)
+✔ a shared system temp parent still creates an exclusively owned private workspace (108.637875ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2094.7705

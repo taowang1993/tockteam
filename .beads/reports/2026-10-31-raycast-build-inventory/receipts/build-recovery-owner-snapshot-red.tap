@@ -1,0 +1,41 @@
+✔ active recovery checks the owner first and then every recorded actor PID and group (0.735291ms)
+✔ released recovery ignores the owner but checks stopped actors; empty activity needs no probe (0.118292ms)
+✔ pending, malformed and invalid PID data stay unknown without invoking the probe (0.141625ms)
+✔ present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown (0.117584ms)
+✔ abort before a probe or during an awaited probe returns unknown (0.091209ms)
+✔ all-absent maximum activity makes no more than five sequential probes (0.058625ms)
+✖ the classifier probes the same owner PID that it validated (0.480458ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.993666
+
+✖ failing tests:
+
+test at tests/user-raycast-build-recovery.test.ts:73:1
+✖ the classifier probes the same owner PID that it validated (0.480458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        group: false,
+  +     pid: 0
+  -     pid: 99
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery.test.ts:80:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: 0, group: false } ],
+    expected: [ { pid: 99, group: false } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

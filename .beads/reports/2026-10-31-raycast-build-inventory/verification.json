@@ -1,0 +1,24 @@
+{
+  "base": "9e813ea48f0288b61a2e278a2f258d14cd1bfacb",
+  "parent": {
+    "tests": 40,
+    "pass": 40,
+    "fail": 0,
+    "receipt": "build-inventory-parent-final2.tap"
+  },
+  "independent": {
+    "tests": 40,
+    "pass": 40,
+    "fail": 0,
+    "receipt": "build-inventory-recovery-final-review.tap"
+  },
+  "allThreeReviewReferences": true,
+  "confirmedFindings": 2,
+  "fixedFindings": 2,
+  "remainingConfirmedFindings": 0,
+  "osProbes": false,
+  "processOperations": false,
+  "cleanupAuthority": false,
+  "mainInventoryIntegration": false,
+  "fullGoalComplete": false
+}

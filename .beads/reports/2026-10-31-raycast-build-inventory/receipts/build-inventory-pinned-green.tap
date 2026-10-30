@@ -1,0 +1,15 @@
+✔ recorded build inventory is read-only when missing and pages fresh ownership/activity records (68.383375ms)
+✔ active recovery checks the owner first and then every recorded actor PID and group (1.008083ms)
+✔ released recovery ignores the owner but checks stopped actors; empty activity needs no probe (0.18375ms)
+✔ pending, malformed and invalid PID data stay unknown without invoking the probe (0.178791ms)
+✔ present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown (0.163083ms)
+✔ abort before a probe or during an awaited probe returns unknown (0.127875ms)
+✔ all-absent maximum activity makes no more than five sequential probes (0.468125ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.272875

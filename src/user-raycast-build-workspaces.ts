@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { closeSync, constants, fchmodSync, fsyncSync, fstatSync, lstatSync, openSync, opendirSync, readSync, realpathSync, writeFileSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
+import { setImmediate as yieldToLoop } from 'node:timers/promises'
 import { createUserRaycastDirectory } from './user-raycast-file-modes.ts'
 
 export type UserRaycastBuildWorkspaceSource = Readonly<{ digest: string; command: string; title: string }>
@@ -12,6 +13,11 @@ export type UserRaycastBuildActivity = Readonly<{ state: 'active' | 'released' |
 export type UserRaycastBuildToolWriter = Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void }>
 export type UserRaycastBuildWorkspaceLease = Readonly<{ id: string; workspace: string; assertCurrent: () => void
   beginTool: (stage: UserRaycastBuildToolStage) => UserRaycastBuildToolWriter; release: () => void }>
+export type UserRaycastBuildInventoryEntry = Readonly<{ id: string; state: 'unknown' }>
+  | Readonly<{ id: string; state: 'known'; info: UserRaycastBuildWorkspaceInfo; activity: UserRaycastBuildActivity }>
+/** Host-only metadata. Renderer projection must omit workspace paths and process identifiers. */
+export type UserRaycastBuildInventoryPage = Readonly<{ state: 'available' | 'missing' | 'unavailable'; entries: readonly UserRaycastBuildInventoryEntry[]
+  unknownEntries: number; truncated: boolean; next?: string }>
 type DirectoryIdentity = Readonly<{ dev: string; ino: string; birth: string; uid: string; mode: string }>
 type Namespace = Readonly<{ version: 1; kind: 'tockteam-build-registry'; id: string; root: DirectoryIdentity; entries: DirectoryIdentity }>
 type Workspace = Readonly<UserRaycastBuildWorkspaceSource & { version: 1; kind: 'tockteam-build-workspace'; namespace: string; id: string
@@ -328,5 +334,51 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     },
     read: (id: string) => readOwned(id),
     readActivity: (id: string) => inspectActivity(id).value,
+    async list(options: Readonly<{ after?: string | undefined; limit?: number | undefined; signal?: AbortSignal | undefined }> = {}): Promise<UserRaycastBuildInventoryPage> {
+      const { after, limit = 64, signal } = options
+      if (after !== undefined && (typeof after !== 'string' || after.length !== 32 || !ID.test(after))
+        || !Number.isInteger(limit) || limit < 1 || limit > 128) throw failure()
+      const canceled = () => { if (signal?.aborted) throw Error('Build storage inspection was canceled') }
+      const page = (state: UserRaycastBuildInventoryPage['state'], entries: UserRaycastBuildInventoryEntry[] = [], unknownEntries = 0, truncated = false, next?: string): UserRaycastBuildInventoryPage =>
+        Object.freeze({ state, entries: Object.freeze(entries), unknownEntries, truncated, ...(next ? { next } : {}) })
+      canceled()
+      try {
+        checkParent()
+        try { lstatSync(registryRoot) }
+        catch (error) {
+          if ((error as NodeJS.ErrnoException).code === 'ENOENT' && !captured) return page('missing')
+          throw error
+        }
+        const ns = loadNamespace(false), names: string[] = []
+        let unknownEntries = 0, truncated = false
+        const dir = opendirSync(entriesRoot)
+        try {
+          let count = 0
+          for (let row = dir.readSync(); row; row = dir.readSync()) {
+            if (count++ === 2_048) { truncated = true; break }
+            if (row.name.length === 32 && ID.test(row.name)) names.push(row.name)
+            else unknownEntries++
+          }
+        } finally { dir.closeSync() }
+        directory(entriesRoot, true, ns.entries); loadNamespace(false)
+        const ids = names.sort().filter(id => after === undefined || id > after), entries: UserRaycastBuildInventoryEntry[] = []
+        for (const id of ids.slice(0, limit)) {
+          await yieldToLoop(); canceled(); loadNamespace(false)
+          try {
+            readOwned(id)
+            const expectedRecord = read(join(entriesRoot, id, 'identity.json'))
+            const info = readOwned(id, expectedRecord), activity = inspectActivity(id, expectedRecord).value
+            // A row's activity and display metadata must use the same complete ownership record.
+            readOwned(id, expectedRecord)
+            entries.push(Object.freeze({ id, state: 'known', info, activity }))
+          } catch { entries.push(Object.freeze({ id, state: 'unknown' })) }
+        }
+        canceled(); loadNamespace(false)
+        return page('available', entries, unknownEntries, truncated, ids.length > limit ? entries.at(-1)?.id : undefined)
+      } catch {
+        canceled()
+        return page('unavailable')
+      }
+    },
   })
 }

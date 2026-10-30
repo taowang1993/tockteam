@@ -1,0 +1,98 @@
+[
+  {
+    "path": "receipts/build-inventory-final-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/build-inventory-first-green.tap",
+    "bytes": 812,
+    "sha256": "efb32d2b70172c350011f2f9c18667efb402335d836d8e4fbe7d36d9ddd11b78"
+  },
+  {
+    "path": "receipts/build-inventory-luna-final.tap",
+    "bytes": 1302,
+    "sha256": "fc28420a69c436616777190b76f76e6e4d92de78035053994c7b8b03056e2033"
+  },
+  {
+    "path": "receipts/build-inventory-parent-final.tap",
+    "bytes": 4055,
+    "sha256": "5b28b8f1a3832c6782333a876701780082128d66faa122523833223b0abae8bf"
+  },
+  {
+    "path": "receipts/build-inventory-parent-final2.tap",
+    "bytes": 4058,
+    "sha256": "4deb066274a00527e274b2d427bf4de67d34ce448bd307aba1f4db37631b8bd5"
+  },
+  {
+    "path": "receipts/build-inventory-parent-red.tap",
+    "bytes": 836,
+    "sha256": "d0bbc2ff1472abd0012d2374feaf1f111a0eda91c71dab61b3c8e12393b21f76"
+  },
+  {
+    "path": "receipts/build-inventory-parent-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/build-inventory-pinned-green.tap",
+    "bytes": 813,
+    "sha256": "e6756b8ff60c140f015786ff4e6f406bae7e0f38be005c1f4f0a4b71fe6c10aa"
+  },
+  {
+    "path": "receipts/build-inventory-recovery-final-review.tap",
+    "bytes": 9397,
+    "sha256": "74484cff96a38d057bbf5eb5b50338c18d68174859fc31dae47d05378d3233cc"
+  },
+  {
+    "path": "receipts/build-inventory-recovery-independent-final.tap",
+    "bytes": 7537,
+    "sha256": "a8660af5d8401a2246535c04d19df76bf0884f5970cc3444bbc87c14d752c415"
+  },
+  {
+    "path": "receipts/build-recovery-actor-cancel-green.tap",
+    "bytes": 1571,
+    "sha256": "47c5a837aa61d47f87f3314087f084a2b9acb4c6bc1d6c2485bffa0888712bcb"
+  },
+  {
+    "path": "receipts/build-recovery-actor-cancel-red.tap",
+    "bytes": 2573,
+    "sha256": "365ecdb96cb35bf20478f9a881c942bf23f82471460be58569eb920fafa59b4d"
+  },
+  {
+    "path": "receipts/build-recovery-bounded-snapshot-green.tap",
+    "bytes": 1662,
+    "sha256": "ff8db0c6b0fcbe538cdca6a60816b711d1c8badb07b78624e2d41f31d2aefb88"
+  },
+  {
+    "path": "receipts/build-recovery-bounded-snapshot-red.tap",
+    "bytes": 1731,
+    "sha256": "36f929e6270f7e22115c92f8d7aff636b130e2218e1dc2b82d59c6dd95e925ea"
+  },
+  {
+    "path": "receipts/build-recovery-luna-final.tap",
+    "bytes": 700,
+    "sha256": "fbdfec0bc724511703e579e4855fe59f7a7bceb68c1eeee9315d67f740d568da"
+  },
+  {
+    "path": "receipts/build-recovery-luna-green.tap",
+    "bytes": 701,
+    "sha256": "c4c2127cdcecce9e6e81ba7133307fa20bb053ade084d33a74c5c2dd5eb5988c"
+  },
+  {
+    "path": "receipts/build-recovery-luna-red.tap",
+    "bytes": 1459,
+    "sha256": "3839d85ce8518965523ab12ec254004a55558ecaceba7b0acc1e01b2b5439266",
+    "disposition": "missing module setup failure, not a behavioral RED"
+  },
+  {
+    "path": "receipts/build-recovery-owner-snapshot-green.tap",
+    "bytes": 1397,
+    "sha256": "bca6803e683647d4d0a0590d656940223451076fbe327e2c43622272012f0018"
+  },
+  {
+    "path": "receipts/build-recovery-owner-snapshot-red.tap",
+    "bytes": 1584,
+    "sha256": "42722e0f6449d1f61ffdc399751e72c7c86dc0530e5ddd29407d0cd68f14b400"
+  }
+]
