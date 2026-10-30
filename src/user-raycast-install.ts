@@ -21,6 +21,7 @@ import { admitUserRaycastOAuthCredentialBytes } from './user-raycast-oauth-crede
 import { snapshotUserRaycastOAuthTokens, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
 import type { LauncherSecretCodec } from './launcher-persistence.ts'
 import { createUserRaycastNoViewRefreshState, type UserRaycastNoViewRefresh, type UserRaycastNoViewRefreshTarget } from './user-raycast-no-view-refresh.ts'
+import { createUserRaycastLauncherArtwork, type UserRaycastLauncherArtwork } from './user-raycast-launcher-artwork.ts'
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const COMMAND = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/
@@ -32,16 +33,17 @@ const NO_VIEW_REFRESH_ERROR = 'The background refresh failed. Try again later.'
 export type UserRaycastCandidate = Readonly<{ command: string; digest: string; extensionId: string; title: string; mode?: 'no-view' | 'menu-bar'; version?: string; license?: string; source?: string }>
 export type UserRaycastPreparedCommand = Readonly<{ candidate: UserRaycastCandidate; launch: UserRaycastLaunchProps; info: UserRaycastLaunchInfo; interval?: number; ownerOrAuthorName?: string }>
 export type UserRaycastInstalledCommand = Readonly<
-  { command: string; mode: 'view' | 'no-view' | 'menu-bar'; launch: UserRaycastLaunchInfo; backgroundRefresh?: UserRaycastRefreshStatus; canEnableBackgroundRefresh?: true; unavailableReason?: never }
-  | { command: string; unavailableReason: 'not-built' | 'unsupported-mode' | 'unsupported-menu-icon' | 'unsupported-metadata' | 'metadata-unavailable'; mode?: never; launch?: never; backgroundRefresh?: never }
+  { command: string; mode: 'view' | 'no-view' | 'menu-bar'; launch: UserRaycastLaunchInfo; backgroundRefresh?: UserRaycastRefreshStatus; canEnableBackgroundRefresh?: true; launcherArtwork?: UserRaycastLauncherArtwork; unavailableReason?: never }
+  | { command: string; unavailableReason: 'not-built' | 'unsupported-mode' | 'unsupported-menu-icon' | 'unsupported-metadata' | 'metadata-unavailable'; mode?: never; launch?: never; backgroundRefresh?: never; launcherArtwork?: never }
 >
+export type UserRaycastInventoryOptions = Readonly<{ launcherArtwork?: true }>
 export type UserRaycastInstalledInventory = Readonly<{ candidate: UserRaycastCandidate; enabled: boolean; ownerOrAuthorName?: string; commands: readonly UserRaycastInstalledCommand[] }>
 export type UserRaycastInstallIdentity = Readonly<{ candidate: UserRaycastCandidate; ownerOrAuthorName?: string }>
 export type UserRaycastSavedMenuSnapshot = UserRaycastInstallIdentity & Readonly<{
   enabled: boolean; records: readonly UserRaycastSavedMenu[]; icon?: Buffer; error?: Error
 }>
 type InstallSnapshot = { candidate: UserRaycastCandidate; files: UserRaycastFiles }
-type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown; interval?: unknown }
+type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown; interval?: unknown; icon?: unknown }
 type Decision = { digest: string; enabled: boolean }
 export type UserRaycastCacheLocators = Readonly<{
   extensionId: string; supportPath: string; root: string; ownershipReceipt: string
@@ -482,10 +484,11 @@ export class UserRaycastInstall {
     return commandLaunchInfo(selected, command, () => this.commandMetadataStore(selected.extensionId)?.get(selected.command))
   }
   /** Read-only Host discovery; visibility is not execution approval or an enablement action. */
-  inventory(): UserRaycastInstalledInventory | undefined {
+  inventory(options?: UserRaycastInventoryOptions): UserRaycastInstalledInventory | undefined {
     const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
     if (!snapshot || snapshot.candidate.digest !== decision.digest) return
-    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { icon?: unknown; commands: ManifestCommand[] }
+    const readArtwork = options?.launcherArtwork === true ? createUserRaycastLauncherArtwork(snapshot.files, manifest.icon) : undefined
     const refresh = new Map<string, UserRaycastRefreshStatus>()
     const canEnableRefresh = new Set<string>()
     if (decision.enabled) {
@@ -515,7 +518,7 @@ export class UserRaycastInstall {
         return value
       }
       const backgroundRefresh = refresh.get(command.name)
-      try { return Object.freeze({ command: command.name, mode: selected.mode ?? 'view', launch: commandLaunchInfo(selected, command, readSubtitle), ...(backgroundRefresh === undefined ? {} : { backgroundRefresh }), ...(canEnableRefresh.has(command.name) ? { canEnableBackgroundRefresh: true as const } : {}) }) }
+      try { return Object.freeze({ command: command.name, mode: selected.mode ?? 'view', launch: commandLaunchInfo(selected, command, readSubtitle), ...(backgroundRefresh === undefined ? {} : { backgroundRefresh }), ...(canEnableRefresh.has(command.name) ? { canEnableBackgroundRefresh: true as const } : {}), ...(readArtwork === undefined ? {} : { launcherArtwork: readArtwork(command) }) }) }
       catch { return Object.freeze({ command: command.name, unavailableReason: privateMetadata ? 'metadata-unavailable' : 'unsupported-metadata' }) }
     })
     const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)

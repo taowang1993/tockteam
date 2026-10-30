@@ -1,0 +1,717 @@
+TAP version 13
+# Subtest: a separately approved extension survives cold selection without replacing or moving the existing installation
+ok 1 - a separately approved extension survives cold selection without replacing or moving the existing installation
+  ---
+  duration_ms: 476.079625
+  type: 'test'
+  ...
+# Subtest: cold selection preserves each installation’s enabled decision, private state, support and command subtitle
+ok 2 - cold selection preserves each installation’s enabled decision, private state, support and command subtitle
+  ---
+  duration_ms: 504.901334
+  type: 'test'
+  ...
+# Subtest: updating, recovering and removing one catalog member never touches another install or the legacy capsule
+ok 3 - updating, recovering and removing one catalog member never touches another install or the legacy capsule
+  ---
+  duration_ms: 711.908958
+  type: 'test'
+  ...
+# Subtest: a pre-existing legacy candidate for another namespace transfers reviewed bytes without rotating or relocating legacy data
+ok 4 - a pre-existing legacy candidate for another namespace transfers reviewed bytes without rotating or relocating legacy data
+  ---
+  duration_ms: 226.164417
+  type: 'test'
+  ...
+# Subtest: identical extension slugs with different declared creators have independent roots and exact resolution
+ok 5 - identical extension slugs with different declared creators have independent roots and exact resolution
+  ---
+  duration_ms: 256.775292
+  type: 'test'
+  ...
+# Subtest: historical legacy recovery cannot silently shadow an already installed exact namespace
+ok 6 - historical legacy recovery cannot silently shadow an already installed exact namespace
+  ---
+  duration_ms: 217.215791
+  type: 'test'
+  ...
+# Subtest: changed staged bytes and declined or stale digests cannot replace the active selection
+ok 7 - changed staged bytes and declined or stale digests cannot replace the active selection
+  ---
+  duration_ms: 115.379083
+  type: 'test'
+  ...
+# Subtest: a failed selected-pointer publication retains the approved disabled member and can retry without rotating it again
+ok 8 - a failed selected-pointer publication retains the approved disabled member and can retry without rotating it again
+  ---
+  duration_ms: 146.071042
+  type: 'test'
+  ...
+# Subtest: a legacy-origin same-namespace approval retries before-selection without repeating its rotation
+ok 9 - a legacy-origin same-namespace approval retries before-selection without repeating its rotation
+  ---
+  duration_ms: 139.034042
+  type: 'test'
+  ...
+# Subtest: a legacy-origin same-namespace approval retries after-selection without repeating its rotation
+ok 10 - a legacy-origin same-namespace approval retries after-selection without repeating its rotation
+  ---
+  duration_ms: 165.642542
+  type: 'test'
+  ...
+# Subtest: a legacy-origin different-namespace approval retries before-selection without repeating its rotation
+ok 11 - a legacy-origin different-namespace approval retries before-selection without repeating its rotation
+  ---
+  duration_ms: 322.058334
+  type: 'test'
+  ...
+# Subtest: a legacy-origin different-namespace approval retries after-selection without repeating its rotation
+ok 12 - a legacy-origin different-namespace approval retries after-selection without repeating its rotation
+  ---
+  duration_ms: 313.008042
+  type: 'test'
+  ...
+# Subtest: an unowned incomplete member does not hide known installations and is never adopted or overwritten on retry
+ok 13 - an unowned incomplete member does not hide known installations and is never adopted or overwritten on retry
+  ---
+  duration_ms: 92.640292
+  type: 'test'
+  ...
+# Subtest: concurrent review requests serialize their snapshots and a stale approval cannot replace the latest candidate
+ok 14 - concurrent review requests serialize their snapshots and a stale approval cannot replace the latest candidate
+  ---
+  duration_ms: 141.624375
+  type: 'test'
+  ...
+# Subtest: a blank catalog is read-only and never creates installation or state folders
+ok 15 - a blank catalog is read-only and never creates installation or state folders
+  ---
+  duration_ms: 17.2385
+  type: 'test'
+  ...
+# Subtest: an existing foreign catalog folder is never adopted, chmodded, replaced or cleaned up
+ok 16 - an existing foreign catalog folder is never adopted, chmodded, replaced or cleaned up
+  ---
+  duration_ms: 15.345292
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject base-link before changing any installation
+ok 17 - catalog mutations reject base-link before changing any installation
+  ---
+  duration_ms: 109.63175
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject selected-link before changing any installation
+ok 18 - catalog mutations reject selected-link before changing any installation
+  ---
+  duration_ms: 116.686375
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject pending-link before changing any installation
+ok 19 - catalog mutations reject pending-link before changing any installation
+  ---
+  duration_ms: 87.886708
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject selected-shape before changing any installation
+ok 20 - catalog mutations reject selected-shape before changing any installation
+  ---
+  duration_ms: 85.381292
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject pending-shape before changing any installation
+ok 21 - catalog mutations reject pending-shape before changing any installation
+  ---
+  duration_ms: 91.841625
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject member-link before changing any installation
+ok 22 - catalog mutations reject member-link before changing any installation
+  ---
+  duration_ms: 78.364375
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject ancestor-link before changing any installation
+ok 23 - catalog mutations reject ancestor-link before changing any installation
+  ---
+  duration_ms: 77.018959
+  type: 'test'
+  ...
+# Subtest: catalog mutations reject oversized-selection before changing any installation
+ok 24 - catalog mutations reject oversized-selection before changing any installation
+  ---
+  duration_ms: 97.457041
+  type: 'test'
+  ...
+# Subtest: a copied member receipt cannot adopt a replacement directory with different native identity
+ok 25 - a copied member receipt cannot adopt a replacement directory with different native identity
+  ---
+  duration_ms: 102.144917
+  type: 'test'
+  ...
+# Subtest: a cold retry after approval and selection publication preserves the real previous version
+ok 26 - a cold retry after approval and selection publication preserves the real previous version
+  ---
+  duration_ms: 149.123708
+  type: 'test'
+  ...
+# Subtest: removal preserves unrelated loose files instead of recursively discarding an otherwise owned member folder
+ok 27 - removal preserves unrelated loose files instead of recursively discarding an otherwise owned member folder
+  ---
+  duration_ms: 110.323125
+  type: 'test'
+  ...
+# Subtest: valid but staged bytes from another namespace cannot be admitted into a bound member
+ok 28 - valid but staged bytes from another namespace cannot be admitted into a bound member
+  ---
+  duration_ms: 75.248375
+  type: 'test'
+  ...
+# Subtest: valid but applied bytes from another namespace cannot be admitted into a bound member
+ok 29 - valid but applied bytes from another namespace cannot be admitted into a bound member
+  ---
+  duration_ms: 100.61125
+  type: 'test'
+  ...
+# Subtest: an updated legacy review routes a different namespace into its own member instead of replacing legacy current
+ok 30 - an updated legacy review routes a different namespace into its own member instead of replacing legacy current
+  ---
+  duration_ms: 113.355625
+  type: 'test'
+  ...
+# Subtest: catalog identity and explicit selection do not depend on mutable private command state being readable
+ok 31 - catalog identity and explicit selection do not depend on mutable private command state being readable
+  ---
+  duration_ms: 127.542958
+  type: 'test'
+  ...
+# Subtest: catalog growth preserves readable installations at 95 entries with existing owned records
+ok 32 - catalog growth preserves readable installations at 95 entries with existing owned records
+  ---
+  duration_ms: 173.46825
+  type: 'test'
+  ...
+# Subtest: catalog growth preserves readable installations at 95 entries with missing owned records
+ok 33 - catalog growth preserves readable installations at 95 entries with missing owned records
+  ---
+  duration_ms: 113.019792
+  type: 'test'
+  ...
+# Subtest: catalog growth preserves readable installations at 96 entries with existing owned records
+ok 34 - catalog growth preserves readable installations at 96 entries with existing owned records
+  ---
+  duration_ms: 141.64525
+  type: 'test'
+  ...
+# Subtest: catalog growth preserves readable installations at 96 entries with missing owned records
+ok 35 - catalog growth preserves readable installations at 96 entries with missing owned records
+  ---
+  duration_ms: 119.703291
+  type: 'test'
+  ...
+# Subtest: legacy approval reserves both initially absent pointer records before consuming its stage at 95 entries
+ok 36 - legacy approval reserves both initially absent pointer records before consuming its stage at 95 entries
+  ---
+  duration_ms: 66.11175
+  type: 'test'
+  ...
+# Subtest: legacy approval reserves both initially absent pointer records before consuming its stage at 96 entries
+ok 37 - legacy approval reserves both initially absent pointer records before consuming its stage at 96 entries
+  ---
+  duration_ms: 84.387916
+  type: 'test'
+  ...
+# Subtest: the bounded catalog rejects extra installations without losing the current choice and explicit removal releases a slot
+ok 38 - the bounded catalog rejects extra installations without losing the current choice and explicit removal releases a slot
+  ---
+  duration_ms: 4118.43175
+  type: 'test'
+  ...
+# Subtest: discovery is bounded even when foreign directory entries are numerous and never prunes them automatically
+ok 39 - discovery is bounded even when foreign directory entries are numerous and never prunes them automatically
+  ---
+  duration_ms: 67.072916
+  type: 'test'
+  ...
+# Subtest: reviewed transfer pins staged bytes, invokes no command, and refuses changed input without replacing a receiver candidate
+ok 40 - reviewed transfer pins staged bytes, invokes no command, and refuses changed input without replacing a receiver candidate
+  ---
+  duration_ms: 30.044792
+  type: 'test'
+  ...
+# Subtest: an unknown creator is not silently resolved through the ignored author when an own owner is invalid
+ok 41 - an unknown creator is not silently resolved through the ignored author when an own owner is invalid
+  ---
+  duration_ms: 91.725834
+  type: 'test'
+  ...
+# Subtest: catalog roots cannot physically overlap through the supported macOS /tmp alias
+ok 42 - catalog roots cannot physically overlap through the supported macOS /tmp alias
+  ---
+  duration_ms: 19.329792
+  type: 'test'
+  ...
+# Subtest: catalog roots cannot physically overlap through the supported macOS /var alias
+ok 43 - catalog roots cannot physically overlap through the supported macOS /var alias
+  ---
+  duration_ms: 22.295916
+  type: 'test'
+  ...
+# Subtest: catalog roots cannot overlap or replace the legacy data tree
+ok 44 - catalog roots cannot overlap or replace the legacy data tree
+  ---
+  duration_ms: 14.409584
+  type: 'test'
+  ...
+# Subtest: subtitle overrides are command-owned, cold-persistent, nullable and independent of manifest/local storage bytes
+ok 45 - subtitle overrides are command-owned, cold-persistent, nullable and independent of manifest/local storage bytes
+  ---
+  duration_ms: 129.263333
+  type: 'test'
+  ...
+# Subtest: metadata writes require approved enabled exact identity and never overwrite corrupt or linked data
+ok 46 - metadata writes require approved enabled exact identity and never overwrite corrupt or linked data
+  ---
+  duration_ms: 196.416625
+  type: 'test'
+  ...
+# Subtest: command subtitles survive approved updates and recovery but never cross extension identities or uninstall
+ok 47 - command subtitles survive approved updates and recovery but never cross extension identities or uninstall
+  ---
+  duration_ms: 618.906333
+  type: 'test'
+  ...
+# Subtest: Desktop state exposes independent approved/disabled entries and a separate pending review without executing code
+ok 48 - Desktop state exposes independent approved/disabled entries and a separate pending review without executing code
+  ---
+  duration_ms: 606.165625
+  type: 'test'
+  ...
+# Subtest: selection state waits for its event-loop heartbeat and remains a read-only snapshot
+ok 49 - selection state waits for its event-loop heartbeat and remains a read-only snapshot
+  ---
+  duration_ms: 439.4515
+  type: 'test'
+  ...
+# Subtest: selection state rejects an owner that is already stale without changing installation data
+ok 50 - selection state rejects an owner that is already stale without changing installation data
+  ---
+  duration_ms: 317.227958
+  type: 'test'
+  ...
+# Subtest: selection state cancels when its owner becomes stale during the read
+ok 51 - selection state cancels when its owner becomes stale during the read
+  ---
+  duration_ms: 293.448125
+  type: 'test'
+  ...
+# Subtest: selection state refuses a selected installation changed during its read
+ok 52 - selection state refuses a selected installation changed during its read
+  ---
+  duration_ms: 267.806334
+  type: 'test'
+  ...
+# Subtest: selection waits for complete command/menu/background teardown, then selects without enabling or running
+ok 53 - selection waits for complete command/menu/background teardown, then selects without enabling or running
+  ---
+  duration_ms: 308.270042
+  type: 'test'
+  ...
+# Subtest: failed teardown retains the selected installation and allows an explicit safe retry
+ok 54 - failed teardown retains the selected installation and allows an explicit safe retry
+  ---
+  duration_ms: 219.214708
+  type: 'test'
+  ...
+# Subtest: unknown, stale or changed selections fail before retiring a valid current command
+ok 55 - unknown, stale or changed selections fail before retiring a valid current command
+  ---
+  duration_ms: 147.842292
+  type: 'test'
+  ...
+# Subtest: a owner change during teardown cannot publish a late selection
+ok 56 - a owner change during teardown cannot publish a late selection
+  ---
+  duration_ms: 127.833541
+  type: 'test'
+  ...
+# Subtest: a bytes change during teardown cannot publish a late selection
+ok 57 - a bytes change during teardown cannot publish a late selection
+  ---
+  duration_ms: 160.643292
+  type: 'test'
+  ...
+# Subtest: a blocked change during teardown cannot publish a late selection
+ok 58 - a blocked change during teardown cannot publish a late selection
+  ---
+  duration_ms: 150.420958
+  type: 'test'
+  ...
+# Subtest: a foreign previous namespace is rejected before teardown or consuming recovery data
+ok 59 - a foreign previous namespace is rejected before teardown or consuming recovery data
+  ---
+  duration_ms: 192.12525
+  type: 'test'
+  ...
+# Subtest: valid recovery stays scoped to its installation and remains disabled until explicit enablement
+ok 60 - valid recovery stays scoped to its installation and remains disabled until explicit enablement
+  ---
+  duration_ms: 223.70425
+  type: 'test'
+  ...
+# Subtest: management mutations keep exact selected identity and recheck it after teardown
+ok 61 - management mutations keep exact selected identity and recheck it after teardown
+  ---
+  duration_ms: 243.38775
+  type: 'test'
+  ...
+# Subtest: reviewed commands are listed without execution, enablement or mutation of the saved primary
+ok 62 - reviewed commands are listed without execution, enablement or mutation of the saved primary
+  ---
+  duration_ms: 69.825625
+  type: 'test'
+  ...
+# Subtest: unbuilt and unsupported commands receive inert reasons without hiding healthy commands
+ok 63 - unbuilt and unsupported commands receive inert reasons without hiding healthy commands
+  ---
+  duration_ms: 160.594458
+  type: 'test'
+  ...
+# Subtest: legacy launch metadata still rejects invalid declared inputs before reading unrelated private state
+ok 64 - legacy launch metadata still rejects invalid declared inputs before reading unrelated private state
+  ---
+  duration_ms: 169.176
+  type: 'test'
+  ...
+# Subtest: inventory refuses changed-target without adopting or rewriting it
+ok 65 - inventory refuses changed-target without adopting or rewriting it
+  ---
+  duration_ms: 120.7135
+  type: 'test'
+  ...
+# Subtest: inventory refuses changed-namespace without adopting or rewriting it
+ok 66 - inventory refuses changed-namespace without adopting or rewriting it
+  ---
+  duration_ms: 143.749583
+  type: 'test'
+  ...
+# Subtest: inventory refuses invalid-selection without adopting or rewriting it
+ok 67 - inventory refuses invalid-selection without adopting or rewriting it
+  ---
+  duration_ms: 173.882542
+  type: 'test'
+  ...
+# Subtest: inventory refuses extra-file without adopting or rewriting it
+ok 68 - inventory refuses extra-file without adopting or rewriting it
+  ---
+  duration_ms: 140.025709
+  type: 'test'
+  ...
+# Subtest: inventory refuses wrong-trust without adopting or rewriting it
+ok 69 - inventory refuses wrong-trust without adopting or rewriting it
+  ---
+  duration_ms: 86.769208
+  type: 'test'
+  ...
+# Subtest: inventory refuses linked-trust without adopting or rewriting it
+ok 70 - inventory refuses linked-trust without adopting or rewriting it
+  ---
+  duration_ms: 64.712041
+  type: 'test'
+  ...
+# Subtest: namespace discovery preserves exact admitted owner precedence without inventing an author fallback
+ok 71 - namespace discovery preserves exact admitted owner precedence without inventing an author fallback
+  ---
+  duration_ms: 581.059292
+  type: 'test'
+  ...
+# Subtest: inventory snapshots and nested argument choices cannot be changed by their reader
+ok 72 - inventory snapshots and nested argument choices cannot be changed by their reader
+  ---
+  duration_ms: 52.483375
+  type: 'test'
+  ...
+# Subtest: cold inventory, update and recovery preserve existing state/support/cache ownership and command subtitle separation
+ok 73 - cold inventory, update and recovery preserve existing state/support/cache ownership and command subtitle separation
+  ---
+  duration_ms: 207.594709
+  type: 'test'
+  ...
+# Subtest: unreadable private subtitle data is not followed, overwritten, or mistaken for successful launch metadata
+ok 74 - unreadable private subtitle data is not followed, overwritten, or mistaken for successful launch metadata
+  ---
+  duration_ms: 65.461959
+  type: 'test'
+  ...
+# Subtest: invalid saved subtitles are distinguished from invalid manifest metadata without hiding healthy commands
+ok 75 - invalid saved subtitles are distinguished from invalid manifest metadata without hiding healthy commands
+  ---
+  duration_ms: 124.466
+  type: 'test'
+  ...
+# Subtest: the complete bounded manifest is inventoried from one approved large bundle without importing commands
+ok 76 - the complete bounded manifest is inventoried from one approved large bundle without importing commands
+  ---
+  duration_ms: 389.880958
+  type: 'test'
+  ...
+# Subtest: artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+ok 77 - artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+  ---
+  duration_ms: 200.320916
+  type: 'test'
+  ...
+# Subtest: malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+ok 78 - malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+  ---
+  duration_ms: 292.784875
+  type: 'test'
+  ...
+# Subtest: artwork strips ancillary PNG metadata while preserving the admitted original file
+ok 79 - artwork strips ancillary PNG metadata while preserving the admitted original file
+  ---
+  duration_ms: 178.709875
+  type: 'test'
+  ...
+# Subtest: opt-in artwork performs the same file reads as ordinary fresh inventory
+ok 80 - opt-in artwork performs the same file reads as ordinary fresh inventory
+  ---
+  duration_ms: 250.120791
+  type: 'test'
+  ...
+# Subtest: unsafe icon locations never escape assets or use root fallback
+ok 81 - unsafe icon locations never escape assets or use root fallback
+  ---
+  duration_ms: 773.701375
+  type: 'test'
+  ...
+# Subtest: tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+ok 82 - tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+  ---
+  duration_ms: 127.028958
+  type: 'test'
+  ...
+# Subtest: catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+ok 83 - catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+  ---
+  duration_ms: 352.842667
+  type: 'test'
+  ...
+# Subtest: a cold no-view refresh read stays inert and the first explicit manual run opts in with a private snapshot
+ok 84 - a cold no-view refresh read stays inert and the first explicit manual run opts in with a private snapshot
+  ---
+  duration_ms: 122.471708
+  type: 'test'
+  ...
+# Owned no-view refresh fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-tL18MW","dev":16777234,"ino":519081673}
+# Removed no-view refresh fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-tL18MW
+# Subtest: explicit off persists before the first required-input run and future manual runs do not turn it on
+ok 85 - explicit off persists before the first required-input run and future manual runs do not turn it on
+  ---
+  duration_ms: 314.454375
+  type: 'test'
+  ...
+# Owned no-view refresh fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-myHeYN","dev":16777234,"ino":519081841}
+# Removed no-view refresh fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-myHeYN
+# Subtest: run history is one-shot and revision-owned even when two runs start in the same millisecond
+ok 86 - run history is one-shot and revision-owned even when two runs start in the same millisecond
+  ---
+  duration_ms: 327.535167
+  type: 'test'
+  ...
+# Owned no-view refresh fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-nccqpQ","dev":16777234,"ino":519082063}
+# Removed no-view refresh fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-nccqpQ
+# Subtest: cold refresh inventory exposes only current opted-in no-view records without creating or executing anything
+ok 87 - cold refresh inventory exposes only current opted-in no-view records without creating or executing anything
+  ---
+  duration_ms: 214.188916
+  type: 'test'
+  ...
+# Owned no-view refresh fixture: {"path":"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-vgaPLI","dev":16777234,"ino":519082323}
+# Removed no-view refresh fixture: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-vgaPLI
+# Subtest: cold preferences expose validated metadata and defaults without creating state
+ok 88 - cold preferences expose validated metadata and defaults without creating state
+  ---
+  duration_ms: 59.192542
+  type: 'test'
+  ...
+# Subtest: saved values survive cold reopen and are shared across commands while command defaults win last
+ok 89 - saved values survive cold reopen and are shared across commands while command defaults win last
+  ---
+  duration_ms: 157.381834
+  type: 'test'
+  ...
+# Subtest: false, zero, empty strings, and null resets keep their distinct meanings
+ok 90 - false, zero, empty strings, and null resets keep their distinct meanings
+  ---
+  duration_ms: 197.373208
+  type: 'test'
+  ...
+# Subtest: preference updates leave extension LocalStorage bytes unchanged
+ok 91 - preference updates leave extension LocalStorage bytes unchanged
+  ---
+  duration_ms: 145.066125
+  type: 'test'
+  ...
+# Subtest: stale revisions and mismatched or unapproved identities cannot save preferences
+ok 92 - stale revisions and mismatched or unapproved identities cannot save preferences
+  ---
+  duration_ms: 288.225
+  type: 'test'
+  ...
+# Subtest: invalid patch shapes and values fail without changing saved bytes
+ok 93 - invalid patch shapes and values fail without changing saved bytes
+  ---
+  duration_ms: 131.841042
+  type: 'test'
+  ...
+# Subtest: preference state is private and a replaced file or symlink is rejected without touching its target
+ok 94 - preference state is private and a replaced file or symlink is rejected without touching its target
+  ---
+  duration_ms: 135.552666
+  type: 'test'
+  ...
+# Subtest: corrupt preference state is preserved and source modules are never loaded to read settings
+ok 95 - corrupt preference state is preserved and source modules are never loaded to read settings
+  ---
+  duration_ms: 86.919958
+  type: 'test'
+  ...
+# Subtest: preference overrides follow a recovered install and uninstall clears them
+ok 96 - preference overrides follow a recovered install and uninstall clears them
+  ---
+  duration_ms: 286.730959
+  type: 'test'
+  ...
+# Subtest: changed declarations expose invalid saved fields so they can be reset without discarding other settings
+ok 97 - changed declarations expose invalid saved fields so they can be reset without discarding other settings
+  ---
+  duration_ms: 176.923542
+  type: 'test'
+  ...
+# Subtest: unavailable state directories are reported instead of silently substituting defaults
+ok 98 - unavailable state directories are reported instead of silently substituting defaults
+  ---
+  duration_ms: 84.673833
+  type: 'test'
+  ...
+# Subtest: indexes enabled commands by exact installation namespace without importing command files
+ok 99 - indexes enabled commands by exact installation namespace without importing command files
+  ---
+  duration_ms: 490.62125
+  type: 'test'
+  ...
+# Subtest: re-admits an action against disable, update, removal, and trust digest tampering
+ok 100 - re-admits an action against disable, update, removal, and trust digest tampering
+  ---
+  duration_ms: 609.628917
+  type: 'test'
+  ...
+# Subtest: keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+ok 101 - keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+  ---
+  duration_ms: 311.500958
+  type: 'test'
+  ...
+# Subtest: indexes only declared commands when installed manifests also contain tools and an AI provider
+ok 102 - indexes only declared commands when installed manifests also contain tools and an AI provider
+  ---
+  duration_ms: 280.18175
+  type: 'test'
+  ...
+# Subtest: a tools-only manifest cannot replace or publish over the current approved command installation
+ok 103 - a tools-only manifest cannot replace or publish over the current approved command installation
+  ---
+  duration_ms: 236.673541
+  type: 'test'
+  ...
+# Subtest: turns a corrupt cold catalog into an empty generic result without leaking paths
+ok 104 - turns a corrupt cold catalog into an empty generic result without leaking paths
+  ---
+  duration_ms: 19.192416
+  type: 'test'
+  ...
+# Subtest: roster discovery yields to launcher cancellation before publishing stale installed commands
+ok 105 - roster discovery yields to launcher cancellation before publishing stale installed commands
+  ---
+  duration_ms: 364.665541
+  type: 'test'
+  ...
+# Subtest: getSelectedText preserves exact whitespace and Unicode returned by its configured provider
+ok 106 - getSelectedText preserves exact whitespace and Unicode returned by its configured provider
+  ---
+  duration_ms: 0.849708
+  type: 'test'
+  ...
+# Subtest: getSelectedText accepts only nonempty well-formed text within its serialized UTF-8 bound
+ok 107 - getSelectedText accepts only nonempty well-formed text within its serialized UTF-8 bound
+  ---
+  duration_ms: 0.603208
+  type: 'test'
+  ...
+# Subtest: getSelectedText retains its provider identity across a pending success
+ok 108 - getSelectedText retains its provider identity across a pending success
+  ---
+  duration_ms: 0.710333
+  type: 'test'
+  ...
+# Subtest: getSelectedText reports provider failures unless its original owner became stale
+ok 109 - getSelectedText reports provider failures unless its original owner became stale
+  ---
+  duration_ms: 0.174958
+  type: 'test'
+  ...
+# Subtest: a selected no-view command receives exact selected text through the current Main owner
+ok 110 - a selected no-view command receives exact selected text through the current Main owner
+  ---
+  duration_ms: 2828.055083
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-MZbhPs dev=16777234 ino=519082009
+# Stopped command-owner groups: 92730
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-MZbhPs dev=16777234 ino=519082009
+# Subtest: selected-text reads do not consume the action clipboard slot
+ok 111 - selected-text reads do not consume the action clipboard slot
+  ---
+  duration_ms: 873.772
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Vb4AeA dev=16777234 ino=519085036
+# Stopped command-owner groups: 92735
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Vb4AeA dev=16777234 ino=519085036
+# Subtest: an empty selection fails truthfully and a later action can read and copy successfully
+ok 112 - an empty selection fails truthfully and a later action can read and copy successfully
+  ---
+  duration_ms: 633.559584
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-WoBYLN dev=16777234 ino=519086330
+# Stopped command-owner groups: 92737
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-WoBYLN dev=16777234 ino=519086330
+# Subtest: a held selection read cannot publish after the window loses its owner
+ok 113 - a held selection read cannot publish after the window loses its owner
+  ---
+  duration_ms: 589.131458
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-KEzfHi dev=16777234 ino=519087527
+# Stopped command-owner groups: 92742
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-KEzfHi dev=16777234 ino=519087527
+# Subtest: a late old-session selection cannot update or write through a reopened command session
+ok 114 - a late old-session selection cannot update or write through a reopened command session
+  ---
+  duration_ms: 969.90275
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-VtsuGL dev=16777234 ino=519088696
+# Stopped command-owner groups: 92744,92746
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-VtsuGL dev=16777234 ino=519088696
+1..114
+# tests 114
+# suites 0
+# pass 114
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10596.861084

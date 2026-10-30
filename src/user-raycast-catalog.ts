@@ -4,7 +4,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'nod
 import { atomicWrite } from './launcher-persistence.ts'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { isUserRaycastCreatorName } from './user-raycast-environment.ts'
-import { UserRaycastInstall, type UserRaycastCandidate, type UserRaycastInstalledInventory, type UserRaycastInstallIdentity, type UserRaycastSavedMenuSnapshot } from './user-raycast-install.ts'
+import { UserRaycastInstall, type UserRaycastCandidate, type UserRaycastInstalledInventory, type UserRaycastInstallIdentity, type UserRaycastInventoryOptions, type UserRaycastSavedMenuSnapshot } from './user-raycast-install.ts'
 import { canonicalSupportRoot, directoryIdentity } from './user-raycast-owned-directory.ts'
 
 type Identity = ReturnType<typeof directoryIdentity>
@@ -147,8 +147,8 @@ export class UserRaycastInstallCatalog {
     if (identity) this.assertNamespace(id, identity)
     return Object.freeze({ id, install })
   }
-  entries(): readonly UserRaycastCatalogEntry[] {
-    return Object.freeze([...this.iterateEntries()].filter(entry => entry.inventory !== undefined || entry.recoveryAvailable === true))
+  entries(options?: UserRaycastInventoryOptions): readonly UserRaycastCatalogEntry[] {
+    return Object.freeze([...this.iterateEntries(options)].filter(entry => entry.inventory !== undefined || entry.recoveryAvailable === true))
   }
   /** Current identities reserve their namespace without granting approval or enablement. */
   *iterateIdentities(): Generator<UserRaycastCatalogIdentityEntry> {
@@ -159,8 +159,8 @@ export class UserRaycastInstallCatalog {
     }
   }
   /** Read one namespace through the same ownership checks as roster discovery. */
-  entry(id: string): UserRaycastCatalogEntry {
-    const install = this.installation(id), inventory = install.inventory()
+  entry(id: string, options?: UserRaycastInventoryOptions): UserRaycastCatalogEntry {
+    const install = this.installation(id), inventory = install.inventory(options)
     if (inventory) {
       this.assertNamespace(id, inventory)
       return Object.freeze({ id, inventory })
@@ -185,8 +185,8 @@ export class UserRaycastInstallCatalog {
     }
   }
   /** Each step admits one installation; async consumers can yield without retaining the entire roster. */
-  *iterateEntries(): Generator<UserRaycastCatalogEntry> {
-    for (const id of this.entryIds()) yield this.entry(id)
+  *iterateEntries(options?: UserRaycastInventoryOptions): Generator<UserRaycastCatalogEntry> {
+    for (const id of this.entryIds()) yield this.entry(id, options)
   }
   /** Only proven state-directory absence is omitted; possible menu state retains full entry authentication. */
   *iterateMenuEntries(): Generator<UserRaycastCatalogEntry> {
