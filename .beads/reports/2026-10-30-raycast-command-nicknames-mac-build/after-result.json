@@ -1,0 +1,55 @@
+{
+  "phase": "after",
+  "startedAt": "2026-10-30T09:43:32.328Z",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "driver": "/Users/taowang/Documents/Codex/2026-10-30/read/work/nicknames-build-driver.mjs",
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-nicknames-build.noindex-JPlwTg",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-nicknames-build.noindex-JPlwTg",
+    "dev": 16777234,
+    "ino": 518937387,
+    "uid": 501,
+    "head": "d229959ee2227cfeeefdb4339a98127fc86bb307"
+  },
+  "homePreserved": true,
+  "preflightCensusPassed": true,
+  "tmp": "/Users/taowang/projects/tockteam/.cache/raycast-nicknames-build.noindex-JPlwTg/after-tmp.noindex-70171-1793353412366",
+  "tmpIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-nicknames-build.noindex-JPlwTg/after-tmp.noindex-70171-1793353412366",
+    "dev": 16777234,
+    "ino": 518939630,
+    "uid": 501
+  },
+  "rootPid": 70197,
+  "childTerminal": {
+    "code": 0,
+    "signal": null
+  },
+  "childClosed": true,
+  "observed": [
+    {
+      "pid": 70197,
+      "parent": 70171,
+      "group": 70197,
+      "birth": "Fri Oct 30 17:43:32 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-30/read/work/nicknames-build-driver.mjs after"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "finalCensusPassed": true,
+  "processCleanupPassed": true,
+  "tmpCleanup": {
+    "removed": true
+  },
+  "cleanupPassed": true,
+  "cleanupFinishedAt": "2026-10-30T09:44:01.890Z",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "checkPassed": true,
+  "terminalInspectionPassed": true,
+  "failures": [],
+  "endedAt": "2026-10-30T09:44:01.966Z"
+}

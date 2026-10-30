@@ -1,0 +1,46 @@
+{
+  "comparison": [
+    {
+      "name": "trusted-raycast",
+      "metadata": {
+        "build.json": {
+          "beforeSha256": "c72daca9d25da464bcc63e48cc43e1307ef8b03c724eb70d5b6306f74361af68",
+          "afterSha256": "4d72cc9746badb8e94c767019484670ab01fd717a012ec61a4170e1cd3d94988"
+        },
+        "child.mjs": {
+          "beforeSha256": "5ea53c29196eeafe74c67288eb592360e34a85bc9f03fe55edd90bc9ec3a6894",
+          "afterSha256": "69f54a0fb8ae66b55a9b0a45a83d80ad8fc010bbbae0b54394ad014ba47c9bea"
+        }
+      },
+      "changedMetadata": [
+        "childSha256",
+        "metadataSha256"
+      ],
+      "diffStatus": 1,
+      "diffLines": 40
+    },
+    {
+      "name": "trusted-raycast-kaomoji",
+      "metadata": {
+        "build.json": {
+          "beforeSha256": "7db09e3423e01db90668928631a8089b09cfbf56c1484e27d7a84e4c0fcc2311",
+          "afterSha256": "2e309e50d3cb123773aea645bee9783a389a7542af2055ecadce8b5596f80eae"
+        },
+        "child.mjs": {
+          "beforeSha256": "6d6bb91f319605e82c88fef0befe23901538aef758790dca746505e4d246204b",
+          "afterSha256": "bf35f126108d63329b0105f4b6dd364beb76f4d26bf447772434e233d0ad4f44"
+        }
+      },
+      "changedMetadata": [
+        "childSha256",
+        "metadataSha256"
+      ],
+      "diffStatus": 1,
+      "diffLines": 40
+    }
+  ],
+  "thirdPartySourceArtifactsUnchanged": true,
+  "executedExtensionCode": false,
+  "initialWrapperExit": 1,
+  "initialWrapperReason": "execFileSync treated ordinary diff difference status 1 as an exception; first child only; no product mutation"
+}

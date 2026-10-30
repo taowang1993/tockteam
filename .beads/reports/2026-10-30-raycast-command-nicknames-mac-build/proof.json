@@ -1,0 +1,186 @@
+{
+  "checkpoint": "Command nickname CPU build",
+  "head": "d229959ee2227cfeeefdb4339a98127fc86bb307",
+  "recordedAt": "2026-10-30T09:53:47.893Z",
+  "fullScope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "extraLauncherControlsIncluded": true
+  },
+  "completion": false,
+  "requirementAuditComplete": false,
+  "previousWholeScopeLedger": {
+    "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+    "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70",
+    "refreshed": false
+  },
+  "buildChecksPassed": true,
+  "guiLaunched": false,
+  "staged": false,
+  "packaged": false,
+  "installed": false,
+  "dependencyTreesSealed": false,
+  "reproducibilityClaim": false,
+  "publication": {
+    "method": "macOS renamex_np RENAME_EXCL; same parent; source device/inode/user verified after rename",
+    "destination": ".beads/reports/2026-10-30-raycast-command-nicknames-mac-build"
+  },
+  "artifacts": [
+    {
+      "path": "owner.json",
+      "bytes": 563,
+      "sha256": "3e73acab68a80e4162e1adb797f86a4118cb9f1ebec0ecb466ee93a1a75dafa3"
+    },
+    {
+      "path": "before-launched.json",
+      "bytes": 679,
+      "sha256": "2f87d9d5ed8024c2c561c2c7eea2cd7dc326a6176ffdd9b53228b80d5fdd075b"
+    },
+    {
+      "path": "before-result.json",
+      "bytes": 1921,
+      "sha256": "4b16f70df059077b80210e43d89fc6587e0e5e8d67cf84ed79416a5ca9c532a8"
+    },
+    {
+      "path": "before.log",
+      "bytes": 100,
+      "sha256": "5d5e8acc53da30ef4ff02706703920fd17849918c7517b11fc39be2cfaa7c222"
+    },
+    {
+      "path": "build-admission.json",
+      "bytes": 230,
+      "sha256": "42c88b3b970c796fab96eb7e72a368bd63f239cecdd6b76973fa39e1852f9126"
+    },
+    {
+      "path": "build-launched.json",
+      "bytes": 676,
+      "sha256": "d95633ca52526b42efa8c825f8cdc829aac776e837e17efca1ae0f60b11d42f0"
+    },
+    {
+      "path": "build-result.json",
+      "bytes": 26472,
+      "sha256": "ecad4856bda2d6785749623db4160550c3bd03a690ab6fc0293460e16fa452ba"
+    },
+    {
+      "path": "build.log",
+      "bytes": 3370,
+      "sha256": "90d906a66e15a181a795c3f7f3b114379003b9277d5cfbfd6e021bf32f863b89"
+    },
+    {
+      "path": "build.json",
+      "bytes": 463896,
+      "sha256": "25a310a0da3de6f937b4740379e440e04ed204ce04de2897bd5d0f0f7108ed2a"
+    },
+    {
+      "path": "after-launched.json",
+      "bytes": 676,
+      "sha256": "f24445064ec8eb7bf10bc7ff39376635044bd8f9e004d61e4a0798a0ff364dc8"
+    },
+    {
+      "path": "after-result.json",
+      "bytes": 1771,
+      "sha256": "fd897564268066c90b593f505281d7e976cb2924b3fa6a9635e4e30ff9e6510f"
+    },
+    {
+      "path": "after.log",
+      "bytes": 109,
+      "sha256": "cf2083952ff2cbc46b69a99b915b74e05ac528865fe97075072079dd9617d8df"
+    },
+    {
+      "path": "initial-failed-preflight/before-launched.json",
+      "bytes": 679,
+      "sha256": "d0ab4cca929203e3ac34ae22715baf724c8671783fc07d52b7c37a1945838c0d"
+    },
+    {
+      "path": "initial-failed-preflight/before-result.json",
+      "bytes": 2324,
+      "sha256": "dbbe1f10f1bdcb87dc327c413645a774eb0c902ed868b5220a4e2a0e6b87d166"
+    },
+    {
+      "path": "initial-failed-preflight/before.log",
+      "bytes": 771,
+      "sha256": "4c76afb6a0cc2bfb4934de6e6fced82c1ac75c2d5601844d81e312f40b1ab2ec"
+    },
+    {
+      "path": "initial-failed-preflight/executed-driver.mjs",
+      "bytes": 13047,
+      "sha256": "309338a67e52fe620e656b97634d80c4cac1b4c207154e0649be1c0a60eb668a"
+    },
+    {
+      "path": "initial-failed-preflight/executed-supervisor.mjs",
+      "bytes": 18325,
+      "sha256": "7818fc9cfa7826dd3e93c72530ad4d4ebb7d5cbe8e150c94bc283a6e52a5062e"
+    },
+    {
+      "path": "initial-failed-preflight/owner.json",
+      "bytes": 563,
+      "sha256": "4b62f7a074a3d528dccf0e626e80a324617c254e5d558a0a31a02a4ff3fdd27b"
+    },
+    {
+      "path": "initial-failed-preflight/refusal-diagnosis.json",
+      "bytes": 157,
+      "sha256": "0cfaf1d753fa8b3a4df3d83ec06cd443092adb6df7e98f2bbdbdb513b872f1a3"
+    },
+    {
+      "path": "nicknames-build-driver.mjs",
+      "bytes": 12908,
+      "sha256": "1270793e039f4b1f63c65da54eeac6340be931c2b07f3c7e5ae82f9af9f91d69"
+    },
+    {
+      "path": "nicknames-build-supervisor.mjs",
+      "bytes": 18325,
+      "sha256": "7818fc9cfa7826dd3e93c72530ad4d4ebb7d5cbe8e150c94bc283a6e52a5062e"
+    },
+    {
+      "path": "nicknames-build-summary.json",
+      "bytes": 4034,
+      "sha256": "13d493ed17b6b1b80baa83cf0778167e7ef429fc74e3989061e889aadac29ee2"
+    },
+    {
+      "path": "nicknames-build-child-comparison.json",
+      "bytes": 1567,
+      "sha256": "6b89257142ea668d74b22d6bac408eec35bfe287c658296be5b49b514553579c"
+    },
+    {
+      "path": "trusted-raycast-child-build.diff",
+      "bytes": 1684,
+      "sha256": "5399b15f0d344e6f999c9084f43ffc26b881763f31a9c6900aca111050bd3594"
+    },
+    {
+      "path": "trusted-raycast-kaomoji-child-build.diff",
+      "bytes": 1700,
+      "sha256": "e3f6144279403a0f8b3f921d3aab610584b54794357f0f98968dd62c28cf73cd"
+    },
+    {
+      "path": "nicknames-build-static-admission.json",
+      "bytes": 2541,
+      "sha256": "550b00000186cd8cdcf20406d87387e7b4f6bb09f98cb672ebcf24a56907c8c2"
+    },
+    {
+      "path": "verify-nicknames-build-archive.mjs",
+      "bytes": 1841,
+      "sha256": "e619e47de9d44d2d24e90018b431eab139a097cbd737e220756360bbc86d6566"
+    },
+    {
+      "path": "publish-nicknames-build.mjs",
+      "bytes": 6318,
+      "sha256": "afd59a26084825559f9a3c24d79c71db8973ba04dfcacf3c017432c1c2d72d0f"
+    },
+    {
+      "path": "inventories.json.gz",
+      "bytes": 262870,
+      "sha256": "fb98d25130adc5708cf953fabf4e16788a6e190297317330656347ac8595b970"
+    },
+    {
+      "path": "publish-directory-exclusive.py",
+      "bytes": 1256,
+      "sha256": "c1cc134b987199ad43cf2cb2825eb71e27d9cf1476ac5cca93c37c621001edaa"
+    },
+    {
+      "path": "report.md",
+      "bytes": 5290,
+      "sha256": "5888c96a7ea481a14a3725f6211b529a2a9da59d86346ae5570b5f7ce19bfa88"
+    }
+  ]
+}

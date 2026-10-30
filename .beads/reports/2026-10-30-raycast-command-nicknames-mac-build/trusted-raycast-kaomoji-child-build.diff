@@ -1,0 +1,39 @@
+--- .cache/raycast-private-mac-package.noindex-FmYNHg/app-input/dist/trusted-raycast-kaomoji/child.mjs	2026-10-30 11:37:06
++++ dist/trusted-raycast-kaomoji/child.mjs	2026-10-30 17:41:29
+@@ -1716,6 +1716,9 @@
+ function isUserRaycastFileIconPath(value) {
+   return isUserRaycastFilePath(value) && (value === "/" || value.slice(1).split("/").every((part) => part !== "" && part !== "." && part !== ".."));
+ }
++
++// src/launcher-command-aliases.ts
++var LAUNCHER_COMMAND_ALIAS_SETTING = "searchEngine.commandAliases";
+ 
+ // src/user-raycast-contract.ts
+ var USER_RAYCAST_PROJECTION_TEXT_BYTES = 256 * 1024;
+@@ -4947,13 +4950,15 @@
+   ...CATALOG_KEYS,
+   "favorites",
+   "searchEngine.excludedItems",
+-  LAUNCHER_COMMAND_FALLBACK_SETTING
++  LAUNCHER_COMMAND_FALLBACK_SETTING,
++  LAUNCHER_COMMAND_ALIAS_SETTING
+ ]);
+ var LAUNCHER_UPSTREAM_SETTING_KEYS = Object.freeze(CATALOG_KEYS);
+ var LAUNCHER_INTERNAL_SETTING_KEYS = Object.freeze([
+   "favorites",
+   "searchEngine.excludedItems",
+-  LAUNCHER_COMMAND_FALLBACK_SETTING
++  LAUNCHER_COMMAND_FALLBACK_SETTING,
++  LAUNCHER_COMMAND_ALIAS_SETTING
+ ]);
+ var LAUNCHER_SENSITIVE_SETTING_KEYS = Object.freeze([
+   "extension[DeeplTranslator].apiKey"
+@@ -4962,7 +4967,7 @@
+   "general.browser.customWebBrowser.executableFilePath",
+   "general.browser.customWebBrowserName"
+ ]);
+-var LAUNCHER_RUNTIME_SETTING_KEY_COUNT = 103;
++var LAUNCHER_RUNTIME_SETTING_KEY_COUNT = 104;
+ if (LAUNCHER_SETTINGS_CATALOG.length !== 100 || LAUNCHER_RUNTIME_SETTING_KEYS.length !== LAUNCHER_RUNTIME_SETTING_KEY_COUNT || new Set(LAUNCHER_RUNTIME_SETTING_KEYS).size !== LAUNCHER_RUNTIME_SETTING_KEYS.length) {
+   throw new Error("TockLauncher runtime setting key manifest drifted");
+ }

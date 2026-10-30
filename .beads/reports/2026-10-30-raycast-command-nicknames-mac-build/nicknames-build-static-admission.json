@@ -1,0 +1,57 @@
+{
+  "admitted": [
+    {
+      "extensionId": "google-translate",
+      "identity": {
+        "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "childSha256": "69f54a0fb8ae66b55a9b0a45a83d80ad8fc010bbbae0b54394ad014ba47c9bea",
+        "command": "translate",
+        "extensionId": "google-translate",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "ee36cafa0a07cf0c433da8beb859b48f80243cb6f39a5d57004a7255b7169ffe"
+      },
+      "staticAdmissionPassed": true,
+      "manifestOnlyChildChangeVerified": true,
+      "extensionCodeExecuted": false
+    },
+    {
+      "extensionId": "kaomoji-search",
+      "identity": {
+        "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "childSha256": "bf35f126108d63329b0105f4b6dd364beb76f4d26bf447772434e233d0ad4f44",
+        "command": "index",
+        "extensionId": "kaomoji-search",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "6051b37fe9e1f697bbeb1bc76e7e53771ab942317f5616f1c891b6cc82ed43b9"
+      },
+      "staticAdmissionPassed": true,
+      "manifestOnlyChildChangeVerified": true,
+      "extensionCodeExecuted": false
+    },
+    {
+      "extensionId": "can-i-use",
+      "identity": {
+        "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "childSha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+        "command": "index",
+        "extensionId": "can-i-use",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "5fb7d1f4b55873f38396ab6289df2ff5156f8ae2caae7f6858d4b66e4cbee1b2"
+      },
+      "staticAdmissionPassed": true,
+      "manifestOnlyChildChangeVerified": false,
+      "extensionCodeExecuted": false
+    }
+  ],
+  "allPassed": true,
+  "scope": "Static bytes and public build-identity admission only; no extension module executed"
+}

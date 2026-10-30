@@ -1,0 +1,139 @@
+{
+  "head": "d229959ee2227cfeeefdb4339a98127fc86bb307",
+  "sourceInputs": 2504,
+  "compiledFiles": 205,
+  "stageEntries": 292383,
+  "changedOutputs": [
+    {
+      "path": "dist/client.js",
+      "bytes": 660442,
+      "sha256": "7586df6d28247ff9f9d243931b40a1b0d272e4a2a9a457657f598e0decc42009",
+      "mode": 33188
+    },
+    {
+      "path": "dist/client.js.map",
+      "bytes": 1256119,
+      "sha256": "7c6e1cd8519e20ac301a20c312a4c5aa7d96fd338df17a54ee30973aa4ca5ea5",
+      "mode": 33188
+    },
+    {
+      "path": "dist/launcher-preload.cjs",
+      "bytes": 179603,
+      "sha256": "c990fbd6d31154ce8c2d1646e189bf84ec81d723611abba5df826709fc3a7939",
+      "mode": 33188
+    },
+    {
+      "path": "dist/launcher-preload.cjs.map",
+      "bytes": 371540,
+      "sha256": "a0fea204216e357758245de92bb01d121d8d19c817ebd8bb26daf62a5a3be5e0",
+      "mode": 33188
+    },
+    {
+      "path": "dist/launcher.js",
+      "bytes": 997656,
+      "sha256": "3dd5f725f8b39216aae82a87b1d1a525b8862dba4259d249c67c31254336cd86",
+      "mode": 33188
+    },
+    {
+      "path": "dist/launcher.js.map",
+      "bytes": 1923075,
+      "sha256": "c3c5a73c9e7ba20141419857edfb1398f8d6935b26d17448f22fd36684124499",
+      "mode": 33188
+    },
+    {
+      "path": "dist/main.js",
+      "bytes": 4118397,
+      "sha256": "99eb3ec3d8e409b179f63f47acc45e8c633f826525b7421c7cb04ef8242c9f2d",
+      "mode": 33188
+    },
+    {
+      "path": "dist/main.js.map",
+      "bytes": 8566381,
+      "sha256": "5577528bac52a9efaba7aa5672b898c0c2ae25419eb682285443202dd3e060be",
+      "mode": 33188
+    },
+    {
+      "path": "dist/preload.cjs",
+      "bytes": 159877,
+      "sha256": "2f0f10a332e6d4b0a0e1503356dba31d2ebfca85ed2349c6602b72b24db39ec6",
+      "mode": 33188
+    },
+    {
+      "path": "dist/preload.cjs.map",
+      "bytes": 390107,
+      "sha256": "52c058b67876751ac51bb4bdc341ad6f16fd91e4b831ec82d5c8fbb18d83deea",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast/build.json",
+      "bytes": 516,
+      "sha256": "4d72cc9746badb8e94c767019484670ab01fd717a012ec61a4170e1cd3d94988",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast/child.mjs",
+      "bytes": 423162,
+      "sha256": "69f54a0fb8ae66b55a9b0a45a83d80ad8fc010bbbae0b54394ad014ba47c9bea",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/build.json",
+      "bytes": 510,
+      "sha256": "2e309e50d3cb123773aea645bee9783a389a7542af2055ecadce8b5596f80eae",
+      "mode": 33188
+    },
+    {
+      "path": "dist/trusted-raycast-kaomoji/child.mjs",
+      "bytes": 337360,
+      "sha256": "bf35f126108d63329b0105f4b6dd364beb76f4d26bf447772434e233d0ad4f44",
+      "mode": 33188
+    }
+  ],
+  "removedOutputs": [],
+  "stageUnchanged": true,
+  "nodeUnchanged": true,
+  "phases": [
+    {
+      "phase": "before",
+      "startedAt": "2026-10-30T09:39:06.994Z",
+      "endedAt": "2026-10-30T09:39:36.066Z",
+      "actorsObserved": 2,
+      "processCleanupPassed": true,
+      "temporaryCleanupPassed": true
+    },
+    {
+      "phase": "build",
+      "startedAt": "2026-10-30T09:40:59.855Z",
+      "endedAt": "2026-10-30T09:42:08.837Z",
+      "actorsObserved": 16,
+      "processCleanupPassed": true,
+      "temporaryCleanupPassed": true
+    },
+    {
+      "phase": "after",
+      "startedAt": "2026-10-30T09:43:32.328Z",
+      "endedAt": "2026-10-30T09:44:01.966Z",
+      "actorsObserved": 1,
+      "processCleanupPassed": true,
+      "temporaryCleanupPassed": true
+    }
+  ],
+  "checksPassed": true,
+  "oneBuildAdmission": {
+    "head": "d229959ee2227cfeeefdb4339a98127fc86bb307",
+    "admittedAt": "2026-10-30T09:41:29.082Z",
+    "before": {
+      "path": "before.json",
+      "bytes": 82829108,
+      "sha256": "a7fe86e7b28961e5dc41fcdfe8b3c5b1784324d391ab6a7d197baffe447e5aa2",
+      "mode": 33152
+    }
+  },
+  "initialFailedRoot": ".cache/raycast-nicknames-build.noindex-Hac6vO",
+  "guiLaunched": false,
+  "staged": false,
+  "packaged": false,
+  "installed": false,
+  "dependencyTreesSealed": false,
+  "reproducibilityClaim": false
+}

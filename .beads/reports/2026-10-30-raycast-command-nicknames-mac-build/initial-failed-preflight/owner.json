@@ -1,0 +1,17 @@
+{
+  "dev": 16777234,
+  "ino": 518937139,
+  "uid": 501,
+  "head": "d229959ee2227cfeeefdb4339a98127fc86bb307",
+  "createdAt": "2026-10-30T09:37:19.013Z",
+  "scriptPins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-30/read/work/nicknames-build-driver.mjs",
+      "sha256": "309338a67e52fe620e656b97634d80c4cac1b4c207154e0649be1c0a60eb668a"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-30/read/work/nicknames-build-supervisor.mjs",
+      "sha256": "7818fc9cfa7826dd3e93c72530ad4d4ebb7d5cbe8e150c94bc283a6e52a5062e"
+    }
+  ]
+}

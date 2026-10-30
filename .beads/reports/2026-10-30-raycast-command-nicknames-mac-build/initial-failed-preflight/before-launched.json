@@ -1,0 +1,17 @@
+{
+  "phase": "before",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "driver": "/Users/taowang/Documents/Codex/2026-10-30/read/work/nicknames-build-driver.mjs",
+  "pid": 65668,
+  "group": 65668,
+  "birth": "Fri Oct 30 17:37:24 2026",
+  "startedAt": "2026-10-30T09:37:24.546Z",
+  "tmp": "/Users/taowang/projects/tockteam/.cache/raycast-nicknames-build.noindex-Hac6vO/before-tmp.noindex-65642-1793353044584",
+  "tmpIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-nicknames-build.noindex-Hac6vO/before-tmp.noindex-65642-1793353044584",
+    "dev": 16777234,
+    "ino": 518937145,
+    "uid": 501
+  },
+  "homePreserved": true
+}
