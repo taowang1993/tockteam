@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto'
-import { closeSync, constants, fchmodSync, fsyncSync, fstatSync, lstatSync, openSync, opendirSync, readSync, realpathSync, writeFileSync } from 'node:fs'
+import { closeSync, constants, fchmodSync, fsyncSync, fstatSync, lstatSync, openSync, opendirSync, readSync, realpathSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { setImmediate as yieldToLoop } from 'node:timers/promises'
 import { createUserRaycastDirectory } from './user-raycast-file-modes.ts'
@@ -24,6 +24,8 @@ export type UserRaycastBuildInspectionPin = Readonly<{ id: string; namespaceDige
 export type UserRaycastBuildInspection = Readonly<{ info: UserRaycastBuildWorkspaceInfo; pin: UserRaycastBuildInspectionPin; assertCurrent: () => void }>
 /** Retains exact activity bytes across advisory liveness checks; never a cleanup lease. */
 export type UserRaycastBuildRecoveryInspection = Readonly<UserRaycastBuildInspection & { activity: UserRaycastBuildActivity; activityDigest: string }>
+/** Exclusive metadata coordination only; no worker, process or build-folder removal authority. */
+export type UserRaycastBuildRecoveryClaim = Readonly<{ id: string; nonce: string; assertCurrent: () => void; cancel: () => void }>
 type DirectoryIdentity = UserRaycastBuildDirectoryIdentity
 type Namespace = Readonly<{ version: 1; kind: 'tockteam-build-registry'; id: string; root: DirectoryIdentity; entries: DirectoryIdentity }>
 type Workspace = Readonly<UserRaycastBuildWorkspaceSource & { version: 1; kind: 'tockteam-build-workspace'; namespace: string; id: string
@@ -135,11 +137,14 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     const bytes = Buffer.from(`${JSON.stringify(value)}\n`)
     if (bytes.length > 16 * 1024) throw failure()
     const fd = openSync(path, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW, 0o600)
+    let written: ReturnType<typeof checkedFile> | undefined
     try {
       fchmodSync(fd, 0o600); writeFileSync(fd, bytes); fsyncSync(fd)
       if (checkedFile(fd, path).size !== BigInt(bytes.length) || !read(path).equals(bytes)) throw failure()
+      written = checkedFile(fd, path)
     } finally { closeSync(fd) }
     syncDirectory(parentPath, proof)
+    return written!
   }
   const nextID = () => {
     const id = randomId()
@@ -277,6 +282,38 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
       return Object.freeze({ info, pin, assertCurrent: () => { readOwned(id, expectedRecord) } })
     } catch { throw failure() }
   }
+  const recoverySnapshots = new WeakSet<UserRaycastBuildRecoveryInspection>()
+  const coordinating = new Set<string>()
+  const claimPath = (id: string) => join(registryRoot, `recovery-claim-${id}.json`)
+  const lockPath = (id: string) => join(registryRoot, `recovery-lock-${id}`)
+  const noClaim = (id: string) => {
+    loadNamespace(false)
+    if (!coordinating.has(id)) {
+      try { lstatSync(lockPath(id)); throw failure() }
+      catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw failure() }
+    }
+    try { lstatSync(claimPath(id)) }
+    catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return; throw failure() }
+    throw failure()
+  }
+  const coordinate = <T>(id: string, work: () => T): T => {
+    if (!ID.test(id)) throw failure()
+    const ns = loadNamespace(false), path = lockPath(id)
+    // An exclusive live mutex, not durable authority. Existing/partial locks are never adopted.
+    createUserRaycastDirectory(path)
+    const proof = directory(path, true), errors: unknown[] = []
+    coordinating.add(id)
+    let result: T | undefined
+    try { loadNamespace(false); result = work() } catch (error) { errors.push(error) }
+    try {
+      loadNamespace(false); directory(path, true, proof)
+      rmdirSync(path); syncDirectory(registryRoot, ns.root)
+    } catch (error) { errors.push(error) }
+    coordinating.delete(id)
+    if (errors.length === 1) throw errors[0]
+    if (errors.length > 1) throw new AggregateError(errors, failure().message)
+    return result!
+  }
   return Object.freeze({
     create(value: UserRaycastBuildWorkspaceSource): UserRaycastBuildWorkspaceLease {
       try {
@@ -297,16 +334,18 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
         const info = readOwned(id, expectedRecord)
         const expectedFiles = new Map<string, Buffer>()
         const current = (allowReleased = false) => {
+          noClaim(id)
           const inspected = inspectActivity(id, expectedRecord)
           if (!inspected.files || !equalFiles(inspected.files, expectedFiles) || !allowReleased && inspected.value.state === 'released') throw failure()
+          noClaim(id)
           return inspected.value
         }
-        const append = (name: string, value: unknown) => {
+        const append = (name: string, value: unknown) => coordinate(id, () => {
           current()
           write(join(entry, name), value, entry, entryProof)
           expectedFiles.set(name, Buffer.from(`${JSON.stringify(value)}\n`))
           current(true)
-        }
+        })
         current()
         return Object.freeze({ id, workspace: info.workspace, assertCurrent: () => { current() },
           beginTool: (stage: UserRaycastBuildToolStage) => {
@@ -360,13 +399,61 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
         for (const [name, bytes] of [...files].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)) {
           hash.update(`${name.length}:`).update(name).update(`${bytes.length}:`).update(bytes)
         }
-        return Object.freeze({ info: base.info, pin: base.pin, activity: selected.value, activityDigest: hash.digest('hex'),
+        const inspected = Object.freeze({ info: base.info, pin: base.pin, activity: selected.value, activityDigest: hash.digest('hex'),
           assertCurrent: () => {
             base.assertCurrent()
             const current = inspectActivity(id)
             if (!current.files || !equalFiles(files, current.files)) throw failure()
             base.assertCurrent()
           } })
+        recoverySnapshots.add(inspected)
+        return inspected
+      } catch { throw failure() }
+    },
+    claimRecovery(snapshot: UserRaycastBuildRecoveryInspection): UserRaycastBuildRecoveryClaim {
+      if (!snapshot || !recoverySnapshots.has(snapshot) || snapshot.activity.state === 'unknown'
+        || snapshot.activity.tools.some(tool => tool.phase === 'pending')) throw failure()
+      try {
+        const id = snapshot.info.id
+        return coordinate(id, () => {
+          snapshot.assertCurrent(); noClaim(id)
+          const ns = loadNamespace(false), nonce = nextID(), createdAt = now(), path = claimPath(id)
+          if (!Number.isSafeInteger(createdAt) || createdAt < 0) throw failure()
+          const metadata = { version: 1, kind: 'tockteam-build-recovery-claim', namespace: ns.id, workspace: id, nonce, claimantPid: ownerPid,
+            createdAt, pin: snapshot.pin, activityDigest: snapshot.activityDigest }
+          const bytes = Buffer.from(`${JSON.stringify(metadata)}\n`), proof = write(path, metadata, registryRoot, ns.root)
+          let state: 'active' | 'removed' | 'canceled' = 'active'
+          const exactClaim = () => {
+            loadNamespace(false)
+            const check = () => {
+              const stat = lstatSync(path, { bigint: true })
+              if (!stat.isFile() || stat.dev !== proof.dev || stat.ino !== proof.ino || stat.birthtimeNs !== proof.birthtimeNs
+                || stat.mode !== proof.mode || stat.uid !== proof.uid || stat.nlink !== proof.nlink || stat.size !== proof.size
+                || stat.mtimeNs !== proof.mtimeNs || stat.ctimeNs !== proof.ctimeNs) throw failure()
+            }
+            check()
+            if (!read(path).equals(bytes)) throw failure()
+            check(); loadNamespace(false)
+          }
+          const claim: UserRaycastBuildRecoveryClaim = Object.freeze({ id, nonce,
+            assertCurrent: () => {
+              if (state !== 'active') throw failure()
+              snapshot.assertCurrent(); exactClaim(); snapshot.assertCurrent()
+            },
+            cancel: () => {
+              if (state === 'canceled') return
+              // Retire only this exact metadata file, even if the separate workspace has changed.
+              coordinate(id, () => {
+                if (state === 'active') { exactClaim(); unlinkSync(path); state = 'removed' }
+                // A failed durability acknowledgement can retry the sync without unlinking a newer claim.
+                syncDirectory(registryRoot, ns.root)
+              })
+              state = 'canceled'
+            },
+          })
+          claim.assertCurrent()
+          return claim
+        })
       } catch { throw failure() }
     },
     readActivity: (id: string) => inspectActivity(id).value,
