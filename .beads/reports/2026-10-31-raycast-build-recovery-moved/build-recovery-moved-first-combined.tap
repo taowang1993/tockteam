@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: recovery claims can begin one durable actor intent
+ok 1 - recovery claims can begin one durable actor intent
+  ---
+  duration_ms: 250.310083
+  type: 'test'
+  ...
+# Subtest: running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+ok 2 - running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+  ---
+  duration_ms: 298.439375
+  type: 'test'
+  ...
+# Subtest: a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+ok 3 - a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+  ---
+  duration_ms: 294.959292
+  type: 'test'
+  ...
+# Subtest: a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+ok 4 - a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+  ---
+  duration_ms: 182.757709
+  type: 'test'
+  ...
+# Subtest: unknown actor members refuse assertion and cancellation without deleting their canary
+ok 5 - unknown actor members refuse assertion and cancellation without deleting their canary
+  ---
+  duration_ms: 123.031875
+  type: 'test'
+  ...
+# Subtest: edited or identically replaced actor receipts refuse assertion and cancellation
+ok 6 - edited or identically replaced actor receipts refuse assertion and cancellation
+  ---
+  duration_ms: 255.929334
+  type: 'test'
+  ...
+# Subtest: a replaced actor directory and its canary are never adopted or removed
+ok 7 - a replaced actor directory and its canary are never adopted or removed
+  ---
+  duration_ms: 139.171667
+  type: 'test'
+  ...
+# Subtest: admission snapshots track actor lifecycle, pin evidence, and invalidate on every transition
+ok 8 - admission snapshots track actor lifecycle, pin evidence, and invalidate on every transition
+  ---
+  duration_ms: 324.458625
+  type: 'test'
+  ...
+# Subtest: pending actors have distinct admitted state and strict nonce and ID inputs
+ok 9 - pending actors have distinct admitted state and strict nonce and ID inputs
+  ---
+  duration_ms: 187.37575
+  type: 'test'
+  ...
+# Subtest: admission rejects claim schema and correlation tampering without replacing the edited bytes
+ok 10 - admission rejects claim schema and correlation tampering without replacing the edited bytes
+  ---
+  duration_ms: 572.084333
+  type: 'test'
+  ...
+# Subtest: admission rejects invalid actor journal events and leaves each damaged journal in place
+ok 11 - admission rejects invalid actor journal events and leaves each damaged journal in place
+  ---
+  duration_ms: 745.828292
+  type: 'test'
+  ...
+# Subtest: retained admission detects byte changes and identical-byte replacement; fresh pins expose changed evidence
+ok 12 - retained admission detects byte changes and identical-byte replacement; fresh pins expose changed evidence
+  ---
+  duration_ms: 173.062625
+  type: 'test'
+  ...
+# Subtest: fresh admission refuses a replaced actor directory and preserves its canary
+ok 13 - fresh admission refuses a replaced actor directory and preserves its canary
+  ---
+  duration_ms: 74.480667
+  type: 'test'
+  ...
+# Subtest: workspace and journal changes invalidate admission before actor data can be trusted
+ok 14 - workspace and journal changes invalidate admission before actor data can be trusted
+  ---
+  duration_ms: 141.134042
+  type: 'test'
+  ...
+# Subtest: a fresh admission reader grants no creator handle and rejects a valid but unrelated nonce
+ok 15 - a fresh admission reader grants no creator handle and rejects a valid but unrelated nonce
+  ---
+  duration_ms: 77.057917
+  type: 'test'
+  ...
+# Subtest: base-pin mismatch, stopped-PID mismatch and unknown event names refuse without repairing evidence
+ok 16 - base-pin mismatch, stopped-PID mismatch and unknown event names refuse without repairing evidence
+  ---
+  duration_ms: 290.284625
+  type: 'test'
+  ...
+# Subtest: recovery inspection returns a frozen stable full-custody pin and journal digest
+ok 17 - recovery inspection returns a frozen stable full-custody pin and journal digest
+  ---
+  duration_ms: 97.034958
+  type: 'test'
+  ...
+# Subtest: each valid activity transition invalidates the preceding exact recovery snapshot
+ok 18 - each valid activity transition invalidates the preceding exact recovery snapshot
+  ---
+  duration_ms: 173.491917
+  type: 'test'
+  ...
+# Subtest: deleted or malformed journal receipts cannot produce a recovery snapshot
+ok 19 - deleted or malformed journal receipts cannot produce a recovery snapshot
+  ---
+  duration_ms: 149.007791
+  type: 'test'
+  ...
+# Subtest: advisory readiness across an awaited presence check cannot keep changed activity current
+ok 20 - advisory readiness across an awaited presence check cannot keep changed activity current
+  ---
+  duration_ms: 90.335583
+  type: 'test'
+  ...
+# Subtest: paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+ok 21 - paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+  ---
+  duration_ms: 215.389083
+  type: 'test'
+  ...
+# Subtest: malformed IDs and absent registries fail without creating inspection state
+ok 22 - malformed IDs and absent registries fail without creating inspection state
+  ---
+  duration_ms: 4.027625
+  type: 'test'
+  ...
+# Subtest: a same-store running admission can verify its exact moved root while ordinary readers refuse it
+ok 23 - a same-store running admission can verify its exact moved root while ordinary readers refuse it
+  ---
+  duration_ms: 223.293542
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2655.809417

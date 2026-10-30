@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a same-store running admission can verify its exact moved root while ordinary readers refuse it
+ok 1 - a same-store running admission can verify its exact moved root while ordinary readers refuse it
+  ---
+  duration_ms: 125.661459
+  type: 'test'
+  ...
+# Subtest: a reappearing original path, including a dangling link, invalidates a bound moved admission
+ok 2 - a reappearing original path, including a dangling link, invalidates a bound moved admission
+  ---
+  duration_ms: 153.445416
+  type: 'test'
+  ...
+# Subtest: wrong nonce, foreign store, copied admission, pending and retired admission cannot authorize relocation
+ok 3 - wrong nonce, foreign store, copied admission, pending and retired admission cannot authorize relocation
+  ---
+  duration_ms: 219.882
+  type: 'test'
+  ...
+# Subtest: relocation parent must be the exact private directory and contain only the moved workspace
+ok 4 - relocation parent must be the exact private directory and contain only the moved workspace
+  ---
+  duration_ms: 249.935667
+  type: 'test'
+  ...
+# Subtest: a moved admission cannot be rebound as a new original and namespace changes remain visible
+ok 5 - a moved admission cannot be rebound as a new original and namespace changes remain visible
+  ---
+  duration_ms: 101.252208
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 912.360083

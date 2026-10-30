@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: moved assertions retain the original temporary parent identity when old-path absence is ambiguous
+ok 1 - moved assertions retain the original temporary parent identity when old-path absence is ambiguous
+  ---
+  duration_ms: 86.854708
+  type: 'test'
+  ...
+# Subtest: original and moved admissions retain marker file identities across identical-byte replacements
+ok 2 - original and moved admissions retain marker file identities across identical-byte replacements
+  ---
+  duration_ms: 222.103875
+  type: 'test'
+  ...
+# Subtest: identical claim or actor-file replacements cannot rebind an old running admission
+ok 3 - identical claim or actor-file replacements cannot rebind an old running admission
+  ---
+  duration_ms: 153.470375
+  type: 'test'
+  ...
+# Subtest: ordinary readers ignore extra relocation arguments and never adopt the moved root
+ok 4 - ordinary readers ignore extra relocation arguments and never adopt the moved root
+  ---
+  duration_ms: 80.917334
+  type: 'test'
+  ...
+# Subtest: placement input is copied without evaluating accessors or retaining mutable caller proofs
+ok 5 - placement input is copied without evaluating accessors or retaining mutable caller proofs
+  ---
+  duration_ms: 87.024042
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 693.150042

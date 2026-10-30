@@ -1,0 +1,304 @@
+TAP version 13
+# Subtest: admission snapshots track actor lifecycle, pin evidence, and invalidate on every transition
+ok 1 - admission snapshots track actor lifecycle, pin evidence, and invalidate on every transition
+  ---
+  duration_ms: 340.133958
+  type: 'test'
+  ...
+# Subtest: pending actors have distinct admitted state and strict nonce and ID inputs
+ok 2 - pending actors have distinct admitted state and strict nonce and ID inputs
+  ---
+  duration_ms: 221.910959
+  type: 'test'
+  ...
+# Subtest: admission rejects claim schema and correlation tampering without replacing the edited bytes
+ok 3 - admission rejects claim schema and correlation tampering without replacing the edited bytes
+  ---
+  duration_ms: 842.089667
+  type: 'test'
+  ...
+# Subtest: admission rejects invalid actor journal events and leaves each damaged journal in place
+ok 4 - admission rejects invalid actor journal events and leaves each damaged journal in place
+  ---
+  duration_ms: 1391.3105
+  type: 'test'
+  ...
+# Subtest: retained admission detects byte changes and identical-byte replacement; fresh pins expose changed evidence
+ok 5 - retained admission detects byte changes and identical-byte replacement; fresh pins expose changed evidence
+  ---
+  duration_ms: 351.197417
+  type: 'test'
+  ...
+# Subtest: fresh admission refuses a replaced actor directory and preserves its canary
+ok 6 - fresh admission refuses a replaced actor directory and preserves its canary
+  ---
+  duration_ms: 171.967083
+  type: 'test'
+  ...
+# Subtest: workspace and journal changes invalidate admission before actor data can be trusted
+ok 7 - workspace and journal changes invalidate admission before actor data can be trusted
+  ---
+  duration_ms: 300.080875
+  type: 'test'
+  ...
+# Subtest: a fresh admission reader grants no creator handle and rejects a valid but unrelated nonce
+ok 8 - a fresh admission reader grants no creator handle and rejects a valid but unrelated nonce
+  ---
+  duration_ms: 168.009834
+  type: 'test'
+  ...
+# Subtest: base-pin mismatch, stopped-PID mismatch and unknown event names refuse without repairing evidence
+ok 9 - base-pin mismatch, stopped-PID mismatch and unknown event names refuse without repairing evidence
+  ---
+  duration_ms: 385.112958
+  type: 'test'
+  ...
+# Subtest: recovery inspection returns a frozen stable full-custody pin and journal digest
+ok 10 - recovery inspection returns a frozen stable full-custody pin and journal digest
+  ---
+  duration_ms: 73.592375
+  type: 'test'
+  ...
+# Subtest: each valid activity transition invalidates the preceding exact recovery snapshot
+ok 11 - each valid activity transition invalidates the preceding exact recovery snapshot
+  ---
+  duration_ms: 170.953083
+  type: 'test'
+  ...
+# Subtest: deleted or malformed journal receipts cannot produce a recovery snapshot
+ok 12 - deleted or malformed journal receipts cannot produce a recovery snapshot
+  ---
+  duration_ms: 190.791625
+  type: 'test'
+  ...
+# Subtest: advisory readiness across an awaited presence check cannot keep changed activity current
+ok 13 - advisory readiness across an awaited presence check cannot keep changed activity current
+  ---
+  duration_ms: 105.24025
+  type: 'test'
+  ...
+# Subtest: paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+ok 14 - paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+  ---
+  duration_ms: 258.474125
+  type: 'test'
+  ...
+# Subtest: malformed IDs and absent registries fail without creating inspection state
+ok 15 - malformed IDs and absent registries fail without creating inspection state
+  ---
+  duration_ms: 3.626292
+  type: 'test'
+  ...
+# Subtest: moved assertions retain the original temporary parent identity when old-path absence is ambiguous
+ok 16 - moved assertions retain the original temporary parent identity when old-path absence is ambiguous
+  ---
+  duration_ms: 186.945958
+  type: 'test'
+  ...
+# Subtest: original and moved admissions retain marker file identities across identical-byte replacements
+ok 17 - original and moved admissions retain marker file identities across identical-byte replacements
+  ---
+  duration_ms: 639.244667
+  type: 'test'
+  ...
+# Subtest: identical claim or actor-file replacements cannot rebind an old running admission
+ok 18 - identical claim or actor-file replacements cannot rebind an old running admission
+  ---
+  duration_ms: 365.148542
+  type: 'test'
+  ...
+# Subtest: ordinary readers ignore extra relocation arguments and never adopt the moved root
+ok 19 - ordinary readers ignore extra relocation arguments and never adopt the moved root
+  ---
+  duration_ms: 231.404125
+  type: 'test'
+  ...
+# Subtest: placement input is copied without evaluating accessors or retaining mutable caller proofs
+ok 20 - placement input is copied without evaluating accessors or retaining mutable caller proofs
+  ---
+  duration_ms: 214.26525
+  type: 'test'
+  ...
+# Subtest: replaced quarantine parents and roots preserve both displaced data and new canaries
+ok 21 - replaced quarantine parents and roots preserve both displaced data and new canaries
+  ---
+  duration_ms: 414.827709
+  type: 'test'
+  ...
+# Subtest: incomplete fixture moves cannot be inferred from source absence or a matching parent name
+ok 22 - incomplete fixture moves cannot be inferred from source absence or a matching parent name
+  ---
+  duration_ms: 361.30275
+  type: 'test'
+  ...
+# Subtest: a same-store running admission can verify its exact moved root while ordinary readers refuse it
+ok 23 - a same-store running admission can verify its exact moved root while ordinary readers refuse it
+  ---
+  duration_ms: 255.448
+  type: 'test'
+  ...
+# Subtest: a reappearing original path, including a dangling link, invalidates a bound moved admission
+ok 24 - a reappearing original path, including a dangling link, invalidates a bound moved admission
+  ---
+  duration_ms: 418.085291
+  type: 'test'
+  ...
+# Subtest: foreign stores, copied admissions, pending and retired admissions cannot authorize relocation
+ok 25 - foreign stores, copied admissions, pending and retired admissions cannot authorize relocation
+  ---
+  duration_ms: 598.8255
+  type: 'test'
+  ...
+# Subtest: relocation parent must be the exact private directory and contain only the moved workspace
+ok 26 - relocation parent must be the exact private directory and contain only the moved workspace
+  ---
+  duration_ms: 624.120666
+  type: 'test'
+  ...
+# Subtest: a moved admission cannot be rebound as a new original and namespace changes remain visible
+ok 27 - a moved admission cannot be rebound as a new original and namespace changes remain visible
+  ---
+  duration_ms: 238.557083
+  type: 'test'
+  ...
+# Subtest: the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+ok 28 - the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+  ---
+  duration_ms: 313.094709
+  type: 'test'
+  ...
+# Subtest: close owns preparation before its first await and leaves an unstarted claim cancellable
+ok 29 - close owns preparation before its first await and leaves an unstarted claim cancellable
+  ---
+  duration_ms: 147.203959
+  type: 'test'
+  ...
+# Subtest: a synchronous launch failure acknowledges no child without sending GO
+ok 30 - a synchronous launch failure acknowledges no child without sending GO
+  ---
+  duration_ms: 209.338791
+  type: 'test'
+  ...
+# Subtest: an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+ok 31 - an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+  ---
+  duration_ms: 205.658583
+  type: 'test'
+  ...
+# Subtest: workspace changes after launch cannot bypass stopping the retained child
+ok 32 - workspace changes after launch cannot bypass stopping the retained child
+  ---
+  duration_ms: 148.28125
+  type: 'test'
+  ...
+# Subtest: missing pipes after a returned handle still stop it without falsely acknowledging no child
+ok 33 - missing pipes after a returned handle still stop it without falsely acknowledging no child
+  ---
+  duration_ms: 184.638792
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for retries and keep the actor running until closure succeeds
+ok 34 - failed stops retain the exact child for retries and keep the actor running until closure succeeds
+  ---
+  duration_ms: 282.211333
+  type: 'test'
+  ...
+# Subtest: close waits for the actual stop, closes pipes promptly and rejects concurrent work
+ok 35 - close waits for the actual stop, closes pipes promptly and rejects concurrent work
+  ---
+  duration_ms: 255.5875
+  type: 'test'
+  ...
+# Subtest: a changed workspace during asynchronous cleanup rejects the previous successful response
+ok 36 - a changed workspace during asynchronous cleanup rejects the previous successful response
+  ---
+  duration_ms: 208.371833
+  type: 'test'
+  ...
+# Subtest: forged response correlations fail while the known child and actor still close
+ok 37 - forged response correlations fail while the known child and actor still close
+  ---
+  duration_ms: 620.253875
+  type: 'test'
+  ...
+# Subtest: oversized output closes bounded pipes and retains a failed-stop handle for retry
+ok 38 - oversized output closes bounded pipes and retains a failed-stop handle for retry
+  ---
+  duration_ms: 209.298458
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker is never signalled through any saved numeric identifier
+ok 39 - an already-closed fixed worker is never signalled through any saved numeric identifier
+  ---
+  duration_ms: 215.050583
+  type: 'test'
+  ...
+# Subtest: a stop callback cannot acknowledge a running actor without the actual close event
+ok 40 - a stop callback cannot acknowledge a running actor without the actual close event
+  ---
+  duration_ms: 2205.005917
+  type: 'test'
+  ...
+# Subtest: the Host deadline retires an actual unresponsive first-party child before rejecting
+ok 41 - the Host deadline retires an actual unresponsive first-party child before rejecting
+  ---
+  duration_ms: 2113.156041
+  type: 'test'
+  ...
+# Subtest: retained children keep an error listener alive through failed-stop retries
+ok 42 - retained children keep an error listener alive through failed-stop retries
+  ---
+  duration_ms: 104.751209
+  type: 'test'
+  ...
+# Subtest: the actual packaged worker and owner complete the fresh admission and terminal journal flow
+ok 43 - the actual packaged worker and owner complete the fresh admission and terminal journal flow
+  ---
+  duration_ms: 163.078083
+  type: 'test'
+  ...
+# Subtest: a pinned worker admits one unchanged running actor and leaves all workspace data present
+ok 44 - a pinned worker admits one unchanged running actor and leaves all workspace data present
+  ---
+  duration_ms: 293.547166
+  type: 'test'
+  ...
+# Subtest: stale expected pins and replaced actor-file identities are refused without data removal
+ok 45 - stale expected pins and replaced actor-file identities are refused without data removal
+  ---
+  duration_ms: 359.701292
+  type: 'test'
+  ...
+# Subtest: wrong recorded actor PID and wrong claimant parent are refused without probing numeric metadata
+ok 46 - wrong recorded actor PID and wrong claimant parent are refused without probing numeric metadata
+  ---
+  duration_ms: 346.225584
+  type: 'test'
+  ...
+# Subtest: wrong actor identifiers and nonmatching claim nonces are refused
+ok 47 - wrong actor identifiers and nonmatching claim nonces are refused
+  ---
+  duration_ms: 318.355209
+  type: 'test'
+  ...
+# Subtest: missing, extra, oversized, noncanonical, and trailing framed requests are refused
+ok 48 - missing, extra, oversized, noncanonical, and trailing framed requests are refused
+  ---
+  duration_ms: 685.813625
+  type: 'test'
+  ...
+# Subtest: early EOF and no-GO startup terminate within their fixed bounds
+ok 49 - early EOF and no-GO startup terminate within their fixed bounds
+  ---
+  duration_ms: 2168.702666
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8529.995917

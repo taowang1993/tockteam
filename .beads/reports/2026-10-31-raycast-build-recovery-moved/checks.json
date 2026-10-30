@@ -1,0 +1,130 @@
+{
+  "sourceCommit": "756d15aa7d0ab5cc2510976e641b9c11e71bf908",
+  "parent": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-recovery-moved.test.ts tests/user-raycast-build-recovery-moved-boundaries.test.ts tests/user-raycast-build-recovery-owner.test.ts tests/user-raycast-build-recovery-worker.test.ts tests/user-raycast-build-recovery-protocol.test.ts tests/user-raycast-build-recovery-admission.test.ts tests/user-raycast-build-recovery-actor.test.ts tests/user-raycast-build-recovery-actor-failures.test.ts tests/user-raycast-build-recovery-coordination.test.ts tests/user-raycast-build-recovery-claims.test.ts tests/user-raycast-build-recovery-claim-failures.test.ts tests/user-raycast-build-recovery-inspection.test.ts tests/user-raycast-build-presence.test.ts tests/user-raycast-build-inspection.test.ts tests/user-raycast-build-storage-packaging.test.ts tests/user-raycast-build-storage-protocol.test.ts tests/user-raycast-build-storage-walk.test.ts tests/user-raycast-build-storage-owner.test.ts tests/user-raycast-build-storage-worker.test.ts tests/user-raycast-build-inventory.test.ts tests/user-raycast-build-inventory-boundaries.test.ts tests/user-raycast-build-recovery.test.ts tests/user-raycast-build-workspaces.test.ts tests/user-raycast-build-workspace-ownership.test.ts tests/user-raycast-build-activity.test.ts tests/user-raycast-build-activity-boundaries.test.ts tests/user-raycast-build-activity-write-failure.test.ts tests/user-raycast-build.test.ts tests/user-raycast-build-tool-owner.test.ts tests/user-raycast-build-tool-owner-boundaries.test.ts tests/user-raycast-build-tool-owner-regressions.test.ts tests/user-raycast-build-tool-process.test.ts tests/user-raycast-source-build.test.ts tests/user-raycast-build-main.test.ts tests/user-raycast-build-main-boundaries.test.ts tests/user-raycast-build-main-source.test.ts",
+    "tests": 196,
+    "pass": 196,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "independent": {
+    "selectors": [
+      "tests/user-raycast-build-recovery-moved.test.ts",
+      "tests/user-raycast-build-recovery-moved-boundaries.test.ts",
+      "tests/user-raycast-build-recovery-admission.test.ts",
+      "tests/user-raycast-build-recovery-owner.test.ts",
+      "tests/user-raycast-build-recovery-worker.test.ts",
+      "tests/user-raycast-build-recovery-inspection.test.ts"
+    ],
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "references": [
+      "simplification",
+      "security-and-hardening",
+      "performance"
+    ],
+    "confirmedFindings": 0
+  },
+  "typecheck": {
+    "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+    "exitCode": 0,
+    "receipt": "build-recovery-moved-parent-final-tsc.txt"
+  },
+  "whitespace": {
+    "command": "git diff --check",
+    "exitCode": 0
+  },
+  "pins": [
+    {
+      "file": "src/user-raycast-build-workspaces.ts",
+      "commit": "756d15aa7d0ab5cc2510976e641b9c11e71bf908",
+      "bytes": 49357,
+      "sha256": "a3da7d6babf1c25a92ac8340787f662eacb84010b95dbc09a9f7e0b4cdcda998"
+    },
+    {
+      "file": "tests/user-raycast-build-recovery-moved.test.ts",
+      "commit": "756d15aa7d0ab5cc2510976e641b9c11e71bf908",
+      "bytes": 8692,
+      "sha256": "74ebc61f1605d31266b95edc46a6d411e89b533f29926bcc9932b4cc707a6f1d"
+    },
+    {
+      "file": "tests/user-raycast-build-recovery-moved-boundaries.test.ts",
+      "commit": "756d15aa7d0ab5cc2510976e641b9c11e71bf908",
+      "bytes": 7394,
+      "sha256": "42c7ebe9157e38edfbc93f96ce21c8eae86f54304fe5e3089cec6b7462ccae58"
+    }
+  ],
+  "protectedPins": [
+    {
+      "file": "src/main.ts",
+      "sha256": "93c88f081f62a0efadf03853b8543df6ea94e77135363f8ce80760fe39f5edff",
+      "unchanged": true
+    },
+    {
+      "file": ".stage/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "unchanged": true
+    },
+    {
+      "file": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+      "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70",
+      "unchanged": true
+    }
+  ],
+  "receipts": [
+    {
+      "file": "build-recovery-moved-red.tap",
+      "bytes": 996,
+      "sha256": "f801a3a41a97b47937b0902e8e2195dca57da88086ec968cf9723a1906c80e7d"
+    },
+    {
+      "file": "build-recovery-moved-first-combined.tap",
+      "bytes": 5769,
+      "sha256": "890e40cda728fb65d08d5d209c50f0197ffd55a90b48820beeabe44643476458"
+    },
+    {
+      "file": "build-recovery-moved-parent-boundaries.tap",
+      "bytes": 1365,
+      "sha256": "0d53982bc15bed6c29a8138c39759a1b44eb22c68ab3faa1dfdbdf2b8c50e733"
+    },
+    {
+      "file": "build-recovery-moved-luna-green.tap",
+      "bytes": 1419,
+      "sha256": "eba4899ea6ae5105eb6f1165691f2618fd05fa2363fd63a42ca6b2227eeeaeb7"
+    },
+    {
+      "file": "build-recovery-moved-parent-first-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "build-recovery-moved-parent-focused.tap",
+      "bytes": 11662,
+      "sha256": "b661bda64d4ee83d23953b6affd57fcb3f456503d5fa965085d26953ecd21f2b"
+    },
+    {
+      "file": "build-recovery-moved-parent-final-focused.tap",
+      "bytes": 12128,
+      "sha256": "b1955332f1af70a822558df4fa9dc082f7cef39be0d09f1419d1ed7364a14a8d"
+    },
+    {
+      "file": "build-recovery-moved-parent-final-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "build-recovery-moved-independent-final.tap",
+      "bytes": 12134,
+      "sha256": "3b5ffaf8afd5aa341b61e42de2e89f2be2ef91410ba49e2181eeb970e28fe3ee"
+    },
+    {
+      "file": "build-recovery-moved-parent-full.tap",
+      "bytes": 47177,
+      "sha256": "8510d51a95d7fec54e91d5f9101b452f30218645ce3e0b7bf8f026da086a90ca"
+    }
+  ]
+}
