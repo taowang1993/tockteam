@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { randomUUID } from 'node:crypto'
+import { test, type TestContext } from 'node:test'
+
+const helperUrl=new URL('../scripts/user-raycast-roster-saved-state.mjs',import.meta.url).href
+const rosterFixtureHelper=await import(helperUrl) as unknown as {
+  captureRosterFixture?: (root:string)=>unknown
+  removeRosterFixture?: (root:string,snapshot:unknown)=>{removed:boolean,verifiedIdentity:boolean,files?:number,bytes?:number,directories?:number,symlinks?:number}
+}
+
+function fixture(t:TestContext) {
+  const root=join(tmpdir(),`tockteam-user-raycast-roster-${randomUUID()}.noindex`)
+  mkdirSync(root,{mode:0o700});chmodSync(root,0o700)
+  const ownedPaths=[root]
+  t.after(()=>{for(const path of ownedPaths)rmSync(path,{recursive:true,force:true})})
+  return {root,own:(path:string)=>ownedPaths.push(path)}
+}
+
+function api() {
+  assert.equal(typeof rosterFixtureHelper.captureRosterFixture,'function','The public captureRosterFixture(root) API is exported')
+  assert.equal(typeof rosterFixtureHelper.removeRosterFixture,'function','The public removeRosterFixture(root,snapshot) API is exported')
+  return {capture:rosterFixtureHelper.captureRosterFixture!,remove:rosterFixtureHelper.removeRosterFixture!}
+}
+
+test('public saved-roster fixture API removes an unchanged owned fixture with verified counts',t=>{
+  const {capture,remove}=api(),f=fixture(t),payload=join(f.root,'fixture.json')
+  writeFileSync(payload,'Owned fixture payload')
+  const snapshot=capture(f.root),result=remove(f.root,snapshot)
+  assert.equal(result.removed,true)
+  assert.equal(result.verifiedIdentity,true)
+  assert.ok(typeof result.files==='number'&&result.files>=1)
+  assert.ok(typeof result.bytes==='number'&&result.bytes>=Buffer.byteLength('Owned fixture payload'))
+  assert.equal(existsSync(f.root),false)
+})
+
+test('saved-roster removal refuses an added regular file and preserves both payloads',t=>{
+  const {capture,remove}=api(),f=fixture(t),original=join(f.root,'fixture.json'),foreign=join(f.root,'added.txt')
+  writeFileSync(original,'Original owned payload')
+  const snapshot=capture(f.root)
+  writeFileSync(foreign,'Preserve unexpected payload')
+  assert.throws(()=>remove(f.root,snapshot))
+  assert.equal(readFileSync(original,'utf8'),'Original owned payload')
+  assert.equal(readFileSync(foreign,'utf8'),'Preserve unexpected payload')
+  assert.equal(existsSync(f.root),true)
+})
+
+test('saved-roster removal refuses a same-content replacement inode and preserves it',t=>{
+  const {capture,remove}=api(),f=fixture(t),file=join(f.root,'fixture.json'),pending=join(f.root,'replacement.tmp')
+  writeFileSync(file,'Same payload')
+  const snapshot=capture(f.root),before=lstatSync(file)
+  writeFileSync(pending,'Same payload')
+  renameSync(pending,file)
+  const after=lstatSync(file)
+  assert.notEqual(after.ino,before.ino,'The replacement has a distinct file identity')
+  assert.throws(()=>remove(f.root,snapshot))
+  assert.equal(readFileSync(file,'utf8'),'Same payload')
+  assert.equal(existsSync(f.root),true)
+})
+
+test('saved-roster removal refuses linked fixture entries without touching their target',t=>{
+  const {capture,remove}=api(),f=fixture(t),file=join(f.root,'fixture.json'),outside=join(tmpdir(),`tockteam-roster-outside-${randomUUID()}.txt`)
+  f.own(outside)
+  writeFileSync(file,'Original payload');writeFileSync(outside,'Preserve outside payload')
+  const snapshot=capture(f.root)
+  symlinkSync(outside,join(f.root,'unexpected-link'))
+  assert.throws(()=>remove(f.root,snapshot))
+  assert.equal(readFileSync(file,'utf8'),'Original payload')
+  assert.equal(readFileSync(outside,'utf8'),'Preserve outside payload')
+  assert.equal(existsSync(join(f.root,'unexpected-link')),true)
+})
+
+test('saved-roster removal preserves the moved original and replacement root on identity change',t=>{
+  const {capture,remove}=api(),f=fixture(t),owned=join(f.root,'fixture.json'),moved=join(tmpdir(),`tockteam-user-raycast-roster-${randomUUID()}.noindex`)
+  f.own(moved)
+  writeFileSync(owned,'Original directory payload')
+  const snapshot=capture(f.root)
+  renameSync(f.root,moved)
+  mkdirSync(f.root,{mode:0o700});chmodSync(f.root,0o700)
+  writeFileSync(join(f.root,'replacement.json'),'Replacement directory payload')
+  assert.throws(()=>remove(f.root,snapshot))
+  assert.equal(readFileSync(join(moved,'fixture.json'),'utf8'),'Original directory payload')
+  assert.equal(readFileSync(join(f.root,'replacement.json'),'utf8'),'Replacement directory payload')
+})
+
+test('saved-roster source directory rejects additions before restaging',t=>{
+  const {capture,remove}=api(),f=fixture(t),source=join(f.root,'source-000')
+  mkdirSync(source);writeFileSync(join(source,'run.js'),'Inert approved source bytes')
+  const snapshot=capture(source)
+  writeFileSync(join(source,'added.js'),'Do not restage changed source')
+  assert.throws(()=>remove(source,snapshot))
+  assert.equal(readFileSync(join(source,'run.js'),'utf8'),'Inert approved source bytes')
+  assert.equal(readFileSync(join(source,'added.js'),'utf8'),'Do not restage changed source')
+  assert.equal(existsSync(f.root),true)
+})
+
+test('saved-roster restaging removes only its unchanged source directory',t=>{
+  const {capture,remove}=api(),f=fixture(t),source=join(f.root,'source-000'),sibling=join(f.root,'profile.json')
+  mkdirSync(source);writeFileSync(join(source,'run.js'),'Inert source bytes');writeFileSync(sibling,'Preserve sibling bytes')
+  const snapshot=capture(source)
+  assert.equal(remove(source,snapshot).removed,true)
+  assert.equal(existsSync(source),false)
+  assert.equal(readFileSync(sibling,'utf8'),'Preserve sibling bytes')
+  assert.equal(existsSync(f.root),true)
+})
+
+test('saved-roster capture refuses an arbitrary nonfixture root without changing it',t=>{
+  const {capture}=api(),root=mkdtempSync(join(tmpdir(),`foreign-roster-${randomUUID()}-`)),file=join(root,'preserve.txt')
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  writeFileSync(file,'Preserve arbitrary root data')
+  assert.throws(()=>capture(root))
+  assert.equal(readFileSync(file,'utf8'),'Preserve arbitrary root data')
+})

@@ -7,10 +7,11 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
+import { SAVED_VIEW_COMMAND, savedRosterPreferences, savedRosterCommands, seedSavedRosterState, measureSavedMenuRestore, observeSavedRefreshScheduler, captureRosterFixture, removeRosterFixture } from './user-raycast-roster-saved-state.mjs'
 
 const mode = process.argv[2]
-if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existing-state', '--max-capacity-existing-state'].includes(mode)) {
-  console.error('Usage: node scripts/user-raycast-roster-benchmark.mjs --smoke|--max-capacity|--smoke-existing-state|--max-capacity-existing-state (Node >=24)')
+if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existing-state', '--max-capacity-existing-state', '--smoke-saved-menus', '--max-capacity-saved-menus', '--smoke-near-capacity-saved-menus'].includes(mode)) {
+  console.error('Usage: node scripts/user-raycast-roster-benchmark.mjs --smoke|--max-capacity|--smoke-existing-state|--max-capacity-existing-state|--smoke-saved-menus|--max-capacity-saved-menus|--smoke-near-capacity-saved-menus (Node >=24)')
   process.exitCode = 2
 } else {
   const repoRoot = realpathSync(fileURLToPath(new URL('..', import.meta.url)))
@@ -43,6 +44,7 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
   process.on('SIGTERM', abort)
   let report
   let failure
+  let fixtureSnapshot
 
   const sourceHash = path => createHash('sha256').update(readFileSync(join(repoRoot, path))).digest('hex')
   let sourceSha256
@@ -80,8 +82,8 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
       clearImmediate(nextTick)
     }
   }
-  const manifestBytes = ({ extensionId, title, owner, commands, version, padToLimit = false }) => {
-    const data = { name: extensionId, title, author: owner, version, commands, ...(padToLimit ? { padding: '' } : {}) }
+  const manifestBytes = ({ extensionId, title, owner, commands, version, padToLimit = false, menuProfile = false }) => {
+    const data = { name: extensionId, title, author: owner, version, commands, ...(menuProfile ? { preferences: savedRosterPreferences } : {}), ...(padToLimit ? { padding: '' } : {}) }
     if (padToLimit) {
       const empty = Buffer.byteLength(JSON.stringify(data))
       if (empty > MAX_MANIFEST_BYTES) throw Error(`Manifest metadata exceeds ${MAX_MANIFEST_BYTES} bytes before inert padding`)
@@ -101,33 +103,39 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
       ...(built ? {} : { description: 'Declared but intentionally unbuilt' }),
     }
   })
-  const jsContents = totalBytes => {
-    return Array.from({ length: 126 }, (_, index) => {
-      const length = index === 0 ? totalBytes - 125 * 4 : 4
-      return Buffer.concat([Buffer.from('/*'), Buffer.alloc(length - 4, 0x78), Buffer.from('*/')])
+  const jsContents = (totalBytes, count = 126, guarded = false) => {
+    const sentinel = guarded ? Buffer.from("\nthrow Error('Benchmark extension JavaScript must never execute')\n") : Buffer.alloc(0)
+    const minimum = 4 + sentinel.length
+    return Array.from({ length: count }, (_, index) => {
+      const length = index === 0 ? totalBytes - (count - 1) * minimum : minimum
+      return Buffer.concat([Buffer.from('/*'), Buffer.alloc(length - minimum, 0x78), Buffer.from('*/'), sentinel])
     })
   }
-  const writeSource = (folder, { extensionId, owner, commandCount = 1, builtCount = commandCount, version = '1', maxBundle = false }) => {
+  const writeSource = (folder, { extensionId, owner, commandCount = 1, builtCount = commandCount, version = '1', maxBundle = false, menuProfile = false }) => {
     mkdirSync(folder, { mode: 0o700 })
-    const commands = maxBundle ? commandList(MAX_COMMANDS, 126, true) : commandList(commandCount, builtCount)
+    const compiledCount = maxBundle ? menuProfile ? 125 : 126 : builtCount
+    const rawCommands = maxBundle ? commandList(MAX_COMMANDS, compiledCount, true) : commandList(commandCount, builtCount)
+    const commands = menuProfile ? savedRosterCommands(rawCommands) : rawCommands
+    const icon = menuProfile ? readFileSync(join(repoRoot, 'assets/icon.png')) : undefined
     const title = 'B'.repeat(maxBundle ? 128 : 64)
-    const manifest = manifestBytes({ extensionId, owner, title, commands, version, padToLimit: maxBundle })
+    const manifest = manifestBytes({ extensionId, owner, title, commands, version, padToLimit: maxBundle, menuProfile })
     writeFileSync(join(folder, 'package.json'), manifest, { flag: 'wx', mode: 0o600 })
+    if (icon) writeFileSync(join(folder, 'icon.png'), icon, { flag: 'wx', mode: 0o600 })
     if (maxBundle) {
-      const contents = jsContents(MAX_BUNDLE_BYTES - manifest.length)
+      const contents = jsContents(MAX_BUNDLE_BYTES - manifest.length - (icon?.length ?? 0), compiledCount, menuProfile)
       contents.forEach((content, index) => writeFileSync(join(folder, `${commands[index].name}.js`), content, { flag: 'wx', mode: 0o600 }))
-      const inputBytes = manifest.length + contents.reduce((sum, content) => sum + content.length, 0)
+      const inputBytes = manifest.length + (icon?.length ?? 0) + contents.reduce((sum, content) => sum + content.length, 0)
       assert.equal(inputBytes, MAX_BUNDLE_BYTES)
-      assert.equal(contents.length + 1, MAX_SOURCE_FILES)
+      assert.equal(contents.length + 1 + (icon ? 1 : 0), MAX_SOURCE_FILES)
     } else {
       for (let index = 0; index < builtCount; index++) {
         const name = commands[index].name
-        writeFileSync(join(folder, `${name}.js`), `/* inert benchmark fixture ${extensionId} ${name} */`, { flag: 'wx', mode: 0o600 })
+        writeFileSync(join(folder, `${name}.js`), menuProfile ? "throw Error('Benchmark extension JavaScript must never execute')" : `/* inert benchmark fixture ${extensionId} ${name} */`, { flag: 'wx', mode: 0o600 })
       }
     }
-    return Object.freeze({ commands, inputBytes: manifest.length + commands.slice(0, builtCount).reduce((sum, command) => {
+    return Object.freeze({ commands, builtCount: compiledCount, inputBytes: manifest.length + (icon?.length ?? 0) + commands.slice(0, compiledCount).reduce((sum, command) => {
       try { return sum + readFileSync(join(folder, `${command.name}.js`)).length } catch { return sum }
-    }, 0), manifestBytes: manifest.length })
+    }, 0), manifestBytes: manifest.length, sourceSnapshot: captureRosterFixture(folder) })
   }
   const scanOwnedTree = root => {
     let bytes = 0, files = 0, directories = 1, entries = 0
@@ -155,12 +163,13 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
       'src/user-raycast-image-constants.ts', 'src/user-raycast-menu-state.ts', 'src/trusted-raycast-artifact-admission.ts',
       'src/user-raycast-owned-directory.ts', 'src/user-raycast-menu-refresh-scheduler.ts', 'src/user-raycast-refresh-policy.ts',
       'src/main.ts', 'scripts/user-raycast-argument-proof.mjs',
-      'scripts/user-raycast-roster-benchmark.mjs',
+      'scripts/user-raycast-roster-benchmark.mjs', 'scripts/user-raycast-roster-saved-state.mjs', 'assets/icon.png',
     ].map(path => [path, sourceHash(path)]))
-    const smoke = mode === '--smoke' || mode === '--smoke-existing-state'
-    const existingState = mode === '--smoke-existing-state' || mode === '--max-capacity-existing-state'
+    const smoke = mode.startsWith('--smoke')
+    const savedMenus = mode.endsWith('-saved-menus')
+    const existingState = savedMenus || mode === '--smoke-existing-state' || mode === '--max-capacity-existing-state'
     const keyedCount = smoke ? 2 : 64
-    const largeTarget = !smoke
+    const largeTarget = !smoke || mode === '--smoke-near-capacity-saved-menus'
     const catalogRoot = join(createdRoot, 'catalog')
     const legacyRoot = join(createdRoot, 'legacy')
     const catalog = new UserRaycastInstallCatalog({ root: catalogRoot, legacyRoot })
@@ -171,8 +180,8 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
       const owner = `Benchmark Owner ${String(index).padStart(3, '0')}`
       const folder = join(createdRoot, `source-${String(index).padStart(3, '0')}`)
       const config = largeTarget
-        ? { extensionId, owner, commandCount: MAX_COMMANDS, builtCount: 126, maxBundle: true }
-        : { extensionId, owner, commandCount: smoke && index === 0 ? 3 : 1, builtCount: smoke && index === 0 ? 3 : 1 }
+        ? { extensionId, owner, commandCount: MAX_COMMANDS, builtCount: savedMenus ? 125 : 126, maxBundle: true, menuProfile: savedMenus }
+        : { extensionId, owner, commandCount: index === 0 ? 3 : savedMenus ? 2 : 1, builtCount: index === 0 ? 3 : savedMenus ? 2 : 1, menuProfile: savedMenus }
       const first = writeSource(folder, { ...config, version: '1' })
       const candidate = await catalog.prepare(folder, 'bench000')
       ensureCurrent()
@@ -182,7 +191,7 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
       let finalDigest = candidate.digest
       if (largeTarget) {
         // Re-stage the same bounded input with distinct inert bytes to retain a full previous version.
-        rmSync(folder, { recursive: true, force: false })
+        removeRosterFixture(folder, first.sourceSnapshot)
         const version2 = writeSource(folder, { ...config, version: '2' })
         assert.equal(version2.inputBytes, first.inputBytes)
         const updated = await catalog.prepare(folder, 'bench000')
@@ -194,7 +203,7 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
         assert.equal(refreshed.install.status().hasPrevious, true)
         finalDigest = updated.digest
       }
-      keyed.push(Object.freeze({ id: installed.id, install: installed.install, extensionId, owner, command: 'bench000', digest: finalDigest }))
+      keyed.push(Object.freeze({ id: installed.id, install: installed.install, extensionId, owner, command: savedMenus ? SAVED_VIEW_COMMAND : 'bench000', builtCount: first.builtCount, digest: finalDigest }))
       if ((index + 1) % 8 === 0 || smoke) console.log(JSON.stringify({ event: 'seed-progress', keyedInstallations: index + 1 }))
     }
 
@@ -202,25 +211,30 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
     const legacyOwner = 'Benchmark Legacy Owner'
     const legacySource = join(createdRoot, 'source-legacy')
     const legacyConfig = largeTarget
-      ? { extensionId: legacyExtensionId, owner: legacyOwner, commandCount: MAX_COMMANDS, builtCount: 126, maxBundle: true }
-      : { extensionId: legacyExtensionId, owner: legacyOwner, commandCount: 1 }
-    writeSource(legacySource, legacyConfig)
+      ? { extensionId: legacyExtensionId, owner: legacyOwner, commandCount: MAX_COMMANDS, builtCount: savedMenus ? 125 : 126, maxBundle: true, menuProfile: savedMenus }
+      : { extensionId: legacyExtensionId, owner: legacyOwner, commandCount: savedMenus ? 2 : 1, builtCount: savedMenus ? 2 : 1, menuProfile: savedMenus }
+    const legacySourceInfo = writeSource(legacySource, legacyConfig)
     const legacyInstall = new UserRaycastInstall(legacyRoot)
     ensureCurrent()
     const legacyCandidate = legacyInstall.prepare(legacySource, 'bench000')
     legacyInstall.approve(legacyCandidate.digest)
     legacyInstall.enable()
+    let legacyDigest = legacyCandidate.digest
     if (largeTarget) {
-      rmSync(legacySource, { recursive: true, force: false })
+      removeRosterFixture(legacySource, legacySourceInfo.sourceSnapshot)
       writeSource(legacySource, { ...legacyConfig, version: '2' })
       const updated = legacyInstall.prepare(legacySource, 'bench000')
       legacyInstall.approve(updated.digest)
       legacyInstall.enable()
       assert.equal(legacyInstall.status().hasPrevious, true)
+      legacyDigest = updated.digest
     }
 
-    let seededPrivateStateFolders = 0
-    if (existingState) {
+    let seededPrivateStateFolders = 0, privateMetadata
+    if (savedMenus) {
+      privateMetadata = await seedSavedRosterState([...keyed, { install: legacyInstall, extensionId: legacyExtensionId, digest: legacyDigest, builtCount: legacySourceInfo.builtCount }], keyedCount, ensureCurrent)
+      seededPrivateStateFolders = keyedCount + 1
+    } else if (existingState) {
       for (const { installation, extensionId } of [...keyed.map(item => ({ installation: item.install, extensionId: item.extensionId })), { installation: legacyInstall, extensionId: legacyExtensionId }]) {
         installation.statePath(extensionId)
         assert.equal(installation.mayHaveSavedMenuState(), true)
@@ -228,6 +242,7 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
       }
     }
 
+    fixtureSnapshot = captureRosterFixture(createdRoot)
     const search = createUserRaycastLauncherSearch(() => catalog)
     const fallbackCount = Math.min(32, keyed.length)
     const choices = Object.freeze(keyed.slice(0, fallbackCount).map(target => Object.freeze({ installationId: target.id, command: target.command })))
@@ -242,8 +257,8 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
     assert.ok(parsedLink, 'the benchmark deep link should pass the real public parser')
 
     const samples = smoke ? 1 : 3
-    const expectedRows = largeTarget ? (keyedCount + 1) * 126 : 3 + keyedCount - 1 + 1
-    const observed = { rootLoadIndexedItems: [], chosenFallbackSearch: [], readOnlyOwnLinkResolution: [], managementSelectionState: [], preferencePreparationToPublish: [], inertDesktopMenuRestore: [], mainMenuRefreshSync: [] }
+    const expectedRows = largeTarget ? (keyedCount + 1) * (savedMenus ? 125 : 126) : savedMenus ? 3 + (keyedCount - 1) * 2 + 2 : 3 + keyedCount - 1 + 1
+    const observed = { rootLoadIndexedItems: [], chosenFallbackSearch: [], readOnlyOwnLinkResolution: [], managementSelectionState: [], preferencePreparationToPublish: [], inertDesktopMenuRestore: [], mainMenuRefreshSync: [], ...(savedMenus ? { savedDesktopMenuRestore: [], mainSavedMenuRefreshSync: [] } : {}) }
     const timing = observation => ({ wallMs: observation.wallMs, initialTimerLatenessMs: observation.initialTimerLatenessMs, maxEventLoopGapMs: observation.maxEventLoopGapMs })
     for (let sample = 0; sample < samples; sample++) {
       ensureCurrent()
@@ -351,33 +366,40 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
       }
       observed.preferencePreparationToPublish.push({ ...timing(preferenceObservation), publicationCount, dismissedEditorId: closeEditorId })
 
-      const nativeBoundaryCalls = Object.fromEntries(['createNative', 'icon', 'open', 'send', 'onTracking', 'onError'].map(name => [name, 0]))
-      const denyNativeBoundary = name => (..._args) => {
-        nativeBoundaryCalls[name]++
-        throw Error(`Unexpected inert-menu boundary call: ${name}`)
+      if (savedMenus) {
+        const result = await measureSavedMenuRestore(createUserRaycastDesktopMenus, catalog, keyedCount, measure)
+        const { observation, ...counts } = result
+        observed.savedDesktopMenuRestore.push({ ...timing(observation), ...counts })
+      } else {
+        const nativeBoundaryCalls = Object.fromEntries(['createNative', 'icon', 'open', 'send', 'onTracking', 'onError'].map(name => [name, 0]))
+        const denyNativeBoundary = name => (..._args) => {
+          nativeBoundaryCalls[name]++
+          throw Error(`Unexpected inert-menu boundary call: ${name}`)
+        }
+        const desktopMenus = createUserRaycastDesktopMenus({
+          catalog,
+          createNative: denyNativeBoundary('createNative'),
+          icon: denyNativeBoundary('icon'),
+          open: denyNativeBoundary('open'),
+          send: denyNativeBoundary('send'),
+          onTracking: denyNativeBoundary('onTracking'),
+          onError: denyNativeBoundary('onError'),
+        })
+        let menuRestoreObservation
+        try {
+          menuRestoreObservation = await measure(() => desktopMenus.restore())
+          assert.deepEqual(nativeBoundaryCalls, { createNative: 0, icon: 0, open: 0, send: 0, onTracking: 0, onError: 0 })
+        } finally {
+          desktopMenus.close()
+        }
+        observed.inertDesktopMenuRestore.push({ ...timing(menuRestoreObservation), nativeBoundaryCalls })
       }
-      const desktopMenus = createUserRaycastDesktopMenus({
-        catalog,
-        createNative: denyNativeBoundary('createNative'),
-        icon: denyNativeBoundary('icon'),
-        open: denyNativeBoundary('open'),
-        send: denyNativeBoundary('send'),
-        onTracking: denyNativeBoundary('onTracking'),
-        onError: denyNativeBoundary('onError'),
-      })
-      let menuRestoreObservation
-      try {
-        menuRestoreObservation = await measure(() => desktopMenus.restore())
-        assert.deepEqual(nativeBoundaryCalls, { createNative: 0, icon: 0, open: 0, send: 0, onTracking: 0, onError: 0 })
-      } finally {
-        desktopMenus.close()
-      }
-      observed.inertDesktopMenuRestore.push({ ...timing(menuRestoreObservation), nativeBoundaryCalls })
 
       const mainRefreshSource = argumentMainBindings({ menuRefresh: true }).refreshSetup
       const refreshBoundaries = { refreshCalls: 0, errors: [] }
+      const schedulerObservation = savedMenus ? observeSavedRefreshScheduler(UserRaycastMenuRefreshScheduler) : undefined
       const refreshContext = {
-        UserRaycastMenuRefreshScheduler,
+        UserRaycastMenuRefreshScheduler: schedulerObservation?.Scheduler ?? UserRaycastMenuRefreshScheduler,
         UserRaycastCommandLaunchError,
         userRaycastCatalog: catalog,
         userRaycastSelection: selection,
@@ -394,10 +416,18 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
         refreshObservation = await measure(() => refreshSetup.sync())
         assert.equal(refreshBoundaries.refreshCalls, 0)
         assert.deepEqual(refreshBoundaries.errors, [])
+        if (schedulerObservation) {
+          assert.equal(schedulerObservation.counters.sourceMenuRecords, keyedCount)
+          assert.equal(schedulerObservation.counters.timerArms, 1)
+          assert.equal(schedulerObservation.counters.timerCallbacks, 0)
+        }
       } finally {
         await refreshSetup.stop()
+        schedulerObservation?.assertStopped()
       }
-      observed.mainMenuRefreshSync.push({ ...timing(refreshObservation), refreshCalls: refreshBoundaries.refreshCalls, loggedErrors: refreshBoundaries.errors.length })
+      const refreshResult = { ...timing(refreshObservation), refreshCalls: refreshBoundaries.refreshCalls, loggedErrors: refreshBoundaries.errors.length }
+      if (schedulerObservation) observed.mainSavedMenuRefreshSync.push({ ...refreshResult, ...schedulerObservation.counters })
+      else observed.mainMenuRefreshSync.push(refreshResult)
       console.log(JSON.stringify({ event: 'sample-finished', sample: sample + 1, samples }))
     }
     assert.equal(catalog.selected().id, selectedBefore, 'read-only measurements must not change management selection')
@@ -405,7 +435,7 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
 
     report = {
       mode: mode.slice(2),
-      scenario: existingState ? 'existing-state-without-menus' : 'original-view-only-roster',
+      scenario: savedMenus ? 'saved-menu-buttons-and-private-metadata' : existingState ? 'existing-state-without-menus' : 'original-view-only-roster',
       samples,
       baseline: 'current-working-tree',
       sourceSha256,
@@ -417,29 +447,30 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
         maxCandidateInputBytes: largeTarget ? MAX_BUNDLE_BYTES : null,
         maxManifestBytes: largeTarget ? MAX_MANIFEST_BYTES : null,
         maxDeclaredCommands: largeTarget ? MAX_COMMANDS : null,
-        maxBuiltCommands: largeTarget ? 126 : null,
-        maxUnbuiltCommands: largeTarget ? 2 : null,
+        maxBuiltCommands: largeTarget ? savedMenus ? 125 : 126 : null,
+        maxUnbuiltCommands: largeTarget ? savedMenus ? 3 : 2 : null,
         maxSourceFilesIncludingPackage: largeTarget ? MAX_SOURCE_FILES : null,
         savedSelectionAddsOneFile: largeTarget,
         maxCurrentAndPreviousEachNearCapacity: largeTarget,
         installationsWithNearCapacityCurrentAndPrevious: largeTarget ? keyedCount + 1 : 0,
         maxManifestPadding: largeTarget ? 'Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.' : null,
         selectedCommandTitleBytes: largeTarget ? 512 : null,
-        selectedCommandSubtitleBytes: largeTarget ? 400 : null,
-        inertJavaScript: 'JavaScript fixtures contain comment bytes only and are never imported or executed.',
-        menuFixture: 'All installed commands are view commands; there are no saved or activated menu records.',
+        selectedCommandSubtitleBytes: largeTarget ? savedMenus ? 510 : 400 : null,
+        inertJavaScript: savedMenus ? 'JavaScript fixtures throw if imported or executed; discovery never imports or executes them.' : 'JavaScript fixtures contain comment bytes only and are never imported or executed.',
+        menuFixture: savedMenus ? 'Exactly one saved activated button per keyed installation; the legacy menu is not activated. Native ports are simulated, command runtimes are never started.' : 'All installed commands are view commands; there are no saved or activated menu records.',
+        ...(savedMenus ? { savedMenuButtons: keyedCount, privateMetadata, menuIconAddsOneSourceFile: true } : {}),
         totalFixtureBytesOnDisk: scanOwnedTree(createdRoot).bytes,
         seededPrivateStateFolders,
-        privateStatePayload: existingState ? 'empty canonical namespace folders for private state, created by each installation public statePath(extensionId); no files or menu records.' : 'No private state namespaces seeded by this benchmark.',
+        privateStatePayload: savedMenus ? 'Canonical namespaces with real subtitle metadata, saved preferences, menu activation/button, launch arguments/context and refresh history written through public APIs.' : existingState ? 'empty canonical namespace folders for private state, created by each installation public statePath(extensionId); no files or menu records.' : 'No private state namespaces seeded by this benchmark.',
       },
       measurements: observed,
       memory: process.memoryUsage(),
       limitations: [
         'Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.',
         '128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.',
-        'Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.',
+        savedMenus ? 'Subtitle, preference and saved-menu state are functional synthetic data; maximum argument/preference/metadata bytes, nested-directory depth and directory-entry counts are not established.' : 'Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.',
         'No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior.',
-        'Menu restoration and extracted Main refresh sync use a view-only roster with no activated menus. They measure inert roster discovery only, not per-active-menu reconciliation, native menu behavior, or runtime refresh.',
+        savedMenus ? 'Simulated native menu ports and future timers measure saved-button publication and refresh record reconciliation. No OS menus are opened, and no runtime code or elapsed timer callbacks are run.' : 'Menu restoration and extracted Main refresh sync use a view-only roster with no activated menus. They measure inert roster discovery only, not per-active-menu reconciliation, native menu behavior, or runtime refresh.',
       ],
     }
     for (const [path, digest] of Object.entries(sourceSha256)) assert.equal(sourceHash(path), digest, `Source changed during measurement: ${path}`)
@@ -455,11 +486,8 @@ if (process.argv.length !== 3 || !['--smoke', '--max-capacity', '--smoke-existin
     if (current.isSymbolicLink() || !current.isDirectory() || current.dev !== rootIdentity.dev || current.ino !== rootIdentity.ino || realpathSync(createdRoot) !== rootRealPath) {
       throw Error('Fixture root identity changed; preserving it for inspection')
     }
-    const tree = scanOwnedTree(createdRoot)
-    const checked = lstatSync(createdRoot)
-    if (checked.dev !== rootIdentity.dev || checked.ino !== rootIdentity.ino || realpathSync(createdRoot) !== rootRealPath) throw Error('Fixture identity changed during cleanup check')
-    rmSync(createdRoot, { recursive: true, force: false })
-    cleanup = Object.freeze({ removed: !existsSync(createdRoot), verifiedIdentity: true, ...tree })
+    if (!fixtureSnapshot) throw Error('Fixture setup did not seal its expected contents; preserving data for inspection')
+    cleanup = Object.freeze(removeRosterFixture(createdRoot, fixtureSnapshot))
   } catch (error) {
     cleanup = Object.freeze({ removed: false, verifiedIdentity: false, error: error instanceof Error ? error.message : String(error) })
     failure ??= cleanup.error
