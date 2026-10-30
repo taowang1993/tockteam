@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: synchronize publishes a known symbol choice using only injected rendering and catalog dependencies
+ok 1 - synchronize publishes a known symbol choice using only injected rendering and catalog dependencies
+  ---
+  duration_ms: 3.007709
+  type: 'test'
+  ...
+# Subtest: a scan image operation uses the injected artwork renderer and returns its canonical result
+ok 2 - a scan image operation uses the injected artwork renderer and returns its canonical result
+  ---
+  duration_ms: 0.874333
+  type: 'test'
+  ...
+# Subtest: a pending duplicate scan image shares one asset-budget slot
+ok 3 - a pending duplicate scan image shares one asset-budget slot
+  ---
+  duration_ms: 213.433167
+  type: 'test'
+  ...
+# Subtest: a pending duplicate image is charged once against the encoded-byte budget
+ok 4 - a pending duplicate image is charged once against the encoded-byte budget
+  ---
+  duration_ms: 80.488583
+  type: 'test'
+  ...
+# Subtest: symbol metadata and renderer are lazy singletons and successful pixels share a content cache
+ok 5 - symbol metadata and renderer are lazy singletons and successful pixels share a content cache
+  ---
+  duration_ms: 0.328875
+  type: 'test'
+  ...
+# Subtest: LRU pixel cache is bounded to 256 entries
+ok 6 - LRU pixel cache is bounded to 256 entries
+  ---
+  duration_ms: 2.756709
+  type: 'test'
+  ...
+# Subtest: encoded cache memory is bounded before the entry limit is reached
+ok 7 - encoded cache memory is bounded before the entry limit is reached
+  ---
+  duration_ms: 242.996208
+  type: 'test'
+  ...
+# Subtest: at most eight unique renders are pending; duplicates join and a retired caller does not poison another
+ok 8 - at most eight unique renders are pending; duplicates join and a retired caller does not poison another
+  ---
+  duration_ms: 0.723875
+  type: 'test'
+  ...
+# Subtest: failed scan artwork is suppressed once per scan and can be retried by a fresh scan
+ok 9 - failed scan artwork is suppressed once per scan and can be retried by a fresh scan
+  ---
+  duration_ms: 0.529208
+  type: 'test'
+  ...
+# Subtest: unknown symbols retain saved choices without native work or metadata rewrites
+ok 10 - unknown symbols retain saved choices without native work or metadata rewrites
+  ---
+  duration_ms: 0.381375
+  type: 'test'
+  ...
+# Subtest: settings changed during symbol warming publish only the latest choices
+ok 11 - settings changed during symbol warming publish only the latest choices
+  ---
+  duration_ms: 0.2995
+  type: 'test'
+  ...
+# Subtest: close aborts catalog discovery, drains it, and prevents post-close rendering
+ok 12 - close aborts catalog discovery, drains it, and prevents post-close rendering
+  ---
+  duration_ms: 4.492917
+  type: 'test'
+  ...
+# Subtest: symbol rendering failures are generic and failed pixels are retried rather than cached
+ok 13 - symbol rendering failures are generic and failed pixels are retried rather than cached
+  ---
+  duration_ms: 0.586292
+  type: 'test'
+  ...
+# Subtest: synchronization retains earlier warmed choices while later work churns the LRU cache
+ok 14 - synchronization retains earlier warmed choices while later work churns the LRU cache
+  ---
+  duration_ms: 10.0105
+  type: 'test'
+  ...
+# Subtest: reset publishes synchronously before asynchronous catalog work and close drains work without late publication
+ok 15 - reset publishes synchronously before asynchronous catalog work and close drains work without late publication
+  ---
+  duration_ms: 0.366083
+  type: 'test'
+  ...
+# Subtest: both engines overlay only exact inheriting extension command IDs in indexed and opening-screen results
+ok 16 - both engines overlay only exact inheriting extension command IDs in indexed and opening-screen results
+  ---
+  duration_ms: 10.905833
+  type: 'test'
+  ...
+# Subtest: replacing or resetting choices changes only display images and never rescans or aborts inventory
+ok 17 - replacing or resetting choices changes only display images and never rescans or aborts inventory
+  ---
+  duration_ms: 0.497458
+  type: 'test'
+  ...
+# Subtest: a changed icon map supersedes pending scan and fallback searches without aborting the scan
+ok 18 - a changed icon map supersedes pending scan and fallback searches without aborting the scan
+  ---
+  duration_ms: 0.924167
+  type: 'test'
+  ...
+# Subtest: an unchanged map keeps an in-flight query current and the completed result uses the current icon
+ok 19 - an unchanged map keeps an in-flight query current and the completed result uses the current icon
+  ---
+  duration_ms: 0.51425
+  type: 'test'
+  ...
+# Subtest: visibility still filters hidden commands and map changes retire stale favorite actions
+ok 20 - visibility still filters hidden commands and map changes retire stale favorite actions
+  ---
+  duration_ms: 1.270542
+  type: 'test'
+  ...
+# Subtest: public action snapshots omit the private inheritance marker and preserve icon and action authority
+ok 21 - public action snapshots omit the private inheritance marker and preserve icon and action authority
+  ---
+  duration_ms: 1.046333
+  type: 'test'
+  ...
+# Subtest: prepared icon rows are bounded, independently snapshotted and immutable
+ok 22 - prepared icon rows are bounded, independently snapshotted and immutable
+  ---
+  duration_ms: 3.247167
+  type: 'test'
+  ...
+# Subtest: invalid selectors, duplicate rows, exotic records and malformed arrays fail closed
+ok 23 - invalid selectors, duplicate rows, exotic records and malformed arrays fail closed
+  ---
+  duration_ms: 0.988375
+  type: 'test'
+  ...
+# Subtest: getter records are rejected without reads and hostile traps are contained
+ok 24 - getter records are rejected without reads and hostile traps are contained
+  ---
+  duration_ms: 0.189916
+  type: 'test'
+  ...
+# Subtest: only exact canonical bounded 80px PNG data is admitted
+ok 25 - only exact canonical bounded 80px PNG data is admitted
+  ---
+  duration_ms: 0.587834
+  type: 'test'
+  ...
+# Subtest: inheritance requires both the private marker and an exact installed result selector
+ok 26 - inheritance requires both the private marker and an exact installed result selector
+  ---
+  duration_ms: 0.219167
+  type: 'test'
+  ...
+# Subtest: artwork rendering snapshots and sanitizes one PNG argument before native admission
+ok 27 - artwork rendering snapshots and sanitizes one PNG argument before native admission
+  ---
+  duration_ms: 2.961834
+  type: 'test'
+  ...
+# Subtest: bad artwork ABI or entry point disables only artwork while retaining symbol rendering
+ok 28 - bad artwork ABI or entry point disables only artwork while retaining symbol rendering
+  ---
+  duration_ms: 2.681625
+  type: 'test'
+  ...
+# Subtest: platform, process, path and packaged-file gates precede native loading
+ok 29 - platform, process, path and packaged-file gates precede native loading
+  ---
+  duration_ms: 2.478292
+  type: 'test'
+  ...
+# Subtest: invalid input, extra arguments and lost currentness never leak data or admit stale work
+ok 30 - invalid input, extra arguments and lost currentness never leak data or admit stale work
+  ---
+  duration_ms: 3.422959
+  type: 'test'
+  ...
+# Subtest: native throws and malformed image output resolve to a fixed generic failure
+ok 31 - native throws and malformed image output resolve to a fixed generic failure
+  ---
+  duration_ms: 2.85375
+  type: 'test'
+  ...
+# Subtest: loads the gated packaged bridge and returns canonical PNG data for an immutable symbol request
+ok 32 - loads the gated packaged bridge and returns canonical PNG data for an immutable symbol request
+  ---
+  duration_ms: 2.994625
+  type: 'test'
+  ...
+# Subtest: platform, process type, path, file identity and size gates fail before native load
+ok 33 - platform, process type, path, file identity and size gates fail before native load
+  ---
+  duration_ms: 3.473542
+  type: 'test'
+  ...
+# Subtest: ABI and entry-point validation happens after guarded native loading but before rendering
+ok 34 - ABI and entry-point validation happens after guarded native loading but before rendering
+  ---
+  duration_ms: 1.522125
+  type: 'test'
+  ...
+# Subtest: rejects malformed appearance data and checks currentness before and after asynchronous rendering
+ok 35 - rejects malformed appearance data and checks currentness before and after asynchronous rendering
+  ---
+  duration_ms: 2.7145
+  type: 'test'
+  ...
+# Subtest: invalid native image results are rejected with a fixed generic error
+ok 36 - invalid native image results are rejected with a fixed generic error
+  ---
+  duration_ms: 3.202209
+  type: 'test'
+  ...
+# Subtest: artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+ok 37 - artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+  ---
+  duration_ms: 26.959917
+  type: 'test'
+  ...
+# Subtest: malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+ok 38 - malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+  ---
+  duration_ms: 15.060791
+  type: 'test'
+  ...
+# Subtest: artwork strips ancillary PNG metadata while preserving the admitted original file
+ok 39 - artwork strips ancillary PNG metadata while preserving the admitted original file
+  ---
+  duration_ms: 13.341958
+  type: 'test'
+  ...
+# Subtest: opt-in artwork performs the same file reads as ordinary fresh inventory
+ok 40 - opt-in artwork performs the same file reads as ordinary fresh inventory
+  ---
+  duration_ms: 14.672833
+  type: 'test'
+  ...
+# Subtest: unsafe icon locations never escape assets or use root fallback
+ok 41 - unsafe icon locations never escape assets or use root fallback
+  ---
+  duration_ms: 82.759917
+  type: 'test'
+  ...
+# Subtest: tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+ok 42 - tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+  ---
+  duration_ms: 13.978209
+  type: 'test'
+  ...
+# Subtest: catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+ok 43 - catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+  ---
+  duration_ms: 104.122708
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 648.516375

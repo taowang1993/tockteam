@@ -1,0 +1,30 @@
+✖ a pending duplicate scan image shares one asset-budget slot (143.114583ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 206.70425
+
+✖ failing tests:
+
+test at tests/launcher-extension-icon-assets.test.ts:68:1
+✖ a pending duplicate scan image shares one asset-budget slot (143.114583ms)
+  AssertionError [ERR_ASSERTION]: a joined duplicate is charged once, leaving the last unique slot available
+  + actual - expected
+  
+  + undefined
+  - 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAA5UlEQVR4nO3OMQ0AIBAAsVeHf0e8CIZLE4bunZlzvxd5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5wLZv/L7SopfJwAAAAABJRU5ErkJggg=='
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-extension-icon-assets.test.ts:97:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAA5UlEQVR4nO3OMQ0AIBAAsVeHf0e8CIZLE4bunZlzvxd5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5wLZv/L7SopfJwAAAAABJRU5ErkJggg==',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

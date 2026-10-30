@@ -1,0 +1,38 @@
+✖ synchronization retains earlier warmed choices while later work churns the LRU cache (12.034042ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.78875
+
+✖ failing tests:
+
+test at tests/launcher-extension-icon-assets.test.ts:242:1
+✖ synchronization retains earlier warmed choices while later work churns the LRU cache (12.034042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        imageUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAA5UlEQVR4nO3OMQ0AIBAAsVeHf0e8CIZLE4bunZlzvxd5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5wLZv/L7SopfJwAAAAABJRU5ErkJggg==',
+  -     installationId: 'legacy'
+  -   },
+  -   {
+  -     imageUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAA5UlEQVR4nO3OMQ0AIBAAsVeHf0e8CIZLE4bunZlzvxd5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5wLZv/L7SopfJwAAAAABJRU5ErkJggg==',
+        installationId: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-extension-icon-assets.test.ts:265:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { installationId: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', imageUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAA5UlEQVR4nO3OMQ0AIBAAsVeHf0e8CIZLE4bunZlzvxd5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5wLZv/L7SopfJwAAAAABJRU5ErkJggg==' } ],
+    expected: [ { installationId: 'legacy', imageUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAA5UlEQVR4nO3OMQ0AIBAAsVeHf0e8CIZLE4bunZlzvxd5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5wLZv/L7SopfJwAAAAABJRU5ErkJggg==' }, { installationId: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', imageUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAA5UlEQVR4nO3OMQ0AIBAAsVeHf0e8CIZLE4bunZlzvxd5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5QJcHdHlAlwd0eUCXB3R5wLZv/L7SopfJwAAAAABJRU5ErkJggg==' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
