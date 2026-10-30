@@ -221,6 +221,12 @@ import { createLauncherCommandSettingsRetirement, formatLauncherCommandSettingsR
 import { createLauncherInstalledCommandVisibilityStore } from './launcher-installed-command-visibility-store.ts'
 import { createLauncherCommandFallbackStore } from './launcher-command-fallback-store.ts'
 import { createLauncherExtensionAppearanceStore } from './launcher-extension-appearance-store.ts'
+import { LAUNCHER_EXTENSION_APPEARANCES_SETTING } from './launcher-extension-appearances.ts'
+import { createLauncherExtensionIconAssets } from './launcher-extension-icon-assets.ts'
+import { createLauncherResultImages } from './launcher-result-images.ts'
+import { LAUNCHER_RESULT_IMAGES_IPC } from './launcher-result-images-contract.ts'
+import { createLauncherMacSymbolRenderer } from './launcher-mac-symbol-renderer.ts'
+import { loadLauncherSymbolCatalog } from './launcher-mac-symbol-catalog.ts'
 import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from './launcher-installed-command-visibility.ts'
 import { createLauncherLocalExtensions, resolveLauncherEnabledExtensionIds } from './launcher-local-extensions.ts'
 import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, LAUNCHER_LOCAL_EXTENSION_IDS } from './launcher-local-extension-config.ts'
@@ -2577,6 +2583,16 @@ function initializeLauncher(): void {
   const googleTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'google-translate')
   const kaomojiTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'kaomoji-search')
   const canIUseTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'can-i-use')
+  let launcherResultImages: ReturnType<typeof createLauncherResultImages> | undefined
+  const userRaycastIconAssets = process.platform === 'darwin' ? createLauncherExtensionIconAssets({
+    renderer: () => createLauncherMacSymbolRenderer(join(trustedCandidateRoot, 'user-raycast', 'menu-native.node')),
+    catalog: signal => loadLauncherSymbolCatalog(signal),
+    readAppearances: () => repository.getSetting(LAUNCHER_EXTENSION_APPEARANCES_SETTING, []),
+    publish: icons => {
+      launcherCore?.replaceExtensionIcons(icons)
+      launcherResultImages?.refresh()
+    },
+  }) : undefined
   if (process.platform === 'darwin') {
     userRaycastCatalog = new UserRaycastInstallCatalog({ root: join(app.getPath('userData'), 'launcher', 'user-raycast-catalog'), legacyRoot: join(app.getPath('userData'), 'launcher', 'user-raycast-install') })
     const commandSettingsOperations = Object.freeze({
@@ -2591,7 +2607,13 @@ function initializeLauncher(): void {
       retireCommandSettings: createLauncherCommandSettingsRetirement(repository, commandSettingsOperations),
       launcherVisibility: createLauncherInstalledCommandVisibilityStore(repository, commandSettingsOperations),
       savedTextActions: commandFallbacks,
-      extensionAppearance: createLauncherExtensionAppearanceStore(repository, commandSettingsOperations),
+      extensionAppearance: createLauncherExtensionAppearanceStore(repository, {
+        ...commandSettingsOperations,
+        prepare: async (appearance, isCurrent) => {
+          if (!userRaycastIconAssets) throw Error('Extension icon preparation is unavailable.')
+          await userRaycastIconAssets.symbol(appearance, isCurrent)
+        },
+      }),
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({
@@ -3016,6 +3038,7 @@ function initializeLauncher(): void {
   const userRaycastSearch = createUserRaycastLauncherSearch(() => userRaycastCatalog, {
     readFallbacks: () => commandFallbacks.read(),
     writeFallbacks: (choices, previous) => commandFallbacks.write(choices, previous, () => true),
+    ...(userRaycastIconAssets === undefined ? {} : { createIconScan: () => userRaycastIconAssets.createScan() }),
   })
   const coreSearch = createLauncherCoreSearch({
     initialExcludedItemIds: repository.getSetting('searchEngine.excludedItems', []),
@@ -3177,6 +3200,19 @@ function initializeLauncher(): void {
     },
   })
   launcherCore = coreSearch
+  launcherResultImages = userRaycastIconAssets ? createLauncherResultImages({
+    currentResultSet: owner => actions.currentResultSet(owner),
+    project: items => coreSearch.projectExtensionResultImages(items),
+    send: (owner, patch) => {
+      if (quitting || actions.currentResultSet(owner) !== patch.resultSetId) return false
+      const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+        && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+      if (!window || window.webContents.session !== launcherSession || !urlPolicy.isAllowed('launcher', window.webContents.getURL())
+        || window.webContents.mainFrame.url !== window.webContents.getURL()) return false
+      window.webContents.send(LAUNCHER_RESULT_IMAGES_IPC, patch)
+      return true
+    },
+  }) : undefined
   launcherProviderInvalidator = createLauncherProviderInvalidator({
     actions,
     core: coreSearch,
@@ -3206,6 +3242,7 @@ function initializeLauncher(): void {
     userRaycastApplications.clear()
     userRaycastSelections.clear()
     const owner = { role: 'launcher' as const, webContentsId }
+    launcherResultImages?.clearOwner(owner)
     trustedRaycastFirstUse?.cancel(owner.webContentsId)
     // Revocation cannot be dropped by the bounded mutation queue; the manager coalesces cleanup.
     void trustedRaycast?.closeOwner(owner).catch(error => appendLog('desktop', String(error).slice(0, 512)))
@@ -3273,44 +3310,56 @@ function initializeLauncher(): void {
   controller = nextController
   launcherController = nextController
   launcherCoreFlush = async () => {
-    userRaycastLinks.cancel()
-    userRaycastSelection?.dismissPreferences()
-    userRaycastFetchAbort?.abort()
-    userRaycastBuildAbort?.abort()
-    await Promise.all([userRaycastFetchDone, userRaycastBuildDone])
-    const raycastCleanup = await Promise.allSettled([
-      userRaycastSelection?.closePreferences(),
-      userRaycastApplications.close(),
-      userRaycastSelections.close(),
-      userRaycastApplicationHelper.close(),
-      userRaycastClipboardPreparer.close(),
-      (async () => {
-        await userRaycastRefresh?.stop()
-        await userRaycast?.close()
-        destroyUserRaycastMenu()
-      })(),
-    ])
-    const raycastErrors = raycastCleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
-    if (raycastErrors.length) throw new AggregateError(raycastErrors, 'Extension cleanup could not be confirmed')
-    await trustedRaycast?.close()
-    await launcherCustomBrowser?.close()
-    const discoveryClose = discovery.close()
-    const fileClose = fileSearch.close()
-    const networkClose = network.close()
-    const osClose = os.close()
-    const terminalClose = terminal.close()
-    const workflowClose = workflow.close()
-    const localClose = local.close()
-    await discoveryClose
-    await fileClose
-    await networkClose
-    await osClose
-    await terminalClose
-    await workflowClose
-    await localClose
-    await coreSearch.close()
+    launcherResultImages?.close()
+    const iconCleanup = userRaycastIconAssets?.close() ?? Promise.resolve()
+    const existingCleanup = (async () => {
+      userRaycastLinks.cancel()
+      userRaycastSelection?.dismissPreferences()
+      userRaycastFetchAbort?.abort()
+      userRaycastBuildAbort?.abort()
+      await Promise.all([userRaycastFetchDone, userRaycastBuildDone])
+      const raycastCleanup = await Promise.allSettled([
+        userRaycastSelection?.closePreferences(),
+        userRaycastApplications.close(),
+        userRaycastSelections.close(),
+        userRaycastApplicationHelper.close(),
+        userRaycastClipboardPreparer.close(),
+        (async () => {
+          await userRaycastRefresh?.stop()
+          await userRaycast?.close()
+          destroyUserRaycastMenu()
+        })(),
+      ])
+      const raycastErrors = raycastCleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
+      if (raycastErrors.length) throw new AggregateError(raycastErrors, 'Extension cleanup could not be confirmed')
+      await trustedRaycast?.close()
+      await launcherCustomBrowser?.close()
+      const discoveryClose = discovery.close()
+      const fileClose = fileSearch.close()
+      const networkClose = network.close()
+      const osClose = os.close()
+      const terminalClose = terminal.close()
+      const workflowClose = workflow.close()
+      const localClose = local.close()
+      await discoveryClose
+      await fileClose
+      await networkClose
+      await osClose
+      await terminalClose
+      await workflowClose
+      await localClose
+      await coreSearch.close()
+    })()
+    const cleanup = await Promise.allSettled([existingCleanup, iconCleanup])
+    const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
+    if (errors.length === 1) throw errors[0]
+    if (errors.length) throw new AggregateError(errors, 'Launcher cleanup could not be confirmed')
   }
-  launcherPersistentSetsSync = () => { syncLauncherPersistentSets(coreSearch) }
+  launcherPersistentSetsSync = () => {
+    syncLauncherPersistentSets(coreSearch)
+    void userRaycastIconAssets?.synchronize().catch(() => appendLog('desktop', 'Extension icon choices could not be prepared.'))
+  }
+  launcherPersistentSetsSync()
   launcherActions = actions
   const launcherGuard = createLauncherIpcGuard({
     launcherSession,
@@ -3552,6 +3601,7 @@ function initializeLauncher(): void {
       actions,
       guard: launcherGuard,
       ipcMain,
+      onPublished: (owner, resultSetId, items) => launcherResultImages?.observe(owner, resultSetId, items),
       commandInfo: input => userRaycastSearch.inspect(actions.inspect(input)),
       search: async (searchTerm) => {
         await launcherOwnerReady

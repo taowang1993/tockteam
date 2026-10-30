@@ -11,6 +11,7 @@ import { createLauncherCoreSearch } from '../src/launcher-core-search.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_SOURCE } from '../src/user-raycast-launcher-search.ts'
+import { LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING } from '../src/launcher-installed-command-visibility.ts'
 
 for (const mode of ['view', 'no-view'] as const) test(`ordinary production search offers enabled installed ${mode} commands without importing code or selecting them`, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-root-search-')), source = join(root, 'source'), marker = join(root, 'executed'), legacyRoot = join(root, 'installed')
@@ -22,9 +23,10 @@ for (const mode of ['view', 'no-view'] as const) test(`ordinary production searc
   const persisted: unknown[] = [], empty = { before: [], after: [] }, provider = { loadIndexedItems: async () => [], searchInstant: async () => empty }
   const context = {
     createLauncherCoreSearch, userRaycastCatalog, userRaycastSearch: createUserRaycastLauncherSearch(() => userRaycastCatalog), USER_RAYCAST_SEARCH_SOURCE, trustedRaycastBootstrap: Promise.resolve(), createTockTeamDestinationResults: async () => empty,
+    LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING,
     trustedRaycastCatalog: () => [], trustedRaycastChannel: { active: false }, trustedRaycastTrust: undefined, trustedRaycastKaomojiTrust: undefined, trustedRaycastCanIUseTrust: undefined, trustedRaycastCatalogAvailability: () => ({}),
     local: provider, discovery: provider, fileSearch: provider, network: provider, os: provider, terminal: provider, workflow: provider, launcherFileSearchQuery: (term: string) => term,
-    repository: { getSetting: (_key: string, fallback: unknown) => fallback, readIndex: () => [], readRanking: () => [], appendLog: async () => {}, writeIndex: async (items: unknown) => { persisted.push(items) } }, platform: 'darwin',
+    repository: { getSetting: (_key: string, fallback: unknown) => Array.isArray(fallback) ? [] : fallback, readIndex: () => [], readRanking: () => [], appendLog: async () => {}, writeIndex: async (items: unknown) => { persisted.push(items) } }, platform: 'macOS',
   }
   const code = ts.transpileModule(`(${rootSearchMainBindings()})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
   const core = runInNewContext(code, context) as ReturnType<typeof createLauncherCoreSearch>; t.after(async () => await core.close())

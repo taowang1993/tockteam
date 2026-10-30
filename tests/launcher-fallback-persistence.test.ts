@@ -63,6 +63,7 @@ async function fixture(t: TestContext) {
     }) as ReturnType<typeof createLauncherCommandFallbackStore>
     return runInNewContext(rootSearchMainBindings('provider'), {
       createUserRaycastLauncherSearch, userRaycastCatalog: catalog, repository, commandFallbacks,
+      userRaycastIconAssets: undefined,
       LAUNCHER_COMMAND_FALLBACK_SETTING, runLauncherSettingsOperation, runLauncherMutation, assertLauncherSignal,
     }) as ReturnType<typeof createUserRaycastLauncherSearch>
   }

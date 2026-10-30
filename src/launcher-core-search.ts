@@ -184,6 +184,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   recordUsage: (itemId: string) => Promise<void>
   replaceRanking: (ranking: readonly LauncherRankingEntry[]) => void
   replaceExtensionIcons: (icons: readonly LauncherExtensionIcon[]) => void
+  projectExtensionResultImages: (items: readonly LauncherInternalResultItem[]) => readonly LauncherInternalResultItem[]
   invalidate: (reason?: string, preserveSignal?: AbortSignal) => void
   replacePersistentSettings: (settings: Readonly<{
     excludedItemIds: readonly string[]
@@ -219,6 +220,17 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     return new Map(icons.map(icon => [icon.installationId, icon.imageUrl]))
   }
   let extensionIcons = iconMap(options.initialExtensionIcons ?? [])
+  // Keep original image fields without exposing inheritance metadata or reissuing actions.
+  const originalIconItems = new WeakMap<LauncherInternalResultItem, LauncherInternalResultItem>()
+  const present = (item: LauncherInternalResultItem): LauncherInternalResultItem => {
+    const original = originalIconItems.get(item) ?? item
+    const installation = launcherExtensionIconInstallation(original)
+    const imageUrl = installation === undefined ? undefined : extensionIcons.get(installation)
+    if (imageUrl === undefined || imageUrl === original.imageUrl) return original
+    const projected = Object.freeze({ ...original, imageUrl })
+    originalIconItems.set(projected, original)
+    return projected
+  }
   let installedCommandsVisible = options.initialInstalledCommandsVisible ?? true
   const favoriteOrder: string[] = []
   for (const id of options.initialFavoriteItemIds ?? []) {
@@ -502,10 +514,6 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         movesById.set(item.id, moves)
       })
     }
-    const present = (item: LauncherInternalResultItem): LauncherInternalResultItem => {
-      const installation = launcherExtensionIconInstallation(item), imageUrl = installation === undefined ? undefined : extensionIcons.get(installation)
-      return imageUrl === undefined ? item : Object.freeze({ ...item, imageUrl })
-    }
     const before = Object.freeze(beforeItems.map(item => present(decorate(item, movesById.get(item.id)))))
     const after = Object.freeze(afterItems.map(item => present(fallbackIds.has(item.id) ? item : decorate(item))))
     sections = Object.freeze(sections.map(section => Object.freeze({
@@ -628,11 +636,8 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   const replaceExtensionIcons = (value: readonly LauncherExtensionIcon[]): void => {
     const icons = iconMap(value)
     if (icons.size === extensionIcons.size && [...icons].every(([id, image]) => extensionIcons.get(id) === image)) return
+    // Images are projected after async matching; they do not change query or action authority.
     extensionIcons = icons
-    ++indexGeneration
-    latestSearchToken = undefined
-    knownItemIds.clear()
-    favoriteMoves.clear()
   }
 
   const track = <T>(operation: () => Promise<T>): Promise<T> => {
@@ -667,6 +672,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     invalidate,
     replacePersistentSettings,
     replaceExtensionIcons,
+    projectExtensionResultImages: items => Object.freeze(items.map(present)),
     rescan: (signal?: AbortSignal, preserveSignal?: AbortSignal) => track(async () => await rescan(signal, preserveSignal)),
     search: (searchTerm: string, searchOptions: LauncherSearchOptions) => track(async () => await search(searchTerm, searchOptions)),
   })

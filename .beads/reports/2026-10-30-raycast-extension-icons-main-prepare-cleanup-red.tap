@@ -1,0 +1,43 @@
+✖ the actual Main appearance-store binding prepares non-reset icons before persistence (49.710583ms)
+✖ the actual Main flush closes and drains the injected extension icon service (27.438792ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 228.190542
+
+✖ failing tests:
+
+test at tests/user-raycast-extension-icons-main.test.ts:33:1
+✖ the actual Main appearance-store binding prepares non-reset icons before persistence (49.710583ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:44:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /could not be prepared/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-extension-icons-main.test.ts:49:1
+✖ the actual Main flush closes and drains the injected extension icon service (27.438792ms)
+  AssertionError [ERR_ASSERTION]: production flush must close extension artwork work
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:79:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

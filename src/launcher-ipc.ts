@@ -31,6 +31,7 @@ type LauncherSearchIpcArgs = Readonly<{
   guard: LauncherIpcGuard
   ipcMain: LauncherIpcMain
   search: LauncherSearchProvider
+  onPublished?: (owner: LauncherActionOwner, resultSetId: string, items: readonly LauncherInternalResultItem[]) => void
   commandInfo?: (input: Readonly<{ actionId: string; resultSetId: string; owner: LauncherActionOwner }>) => UserRaycastRootCommandInfo
   surface?: Readonly<{
     getLocalExtensionSettings?: () => unknown
@@ -109,6 +110,8 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => 
         if (sectionOffset !== published.items.length || published.items.length !== result.before.length + result.after.length) {
           throw operationFailure()
         }
+        try { args.onPublished?.(activeOwner, published.resultSetId, internalItems) }
+        catch { /* Image observation cannot change search or action publication. */ }
         return Object.freeze({
           after: Object.freeze(published.items.slice(beforeCount)),
           before: Object.freeze(published.items.slice(0, beforeCount)),

@@ -149,7 +149,7 @@ test('root command UI uses one shared Raycast-like visual recipe', () => {
 })
 
 test('launcher renderer consumes only finite main-owned result sections', () => {
-  assert.match(launcherSource, /currentSections = \[\.\.\.response\.sections\]/u)
+  assert.match(launcherSource, /currentSections = response\.sections\.map\(/u)
   assert.match(launcherSource, /section\.id === 'commands'/u)
   assert.match(launcherSource, /section\.id === 'applications'/u)
   assert.doesNotMatch(launcherSource, /pinnedCount/u)

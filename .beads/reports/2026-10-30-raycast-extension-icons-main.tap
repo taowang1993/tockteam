@@ -1,0 +1,802 @@
+TAP version 13
+# Subtest: launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+ok 1 - launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+  ---
+  duration_ms: 1.286625
+  type: 'test'
+  ...
+# Subtest: source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+ok 2 - source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+  ---
+  duration_ms: 0.1655
+  type: 'test'
+  ...
+# Subtest: explicit cancellation is owner- and result-set-bound and single-use
+ok 3 - explicit cancellation is owner- and result-set-bound and single-use
+  ---
+  duration_ms: 1.82575
+  type: 'test'
+  ...
+# Subtest: active actions fence publication without invalidating their result set
+ok 4 - active actions fence publication without invalidating their result set
+  ---
+  duration_ms: 6.431333
+  type: 'test'
+  ...
+# Subtest: owner cleanup removes consumed active actions while their effect is settling
+ok 5 - owner cleanup removes consumed active actions while their effect is settling
+  ---
+  duration_ms: 2.052834
+  type: 'test'
+  ...
+# Subtest: only successfully completed default actions report their item identity
+ok 6 - only successfully completed default actions report their item identity
+  ---
+  duration_ms: 0.738625
+  type: 'test'
+  ...
+# Subtest: usage observation failures do not fail a successful invocation
+ok 7 - usage observation failures do not fail a successful invocation
+  ---
+  duration_ms: 0.156542
+  type: 'test'
+  ...
+# Subtest: successful default actions remain observable after invalidation clears active actions
+ok 8 - successful default actions remain observable after invalidation clears active actions
+  ---
+  duration_ms: 0.130333
+  type: 'test'
+  ...
+# Subtest: denied default action completions do not report usage
+ok 9 - denied default action completions do not report usage
+  ---
+  duration_ms: 0.108083
+  type: 'test'
+  ...
+# Subtest: invocation resolves with in-memory Recent while ranking persistence is deferred
+ok 10 - invocation resolves with in-memory Recent while ranking persistence is deferred
+  ---
+  duration_ms: 9.488083
+  type: 'test'
+  ...
+# Subtest: canceled default actions do not report successful usage
+ok 11 - canceled default actions do not report successful usage
+  ---
+  duration_ms: 0.423833
+  type: 'test'
+  ...
+# Subtest: cancellation suppresses usage even when the effect settles successfully
+ok 12 - cancellation suppresses usage even when the effect settles successfully
+  ---
+  duration_ms: 0.486792
+  type: 'test'
+  ...
+# Subtest: failed launcher effects are consumed and owner cleanup removes pending actions
+ok 13 - failed launcher effects are consumed and owner cleanup removes pending actions
+  ---
+  duration_ms: 0.39575
+  type: 'test'
+  ...
+# Subtest: concurrent first searches share one scan without returning stale results
+ok 14 - concurrent first searches share one scan without returning stale results
+  ---
+  duration_ms: 2.703583
+  type: 'test'
+  ...
+# Subtest: core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions
+ok 15 - core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions
+  ---
+  duration_ms: 7.020875
+  type: 'test'
+  ...
+# Subtest: a calculator answer leads matching files but hides unrelated matches and commands
+ok 16 - a calculator answer leads matching files but hides unrelated matches and commands
+  ---
+  duration_ms: 0.504625
+  type: 'test'
+  ...
+# Subtest: calculation also matches indexed filenames without the math symbols
+ok 17 - calculation also matches indexed filenames without the math symbols
+  ---
+  duration_ms: 0.234083
+  type: 'test'
+  ...
+# Subtest: symbolic calculations still show matching files when other results fill the limit
+ok 18 - symbolic calculations still show matching files when other results fill the limit
+  ---
+  duration_ms: 15.627417
+  type: 'test'
+  ...
+# Subtest: calculator remains available when file search finds no matches
+ok 19 - calculator remains available when file search finds no matches
+  ---
+  duration_ms: 0.169125
+  type: 'test'
+  ...
+# Subtest: excluding a calculator answer leaves ordinary search choices available
+ok 20 - excluding a calculator answer leaves ordinary search choices available
+  ---
+  duration_ms: 0.33125
+  type: 'test'
+  ...
+# Subtest: both search engines find macOS app aliases while keeping exact displayed names first
+ok 21 - both search engines find macOS app aliases while keeping exact displayed names first
+  ---
+  duration_ms: 1.018834
+  type: 'test'
+  ...
+# Subtest: typed matches use launch history only to break equal-quality ties for both engines
+ok 22 - typed matches use launch history only to break equal-quality ties for both engines
+  ---
+  duration_ms: 1.410959
+  type: 'test'
+  ...
+# Subtest: typed search does not repeat an indexed File Search action as an instant suggestion
+ok 23 - typed search does not repeat an indexed File Search action as an instant suggestion
+  ---
+  duration_ms: 0.458791
+  type: 'test'
+  ...
+# Subtest: a one-off browser address cannot be pinned, hidden, or saved in usage history
+ok 24 - a one-off browser address cannot be pinned, hidden, or saved in usage history
+  ---
+  duration_ms: 0.17325
+  type: 'test'
+  ...
+# Subtest: core exclusions suppress instant results in both provider positions
+ok 25 - core exclusions suppress instant results in both provider positions
+  ---
+  duration_ms: 0.133458
+  type: 'test'
+  ...
+# Subtest: empty search publishes decayed recent items before deduplicated command and application sections
+ok 26 - empty search publishes decayed recent items before deduplicated command and application sections
+  ---
+  duration_ms: 0.3695
+  type: 'test'
+  ...
+# Subtest: empty search publishes ordered pinned, command, and application sections without content flood
+ok 27 - empty search publishes ordered pinned, command, and application sections without content flood
+  ---
+  duration_ms: 0.206083
+  type: 'test'
+  ...
+# Subtest: successful usage updates the opening screen before persistence settles
+ok 28 - successful usage updates the opening screen before persistence settles
+  ---
+  duration_ms: 0.191917
+  type: 'test'
+  ...
+# Subtest: core search serializes a stale in-flight index write before publishing the newest write
+ok 29 - core search serializes a stale in-flight index write before publishing the newest write
+  ---
+  duration_ms: 3.9855
+  type: 'test'
+  ...
+# Subtest: empty core search surfaces indexed provider status after rescan
+ok 30 - empty core search surfaces indexed provider status after rescan
+  ---
+  duration_ms: 0.141209
+  type: 'test'
+  ...
+# Subtest: core search surfaces bounded instant provider status
+ok 31 - core search surfaces bounded instant provider status
+  ---
+  duration_ms: 0.086166
+  type: 'test'
+  ...
+# Subtest: core search keeps newest instant status and index persistence after races and failures
+ok 32 - core search keeps newest instant status and index persistence after races and failures
+  ---
+  duration_ms: 0.235875
+  type: 'test'
+  ...
+# Subtest: core search persists a queued snapshot after its successor fails
+ok 33 - core search persists a queued snapshot after its successor fails
+  ---
+  duration_ms: 7.884375
+  type: 'test'
+  ...
+# Subtest: favorite persistence remains unique when settings are synchronized during the write
+ok 34 - favorite persistence remains unique when settings are synchronized during the write
+  ---
+  duration_ms: 0.353541
+  type: 'test'
+  ...
+# Subtest: core search serializes concurrent favorite and exclusion persistence
+ok 35 - core search serializes concurrent favorite and exclusion persistence
+  ---
+  duration_ms: 2.571417
+  type: 'test'
+  ...
+# Subtest: persisted cache cannot publish actions when current providers fail validation
+ok 36 - persisted cache cannot publish actions when current providers fail validation
+  ---
+  duration_ms: 0.205958
+  type: 'test'
+  ...
+# Subtest: rescan start immediately revokes core actions from the previous generation
+ok 37 - rescan start immediately revokes core actions from the previous generation
+  ---
+  duration_ms: 0.158625
+  type: 'test'
+  ...
+# Subtest: core flush waits for accepted rescans and close fences new work
+ok 38 - core flush waits for accepted rescans and close fences new work
+  ---
+  duration_ms: 1.258791
+  type: 'test'
+  ...
+# Subtest: core parent cancellation fences a delayed rescan commit
+ok 39 - core parent cancellation fences a delayed rescan commit
+  ---
+  duration_ms: 0.302208
+  type: 'test'
+  ...
+# Subtest: core search rejects slow instant results from a superseded index generation
+ok 40 - core search rejects slow instant results from a superseded index generation
+  ---
+  duration_ms: 1.047875
+  type: 'test'
+  ...
+# Subtest: excluding a pinned item does not restore it when another item is pinned
+ok 41 - excluding a pinned item does not restore it when another item is pinned
+  ---
+  duration_ms: 0.295208
+  type: 'test'
+  ...
+# Subtest: invalidating the first search cannot publish unvalidated cached items
+ok 42 - invalidating the first search cannot publish unvalidated cached items
+  ---
+  duration_ms: 0.146666
+  type: 'test'
+  ...
+# Subtest: both engines overlay only exact inheriting extension command IDs in indexed and opening-screen results
+ok 43 - both engines overlay only exact inheriting extension command IDs in indexed and opening-screen results
+  ---
+  duration_ms: 19.11075
+  type: 'test'
+  ...
+# Subtest: replacing or resetting choices changes only display images and never rescans or aborts inventory
+ok 44 - replacing or resetting choices changes only display images and never rescans or aborts inventory
+  ---
+  duration_ms: 0.427042
+  type: 'test'
+  ...
+# Subtest: already-returned rows can refresh and reset their images without another query or new actions
+ok 45 - already-returned rows can refresh and reset their images without another query or new actions
+  ---
+  duration_ms: 0.300459
+  type: 'test'
+  ...
+# Subtest: a changed icon map updates pending scan and fallback searches without aborting inventory
+ok 46 - a changed icon map updates pending scan and fallback searches without aborting inventory
+  ---
+  duration_ms: 0.467875
+  type: 'test'
+  ...
+# Subtest: an unchanged map keeps an in-flight query current and the completed result uses the current icon
+ok 47 - an unchanged map keeps an in-flight query current and the completed result uses the current icon
+  ---
+  duration_ms: 0.452166
+  type: 'test'
+  ...
+# Subtest: visibility filters hidden commands while icon changes preserve valid core actions
+ok 48 - visibility filters hidden commands while icon changes preserve valid core actions
+  ---
+  duration_ms: 0.834292
+  type: 'test'
+  ...
+# Subtest: public action snapshots omit the private inheritance marker and preserve icon and action authority
+ok 49 - public action snapshots omit the private inheritance marker and preserve icon and action authority
+  ---
+  duration_ms: 0.760208
+  type: 'test'
+  ...
+# Subtest: a queued Main search action cannot restore a saved text choice removed by a newer settings update
+ok 50 - a queued Main search action cannot restore a saved text choice removed by a newer settings update
+  ---
+  duration_ms: 313.486834
+  type: 'test'
+  ...
+# Subtest: the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+ok 51 - the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+  ---
+  duration_ms: 258.097959
+  type: 'test'
+  ...
+# Subtest: favorite moves dispatch through published actions and retain the selected result
+ok 52 - favorite moves dispatch through published actions and retain the selected result
+  ---
+  duration_ms: 136.111958
+  type: 'test'
+  ...
+# Subtest: moving a favorite swaps visible neighbors and preserves hidden and unavailable saved slots
+ok 53 - moving a favorite swaps visible neighbors and preserves hidden and unavailable saved slots
+  ---
+  duration_ms: 15.681458
+  type: 'test'
+  ...
+# Subtest: replacing saved order revokes a move from the preceding favorites screen
+ok 54 - replacing saved order revokes a move from the preceding favorites screen
+  ---
+  duration_ms: 0.406375
+  type: 'test'
+  ...
+# Subtest: fuzzysort offers moves only between the favorites visible on the empty screen
+ok 55 - fuzzysort offers moves only between the favorites visible on the empty screen
+  ---
+  duration_ms: 0.803208
+  type: 'test'
+  ...
+# Subtest: Fuse.js offers moves only between the favorites visible on the empty screen
+ok 56 - Fuse.js offers moves only between the favorites visible on the empty screen
+  ---
+  duration_ms: 1.226083
+  type: 'test'
+  ...
+# Subtest: a failed favorite move retains the displayed order and a fresh retry can save
+ok 57 - a failed favorite move retains the displayed order and a fresh retry can save
+  ---
+  duration_ms: 0.562375
+  type: 'test'
+  ...
+# Subtest: favorite moves wait for persistence and retire other moves from the preceding screen
+ok 58 - favorite moves wait for persistence and retire other moves from the preceding screen
+  ---
+  duration_ms: 0.352958
+  type: 'test'
+  ...
+# Subtest: rescan retires a move without modifying saved favorites
+ok 59 - rescan retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.274584
+  type: 'test'
+  ...
+# Subtest: invalidate retires a move without modifying saved favorites
+ok 60 - invalidate retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.298292
+  type: 'test'
+  ...
+# Subtest: visibility retires a move without modifying saved favorites
+ok 61 - visibility retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.224416
+  type: 'test'
+  ...
+# Subtest: close retires a move without modifying saved favorites
+ok 62 - close retires a move without modifying saved favorites
+  ---
+  duration_ms: 0.19125
+  type: 'test'
+  ...
+# Subtest: a favorite move cannot be retargeted by changing its direction or argument
+ok 63 - a favorite move cannot be retargeted by changing its direction or argument
+  ---
+  duration_ms: 0.2615
+  type: 'test'
+  ...
+# Subtest: a fallback sends the original search text transiently without adding it to enabled history
+ok 64 - a fallback sends the original search text transiently without adding it to enabled history
+  ---
+  duration_ms: 114.574083
+  type: 'test'
+  ...
+# Subtest: removing an unavailable fallback also keeps its query out of search history
+ok 65 - removing an unavailable fallback also keeps its query out of search history
+  ---
+  duration_ms: 38.623416
+  type: 'test'
+  ...
+# Subtest: an installed command reveals bounded fields and Enter focuses a missing required value
+ok 66 - an installed command reveals bounded fields and Enter focuses a missing required value
+  ---
+  duration_ms: 44.370042
+  type: 'test'
+  ...
+# Subtest: failed invocation keeps draft values and password for a fresh retry, then success clears the password
+ok 67 - failed invocation keeps draft values and password for a fresh retry, then success clears the password
+  ---
+  duration_ms: 39.268541
+  type: 'test'
+  ...
+# Subtest: view launch opens the existing extension view and repeated submits are single-flight
+ok 68 - view launch opens the existing extension view and repeated submits are single-flight
+  ---
+  duration_ms: 37.888208
+  type: 'test'
+  ...
+# Subtest: no-view launch keeps the launcher root visible and blocks a second invocation while pending
+ok 69 - no-view launch keeps the launcher root visible and blocks a second invocation while pending
+  ---
+  duration_ms: 29.389625
+  type: 'test'
+  ...
+# Subtest: a no-view search command presents its toast and acknowledges it while root search stays visible
+ok 70 - a no-view search command presents its toast and acknowledges it while root search stays visible
+  ---
+  duration_ms: 29.204958
+  type: 'test'
+  ...
+# Subtest: image observation receives only a successfully published owner frame and cannot break its actions
+ok 71 - image observation receives only a successfully published owner frame and cannot break its actions
+  ---
+  duration_ms: 1.387208
+  type: 'test'
+  ...
+# Subtest: launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+ok 72 - launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+  ---
+  duration_ms: 0.745541
+  type: 'test'
+  ...
+# Subtest: workflow invocation fences a pending search while preserving cancellation
+ok 73 - workflow invocation fences a pending search while preserving cancellation
+  ---
+  duration_ms: 0.537708
+  type: 'test'
+  ...
+# Subtest: launcher IPC rechecks ownership after search and maps expiry without exposing internals
+ok 74 - launcher IPC rechecks ownership after search and maps expiry without exposing internals
+  ---
+  duration_ms: 0.249917
+  type: 'test'
+  ...
+# Subtest: overlay operations hide downstream path errors
+ok 75 - overlay operations hide downstream path errors
+  ---
+  duration_ms: 0.845583
+  type: 'test'
+  ...
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 76 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 1.066917
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 77 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 2.382583
+  type: 'test'
+  ...
+# Subtest: surface projection has bounded locale, appearance, interaction, and provider status facts
+ok 78 - surface projection has bounded locale, appearance, interaction, and provider status facts
+  ---
+  duration_ms: 1.3365
+  type: 'test'
+  ...
+# Subtest: launcher surface defaults match the Tockbot search chrome
+ok 79 - launcher surface defaults match the Tockbot search chrome
+  ---
+  duration_ms: 0.124833
+  type: 'test'
+  ...
+# Subtest: launcher shortcut matching requires exact modifiers and supports finite provider shortcuts
+ok 80 - launcher shortcut matching requires exact modifiers and supports finite provider shortcuts
+  ---
+  duration_ms: 0.155666
+  type: 'test'
+  ...
+# Subtest: the launcher capture boundary preserves IME defaults before root and nested tool handlers
+ok 81 - the launcher capture boundary preserves IME defaults before root and nested tool handlers
+  ---
+  duration_ms: 0.193625
+  type: 'test'
+  ...
+# Subtest: reopening clears a revoked trusted command instead of focusing its stale view
+ok 82 - reopening clears a revoked trusted command instead of focusing its stale view
+  ---
+  duration_ms: 0.109875
+  type: 'test'
+  ...
+# Subtest: startup theme and focus updates do not duplicate the first search
+ok 83 - startup theme and focus updates do not duplicate the first search
+  ---
+  duration_ms: 0.238417
+  type: 'test'
+  ...
+# Subtest: programmatic launcher scrolling is instant when reduced motion is active
+ok 84 - programmatic launcher scrolling is instant when reduced motion is active
+  ---
+  duration_ms: 0.066208
+  type: 'test'
+  ...
+# Subtest: new calculations select their copy result without stealing later keyboard selection
+ok 85 - new calculations select their copy result without stealing later keyboard selection
+  ---
+  duration_ms: 0.0895
+  type: 'test'
+  ...
+# Subtest: calculator uses the typed expression and main-owned answer in an accessible card
+ok 86 - calculator uses the typed expression and main-owned answer in an accessible card
+  ---
+  duration_ms: 0.31625
+  type: 'test'
+  ...
+# Subtest: root command UI uses one shared Raycast-like visual recipe
+ok 87 - root command UI uses one shared Raycast-like visual recipe
+  ---
+  duration_ms: 0.230792
+  type: 'test'
+  ...
+# Subtest: launcher renderer consumes only finite main-owned result sections
+ok 88 - launcher renderer consumes only finite main-owned result sections
+  ---
+  duration_ms: 0.1195
+  type: 'test'
+  ...
+# Subtest: launcher sections keep localized accessible headings and keyboard traversal order
+ok 89 - launcher sections keep localized accessible headings and keyboard traversal order
+  ---
+  duration_ms: 0.097584
+  type: 'test'
+  ...
+# Subtest: launcher renderer guards hidden tool focus from result shortcuts
+ok 90 - launcher renderer guards hidden tool focus from result shortcuts
+  ---
+  duration_ms: 0.045292
+  type: 'test'
+  ...
+# Subtest: launcher menus expose normalized shortcuts and focusable empty history
+ok 91 - launcher menus expose normalized shortcuts and focusable empty history
+  ---
+  duration_ms: 0.105209
+  type: 'test'
+  ...
+# Subtest: status row shows only relevant failures and collapses when empty
+ok 92 - status row shows only relevant failures and collapses when empty
+  ---
+  duration_ms: 0.048458
+  type: 'test'
+  ...
+# Subtest: document pointer dismissal preserves tool menu pointer activation
+ok 93 - document pointer dismissal preserves tool menu pointer activation
+  ---
+  duration_ms: 0.14725
+  type: 'test'
+  ...
+# Subtest: action-menu activation closes the history menu
+ok 94 - action-menu activation closes the history menu
+  ---
+  duration_ms: 0.104833
+  type: 'test'
+  ...
+# Subtest: long result and action labels retain an inspection affordance
+ok 95 - long result and action labels retain an inspection affordance
+  ---
+  duration_ms: 0.055166
+  type: 'test'
+  ...
+# Subtest: every catalog row has an explicit renderer disposition
+ok 96 - every catalog row has an explicit renderer disposition
+  ---
+  duration_ms: 0.11075
+  type: 'test'
+  ...
+# Subtest: workflow success refreshes consumed actions before allowing another invocation
+ok 97 - workflow success refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 127.591416
+  type: 'test'
+  ...
+# Subtest: workflow failure refreshes consumed actions before allowing another invocation
+ok 98 - workflow failure refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 47.550792
+  type: 'test'
+  ...
+# Subtest: workflow cancel refreshes consumed actions before allowing another invocation
+ok 99 - workflow cancel refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 37.826417
+  type: 'test'
+  ...
+# Subtest: result image patch snapshots a chosen local asset and freezes detached nested data
+ok 100 - result image patch snapshots a chosen local asset and freezes detached nested data
+  ---
+  duration_ms: 0.876792
+  type: 'test'
+  ...
+# Subtest: result image patch supports renderer-keyed assets and reset rows with no asset fields
+ok 101 - result image patch supports renderer-keyed assets and reset rows with no asset fields
+  ---
+  duration_ms: 0.217833
+  type: 'test'
+  ...
+# Subtest: result image patch enforces asset, item, identity, and PNG data URL bounds
+ok 102 - result image patch enforces asset, item, identity, and PNG data URL bounds
+  ---
+  duration_ms: 1.509875
+  type: 'test'
+  ...
+# Subtest: result image patch rejects malformed selectors, image keys, URLs, duplicate IDs, and authority fields
+ok 103 - result image patch rejects malformed selectors, image keys, URLs, duplicate IDs, and authority fields
+  ---
+  duration_ms: 0.169833
+  type: 'test'
+  ...
+# Subtest: result image patch rejects getters, sparse and exotic arrays, symbols, and hostile traps without evaluating getters
+ok 104 - result image patch rejects getters, sparse and exotic arrays, symbols, and hostile traps without evaluating getters
+  ---
+  duration_ms: 0.12325
+  type: 'test'
+  ...
+# Subtest: preload accepts only bounded image packets and isolates removable subscribers without new authority
+ok 105 - preload accepts only bounded image packets and isolates removable subscribers without new authority
+  ---
+  duration_ms: 1.614875
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing compact rows without rerendering
+ok 106 - late command image patches update existing compact rows without rerendering
+  ---
+  duration_ms: 121.986125
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing detailed rows without rerendering
+ok 107 - late command image patches update existing detailed rows without rerendering
+  ---
+  duration_ms: 44.568125
+  type: 'test'
+  ...
+# Subtest: an image patch received before the matching search response is applied to that response
+ok 108 - an image patch received before the matching search response is applied to that response
+  ---
+  duration_ms: 29.951875
+  type: 'test'
+  ...
+# Subtest: failed searches discard image patches waiting for their result nonce
+ok 109 - failed searches discard image patches waiting for their result nonce
+  ---
+  duration_ms: 27.095709
+  type: 'test'
+  ...
+# Subtest: image observers repaint published frames with deduplicated pixels and preserve action leases
+ok 110 - image observers repaint published frames with deduplicated pixels and preserve action leases
+  ---
+  duration_ms: 1.961208
+  type: 'test'
+  ...
+# Subtest: image observers reject replaced and cleared result sets, including a replacement during projection
+ok 111 - image observers reject replaced and cleared result sets, including a replacement during projection
+  ---
+  duration_ms: 0.347958
+  type: 'test'
+  ...
+# Subtest: each image event is a complete current image snapshot so the latest event supersedes earlier events
+ok 112 - each image event is a complete current image snapshot so the latest event supersedes earlier events
+  ---
+  duration_ms: 0.201458
+  type: 'test'
+  ...
+# Subtest: image observers bound owners and rows and release cleared, closed, or failed deliveries
+ok 113 - image observers bound owners and rows and release cleared, closed, or failed deliveries
+  ---
+  duration_ms: 2.485917
+  type: 'test'
+  ...
+# Subtest: invalid pixel projections and projection failures do not affect action publication
+ok 114 - invalid pixel projections and projection failures do not affect action publication
+  ---
+  duration_ms: 0.241708
+  type: 'test'
+  ...
+# Subtest: root rows show safe refresh status in compact layout without changing selection or actions
+ok 115 - root rows show safe refresh status in compact layout without changing selection or actions
+  ---
+  duration_ms: 139.374875
+  type: 'test'
+  ...
+# Subtest: root rows show safe refresh status in detailed layout without changing selection or actions
+ok 116 - root rows show safe refresh status in detailed layout without changing selection or actions
+  ---
+  duration_ms: 71.559917
+  type: 'test'
+  ...
+# Subtest: the actual Main appearance-store binding prepares non-reset icons before persistence
+ok 117 - the actual Main appearance-store binding prepares non-reset icons before persistence
+  ---
+  duration_ms: 71.998
+  type: 'test'
+  ...
+# Subtest: actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+ok 118 - actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+  ---
+  duration_ms: 288.616959
+  type: 'test'
+  ...
+# Subtest: non-Mac Main initialization avoids the artwork renderer and service factory
+ok 119 - non-Mac Main initialization avoids the artwork renderer and service factory
+  ---
+  duration_ms: 18.606917
+  type: 'test'
+  ...
+# Subtest: startup icon publication does not supersede a query already loading extension commands
+ok 120 - startup icon publication does not supersede a query already loading extension commands
+  ---
+  duration_ms: 42.02375
+  type: 'test'
+  ...
+# Subtest: actual Main refreshes late chosen and reset images only for the current registered result owner
+ok 121 - actual Main refreshes late chosen and reset images only for the current registered result owner
+  ---
+  duration_ms: 82.314959
+  type: 'test'
+  ...
+# Subtest: the actual Main flush closes and drains the injected extension icon service
+ok 122 - the actual Main flush closes and drains the injected extension icon service
+  ---
+  duration_ms: 23.710625
+  type: 'test'
+  ...
+# Subtest: an early fetch cleanup failure still drains icon work and preserves the original error
+ok 123 - an early fetch cleanup failure still drains icon work and preserves the original error
+  ---
+  duration_ms: 24.293708
+  type: 'test'
+  ...
+# Subtest: Main cleanup succeeds normally and retains both independent failures
+ok 124 - Main cleanup succeeds normally and retains both independent failures
+  ---
+  duration_ms: 31.323291
+  type: 'test'
+  ...
+# Subtest: indexed command rows expose original admitted extension and own artwork through the injected scan
+ok 125 - indexed command rows expose original admitted extension and own artwork through the injected scan
+  ---
+  duration_ms: 39.870666
+  type: 'test'
+  ...
+# Subtest: saved fallback rows keep original artwork while core choices overlay and reset without reindexing
+ok 126 - saved fallback rows keep original artwork while core choices overlay and reset without reindexing
+  ---
+  duration_ms: 37.060917
+  type: 'test'
+  ...
+# Subtest: normalization failures and invalid image URLs are soft and do not leak image details
+ok 127 - normalization failures and invalid image URLs are soft and do not leak image details
+  ---
+  duration_ms: 35.749958
+  type: 'test'
+  ...
+# Subtest: disabled command inventory stays absent and hidden rows remain filtered after icon enrichment
+ok 128 - disabled command inventory stays absent and hidden rows remain filtered after icon enrichment
+  ---
+  duration_ms: 48.960125
+  type: 'test'
+  ...
+# Subtest: a warm pixel cache cannot bypass fresh installed-byte admission or action resolution
+ok 129 - a warm pixel cache cannot bypass fresh installed-byte admission or action resolution
+  ---
+  duration_ms: 36.171375
+  type: 'test'
+  ...
+# Subtest: a canceled scan can share renderer work with a newer live scan without publishing stale rows
+ok 130 - a canceled scan can share renderer work with a newer live scan without publishing stale rows
+  ---
+  duration_ms: 23.065875
+  type: 'test'
+  ...
+# Subtest: ordinary production search offers enabled installed view commands without importing code or selecting them
+ok 131 - ordinary production search offers enabled installed view commands without importing code or selecting them
+  ---
+  duration_ms: 140.362125
+  type: 'test'
+  ...
+# Subtest: ordinary production search offers enabled installed no-view commands without importing code or selecting them
+ok 132 - ordinary production search offers enabled installed no-view commands without importing code or selecting them
+  ---
+  duration_ms: 129.80475
+  type: 'test'
+  ...
+1..132
+# tests 132
+# suites 0
+# pass 132
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1007.9855

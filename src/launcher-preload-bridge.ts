@@ -19,6 +19,7 @@ import {
   type LauncherThemeProjection,
 } from './launcher-window-contract.ts'
 import { isLauncherExtensionId } from './launcher-extension-settings.ts'
+import { LAUNCHER_RESULT_IMAGES_IPC, snapshotLauncherResultImagePatch, type LauncherResultImagePatch } from './launcher-result-images-contract.ts'
 import type { LauncherSearchOptions } from './launcher-core-search.ts'
 import { parseLauncherLocalExtensionSettings, type LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'
 import { TRUSTED_RAYCAST_IPC_CHANNELS, TRUSTED_RAYCAST_TRUST_IPC_CHANNELS, isTrustedRaycastFirstUseRequest, type TrustedRaycastFirstUseRequest, isTrustedRaycastTrustAction, isTrustedRaycastTrustResult, isTrustedRaycastTrustStateEnvelope, isTrustedRaycastViewEvent, isTrustedRaycastViewMessage, type TrustedRaycastTrustAction, type TrustedRaycastTrustResult, type TrustedRaycastTrustState, type TrustedRaycastViewEvent, type TrustedRaycastViewMessage } from './trusted-raycast-contract.ts'
@@ -52,6 +53,7 @@ export type LauncherPreloadBridge = Readonly<{
   commandInfo: (actionId: string, resultSetId: string) => Promise<UserRaycastRootCommandInfo>
   onLocale: (listener: (locale: import('./launcher-contract.ts').LauncherLocale) => void) => () => void
   onTheme: (listener: (projection: LauncherThemeProjection) => void) => () => void
+  onResultImages: (listener: (patch: LauncherResultImagePatch) => void) => () => void
   openSettings: (...args: unknown[]) => Promise<void>
   recordSearch: (query: string) => Promise<import('./launcher-contract.ts').LauncherSurfaceSettings>
   search: (searchTerm: string, options: LauncherSearchOptions) => Promise<LauncherSearchResponse>
@@ -96,6 +98,7 @@ function assertArity(method: string, args: readonly unknown[], expected: number)
 export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPreloadBridge {
   const localeListeners = new Set<(locale: import('./launcher-contract.ts').LauncherLocale) => void>()
   const themeListeners = new Set<(projection: LauncherThemeProjection) => void>()
+  const resultImageListeners = new Set<(patch: LauncherResultImagePatch) => void>()
   const trustedRaycastListeners = new Set<(message: TrustedRaycastViewMessage) => void>()
   const userRaycastListeners = new Set<(message: UserRaycastMessage) => void>()
   const preferenceListeners = new Set<(message: UserRaycastPreferenceViewEvent) => void>()
@@ -121,6 +124,14 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
   }
   ipcRenderer.on?.(LAUNCHER_WINDOW_IPC_CHANNELS.locale, receiveLocale)
   ipcRenderer.on?.(LAUNCHER_WINDOW_IPC_CHANNELS.theme, receiveTheme)
+  ipcRenderer.on?.(LAUNCHER_RESULT_IMAGES_IPC, (_event: unknown, raw: unknown, ...extra: unknown[]) => {
+    if (extra.length !== 0) return
+    const patch = snapshotLauncherResultImagePatch(raw)
+    if (!patch) return
+    for (const listener of resultImageListeners) {
+      try { listener(patch) } catch { /* One view cannot prevent another from observing current images. */ }
+    }
+  })
   const receiveTrustedRaycast = (_event: unknown, raw: unknown): void => {
     if (!isTrustedRaycastViewMessage(raw)) return
     for (const listener of trustedRaycastListeners) listener(raw)
@@ -188,6 +199,11 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       themeListeners.add(listener)
       if (latestTheme !== undefined) listener(latestTheme)
       return () => { themeListeners.delete(listener) }
+    },
+    onResultImages: (listener: (patch: LauncherResultImagePatch) => void): (() => void) => {
+      if (typeof listener !== 'function') throw new Error('TockLauncher result image listener is invalid')
+      resultImageListeners.add(listener)
+      return () => { resultImageListeners.delete(listener) }
     },
     openSettings: async (...args: unknown[]): Promise<void> => {
       if (args.length > 1 || (args.length === 1 && !isLauncherExtensionId(args[0]))) throw new Error('Invalid extension settings destination')

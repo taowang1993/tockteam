@@ -32,6 +32,7 @@ import {
   type LauncherSurfaceSettings,
 } from './launcher-contract.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
+import type { LauncherResultImagePatch } from './launcher-result-images-contract.ts'
 import { launcherOriginalThemeTokens, type LauncherThemeProjection } from './launcher-theme.ts'
 import type { LauncherOsThemeMode } from './launcher-os-assets.ts'
 import { createLauncherLocalTool, LAUNCHER_LOCAL_TOOL_IDS, type LauncherLocalToolId } from './launcher-local-tools.ts'
@@ -50,6 +51,8 @@ import { tockTeamSkin } from '../plugins/skins/src/skins.ts'
 import { installButtonHintPolicy } from '../plugins/shared/button-hints.ts'
 
 type LauncherBridge = LauncherPreloadBridge
+type RenderedLauncherItem = Omit<LauncherPublicResultItem, 'imageKey' | 'imageUrl'> & { imageKey?: string; imageUrl?: string }
+type RenderedLauncherSection = Readonly<{ id: LauncherSearchSection['id']; items: readonly RenderedLauncherItem[] }>
 
 declare global {
   interface Window {
@@ -270,9 +273,11 @@ async function bootstrap(): Promise<void> {
   let revision = 0
   let selectedItemId = ''
   let displayedTerm = ''
-  let currentItems: LauncherPublicResultItem[] = []
-  let currentSections: LauncherSearchSection[] = []
+  let currentItems: RenderedLauncherItem[] = []
+  let currentSections: RenderedLauncherSection[] = []
   let currentResultSetId = ''
+  let pendingImageSearchRevision = 0
+  const pendingResultImagePatches = new Map<string, LauncherResultImagePatch>()
   let actionMenuOpen = false
   let historyOpen = false
   let invoking = false
@@ -303,6 +308,36 @@ async function bootstrap(): Promise<void> {
   let userHudOwner: { extensionId: string; sessionId: string; revision: number; suspended: boolean; popped: boolean } | undefined
   let activeLocalTool: HTMLElement | undefined
   let activeLocalToolId: LauncherLocalToolId | undefined
+
+  const applyResultImagePatch = (patch: LauncherResultImagePatch): void => {
+    if (patch.resultSetId !== currentResultSetId || currentResultSetId === '') return
+    const rows = new Map(currentItems.filter(item => item.sourceExtension === 'User Extensions').map(item => [item.id, item]))
+    const markers = new Map<string, HTMLElement[]>()
+    for (const marker of [...results.querySelectorAll<HTMLElement>('[data-launcher-result-marker]'), ...footerSelection.querySelectorAll<HTMLElement>('[data-launcher-result-marker]')]) {
+      const id = marker.dataset.launcherResultMarker
+      if (id === undefined || marker.dataset.launcherResultSource !== 'User Extensions') continue
+      const matches = markers.get(id) ?? []
+      matches.push(marker); markers.set(id, matches)
+    }
+    for (const entry of patch.items) {
+      const item = rows.get(entry.id)
+      if (!item) continue
+      const asset = entry.asset === undefined ? undefined : patch.assets[entry.asset]
+      if (asset === undefined) delete item.imageUrl
+      else item.imageUrl = asset
+      if (entry.imageKey === undefined) delete item.imageKey
+      else item.imageKey = entry.imageKey
+      for (const marker of markers.get(entry.id) ?? []) updateResultMarker(marker, item)
+    }
+  }
+  bridge.onResultImages?.(patch => {
+    if (patch.resultSetId === currentResultSetId && currentResultSetId !== '') applyResultImagePatch(patch)
+    else if (pendingImageSearchRevision === revision && pendingImageSearchRevision !== 0) {
+      pendingResultImagePatches.delete(patch.resultSetId)
+      pendingResultImagePatches.set(patch.resultSetId, patch)
+      while (pendingResultImagePatches.size > 4) pendingResultImagePatches.delete(pendingResultImagePatches.keys().next().value!)
+    }
+  })
   let surfaceSettings: LauncherSurfaceSettings = Object.freeze({
     doubleClickBehavior: 'invokeSearchResultItem',
     dragAndDropEnabled: false,
@@ -884,6 +919,11 @@ async function bootstrap(): Promise<void> {
   }
 
   const createResultMarker = (item: LauncherPublicResultItem): HTMLImageElement | HTMLSpanElement => {
+    const imageUrl = resultMarkerImageUrl(item)
+    return imageUrl === undefined ? createFallbackResultMarker(item) : createImageResultMarker(item, imageUrl)
+  }
+
+  const resultMarkerImageUrl = (item: LauncherPublicResultItem): string | undefined => {
     const localAsset = Object.hasOwn(LAUNCHER_LOCAL_EXTENSION_ASSET_URLS, item.sourceExtension) && item.imageKey !== undefined
       ? LAUNCHER_LOCAL_EXTENSION_ASSET_URLS[item.sourceExtension as keyof typeof LAUNCHER_LOCAL_EXTENSION_ASSET_URLS]
       : undefined
@@ -891,23 +931,50 @@ async function bootstrap(): Promise<void> {
       ? undefined
       : item.imageKey === 'tockcoder' ? './launcher-assets/tockteam-logo.svg'
       : launcherDiscoveryAssetUrl(item.imageKey) ?? launcherFileSearchAssetUrl(item.imageKey) ?? launcherNetworkAssetUrl(item.imageKey) ?? launcherOsAssetUrl(item.imageKey, appliedThemeMode) ?? launcherTerminalAssetUrl(item.imageKey) ?? launcherWorkflowAssetUrl(item.imageKey) ?? trustedRaycastAssetUrl(item.imageKey)
-    const imageUrl = isLauncherImageUrl(item.imageUrl) ? item.imageUrl : localAsset ?? packagedAsset
-    const marker = imageUrl === undefined ? document.createElement('span') : document.createElement('img')
+    return isLauncherImageUrl(item.imageUrl) ? item.imageUrl : localAsset ?? packagedAsset
+  }
+
+  const createFallbackResultMarker = (item: LauncherPublicResultItem): HTMLSpanElement => {
+    const marker = document.createElement('span')
     marker.className = 'launcher-command-row-icon text-[10px] font-semibold'
     marker.setAttribute('aria-hidden', 'true')
-    if (marker instanceof HTMLImageElement) {
-      marker.alt = ''
-      marker.src = imageUrl!
-      marker.onerror = () => {
-        const fallback = document.createElement('span')
-        fallback.className = marker.className
-        fallback.setAttribute('aria-hidden', 'true')
-        fallback.textContent = item.name.slice(0, 1).toLocaleUpperCase()
-        marker.replaceWith(fallback)
-      }
-    } else if (item.imageKey === 'tocktutor') marker.append(icon(Notebook))
+    marker.dataset.launcherResultMarker = item.id
+    marker.dataset.launcherResultSource = item.sourceExtension
+    if (item.imageKey === 'tocktutor') marker.append(icon(Notebook))
     else marker.textContent = item.name.slice(0, 1).toLocaleUpperCase()
     return marker
+  }
+
+  const createImageResultMarker = (item: LauncherPublicResultItem, imageUrl: string): HTMLImageElement => {
+    const marker = document.createElement('img')
+    marker.className = 'launcher-command-row-icon text-[10px] font-semibold'
+    marker.setAttribute('aria-hidden', 'true')
+    marker.dataset.launcherResultMarker = item.id
+    marker.dataset.launcherResultSource = item.sourceExtension
+    marker.alt = ''
+    marker.src = imageUrl
+    marker.onerror = () => {
+      if (marker.getAttribute('src') !== imageUrl) return
+      marker.replaceWith(createFallbackResultMarker(item))
+    }
+    return marker
+  }
+
+  const updateResultMarker = (marker: HTMLElement, item: LauncherPublicResultItem): void => {
+    const imageUrl = resultMarkerImageUrl(item)
+    if (imageUrl === undefined) {
+      marker.replaceWith(createFallbackResultMarker(item))
+      return
+    }
+    if (!(marker instanceof HTMLImageElement)) {
+      marker.replaceWith(createImageResultMarker(item, imageUrl))
+      return
+    }
+    marker.onerror = () => {
+      if (marker.getAttribute('src') !== imageUrl) return
+      marker.replaceWith(createFallbackResultMarker(item))
+    }
+    marker.src = imageUrl
   }
 
   const createBackgroundRefreshIndicator = (item: LauncherPublicResultItem): HTMLSpanElement | undefined => {
@@ -1216,6 +1283,8 @@ async function bootstrap(): Promise<void> {
     const blocked = () => workflowInteractionBlocked() && !(ownedCommandUpdate && invokingInstalledCommand && !invokingWorkflow && activeCancellation === undefined && !cancellationPending)
     if (blocked()) return false
     const currentRevision = ++revision
+    pendingImageSearchRevision = currentRevision
+    pendingResultImagePatches.clear()
     setStatus(messages().searching, 'muted')
     try {
       const response = await bridge.search(term, {
@@ -1225,10 +1294,14 @@ async function bootstrap(): Promise<void> {
       })
       if (currentRevision !== revision || blocked()) return false
       const previous = selectedItemId
-      currentSections = [...response.sections]
+      currentSections = response.sections.map(section => ({ id: section.id, items: section.items.map(item => ({ ...item })) }))
       currentItems = currentSections.flatMap(section => section.items)
       syncProviderStatuses()
       currentResultSetId = response.resultSetId
+      const pendingPatch = pendingResultImagePatches.get(currentResultSetId)
+      pendingResultImagePatches.clear()
+      pendingImageSearchRevision = 0
+      if (pendingPatch) applyResultImagePatch(pendingPatch)
       selectedItemId = launcherSelectedResultId(currentItems, previous, term !== displayedTerm)
       displayedTerm = term
       search.setAttribute('aria-expanded', String(currentItems.length > 0))
@@ -1243,6 +1316,9 @@ async function bootstrap(): Promise<void> {
       if (currentRevision !== revision || blocked()) return false
       currentItems = []
       currentSections = []
+      currentResultSetId = ''
+      pendingResultImagePatches.clear()
+      pendingImageSearchRevision = 0
       syncProviderStatuses()
       selectedItemId = ''
       search.setAttribute('aria-expanded', 'false')

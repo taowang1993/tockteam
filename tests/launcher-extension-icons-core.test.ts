@@ -103,7 +103,43 @@ test('replacing or resetting choices changes only display images and never resca
   } finally { await core.close() }
 })
 
-test('a changed icon map supersedes pending scan and fallback searches without aborting the scan', async () => {
+test('already-returned rows can refresh and reset their images without another query or new actions', async () => {
+  let scans = 0
+  const withOriginal = inherited('user-raycast:legacy:paint')
+  const { imageUrl: _original, ...generic } = inherited('user-raycast:legacy:generic', 'Generic', { imageKey: 'ueli-command' })
+  const own = inherited('user-raycast:legacy:own', 'Own', { inheritsExtensionIcon: false })
+  const core = createLauncherCoreSearch({ loadIndexedItems: async () => { scans++; return [withOriginal, generic, own] } })
+  try {
+    const result = await core.search('', searchOptions('fuzzysort'))
+    const displayed = result.sections.flatMap(section => section.items)
+    // Before the refresh API existed, the displayed frozen rows stayed unchanged.
+    const refresh = () => (core as typeof core & {
+      projectExtensionResultImages?: (items: readonly LauncherInternalResultItem[]) => readonly LauncherInternalResultItem[]
+    }).projectExtensionResultImages?.(displayed) ?? displayed
+    core.replaceExtensionIcons([{ installationId: 'legacy', imageUrl: chosen }])
+    const changed = refresh()
+    assert.equal(rowById(changed, withOriginal.id)?.imageUrl, chosen)
+    assert.equal(rowById(changed, generic.id)?.imageUrl, chosen)
+    assert.equal(rowById(changed, own.id)?.imageUrl, original)
+    for (const row of changed) {
+      const previous = rowById(displayed, row.id)!
+      assert.equal(row.defaultAction, previous.defaultAction)
+      assert.equal(row.additionalActions, previous.additionalActions)
+    }
+    const chosenRows = changed
+    core.replaceExtensionIcons([])
+    const reset = (core as typeof core & {
+      projectExtensionResultImages?: (items: readonly LauncherInternalResultItem[]) => readonly LauncherInternalResultItem[]
+    }).projectExtensionResultImages?.(chosenRows) ?? chosenRows
+    assert.equal(rowById(reset, withOriginal.id)?.imageUrl, original)
+    assert.equal(rowById(reset, generic.id)?.imageUrl, undefined)
+    assert.equal(rowById(reset, generic.id)?.imageKey, 'ueli-command')
+    assert.equal(scans, 1)
+    assert.equal(rowById(displayed, withOriginal.id)?.imageUrl, original, 'returned snapshots remain immutable')
+  } finally { await core.close() }
+})
+
+test('a changed icon map updates pending scan and fallback searches without aborting inventory', async () => {
   let releaseScan!: (rows: readonly LauncherInternalResultItem[]) => void
   let releaseFallback!: (rows: readonly LauncherInternalResultItem[]) => void
   let signal: AbortSignal | undefined
@@ -123,16 +159,15 @@ test('a changed icon map supersedes pending scan and fallback searches without a
     assert.ok(signal)
     core.replaceExtensionIcons([{ installationId: 'legacy', imageUrl: updated }])
     assert.equal(signal.aborted, false, 'icon changes do not cancel provider indexing')
-    const supersededScan = assert.rejects(scanning, /superseded/u)
-    releaseScan([row]); await supersededScan
-    assert.equal((await core.search('', options)).sections[0]!.items[0]!.imageUrl, updated)
+    releaseScan([row])
+    assert.equal((await scanning).sections[0]!.items[0]!.imageUrl, updated)
 
     const pendingFallback = core.search('fallback query', options)
     await fallbackStarted.promise
     core.replaceExtensionIcons([{ installationId: 'legacy', imageUrl: chosen }])
-    const superseded = assert.rejects(pendingFallback, /superseded/u)
+    core.replaceExtensionIcons([])
     releaseFallback([inherited('user-raycast:legacy:fallback', 'Fallback')])
-    await superseded
+    assert.equal((await pendingFallback).sections.find(section => section.id === 'fallbacks')!.items[0]!.imageUrl, original)
   } finally { releaseScan([row]); releaseFallback([]); await core.close() }
 })
 
@@ -157,7 +192,7 @@ test('an unchanged map keeps an in-flight query current and the completed result
   } finally { release([]); await core.close() }
 })
 
-test('visibility still filters hidden commands and map changes retire stale favorite actions', async () => {
+test('visibility filters hidden commands while icon changes preserve valid core actions', async () => {
   const hidden = inherited('user-raycast:legacy:hidden')
   const favorite = inherited('user-raycast:legacy:favorite')
   const core = createLauncherCoreSearch({
@@ -176,11 +211,14 @@ test('visibility still filters hidden commands and map changes retire stale favo
     assert.equal(item.imageUrl, chosen)
     const action = item.additionalActions!.find(candidate => candidate.handlerKey === LAUNCHER_CORE_ACTION_HANDLERS.removeFavorite)!
     core.replaceExtensionIcons([{ installationId: 'legacy', imageUrl: updated }])
-    await assert.rejects(core.executeAction({
+    assert.equal(await core.executeAction({
       actionId: 'launcher-action:stale', argument: action.argument, expiresAt: Date.now() + 1000,
       handlerKey: action.handlerKey, hideWindowAfterInvocation: false, owner: { role: 'launcher', webContentsId: 1 },
       requiresConfirmation: false, resultSetId: 'launcher-results:1', sourceExtension: 'TockTeam',
-    }), /unknown|changed/u)
+    }), true)
+    const after = await core.search('', searchOptions('fuzzysort'))
+    assert.equal(after.before.length, 0, 'the still-valid favorite action completed')
+    assert.equal(after.sections.flatMap(section => section.items).find(row => row.id === favorite.id)!.imageUrl, updated)
   } finally { await core.close() }
 })
 

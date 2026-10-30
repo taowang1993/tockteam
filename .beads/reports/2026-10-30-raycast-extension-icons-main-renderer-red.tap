@@ -1,0 +1,50 @@
+✖ late command image patches update existing compact rows without rerendering (68.517459ms)
+✖ late command image patches update existing detailed rows without rerendering (26.904291ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 481.468875
+
+✖ failing tests:
+
+test at tests/launcher-result-images-renderer.test.ts:35:3
+✖ late command image patches update existing compact rows without rerendering (68.517459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jwS8AAAAASUVORK5CYII='
+  - 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8AABQMBgBq4qAAAAABJRU5ErkJggg=='
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-result-images-renderer.test.ts:46:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jwS8AAAAASUVORK5CYII=',
+    expected: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8AABQMBgBq4qAAAAABJRU5ErkJggg==',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/launcher-result-images-renderer.test.ts:35:3
+✖ late command image patches update existing detailed rows without rerendering (26.904291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jwS8AAAAASUVORK5CYII='
+  - 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8AABQMBgBq4qAAAAABJRU5ErkJggg=='
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-result-images-renderer.test.ts:46:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jwS8AAAAASUVORK5CYII=',
+    expected: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8AABQMBgBq4qAAAAABJRU5ErkJggg==',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

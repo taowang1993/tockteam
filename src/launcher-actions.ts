@@ -206,6 +206,12 @@ export class LauncherActionStore {
     return Object.freeze({ items: Object.freeze(items), resultSetId })
   }
 
+  /** Display updates may observe the current frame without renewing or issuing actions. */
+  currentResultSet(owner: LauncherActionOwner): string | undefined {
+    assertOwner(owner)
+    return this.currentResultSets.get(ownerKey(owner))
+  }
+
   /** Read-only metadata uses the same unconsumed action lease as invocation. */
   inspect(input: Readonly<{ actionId: string; owner: LauncherActionOwner; resultSetId: string }>): LauncherActionRecord {
     if (typeof input.resultSetId !== 'string' || !RESULT_SET_ID_PATTERN.test(input.resultSetId) || input.resultSetId.length > MAX_RESULT_SET_ID_LENGTH) throw new Error('Malformed launcher result set ID')

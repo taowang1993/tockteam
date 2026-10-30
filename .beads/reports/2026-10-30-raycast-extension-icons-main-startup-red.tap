@@ -1,0 +1,17 @@
+✖ startup icon publication does not supersede a query already loading extension commands (77.674333ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.2955
+
+✖ failing tests:
+
+test at tests/user-raycast-extension-icons-main.test.ts:202:1
+✖ startup icon publication does not supersede a query already loading extension commands (77.674333ms)
+  Error: TockLauncher search was superseded
+      at search (file:///Users/taowang/projects/tockteam/src/launcher-core-search.ts:352:68)
+      at async file:///Users/taowang/projects/tockteam/src/launcher-core-search.ts:671:93

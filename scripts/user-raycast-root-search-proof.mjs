@@ -12,6 +12,17 @@ export function rootSearchMainBindings(part = 'search') {
       && ts.isCallExpression(node.initializer) && node.initializer.expression.getText(source) === 'createUserRaycastLauncherSearch') found.push(node.initializer.getText(source))
     if (part === 'fallback-store' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'commandFallbacks'
       && ts.isCallExpression(node.initializer) && node.initializer.expression.getText(source) === 'createLauncherCommandFallbackStore') found.push(node.initializer.getText(source))
+    if (part === 'appearance-store' && ts.isPropertyAssignment(node) && node.name.getText(source) === 'extensionAppearance'
+      && ts.isCallExpression(node.initializer) && node.initializer.expression.getText(source) === 'createLauncherExtensionAppearanceStore') found.push(node.initializer.getText(source))
+    if (part === 'icon-assets' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastIconAssets') found.push(node.initializer.getText(source))
+    if (part === 'result-images' && ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken
+      && node.left.getText(source) === 'launcherResultImages') found.push(node.right.getText(source))
+    if (part === 'image-publication' && ts.isCallExpression(node) && node.expression.getText(source) === 'registerLauncherIpcHandlers') {
+      for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'onPublished') found.push(property.initializer.getText(source))
+    }
+    if ((part === 'persistent-sync' || part === 'flush') && ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken
+      && node.left.getText(source) === (part === 'flush' ? 'launcherCoreFlush' : 'launcherPersistentSetsSync')
+      && ts.isArrowFunction(node.right)) found.push(node.right.getText(source))
     if (part === 'actions' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'actions' && ts.isNewExpression(node.initializer) && node.initializer.expression.getText(source) === 'LauncherActionStore') found.push(node.initializer.getText(source))
     if (part === 'execute' && ts.isNewExpression(node) && node.expression.getText(source) === 'LauncherActionStore') {
       for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'execute') found.push(property.initializer.getText(source))

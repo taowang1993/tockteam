@@ -1,0 +1,400 @@
+✔ launcher actions are opaque, owner-bound, expiring, replaced, and single-use (1.277875ms)
+✔ source-specific action TTLs keep deterministic fixture expiry scoped to one provider (0.167875ms)
+✔ explicit cancellation is owner- and result-set-bound and single-use (22.21875ms)
+✔ active actions fence publication without invalidating their result set (2.347667ms)
+✔ owner cleanup removes consumed active actions while their effect is settling (1.117125ms)
+✔ only successfully completed default actions report their item identity (0.697333ms)
+✔ usage observation failures do not fail a successful invocation (0.115334ms)
+✔ successful default actions remain observable after invalidation clears active actions (0.108292ms)
+✔ denied default action completions do not report usage (0.174958ms)
+✔ invocation resolves with in-memory Recent while ranking persistence is deferred (7.93875ms)
+✔ canceled default actions do not report successful usage (0.362ms)
+✔ cancellation suppresses usage even when the effect settles successfully (0.538166ms)
+✔ failed launcher effects are consumed and owner cleanup removes pending actions (0.222458ms)
+✔ concurrent first searches share one scan without returning stale results (2.83325ms)
+✔ core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions (16.586333ms)
+✔ a calculator answer leads matching files but hides unrelated matches and commands (0.551459ms)
+✔ calculation also matches indexed filenames without the math symbols (0.2115ms)
+✔ symbolic calculations still show matching files when other results fill the limit (0.372458ms)
+✔ calculator remains available when file search finds no matches (0.167459ms)
+✔ excluding a calculator answer leaves ordinary search choices available (0.370834ms)
+✔ both search engines find macOS app aliases while keeping exact displayed names first (1.086875ms)
+✔ typed matches use launch history only to break equal-quality ties for both engines (2.299833ms)
+✔ typed search does not repeat an indexed File Search action as an instant suggestion (0.655541ms)
+✔ a one-off browser address cannot be pinned, hidden, or saved in usage history (0.207416ms)
+✔ core exclusions suppress instant results in both provider positions (0.119667ms)
+✔ empty search publishes decayed recent items before deduplicated command and application sections (0.362ms)
+✔ empty search publishes ordered pinned, command, and application sections without content flood (0.210625ms)
+✔ successful usage updates the opening screen before persistence settles (0.169584ms)
+✔ core search serializes a stale in-flight index write before publishing the newest write (11.235333ms)
+✔ empty core search surfaces indexed provider status after rescan (0.284958ms)
+✔ core search surfaces bounded instant provider status (0.117625ms)
+✔ core search keeps newest instant status and index persistence after races and failures (0.3495ms)
+✔ core search persists a queued snapshot after its successor fails (8.359458ms)
+✔ favorite persistence remains unique when settings are synchronized during the write (0.346625ms)
+✔ core search serializes concurrent favorite and exclusion persistence (0.846916ms)
+✔ persisted cache cannot publish actions when current providers fail validation (0.267833ms)
+✔ rescan start immediately revokes core actions from the previous generation (0.2025ms)
+✔ core flush waits for accepted rescans and close fences new work (0.770375ms)
+✔ core parent cancellation fences a delayed rescan commit (0.404042ms)
+✔ core search rejects slow instant results from a superseded index generation (0.733708ms)
+✔ excluding a pinned item does not restore it when another item is pinned (0.268584ms)
+✔ invalidating the first search cannot publish unvalidated cached items (0.135125ms)
+✔ both engines overlay only exact inheriting extension command IDs in indexed and opening-screen results (9.825625ms)
+✔ replacing or resetting choices changes only display images and never rescans or aborts inventory (0.382625ms)
+✔ already-returned rows can refresh and reset their images without another query or new actions (0.31475ms)
+✔ a changed icon map updates pending scan and fallback searches without aborting inventory (0.480208ms)
+✔ an unchanged map keeps an in-flight query current and the completed result uses the current icon (0.417292ms)
+✔ visibility filters hidden commands while icon changes preserve valid core actions (0.826083ms)
+✔ public action snapshots omit the private inheritance marker and preserve icon and action authority (0.752958ms)
+✔ a queued Main search action cannot restore a saved text choice removed by a newer settings update (372.850208ms)
+✔ the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state (232.117416ms)
+✔ favorite moves dispatch through published actions and retain the selected result (138.250584ms)
+✔ moving a favorite swaps visible neighbors and preserves hidden and unavailable saved slots (13.645334ms)
+✔ replacing saved order revokes a move from the preceding favorites screen (0.609875ms)
+✔ fuzzysort offers moves only between the favorites visible on the empty screen (0.829916ms)
+✔ Fuse.js offers moves only between the favorites visible on the empty screen (0.990375ms)
+✔ a failed favorite move retains the displayed order and a fresh retry can save (0.368958ms)
+✔ favorite moves wait for persistence and retire other moves from the preceding screen (0.340416ms)
+✔ rescan retires a move without modifying saved favorites (0.273708ms)
+✔ invalidate retires a move without modifying saved favorites (0.159416ms)
+✔ visibility retires a move without modifying saved favorites (0.148417ms)
+✔ close retires a move without modifying saved favorites (0.149167ms)
+✔ a favorite move cannot be retargeted by changing its direction or argument (0.244625ms)
+✔ a fallback sends the original search text transiently without adding it to enabled history (118.0995ms)
+✔ removing an unavailable fallback also keeps its query out of search history (44.126625ms)
+✔ an installed command reveals bounded fields and Enter focuses a missing required value (43.714584ms)
+✔ failed invocation keeps draft values and password for a fresh retry, then success clears the password (39.784833ms)
+✔ view launch opens the existing extension view and repeated submits are single-flight (39.051875ms)
+✔ no-view launch keeps the launcher root visible and blocks a second invocation while pending (28.475333ms)
+✔ a no-view search command presents its toast and acknowledges it while root search stays visible (29.805125ms)
+✔ image observation receives only a successfully published owner frame and cannot break its actions (1.713959ms)
+✔ launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes (0.642666ms)
+✔ workflow invocation fences a pending search while preserving cancellation (0.348791ms)
+✔ launcher IPC rechecks ownership after search and maps expiry without exposing internals (0.184333ms)
+✔ overlay operations hide downstream path errors (1.017917ms)
+✔ launcher preload forwards validated theme events and ignores stale revisions (14.670791ms)
+✔ launcher preload exposes only the finite renderer operations still used by the launcher (1.977792ms)
+✔ surface projection has bounded locale, appearance, interaction, and provider status facts (1.29975ms)
+✔ launcher surface defaults match the Tockbot search chrome (0.08725ms)
+✔ launcher shortcut matching requires exact modifiers and supports finite provider shortcuts (0.126791ms)
+✔ the launcher capture boundary preserves IME defaults before root and nested tool handlers (0.155125ms)
+✔ reopening clears a revoked trusted command instead of focusing its stale view (0.080333ms)
+✔ startup theme and focus updates do not duplicate the first search (0.196834ms)
+✔ programmatic launcher scrolling is instant when reduced motion is active (0.045667ms)
+✔ new calculations select their copy result without stealing later keyboard selection (0.06375ms)
+✔ calculator uses the typed expression and main-owned answer in an accessible card (0.233333ms)
+✔ root command UI uses one shared Raycast-like visual recipe (0.216416ms)
+✖ launcher renderer consumes only finite main-owned result sections (0.898625ms)
+✔ launcher sections keep localized accessible headings and keyboard traversal order (0.12775ms)
+✔ launcher renderer guards hidden tool focus from result shortcuts (0.043833ms)
+✔ launcher menus expose normalized shortcuts and focusable empty history (0.10025ms)
+✔ status row shows only relevant failures and collapses when empty (0.044625ms)
+✔ document pointer dismissal preserves tool menu pointer activation (0.128209ms)
+✔ action-menu activation closes the history menu (0.098ms)
+✔ long result and action labels retain an inspection affordance (0.046042ms)
+✔ every catalog row has an explicit renderer disposition (0.124167ms)
+✔ workflow success refreshes consumed actions before allowing another invocation (96.407834ms)
+✔ workflow failure refreshes consumed actions before allowing another invocation (46.653584ms)
+✔ workflow cancel refreshes consumed actions before allowing another invocation (37.735542ms)
+✔ result image patch snapshots a chosen local asset and freezes detached nested data (1.0375ms)
+✔ result image patch supports renderer-keyed assets and reset rows with no asset fields (0.200625ms)
+✔ result image patch enforces asset, item, identity, and PNG data URL bounds (1.677208ms)
+✔ result image patch rejects malformed selectors, image keys, URLs, duplicate IDs, and authority fields (0.196584ms)
+✔ result image patch rejects getters, sparse and exotic arrays, symbols, and hostile traps without evaluating getters (0.163708ms)
+✔ preload accepts only bounded image packets and isolates removable subscribers without new authority (8.911959ms)
+✔ late command image patches update existing compact rows without rerendering (111.119959ms)
+✔ late command image patches update existing detailed rows without rerendering (49.49525ms)
+✔ an image patch received before the matching search response is applied to that response (28.46ms)
+✔ failed searches discard image patches waiting for their result nonce (23.934208ms)
+✔ image observers repaint published frames with deduplicated pixels and preserve action leases (17.678875ms)
+✔ image observers reject replaced and cleared result sets, including a replacement during projection (0.428958ms)
+✔ each image event is a complete current image snapshot so the latest event supersedes earlier events (0.261ms)
+✔ image observers bound owners and rows and release cleared, closed, or failed deliveries (7.450125ms)
+✔ invalid pixel projections and projection failures do not affect action publication (0.312583ms)
+✔ root rows show safe refresh status in compact layout without changing selection or actions (141.958667ms)
+✔ root rows show safe refresh status in detailed layout without changing selection or actions (63.785375ms)
+✔ the actual Main appearance-store binding prepares non-reset icons before persistence (69.906959ms)
+✔ actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan (244.354667ms)
+✔ non-Mac Main initialization avoids the artwork renderer and service factory (19.539542ms)
+✔ startup icon publication does not supersede a query already loading extension commands (39.320291ms)
+✔ actual Main refreshes late chosen and reset images only for the current registered result owner (87.063083ms)
+✔ the actual Main flush closes and drains the injected extension icon service (23.284416ms)
+✔ an early fetch cleanup failure still drains icon work and preserves the original error (24.233167ms)
+✔ Main cleanup succeeds normally and retains both independent failures (33.376333ms)
+✔ indexed command rows expose original admitted extension and own artwork through the injected scan (34.801792ms)
+✔ saved fallback rows keep original artwork while core choices overlay and reset without reindexing (29.020625ms)
+✔ normalization failures and invalid image URLs are soft and do not leak image details (32.759125ms)
+✔ disabled command inventory stays absent and hidden rows remain filtered after icon enrichment (29.734334ms)
+✔ a warm pixel cache cannot bypass fresh installed-byte admission or action resolution (42.228166ms)
+✔ a canceled scan can share renderer work with a newer live scan without publishing stale rows (26.432709ms)
+✔ ordinary production search offers enabled installed view commands without importing code or selecting them (126.151625ms)
+✔ ordinary production search offers enabled installed no-view commands without importing code or selecting them (120.232875ms)
+ℹ tests 132
+ℹ suites 0
+ℹ pass 131
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 986.75675
+
+✖ failing tests:
+
+test at tests/launcher-renderer-contract.test.ts:151:1
+✖ launcher renderer consumes only finite main-owned result sections (0.898625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /currentSections = \[\.\.\.response\.sections\]/u. Input:
+  
+  "import { isLauncherExtensionId, launcherProviderAlerts } from './launcher-extension-settings.ts'\n" +
+    "import { launcherCalculatorCaptions, launcherCalculatorDisplayAnswer } from './launcher-calculator-caption.ts'\n" +
+    "import { createTrustedRaycastView } from './trusted-raycast-renderer.ts'\n" +
+    "import { createUserRaycastView } from './user-raycast-renderer.ts'\n" +
+    "import { createUserRaycastPreferencesDialog } from './launcher-user-raycast-preferences.ts'\n" +
+    "import { createLauncherCommandInputs } from './launcher-command-inputs.ts'\n" +
+    "import { isUserRaycastViewMessage } from './user-raycast-contract.ts'\n" +
+    "import { createTrustedRaycastFirstUseView, createTrustedRaycastTrustView } from './trusted-raycast-trust-view.ts'\n" +
+    "import { trustedRaycastCommands, trustedRaycastSetupId, trustedRaycastAssetUrl, TRUSTED_RAYCAST_TRUST_RESULT_ID } from './trusted-raycast-catalog.ts'\n" +
+    'import {\n' +
+    '  ArrowRight,\n' +
+    '  CircleAlert,\n' +
+    '  History as HistoryIcon,\n' +
+    '  Notebook,\n' +
+    '  Search,\n' +
+    '  Star,\n' +
+    '  StarOff,\n' +
+    '  Trash2,\n' +
+    '  createElement,\n' +
+    "} from 'lucide'\n" +
+    "import type { IconNode } from 'lucide'\n" +
+    "import type { LauncherPublicAction, LauncherPublicResultItem } from './launcher-actions.ts'\n" +
+    'import {\n' +
+    '  LAUNCHER_HIDE_WINDOW_ON_DEFAULT,\n' +
+    '  launcherEffectiveScrollBehavior,\n' +
+    '  launcherSelectedResultId,\n' +
+    '  launcherShortcutAriaLabel,\n' +
+    '  launcherShortcutMatches,\n' +
+    '  type LauncherSearchSection,\n' +
+    '  type LauncherInvokeResult,\n' +
+    '  type LauncherSurfacePlatform,\n' +
+    '  type LauncherSurfaceSettings,\n' +
+    "} from './launcher-contract.ts'\n" +
+    "import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'\n" +
+    "import type { LauncherResultImagePatch } from './launcher-result-images-contract.ts'\n" +
+    "import { launcherOriginalThemeTokens, type LauncherThemeProjection } from './launcher-theme.ts'\n" +
+    "import type { LauncherOsThemeMode } from './launcher-os-assets.ts'\n" +
+    "import { createLauncherLocalTool, LAUNCHER_LOCAL_TOOL_IDS, type LauncherLocalToolId } from './launcher-local-tools.ts'\n" +
+    "import { createLauncherFileSearchTool } from './launcher-file-search-tool.ts'\n" +
+    "import { createLauncherNetworkExtensionTool } from './launcher-network-extension-tool.ts'\n" +
+    "import { LAUNCHER_LOCAL_EXTENSION_ASSET_URLS } from './launcher-local-extension-assets.ts'\n" +
+    "import { launcherDiscoveryAssetUrl } from './launcher-discovery-assets.ts'\n" +
+    "import { launcherFileSearchAssetUrl } from './launcher-file-search-assets.ts'\n" +
+    "import { launcherNetworkAssetUrl } from './launcher-network-assets.ts'\n" +
+    "import { launcherOsAssetUrl } from './launcher-os-assets.ts'\n" +
+    "import { launcherTerminalAssetUrl } from './launcher-terminal-assets.ts'\n" +
+    "import { launcherWorkflowAssetUrl } from './launcher-workflow-assets.ts'\n" +
+    "import { isLauncherImageUrl } from './launcher-image-url.ts'\n" +
+    "import type { LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'\n" +
+    "import { tockTeamSkin } from '../plugins/skins/src/skins.ts'\n" +
+    "import { installButtonHintPolicy } from '../plugins/shared/button-hints.ts'\n" +
+    '\n' +
+    'type LauncherBridge = LauncherPreloadBridge\n' +
+    "type RenderedLauncherItem = Omit<LauncherPublicResultItem, 'imageKey' | 'imageUrl'> & { imageKey?: string; imageUrl?: string }\n" +
+    "type RenderedLauncherSection = Readonly<{ id: LauncherSearchSection['id']; items: readonly RenderedLauncherItem[] }>\n" +
+    '\n' +
+    'declare global {\n' +
+    '  interface Window {\n' +
+    '    tockteamLauncher?: LauncherBridge\n' +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    "const FOCUS_SEARCH_EVENT = 'tockteam-launcher-focus-search'\n" +
+    '\n' +
+    'type LauncherMessages = Readonly<{\n' +
+    '  actions: string\n' +
+    '  actionsFor: string\n' +
+    '  applications: string\n' +
+    '  cancel: string\n' +
+    '  commands: string\n' +
+    '  cancelFailed: string\n' +
+    '  canceling: string\n' +
+    '  canceled: string\n' +
+    '  cancelWorkflow: string\n' +
+    '  calculator: string\n' +
+    '  copyAnswer: string\n' +
+    '  equals: string\n' +
+    '  files: string\n' +
+    '  fileSearchUnavailable: string\n' +
+    '  indexed: (count: number) => string\n' +
+    '  invokeFailed: (action: string) => string\n' +
+    '  invoking: (action: string) => string\n' +
+    '  history: string\n' +
+    '  noHistory: string\n' +
+    '  noResults: string\n' +
+    '  openCommand: string\n' +
+    '  pinned: string\n' +
+    '  providerState: (state: string) => string\n' +
+    '  recent: string\n' +
+    '  refreshed: string\n' +
+    '  results: string\n' +
+    '  fallbacks: string\n' +
+    '  search: string\n' +
+    '  searching: string\n' +
+    '  unavailable: string\n' +
+    '}>\n' +
+    '\n' +
+    "const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Object.freeze({\n" +
+    '  en: Object.freeze({\n' +
+    "    actions: 'Actions',\n" +
+    "    actionsFor: 'Actions for',\n" +
+    "    applications: 'Applications',\n" +
+    "    cancel: 'Cancel',\n" +
+    "    commands: 'Commands',\n" +
+    "    cancelFailed: 'Workflow could not be canceled.',\n" +
+    "    canceling: 'Canceling workflow…',\n" +
+    "    canceled: 'Workflow canceled.',\n" +
+    "    cancelWorkflow: 'Cancel workflow',\n" +
+    "    calculator: 'Calculator',\n" +
+    "    copyAnswer: 'Copy Answer',\n" +
+    "    equals: 'equals',\n" +
+    "    files: 'Files',\n" +
+    "    fileSearchUnavailable: 'Local extension settings are unavailable.',\n" +
+    "    history: 'History',\n" +
+    '    indexed: (count: number) => `${count} indexed destinations`,\n' +
+    '    invokeFailed: (action: string) => `${action} could not be completed.`,\n' +
+    '    invoking: (action: string) => `${action}…`,\n' +
+    "    noHistory: 'No Recent Searches',\n" +
+    "    noResults: 'No TockTeam destinations found.',\n" +
+    "    openCommand: 'Open Command',\n" +
+    "    refreshed: 'Results Refreshed. Try Again.',\n" +
+    "    pinned: 'Pinned',\n" +
+    '    providerState: (state: string) => state,\n' +
+    "    recent: 'Recent',\n" +
+    "    results: 'Results',\n" +
+    "    fallbacks: 'Use Search Text With',\n" +
+    "    search: 'Search TockTeam',\n" +
+    "    unavailable: 'TockLauncher destinations are unavailable.',\n" +
+    "    searching: 'Searching…',\n" +
+    '  }),\n' +
+    '  zh: Object.freeze({\n' +
+    "    actions: '操作',\n" +
+    "    actionsFor: '操作：',\n" +
+    "    applications: '应用程序',\n" +
+    "    cancel: '取消',\n" +
+    "    commands: '命令',\n" +
+    "    cancelFailed: '无法取消工作流。',\n" +
+    "    canceling: '正在取消工作流…',\n" +
+    "    canceled: '工作流已取消。',\n" +
+    "    cancelWorkflow: '取消工作流',\n" +
+    "    calculator: '计算器',\n" +
+    "    copyAnswer: '复制答案',\n" +
+    "    equals: '等于',\n" +
+    "    files: '文件',\n" +
+    "    fileSearchUnavailable: '本地扩展设置不可用。',\n" +
+    "    history: '历史',\n" +
+    '    indexed: (count: number) => `${count} 个已索引目标`,\n' +
+    '    invokeFailed: (action: string) => `${action} 无法完成。`,\n' +
+    '    invoking: (action: string) => `${action}…`,\n' +
+    "    noHistory: '没有最近搜索',\n" +
+    "    noResults: '未找到 TockTeam 目标。',\n" +
+    "    openCommand: '打开命令',\n" +
+    "    refreshed: '结果已刷新，请重试。',\n" +
+    "    pinned: '置顶',\n" +
+    "    providerState: (state: string) => ({ disabled: '已禁用', unavailable: '不可用', unsupported: '不支持', ready: '就绪' } as Record<string, string>)[state] ?? state,\n" +
+    "    recent: '最近',\n" +
+    "    results: '结果',\n" +
+    "    fallbacks: '将搜索内容用于',\n" +
+    "    search: '搜索 TockTeam',\n" +
+    "    unavailable: 'TockLauncher 目标不可用。',\n" +
+    "    searching: '正在搜索…',\n" +
+    '  }),\n' +
+    '})\n' +
+    '\n' +
+    "let focusSearchHandler = (): void => { document.getElementById('launcher-search')?.focus() }\n" +
+    'document.addEventListener(FOCUS_SEARCH_EVENT, () => { focusSearchHandler() })\n' +
+    '\n' +
+    'let appliedThemeTokens = new Set<string>()\n' +
+    'let appliedThemeRevision = -1\n' +
+    "let appliedThemeMode: LauncherOsThemeMode = 'light'\n" +
+    'let launcherThemeRerender: (() => void) | undefined\n' +
+    '\n' +
+    'function applyLauncherTheme(projection: LauncherThemeProjection): void {\n' +
+    '  if (projection.revision < appliedThemeRevision) return\n' +
+    '  appliedThemeRevision = projection.revision\n' +
+    '  appliedThemeMode = projection.mode\n' +
+    '  const root = document.documentElement\n' +
+    '  root.style.colorScheme = projection.mode\n' +
+    '  if (projection.skinId === null) delete root.dataset.tockteamSkin\n' +
+    '  else root.dataset.tockteamSkin = projection.skinId\n' +
+    '  for (const token of appliedThemeTokens) root.style.removeProperty(token)\n' +
+    '  appliedThemeTokens = new Set<string>()\n' +
+    '  const skin = projection.skinId === null ? undefined : tockTeamSkin(projection.skinId)\n' +
+    '  for (const [token, value] of Object.entries(skin?.palettes[projection.mode].tokens ?? launcherOriginalThemeTokens(projection.mode))) {\n' +
+    '    root.style.setProperty(token, value)\n' +
+    '    appliedThemeTokens.add(token)\n' +
+    '  }\n' +
+    '  launcherThemeRerender?.()\n' +
+    '}\n' +
+    '\n' +
+    'function setReady(ready: boolean): void {\n' +
+    '  const value = String(ready)\n' +
+    '  document.documentElement.dataset.launcherReady = value\n' +
+    '  if (document.body !== null) document.body.dataset.launcherReady = value\n' +
+    "  document.getElementById('launcher-root')?.setAttribute('data-launcher-ready', value)\n" +
+    '}\n' +
+    '\n' +
+    'function icon(definition: IconNode): SVGSVGElement {\n' +
+    '  const svg = createElement(definition) as SVGSVGElement\n' +
+    "  svg.setAttribute('width', '18')\n" +
+    "  svg.setAttribute('height', '18')\n" +
+    "  svg.setAttribute('aria-hidden', 'true')\n" +
+    "  svg.classList.add('size-[18px]', 'shrink-0')\n" +
+    '  return svg\n' +
+    '}\n' +
+    '\n' +
+    'function createLauncherShortcut(shortcut: string): HTMLSpanElement {\n' +
+    '  const normalized = shortcut\n' +
+    "    .replace('Cmd', '⌘')\n" +
+    "    .replace('Shift', '⇧')\n" +
+    "    .replace('Alt', '⌥')\n" +
+    "    .replace('Enter', '↵')\n" +
+    "    .replace('Backspace', '⌫')\n" +
+    "    .replace('Delete', 'Del')\n" +
+    "  const wrapper = document.createElement('span')\n" +
+    "  wrapper.className = 'inline-flex shrink-0 items-center gap-px'\n" +
+    "  wrapper.setAttribute('aria-hidden', 'true')\n" +
+    "  for (const part of normalized.split('+')) {\n" +
+    "    const key = document.createElement('kbd')\n" +
+    "    key.className = 'inline-grid box-border h-4 min-w-4 place-items-center rounded-[3px] border border-[color-mix(in_srgb,var(--dsw-alias-label-primary,CanvasText)_12%,var(--dsw-alias-border-l1,CanvasText))] bg-[color-mix(in_srgb,var(--dsw-alias-label-primary,CanvasText)_9%,transparent)] px-[1.5px] font-sans text-[9px] leading-none text-[var(--dsw-alias-label-secondary,CanvasText)] shadow-[0_1px_0_0_var(--dsw-alias-border-l1,CanvasText)]'\n" +
+    '    key.textContent = part\n' +
+    '    wrapper.append(key)\n' +
+    '  }\n' +
+    '  return wrapper\n' +
+    '}\n' +
+    '\n' +
+    'async function bootstrap(): Promise<void> {\n' +
+    "  const root = document.getElementById('launcher-root') as HTMLElement\n" +
+    "  const search = document.getElementById('launcher-search') as HTMLInputElement\n" +
+    "  const searchForm = document.getElementById('launcher-search-form') as HTMLElement\n" +
+    "  const searchIcon = document.getElementById('launcher-search-icon') as HTMLElement\n" +
+    "  const results = document.getElementById('launcher-results') as HTMLUListElement\n" +
+    "  const status = document.getElementById('launcher-status') as HTMLElement\n" +
+    "  const providerStatuses = document.getElementById('launcher-provider-statuses') as HTMLElement\n" +
+    "  const historyToggle = document.getElementById('launcher-history-toggle') as HTMLButtonElement\n" +
+    "  const localExtensions = document.getElementById('launcher-local-extensions') as HTMLButtonElement\n" +
+    "  const historyPanel = document.getElementById('launcher-history') as HTMLElement\n" +
+    '  const deta'... 64566 more characters
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-renderer-contract.test.ts:152:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "import { isLauncherExtensionId, launcherProviderAlerts } from './launcher-extension-settings.ts'\nimport { launcherCalculatorCaptions, launcherCalculatorDisplayAnswer } from './launcher-calculator-caption.ts'\nimport { createTrustedRaycastView } from './trusted-raycast-renderer.ts'\nimport { createUserRaycastView } from './user-raycast-renderer.ts'\nimport { createUserRaycastPreferencesDialog } from './launcher-user-raycast-preferences.ts'\nimport { createLauncherCommandInputs } from './launcher-command-inputs.ts'\nimport { isUserRaycastViewMessage } from './user-raycast-contract.ts'\nimport { createTrustedRaycastFirstUseView, createTrustedRaycastTrustView } from './trusted-raycast-trust-view.ts'\nimport { trustedRaycastCommands, trustedRaycastSetupId, trustedRaycastAssetUrl, TRUSTED_RAYCAST_TRUST_RESULT_ID } from './trusted-raycast-catalog.ts'\nimport {\n  ArrowRight,\n  CircleAlert,\n  History as HistoryIcon,\n  Notebook,\n  Search,\n  Star,\n  StarOff,\n  Trash2,\n  createElement,\n} from 'lucide'\nimport type { IconNode } from 'lucide'\nimport type { LauncherPublicAction, LauncherPublicResultItem } from './launcher-actions.ts'\nimport {\n  LAUNCHER_HIDE_WINDOW_ON_DEFAULT,\n  launcherEffectiveScrollBehavior,\n  launcherSelectedResultId,\n  launcherShortcutAriaLabel,\n  launcherShortcutMatches,\n  type LauncherSearchSection,\n  type LauncherInvokeResult,\n  type LauncherSurfacePlatform,\n  type LauncherSurfaceSettings,\n} from './launcher-contract.ts'\nimport type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'\nimport type { LauncherResultImagePatch } from './launcher-result-images-contract.ts'\nimport { launcherOriginalThemeTokens, type LauncherThemeProjection } from './launcher-theme.ts'\nimport type { LauncherOsThemeMode } from './launcher-os-assets.ts'\nimport { createLauncherLocalTool, LAUNCHER_LOCAL_TOOL_IDS, type LauncherLocalToolId } from './launcher-local-tools.ts'\nimport { createLauncherFileSearchTool } from './launcher-file-search-tool.ts'\nimport { createLauncherNetworkExtensionTool } from './launcher-network-extension-tool.ts'\nimport { LAUNCHER_LOCAL_EXTENSION_ASSET_URLS } from './launcher-local-extension-assets.ts'\nimport { launcherDiscoveryAssetUrl } from './launcher-discovery-assets.ts'\nimport { launcherFileSearchAssetUrl } from './launcher-file-search-assets.ts'\nimport { launcherNetworkAssetUrl } from './launcher-network-assets.ts'\nimport { launcherOsAssetUrl } from './launcher-os-assets.ts'\nimport { launcherTerminalAssetUrl } from './launcher-terminal-assets.ts'\nimport { launcherWorkflowAssetUrl } from './launcher-workflow-assets.ts'\nimport { isLauncherImageUrl } from './launcher-image-url.ts'\nimport type { LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'\nimport { tockTeamSkin } from '../plugins/skins/src/skins.ts'\nimport { installButtonHintPolicy } from '../plugins/shared/button-hints.ts'\n\ntype LauncherBridge = LauncherPreloadBridge\ntype RenderedLauncherItem = Omit<LauncherPublicResultItem, 'imageKey' | 'imageUrl'> & { imageKey?: string; imageUrl?: string }\ntype RenderedLauncherSection = Readonly<{ id: LauncherSearchSection['id']; items: readonly RenderedLauncherItem[] }>\n\ndeclare global {\n  interface Window {\n    tockteamLauncher?: LauncherBridge\n  }\n}\n\nconst FOCUS_SEARCH_EVENT = 'tockteam-launcher-focus-search'\n\ntype LauncherMessages = Readonly<{\n  actions: string\n  actionsFor: string\n  applications: string\n  cancel: string\n  commands: string\n  cancelFailed: string\n  canceling: string\n  canceled: string\n  cancelWorkflow: string\n  calculator: string\n  copyAnswer: string\n  equals: string\n  files: string\n  fileSearchUnavailable: string\n  indexed: (count: number) => string\n  invokeFailed: (action: string) => string\n  invoking: (action: string) => string\n  history: string\n  noHistory: string\n  noResults: string\n  openCommand: string\n  pinned: string\n  providerState: (state: string) => string\n  recent: string\n  refreshed: string\n  results: string\n  fallbacks: string\n  search: string\n  searching: string\n  unavailable: string\n}>\n\nconst LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Object.freeze({\n  en: Object.freeze({\n    actions: 'Actions',\n    actionsFor: 'Actions for',\n    applications: 'Applications',\n    cancel: 'Cancel',\n    commands: 'Commands',\n    cancelFailed: 'Workflow could not be canceled.',\n    canceling: 'Canceling workflow…',\n    canceled: 'Workflow canceled.',\n    cancelWorkflow: 'Cancel workflow',\n    calculator: 'Calculator',\n    copyAnswer: 'Copy Answer',\n    equals: 'equals',\n    files: 'Files',\n    fileSearchUnavailable: 'Local extension settings are unavailable.',\n    history: 'History',\n    indexed: (count: number) => `${count} indexed destinations`,\n    invokeFailed: (action: string) => `${action} could not be completed.`,\n    invoking: (action: string) => `${action}…`,\n    noHistory: 'No Recent Searches',\n    noResults: 'No TockTeam destinations found.',\n    openCommand: 'Open Command',\n    refreshed: 'Results Refreshed. Try Again.',\n    pinned: 'Pinned',\n    providerState: (state: string) => state,\n    recent: 'Recent',\n    results: 'Results',\n    fallbacks: 'Use Search Text With',\n    search: 'Search TockTeam',\n    unavailable: 'TockLauncher destinations are unavailable.',\n    searching: 'Searching…',\n  }),\n  zh: Object.freeze({\n    actions: '操作',\n    actionsFor: '操作：',\n    applications: '应用程序',\n    cancel: '取消',\n    commands: '命令',\n    cancelFailed: '无法取消工作流。',\n    canceling: '正在取消工作流…',\n    canceled: '工作流已取消。',\n    cancelWorkflow: '取消工作流',\n    calculator: '计算器',\n    copyAnswer: '复制答案',\n    equals: '等于',\n    files: '文件',\n    fileSearchUnavailable: '本地扩展设置不可用。',\n    history: '历史',\n    indexed: (count: number) => `${count} 个已索引目标`,\n    invokeFailed: (action: string) => `${action} 无法完成。`,\n    invoking: (action: string) => `${action}…`,\n    noHistory: '没有最近搜索',\n    noResults: '未找到 TockTeam 目标。',\n    openCommand: '打开命令',\n    refreshed: '结果已刷新，请重试。',\n    pinned: '置顶',\n    providerState: (state: string) => ({ disabled: '已禁用', unavailable: '不可用', unsupported: '不支持', ready: '就绪' } as Record<string, string>)[state] ?? state,\n    recent: '最近',\n    results: '结果',\n    fallbacks: '将搜索内容用于',\n    search: '搜索 TockTeam',\n    unavailable: 'TockLauncher 目标不可用。',\n    searching: '正在搜索…',\n  }),\n})\n\nlet focusSearchHandler = (): void => { document.getElementById('launcher-search')?.focus() }\ndocument.addEventListener(FOCUS_SEARCH_EVENT, () => { focusSearchHandler() })\n\nlet appliedThemeTokens = new Set<string>()\nlet appliedThemeRevision = -1\nlet appliedThemeMode: LauncherOsThemeMode = 'light'\nlet launcherThemeRerender: (() => void) | undefined\n\nfunction applyLauncherTheme(projection: LauncherThemeProjection): void {\n  if (projection.revision < appliedThemeRevision) return\n  appliedThemeRevision = projection.revision\n  appliedThemeMode = projection.mode\n  const root = document.documentElement\n  root.style.colorScheme = projection.mode\n  if (projection.skinId === null) delete root.dataset.tockteamSkin\n  else root.dataset.tockteamSkin = projection.skinId\n  for (const token of appliedThemeTokens) root.style.removeProperty(token)\n  appliedThemeTokens = new Set<string>()\n  const skin = projection.skinId === null ? undefined : tockTeamSkin(projection.skinId)\n  for (const [token, value] of Object.entries(skin?.palettes[projection.mode].tokens ?? launcherOriginalThemeTokens(projection.mode))) {\n    root.style.setProperty(token, value)\n    appliedThemeTokens.add(token)\n  }\n  launcherThemeRerender?.()\n}\n\nfunction setReady(ready: boolean): void {\n  const value = String(ready)\n  document.documentElement.dataset.launcherReady = value\n  if (document.body !== null) document.body.dataset.launcherReady = value\n  document.getElementById('launcher-root')?.setAttribute('data-launcher-ready', value)\n}\n\nfunction icon(definition: IconNode): SVGSVGElement {\n  const svg = createElement(definition) as SVGSVGElement\n  svg.setAttribute('width', '18')\n  svg.setAttribute('height', '18')\n  svg.setAttribute('aria-hidden', 'true')\n  svg.classList.add('size-[18px]', 'shrink-0')\n  return svg\n}\n\nfunction createLauncherShortcut(shortcut: string): HTMLSpanElement {\n  const normalized = shortcut\n    .replace('Cmd', '⌘')\n    .replace('Shift', '⇧')\n    .replace('Alt', '⌥')\n    .replace('Enter', '↵')\n    .replace('Backspace', '⌫')\n    .replace('Delete', 'Del')\n  const wrapper = document.createElement('span')\n  wrapper.className = 'inline-flex shrink-0 items-center gap-px'\n  wrapper.setAttribute('aria-hidden', 'true')\n  for (const part of normalized.split('+')) {\n    const key = document.createElement('kbd')\n    key.className = 'inline-grid box-border h-4 min-w-4 place-items-center rounded-[3px] border border-[color-mix(in_srgb,var(--dsw-alias-label-primary,CanvasText)_12%,var(--dsw-alias-border-l1,CanvasText))] bg-[color-mix(in_srgb,var(--dsw-alias-label-primary,CanvasText)_9%,transparent)] px-[1.5px] font-sans text-[9px] leading-none text-[var(--dsw-alias-label-secondary,CanvasText)] shadow-[0_1px_0_0_var(--dsw-alias-border-l1,CanvasText)]'\n    key.textContent = part\n    wrapper.append(key)\n  }\n  return wrapper\n}\n\nasync function bootstrap(): Promise<void> {\n  const root = document.getElementById('launcher-root') as HTMLElement\n  const search = document.getElementById('launcher-search') as HTMLInputElement\n  const searchForm = document.getElementById('launcher-search-form') as HTMLElement\n  const searchIcon = document.getElementById('launcher-search-icon') as HTMLElement\n  const results = document.getElementById('launcher-results') as HTMLUListElement\n  const status = document.getElementById('launcher-status') as HTMLElement\n  const providerStatuses = document.getElementById('launcher-provider-statuses') as HTMLElement\n  const historyToggle = document.getElementById('launcher-history-toggle') as HTMLButtonElement\n  const localExtensions = document.getElementById('launcher-local-extensions') as HTMLButtonElement\n  const historyPanel = document.getElementById('launcher-history') as HTMLElement\n  const deta"... 64566 more characters,
+    expected: /currentSections = \[\.\.\.response\.sections\]/u,
+    operator: 'match',
+    diff: 'simple'
+  }

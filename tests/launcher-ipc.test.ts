@@ -11,6 +11,32 @@ class FakeIpc {
   removeHandler(channel: string): void { this.removed.push(channel); this.handlers.delete(channel) }
 }
 
+test('image observation receives only a successfully published owner frame and cannot break its actions', async () => {
+  const ipc = new FakeIpc(), owner = { role: 'launcher' as const, webContentsId: 41 }
+  const item = { id: 'user-raycast:legacy:run', name: 'Run', description: 'Inert', sourceExtension: 'User Extensions', inheritsExtensionIcon: true,
+    defaultAction: { handlerKey: 'user-raycast-open', argument: 'inert', description: 'Open Command' } }
+  let nextId = 0, calls = 0
+  const actions = new LauncherActionStore({ createId: () => `image-test-${++nextId}`, execute: async () => undefined })
+  const dispose = registerLauncherIpcHandlers({ actions, guard: { assert: () => owner }, ipcMain: ipc,
+    search: async () => ({ before: [], after: [item], sections: [{ id: 'commands', items: [item] }], status: { indexedItemCount: 1, rescanStatus: 'idle' } }),
+    onPublished: (publishedOwner, resultSetId, items) => {
+      calls++
+      assert.deepEqual(publishedOwner, owner)
+      assert.equal(actions.currentResultSet(owner), resultSetId)
+      assert.equal(items[0], item)
+      throw Error('injected display failure')
+    },
+  })
+  try {
+    const response = await ipc.handlers.get(LAUNCHER_IPC_CHANNELS.search)!({ sender: {} }, { searchTerm: '', fuzziness: 0, maxSearchResultItems: 10, searchEngineId: 'fuzzysort' })
+    assert.equal(calls, 1)
+    assert.ok(actions.inspect({ owner, resultSetId: response.resultSetId, actionId: response.after[0].defaultAction.actionId }))
+    assert.equal(Object.hasOwn(response.after[0], 'inheritsExtensionIcon'), false)
+    await assert.rejects(ipc.handlers.get(LAUNCHER_IPC_CHANNELS.search)!({ sender: {} }, { searchTerm: '', fuzziness: 0, maxSearchResultItems: 10, searchEngineId: 'fuzzysort' }, 'extra') as Promise<unknown>, /arguments/u)
+    assert.equal(calls, 1, 'rejected requests never create display observers')
+  } finally { dispose() }
+})
+
 test('launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes', async () => {
   const ipc = new FakeIpc()
   let releaseOld: (() => void) | undefined
