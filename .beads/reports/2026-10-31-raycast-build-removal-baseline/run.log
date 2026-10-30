@@ -1,0 +1,12 @@
+{"phase":"creating-private-fixture","files":0,"milliseconds":2.8090839999999986}
+{"phase":"creating-private-fixture","files":20000,"milliseconds":1755.0087090000002}
+{"phase":"creating-private-fixture","files":40000,"milliseconds":3651.1095}
+{"phase":"creating-private-fixture","files":60000,"milliseconds":5464.321709}
+{"phase":"creating-private-fixture","files":80000,"milliseconds":7301.464417}
+{"phase":"removing-private-fixture","milliseconds":5001.255041999999}
+{"phase":"removing-private-fixture","milliseconds":10002.463458999999}
+{"phase":"removing-private-fixture","milliseconds":15003.681249999998}
+{"phase":"removing-private-fixture","milliseconds":20004.872499999998}
+{"phase":"removing-private-fixture","milliseconds":25005.081167}
+{"phase":"removing-private-fixture","milliseconds":30006.229792000002}
+{"phase":"complete","outcome":"unknown","removalMilliseconds":30104.037084,"fixtureCleaned":true,"children":[{"pid":78487,"closed":true,"exitCode":1,"signalCode":null}]}
