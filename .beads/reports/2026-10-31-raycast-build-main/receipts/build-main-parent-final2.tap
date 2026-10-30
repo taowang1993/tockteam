@@ -1,0 +1,202 @@
+✔ main does not spawn Windows system helpers by a bare search-path name (0.685375ms)
+✔ main captures native origin before centralized cross-display activation (0.579125ms)
+✔ main assembles one launcher owner without branching the DSH workbench factory (21.323958ms)
+✔ Electron main exclusively applies the after-invocation window policy (0.495042ms)
+✔ fixture smoke reads host-owned effect counters instead of renderer authority (0.328667ms)
+✔ temporary Electron smoke launches use Chromium mock keychain on macOS (0.278042ms)
+✔ workbench preload waits for route readiness before initial launcher appearance sync (0.203083ms)
+✔ workbench bridge and Desktop navigation expose only finite launcher operations (0.770459ms)
+✔ Web and TUI patch layers do not receive launcher authority (0.131708ms)
+✔ launcher preferences and permissions are isolated and deny all capabilities (0.897375ms)
+✔ launcher URL policy accepts only the exact canonical generated file URL (0.126084ms)
+✔ launcher IPC guard rejects identity, frame, URL, role, and session drift before side effects (0.414291ms)
+✔ launcher CSP permits only bundled local and data fonts (0.371291ms)
+✔ launcher CSP is strict and contains no unsafe or network sources (0.101167ms)
+✔ rejected tool transitions leave the private journal unchanged (114.146583ms)
+✔ release works with no tools, is idempotent, and sequential tool IDs are unique (175.133541ms)
+✔ a journal append from another writer invalidates the retained writer without overwriting it (35.828542ms)
+✔ malformed, linked, oversized, noncanonical, partial and conflicting journals report unknown (400.950333ms)
+✔ missing or malformed base ownership still throws, while deleted release history becomes unknown (128.013667ms)
+✔ valid-looking receipts cannot change tool identity, process group or sequential ownership (515.917875ms)
+✔ new activity operations remain pinned to the original ownership pair (46.382375ms)
+✔ a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease (133.484917ms)
+✔ a failed start or stop sync retains its visible evidence but revokes further journal use (259.822292ms)
+✔ release is not acknowledged when either its file or directory sync fails (86.390542ms)
+✔ build activity is durable before a tool launches and releases only after every tool is terminal (179.911458ms)
+✔ source-build IPC keeps a live currentness guard through approval after owner retired (87.873334ms)
+✔ source-build IPC keeps a live currentness guard through approval after IPC disposed (46.3705ms)
+✔ quit or a retired caller before the operation starts performs no approval, build or workspace creation (82.377791ms)
+✔ pending approval keeps the done fence until cancellation is observed and no build starts (37.386625ms)
+✔ navigation during approval rejects the retired document before workspace creation (22.072833ms)
+✔ cancellation while the fake build is pending waits for it and never imports the built output (74.516417ms)
+✔ busy and done remain published while owned tools close, then the workspace releases (67.023083ms)
+✔ failed owner close remains retained and blocks a second build before approval (76.413667ms)
+✔ actual Main builds with a private fake SDK and stages the result through the actual catalog (1064.877583ms)
+✔ Main tracks catalog import and owner cleanup as part of the entire build operation (158.443166ms)
+✔ shutdown cancels a pending outer import and awaits it before releasing other owned resources (179.596083ms)
+✔ shutdown retries retained build cleanup after 1 failed close attempts (121.765125ms)
+✔ shutdown retries retained build cleanup after 2 failed close attempts (108.886792ms)
+✔ a synchronous launch failure records not-started without attempting stop (72.548625ms)
+✔ an asynchronous pre-PID child error is stopped before the intent becomes not-started (58.973125ms)
+✔ PID bookkeeping failure never prevents cleanup of the actual launched child (0.38125ms)
+✔ failed stop retains the exact child for retry and a completed close is idempotent (83.491083ms)
+✔ close cancels and drains a live run before release, and overlapping runs are refused (130.786709ms)
+✔ bounded output, timeout and caller cancellation all stop their fake children (292.032083ms)
+✔ a durable owner rejects another workspace before recording intent or launching its tool (120.642584ms)
+✔ a failed stop retains child custody while closing output pipes instead of draining forever (134.7415ms)
+✔ an ambiguous PID acknowledgement preserves durable running state while still stopping the actual child (94.029ms)
+✔ changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried (104.79325ms)
+✔ a failed close retains the same child for a later close retry (120.063ms)
+✔ a build tool owner records intent before launch and completion only after its owned child stops (169.419416ms)
+✔ the real owner cancels its private first-party Node child and releases only after group cleanup (153.2115ms)
+✔ unknown existing registry files and registry symlinks are preserved and refused (15.247041ms)
+✔ a removed or replaced cached registry is never recreated or adopted (126.852125ms)
+✔ entries and individual entry directories are identity-bound (88.849ms)
+✔ workspace replacement and symlink redirection cannot adopt another target (29.259042ms)
+✔ marker and entry identity tampering or absence refuse ownership without touching canaries (91.964417ms)
+✔ ownership records reject links, oversized files and non-private modes (208.929542ms)
+✔ malformed IDs, source records and identity factories fail before creating registry state (1.067ms)
+✔ a retained lease rejects a consistently rewritten pair instead of accepting new metadata (29.678334ms)
+✔ a valid relocated pair cannot bless the original lease path after it becomes a symlink (19.25125ms)
+✔ a new private build folder can be reopened only through its durable ownership record (68.378625ms)
+✔ a shared system temp parent still creates an exclusively owned private workspace (60.678875ms)
+✔ the actual Main appearance-store binding prepares non-reset icons before persistence (68.238208ms)
+✔ actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan (166.538958ms)
+✔ non-Mac Main initialization avoids the artwork renderer and service factory (21.189834ms)
+✔ startup icon publication does not supersede a query already loading extension commands (61.160208ms)
+✔ actual Main refreshes late chosen and reset images only for the current registered result owner (89.584666ms)
+✔ the actual Main flush closes and drains the injected extension icon service (25.770667ms)
+✔ an early fetch cleanup failure still drains icon work and preserves the original error (20.17075ms)
+✔ Main cleanup succeeds normally and retains both independent failures (43.806834ms)
+✔ Main waits for current menu restoration before reconciling refresh work (133.508084ms)
+✔ Main ignores an old restoration after quit (73.685833ms)
+✔ Main ignores an old restoration after menu replaced (46.134458ms)
+✔ Main ignores an old restoration after refresh replaced (43.804375ms)
+✔ Main ignores an old restoration after catalog replaced (45.154875ms)
+✔ approval can restore inert saved menus while its source rescan is still pending (135.14525ms)
+✔ Main handles a rejected restoration without leaving an unobserved promise (38.29825ms)
+✔ Main leaves a superseded restoration out of refresh reconciliation (30.626625ms)
+✔ production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule (142.367708ms)
+✔ Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes (104.438083ms)
+✔ authenticated operation data can receive current shortcut presentation without re-reading changed bundle bytes (37.345625ms)
+✔ production Main cancels a Settings read after owner retirement (29.630959ms)
+✔ production Main cancels a Settings read after quit retirement (30.695ms)
+✔ production Main cancels a Settings read after document retirement (33.019ms)
+✔ production select cannot return Settings state to a replaced document (33.125333ms)
+✔ production mutate cannot return Settings state to a replaced document (34.9525ms)
+✔ document retirement during production select teardown prevents its write (102.988625ms)
+✔ document retirement during production mutate teardown prevents its write (30.1955ms)
+✔ production mutation finishes its search refresh but rejects a response to a retired document (37.699792ms)
+✔ held native install approval locks competing selection, management and launch without consuming the candidate (92.841125ms)
+✔ production selection and mutation drain failures retain the active identity and data (175.72525ms)
+▶ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+  ✔ fault in selected installation (75.133875ms)
+  ✔ fault in another installation (220.937042ms)
+✔ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC (296.500125ms)
+✔ production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities (36.814084ms)
+✔ late, aborted or missing-owner permission grants are denied and never reuse an earlier decision (37.139916ms)
+✔ production owner resolves exact installed namespaces and captures the newly selected install instead of legacy (134.808333ms)
+✔ a Raycast command name may use camelCase without changing the extension ID rule (1.085416ms)
+✔ menu-bar identity crosses only the same finite source, candidate and status checks (0.319958ms)
+✔ only the owning launcher may choose, approve and open a user extension (1.443917ms)
+✔ only the owning launcher can fetch a selected source and build its reviewed digest (0.625083ms)
+✔ approved source builds accept both exact SDK CLI paths and reject other entries before execution (6239.55275ms)
+✔ approved source build uses the pinned SDK without lifecycle scripts and retains all commands and assets (1250.647834ms)
+ℹ fake npm pid=56693 ppid=56652; fake SDK pid=56696 ppid=56652; both process groups exited
+ℹ menu fake npm pid=56697 ppid=56652; fake SDK pid=56698 ppid=56652; both process groups exited
+✔ a selected source folder preserves its distinct package identity through review and a fake build (1627.308709ms)
+ℹ npm fixture process and group 56657 stopped
+ℹ sdk fixture process and group 56668 stopped
+ℹ Removed source identity fixture /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-source-identity-mLEAbT
+✔ source review accepts independent folder names but retains the exact public URL grammar (0.32525ms)
+✔ source build retains every declared command and approved assets through review and snapshot (996.582875ms)
+ℹ fake npm pid=56656 ppid=56655; process and group exited
+ℹ fake ray pid=56664 ppid=56655; process and group exited
+✔ command builds omit unsupported tools and AI providers without changing approved AI metadata (1442.194042ms)
+ℹ fake npm pid=56665 ppid=56655; process and group exited
+ℹ fake ray pid=56672 ppid=56655; process and group exited
+✔ a module source manifest does not mislabel the SDK CommonJS output (905.517542ms)
+ℹ fake npm pid=56673 ppid=56655; process and group exited
+ℹ fake ray pid=56675 ppid=56655; process and group exited
+✔ the compatibility menu icon cannot exhaust the room reserved for installation metadata (927.496042ms)
+ℹ fake npm pid=56676 ppid=56655; process and group exited
+ℹ fake ray pid=56678 ppid=56655; process and group exited
+✔ source build rejects a missing command while retaining the installed versions and private state (1109.993ms)
+ℹ fake npm pid=56679 ppid=56655; process and group exited
+ℹ fake ray pid=56681 ppid=56655; process and group exited
+✔ source build rejects a missing approved asset while retaining the installed versions and private state (1165.977792ms)
+ℹ fake npm pid=56682 ppid=56655; process and group exited
+ℹ fake ray pid=56694 ppid=56655; process and group exited
+✔ source build rejects a changed extension identity while retaining the installed versions and private state (1153.311416ms)
+ℹ fake npm pid=56695 ppid=56655; process and group exited
+ℹ fake ray pid=56699 ppid=56655; process and group exited
+✔ source build rejects changed command declarations while retaining the installed versions and private state (664.406208ms)
+ℹ fake npm pid=56700 ppid=56655; process and group exited
+ℹ fake ray pid=56701 ppid=56655; process and group exited
+✔ source build rejects an unexpected entrypoint while retaining the installed versions and private state (639.156209ms)
+ℹ fake npm pid=56702 ppid=56655; process and group exited
+ℹ fake ray pid=56705 ppid=56655; process and group exited
+✔ source build rejects a linked command while retaining the installed versions and private state (927.062459ms)
+ℹ fake npm pid=56708 ppid=56655; process and group exited
+ℹ fake ray pid=56710 ppid=56655; process and group exited
+✔ source build rejects a linked helper asset while retaining the installed versions and private state (623.702917ms)
+ℹ fake npm pid=56711 ppid=56655; process and group exited
+ℹ fake ray pid=56712 ppid=56655; process and group exited
+✔ source build rejects a privileged helper while retaining the installed versions and private state (631.858666ms)
+ℹ fake npm pid=56713 ppid=56655; process and group exited
+ℹ fake ray pid=56714 ppid=56655; process and group exited
+✔ source build rejects an oversized command while retaining the installed versions and private state (659.634459ms)
+ℹ fake npm pid=56715 ppid=56655; process and group exited
+ℹ fake ray pid=56716 ppid=56655; process and group exited
+✔ source build rejects an oversized helper while retaining the installed versions and private state (631.03375ms)
+ℹ fake npm pid=56717 ppid=56655; process and group exited
+ℹ fake ray pid=56719 ppid=56655; process and group exited
+✔ source build rejects an oversized command set after removing inline debug maps while retaining the installed versions and private state (641.051625ms)
+ℹ fake npm pid=56720 ppid=56655; process and group exited
+ℹ fake ray pid=56721 ppid=56655; process and group exited
+✔ source build rejects a failed SDK build while retaining the installed versions and private state (650.03425ms)
+ℹ fake npm pid=56722 ppid=56655; process and group exited
+ℹ fake ray pid=56723 ppid=56655; process and group exited
+✔ source build rejects excessive build diagnostics while retaining the installed versions and private state (654.150583ms)
+ℹ fake npm pid=56724 ppid=56655; process and group exited
+ℹ fake ray pid=56725 ppid=56655; process and group exited
+✔ source maps and help stay private even when source maps exceed the admitted bundle budget (637.757ms)
+ℹ fake npm pid=56726 ppid=56655; process and group exited
+ℹ fake ray pid=56729 ppid=56655; process and group exited
+✔ SDK inline debug maps stay private and do not consume the installed command budget (666.048083ms)
+ℹ fake npm pid=56730 ppid=56655; process and group exited
+ℹ fake ray pid=56733 ppid=56655; process and group exited
+✔ inline source-map handling preserves CRLF and Unicode (636.233166ms)
+ℹ fake npm pid=56734 ppid=56655; process and group exited
+ℹ fake ray pid=56735 ppid=56655; process and group exited
+✔ inline source-map handling preserves a quoted lookalike (631.124584ms)
+ℹ fake npm pid=56736 ppid=56655; process and group exited
+ℹ fake ray pid=56737 ppid=56655; process and group exited
+✔ inline source-map handling preserves a nonterminal comment (628.445917ms)
+ℹ fake npm pid=56738 ppid=56655; process and group exited
+ℹ fake ray pid=56739 ppid=56655; process and group exited
+✔ inline source-map handling preserves an invalid payload (626.530791ms)
+ℹ fake npm pid=56740 ppid=56655; process and group exited
+ℹ fake ray pid=56741 ppid=56655; process and group exited
+✔ inline map admission bounds aggregate raw SDK reads independently from installed bytes (133.333333ms)
+✔ source build refuses a missing SDK without a manual compiler or lifecycle fallback (610.187667ms)
+ℹ fake npm pid=56742 ppid=56655; process and group exited
+✔ source build refuses an unexpected CLI without a manual compiler or lifecycle fallback (607.301958ms)
+ℹ fake npm pid=56743 ppid=56655; process and group exited
+✔ source build refuses a failed dependency installation without a manual compiler or lifecycle fallback (600.70525ms)
+ℹ fake npm pid=56744 ppid=56655; process and group exited
+✔ invalid or unbuildable command ../outside is rejected before dependency execution (2.35425ms)
+✔ invalid or unbuildable command show is rejected before dependency execution (2.097ms)
+✔ invalid or unbuildable command missing is rejected before dependency execution (1.901125ms)
+✔ canceling a build waits for the SDK and its helper process group and publishes no candidate (835.896167ms)
+ℹ SDK descendant pid=56750 ppid=56749; worker and complete SDK group exited without later writes
+ℹ fake npm pid=56748 ppid=56655; process and group exited
+ℹ fake ray pid=56749 ppid=56655; process and group exited
+ℹ tests 136
+ℹ suites 0
+ℹ pass 136
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23652.811917

@@ -1,0 +1,206 @@
+✔ main does not spawn Windows system helpers by a bare search-path name (0.4825ms)
+✖ main captures native origin before centralized cross-display activation (0.751458ms)
+✔ main assembles one launcher owner without branching the DSH workbench factory (18.9665ms)
+✔ Electron main exclusively applies the after-invocation window policy (0.304334ms)
+✔ fixture smoke reads host-owned effect counters instead of renderer authority (0.249708ms)
+✔ temporary Electron smoke launches use Chromium mock keychain on macOS (0.177042ms)
+✔ workbench preload waits for route readiness before initial launcher appearance sync (0.110625ms)
+✔ workbench bridge and Desktop navigation expose only finite launcher operations (0.51125ms)
+✔ Web and TUI patch layers do not receive launcher authority (0.100792ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.348583
+
+✖ failing tests:
+
+test at tests/launcher-integration.test.ts:28:1
+✖ main captures native origin before centralized cross-display activation (0.751458ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /beforeShow: async \(\) => \{[\s\S]*?trustedRaycastOrigin\.capture/u. Input:
+  
+  "import { createTrustedRaycastFirstUse } from './trusted-raycast-first-use.ts'\n" +
+    "import { TrustedRaycastManager } from './trusted-raycast-manager.ts'\n" +
+    "import { resolveTrustedTranslateProxy } from './trusted-raycast-translate-proxy.ts'\n" +
+    "import { TrustedRaycastTrustStore } from './trusted-raycast-trust.ts'\n" +
+    "import { copyTrustedRaycastText } from './trusted-raycast-clipboard-proof.ts'\n" +
+    "import { captureTrustedRaycastPriorApp, pasteTrustedRaycastText, readTrustedRaycastSelectedText, TrustedRaycastOrigin, type TrustedRaycastNativeDeps } from './trusted-raycast-native.ts'\n" +
+    "import { createTrustedRaycastSettings } from './trusted-raycast-settings.ts'\n" +
+    "import { CAN_I_USE_SETTINGS_TARGETS } from './trusted-raycast-settings-catalog.ts'\n" +
+    "import { launcherExtensionSupported, type LauncherExtensionId } from './launcher-extension-settings.ts'\n" +
+    "import { loadTrustedRaycastPreferenceState, loadTrustedRaycastPreferences, saveTrustedRaycastPreferences } from './trusted-raycast-preferences.ts'\n" +
+    "import { DesktopTrustedRaycastChannel } from './trusted-raycast-channel.ts'\n" +
+    "import { createTrustedRaycastMutex } from './trusted-raycast-mutex.ts'\n" +
+    "import { registerTrustedRaycastIpcHandlers } from './trusted-raycast-ipc.ts'\n" +
+    "import { getDesktopWindowCommands, runDesktopWindowCommand, parseDesktopWindowCommand } from './desktop-window-commands.ts'\n" +
+    "import { trustedRaycastCommands, trustedRaycastCatalog, isTrustedTranslateProofUrl, TRUSTED_RAYCAST_CAN_I_USE_HANDLER, TRUSTED_RAYCAST_KAOMOJI_HANDLER, TRUSTED_RAYCAST_TRANSLATE_HANDLER, TRUSTED_RAYCAST_TRUST_HANDLER } from './trusted-raycast-catalog.ts'\n" +
+    "import { TRUSTED_RAYCAST_IPC_CHANNELS, type TrustedRaycastTrustState } from './trusted-raycast-contract.ts'\n" +
+    "import { trustedRaycastDescriptors } from './trusted-raycast-descriptors.ts'\n" +
+    "import { loadKaomojiPreferenceState, saveKaomojiPreferences } from './trusted-raycast-kaomoji-preferences.ts'\n" +
+    "import { loadTrustedRaycastCanIUsePreferences, saveTrustedRaycastCanIUsePreferences } from './trusted-raycast-can-i-use-preference-store.ts'\n" +
+    "import { trustedRaycastCandidateRoot, trustedRaycastDataPaths } from './trusted-raycast-paths.ts'\n" +
+    "import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'\n" +
+    "import { UserRaycastInstallSelection } from './user-raycast-install-selection.ts'\n" +
+    "import { requestUserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'\n" +
+    "import { writeUserRaycastMacClipboard } from './user-raycast-mac-clipboard.ts'\n" +
+    "import { createUserRaycastClipboardPreparer } from './user-raycast-clipboard-preparer.ts'\n" +
+    "import { pasteUserRaycastMacClipboard } from './user-raycast-paste.ts'\n" +
+    "import { USER_RAYCAST_PREFERENCE_IPC } from './user-raycast-preference-contract.ts'\n" +
+    "import { UserRaycastRegistry } from './user-raycast-registry.ts'\n" +
+    "import { buildUserRaycastSource } from './user-raycast-source-build.ts'\n" +
+    "import { UserRaycastManager, type UserRaycastCommandLaunchOrigin, type UserRaycastOwner } from './user-raycast-manager.ts'\n" +
+    "import { createUserRaycastOAuthRegistrations } from './user-raycast-oauth-host.ts'\n" +
+    "import { isUserRaycastPkceAuthorizationUrl } from './user-raycast-oauth.ts'\n" +
+    "import type { UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'\n" +
+    "import { UserRaycastCommandOwner } from './user-raycast-command-owner.ts'\n" +
+    "import { UserRaycastMenuRefreshScheduler, type UserRaycastRefreshCommand } from './user-raycast-menu-refresh-scheduler.ts'\n" +
+    "import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'\n" +
+    "import { isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments } from './user-raycast-deep-link.ts'\n" +
+    "import { resolveUserRaycastDeepLinkTarget } from './user-raycast-deep-link-target.ts'\n" +
+    "import { UserRaycastDeepLinkQueue } from './user-raycast-deep-link-queue.ts'\n" +
+    "import { requestUserRaycastFinderReveal } from './user-raycast-finder.ts'\n" +
+    "import { requestUserRaycastFileOpen } from './user-raycast-open.ts'\n" +
+    "import { requestUserRaycastTrash } from './user-raycast-trash.ts'\n" +
+    "import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'\n" +
+    "import { createUserRaycastApplicationReader } from './user-raycast-applications.ts'\n" +
+    "import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'\n" +
+    "import { createUserRaycastSelectedTextReader } from './user-raycast-selected-text.ts'\n" +
+    "import { readUserRaycastClipboard } from './user-raycast-clipboard.ts'\n" +
+    "import { requestUserRaycastFileSelection, requestUserRaycastPreferenceSelection } from './user-raycast-file-picker.ts'\n" +
+    "import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'\n" +
+    "import { colorPickerMenu } from './user-raycast-menu.ts'\n" +
+    "import { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'\n" +
+    "import { createUserRaycastMacMenu } from './user-raycast-mac-menu.ts'\n" +
+    "import { createUserRaycastDesktopHud, type UserRaycastHudWindow } from './user-raycast-desktop-hud.ts'\n" +
+    "import { createUserRaycastDesktopAlerts, type UserRaycastAlertWindow } from './user-raycast-desktop-alert.ts'\n" +
+    "import { createUserRaycastDesktopWindowCloser } from './user-raycast-desktop-window.ts'\n" +
+    "import { registerUserRaycastIpcHandlers } from './user-raycast-ipc.ts'\n" +
+    "import { USER_RAYCAST_IPC, isUserRaycastWebUrl, type UserRaycastStatus } from './user-raycast-contract.ts'\n" +
+    "import { randomBytes } from 'node:crypto'\n" +
+    "import { Buffer } from 'node:buffer'\n" +
+    "import { execFile } from 'node:child_process'\n" +
+    "import { promisify } from 'node:util'\n" +
+    'import {\n' +
+    '  app,\n' +
+    '  BrowserWindow,\n' +
+    '  clipboard,\n' +
+    '  dialog,\n' +
+    '  globalShortcut,\n' +
+    '  ipcMain,\n' +
+    '  Menu,\n' +
+    '  nativeImage,\n' +
+    '  nativeTheme,\n' +
+    '  net,\n' +
+    '  Notification,\n' +
+    '  screen,\n' +
+    '  session,\n' +
+    '  safeStorage,\n' +
+    '  shell,\n' +
+    '  systemPreferences,\n' +
+    '  Tray,\n' +
+    '  type MenuItemConstructorOptions,\n' +
+    '  type Session,\n' +
+    '  type WebContents,\n' +
+    "} from 'electron'\n" +
+    "import { createWriteStream, existsSync, lstatSync, mkdirSync, mkdtempSync, realpathSync, rmSync, statSync, writeFileSync, type WriteStream } from 'node:fs'\n" +
+    "import { lstat, realpath } from 'node:fs/promises'\n" +
+    "import { homedir, tmpdir } from 'node:os'\n" +
+    "import { basename, dirname, extname, join, resolve } from 'node:path'\n" +
+    "import { fileURLToPath, pathToFileURL } from 'node:url'\n" +
+    "import { PluginMarketplaceManager } from '../plugins/plugin-marketplace/src/host/transaction-manager.ts'\n" +
+    'import {\n' +
+    '  MARKETPLACE_AGENT_TOKEN_ENV,\n' +
+    '  MARKETPLACE_AGENT_URL_ENV,\n' +
+    '  startMarketplaceAgentGateway,\n' +
+    '  type MarketplaceAgentGateway,\n' +
+    "} from '../plugins/plugin-marketplace/src/host/agent-gateway.ts'\n" +
+    'import {\n' +
+    '  findGitHubCli,\n' +
+    '  previewRuntimeBaseEnvironment,\n' +
+    '  previewSandboxLauncher,\n' +
+    '  ProductionMarketplacePlatform,\n' +
+    '  withGitHubCredentials,\n' +
+    "} from '../plugins/plugin-marketplace/src/host/platform.ts'\n" +
+    "import { parseMarketplaceCommand } from '../plugins/plugin-marketplace/src/protocol.ts'\n" +
+    "import type { DesktopCommand, DesktopInfo, DesktopRuntimeSnapshot } from './contracts.ts'\n" +
+    "import { DesktopCallerAuthorizations, resolveDesktopCallerAuthorizationRequest } from './desktop-caller-authorization.ts'\n" +
+    "import { DesktopCallerChannel } from './desktop-caller-channel.ts'\n" +
+    "import { isAllowedBrowserNavigation, isAllowedRuntimeNavigation } from './desktop-navigation.ts'\n" +
+    'import type {\n' +
+    '  DesktopDispatchCompletionRequest,\n' +
+    '  DesktopDispatchEvent,\n' +
+    "} from './host-contract.ts'\n" +
+    "import { allowsRuntimeClipboardWrite, allowsRuntimeMicrophone, allowsTrustedMainIpc, originOf } from './permissions.ts'\n" +
+    "import { BUNDLED_DESKTOP_PLUGINS, DESKTOP_PROFILE, ensureDesktopProfile } from './profile.ts'\n" +
+    'import {\n' +
+    '  WEB_CLIP_GUEST_ARGUMENT,\n' +
+    '  WebClipFrameAuthorizations,\n' +
+    '  isWebClipPartition,\n' +
+    '  shouldReportBlockedWebClipRequest,\n' +
+    '  stripWebClipRequestHeaders,\n' +
+    '  stripWebClipResponseHeaders,\n' +
+    "} from './web-clip-frame.ts'\n" +
+    "import { DshRuntimeSupervisor, runDshCommand, type DshRuntimeOptions, type RuntimeExit } from './runtime.ts'\n" +
+    "import { readSavedDesktopModelKey } from './desktop-model-credentials.ts'\n" +
+    "import { completeDesktopOnboarding, readDesktopOnboardingComplete } from './desktop-onboarding-state.ts'\n" +
+    "import { pruneRuntimeBrowserCookies } from './runtime-browser-cookies.ts'\n" +
+    "import { DesktopDispatchChannel } from './desktop-dispatch-channel.ts'\n" +
+    "import { isTockTutorProtocol, parseSingleInstanceProtocolUrls, resolveTockTutorProtocolRequest } from './desktop-native-policy.ts'\n" +
+    "import { applyWebClipFixtureEnvironment, scrubDesktopAuthorityEnvironment } from './desktop-runtime-environment.ts'\n" +
+    "import { DesktopMicrophoneChannel } from './desktop-microphone-channel.ts'\n" +
+    "import { DesktopPopOutChannel } from './desktop-popout-channel.ts'\n" +
+    "import { DesktopPrintExportChannel } from './desktop-print-export-channel.ts'\n" +
+    "import { DesktopPrintExportOwner } from './desktop-print-export-owner.ts'\n" +
+    "import { DesktopPopOutOwner } from './desktop-popout-owner.ts'\n" +
+    "import { DesktopMicrophoneOwner } from './desktop-microphone-owner.ts'\n" +
+    "import { DesktopPickerChannel } from './desktop-picker-channel.ts'\n" +
+    "import { DesktopPickerOwner, type DesktopPickerDialogOptions } from './desktop-picker-owner.ts'\n" +
+    "import { DesktopOpenPathChannel } from './desktop-open-path-channel.ts'\n" +
+    "import { performDesktopOpenPath } from './desktop-open-path-native.ts'\n" +
+    "import { DesktopCopyPathChannel } from './desktop-copy-path-channel.ts'\n" +
+    "import { performDesktopCopyPath } from './desktop-copy-path-native.ts'\n" +
+    "import { DesktopRevealChannel } from './desktop-reveal-channel.ts'\n" +
+    "import { performDesktopReveal } from './desktop-reveal-native.ts'\n" +
+    'import {\n' +
+    '  bundledRuntimePaths,\n' +
+    '  resolveRuntimeResourcesRoot,\n' +
+    '  runtimeSearchPath,\n' +
+    '  type BundledRuntimePaths,\n' +
+    "} from './runtime-paths.ts'\n" +
+    "import { resolveProductVersion } from './version.ts'\n" +
+    "import { resolveLandlockLauncher } from './landlock-launcher.ts'\n" +
+    'import {\n' +
+    '  LAUNCHER_ROLE,\n' +
+    '  LAUNCHER_SESSION_PARTITION,\n' +
+    '  applyLauncherSessionPolicy,\n' +
+    '  createLauncherIpcGuard,\n' +
+    '  createLauncherUrlPolicy,\n' +
+    '  createLauncherWebPreferences,\n' +
+    '  type LauncherUrlPolicy,\n' +
+    "} from './launcher-security.ts'\n" +
+    'import {\n' +
+    '  LauncherActionStore,\n' +
+    '  launcherActionCompletion,\n' +
+    '  normalizeLauncherActionResult,\n' +
+    '  type LauncherActionExecutionResult,\n' +
+    '  type LauncherActionOwner,\n' +
+    '  type LauncherActionRecord,\n' +
+    "} from './l"... 295755 more characters
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-integration.test.ts:29:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "import { createTrustedRaycastFirstUse } from './trusted-raycast-first-use.ts'\nimport { TrustedRaycastManager } from './trusted-raycast-manager.ts'\nimport { resolveTrustedTranslateProxy } from './trusted-raycast-translate-proxy.ts'\nimport { TrustedRaycastTrustStore } from './trusted-raycast-trust.ts'\nimport { copyTrustedRaycastText } from './trusted-raycast-clipboard-proof.ts'\nimport { captureTrustedRaycastPriorApp, pasteTrustedRaycastText, readTrustedRaycastSelectedText, TrustedRaycastOrigin, type TrustedRaycastNativeDeps } from './trusted-raycast-native.ts'\nimport { createTrustedRaycastSettings } from './trusted-raycast-settings.ts'\nimport { CAN_I_USE_SETTINGS_TARGETS } from './trusted-raycast-settings-catalog.ts'\nimport { launcherExtensionSupported, type LauncherExtensionId } from './launcher-extension-settings.ts'\nimport { loadTrustedRaycastPreferenceState, loadTrustedRaycastPreferences, saveTrustedRaycastPreferences } from './trusted-raycast-preferences.ts'\nimport { DesktopTrustedRaycastChannel } from './trusted-raycast-channel.ts'\nimport { createTrustedRaycastMutex } from './trusted-raycast-mutex.ts'\nimport { registerTrustedRaycastIpcHandlers } from './trusted-raycast-ipc.ts'\nimport { getDesktopWindowCommands, runDesktopWindowCommand, parseDesktopWindowCommand } from './desktop-window-commands.ts'\nimport { trustedRaycastCommands, trustedRaycastCatalog, isTrustedTranslateProofUrl, TRUSTED_RAYCAST_CAN_I_USE_HANDLER, TRUSTED_RAYCAST_KAOMOJI_HANDLER, TRUSTED_RAYCAST_TRANSLATE_HANDLER, TRUSTED_RAYCAST_TRUST_HANDLER } from './trusted-raycast-catalog.ts'\nimport { TRUSTED_RAYCAST_IPC_CHANNELS, type TrustedRaycastTrustState } from './trusted-raycast-contract.ts'\nimport { trustedRaycastDescriptors } from './trusted-raycast-descriptors.ts'\nimport { loadKaomojiPreferenceState, saveKaomojiPreferences } from './trusted-raycast-kaomoji-preferences.ts'\nimport { loadTrustedRaycastCanIUsePreferences, saveTrustedRaycastCanIUsePreferences } from './trusted-raycast-can-i-use-preference-store.ts'\nimport { trustedRaycastCandidateRoot, trustedRaycastDataPaths } from './trusted-raycast-paths.ts'\nimport { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'\nimport { UserRaycastInstallSelection } from './user-raycast-install-selection.ts'\nimport { requestUserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'\nimport { writeUserRaycastMacClipboard } from './user-raycast-mac-clipboard.ts'\nimport { createUserRaycastClipboardPreparer } from './user-raycast-clipboard-preparer.ts'\nimport { pasteUserRaycastMacClipboard } from './user-raycast-paste.ts'\nimport { USER_RAYCAST_PREFERENCE_IPC } from './user-raycast-preference-contract.ts'\nimport { UserRaycastRegistry } from './user-raycast-registry.ts'\nimport { buildUserRaycastSource } from './user-raycast-source-build.ts'\nimport { UserRaycastManager, type UserRaycastCommandLaunchOrigin, type UserRaycastOwner } from './user-raycast-manager.ts'\nimport { createUserRaycastOAuthRegistrations } from './user-raycast-oauth-host.ts'\nimport { isUserRaycastPkceAuthorizationUrl } from './user-raycast-oauth.ts'\nimport type { UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'\nimport { UserRaycastCommandOwner } from './user-raycast-command-owner.ts'\nimport { UserRaycastMenuRefreshScheduler, type UserRaycastRefreshCommand } from './user-raycast-menu-refresh-scheduler.ts'\nimport { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'\nimport { isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments } from './user-raycast-deep-link.ts'\nimport { resolveUserRaycastDeepLinkTarget } from './user-raycast-deep-link-target.ts'\nimport { UserRaycastDeepLinkQueue } from './user-raycast-deep-link-queue.ts'\nimport { requestUserRaycastFinderReveal } from './user-raycast-finder.ts'\nimport { requestUserRaycastFileOpen } from './user-raycast-open.ts'\nimport { requestUserRaycastTrash } from './user-raycast-trash.ts'\nimport { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'\nimport { createUserRaycastApplicationReader } from './user-raycast-applications.ts'\nimport { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'\nimport { createUserRaycastSelectedTextReader } from './user-raycast-selected-text.ts'\nimport { readUserRaycastClipboard } from './user-raycast-clipboard.ts'\nimport { requestUserRaycastFileSelection, requestUserRaycastPreferenceSelection } from './user-raycast-file-picker.ts'\nimport { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'\nimport { colorPickerMenu } from './user-raycast-menu.ts'\nimport { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'\nimport { createUserRaycastMacMenu } from './user-raycast-mac-menu.ts'\nimport { createUserRaycastDesktopHud, type UserRaycastHudWindow } from './user-raycast-desktop-hud.ts'\nimport { createUserRaycastDesktopAlerts, type UserRaycastAlertWindow } from './user-raycast-desktop-alert.ts'\nimport { createUserRaycastDesktopWindowCloser } from './user-raycast-desktop-window.ts'\nimport { registerUserRaycastIpcHandlers } from './user-raycast-ipc.ts'\nimport { USER_RAYCAST_IPC, isUserRaycastWebUrl, type UserRaycastStatus } from './user-raycast-contract.ts'\nimport { randomBytes } from 'node:crypto'\nimport { Buffer } from 'node:buffer'\nimport { execFile } from 'node:child_process'\nimport { promisify } from 'node:util'\nimport {\n  app,\n  BrowserWindow,\n  clipboard,\n  dialog,\n  globalShortcut,\n  ipcMain,\n  Menu,\n  nativeImage,\n  nativeTheme,\n  net,\n  Notification,\n  screen,\n  session,\n  safeStorage,\n  shell,\n  systemPreferences,\n  Tray,\n  type MenuItemConstructorOptions,\n  type Session,\n  type WebContents,\n} from 'electron'\nimport { createWriteStream, existsSync, lstatSync, mkdirSync, mkdtempSync, realpathSync, rmSync, statSync, writeFileSync, type WriteStream } from 'node:fs'\nimport { lstat, realpath } from 'node:fs/promises'\nimport { homedir, tmpdir } from 'node:os'\nimport { basename, dirname, extname, join, resolve } from 'node:path'\nimport { fileURLToPath, pathToFileURL } from 'node:url'\nimport { PluginMarketplaceManager } from '../plugins/plugin-marketplace/src/host/transaction-manager.ts'\nimport {\n  MARKETPLACE_AGENT_TOKEN_ENV,\n  MARKETPLACE_AGENT_URL_ENV,\n  startMarketplaceAgentGateway,\n  type MarketplaceAgentGateway,\n} from '../plugins/plugin-marketplace/src/host/agent-gateway.ts'\nimport {\n  findGitHubCli,\n  previewRuntimeBaseEnvironment,\n  previewSandboxLauncher,\n  ProductionMarketplacePlatform,\n  withGitHubCredentials,\n} from '../plugins/plugin-marketplace/src/host/platform.ts'\nimport { parseMarketplaceCommand } from '../plugins/plugin-marketplace/src/protocol.ts'\nimport type { DesktopCommand, DesktopInfo, DesktopRuntimeSnapshot } from './contracts.ts'\nimport { DesktopCallerAuthorizations, resolveDesktopCallerAuthorizationRequest } from './desktop-caller-authorization.ts'\nimport { DesktopCallerChannel } from './desktop-caller-channel.ts'\nimport { isAllowedBrowserNavigation, isAllowedRuntimeNavigation } from './desktop-navigation.ts'\nimport type {\n  DesktopDispatchCompletionRequest,\n  DesktopDispatchEvent,\n} from './host-contract.ts'\nimport { allowsRuntimeClipboardWrite, allowsRuntimeMicrophone, allowsTrustedMainIpc, originOf } from './permissions.ts'\nimport { BUNDLED_DESKTOP_PLUGINS, DESKTOP_PROFILE, ensureDesktopProfile } from './profile.ts'\nimport {\n  WEB_CLIP_GUEST_ARGUMENT,\n  WebClipFrameAuthorizations,\n  isWebClipPartition,\n  shouldReportBlockedWebClipRequest,\n  stripWebClipRequestHeaders,\n  stripWebClipResponseHeaders,\n} from './web-clip-frame.ts'\nimport { DshRuntimeSupervisor, runDshCommand, type DshRuntimeOptions, type RuntimeExit } from './runtime.ts'\nimport { readSavedDesktopModelKey } from './desktop-model-credentials.ts'\nimport { completeDesktopOnboarding, readDesktopOnboardingComplete } from './desktop-onboarding-state.ts'\nimport { pruneRuntimeBrowserCookies } from './runtime-browser-cookies.ts'\nimport { DesktopDispatchChannel } from './desktop-dispatch-channel.ts'\nimport { isTockTutorProtocol, parseSingleInstanceProtocolUrls, resolveTockTutorProtocolRequest } from './desktop-native-policy.ts'\nimport { applyWebClipFixtureEnvironment, scrubDesktopAuthorityEnvironment } from './desktop-runtime-environment.ts'\nimport { DesktopMicrophoneChannel } from './desktop-microphone-channel.ts'\nimport { DesktopPopOutChannel } from './desktop-popout-channel.ts'\nimport { DesktopPrintExportChannel } from './desktop-print-export-channel.ts'\nimport { DesktopPrintExportOwner } from './desktop-print-export-owner.ts'\nimport { DesktopPopOutOwner } from './desktop-popout-owner.ts'\nimport { DesktopMicrophoneOwner } from './desktop-microphone-owner.ts'\nimport { DesktopPickerChannel } from './desktop-picker-channel.ts'\nimport { DesktopPickerOwner, type DesktopPickerDialogOptions } from './desktop-picker-owner.ts'\nimport { DesktopOpenPathChannel } from './desktop-open-path-channel.ts'\nimport { performDesktopOpenPath } from './desktop-open-path-native.ts'\nimport { DesktopCopyPathChannel } from './desktop-copy-path-channel.ts'\nimport { performDesktopCopyPath } from './desktop-copy-path-native.ts'\nimport { DesktopRevealChannel } from './desktop-reveal-channel.ts'\nimport { performDesktopReveal } from './desktop-reveal-native.ts'\nimport {\n  bundledRuntimePaths,\n  resolveRuntimeResourcesRoot,\n  runtimeSearchPath,\n  type BundledRuntimePaths,\n} from './runtime-paths.ts'\nimport { resolveProductVersion } from './version.ts'\nimport { resolveLandlockLauncher } from './landlock-launcher.ts'\nimport {\n  LAUNCHER_ROLE,\n  LAUNCHER_SESSION_PARTITION,\n  applyLauncherSessionPolicy,\n  createLauncherIpcGuard,\n  createLauncherUrlPolicy,\n  createLauncherWebPreferences,\n  type LauncherUrlPolicy,\n} from './launcher-security.ts'\nimport {\n  LauncherActionStore,\n  launcherActionCompletion,\n  normalizeLauncherActionResult,\n  type LauncherActionExecutionResult,\n  type LauncherActionOwner,\n  type LauncherActionRecord,\n} from './l"... 295755 more characters,
+    expected: /beforeShow: async \(\) => \{[\s\S]*?trustedRaycastOrigin\.capture/u,
+    operator: 'match',
+    diff: 'simple'
+  }

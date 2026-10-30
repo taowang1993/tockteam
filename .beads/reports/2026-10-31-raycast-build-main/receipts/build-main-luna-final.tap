@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: quit or a retired caller before the operation starts performs no approval, build or workspace creation
+ok 1 - quit or a retired caller before the operation starts performs no approval, build or workspace creation
+  ---
+  duration_ms: 64.188584
+  type: 'test'
+  ...
+# Subtest: pending approval keeps the done fence until cancellation is observed and no build starts
+ok 2 - pending approval keeps the done fence until cancellation is observed and no build starts
+  ---
+  duration_ms: 29.862875
+  type: 'test'
+  ...
+# Subtest: navigation during approval rejects the retired document before workspace creation
+ok 3 - navigation during approval rejects the retired document before workspace creation
+  ---
+  duration_ms: 18.56425
+  type: 'test'
+  ...
+# Subtest: cancellation while the fake build is pending waits for it and never imports the built output
+ok 4 - cancellation while the fake build is pending waits for it and never imports the built output
+  ---
+  duration_ms: 41.158459
+  type: 'test'
+  ...
+# Subtest: busy and done remain published while owned tools close, then the workspace releases
+not ok 5 - busy and done remain published while owned tools close, then the workspace releases
+  ---
+  duration_ms: 32.643
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-main-boundaries.test.ts:79:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok('value' in result)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-main-boundaries.test.ts:94:12)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: failed owner close remains retained and blocks a second build before approval
+ok 6 - failed owner close remains retained and blocks a second build before approval
+  ---
+  duration_ms: 31.447583
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 377.975542

@@ -1,0 +1,487 @@
+✖ Main waits for current menu restoration before reconciling refresh work (83.700542ms)
+✖ Main ignores an old restoration after quit (39.558333ms)
+✖ Main ignores an old restoration after menu replaced (33.546041ms)
+✖ Main ignores an old restoration after refresh replaced (35.295625ms)
+✖ Main ignores an old restoration after catalog replaced (33.737125ms)
+✖ approval can restore inert saved menus while its source rescan is still pending (30.858125ms)
+✖ Main handles a rejected restoration without leaving an unobserved promise (28.979625ms)
+✖ Main leaves a superseded restoration out of refresh reconciliation (29.6105ms)
+✖ production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule (28.644167ms)
+✖ Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes (30.384791ms)
+✖ production Main cancels a Settings read after owner retirement (27.910417ms)
+✖ production Main cancels a Settings read after quit retirement (27.824125ms)
+✖ production Main cancels a Settings read after document retirement (29.747125ms)
+✖ production select cannot return Settings state to a replaced document (27.081125ms)
+✖ production mutate cannot return Settings state to a replaced document (27.962291ms)
+✖ document retirement during production select teardown prevents its write (29.135334ms)
+✖ document retirement during production mutate teardown prevents its write (26.675708ms)
+✖ production mutation finishes its search refresh but rejects a response to a retired document (27.024125ms)
+✖ held native install approval locks competing selection, management and launch without consuming the candidate (26.173958ms)
+✖ production selection and mutation drain failures retain the active identity and data (35.327ms)
+▶ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+  ✖ fault in selected installation (35.242ms)
+  ✖ fault in another installation (26.502833ms)
+✖ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC (62.076833ms)
+✖ production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities (27.768708ms)
+✖ late, aborted or missing-owner permission grants are denied and never reuse an earlier decision (26.036084ms)
+✖ production owner resolves exact installed namespaces and captures the newly selected install instead of legacy (28.214959ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 0
+ℹ fail 26
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1018.574583
+
+✖ failing tests:
+
+test at tests/user-raycast-installation-main.test.ts:60:1
+✖ Main waits for current menu restoration before reconciling refresh work (83.700542ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:61:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+
+test at tests/user-raycast-installation-main.test.ts:75:98
+✖ Main ignores an old restoration after quit (39.558333ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:76:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:75:98
+✖ Main ignores an old restoration after menu replaced (33.546041ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:76:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:75:98
+✖ Main ignores an old restoration after refresh replaced (35.295625ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:76:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:75:98
+✖ Main ignores an old restoration after catalog replaced (33.737125ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:76:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:90:1
+✖ approval can restore inert saved menus while its source rescan is still pending (30.858125ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:91:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:112:1
+✖ Main handles a rejected restoration without leaving an unobserved promise (28.979625ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:113:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:125:1
+✖ Main leaves a superseded restoration out of refresh reconciliation (29.6105ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:126:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:135:1
+✖ production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule (28.644167ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:136:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:147:1
+✖ Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes (30.384791ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:148:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:155:62
+✖ production Main cancels a Settings read after owner retirement (27.910417ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:156:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:155:62
+✖ production Main cancels a Settings read after quit retirement (27.824125ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:156:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:155:62
+✖ production Main cancels a Settings read after document retirement (29.747125ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:156:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:166:56
+✖ production select cannot return Settings state to a replaced document (27.081125ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:167:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:166:56
+✖ production mutate cannot return Settings state to a replaced document (27.962291ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:167:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:177:56
+✖ document retirement during production select teardown prevents its write (29.135334ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:178:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:177:56
+✖ document retirement during production mutate teardown prevents its write (26.675708ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:178:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:193:1
+✖ production mutation finishes its search refresh but rejects a response to a retired document (27.024125ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:194:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:211:1
+✖ held native install approval locks competing selection, management and launch without consuming the candidate (26.173958ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:212:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:223:1
+✖ production selection and mutation drain failures retain the active identity and data (35.327ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:224:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:236:52
+✖ fault in selected installation (35.242ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:237:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+
+test at tests/user-raycast-installation-main.test.ts:236:52
+✖ fault in another installation (26.502833ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:237:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+
+test at tests/user-raycast-installation-main.test.ts:258:1
+✖ production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities (27.768708ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:259:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:274:1
+✖ late, aborted or missing-owner permission grants are denied and never reuse an earlier decision (26.036084ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:275:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+
+test at tests/user-raycast-installation-main.test.ts:286:1
+✖ production owner resolves exact installed namespaces and captures the newly selected install instead of legacy (28.214959ms)
+  evalmachine.<anonymous>:3
+      onIdle: syncCommandShortcuts,
+              ^
+  
+  ReferenceError: syncCommandShortcuts is not defined
+      at evalmachine.<anonymous>:3:13
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at evaluate (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:50:44)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:53:21)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:287:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)

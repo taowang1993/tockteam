@@ -26,7 +26,9 @@ import { createUserRaycastClipboardPreparer } from './user-raycast-clipboard-pre
 import { pasteUserRaycastMacClipboard } from './user-raycast-paste.ts'
 import { USER_RAYCAST_PREFERENCE_IPC } from './user-raycast-preference-contract.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
-import { buildUserRaycastSource } from './user-raycast-source-build.ts'
+import { buildUserRaycastSource, createUserRaycastBuildToolOwner } from './user-raycast-source-build.ts'
+import type { UserRaycastBuildToolOwner } from './user-raycast-build-tools.ts'
+import { createUserRaycastBuildWorkspaceStore } from './user-raycast-build-workspaces.ts'
 import { UserRaycastManager, type UserRaycastCommandLaunchOrigin, type UserRaycastOwner } from './user-raycast-manager.ts'
 import { createUserRaycastOAuthRegistrations } from './user-raycast-oauth-host.ts'
 import { isUserRaycastPkceAuthorizationUrl } from './user-raycast-oauth.ts'
@@ -666,6 +668,8 @@ let userRaycastFetchAbort: AbortController | undefined
 let userRaycastFetchDone: Promise<void> | undefined
 let userRaycastBuildAbort: AbortController | undefined
 let userRaycastBuildDone: Promise<void> | undefined
+let userRaycastBuildWorkspaces: ReturnType<typeof createUserRaycastBuildWorkspaceStore> | undefined
+const userRaycastBuildOwners = new Set<UserRaycastBuildToolOwner>()
 let trustedRaycastTrust: TrustedRaycastTrustStore | undefined
 let trustedRaycastKaomojiTrust: TrustedRaycastTrustStore | undefined
 let trustedRaycastCanIUseTrust: TrustedRaycastTrustStore | undefined
@@ -3399,6 +3403,14 @@ function initializeLauncher(): void {
   launcherCoreFlush = async () => {
     launcherResultImages?.close()
     const iconCleanup = userRaycastIconAssets?.close() ?? Promise.resolve()
+    const buildCleanup = (async () => {
+      await userRaycastBuildDone
+      const results = await Promise.allSettled([...userRaycastBuildOwners].map(async owner => {
+        await owner.close(); userRaycastBuildOwners.delete(owner)
+      }))
+      const errors = results.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
+      if (errors.length) throw new AggregateError(errors, 'Extension build cleanup could not be confirmed')
+    })()
     const existingCleanup = (async () => {
       userRaycastLinks.cancel()
       userRaycastSelection?.dismissPreferences()
@@ -3437,7 +3449,7 @@ function initializeLauncher(): void {
       await localClose
       await coreSearch.close()
     })()
-    const cleanup = await Promise.allSettled([existingCleanup, iconCleanup, commandShortcutIntents?.close(), commandShortcutRecording?.close(), commandShortcutRegistrations?.close()])
+    const cleanup = await Promise.allSettled([existingCleanup, buildCleanup, iconCleanup, commandShortcutIntents?.close(), commandShortcutRecording?.close(), commandShortcutRegistrations?.close()])
     const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
     if (errors.length === 1) throw errors[0]
     if (errors.length) throw new AggregateError(errors, 'Launcher cleanup could not be confirmed')
@@ -3679,32 +3691,70 @@ function initializeLauncher(): void {
       try { return await fetching }
       finally { userRaycastFetchAbort = undefined; userRaycastFetchDone = undefined; userRaycastSourceBusy = false; syncCommandShortcuts() }
     },
-    sourceBuild: async (owner, digest) => {
-      if (!userRaycastRegistry || !userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Public extensions are unavailable or busy')
-      const candidate = userRaycastRegistry.inspect()
+    sourceBuild: async (owner, digest, isCurrent) => {
+      if (!userRaycastRegistry || !userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || userRaycastBuildOwners.size || quitting) throw new Error('Public extensions are unavailable or busy')
+      const registry = userRaycastRegistry, catalog = userRaycastCatalog, candidate = registry.inspect()
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!candidate || candidate.digest !== digest || !window || window.isDestroyed()) throw new Error('Review the public source again')
+      const contents = window.webContents, frame = contents.mainFrame, url = contents.getURL(), generation = launcherOwnerGeneration
+      const controller = new AbortController()
       userRaycastSourceBusy = true
-      syncCommandShortcuts()
-      try {
-        const decision = await dialog.showMessageBox(window, {
-          title: 'Build a Public Extension', type: 'warning', buttons: ['Build Reviewed Source', 'Cancel'], defaultId: 1, cancelId: 1,
-          message: `Download packages and build ${candidate.title}?`,
-          detail: `This runs npm with install scripts disabled, then the selected extension's build tool. Package downloads and build tools run using your account; a separate process is not a security sandbox. Building does not approve running the command.\n\nSource: ${candidate.source}\nCommand: ${candidate.command}\nRevision: ${candidate.revision}\nSource SHA-256: ${candidate.digest}`,
-        })
-        if (decision.response !== 0 || window.isDestroyed() || userRaycastRegistry.inspect()?.digest !== digest) throw new Error('Public source build was canceled or changed')
-        const workspace = mkdtempSync(join(tmpdir(), 'tockteam-raycast-source-'))
+      userRaycastBuildAbort = controller
+      const operation = Promise.resolve().then(async () => {
+        let tools: UserRaycastBuildToolOwner | undefined, result: UserRaycastStatus | undefined
+        const errors: unknown[] = [], remove: Array<() => void> = []
+        const abort = () => controller.abort()
+        const navigating = (details: { isMainFrame: boolean }) => { if (details.isMainFrame) abort() }
+        const assertCurrent = () => {
+          let current = false
+          try {
+            current = !controller.signal.aborted && !quitting && isCurrent() && generation === launcherOwnerGeneration
+              && userRaycastRegistry === registry && userRaycastCatalog === catalog && registry.inspect()?.digest === digest
+              && !window.isDestroyed() && !contents.isDestroyed() && window.webContents === contents && contents.mainFrame === frame
+              && !!frame && contents.getURL() === url && frame.url === url
+          } catch { /* Retired documents and unreadable source records cannot continue a build. */ }
+          if (!current) throw Error('Public source build was canceled or changed')
+          tools?.assertCurrent()
+        }
         try {
-          const controller = new AbortController()
-          userRaycastBuildAbort = controller
-          const building = buildUserRaycastSource({ source: userRaycastRegistry.sourceDirectory(digest), candidate, workspace, nodePath: runtimePaths().nodeBinary, signal: controller.signal })
-          userRaycastBuildDone = building.then(() => undefined, () => undefined)
-          const built = await building
-          if (window.isDestroyed() || userRaycastRegistry.inspect()?.digest !== digest) throw new Error('Public source changed during its build')
-          await userRaycastCatalog.prepare(built, candidate.command)
-          return userRaycastState()
-        } finally { userRaycastBuildAbort = undefined; userRaycastBuildDone = undefined; rmSync(workspace, { recursive: true, force: true }) }
-      } finally { userRaycastSourceBusy = false; syncCommandShortcuts() }
+          assertCurrent()
+          window.once('closed', abort); remove.push(() => window.removeListener('closed', abort))
+          contents.once('destroyed', abort); remove.push(() => contents.removeListener('destroyed', abort))
+          contents.once('render-process-gone', abort); remove.push(() => contents.removeListener('render-process-gone', abort))
+          contents.on('did-start-navigation', navigating); remove.push(() => contents.removeListener('did-start-navigation', navigating))
+          syncCommandShortcuts()
+          const decision = await dialog.showMessageBox(window, {
+            title: 'Build a Public Extension', type: 'warning', buttons: ['Build Reviewed Source', 'Cancel'], defaultId: 1, cancelId: 1, signal: controller.signal,
+            message: `Download packages and build ${candidate.title}?`,
+            detail: `This runs npm with install scripts disabled, then the selected extension's build tool. Package downloads and build tools run using your account; a separate process is not a security sandbox. Building does not approve running the command.\n\nSource: ${candidate.source}\nCommand: ${candidate.command}\nRevision: ${candidate.revision}\nSource SHA-256: ${candidate.digest}`,
+          })
+          assertCurrent()
+          if (decision.response !== 0) throw Error('Public source build was canceled or changed')
+          userRaycastBuildWorkspaces ??= createUserRaycastBuildWorkspaceStore({ registryRoot: join(app.getPath('userData'), 'launcher', 'user-raycast-build-workspaces'), temporaryRoot: tmpdir(), ownerPid: process.pid })
+          const lease = userRaycastBuildWorkspaces.create({ digest: candidate.digest, command: candidate.command, title: candidate.title })
+          tools = createUserRaycastBuildToolOwner({ lease }); userRaycastBuildOwners.add(tools)
+          const built = await buildUserRaycastSource({ source: registry.sourceDirectory(digest), candidate, workspace: lease.workspace, tools, nodePath: runtimePaths().nodeBinary, signal: controller.signal })
+          assertCurrent()
+          await catalog.prepare(built, candidate.command)
+          assertCurrent()
+          result = await userRaycastState()
+          assertCurrent()
+        } catch (error) { errors.push(error) }
+        finally {
+          try { if (tools) { await tools.close(); userRaycastBuildOwners.delete(tools) } } catch (error) { errors.push(error) }
+          for (const release of remove.reverse()) { try { release() } catch (error) { errors.push(error) } }
+          if (userRaycastBuildAbort === controller) userRaycastBuildAbort = undefined
+          if (userRaycastBuildDone === done) userRaycastBuildDone = undefined
+          userRaycastSourceBusy = false
+          try { syncCommandShortcuts() } catch (error) { errors.push(error) }
+        }
+        if (errors.length === 1) throw errors[0]
+        if (errors.length) throw new AggregateError(errors, 'Public source build could not be completed')
+        return result!
+      })
+      const done = operation.then(() => undefined, () => undefined)
+      userRaycastBuildDone = done
+      return await operation
     },
     approve: async (owner, digest) => {
       if (!userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Local extensions are unavailable or busy')

@@ -1,0 +1,227 @@
+TAP version 13
+# Subtest: main does not spawn Windows system helpers by a bare search-path name
+ok 1 - main does not spawn Windows system helpers by a bare search-path name
+  ---
+  duration_ms: 0.469083
+  type: 'test'
+  ...
+# Subtest: main captures native origin before centralized cross-display activation
+ok 2 - main captures native origin before centralized cross-display activation
+  ---
+  duration_ms: 0.503
+  type: 'test'
+  ...
+# Subtest: main assembles one launcher owner without branching the DSH workbench factory
+ok 3 - main assembles one launcher owner without branching the DSH workbench factory
+  ---
+  duration_ms: 18.57575
+  type: 'test'
+  ...
+# Subtest: Electron main exclusively applies the after-invocation window policy
+ok 4 - Electron main exclusively applies the after-invocation window policy
+  ---
+  duration_ms: 0.297792
+  type: 'test'
+  ...
+# Subtest: fixture smoke reads host-owned effect counters instead of renderer authority
+ok 5 - fixture smoke reads host-owned effect counters instead of renderer authority
+  ---
+  duration_ms: 0.252917
+  type: 'test'
+  ...
+# Subtest: temporary Electron smoke launches use Chromium mock keychain on macOS
+ok 6 - temporary Electron smoke launches use Chromium mock keychain on macOS
+  ---
+  duration_ms: 0.17025
+  type: 'test'
+  ...
+# Subtest: workbench preload waits for route readiness before initial launcher appearance sync
+ok 7 - workbench preload waits for route readiness before initial launcher appearance sync
+  ---
+  duration_ms: 0.109875
+  type: 'test'
+  ...
+# Subtest: workbench bridge and Desktop navigation expose only finite launcher operations
+ok 8 - workbench bridge and Desktop navigation expose only finite launcher operations
+  ---
+  duration_ms: 0.514917
+  type: 'test'
+  ...
+# Subtest: Web and TUI patch layers do not receive launcher authority
+ok 9 - Web and TUI patch layers do not receive launcher authority
+  ---
+  duration_ms: 0.091584
+  type: 'test'
+  ...
+# Subtest: Main waits for current menu restoration before reconciling refresh work
+ok 10 - Main waits for current menu restoration before reconciling refresh work
+  ---
+  duration_ms: 84.1155
+  type: 'test'
+  ...
+# Subtest: Main ignores an old restoration after quit
+ok 11 - Main ignores an old restoration after quit
+  ---
+  duration_ms: 40.305125
+  type: 'test'
+  ...
+# Subtest: Main ignores an old restoration after menu replaced
+ok 12 - Main ignores an old restoration after menu replaced
+  ---
+  duration_ms: 35.008667
+  type: 'test'
+  ...
+# Subtest: Main ignores an old restoration after refresh replaced
+ok 13 - Main ignores an old restoration after refresh replaced
+  ---
+  duration_ms: 33.503
+  type: 'test'
+  ...
+# Subtest: Main ignores an old restoration after catalog replaced
+ok 14 - Main ignores an old restoration after catalog replaced
+  ---
+  duration_ms: 33.03825
+  type: 'test'
+  ...
+# Subtest: approval can restore inert saved menus while its source rescan is still pending
+ok 15 - approval can restore inert saved menus while its source rescan is still pending
+  ---
+  duration_ms: 109.40925
+  type: 'test'
+  ...
+# Subtest: Main handles a rejected restoration without leaving an unobserved promise
+ok 16 - Main handles a rejected restoration without leaving an unobserved promise
+  ---
+  duration_ms: 30.158458
+  type: 'test'
+  ...
+# Subtest: Main leaves a superseded restoration out of refresh reconciliation
+ok 17 - Main leaves a superseded restoration out of refresh reconciliation
+  ---
+  duration_ms: 32.008542
+  type: 'test'
+  ...
+# Subtest: production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule
+ok 18 - production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule
+  ---
+  duration_ms: 134.209792
+  type: 'test'
+  ...
+# Subtest: Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes
+ok 19 - Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes
+  ---
+  duration_ms: 36.662208
+  type: 'test'
+  ...
+# Subtest: authenticated operation data can receive current shortcut presentation without re-reading changed bundle bytes
+ok 20 - authenticated operation data can receive current shortcut presentation without re-reading changed bundle bytes
+  ---
+  duration_ms: 31.56075
+  type: 'test'
+  ...
+# Subtest: production Main cancels a Settings read after owner retirement
+ok 21 - production Main cancels a Settings read after owner retirement
+  ---
+  duration_ms: 30.881
+  type: 'test'
+  ...
+# Subtest: production Main cancels a Settings read after quit retirement
+ok 22 - production Main cancels a Settings read after quit retirement
+  ---
+  duration_ms: 29.389375
+  type: 'test'
+  ...
+# Subtest: production Main cancels a Settings read after document retirement
+ok 23 - production Main cancels a Settings read after document retirement
+  ---
+  duration_ms: 28.894583
+  type: 'test'
+  ...
+# Subtest: production select cannot return Settings state to a replaced document
+ok 24 - production select cannot return Settings state to a replaced document
+  ---
+  duration_ms: 29.881042
+  type: 'test'
+  ...
+# Subtest: production mutate cannot return Settings state to a replaced document
+ok 25 - production mutate cannot return Settings state to a replaced document
+  ---
+  duration_ms: 35.56575
+  type: 'test'
+  ...
+# Subtest: document retirement during production select teardown prevents its write
+ok 26 - document retirement during production select teardown prevents its write
+  ---
+  duration_ms: 92.02775
+  type: 'test'
+  ...
+# Subtest: document retirement during production mutate teardown prevents its write
+ok 27 - document retirement during production mutate teardown prevents its write
+  ---
+  duration_ms: 28.91175
+  type: 'test'
+  ...
+# Subtest: production mutation finishes its search refresh but rejects a response to a retired document
+ok 28 - production mutation finishes its search refresh but rejects a response to a retired document
+  ---
+  duration_ms: 35.537542
+  type: 'test'
+  ...
+# Subtest: held native install approval locks competing selection, management and launch without consuming the candidate
+ok 29 - held native install approval locks competing selection, management and launch without consuming the candidate
+  ---
+  duration_ms: 77.902791
+  type: 'test'
+  ...
+# Subtest: production selection and mutation drain failures retain the active identity and data
+ok 30 - production selection and mutation drain failures retain the active identity and data
+  ---
+  duration_ms: 145.723417
+  type: 'test'
+  ...
+# Subtest: private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+    # Subtest: fault in selected installation
+    ok 1 - fault in selected installation
+      ---
+      duration_ms: 74.401208
+      type: 'test'
+      ...
+    # Subtest: fault in another installation
+    ok 2 - fault in another installation
+      ---
+      duration_ms: 193.440416
+      type: 'test'
+      ...
+    1..2
+ok 31 - private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+  ---
+  duration_ms: 268.169292
+  type: 'test'
+  ...
+# Subtest: production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities
+ok 32 - production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities
+  ---
+  duration_ms: 37.614167
+  type: 'test'
+  ...
+# Subtest: late, aborted or missing-owner permission grants are denied and never reuse an earlier decision
+ok 33 - late, aborted or missing-owner permission grants are denied and never reuse an earlier decision
+  ---
+  duration_ms: 35.708458
+  type: 'test'
+  ...
+# Subtest: production owner resolves exact installed namespaces and captures the newly selected install instead of legacy
+ok 34 - production owner resolves exact installed namespaces and captures the newly selected install instead of legacy
+  ---
+  duration_ms: 123.593667
+  type: 'test'
+  ...
+1..34
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1801.983875

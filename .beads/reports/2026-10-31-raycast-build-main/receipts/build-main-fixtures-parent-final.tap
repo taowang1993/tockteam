@@ -1,0 +1,45 @@
+✔ main does not spawn Windows system helpers by a bare search-path name (0.729541ms)
+✔ main captures native origin before centralized cross-display activation (56.402084ms)
+✔ main assembles one launcher owner without branching the DSH workbench factory (20.484542ms)
+✔ Electron main exclusively applies the after-invocation window policy (0.274875ms)
+✔ fixture smoke reads host-owned effect counters instead of renderer authority (0.288875ms)
+✔ temporary Electron smoke launches use Chromium mock keychain on macOS (0.189625ms)
+✔ workbench preload waits for route readiness before initial launcher appearance sync (0.268083ms)
+✔ workbench bridge and Desktop navigation expose only finite launcher operations (0.717042ms)
+✔ Web and TUI patch layers do not receive launcher authority (0.14025ms)
+✔ Main waits for current menu restoration before reconciling refresh work (104.593791ms)
+✔ Main ignores an old restoration after quit (49.350541ms)
+✔ Main ignores an old restoration after menu replaced (42.398833ms)
+✔ Main ignores an old restoration after refresh replaced (43.741166ms)
+✔ Main ignores an old restoration after catalog replaced (40.7225ms)
+✔ approval can restore inert saved menus while its source rescan is still pending (137.982167ms)
+✔ Main handles a rejected restoration without leaving an unobserved promise (38.412709ms)
+✔ Main leaves a superseded restoration out of refresh reconciliation (39.390209ms)
+✔ production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule (271.384334ms)
+✔ Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes (39.063375ms)
+✔ authenticated operation data can receive current shortcut presentation without re-reading changed bundle bytes (33.926625ms)
+✔ production Main cancels a Settings read after owner retirement (34.838208ms)
+✔ production Main cancels a Settings read after quit retirement (35.862084ms)
+✔ production Main cancels a Settings read after document retirement (34.256834ms)
+✔ production select cannot return Settings state to a replaced document (36.597791ms)
+✔ production mutate cannot return Settings state to a replaced document (40.979959ms)
+✔ document retirement during production select teardown prevents its write (106.429041ms)
+✔ document retirement during production mutate teardown prevents its write (32.555458ms)
+✔ production mutation finishes its search refresh but rejects a response to a retired document (43.109833ms)
+✔ held native install approval locks competing selection, management and launch without consuming the candidate (88.456292ms)
+✔ production selection and mutation drain failures retain the active identity and data (172.379667ms)
+▶ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+  ✔ fault in selected installation (88.841375ms)
+  ✔ fault in another installation (220.817666ms)
+✔ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC (310.13275ms)
+✔ production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities (42.425125ms)
+✔ late, aborted or missing-owner permission grants are denied and never reuse an earlier decision (41.507833ms)
+✔ production owner resolves exact installed namespaces and captures the newly selected install instead of legacy (140.891583ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2247.503083

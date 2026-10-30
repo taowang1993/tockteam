@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import ts from 'typescript'
 
 const main = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8')
 const launcher = readFileSync(new URL('../src/launcher.ts', import.meta.url), 'utf8')
@@ -26,7 +27,21 @@ test('main does not spawn Windows system helpers by a bare search-path name', ()
 })
 
 test('main captures native origin before centralized cross-display activation', () => {
-  assert.match(main, /beforeShow: async \(\) => \{[\s\S]*?trustedRaycastOrigin\.capture/u)
+  const source = ts.createSourceFile('main.ts', main, ts.ScriptTarget.ES2024, true), captures: ts.Expression[] = []
+  const findCapture = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'captureCommandOrigin' && node.initializer) captures.push(node.initializer)
+    ts.forEachChild(node, findCapture)
+  }
+  findCapture(source)
+  assert.equal(captures.length, 1)
+  let calls = 0
+  const findCall = (node: ts.Node): void => {
+    if (ts.isCallExpression(node) && node.expression.getText(source) === 'trustedRaycastOrigin.capture') calls++
+    ts.forEachChild(node, findCall)
+  }
+  findCall(captures[0]!)
+  assert.equal(calls, 1, 'The opening callback itself must capture the native origin')
+  assert.match(main, /beforeShow: captureCommandOrigin/u)
   assert.match(main, /focusApp: async \(\) => \{[\s\S]*?app\.focus\(\{ steal: true \}\)[\s\S]*?screen\.getDisplayMatching\(workbench\.getBounds\(\)\)\.id[\s\S]*?screen\.getDisplayNearestPoint\(screen\.getCursorScreenPoint\(\)\)\.id[\s\S]*?setImmediate\(resolve\)/u)
   assert.match(main, /return globalShortcut\.register\(accelerator, callback\)/u)
   assert.doesNotMatch(main, /trustedRaycastPriorCaptureTimer|captureTranslatePriorApp/u)

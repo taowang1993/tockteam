@@ -1,0 +1,164 @@
+✔ Main waits for current menu restoration before reconciling refresh work (84.557917ms)
+✔ Main ignores an old restoration after quit (42.571625ms)
+✔ Main ignores an old restoration after menu replaced (34.482458ms)
+✔ Main ignores an old restoration after refresh replaced (34.829417ms)
+✔ Main ignores an old restoration after catalog replaced (34.250709ms)
+✖ approval can restore inert saved menus while its source rescan is still pending (112.736208ms)
+✔ Main handles a rejected restoration without leaving an unobserved promise (30.807167ms)
+✔ Main leaves a superseded restoration out of refresh reconciliation (32.046375ms)
+✖ production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule (29.104083ms)
+✖ Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes (32.174292ms)
+✔ production Main cancels a Settings read after owner retirement (32.346125ms)
+✔ production Main cancels a Settings read after quit retirement (28.459958ms)
+✔ production Main cancels a Settings read after document retirement (29.94725ms)
+✖ production select cannot return Settings state to a replaced document (30.11275ms)
+✔ production mutate cannot return Settings state to a replaced document (35.371875ms)
+✖ document retirement during production select teardown prevents its write (93.217833ms)
+✔ document retirement during production mutate teardown prevents its write (30.834083ms)
+✔ production mutation finishes its search refresh but rejects a response to a retired document (33.747208ms)
+✖ held native install approval locks competing selection, management and launch without consuming the candidate (70.514333ms)
+✖ production selection and mutation drain failures retain the active identity and data (103.531917ms)
+▶ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+  ✖ fault in selected installation (36.267ms)
+  ✖ fault in another installation (101.324041ms)
+✖ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC (137.981ms)
+✔ production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities (35.329792ms)
+✔ late, aborted or missing-owner permission grants are denied and never reuse an earlier decision (32.6445ms)
+✖ production owner resolves exact installed namespaces and captures the newly selected install instead of legacy (104.947125ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 15
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1465.898167
+
+✖ failing tests:
+
+test at tests/user-raycast-installation-main.test.ts:113:1
+✖ approval can restore inert saved menus while its source rescan is still pending (112.736208ms)
+  ReferenceError: presentCommandShortcuts is not defined
+      at evalmachine.<anonymous>:11:23
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:130:34)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/user-raycast-installation-main.test.ts:158:1
+✖ production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule (29.104083ms)
+  ReferenceError: presentCommandShortcuts is not defined
+      at Object.state (evalmachine.<anonymous>:11:23)
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:160:17)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/user-raycast-installation-main.test.ts:170:1
+✖ Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes (32.174292ms)
+  ReferenceError: presentCommandShortcuts is not defined
+      at Object.state (evalmachine.<anonymous>:11:23)
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:171:36)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/user-raycast-installation-main.test.ts:189:56
+✖ production select cannot return Settings state to a replaced document (30.11275ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /current|owner changed/i. Input:
+  
+  'ReferenceError: commandShortcutInventoryRevision is not defined'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:194:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ReferenceError: commandShortcutInventoryRevision is not defined
+        at evalmachine.<anonymous>:7:31
+        at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:191:60)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19)
+        at Test.run (node:internal/test_runner/test:1462:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /current|owner changed/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-installation-main.test.ts:200:56
+✖ document retirement during production select teardown prevents its write (93.217833ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /current|owner changed/i. Input:
+  
+  'ReferenceError: commandShortcutInventoryRevision is not defined'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:210:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ReferenceError: commandShortcutInventoryRevision is not defined
+        at evalmachine.<anonymous>:7:31
+        at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:208:61)
+        at async Test.run (node:internal/test_runner/test:1404:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /current|owner changed/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-installation-main.test.ts:234:1
+✖ held native install approval locks competing selection, management and launch without consuming the candidate (70.514333ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /busy/. Input:
+  
+  'ReferenceError: commandShortcutInventoryRevision is not defined'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:238:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ReferenceError: commandShortcutInventoryRevision is not defined
+        at evalmachine.<anonymous>:7:31
+        at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:238:40)
+        at async Test.run (node:internal/test_runner/test:1404:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /busy/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-installation-main.test.ts:246:1
+✖ production selection and mutation drain failures retain the active identity and data (103.531917ms)
+  ReferenceError: presentCommandShortcuts is not defined
+      at evalmachine.<anonymous>:11:23
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:247:77)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/user-raycast-installation-main.test.ts:259:52
+✖ fault in selected installation (36.267ms)
+  Error: Installed extension details could not be read. Review or recover this installation.
+      at readState (file:///Users/taowang/projects/tockteam/src/user-raycast-ipc.ts:73:46)
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:269:19)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:259:44)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/user-raycast-installation-main.test.ts:259:52
+✖ fault in another installation (101.324041ms)
+  ReferenceError: presentCommandShortcuts is not defined
+      at evalmachine.<anonymous>:11:23
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:261:72)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:259:44)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/user-raycast-installation-main.test.ts:309:1
+✖ production owner resolves exact installed namespaces and captures the newly selected install instead of legacy (104.947125ms)
+  ReferenceError: presentCommandShortcuts is not defined
+      at evalmachine.<anonymous>:11:23
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:310:77)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

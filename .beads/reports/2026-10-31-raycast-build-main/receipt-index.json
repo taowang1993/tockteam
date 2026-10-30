@@ -1,0 +1,204 @@
+[
+  {
+    "path": "receipts/build-installation-main-independent-final.tap",
+    "bytes": 8214,
+    "sha256": "9ff9ee67f68d79eb0271172e8f094687bf1afbaa59e097ac10a934052408e265"
+  },
+  {
+    "path": "receipts/build-installation-main-independent-recheck.tap",
+    "bytes": 8225,
+    "sha256": "b8cef87a99d12e4fd90c50ddc860a88fed731ba28398c92420992ace81965644"
+  },
+  {
+    "path": "receipts/build-main-boundaries-independent-final.tap",
+    "bytes": 1596,
+    "sha256": "0d66e8bbbcef121084886eaf4aeae58ff42d2f6ad80c75ea7b3eb0c652cf3c30"
+  },
+  {
+    "path": "receipts/build-main-expanded-typecheck.txt",
+    "bytes": 138,
+    "sha256": "ef4d5d02583f1cb20d06785747ad2adecb0664988dc3d0056cbe2845d7e613a3"
+  },
+  {
+    "path": "receipts/build-main-final-independent.tap",
+    "bytes": 2990,
+    "sha256": "d539e9f4aa2434cd05b75389077afce712d033825125188255109712353f1068"
+  },
+  {
+    "path": "receipts/build-main-final-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/build-main-fixtures-parent-final.tap",
+    "bytes": 3648,
+    "sha256": "87ddc4fc86644ab0ac0c5025e1e6b983d717015f420fe9a91309d8699efb7183"
+  },
+  {
+    "path": "receipts/build-main-independent-final.tap",
+    "bytes": 3194,
+    "sha256": "049f40e0578315cc8de98d5c1b1ce02653b29fe5cc4f4e4c7625fb8e49d246b1"
+  },
+  {
+    "path": "receipts/build-main-initial-composed.tap",
+    "bytes": 1426,
+    "sha256": "23e48936193bff6b069678178322f1adcea7daa3d98cad2563257309baba90c4"
+  },
+  {
+    "path": "receipts/build-main-initial-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/build-main-installation-actual-presentation-red.tap",
+    "bytes": 5702,
+    "sha256": "9237712adbb1ebfad0d5867c53250119fccd3de42b8aa33653a378d5b816b0c2"
+  },
+  {
+    "path": "receipts/build-main-installation-assertion-audit.json",
+    "bytes": 133,
+    "sha256": "ab155338dce751ebe2442030b243b85e70310ba2c0a4512c04f8451e25beecbc"
+  },
+  {
+    "path": "receipts/build-main-installation-baseline-loader.mjs",
+    "bytes": 635,
+    "sha256": "d4e675cf0825a52f8aa092b967e7c4b3170951db636f88da28f137d30834354b"
+  },
+  {
+    "path": "receipts/build-main-installation-baseline.tap",
+    "bytes": 27773,
+    "sha256": "085063e2746a218798df3e7d39c15266d5321319454a8fe4d10ac3b00438a7d7"
+  },
+  {
+    "path": "receipts/build-main-installation-final-assertion-audit.json",
+    "bytes": 256,
+    "sha256": "f8006160644cbe547cbf2ce7f10bbcbf88d5449f0689bd90dacc85c87769a87a"
+  },
+  {
+    "path": "receipts/build-main-installation-final-green.tap",
+    "bytes": 2827,
+    "sha256": "c4f5a8d316927de21130075143e4647dcbdab0b061d8127179c630bfa23f50f4"
+  },
+  {
+    "path": "receipts/build-main-installation-luna-final.tap",
+    "bytes": 2701,
+    "sha256": "8ca22056f5da47f9cd795d62b504398d275c4dd48fe41532ccd46bdd1819ab56"
+  },
+  {
+    "path": "receipts/build-main-installation-luna-first.tap",
+    "bytes": 30907,
+    "sha256": "16c13a7421279d892ed444fd3aff0465acdb362c206eab7df722acfe8b91a628"
+  },
+  {
+    "path": "receipts/build-main-installation-luna-green.tap",
+    "bytes": 2699,
+    "sha256": "9e78252351db2fbe04ca19b83219f7cca52a39e8a2802b271cc4b500e77bebc3",
+    "disposition": "intermediate adapter rejected by Parent; not final evidence"
+  },
+  {
+    "path": "receipts/build-main-installation-luna-second.tap",
+    "bytes": 10699,
+    "sha256": "1d98900448bf9935e484cc508a0afa3a289a6e0eea2e0dd93c72d53d18e19978"
+  },
+  {
+    "path": "receipts/build-main-installation-luna-third.tap",
+    "bytes": 5702,
+    "sha256": "70647a3194eb0c3d126112acc56a971aa2a555b3962b6d43af9f5ab9e0221a88"
+  },
+  {
+    "path": "receipts/build-main-integration-ast-green.tap",
+    "bytes": 924,
+    "sha256": "204e03f6ac83194ea982520905d655db1f948300f60f8fbaa09d2aebfa1fb487"
+  },
+  {
+    "path": "receipts/build-main-integration-baseline-loader.mjs",
+    "bytes": 642,
+    "sha256": "9e2f5faf0a306845d5affd6ef871abd965252827f22e7a568f785f01f453ddaf"
+  },
+  {
+    "path": "receipts/build-main-integration-baseline.tap",
+    "bytes": 23843,
+    "sha256": "c65be50fdbf8d31e6ec2478d0fa8b3849276afd463c6e3f70910e06739a5765f"
+  },
+  {
+    "path": "receipts/build-main-integration-green.tap",
+    "bytes": 924,
+    "sha256": "08385450642d923e08ec9b89730bddf4a197d2c9dd7b66e7c03ce4b690912b87"
+  },
+  {
+    "path": "receipts/build-main-ipc-composed.tap",
+    "bytes": 1059,
+    "sha256": "2cd0bb94e6700eee788644805155ad2261ad27a71ff244c5eaa77129065ce0d2"
+  },
+  {
+    "path": "receipts/build-main-luna-final.tap",
+    "bytes": 2207,
+    "sha256": "c984a9c2aafb3258cf2337b822775be50d0ec80301a8ca5d79a24e9664751b08"
+  },
+  {
+    "path": "receipts/build-main-luna-final2.tap",
+    "bytes": 2426,
+    "sha256": "fda8609ec32a7527fd3e78f84ce60f80eccd34739c95ecd042f087c4616910eb"
+  },
+  {
+    "path": "receipts/build-main-luna-green.tap",
+    "bytes": 1596,
+    "sha256": "fe7746ec69a3d1549aed9280e5c59860d40ebc0ffe511a2883d2423a2536c4b3"
+  },
+  {
+    "path": "receipts/build-main-origin-mutation-loader.mjs",
+    "bytes": 1133,
+    "sha256": "27735470eeb58bd80a3a7dfb1c0b2283fbb08d0b04da553e9360f32a02b30050"
+  },
+  {
+    "path": "receipts/build-main-origin-mutation-rejected.tap",
+    "bytes": 986,
+    "sha256": "031becfb7f7d3f962f712775260374fb951a9d3adfc27855073a1e7edf851b0e"
+  },
+  {
+    "path": "receipts/build-main-outer-green.tap",
+    "bytes": 499,
+    "sha256": "f7598cb9828a29af5db2eeffb64792e6ec74301d3afe2a7c08125b2dc17fc168",
+    "disposition": "interrupted fixture run; not passing evidence"
+  },
+  {
+    "path": "receipts/build-main-outer-green2.tap",
+    "bytes": 217,
+    "sha256": "ace108200142171693b6d5cd3096913079e651fa08012950ef59f2ebdeddfc98"
+  },
+  {
+    "path": "receipts/build-main-outer-red.tap",
+    "bytes": 948,
+    "sha256": "9817de1e4bb19d2895c672d2ed5aacec90105e9f6d833e2fc335a02b8a634ea6"
+  },
+  {
+    "path": "receipts/build-main-parent-final.tap",
+    "bytes": 65346,
+    "sha256": "f9adf8c7988f4844609e1df23643ab71a106f4210dbeb882ad760bebf5778b36"
+  },
+  {
+    "path": "receipts/build-main-parent-final2.tap",
+    "bytes": 17569,
+    "sha256": "4aaa6f68b83aac222ab83d8d1c9a8f27387bfc22fbcd277d7ce25e16376ec499"
+  },
+  {
+    "path": "receipts/build-main-parent-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/build-main-parent-typecheck2.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/build-main-pipeline-green.tap",
+    "bytes": 1973,
+    "sha256": "adf7cda126d3b87b13d487292a14afb24bc1989ee409607dc5239ba5f01c3aa0"
+  },
+  {
+    "path": "receipts/build-main-pipeline-green2.tap",
+    "bytes": 1459,
+    "sha256": "c572b2a49832c47ca745b11662566e3b7058c44e23b0e7f0888398ef04f53e50"
+  }
+]

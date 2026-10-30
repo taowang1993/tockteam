@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: Main tracks catalog import and owner cleanup as part of the entire build operation
+ok 1 - Main tracks catalog import and owner cleanup as part of the entire build operation
+  ---
+  duration_ms: 97.456834
+  type: 'test'
+  ...
+# Subtest: the actual Main appearance-store binding prepares non-reset icons before persistence
+ok 2 - the actual Main appearance-store binding prepares non-reset icons before persistence
+  ---
+  duration_ms: 54.061375
+  type: 'test'
+  ...
+# Subtest: actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+ok 3 - actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+  ---
+  duration_ms: 106.466625
+  type: 'test'
+  ...
+# Subtest: non-Mac Main initialization avoids the artwork renderer and service factory
+ok 4 - non-Mac Main initialization avoids the artwork renderer and service factory
+  ---
+  duration_ms: 16.274375
+  type: 'test'
+  ...
+# Subtest: startup icon publication does not supersede a query already loading extension commands
+ok 5 - startup icon publication does not supersede a query already loading extension commands
+  ---
+  duration_ms: 31.337
+  type: 'test'
+  ...
+# Subtest: actual Main refreshes late chosen and reset images only for the current registered result owner
+ok 6 - actual Main refreshes late chosen and reset images only for the current registered result owner
+  ---
+  duration_ms: 67.870625
+  type: 'test'
+  ...
+# Subtest: the actual Main flush closes and drains the injected extension icon service
+ok 7 - the actual Main flush closes and drains the injected extension icon service
+  ---
+  duration_ms: 20.351666
+  type: 'test'
+  ...
+# Subtest: an early fetch cleanup failure still drains icon work and preserves the original error
+ok 8 - an early fetch cleanup failure still drains icon work and preserves the original error
+  ---
+  duration_ms: 15.714917
+  type: 'test'
+  ...
+# Subtest: Main cleanup succeeds normally and retains both independent failures
+ok 9 - Main cleanup succeeds normally and retains both independent failures
+  ---
+  duration_ms: 30.038792
+  type: 'test'
+  ...
+# Subtest: a Raycast command name may use camelCase without changing the extension ID rule
+ok 10 - a Raycast command name may use camelCase without changing the extension ID rule
+  ---
+  duration_ms: 0.422084
+  type: 'test'
+  ...
+# Subtest: menu-bar identity crosses only the same finite source, candidate and status checks
+ok 11 - menu-bar identity crosses only the same finite source, candidate and status checks
+  ---
+  duration_ms: 0.233583
+  type: 'test'
+  ...
+# Subtest: only the owning launcher may choose, approve and open a user extension
+ok 12 - only the owning launcher may choose, approve and open a user extension
+  ---
+  duration_ms: 0.903667
+  type: 'test'
+  ...
+# Subtest: only the owning launcher can fetch a selected source and build its reviewed digest
+ok 13 - only the owning launcher can fetch a selected source and build its reviewed digest
+  ---
+  duration_ms: 0.423208
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 547.165541

@@ -1,0 +1,21 @@
+✔ source-build IPC keeps a live currentness guard through approval after owner retired (100.847542ms)
+✔ source-build IPC keeps a live currentness guard through approval after IPC disposed (43.411ms)
+✔ quit or a retired caller before the operation starts performs no approval, build or workspace creation (87.025542ms)
+✔ pending approval keeps the done fence until cancellation is observed and no build starts (45.935958ms)
+✔ navigation during approval rejects the retired document before workspace creation (30.036292ms)
+✔ cancellation while the fake build is pending waits for it and never imports the built output (77.337292ms)
+✔ busy and done remain published while owned tools close, then the workspace releases (37.929167ms)
+✔ failed owner close remains retained and blocks a second build before approval (50.003667ms)
+✔ actual Main builds with a private fake SDK and stages the result through the actual catalog (855.197459ms)
+✔ Main tracks catalog import and owner cleanup as part of the entire build operation (131.548042ms)
+✔ shutdown cancels a pending outer import and awaits it before releasing other owned resources (173.163417ms)
+✔ shutdown retries retained build cleanup after 1 failed close attempts (98.537042ms)
+✔ shutdown retries retained build cleanup after 2 failed close attempts (74.611125ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1090.061417

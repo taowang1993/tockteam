@@ -54,6 +54,7 @@ function flushContext(userRaycastIconAssets: Readonly<{ close: () => Promise<voi
     userRaycastSelection: { dismissPreferences: () => undefined, closePreferences: noop },
     userRaycastFetchAbort: new AbortController(), userRaycastBuildAbort: new AbortController(),
     userRaycastFetchDone: Promise.resolve(), userRaycastBuildDone: Promise.resolve(),
+    userRaycastBuildOwners: new Set(),
     userRaycastApplications: closed(), userRaycastSelections: closed(), userRaycastApplicationHelper: closed(),
     userRaycastClipboardPreparer: closed(), userRaycastRefresh: { stop: noop }, userRaycast: closed(),
     destroyUserRaycastMenu: () => undefined, trustedRaycast: closed(), launcherCustomBrowser: closed(),

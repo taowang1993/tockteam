@@ -1,0 +1,30 @@
+✔ source-build IPC keeps a live currentness guard through approval after owner retired (90.257625ms)
+✔ source-build IPC keeps a live currentness guard through approval after IPC disposed (41.720875ms)
+✔ quit or a retired caller before the operation starts performs no approval, build or workspace creation (97.285ms)
+✔ pending approval keeps the done fence until cancellation is observed and no build starts (48.133291ms)
+✔ navigation during approval rejects the retired document before workspace creation (29.669416ms)
+✔ cancellation while the fake build is pending waits for it and never imports the built output (54.065625ms)
+✔ busy and done remain published while owned tools close, then the workspace releases (38.023583ms)
+✔ failed owner close remains retained and blocks a second build before approval (31.229333ms)
+✖ actual Main builds with a private fake SDK and stages the result through the actual catalog (852.040167ms)
+✔ Main tracks catalog import and owner cleanup as part of the entire build operation (140.390208ms)
+✔ shutdown cancels a pending outer import and awaits it before releasing other owned resources (189.542542ms)
+✔ shutdown retries retained build cleanup after 1 failed close attempts (75.8695ms)
+✔ shutdown retries retained build cleanup after 2 failed close attempts (59.447ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1076.312375
+
+✖ failing tests:
+
+test at tests/user-raycast-build-main-source.test.ts:10:1
+✖ actual Main builds with a private fake SDK and stages the result through the actual catalog (852.040167ms)
+  TypeError: catalog.installedEntries is not a function
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-main-source.test.ts:35:36)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

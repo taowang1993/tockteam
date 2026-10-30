@@ -1,0 +1,17 @@
+✔ main does not spawn Windows system helpers by a bare search-path name (0.511834ms)
+✔ main captures native origin before centralized cross-display activation (0.546125ms)
+✔ main assembles one launcher owner without branching the DSH workbench factory (18.1495ms)
+✔ Electron main exclusively applies the after-invocation window policy (0.307708ms)
+✔ fixture smoke reads host-owned effect counters instead of renderer authority (0.256167ms)
+✔ temporary Electron smoke launches use Chromium mock keychain on macOS (0.172708ms)
+✔ workbench preload waits for route readiness before initial launcher appearance sync (0.102375ms)
+✔ workbench bridge and Desktop navigation expose only finite launcher operations (0.533084ms)
+✔ Web and TUI patch layers do not receive launcher authority (0.114667ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.865958

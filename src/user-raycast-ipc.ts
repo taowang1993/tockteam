@@ -27,7 +27,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   getState: (isCurrent: () => boolean) => UserRaycastStatus | Promise<UserRaycastStatus>
   choose: (owner: UserRaycastOwner) => Promise<UserRaycastCandidate | undefined>
   sourcePrepare: (owner: UserRaycastOwner, selection: Readonly<{ extensionId: string; command: string }>) => Promise<UserRaycastSourceCandidate>
-  sourceBuild: (owner: UserRaycastOwner, digest: string) => Promise<UserRaycastStatus>
+  sourceBuild: (owner: UserRaycastOwner, digest: string, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   approve: (owner: UserRaycastOwner, digest: string) => Promise<UserRaycastStatus>
   select?: (owner: UserRaycastOwner, selection: UserRaycastSelection) => Promise<UserRaycastStatus>
   mutate: (action: UserRaycastMutation, selection: UserRaycastSelection | undefined, owner: UserRaycastOwner, command?: string) => Promise<UserRaycastStatus> | UserRaycastStatus
@@ -320,8 +320,10 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       const digest = request.digest, state = await readState(event, owner)
       assertOwner(event, owner)
       if (state.sourceCandidate?.digest !== digest) throw new Error('Public source digest must be reviewed again')
-      const result = await args.sourceBuild(owner, digest)
-      if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid public source build result or owner')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      const result = await args.sourceBuild(owner, digest, isCurrent)
+      assertOwner(event, owner)
+      if (!isUserRaycastStatus(result)) throw new Error('Invalid public source build result or owner')
       return result
     }],
     [USER_RAYCAST_IPC.approve, async (event: unknown, request: unknown, ...extra: unknown[]) => {

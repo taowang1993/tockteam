@@ -1,0 +1,19 @@
+
+Interrupted while running:
+
+⚠ tests/user-raycast-build-main.test.ts (tests/user-raycast-build-main.test.ts:1:1)
+✖ tests/user-raycast-build-main.test.ts (35958.929375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35961.2435
+
+✖ failing tests:
+
+test at tests/user-raycast-build-main.test.ts:1:1
+✖ tests/user-raycast-build-main.test.ts (35958.929375ms)
+  'Promise resolution is still pending but the event loop has already resolved'

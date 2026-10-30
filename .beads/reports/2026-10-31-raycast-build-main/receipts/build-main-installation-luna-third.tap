@@ -1,0 +1,105 @@
+✔ Main waits for current menu restoration before reconciling refresh work (89.067667ms)
+✔ Main ignores an old restoration after quit (46.746334ms)
+✔ Main ignores an old restoration after menu replaced (34.982875ms)
+✔ Main ignores an old restoration after refresh replaced (36.138667ms)
+✔ Main ignores an old restoration after catalog replaced (34.269625ms)
+✔ approval can restore inert saved menus while its source rescan is still pending (119.484833ms)
+✔ Main handles a rejected restoration without leaving an unobserved promise (30.44ms)
+✔ Main leaves a superseded restoration out of refresh reconciliation (31.963583ms)
+✔ production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule (146.268375ms)
+✖ Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes (34.702417ms)
+✔ production Main cancels a Settings read after owner retirement (29.11725ms)
+✔ production Main cancels a Settings read after quit retirement (28.248042ms)
+✔ production Main cancels a Settings read after document retirement (29.715708ms)
+✔ production select cannot return Settings state to a replaced document (29.606125ms)
+✔ production mutate cannot return Settings state to a replaced document (32.954375ms)
+✔ document retirement during production select teardown prevents its write (96.087375ms)
+✔ document retirement during production mutate teardown prevents its write (28.172833ms)
+✔ production mutation finishes its search refresh but rejects a response to a retired document (32.427ms)
+✔ held native install approval locks competing selection, management and launch without consuming the candidate (80.511084ms)
+✔ production selection and mutation drain failures retain the active identity and data (150.825542ms)
+▶ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+  ✔ fault in selected installation (67.821708ms)
+  ✔ fault in another installation (201.38775ms)
+✔ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC (269.533458ms)
+✔ production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities (33.58125ms)
+✔ late, aborted or missing-owner permission grants are denied and never reuse an earlier decision (34.438375ms)
+✔ production owner resolves exact installed namespaces and captures the newly selected install instead of legacy (124.984959ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1804.72
+
+✖ failing tests:
+
+test at tests/user-raycast-installation-main.test.ts:171:1
+✖ Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes (34.702417ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  ... Skipped lines
+  {
+    backgroundRefresh: [],
+    commandAliases: [
+      {
+        alias: '',
+        command: 'run',
+        title: 'run'
+      }
+    ],
+    commandShortcuts: [
+      {
+        accelerator: '',
+        canAssign: true,
+        command: 'run',
+        status: 'unassigned',
+        title: 'run'
+      }
+    ],
+    commandVisibility: [
+      {
+        command: 'run',
+        title: 'run',
+        visible: true
+      }
+    ],
+    digest: 'cd57b9115f4d51e9441eda860ce262d2ab519bbefa3e79ad0784b2c4b1c6174f',
+    enabled: true,
+    extensionAppearance: null,
+    hasPrevious: false,
+    installations: [
+      {
+        digest: 'cd57b9115f4d51e9441eda860ce262d2ab519bbefa3e79ad0784b2c4b1c6174f',
+        enabled: true,
+        extension: {
+          command: 'run',
+          digest: 'cd57b9115f4d51e9441eda860ce262d2ab519bbefa3e79ad0784b2c4b1c6174f',
+          extensionId: 'first-extension',
+          title: 'first-extension'
+        },
+        hasPrevious: false,
+        id: 'legacy',
+        installed: true,
+        ownerOrAuthorName: 'first-extension Author'
+      }
+    ],
+    installed: true,
+    launch: {
+      arguments: [],
+      command: 'run',
+      digest: 'cd57b9115f4d51e9441eda860ce262d2ab519bbefa3e79ad0784b2c4b1c6174f',
+  ...}
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-installation-main.test.ts:175:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { digest: 'cd57b9115f4d51e9441eda860ce262d2ab519bbefa3e79ad0784b2c4b1c6174f', enabled: true, hasPrevious: false, installed: true, selectedId: 'legacy', installations: [ [Object] ], savedTextActions: [], launcherCommandsVisible: true, commandShortcuts: [ [Object] ], extensionAppearance: null, commandVisibility: [ [Object] ], commandAliases: [ [Object] ], launch: { digest: 'cd57b9115f4d51e9441eda860ce262d2ab519bbefa3e79ad0784b2c4b1c6174f', command: 'run', title: 'run', arguments: [] }, backgroundRefresh: [] },
+    expected: { digest: 'cd57b9115f4d51e9441eda860ce262d2ab519bbefa3e79ad0784b2c4b1c6174f', enabled: true, hasPrevious: false, installed: true, selectedId: 'legacy', installations: [ [Object] ], savedTextActions: [], launcherCommandsVisible: true, commandShortcuts: [ [Object] ], extensionAppearance: null, commandVisibility: [ [Object] ], commandAliases: [ [Object] ], launch: { digest: 'cd57b9115f4d51e9441eda860ce262d2ab519bbefa3e79ad0784b2c4b1c6174f', command: 'run', title: 'run', arguments: [] }, backgroundRefresh: [] },
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

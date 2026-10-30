@@ -1,0 +1,21 @@
+✔ Main tracks catalog import and owner cleanup as part of the entire build operation (120.484375ms)
+✔ the actual Main appearance-store binding prepares non-reset icons before persistence (67.807833ms)
+✔ actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan (134.6735ms)
+✔ non-Mac Main initialization avoids the artwork renderer and service factory (21.300416ms)
+✔ startup icon publication does not supersede a query already loading extension commands (33.729375ms)
+✔ actual Main refreshes late chosen and reset images only for the current registered result owner (80.781333ms)
+✔ the actual Main flush closes and drains the injected extension icon service (23.391ms)
+✔ an early fetch cleanup failure still drains icon work and preserves the original error (18.724208ms)
+✔ Main cleanup succeeds normally and retains both independent failures (38.622292ms)
+✔ a Raycast command name may use camelCase without changing the extension ID rule (0.616833ms)
+✔ menu-bar identity crosses only the same finite source, candidate and status checks (0.347417ms)
+✔ only the owning launcher may choose, approve and open a user extension (1.497084ms)
+✔ only the owning launcher can fetch a selected source and build its reviewed digest (0.756208ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 663.476209

@@ -1,0 +1,8 @@
+{
+  "path": "tests/user-raycast-installation-main.test.ts",
+  "originalDeclarations": 18,
+  "unchangedDeclarations": 17,
+  "documentedIdentityToValueAssertionChanges": 1,
+  "newProjectionRegressionCases": 1,
+  "otherOriginalTestCallBytesUnchanged": true
+}

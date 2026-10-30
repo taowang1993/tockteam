@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: quit or a retired caller before the operation starts performs no approval, build or workspace creation
+ok 1 - quit or a retired caller before the operation starts performs no approval, build or workspace creation
+  ---
+  duration_ms: 67.486125
+  type: 'test'
+  ...
+# Subtest: pending approval keeps the done fence until cancellation is observed and no build starts
+ok 2 - pending approval keeps the done fence until cancellation is observed and no build starts
+  ---
+  duration_ms: 30.824292
+  type: 'test'
+  ...
+# Subtest: navigation during approval rejects the retired document before workspace creation
+ok 3 - navigation during approval rejects the retired document before workspace creation
+  ---
+  duration_ms: 19.633834
+  type: 'test'
+  ...
+# Subtest: cancellation while the fake build is pending waits for it and never imports the built output
+ok 4 - cancellation while the fake build is pending waits for it and never imports the built output
+  ---
+  duration_ms: 41.457208
+  type: 'test'
+  ...
+# Subtest: busy and done remain published while owned tools close, then the workspace releases
+ok 5 - busy and done remain published while owned tools close, then the workspace releases
+  ---
+  duration_ms: 31.299541
+  type: 'test'
+  ...
+# Subtest: failed owner close remains retained and blocks a second build before approval
+not ok 6 - failed owner close remains retained and blocks a second build before approval
+  ---
+  duration_ms: 32.285959
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-main-boundaries.test.ts:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /could not be completed/u. Input:
+    
+    'Error: close failed'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'close failed'
+  stack: |-
+    Object.close (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-main-boundaries.test.ts:102:82)
+    evalmachine.<anonymous>:68:33
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-main-boundaries.test.ts:109:5)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 372.507625

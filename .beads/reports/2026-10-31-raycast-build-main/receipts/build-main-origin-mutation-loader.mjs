@@ -1,0 +1,5 @@
+import {registerHooks} from 'node:module';import {readFileSync} from 'node:fs';import ts from '/Users/taowang/projects/tockteam/node_modules/typescript/lib/typescript.js';
+const main=readFileSync('/Users/taowang/projects/tockteam/src/main.ts','utf8'),ast=ts.createSourceFile('main.ts',main,ts.ScriptTarget.ES2024,true);let target;const visit=node=>{if(ts.isVariableDeclaration(node)&&node.name.getText(ast)==='captureCommandOrigin')target=node.initializer;ts.forEachChild(node,visit)};visit(ast);if(!target)throw Error('Capture initializer missing');
+const mutated=main.slice(0,target.getStart(ast))+'async (): Promise<void> => {}'+main.slice(target.end)+'\ntrustedRaycastOrigin.capture(() => Promise.resolve(undefined))\n';
+const anchor="readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8')";
+registerHooks({load(url,context,next){const result=next(url,context);if(!url.endsWith('/tests/launcher-integration.test.ts'))return result;const source=String(result.source);if(source.split(anchor).length!==2)throw Error('Main read anchor changed');return {...result,source:source.replace(anchor,JSON.stringify(mutated))};}});

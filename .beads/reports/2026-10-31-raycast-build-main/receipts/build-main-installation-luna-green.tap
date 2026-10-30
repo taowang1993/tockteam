@@ -1,0 +1,35 @@
+✔ Main waits for current menu restoration before reconciling refresh work (87.522792ms)
+✔ Main ignores an old restoration after quit (44.494708ms)
+✔ Main ignores an old restoration after menu replaced (35.028584ms)
+✔ Main ignores an old restoration after refresh replaced (36.974166ms)
+✔ Main ignores an old restoration after catalog replaced (33.305792ms)
+✔ approval can restore inert saved menus while its source rescan is still pending (115.5425ms)
+✔ Main handles a rejected restoration without leaving an unobserved promise (30.667709ms)
+✔ Main leaves a superseded restoration out of refresh reconciliation (31.98475ms)
+✔ production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule (138.232875ms)
+✔ Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes (34.361458ms)
+✔ production Main cancels a Settings read after owner retirement (28.908917ms)
+✔ production Main cancels a Settings read after quit retirement (28.834209ms)
+✔ production Main cancels a Settings read after document retirement (31.136833ms)
+✔ production select cannot return Settings state to a replaced document (29.602125ms)
+✔ production mutate cannot return Settings state to a replaced document (33.2315ms)
+✔ document retirement during production select teardown prevents its write (93.94475ms)
+✔ document retirement during production mutate teardown prevents its write (29.034917ms)
+✔ production mutation finishes its search refresh but rejects a response to a retired document (34.899666ms)
+✔ held native install approval locks competing selection, management and launch without consuming the candidate (80.807542ms)
+✔ production selection and mutation drain failures retain the active identity and data (145.408667ms)
+▶ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC
+  ✔ fault in selected installation (67.754708ms)
+  ✔ fault in another installation (187.439333ms)
+✔ private metadata-directory faults preserve selected and unrelated installation management through production Main and IPC (255.524416ms)
+✔ production cross-extension consent is fresh, default-cancel and displays only exact Host-owned identities (33.957666ms)
+✔ late, aborted or missing-owner permission grants are denied and never reuse an earlier decision (34.897ms)
+✔ production owner resolves exact installed namespaces and captures the newly selected install instead of legacy (124.386417ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1769.936125

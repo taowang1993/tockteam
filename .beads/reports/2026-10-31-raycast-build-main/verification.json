@@ -1,0 +1,37 @@
+{
+  "base": "7194fe428cca20784f5ed1f8f443341cfe57d628",
+  "parentBroad": {
+    "tests": 136,
+    "pass": 136,
+    "fail": 0,
+    "selectors": 22,
+    "receipt": "build-main-parent-final2.tap"
+  },
+  "afterStaticStrengthening": {
+    "tests": 36,
+    "pass": 36,
+    "fail": 0,
+    "receipt": "build-main-fixtures-parent-final.tap"
+  },
+  "independentMain": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "receipt": "build-main-final-independent.tap"
+  },
+  "independentFixtures": {
+    "tests": 36,
+    "pass": 36,
+    "fail": 0,
+    "receipt": "build-installation-main-independent-recheck.tap"
+  },
+  "allThreeReviewReferences": true,
+  "confirmedFindings": 4,
+  "productFindings": 1,
+  "testFindings": 3,
+  "remainingConfirmedFindings": 0,
+  "mainIntegration": true,
+  "automaticRemoval": false,
+  "actualDesktopVerified": false,
+  "fullGoalComplete": false
+}

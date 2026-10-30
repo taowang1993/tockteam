@@ -10,16 +10,27 @@ import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from '../src/user-raycast-install-selection.ts'
 import { isUserRaycastStatus, USER_RAYCAST_IPC, type UserRaycastStatus } from '../src/user-raycast-contract.ts'
 import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
+import { createLauncherCommandShortcutStore } from '../src/launcher-command-shortcut-store.ts'
+import { createLauncherCommandAliasStore } from '../src/launcher-command-alias-store.ts'
+import { createLauncherCommandVisibilityStore } from '../src/launcher-command-visibility-store.ts'
+import { createLauncherCommandSettingsRetirement } from '../src/launcher-command-settings-retirement.ts'
+import { createLauncherInstalledCommandVisibilityStore } from '../src/launcher-installed-command-visibility-store.ts'
+import { createLauncherCommandFallbackStore } from '../src/launcher-command-fallback-store.ts'
+import { createLauncherExtensionAppearanceStore } from '../src/launcher-extension-appearance-store.ts'
+import { projectUserRaycastCommandShortcutState } from '../src/user-raycast-command-shortcut-state.ts'
+import { LAUNCHER_COMMAND_SHORTCUT_SETTING } from '../src/launcher-command-shortcuts.ts'
+import type { LauncherCommandShortcutRegistration } from '../src/launcher-command-shortcut-registrations.ts'
 
 function productionBindings() {
   const source = ts.createSourceFile('main.ts', readFileSync(resolve('src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true)
-  const constructors = new Map<string, string[]>(), callbacks = new Map<string, string>(), states: string[] = [], restores: string[] = []
+  const constructors = new Map<string, string[]>(), callbacks = new Map<string, string>(), states: string[] = [], restores: string[] = [], presentations: string[] = []
   const visit = (node: ts.Node): void => {
     if (ts.isFunctionDeclaration(node) && node.name?.getText(source) === 'restoreUserRaycastMenus') restores.push(node.getText(source))
     if (ts.isNewExpression(node) && ['UserRaycastInstallCatalog', 'UserRaycastInstallSelection', 'UserRaycastCommandOwner'].includes(node.expression.getText(source))) {
       const name = node.expression.getText(source), values = constructors.get(name) ?? []; values.push(node.getText(source)); constructors.set(name, values)
     }
     if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastState') states.push(node.initializer!.getText(source))
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'presentCommandShortcuts') presentations.push(node.initializer!.getText(source))
     if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
       for (const property of (node.arguments[0] as ts.ObjectLiteralExpression).properties) if (ts.isPropertyAssignment(property)) callbacks.set(property.name.getText(source), property.initializer.getText(source))
     }
@@ -27,8 +38,8 @@ function productionBindings() {
   }
   visit(source)
   for (const name of ['UserRaycastInstallCatalog', 'UserRaycastInstallSelection', 'UserRaycastCommandOwner']) assert.equal(constructors.get(name)?.length, 1, `Production Main does not own exactly one ${name}`)
-  assert.equal(states.length, 1); assert.equal(restores.length, 1)
-  return { catalog: constructors.get('UserRaycastInstallCatalog')![0]!, selection: constructors.get('UserRaycastInstallSelection')![0]!, owner: constructors.get('UserRaycastCommandOwner')![0]!, state: states[0]!, restore: restores[0]!, callbacks }
+  assert.equal(states.length, 1); assert.equal(restores.length, 1); assert.equal(presentations.length, 1)
+  return { catalog: constructors.get('UserRaycastInstallCatalog')![0]!, selection: constructors.get('UserRaycastInstallSelection')![0]!, owner: constructors.get('UserRaycastCommandOwner')![0]!, state: states[0]!, restore: restores[0]!, presentation: presentations[0]!, callbacks }
 }
 function fixture(t: TestContext) {
   const binding = productionBindings(), root = mkdtempSync(join(tmpdir(), 'tockteam-installation-main-')), launcher = join(root, 'launcher'), marker = join(root, 'executed')
@@ -36,9 +47,24 @@ function fixture(t: TestContext) {
   const source = (name: string) => { const path = join(root, name); mkdirSync(path); writeFileSync(join(path, 'package.json'), JSON.stringify({ name, author: name + ' Author', title: name, commands: [{ name: 'run', mode: 'view' }] })); writeFileSync(join(path, 'run.js'), `require('node:fs').writeFileSync(${JSON.stringify(marker)},'Never import metadata')`); return path }
   const firstSource = source('first-extension'), secondSource = source('second-extension'), legacy = new UserRaycastInstall(join(launcher, 'user-raycast-install')), first = legacy.prepare(firstSource)
   legacy.approve(first.digest); legacy.enable(); const privatePath = legacy.statePath(first.extensionId); writeFileSync(privatePath, '{"Keep":"Legacy State"}')
+  const settings = new Map<string, unknown>()
+  const repository = {
+    getSetting<T>(key: string, fallback: T): T { return (settings.has(key) ? settings.get(key) : fallback) as T },
+    async updateSetting(key: string, value: unknown) { settings.set(key, value) },
+  }
+  const commandSettingsOperations = { run: async (operation: () => Promise<void>) => operation(), signal: () => new AbortController().signal, changed: () => {} }
+  const commandFallbacks = createLauncherCommandFallbackStore(repository as any, commandSettingsOperations)
+  const syncCommandShortcuts = () => {}
   let closes = 0, current = true, chooseCount = 0, reply = async (_options: any) => ({ response: 0 }), stop = async () => {}
   const owner = { webContentsId: 31 }, window = { isDestroyed: () => !current, webContents: { id: 31, isDestroyed: () => !current } }, warnings: any[] = [], starts: unknown[] = []
   const context = { join, UserRaycastInstallCatalog, UserRaycastInstallSelection, UserRaycastCommandOwner: class { constructor(options: object) { return options } },
+    repository, commandSettingsOperations, commandFallbacks, syncCommandShortcuts, clearCommandShortcutAvailability: () => {},
+    runLauncherSettingsOperation: (operation: () => Promise<void>) => operation(), launcherInvalidationController: new AbortController(),
+    launcherPersistentSetsSync: () => {}, commandShortcutRegistrations: { states: (): readonly LauncherCommandShortcutRegistration[] => [] }, projectUserRaycastCommandShortcutState,
+    presentCommandShortcuts: undefined as ((state: UserRaycastStatus) => UserRaycastStatus) | undefined, commandShortcutInventoryRevision: {},
+    LAUNCHER_COMMAND_SHORTCUT_SETTING,
+    createLauncherCommandShortcutStore, createLauncherCommandAliasStore, createLauncherCommandVisibilityStore,
+    createLauncherCommandSettingsRetirement, createLauncherInstalledCommandVisibilityStore, createLauncherExtensionAppearanceStore,
     app: { getPath: (name: string) => { assert.equal(name, 'userData'); return root } }, quitting: false, launcherOwnerGeneration: 0, trustedRaycastDenyEffectsProofEnabled: false, userRaycastSourceBusy: false, userRaycastRegistry: undefined,
     userRaycastCatalog: undefined as UserRaycastInstallCatalog | undefined, userRaycastSelection: undefined as UserRaycastInstallSelection | undefined,
     userRaycastState: undefined as ((snapshot?: UserRaycastStatus, isCurrent?: () => boolean) => Promise<UserRaycastStatus>) | undefined,
@@ -48,6 +74,7 @@ function fixture(t: TestContext) {
     dialog: { showOpenDialog: async () => { chooseCount++; return { canceled: false, filePaths: [secondSource] } }, showMessageBox: async (actual: unknown, options: any) => { assert.equal(actual, window); warnings.push(options); return reply(options) } },
   }
   const evaluate = (value: string): any => runInNewContext(ts.transpileModule(`(${value})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, Object.assign(context, { Error }))
+  context.presentCommandShortcuts = evaluate(binding.presentation)
   context.restoreUserRaycastMenus = evaluate(binding.restore)
   const catalog = evaluate(binding.catalog) as UserRaycastInstallCatalog; context.userRaycastCatalog = catalog
   const selection = evaluate(binding.selection) as UserRaycastInstallSelection; context.userRaycastSelection = selection
@@ -148,7 +175,23 @@ test('Main can return an already authenticated operation snapshot without rescan
   const f = fixture(t), snapshot = await f.state()
   writeFileSync(join(f.root, 'launcher', 'user-raycast-install', 'current', 'run.js'), 'Changed after the operation snapshot')
   assert.equal(f.legacy.status().installed, false)
-  assert.equal(await f.state(snapshot), snapshot); assert.equal((await f.state()).installed, false)
+  assert.deepEqual(await f.state(snapshot), snapshot); assert.equal((await f.state()).installed, false)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('authenticated operation data can receive current shortcut presentation without re-reading changed bundle bytes', async t => {
+  const f = fixture(t)
+  await f.context.repository.updateSetting(LAUNCHER_COMMAND_SHORTCUT_SETTING, [{ installationId: 'legacy', command: 'run', accelerator: 'Command+J' }])
+  const snapshot = await f.state()
+  assert.equal(snapshot.commandShortcuts?.[0]?.status, 'unavailable')
+  writeFileSync(join(f.root, 'launcher', 'user-raycast-install', 'current', 'run.js'), 'Changed after authentication')
+  f.context.commandShortcutRegistrations.states = () => [{ installationId: 'legacy', command: 'run', accelerator: 'Command+J', status: 'registered' }]
+  const next = await f.state(snapshot)
+  assert.equal(next.installed, true)
+  assert.equal(next.digest, snapshot.digest)
+  assert.equal(next.commandShortcuts?.[0]?.status, 'registered')
+  assert.equal(snapshot.commandShortcuts?.[0]?.status, 'unavailable')
+  assert.equal((await f.state()).installed, false)
   assert.equal(existsSync(f.marker), false)
 })
 
