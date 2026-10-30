@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { closeSync, constants, fchmodSync, fsyncSync, fstatSync, lstatSync, openSync, opendirSync, readSync, realpathSync, writeFileSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { setImmediate as yieldToLoop } from 'node:timers/promises'
@@ -18,7 +18,11 @@ export type UserRaycastBuildInventoryEntry = Readonly<{ id: string; state: 'unkn
 /** Host-only metadata. Renderer projection must omit workspace paths and process identifiers. */
 export type UserRaycastBuildInventoryPage = Readonly<{ state: 'available' | 'missing' | 'unavailable'; entries: readonly UserRaycastBuildInventoryEntry[]
   unknownEntries: number; truncated: boolean; next?: string }>
-type DirectoryIdentity = Readonly<{ dev: string; ino: string; birth: string; uid: string; mode: string }>
+export type UserRaycastBuildDirectoryIdentity = Readonly<{ dev: string; ino: string; birth: string; uid: string; mode: string }>
+/** Correlates two fresh readers. It confers no write, cleanup or process authority. */
+export type UserRaycastBuildInspectionPin = Readonly<{ id: string; namespaceDigest: string; recordDigest: string; root: UserRaycastBuildDirectoryIdentity }>
+export type UserRaycastBuildInspection = Readonly<{ info: UserRaycastBuildWorkspaceInfo; pin: UserRaycastBuildInspectionPin; assertCurrent: () => void }>
+type DirectoryIdentity = UserRaycastBuildDirectoryIdentity
 type Namespace = Readonly<{ version: 1; kind: 'tockteam-build-registry'; id: string; root: DirectoryIdentity; entries: DirectoryIdentity }>
 type Workspace = Readonly<UserRaycastBuildWorkspaceSource & { version: 1; kind: 'tockteam-build-workspace'; namespace: string; id: string
   ownerPid: number; createdAt: number; temporaryRoot: string; parent: DirectoryIdentity; root: DirectoryIdentity; entry: DirectoryIdentity }>
@@ -333,6 +337,17 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
       } catch { throw failure() }
     },
     read: (id: string) => readOwned(id),
+    inspect(id: string): UserRaycastBuildInspection {
+      try {
+        readOwned(id)
+        const expectedRecord = read(join(entriesRoot, id, 'identity.json')), value = workspace(json(expectedRecord))
+        const info = readOwned(id, expectedRecord)
+        const pin = Object.freeze({ id, namespaceDigest: createHash('sha256').update(captured!).digest('hex'),
+          recordDigest: createHash('sha256').update(expectedRecord).digest('hex'), root: value.root })
+        // Every check re-reads the complete bytes, including the paired workspace marker.
+        return Object.freeze({ info, pin, assertCurrent: () => { readOwned(id, expectedRecord) } })
+      } catch { throw failure() }
+    },
     readActivity: (id: string) => inspectActivity(id).value,
     async list(options: Readonly<{ after?: string | undefined; limit?: number | undefined; signal?: AbortSignal | undefined }> = {}): Promise<UserRaycastBuildInventoryPage> {
       const { after, limit = 64, signal } = options
