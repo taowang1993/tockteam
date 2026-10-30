@@ -1,0 +1,29 @@
+# Saved Menu Snapshot Progress
+
+Source step `46463044` reduces redundant cold-menu reads while retaining a private batch and a separate fresh authenticated final pass. The same unchanged full benchmark now records a largest restoration event-loop pause of **735.3 ms**, down from **3223.0 ms**; median wall time is **1539.7 ms**, down from **6895.7 ms**. Three warm samples were taken per checkpoint. **The pause is still significant: issue `tockteam-qwzg.8.13.8.1.9` remains in progress.**
+
+Three findings are recorded in this step, ranked by severity. The first is the existing third roster-path product finding; no additional released product defect is inferred from the development and evidence repairs.
+
+1. **P2 — Redundant authenticated reads contributed to cold restoration latency.** The old path in `/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts` combined catalog inventory, saved-record and icon reads. The new catalog/install snapshot authenticates current bytes and trust once per phase, validates namespace and mutable saved records, and omits unrelated subtitle inventory reads. A public failing regression observed five bundle/four subtitle reads for one button; it now observes two bundle reads and zero subtitle reads. This is verified progress, with the remaining 735 ms pause still open.
+2. **P2 — A candidate yielded for an empty legacy slot and shifted staging behavior.** Three unchanged disable/digest/launch tests caught the regression in `/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts`. Before commit, the generator was corrected to preserve current/recovery discovery boundaries. The final 231 behavior checks pass.
+3. **P3 — Historical evidence pointers overstated their current associations.** In the refreshed member index (based on /Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-current-member-evidence-callers.json), e376 pointed into the previous test instead of its named wake test; it now points to that test's real assertion. Twelve inherited root-membership flags had test-file hashes different from the cited historical selection and are now false, with their former values preserved by history. All 510 evidence anchors and their file hashes across 215 files validate, including 240 named tests and 809 assertions. No source/test behavior changed for this evidence repair.
+
+| Operation | Before Median Wall (ms) | After Median Wall (ms) | Before Largest Pause (ms) | After Largest Pause (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Launcher Root Discovery | 2021.0 | 1930.0 | 38.1 | 42.0 |
+| Selected Fallback Search | 970.8 | 944.3 | 38.2 | 40.6 |
+| Link Resolution | 817.3 | 761.7 | 56.2 | 46.2 |
+| Management State | 3158.7 | 2783.3 | 58.7 | 58.4 |
+| Preference Editor Publication | 2282.7 | 2083.1 | 123.9 | 137.3 |
+| Saved Menu Restoration | 6895.7 | 1539.7 | 3223.0 | 735.3 |
+| Refresh Reconciliation | 5197.8 | 4396.1 | 83.1 | 76.1 |
+
+The two-button diagnostic trace separately measured the synchronous final region at **101.8 ms before / 24.4 ms after**, with subtitle-file opens **250 / 0**. Catalog/record reads covered 100.9 ms of the old 101.8 ms region; observed JSON parse/stringify work was below 0.1 ms. GC events overlapping that region totalled 3.7 ms before and 0.9 ms after, already overlapping method times. This identifies redundant work in that small fixture; it does not isolate the remaining 64-button pause or measure an Electron on-screen freeze. Next is profiling the canonical authenticated read path without dropping byte/digest, no-follow, member, namespace, trust or state checks.
+
+Both full cases have 64 saved keyed buttons plus legacy, 65 near-16 MiB current/previous bundles, 8,125 functional subtitles, 65 saved preference namespaces, 128 declared commands/125 built per manifest, and identical 3,292,041,188-byte fixture shapes. Every full sample published and closed 64 simulated controllers, traversed 64 refresh records and released one inert future timer; runtime/error callbacks stayed zero. No OS menu, elapsed refresh callback or extension JavaScript ran in the benchmarks and probes. Fixtures and the one observed child per run were removed/stopped. The two small probes also passed owned fixture/process cleanup.
+
+The final direct checks pass **231 behavior + 13 benchmark/custody checks**, with TypeScript exit 0. These checks include existing lifecycle/authentication cases and five new public regressions. They were not individually launch-sealed; benchmark/probe inputs and actors have separate supervised receipts. Parent and independent reviews applied all three references. Node, TypeScript, full supervisor and benchmark versions match across full measurements; exactly three of 23 runtime source pins changed, and the other 20 match. All 205 compiled outputs were unchanged, which means they still predate this source step. No product rebuild, package or fresh whole-root pass is claimed.
+
+The [member index](./member-evidence.json) retains 37 groups and 131 clauses: 121 finite source-covered, two partial, five acceptance-only and three exclusions. Its 219 true historical-selection flags mean exact path/hash membership only, not execution against current source; the remaining 21 test flags are false. Earlier native actions and their failed strict receipt, settled Form/menu choices, private install evidence and all unfinished native/fidelity/provider/release/human gates remain preserved.
+
+[Proof](./proof.json), SHA-256 `ac92112d94b42dd772db82ab9b75a9d75130259be54bc9b942d9422bbc8ccbd9`. It preserves raw samples, launch-bound diagnostic drivers, integrity/process receipts, the after-run input snapshot and scoped evidence reconciliation. Artifact publication is one staged directory rename; the ledger is updated separately after identity/hash checks. The overall goal remains active and incomplete.

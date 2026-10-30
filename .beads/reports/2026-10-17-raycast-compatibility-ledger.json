@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October30: daa5bfa9 plain-Node saved64-menu/65near-capacity installation baseline completed3warm samples with8125functional private subtitles. Fixture removed/one actor stopped/4826paths including205outputs unchanged. New P2 final saved-menu restoration pause3.0–3.2s remains open (.8.13.8.1.9); no product source change or full performance/native/provider/release acceptance. Goal tracker resumed active; full37groups remain incomplete.",
+  "checkpoint": "October 30: source 46463044 shares one fresh authenticated saved-menu snapshot per phase; 244 focused checks and TypeScript pass, with all three review references applied. The same 64-button benchmark measured a largest pause of 3223.0 to 735.3 ms and median wall time of 6895.7 to 1539.7 ms. P2 .1.9 remains in progress. The 510 member anchors across 37 groups and 131 clauses are reconciled, with historical root-test flags qualified. All 205 outputs are unchanged and predate this source; no new build, package, native, provider or human acceptance is claimed. The goal stays active and incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -31,6 +31,20 @@
       "remainingTokens": null,
       "completionBudgetReport": null,
       "scope": "Resume retains the original full handoff objective; this measurement is a finite child."
+    },
+    "menuSnapshotProgressObservation": {
+      "observedAt": "2026-10-30 02:20:07 UTC",
+      "goal": {
+        "threadId": "01a18803-217a-7162-8464-05c95e2e3b7e",
+        "objective": "resume",
+        "status": "active",
+        "tokensUsed": 3049452,
+        "timeUsedSeconds": 9118,
+        "createdAt": 1793283337,
+        "updatedAt": 1793326655
+      },
+      "remainingTokens": null,
+      "completionBudgetReport": null
     }
   },
   "reference": {
@@ -116,7 +130,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72"
+      "sha256": "7fd777c0727ba231e6b817fb797c41a0b7e3f8d30521f46611ca41665f2cf062"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -193,7 +207,7 @@
     },
     {
       "path": "src/user-raycast-catalog.ts",
-      "sha256": "068a258549adaccf53b3188ecd6a3930b97201de999cb3b01d4799be49fe8beb"
+      "sha256": "623446752f67d7f5c9e2a09bb82989798befc671535d09e98a35c75e5d374a82"
     },
     {
       "path": "tests/user-raycast-catalog.test.ts",
@@ -319,12 +333,12 @@
     },
     {
       "path": "src/user-raycast-desktop-menus.ts",
-      "sha256": "664212ead1cc700cf4c491f5b63cd1ecd509db8a3a6aa697c872bba9b0655775",
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
       "bytes": 7321
     },
     {
       "path": "tests/user-raycast-desktop-menus.test.ts",
-      "sha256": "fc967e711934da0ca36f419ec7aed90b18254c93d10db68f4be85940469fce64",
+      "sha256": "6878d08870b779b0c9a31830cfe3b57c82c18a35ea5e7db30cbb104894e0b275",
       "bytes": 19583
     },
     {
@@ -13573,6 +13587,114 @@
       "review": "All three references; parent checks and independent static review, no independent test rerun.",
       "remainingFinding": "tockteam-qwzg.8.13.8.1.9",
       "fullPerformanceAccepted": false
+    },
+    "savedMenuSnapshotProgress": {
+      "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+      "report": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/report.md",
+      "proof": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/proof.json",
+      "proofSha256": "ac92112d94b42dd772db82ab9b75a9d75130259be54bc9b942d9422bbc8ccbd9",
+      "sourceStepVerified": true,
+      "fullPerformanceAccepted": false,
+      "remainingIssue": "tockteam-qwzg.8.13.8.1.9",
+      "statistics": {
+        "before": {
+          "rootLoadIndexedItems": {
+            "medianWallMs": 2021.0298750000075,
+            "largestGapMs": 38.097333000041544
+          },
+          "chosenFallbackSearch": {
+            "medianWallMs": 970.8416250000009,
+            "largestGapMs": 38.24700000003213
+          },
+          "readOnlyOwnLinkResolution": {
+            "medianWallMs": 817.2529579999973,
+            "largestGapMs": 56.23237500002142
+          },
+          "managementSelectionState": {
+            "medianWallMs": 3158.654749999987,
+            "largestGapMs": 58.70616699999664
+          },
+          "preferencePreparationToPublish": {
+            "medianWallMs": 2282.67208400002,
+            "largestGapMs": 123.8607089999714
+          },
+          "savedDesktopMenuRestore": {
+            "medianWallMs": 6895.658249999979,
+            "largestGapMs": 3222.950582999969
+          },
+          "mainSavedMenuRefreshSync": {
+            "medianWallMs": 5197.822166999977,
+            "largestGapMs": 83.10466700000688
+          }
+        },
+        "after": {
+          "rootLoadIndexedItems": {
+            "medianWallMs": 1930.046250000014,
+            "largestGapMs": 42.02291699999478
+          },
+          "chosenFallbackSearch": {
+            "medianWallMs": 944.3326249999809,
+            "largestGapMs": 40.57095800002571
+          },
+          "readOnlyOwnLinkResolution": {
+            "medianWallMs": 761.7423340000096,
+            "largestGapMs": 46.19533399998909
+          },
+          "managementSelectionState": {
+            "medianWallMs": 2783.3467919999966,
+            "largestGapMs": 58.39345799997682
+          },
+          "preferencePreparationToPublish": {
+            "medianWallMs": 2083.1130840000114,
+            "largestGapMs": 137.27312500000698
+          },
+          "savedDesktopMenuRestore": {
+            "medianWallMs": 1539.7277499999618,
+            "largestGapMs": 735.3236670000479
+          },
+          "mainSavedMenuRefreshSync": {
+            "medianWallMs": 4396.099958000006,
+            "largestGapMs": 76.06504199997289
+          }
+        }
+      },
+      "focusedChecks": 244,
+      "typecheckExitCode": 0,
+      "compiledOutputsUnchanged": 205,
+      "currentSourceCompiledOrPackaged": false,
+      "memberIndex": {
+        "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "sha256": "eacfac9f20ebee0b72fc8cf237b227290e1a687954a5fde9808a024c4a35d2fa",
+        "groups": 37,
+        "clauses": 131,
+        "evidence": 510,
+        "stale": 0
+      },
+      "observedBenchmarkAndProbeActorsStopped": 4
+    },
+    "currentMemberEvidenceAfterMenuSnapshot": {
+      "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+      "sha256": "eacfac9f20ebee0b72fc8cf237b227290e1a687954a5fde9808a024c4a35d2fa",
+      "groups": 37,
+      "clauses": 131,
+      "evidence": 510,
+      "summary": {
+        "source-covered-finite": 121,
+        "source-partial": 2,
+        "acceptance-only": 5,
+        "explicit-exclusion": 3,
+        "stale-source-reference": 0,
+        "stale-test-reference": 0
+      },
+      "allAnchorsValidated": {
+        "files": 215,
+        "sources": 270,
+        "tests": 240,
+        "assertions": 809
+      },
+      "scope": "Scoped changed-source semantic refresh and exact anchor validation; historical root/package evidence only.",
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -13617,6 +13739,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -13661,6 +13789,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -13704,6 +13838,12 @@
           "full-images"
         ],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -13761,6 +13901,12 @@
           "full-images"
         ],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -13803,6 +13949,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -13844,6 +13996,12 @@
           "full-images"
         ],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -13890,7 +14048,13 @@
         "Current displayed primary arrows and cyclic native control Tab access, popup ownership/ShiftTab and final-composition guards; public DOM source checks only.",
         "Default first available entry focus follows current form/field order once, with empty/new-session/replacement handling and explicit-focus/draft/caret preservation; source/DOM evidence only.",
         "Focused checkbox Return/keypad Enter uses the existing click/change path; held Return and Form IME/prevented/AltGraph guards have source/DOM proof. Native checkbox Space remains unverified."
-      ]
+      ],
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "forms-choices",
@@ -13957,6 +14121,12 @@
           ".beads/reports/2026-10-29-raycast-tag-backspace/proof.json"
         ],
         "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
         "fullAcceptance": false
       }
     },
@@ -14026,7 +14196,13 @@
       },
       "completedMembers": [
         "Shared feature-drawn calendar with current selected/today/disabled days, arrows/week/month/year navigation, focused Enter/Space, current bounds, exact clock/fold/subsecond preservation and revocable owner/reset lifecycle; first-party source/DOM/SDK-child proof only."
-      ]
+      ],
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "forms-files",
@@ -14072,6 +14248,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14133,6 +14315,12 @@
         "sourceVerified": true,
         "appScopedBrowserVerified": true,
         "nativePhysicalAccessibilityAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14184,6 +14372,12 @@
           ".beads/reports/2026-10-25-raycast-form-identity.md"
         ],
         "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
         "fullAcceptance": false
       }
     },
@@ -14243,6 +14437,12 @@
         ],
         "historicalFieldsPreserved": true,
         "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14280,6 +14480,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14346,6 +14552,12 @@
         ],
         "historicalFieldsPreserved": true,
         "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14384,6 +14596,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14424,6 +14642,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14461,6 +14685,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14499,6 +14729,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14542,6 +14778,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14612,6 +14854,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14670,6 +14918,12 @@
             "status": "Finite source omission addressed; full environment/product acceptance remains partial."
           }
         }
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14734,6 +14988,12 @@
           "clipboard-selection"
         ],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14774,6 +15034,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14813,6 +15079,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -14895,6 +15167,12 @@
           ".beads/reports/2026-10-29-raycast-internal-links/proof.json"
         ],
         "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
         "fullAcceptance": false
       }
     },
@@ -14984,6 +15262,12 @@
           ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json"
         ],
         "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
         "fullAcceptance": false
       }
     },
@@ -15076,6 +15360,12 @@
           ".beads/reports/2026-10-29-raycast-current-mac-package/proof.json"
         ],
         "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
         "fullAcceptance": false
       }
     },
@@ -15173,6 +15463,12 @@
           ".beads/reports/2026-10-29-raycast-native-interaction-preparation.json"
         ],
         "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
         "fullAcceptance": false
       }
     },
@@ -15302,6 +15598,12 @@
         ],
         "historicalFieldsPreserved": true,
         "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -15359,7 +15661,13 @@
         "Generic public Web authorizationRequest uses an explicit Host-provided independent loopback registration through the existing private OAuth channel/current Manager origin; captured inputs/owner, exact endpoint/client ID, authentic immutable PKCE state/S256/toURL. Source and real first-party child with fake registration only; Main has no production registration and generic authorize remains unavailable.",
         "Generic public Web authorize completes authentic own registered loopback requests through the existing private child/Manager channel and an explicitly injected Host presenter. Host rechecks current origin, visibility and exact registration; a bounded lease retains command/cleanup ownership until child listener closure. First-party fake-provider source proof only; Main has no production generic registration/presenter. Earlier request-only completed-member limitations describe their historical checkpoints.",
         "Desktop Main connects existing generic private registration/presentation hooks to a bounded immutable public Host startup registry, exact installation/extension/digest/provider authority, current interactive ownership, validated S256 URL and existing token custody.31focused/367affected/31independent tests, noEmit0, first-party fake provider/opener only; actual provider and full acceptance remain open."
-      ]
+      ],
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "images-enums",
@@ -15439,7 +15747,13 @@
       },
       "completedMembers": [
         "Deprecated public Color.Brown is now a deeply frozen Dynamic namespace value, separate from the nine literal enum metadata entries. It uses TockTeam CSS brown through the existing contrast policy; public first-party-child icon/accessory projection and all eight Host tint appearances verified. Exact Raycast/native tuple and pixels remain unverified; earlier Brown-absence statements describe historical checkpoints."
-      ]
+      ],
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
+      }
     },
     {
       "id": "install-recovery",
@@ -15511,6 +15825,12 @@
           ".beads/reports/2026-10-29-raycast-packaged-command-runtime.json"
         ],
         "historicalFieldsPreserved": true,
+        "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
         "fullAcceptance": false
       }
     },
@@ -15588,6 +15908,12 @@
         ],
         "historicalFieldsPreserved": true,
         "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -15647,6 +15973,12 @@
         ],
         "historicalFieldsPreserved": true,
         "fullAcceptance": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -15692,6 +16024,12 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
       }
     },
     {
@@ -15801,6 +16139,16 @@
         "measured": true,
         "fullPerformanceAccepted": false,
         "remainingFinding": "tockteam-qwzg.8.13.8.1.9"
+      },
+      "memberEvidenceAfterMenuSnapshot": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "index": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+        "dispositionsChanged": false,
+        "fullAcceptance": false
+      },
+      "currentSourceNeedsNewBuild": {
+        "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+        "reason": "Host source changed after the existing compiled/private-package evidence. Refresh after remaining performance work; no user app/profile was overwritten."
       }
     }
   ],
