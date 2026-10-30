@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-10-30T05:27:37.615Z",
+  "helper": "/Users/taowang/Documents/Codex/2026-10-29/r/work/publish-directory-exclusive-20261030.py",
+  "helperSha256": "c1cc134b987199ad43cf2cb2825eb71e27d9cf1476ac5cca93c37c621001edaa",
+  "cases": [
+    {
+      "kind": "empty-directory",
+      "exit": 1,
+      "destinationPreserved": true
+    },
+    {
+      "kind": "nonempty-directory",
+      "exit": 1,
+      "destinationPreserved": true
+    },
+    {
+      "kind": "file",
+      "exit": 1,
+      "destinationPreserved": true
+    },
+    {
+      "kind": "symlink",
+      "exit": 1,
+      "destinationPreserved": true
+    }
+  ],
+  "newDestinationPublished": true,
+  "ownedFixtureRemoved": true
+}

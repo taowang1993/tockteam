@@ -1,0 +1,193 @@
+{
+  "revision": "2a431c53bad265363fb6fae7272794ead3a17e41",
+  "inputs": [
+    {
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/pnpm-lock.yaml",
+      "bytes": 579061,
+      "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/dsh-source.json",
+      "bytes": 431,
+      "sha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/after-pack.cjs",
+      "bytes": 822,
+      "sha256": "f5150a50030cc607dc0e37133f9afb99a00826ac4580265834e01580d1fb5585"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+      "bytes": 69722,
+      "sha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-bundle.mjs",
+      "bytes": 1941,
+      "sha256": "49fac1aa4adf26b052da5223a720491e11366fdf9ca2c2ad0e03a3c2032208c9"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-mac-package.mjs",
+      "bytes": 6738,
+      "sha256": "69462c25ea4ca4af3db48c0e710dec48b59d4a233a3081883aba3fc867e79752"
+    }
+  ],
+  "node": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "homePreserved": true,
+  "config": {
+    "appId": "ai.deepseek.tockteam-desktop",
+    "productName": "TockTeam Desktop",
+    "asar": true,
+    "asarUnpack": [
+      "dist/trusted-raycast/**",
+      "dist/trusted-raycast-kaomoji/**",
+      "dist/trusted-raycast-can-i-use/**",
+      "dist/user-raycast/**"
+    ],
+    "afterPack": "/Users/taowang/projects/tockteam/scripts/after-pack.cjs",
+    "directories": {
+      "output": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FmYNHg/output",
+      "buildResources": "assets",
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FmYNHg/app-input"
+    },
+    "files": [
+      "dist/main.js",
+      "dist/preload.cjs",
+      "dist/launcher.html",
+      "dist/launcher.js",
+      "dist/launcher.js.map",
+      "dist/launcher.css",
+      "dist/launcher-preload.cjs",
+      "dist/launcher-preload.cjs.map",
+      "dist/user-raycast-alert-preload.cjs",
+      "dist/user-raycast-alert-preload.cjs.map",
+      "dist/launcher-assets/**",
+      "dist/trusted-raycast/**",
+      "dist/trusted-raycast-kaomoji/**",
+      "dist/trusted-raycast-can-i-use/**",
+      "dist/user-raycast/**",
+      "dist/splash.html",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FmYNHg/stage",
+        "to": ".",
+        "filter": [
+          "dsh-runtime/**/*",
+          "node-runtime/**/*"
+        ]
+      },
+      {
+        "from": "/Users/taowang/projects/tockteam/assets/icons/512x512.png",
+        "to": "tockteam-desktop.png"
+      },
+      {
+        "from": "/Users/taowang/projects/tockteam/dist/tockteam.js",
+        "to": "lib/tockteam/cli.js"
+      },
+      {
+        "from": "/Users/taowang/projects/tockteam/dist/release-package.json",
+        "to": "lib/tockteam/package.json"
+      },
+      {
+        "from": "/Users/taowang/projects/tockteam/bin",
+        "to": "bin",
+        "filter": [
+          "tockteam",
+          "tockteam.cmd"
+        ]
+      }
+    ],
+    "mac": {
+      "protocols": [
+        {
+          "name": "TockTutor Link",
+          "schemes": [
+            "tocktutor"
+          ],
+          "role": "Viewer"
+        },
+        {
+          "name": "TockTeam Command Link",
+          "schemes": [
+            "tockteam"
+          ],
+          "role": "Viewer"
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dir"
+      ],
+      "icon": "/Users/taowang/projects/tockteam/assets/TockTeam-Desktop.icns",
+      "identity": null,
+      "darkModeSupport": true,
+      "minimumSystemVersion": "12.0.0",
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "TockTeam uses Apple Events only when a TockTeam tool needs to interact with a Mac app.",
+        "NSDesktopFolderUsageDescription": "TockTeam needs access to workspaces you select on the Desktop.",
+        "NSDocumentsFolderUsageDescription": "TockTeam needs access to workspaces you select in Documents.",
+        "NSDownloadsFolderUsageDescription": "TockTeam needs access to workspaces you select in Downloads."
+      },
+      "notarize": false
+    },
+    "linux": {
+      "category": "Development",
+      "icon": "assets/icons",
+      "maintainer": "dsh-external",
+      "executableName": "tockteam-desktop",
+      "syncDesktopName": true,
+      "synopsis": "An extensible TockTeam desktop workbench",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "assets/icons/512x512.png"
+    },
+    "dmg": {
+      "title": "TockTeam ${version}",
+      "artifactName": "TockTeam-Desktop-${version}-${arch}.${ext}",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 185,
+          "type": "file"
+        },
+        {
+          "x": 400,
+          "y": 185,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "artifactName": "TockTeam-Desktop-${version}-${arch}.${ext}",
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
+    "electronDist": "/Users/taowang/projects/tockteam/node_modules/electron/dist",
+    "electronVersion": "42.3.0",
+    "forceCodeSigning": false
+  }
+}

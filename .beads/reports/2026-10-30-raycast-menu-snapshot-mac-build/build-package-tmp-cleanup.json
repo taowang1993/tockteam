@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-10-30T03:45:07.017Z",
+  "scope": "Subsequent cleanup of two identified empty job-owned directories only; original failed package receipt unchanged.",
+  "rootIdentity": {
+    "path": "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-6kFUeF",
+    "dev": 16777234,
+    "ino": 517333286,
+    "uid": 501,
+    "mode": 16832
+  },
+  "cacheIdentity": {
+    "path": "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-6kFUeF/jiti",
+    "dev": 16777234,
+    "ino": 517333350,
+    "uid": 501,
+    "mode": 16877
+  },
+  "removed": [
+    "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-6kFUeF/jiti",
+    "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-6kFUeF"
+  ],
+  "filesDeleted": 0,
+  "processCleanupAlreadyPassed": true,
+  "originalPackagePhasePassed": false,
+  "subsequentTemporaryCleanupPassed": true
+}

@@ -1,0 +1,59 @@
+{
+  "phase": "before",
+  "startedAt": "2026-10-30T03:30:23.447Z",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "/Users/taowang/Documents/Codex/2026-10-29/r/work/raycast-build-menu-snapshot-20261030.mjs",
+    "before"
+  ],
+  "tmp": "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-a7hTaL",
+  "tmpIdentity": {
+    "path": "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-a7hTaL",
+    "dev": 16777234,
+    "ino": 517142881,
+    "uid": 501
+  },
+  "homePreserved": true,
+  "rootPid": 31369,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "childTerminal": {
+    "code": 0,
+    "signal": null
+  },
+  "childClosed": true,
+  "observed": [
+    {
+      "pid": 31369,
+      "parent": 31358,
+      "group": 31369,
+      "birth": "Fri Oct 30 11:30:23 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-29/r/work/raycast-build-menu-snapshot-20261030.mjs before"
+    },
+    {
+      "pid": 31380,
+      "parent": 31369,
+      "group": 31369,
+      "birth": "Fri Oct 30 11:30:23 2026",
+      "command": "git status --porcelain"
+    },
+    {
+      "pid": 31387,
+      "parent": 31380,
+      "group": 31369,
+      "birth": "Fri Oct 30 11:30:23 2026",
+      "command": "(git)"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "finalCensusPassed": true,
+  "processCleanupPassed": true,
+  "tmpCleanup": {
+    "removed": true
+  },
+  "cleanupPassed": true,
+  "endedAt": "2026-10-30T03:30:51.502Z"
+}

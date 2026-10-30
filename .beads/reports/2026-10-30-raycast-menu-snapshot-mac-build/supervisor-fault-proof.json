@@ -1,0 +1,44 @@
+{
+  "scope": "Inert plain-Node child; fault injected before first census; no build, stage, package or app launched.",
+  "sourcePath": "/Users/taowang/Documents/Codex/2026-10-29/r/work/raycast-build-menu-snapshot-20261030-supervisor.mjs",
+  "sourceSha256": "7e5a48ca7c91618e63e81f87294599aaeebce798fa69ee1247a00a0e6fe721e8",
+  "probe": "/Users/taowang/Documents/Codex/2026-10-29/r/work/build-supervisor-census-fault-52AVFv/supervisor-fault.mjs",
+  "probeSha256": "3490d26bb876f0269a870babff8dd702ed98c333310029c0beaa37679ec24461",
+  "root": "/Users/taowang/Documents/Codex/2026-10-29/r/work/build-supervisor-census-fault-52AVFv",
+  "status": 1,
+  "stdout": "{\"phase\":\"terminal\",\"test\":\"before\",\"failure\":\"Error: Injected First Census Failure\\n    at file:///Users/taowang/Documents/Codex/2026-10-29/r/work/build-supervisor-census-fault-52AVFv/supervisor-fault.mjs:83:9\\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\\n    at async node:internal/modules/esm/loader:647:26\\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\",\"actorsStopped\":0,\"processCleanupPassed\":true,\"tmpCleanup\":{\"removed\":true},\"cleanupPassed\":true,\"receipt\":\"/Users/taowang/Documents/Codex/2026-10-29/r/work/build-supervisor-census-fault-52AVFv/before-result.json\"}\n",
+  "stderr": "",
+  "receipt": {
+    "phase": "before",
+    "startedAt": "2026-10-30T03:29:18.626Z",
+    "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "/Users/taowang/Documents/Codex/2026-10-29/r/work/build-supervisor-census-fault-52AVFv/inert-child.mjs"
+    ],
+    "tmp": "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-piZr0E",
+    "tmpIdentity": {
+      "path": "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-piZr0E",
+      "dev": 16777234,
+      "ino": 517142728,
+      "uid": 501
+    },
+    "homePreserved": true,
+    "rootPid": 31281,
+    "failure": "Error: Injected First Census Failure\n    at file:///Users/taowang/Documents/Codex/2026-10-29/r/work/build-supervisor-census-fault-52AVFv/supervisor-fault.mjs:83:9\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+    "childTerminal": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "childClosed": true,
+    "observed": [],
+    "remainingOwned": [],
+    "unownedMarkerMatches": [],
+    "finalCensusPassed": true,
+    "processCleanupPassed": true,
+    "tmpCleanup": {
+      "removed": true
+    },
+    "cleanupPassed": true,
+    "endedAt": "2026-10-30T03:29:18.733Z"
+  }
+}

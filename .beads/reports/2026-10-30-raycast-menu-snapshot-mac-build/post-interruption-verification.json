@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-10-30T05:10:06.127Z",
+  "scope": "Post-interruption exact input/protected-file and process verification; identity-checked empty-directory cleanup only",
+  "outerReceipt": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-menu-snapshot-desktop.noindex-qtTLSe/desktop-supervisor-result.json",
+    "sha256": "4bb6869954e12509d54a2e5d7dd7149a9b57ae751134cc36c548ac05ab0a5853"
+  },
+  "originalChecksPassed": false,
+  "originalCleanupPassed": false,
+  "originalProcessCleanupPassed": true,
+  "rootIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-menu-snapshot-desktop.noindex-qtTLSe/tmp.noindex-Be2A1E",
+    "dev": 16777234,
+    "ino": 517929721,
+    "uid": 501,
+    "mode": 16832
+  },
+  "cacheIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-menu-snapshot-desktop.noindex-qtTLSe/tmp.noindex-Be2A1E/jiti",
+    "dev": 16777234,
+    "ino": 517929723,
+    "uid": 501,
+    "mode": 16877
+  },
+  "removed": [
+    "/Users/taowang/projects/tockteam/.cache/raycast-menu-snapshot-desktop.noindex-qtTLSe/tmp.noindex-Be2A1E/jiti",
+    "/Users/taowang/projects/tockteam/.cache/raycast-menu-snapshot-desktop.noindex-qtTLSe/tmp.noindex-Be2A1E"
+  ],
+  "filesDeleted": 0,
+  "subsequentTemporaryCleanupPassed": true,
+  "processCensus": {
+    "remainingOwned": [],
+    "markerMatches": []
+  },
+  "inputSeals": {
+    "equal": true,
+    "beforeSha256": "bb2bde57c47473a8744b1f3bc6a5c42d4151efe8e8344b14a3f9053578d7407d",
+    "afterSha256": "bb2bde57c47473a8744b1f3bc6a5c42d4151efe8e8344b14a3f9053578d7407d"
+  },
+  "protectedFiles": {
+    "count": 4828,
+    "changed": []
+  },
+  "consumerFinalResultPresent": false,
+  "partialArtifacts": [
+    "packaged-actions-open.png",
+    "packaged-command-handoff.png",
+    "packaged-command-inputs.png",
+    "packaged-command-reopened.png"
+  ],
+  "packagePriorCleanupIdentityCrosschecked": true,
+  "userObservation": {
+    "reportedVisiblePrompt": false,
+    "source": "Direct user reply to asynchronous question in this chat"
+  }
+}

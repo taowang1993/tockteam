@@ -1,0 +1,8 @@
+{
+  "observedAt": "2026-10-30T03:57:43.011Z",
+  "scope": "Fresh global census of bare Node stdin interpreters, then current cwd lookup. No PID from earlier sessions was queried directly and no process was signaled.",
+  "candidateCount": 0,
+  "workspaceCandidates": [],
+  "candidatesWithUnresolvedCwd": [],
+  "allMatchingInspectionProcessesAbsent": true
+}

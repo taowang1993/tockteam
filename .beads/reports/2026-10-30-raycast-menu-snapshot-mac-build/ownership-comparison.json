@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-30T03:29:08.003Z",
+  "readOnly": true,
+  "scope": "exact dist and .stage tree representation used by the reviewed build driver; no generated ownership or installed dependencies claimed",
+  "homePreserved": true,
+  "before": {
+    "head": "2a431c53bad265363fb6fae7272794ead3a17e41",
+    "status": ""
+  },
+  "after": {
+    "head": "2a431c53bad265363fb6fae7272794ead3a17e41",
+    "status": ""
+  },
+  "pins": {
+    "proof": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-29-raycast-refresh-current-mac-package/proof.json",
+      "bytes": 2437281,
+      "sha256": "9adc944da0625bd632c8112715ba033aa88557c522213a40470d40ae9467f908"
+    },
+    "priorAfter": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-build-refresh-20261029.noindex/after.json",
+      "bytes": 94742905,
+      "sha256": "968b4b62cf882a2f4dea6a2e5ab61a00467caa19a0eec6505b82831dfe1b4ab5"
+    },
+    "comparisonDriver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-29/r/work/raycast-build-menu-snapshot-20261030.mjs",
+      "bytes": 9110,
+      "sha256": "0983af0b169025a1b899b2ffef448572027dea7c62f16a7b02c4484372a2d3b3"
+    },
+    "stagedNode": {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  },
+  "priorSnapshot": {
+    "largeSnapshot": {
+      "path": ".cache/raycast-build-refresh-20261029.noindex/after.json",
+      "sha256": "968b4b62cf882a2f4dea6a2e5ab61a00467caa19a0eec6505b82831dfe1b4ab5",
+      "bytes": 94742905
+    },
+    "distEntries": 223,
+    "stageEntries": 292383
+  },
+  "current": {
+    "distEntries": 223,
+    "stageEntries": 292383
+  },
+  "comparisons": [
+    {
+      "label": "dist",
+      "currentEntries": 223,
+      "expectedEntries": 223,
+      "added": 0,
+      "removed": 0,
+      "changed": 0,
+      "identical": true,
+      "firstDifferences": []
+    },
+    {
+      "label": ".stage",
+      "currentEntries": 292383,
+      "expectedEntries": 292383,
+      "added": 0,
+      "removed": 0,
+      "changed": 0,
+      "identical": true,
+      "firstDifferences": []
+    }
+  ],
+  "allIdentical": true
+}

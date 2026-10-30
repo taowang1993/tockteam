@@ -1,0 +1,98 @@
+{
+  "phase": "package",
+  "startedAt": "2026-10-30T03:35:20.228Z",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "/Users/taowang/Documents/Codex/2026-10-29/r/work/raycast-build-menu-snapshot-20261030.mjs",
+    "package"
+  ],
+  "tmp": "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-6kFUeF",
+  "tmpIdentity": {
+    "path": "/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-6kFUeF",
+    "dev": 16777234,
+    "ino": 517333286,
+    "uid": 501
+  },
+  "homePreserved": true,
+  "rootPid": 32371,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "childTerminal": {
+    "code": 1,
+    "signal": null
+  },
+  "childClosed": true,
+  "observed": [
+    {
+      "pid": 32371,
+      "parent": 32360,
+      "group": 32371,
+      "birth": "Fri Oct 30 11:35:20 2026",
+      "command": "(node)"
+    },
+    {
+      "pid": 32387,
+      "parent": 32371,
+      "group": 32371,
+      "birth": "Fri Oct 30 11:35:20 2026",
+      "command": "git status --porcelain"
+    },
+    {
+      "pid": 32409,
+      "parent": 32371,
+      "group": 32371,
+      "birth": "Fri Oct 30 11:35:20 2026",
+      "command": "git status --porcelain"
+    },
+    {
+      "pid": 32411,
+      "parent": 32409,
+      "group": 32371,
+      "birth": "Fri Oct 30 11:35:20 2026",
+      "command": "/opt/homebrew/opt/git/libexec/git-core/git status --porcelain=2"
+    },
+    {
+      "pid": 32530,
+      "parent": 32371,
+      "group": 32371,
+      "birth": "Fri Oct 30 11:35:49 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node scripts/raycast-private-mac-package.mjs"
+    },
+    {
+      "pid": 32779,
+      "parent": 32530,
+      "group": 32371,
+      "birth": "Fri Oct 30 11:37:06 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/pnpm/bin/pnpm.cjs --filter . deploy --prod --legacy /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FmYNHg/app-input"
+    },
+    {
+      "pid": 32980,
+      "parent": 32530,
+      "group": 32371,
+      "birth": "Fri Oct 30 11:38:04 2026",
+      "command": "/usr/bin/codesign --force --deep --sign - --timestamp=none /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FmYNHg/output/mac-arm64/TockTeam Desktop.app"
+    },
+    {
+      "pid": 33189,
+      "parent": 32530,
+      "group": 32371,
+      "birth": "Fri Oct 30 11:38:58 2026",
+      "command": "/usr/bin/codesign --verify --deep --strict /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FmYNHg/output/mac-arm64/TockTeam Desktop.app"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "finalCensusPassed": true,
+  "processCleanupPassed": true,
+  "tmpCleanup": {
+    "removed": false,
+    "failure": "Error: ENOTEMPTY: directory not empty, rmdir '/private/var/tmp/tt-build-menu-snapshot-20261030.noindex-6kFUeF'",
+    "retainedEntries": [
+      "jiti"
+    ]
+  },
+  "cleanupPassed": false,
+  "endedAt": "2026-10-30T03:40:21.898Z"
+}

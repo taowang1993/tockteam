@@ -1,0 +1,13 @@
+{
+  "head": "2a431c53bad265363fb6fae7272794ead3a17e41",
+  "outputs": 205,
+  "changed": [
+    "dist/main.js",
+    "dist/main.js.map"
+  ],
+  "removed": [],
+  "sourceInputs": 2489,
+  "stageUnchanged": true,
+  "cleanupPassed": true,
+  "actorsStopped": 15
+}

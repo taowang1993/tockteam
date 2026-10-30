@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-30T04:05:45.170Z",
+  "dev": 16777234,
+  "ino": 517929702,
+  "uid": 501,
+  "head": "2a431c53bad265363fb6fae7272794ead3a17e41",
+  "productSourceCheckpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+  "packageResultPath": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-FmYNHg/result.json",
+  "packageResultSha256": "f4f0f4ba27d421dc436eb29a77472ed61df7a6afc323de1971e57d9bdc26d141",
+  "buildAfterPath": "/Users/taowang/projects/tockteam/.cache/raycast-build-menu-snapshot-20261030.noindex/after.json",
+  "buildAfterSha256": "c5af37f957584de998344fb301866a68901e44a822a2e8a2ed5deefb3d77e6dc",
+  "producerPackagePath": "/Users/taowang/projects/tockteam/.cache/raycast-build-menu-snapshot-20261030.noindex/package-reconciliation.json",
+  "producerPackageSha256": "231e2af41c54a3d6ea204ee98fc8db0e8760336a912aa25d0254aeeda7ddb0b1",
+  "playwrightModule": "/Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-29/r/work/raycast-menu-snapshot-desktop-supervisor-20261030.mjs",
+    "sha256": "cf754c6a509abad0b33f22ea5ebb9fcb8c13fbe6e357018ed12b0a03d4963216"
+  },
+  "authorization": {
+    "scope": "Prior approved first-party, inactive main-display private app and synthetic command checks; private install/reinstall/rollback only, no system installation/global input/real accounts.",
+    "reference": "/Users/taowang/research/handoff.md"
+  }
+}

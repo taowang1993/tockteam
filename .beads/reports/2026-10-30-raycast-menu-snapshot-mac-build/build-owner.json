@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "head": "2a431c53bad265363fb6fae7272794ead3a17e41",
+  "productSourceCheckpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+  "createdAt": "2026-10-30T03:30:13.603Z",
+  "dev": 16777234,
+  "ino": 517142845,
+  "uid": 501,
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-build-menu-snapshot-20261030.noindex",
+  "drivers": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-29/r/work/raycast-build-menu-snapshot-20261030.mjs",
+      "sha256": "0983af0b169025a1b899b2ffef448572027dea7c62f16a7b02c4484372a2d3b3",
+      "bytes": 9110
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-29/r/work/raycast-build-menu-snapshot-20261030-supervisor.mjs",
+      "sha256": "7e5a48ca7c91618e63e81f87294599aaeebce798fa69ee1247a00a0e6fe721e8",
+      "bytes": 8766
+    }
+  ],
+  "priorGeneratedComparison": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-29/r/work/menu-snapshot-generated-ownership-check-20261030.json",
+    "sha256": "5da36e55f07975a6a3c75210a062ed6ccc180c72c15446cb5fd0b696772e6481"
+  },
+  "scope": "Owned generated build/stage and private uninstalled Mac package only; no user profile/system app mutation."
+}

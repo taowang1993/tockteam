@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-30T03:31:18.712Z",
+  "priorAfter": {
+    "path": ".cache/raycast-build-refresh-20261029.noindex/after.json",
+    "sha256": "968b4b62cf882a2f4dea6a2e5ab61a00467caa19a0eec6505b82831dfe1b4ab5",
+    "bytes": 94742905
+  },
+  "freshBefore": {
+    "path": ".cache/raycast-build-menu-snapshot-20261030.noindex/before.json",
+    "sha256": "7c9bc7235e88706c3d660cb69d91a68e8a5ec2740597e54445a6c48ff3f5abe7",
+    "bytes": 94743848
+  },
+  "head": "2a431c53bad265363fb6fae7272794ead3a17e41",
+  "sourceInputs": 2489,
+  "distEntries": 223,
+  "stageEntries": 292383,
+  "distMatchesPrior": true,
+  "stageMatchesPrior": true,
+  "nodeMatchesPrior": true,
+  "beforePhaseCleanupPassed": true
+}
