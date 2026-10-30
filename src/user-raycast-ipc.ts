@@ -9,6 +9,7 @@ import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePres
 import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
 import { LauncherCommandSettingsRecoveryError, LAUNCHER_COMMAND_SETTINGS_RECOVERY_MESSAGE } from './launcher-command-settings-retirement.ts'
 import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
+import { USER_RAYCAST_EXTENSION_VISIBILITY_IPC, snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
   guard: LauncherIpcGuard
@@ -25,6 +26,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   close: (owner: UserRaycastOwner) => Promise<void>
   commandAliasUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandAliasUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   commandVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
+  extensionVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastExtensionVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   reportCommandSettingsError?: (error: LauncherCommandSettingsRecoveryError) => void
   preferencesGet?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => UserRaycastPreferenceView
   preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
@@ -53,6 +55,23 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     try { return args.preferencesTarget?.(owner, request) === true } catch { return false }
   }
   return registerLauncherOwnedIpcHandlers(args.ipcMain, [
+    [USER_RAYCAST_EXTENSION_VISIBILITY_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastExtensionVisibilityUpdate(raw)
+      if (extra.length || !request || !args.extensionVisibilityUpdate) throw Error('Invalid extension visibility update')
+      const state = await readState(event, owner)
+      if (!state.installed || state.selectedId !== request.id || state.digest !== request.digest
+        || state.commandVisibility?.length !== request.previousVisibility.length
+        || !state.commandVisibility.every((command, index) => command.command === request.previousVisibility[index]?.command && command.visible === request.previousVisibility[index]?.visible)) throw Error('The command list or visibility changed. Reload the extension details.')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let next: UserRaycastStatus
+      try { next = await args.extensionVisibilityUpdate(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('Extension visibility could not be saved. Reload the extension details and try again.') }
+      assertOwner(event, owner)
+      if (!isUserRaycastStatus(next) || next.selectedId !== request.id || next.digest !== request.digest
+        || next.commandVisibility?.length !== request.previousVisibility.length
+        || !next.commandVisibility.every((command, index) => command.command === request.previousVisibility[index]?.command && command.visible === request.visible)) throw Error('Extension visibility changed before confirmation')
+      return next
+    }],
     [USER_RAYCAST_COMMAND_VISIBILITY_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastCommandVisibilityUpdate(raw)
       if (extra.length || !request || !args.commandVisibilityUpdate) throw Error('Invalid command visibility update')

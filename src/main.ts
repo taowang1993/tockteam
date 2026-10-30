@@ -3386,6 +3386,11 @@ function initializeLauncher(): void {
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     reportCommandSettingsError: error => appendLog('desktop', formatLauncherCommandSettingsRecoveryError(error)),
+    extensionVisibilityUpdate: async (_owner, request, isCurrent) => {
+      if (!userRaycastSelection) throw Error('Extension visibility is unavailable')
+      const generation = launcherOwnerGeneration
+      return userRaycastSelection.updateExtensionVisibility(request, () => generation === launcherOwnerGeneration && isCurrent())
+    },
     getState: isCurrent => userRaycastState(undefined, isCurrent),
     commandVisibilityUpdate: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Command visibility is unavailable')

@@ -11,6 +11,7 @@ import type { createLauncherCommandAliasStore } from './launcher-command-alias-s
 import type { createLauncherCommandVisibilityStore } from './launcher-command-visibility-store.ts'
 import { isUserRaycastCommandVisibilitySettings, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 import type { createLauncherCommandSettingsRetirement } from './launcher-command-settings-retirement.ts'
+import { snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
 
 type PreferenceEditorOptions = Readonly<{ owner: number; editorId: string; isCurrent: () => boolean; signal: AbortSignal; publish: (view: UserRaycastPreferencePresentation) => void; close: (editorId: string) => void }>
 type PreferenceEditor = { request?: UserRaycastPreferenceRequest; owner: number; editorId: string; close: (editorId: string) => void;
@@ -93,6 +94,25 @@ export class UserRaycastInstallSelection {
     const aliases = snapshotLauncherCommandAliases(this.options.commandAliases?.read())
     if (!aliases) throw Error('Command nicknames could not be read')
     return aliases
+  }
+  updateExtensionVisibility(value: UserRaycastExtensionVisibilityUpdate, isCurrent: () => boolean): Promise<UserRaycastStatus> {
+    const request = snapshotUserRaycastExtensionVisibilityUpdate(value)
+    if (!request) return Promise.reject(Error('Invalid extension visibility'))
+    return this.change(async () => {
+      if (!this.options.commandVisibility) throw Error('Command visibility is unavailable')
+      const current = () => {
+        this.current(isCurrent)
+        const { install } = this.target({ id: request.id, digest: request.digest }, true), inventory = install.inventory()
+        const commands = inventory?.commands.filter(command => command.launch)
+        if (inventory?.candidate.digest !== request.digest || commands?.length !== request.previousVisibility.length
+          || !commands.every((command, index) => command.command === request.previousVisibility[index]?.command)) throw Error('The installed command list changed. Reload its visibility.')
+      }
+      current()
+      const excluded = this.options.commandVisibility.read()
+      await this.options.commandVisibility.writeExtension(request, () => { try { current(); return true } catch { return false } }, excluded)
+      current()
+      return this.state(isCurrent)
+    })
   }
   updateCommandVisibility(value: UserRaycastCommandVisibilityUpdate, isCurrent: () => boolean): Promise<UserRaycastStatus> {
     const request = snapshotUserRaycastCommandVisibilityUpdate(value)

@@ -1,6 +1,7 @@
 import type { LauncherPersistenceRepository } from './launcher-persistence.ts'
 import { isLauncherRendererSettingValue, MAX_LAUNCHER_SETTING_VALUE_BYTES } from './launcher-settings-contract.ts'
 import { snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
+import { snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
 
 export const LAUNCHER_COMMAND_VISIBILITY_SETTING = 'searchEngine.excludedItems'
 
@@ -34,6 +35,15 @@ export function createLauncherCommandVisibilityStore(repository: Pick<LauncherPe
     if (!value) throw Error('Command visibility could not be read')
     return value
   }
+  const save = (next: readonly string[], expected: readonly string[], isCurrent: () => boolean): Promise<void> => options.run(async () => {
+    const signal = options.signal()
+    const current = () => { if (signal.aborted || !isCurrent()) throw Error('The visibility editor changed. Reload the extension details.') }
+    current()
+    if (JSON.stringify(read()) !== JSON.stringify(expected)) throw Error('Command visibility changed. Reload the extension details.')
+    try { await repository.updateSetting(LAUNCHER_COMMAND_VISIBILITY_SETTING, next, signal) }
+    finally { options.changed() }
+    current()
+  })
   return Object.freeze({
     read,
     write: (value: UserRaycastCommandVisibilityUpdate, isCurrent: () => boolean, previous: readonly string[]): Promise<void> => {
@@ -44,15 +54,23 @@ export function createLauncherCommandVisibilityStore(repository: Pick<LauncherPe
       if (wasVisible !== request.previousVisible) return Promise.reject(Error('Command visibility changed. Reload the extension details.'))
       const next = snapshotLauncherExcludedItems(request.visible ? expected.filter(key => key !== id) : expected.includes(id) ? expected : [...expected, id])
       if (!next) return Promise.reject(Error('Too many hidden launcher items'))
-      return options.run(async () => {
-        const signal = options.signal()
-        const current = () => { if (signal.aborted || !isCurrent()) throw Error('The visibility editor changed. Reload the extension details.') }
-        current()
-        if (JSON.stringify(read()) !== JSON.stringify(expected)) throw Error('Command visibility changed. Reload the extension details.')
-        try { await repository.updateSetting(LAUNCHER_COMMAND_VISIBILITY_SETTING, next, signal) }
-        finally { options.changed() }
-        current()
-      })
+      return save(next, expected, isCurrent)
+    },
+    writeExtension: (value: UserRaycastExtensionVisibilityUpdate, isCurrent: () => boolean, previous: readonly string[]): Promise<void> => {
+      const request = snapshotUserRaycastExtensionVisibilityUpdate(value), expected = snapshotLauncherExcludedItems(previous)
+      if (!request || !expected) return Promise.reject(Error('Invalid extension visibility'))
+      const hidden = new Set(expected), keys = new Set<string>()
+      for (const row of request.previousVisibility) {
+        const id = `user-raycast:${request.id}:${row.command}`
+        const wasVisible = !hidden.has(id)
+        if (wasVisible !== row.visible) return Promise.reject(Error('Command visibility changed. Reload the extension details.'))
+        keys.add(id)
+      }
+      const next = snapshotLauncherExcludedItems(request.visible
+        ? expected.filter(key => !keys.has(key))
+        : [...expected, ...[...keys].filter(key => !hidden.has(key))])
+      if (!next) return Promise.reject(Error('Too many hidden launcher items'))
+      return save(next, expected, isCurrent)
     },
   })
 }

@@ -32,6 +32,7 @@ export function createUserRaycastCommandVisibility(
   document: Document,
   onSave: (request: UserRaycastCommandVisibilityUpdate) => Promise<void>,
   onReload: () => void,
+  extensionControl?: HTMLElement,
 ): {
   element: HTMLElement
   update(state: UserRaycastStatus, blocked: boolean): void
@@ -67,7 +68,7 @@ export function createUserRaycastCommandVisibility(
   let current: UserRaycastStatus | undefined
   let blocked = false
   let disposed = false
-  element.append(heading, help, metadataError, saveError, list, reload)
+  element.append(heading, help, ...(extensionControl ? [extensionControl] : []), metadataError, saveError, list, reload)
 
   const isRetainedRow = (row: Row): boolean => !disposed && rows.get(row.key) === row
     && current?.selectedId === row.id && current.digest === row.digest
