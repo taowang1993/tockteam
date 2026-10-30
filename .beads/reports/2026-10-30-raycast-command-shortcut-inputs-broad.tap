@@ -1,0 +1,622 @@
+TAP version 13
+# Subtest: launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+ok 1 - launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+  ---
+  duration_ms: 1.49775
+  type: 'test'
+  ...
+# Subtest: source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+ok 2 - source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+  ---
+  duration_ms: 0.277584
+  type: 'test'
+  ...
+# Subtest: explicit cancellation is owner- and result-set-bound and single-use
+ok 3 - explicit cancellation is owner- and result-set-bound and single-use
+  ---
+  duration_ms: 2.06125
+  type: 'test'
+  ...
+# Subtest: active actions fence publication without invalidating their result set
+ok 4 - active actions fence publication without invalidating their result set
+  ---
+  duration_ms: 3.318709
+  type: 'test'
+  ...
+# Subtest: owner cleanup removes consumed active actions while their effect is settling
+ok 5 - owner cleanup removes consumed active actions while their effect is settling
+  ---
+  duration_ms: 1.1175
+  type: 'test'
+  ...
+# Subtest: only successfully completed default actions report their item identity
+ok 6 - only successfully completed default actions report their item identity
+  ---
+  duration_ms: 0.641667
+  type: 'test'
+  ...
+# Subtest: usage observation failures do not fail a successful invocation
+ok 7 - usage observation failures do not fail a successful invocation
+  ---
+  duration_ms: 0.159375
+  type: 'test'
+  ...
+# Subtest: successful default actions remain observable after invalidation clears active actions
+ok 8 - successful default actions remain observable after invalidation clears active actions
+  ---
+  duration_ms: 0.12175
+  type: 'test'
+  ...
+# Subtest: denied default action completions do not report usage
+ok 9 - denied default action completions do not report usage
+  ---
+  duration_ms: 0.124916
+  type: 'test'
+  ...
+# Subtest: invocation resolves with in-memory Recent while ranking persistence is deferred
+ok 10 - invocation resolves with in-memory Recent while ranking persistence is deferred
+  ---
+  duration_ms: 8.550833
+  type: 'test'
+  ...
+# Subtest: canceled default actions do not report successful usage
+ok 11 - canceled default actions do not report successful usage
+  ---
+  duration_ms: 0.303583
+  type: 'test'
+  ...
+# Subtest: cancellation suppresses usage even when the effect settles successfully
+ok 12 - cancellation suppresses usage even when the effect settles successfully
+  ---
+  duration_ms: 0.33325
+  type: 'test'
+  ...
+# Subtest: failed launcher effects are consumed and owner cleanup removes pending actions
+ok 13 - failed launcher effects are consumed and owner cleanup removes pending actions
+  ---
+  duration_ms: 0.260667
+  type: 'test'
+  ...
+# Subtest: an installed command action delivers only its transient inputs once and exposes no inputs in later publications
+ok 14 - an installed command action delivers only its transient inputs once and exposes no inputs in later publications
+  ---
+  duration_ms: 1.813042
+  type: 'test'
+  ...
+# Subtest: ordinary launcher actions reject command inputs before consuming their action
+ok 15 - ordinary launcher actions reject command inputs before consuming their action
+  ---
+  duration_ms: 0.233
+  type: 'test'
+  ...
+# Subtest: a running installed command may refresh root search without releasing workflow cancellation or replay authority
+ok 16 - a running installed command may refresh root search without releasing workflow cancellation or replay authority
+  ---
+  duration_ms: 0.354958
+  type: 'test'
+  ...
+# Subtest: selected command loads exact metadata, collects only its default action inputs, and validates required values
+ok 17 - selected command loads exact metadata, collects only its default action inputs, and validates required values
+  ---
+  duration_ms: 49.936333
+  type: 'test'
+  ...
+# Subtest: metadata requests are fenced by selection changes and sanitized when invalid or unavailable
+ok 18 - metadata requests are fenced by selection changes and sanitized when invalid or unavailable
+  ---
+  duration_ms: 7.218958
+  type: 'test'
+  ...
+# Subtest: switching targets preserves only bounded non-password drafts and success clears live passwords
+ok 19 - switching targets preserves only bounded non-password drafts and success clears live passwords
+  ---
+  duration_ms: 6.107875
+  type: 'test'
+  ...
+# Subtest: repeated selection is idempotent and same-target lease refresh keeps live passwords and busy state
+ok 20 - repeated selection is idempotent and same-target lease refresh keeps live passwords and busy state
+  ---
+  duration_ms: 4.783208
+  type: 'test'
+  ...
+# Subtest: draft cache is capped at sixteen targets and 64 KiB and never crosses a schema change
+ok 21 - draft cache is capped at sixteen targets and 64 KiB and never crosses a schema change
+  ---
+  duration_ms: 16.783833
+  type: 'test'
+  ...
+# Subtest: a __proto__ argument name survives an in-memory draft switch without becoming a prototype key
+ok 22 - a __proto__ argument name survives an in-memory draft switch without becoming a prototype key
+  ---
+  duration_ms: 5.119834
+  type: 'test'
+  ...
+# Subtest: busy state blocks collection, failed launches retain drafts, and clear discards them
+ok 23 - busy state blocks collection, failed launches retain drafts, and clear discards them
+  ---
+  duration_ms: 6.563542
+  type: 'test'
+  ...
+# Subtest: fallback text is sent only for a row whose explicit marker and metadata both allow fallback
+ok 24 - fallback text is sent only for a row whose explicit marker and metadata both allow fallback
+  ---
+  duration_ms: 6.062375
+  type: 'test'
+  ...
+# Subtest: menu metadata explains that input values, including passwords, are saved on this Mac
+ok 25 - menu metadata explains that input values, including passwords, are saved on this Mac
+  ---
+  duration_ms: 4.181542
+  type: 'test'
+  ...
+# Subtest: field keyboard navigation returns to search at the boundary and Enter respects native editing rules
+ok 26 - field keyboard navigation returns to search at the boundary and Enter respects native editing rules
+  ---
+  duration_ms: 5.376166
+  type: 'test'
+  ...
+# Subtest: a false registration stays unavailable and never unregisters an unowned accelerator
+ok 27 - a false registration stays unavailable and never unregisters an unowned accelerator
+  ---
+  duration_ms: 1.345542
+  type: 'test'
+  ...
+# Subtest: an accelerator already registered by this app is left untouched and cannot dispatch
+ok 28 - an accelerator already registered by this app is left untouched and cannot dispatch
+  ---
+  duration_ms: 2.41
+  type: 'test'
+  ...
+# Subtest: thrown registration checks are reported safely and never expose a live callback
+ok 29 - thrown registration checks are reported safely and never expose a live callback
+  ---
+  duration_ms: 8.00075
+  type: 'test'
+  ...
+# Subtest: availability failures keep choices inactive and a later sync can register them
+ok 30 - availability failures keep choices inactive and a later sync can register them
+  ---
+  duration_ms: 9.6965
+  type: 'test'
+  ...
+# Subtest: failed unregistration revokes callbacks immediately and close can retry cleanup
+ok 31 - failed unregistration revokes callbacks immediately and close can retry cleanup
+  ---
+  duration_ms: 10.462042
+  type: 'test'
+  ...
+# Subtest: invalid snapshots retire callbacks without dispatching or persisting choices
+ok 32 - invalid snapshots retire callbacks without dispatching or persisting choices
+  ---
+  duration_ms: 4.65125
+  type: 'test'
+  ...
+# Subtest: pause makes captured callbacks inert through unregister failure and retries cleanup
+ok 33 - pause makes captured callbacks inert through unregister failure and retries cleanup
+  ---
+  duration_ms: 6.42725
+  type: 'test'
+  ...
+# Subtest: synchronous register callbacks wait for success and closing cannot be undone
+ok 34 - synchronous register callbacks wait for success and closing cannot be undone
+  ---
+  duration_ms: 0.569417
+  type: 'test'
+  ...
+# Subtest: a configured available shortcut registers and dispatches its immutable choice
+ok 35 - a configured available shortcut registers and dispatches its immutable choice
+  ---
+  duration_ms: 3.056834
+  type: 'test'
+  ...
+# Subtest: edits replace only the changed binding and retained callbacks cannot acquire a new command
+ok 36 - edits replace only the changed binding and retained callbacks cannot acquire a new command
+  ---
+  duration_ms: 26.63
+  type: 'test'
+  ...
+# Subtest: inactive choices remain configured and availability changes retire only their owned registrations
+ok 37 - inactive choices remain configured and availability changes retire only their owned registrations
+  ---
+  duration_ms: 3.116666
+  type: 'test'
+  ...
+# Subtest: one admitted dispatch coalesces repeated shortcuts and changing its binding aborts its owner
+ok 38 - one admitted dispatch coalesces repeated shortcuts and changing its binding aborts its owner
+  ---
+  duration_ms: 6.463417
+  type: 'test'
+  ...
+# Subtest: a callback retired before its queued dispatch starts cannot invoke the command owner
+ok 39 - a callback retired before its queued dispatch starts cannot invoke the command owner
+  ---
+  duration_ms: 0.46275
+  type: 'test'
+  ...
+# Subtest: pause releases only owned keys and resume creates fresh callbacks without changing saved choices
+ok 40 - pause releases only owned keys and resume creates fresh callbacks without changing saved choices
+  ---
+  duration_ms: 2.413375
+  type: 'test'
+  ...
+# Subtest: close revokes keys immediately and awaits the cancelled admitted dispatch
+ok 41 - close revokes keys immediately and awaits the cancelled admitted dispatch
+  ---
+  duration_ms: 2.678625
+  type: 'test'
+  ...
+# Subtest: normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+ok 42 - normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+  ---
+  duration_ms: 0.757334
+  type: 'test'
+  ...
+# Subtest: rejects ambiguous, incomplete, unsafe and unsupported accelerators
+ok 43 - rejects ambiguous, incomplete, unsafe and unsupported accelerators
+  ---
+  duration_ms: 0.133875
+  type: 'test'
+  ...
+# Subtest: covers the finite key set and maps US shifted punctuation without a second Shift
+ok 44 - covers the finite key set and maps US shifted punctuation without a second Shift
+  ---
+  duration_ms: 0.9775
+  type: 'test'
+  ...
+# Subtest: snapshots exact canonical rows into detached frozen records
+ok 45 - snapshots exact canonical rows into detached frozen records
+  ---
+  duration_ms: 0.662541
+  type: 'test'
+  ...
+# Subtest: accepts the bounded 512-entry roster and rejects 513 entries
+ok 46 - accepts the bounded 512-entry roster and rejects 513 entries
+  ---
+  duration_ms: 1.767417
+  type: 'test'
+  ...
+# Subtest: rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+ok 47 - rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+  ---
+  duration_ms: 0.403417
+  type: 'test'
+  ...
+# Subtest: rejects hostile input traps without invoking row getters
+ok 48 - rejects hostile input traps without invoking row getters
+  ---
+  duration_ms: 0.095833
+  type: 'test'
+  ...
+# Subtest: superseding one owner fences only its pending search and permits a fresh search
+ok 49 - superseding one owner fences only its pending search and permits a fresh search
+  ---
+  duration_ms: 2.581042
+  type: 'test'
+  ...
+# Subtest: supersede rejects invalid owners and remains a Host-only operation
+ok 50 - supersede rejects invalid owners and remains a Host-only operation
+  ---
+  duration_ms: 0.63425
+  type: 'test'
+  ...
+# Subtest: disposal fences pending search and every captured callback before side effects
+ok 51 - disposal fences pending search and every captured callback before side effects
+  ---
+  duration_ms: 1.363708
+  type: 'test'
+  ...
+# Subtest: handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+ok 52 - handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+  ---
+  duration_ms: 0.340958
+  type: 'test'
+  ...
+# Subtest: a Host-owned command frame cannot be replaced by an earlier pending search
+ok 53 - a Host-owned command frame cannot be replaced by an earlier pending search
+  ---
+  duration_ms: 1.220459
+  type: 'test'
+  ...
+# Subtest: disposed search callbacks cannot publish another frame or reopen the Host fence
+ok 54 - disposed search callbacks cannot publish another frame or reopen the Host fence
+  ---
+  duration_ms: 0.33775
+  type: 'test'
+  ...
+# Subtest: image observation receives only a successfully published owner frame and cannot break its actions
+ok 55 - image observation receives only a successfully published owner frame and cannot break its actions
+  ---
+  duration_ms: 1.518917
+  type: 'test'
+  ...
+# Subtest: launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+ok 56 - launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+  ---
+  duration_ms: 1.128375
+  type: 'test'
+  ...
+# Subtest: workflow invocation fences a pending search while preserving cancellation
+ok 57 - workflow invocation fences a pending search while preserving cancellation
+  ---
+  duration_ms: 0.360083
+  type: 'test'
+  ...
+# Subtest: launcher IPC rechecks ownership after search and maps expiry without exposing internals
+ok 58 - launcher IPC rechecks ownership after search and maps expiry without exposing internals
+  ---
+  duration_ms: 0.211
+  type: 'test'
+  ...
+# Subtest: overlay operations hide downstream path errors
+ok 59 - overlay operations hide downstream path errors
+  ---
+  duration_ms: 0.314542
+  type: 'test'
+  ...
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 60 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 1.06975
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 61 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 2.04125
+  type: 'test'
+  ...
+# Subtest: result image patch snapshots a chosen local asset and freezes detached nested data
+ok 62 - result image patch snapshots a chosen local asset and freezes detached nested data
+  ---
+  duration_ms: 0.900625
+  type: 'test'
+  ...
+# Subtest: result image patch supports renderer-keyed assets and reset rows with no asset fields
+ok 63 - result image patch supports renderer-keyed assets and reset rows with no asset fields
+  ---
+  duration_ms: 0.371666
+  type: 'test'
+  ...
+# Subtest: result image patch enforces asset, item, identity, and PNG data URL bounds
+ok 64 - result image patch enforces asset, item, identity, and PNG data URL bounds
+  ---
+  duration_ms: 1.628958
+  type: 'test'
+  ...
+# Subtest: result image patch rejects malformed selectors, image keys, URLs, duplicate IDs, and authority fields
+ok 65 - result image patch rejects malformed selectors, image keys, URLs, duplicate IDs, and authority fields
+  ---
+  duration_ms: 0.230209
+  type: 'test'
+  ...
+# Subtest: result image patch rejects getters, sparse and exotic arrays, symbols, and hostile traps without evaluating getters
+ok 66 - result image patch rejects getters, sparse and exotic arrays, symbols, and hostile traps without evaluating getters
+  ---
+  duration_ms: 0.155458
+  type: 'test'
+  ...
+# Subtest: preload accepts only bounded image packets and isolates removable subscribers without new authority
+ok 67 - preload accepts only bounded image packets and isolates removable subscribers without new authority
+  ---
+  duration_ms: 1.442125
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing compact rows without rerendering
+ok 68 - late command image patches update existing compact rows without rerendering
+  ---
+  duration_ms: 100.7915
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing detailed rows without rerendering
+ok 69 - late command image patches update existing detailed rows without rerendering
+  ---
+  duration_ms: 31.557708
+  type: 'test'
+  ...
+# Subtest: an image patch received before the matching search response is applied to that response
+ok 70 - an image patch received before the matching search response is applied to that response
+  ---
+  duration_ms: 23.993666
+  type: 'test'
+  ...
+# Subtest: failed searches discard image patches waiting for their result nonce
+ok 71 - failed searches discard image patches waiting for their result nonce
+  ---
+  duration_ms: 20.60225
+  type: 'test'
+  ...
+# Subtest: image observers repaint published frames with deduplicated pixels and preserve action leases
+ok 72 - image observers repaint published frames with deduplicated pixels and preserve action leases
+  ---
+  duration_ms: 2.291791
+  type: 'test'
+  ...
+# Subtest: image observers reject replaced and cleared result sets, including a replacement during projection
+ok 73 - image observers reject replaced and cleared result sets, including a replacement during projection
+  ---
+  duration_ms: 0.381458
+  type: 'test'
+  ...
+# Subtest: each image event is a complete current image snapshot so the latest event supersedes earlier events
+ok 74 - each image event is a complete current image snapshot so the latest event supersedes earlier events
+  ---
+  duration_ms: 0.2165
+  type: 'test'
+  ...
+# Subtest: image observers bound owners and rows and release cleared, closed, or failed deliveries
+ok 75 - image observers bound owners and rows and release cleared, closed, or failed deliveries
+  ---
+  duration_ms: 1.33625
+  type: 'test'
+  ...
+# Subtest: invalid pixel projections and projection failures do not affect action publication
+ok 76 - invalid pixel projections and projection failures do not affect action publication
+  ---
+  duration_ms: 0.282417
+  type: 'test'
+  ...
+# Subtest: an explicit shortcut prepares the fresh command row and inputs without selecting or importing it
+ok 77 - an explicit shortcut prepares the fresh command row and inputs without selecting or importing it
+  ---
+  duration_ms: 126.123
+  type: 'test'
+  ...
+# Subtest: a hidden shortcut target uses opaque actions and the existing required, dropdown and password input path
+ok 78 - a hidden shortcut target uses opaque actions and the existing required, dropdown and password input path
+  ---
+  duration_ms: 284.716459
+  type: 'test'
+  ...
+# Subtest: shortcut targets produce ordinary admitted rows for view, no-view, and input-saving menu commands
+ok 79 - shortcut targets produce ordinary admitted rows for view, no-view, and input-saving menu commands
+  ---
+  duration_ms: 175.060667
+  type: 'test'
+  ...
+# Subtest: shortcut target admission rejects disabled, unapproved, missing, removed, and tampered targets; a new approved digest is re-admitted
+ok 80 - shortcut target admission rejects disabled, unapproved, missing, removed, and tampered targets; a new approved digest is re-admitted
+  ---
+  duration_ms: 369.604666
+  type: 'test'
+  ...
+# Subtest: a stale owner is checked before catalog lookup
+ok 81 - a stale owner is checked before catalog lookup
+  ---
+  duration_ms: 0.239417
+  type: 'test'
+  ...
+# Subtest: owner retirement during optional artwork preparation does not cancel an ordinary index scan
+ok 82 - owner retirement during optional artwork preparation does not cancel an ordinary index scan
+  ---
+  duration_ms: 141.956208
+  type: 'test'
+  ...
+# Subtest: artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+ok 83 - artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+  ---
+  duration_ms: 32.736
+  type: 'test'
+  ...
+# Subtest: malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+ok 84 - malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+  ---
+  duration_ms: 34.147666
+  type: 'test'
+  ...
+# Subtest: artwork strips ancillary PNG metadata while preserving the admitted original file
+ok 85 - artwork strips ancillary PNG metadata while preserving the admitted original file
+  ---
+  duration_ms: 36.848584
+  type: 'test'
+  ...
+# Subtest: opt-in artwork performs the same file reads as ordinary fresh inventory
+ok 86 - opt-in artwork performs the same file reads as ordinary fresh inventory
+  ---
+  duration_ms: 30.628125
+  type: 'test'
+  ...
+# Subtest: unsafe icon locations never escape assets or use root fallback
+ok 87 - unsafe icon locations never escape assets or use root fallback
+  ---
+  duration_ms: 269.780791
+  type: 'test'
+  ...
+# Subtest: tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+ok 88 - tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+  ---
+  duration_ms: 37.869792
+  type: 'test'
+  ...
+# Subtest: catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+ok 89 - catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+  ---
+  duration_ms: 185.994208
+  type: 'test'
+  ...
+# Subtest: root input snapshots are a public inert contract
+ok 90 - root input snapshots are a public inert contract
+  ---
+  duration_ms: 0.411625
+  type: 'test'
+  ...
+# Subtest: root input copies and freezes the bounded scalar arguments and fallback text
+ok 91 - root input copies and freezes the bounded scalar arguments and fallback text
+  ---
+  duration_ms: 1.029875
+  type: 'test'
+  ...
+# Subtest: root input rejects malformed shapes, values, accessor properties, and byte overflow without invoking accessors
+ok 92 - root input rejects malformed shapes, values, accessor properties, and byte overflow without invoking accessors
+  ---
+  duration_ms: 0.563584
+  type: 'test'
+  ...
+# Subtest: root command info contains only canonical frozen launch metadata and installation identity
+ok 93 - root command info contains only canonical frozen launch metadata and installation identity
+  ---
+  duration_ms: 0.748417
+  type: 'test'
+  ...
+# Subtest: ordinary production search offers enabled installed view commands without importing code or selecting them
+ok 94 - ordinary production search offers enabled installed view commands without importing code or selecting them
+  ---
+  duration_ms: 134.441625
+  type: 'test'
+  ...
+# Subtest: ordinary production search offers enabled installed no-view commands without importing code or selecting them
+ok 95 - ordinary production search offers enabled installed no-view commands without importing code or selecting them
+  ---
+  duration_ms: 86.587292
+  type: 'test'
+  ...
+# Subtest: indexes enabled commands by exact installation namespace without importing command files
+ok 96 - indexes enabled commands by exact installation namespace without importing command files
+  ---
+  duration_ms: 218.401625
+  type: 'test'
+  ...
+# Subtest: re-admits an action against disable, update, removal, and trust digest tampering
+ok 97 - re-admits an action against disable, update, removal, and trust digest tampering
+  ---
+  duration_ms: 311.532875
+  type: 'test'
+  ...
+# Subtest: keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+ok 98 - keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+  ---
+  duration_ms: 128.787416
+  type: 'test'
+  ...
+# Subtest: indexes only declared commands when installed manifests also contain tools and an AI provider
+ok 99 - indexes only declared commands when installed manifests also contain tools and an AI provider
+  ---
+  duration_ms: 122.506667
+  type: 'test'
+  ...
+# Subtest: a tools-only manifest cannot replace or publish over the current approved command installation
+ok 100 - a tools-only manifest cannot replace or publish over the current approved command installation
+  ---
+  duration_ms: 115.625125
+  type: 'test'
+  ...
+# Subtest: turns a corrupt cold catalog into an empty generic result without leaking paths
+ok 101 - turns a corrupt cold catalog into an empty generic result without leaking paths
+  ---
+  duration_ms: 5.070708
+  type: 'test'
+  ...
+# Subtest: roster discovery yields to launcher cancellation before publishing stale installed commands
+ok 102 - roster discovery yields to launcher cancellation before publishing stale installed commands
+  ---
+  duration_ms: 178.746917
+  type: 'test'
+  ...
+1..102
+# tests 102
+# suites 0
+# pass 102
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1454.001792

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: superseding one owner fences only its pending search and permits a fresh search
+ok 1 - superseding one owner fences only its pending search and permits a fresh search
+  ---
+  duration_ms: 2.168459
+  type: 'test'
+  ...
+# Subtest: supersede rejects invalid owners and remains a Host-only operation
+ok 2 - supersede rejects invalid owners and remains a Host-only operation
+  ---
+  duration_ms: 0.486917
+  type: 'test'
+  ...
+# Subtest: disposal fences pending search and every captured callback before side effects
+ok 3 - disposal fences pending search and every captured callback before side effects
+  ---
+  duration_ms: 0.951583
+  type: 'test'
+  ...
+# Subtest: handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+ok 4 - handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+  ---
+  duration_ms: 0.23125
+  type: 'test'
+  ...
+# Subtest: a Host-owned command frame cannot be replaced by an earlier pending search
+ok 5 - a Host-owned command frame cannot be replaced by an earlier pending search
+  ---
+  duration_ms: 1.3785
+  type: 'test'
+  ...
+# Subtest: disposed search callbacks cannot publish another frame or reopen the Host fence
+ok 6 - disposed search callbacks cannot publish another frame or reopen the Host fence
+  ---
+  duration_ms: 0.386375
+  type: 'test'
+  ...
+# Subtest: an explicit shortcut prepares the fresh command row and inputs without selecting or importing it
+ok 7 - an explicit shortcut prepares the fresh command row and inputs without selecting or importing it
+  ---
+  duration_ms: 98.284959
+  type: 'test'
+  ...
+# Subtest: a hidden shortcut target uses opaque actions and the existing required, dropdown and password input path
+ok 8 - a hidden shortcut target uses opaque actions and the existing required, dropdown and password input path
+  ---
+  duration_ms: 186.324875
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 885.6865

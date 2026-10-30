@@ -1,6 +1,7 @@
 import { setImmediate } from 'node:timers/promises'
 import type { LauncherActionRecord, LauncherInternalAction, LauncherInternalResultItem } from './launcher-actions.ts'
 import { LAUNCHER_MAX_COMMAND_FALLBACKS, snapshotLauncherCommandFallbacks, type LauncherCommandFallback } from './launcher-command-fallbacks.ts'
+import { snapshotLauncherCommandShortcuts } from './launcher-command-shortcuts.ts'
 import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import type { UserRaycastInstalledCommand } from './user-raycast-install.ts'
 import { isLauncherImageUrl } from './launcher-image-url.ts'
@@ -128,6 +129,22 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
   }
   return Object.freeze({
     get lastError() { return lastError },
+    /** The Host caller still owns saved-binding and window fences at publication and launch. */
+    async shortcutRow(value: unknown, isCurrent: () => boolean): Promise<LauncherInternalResultItem> {
+      const choice = snapshotLauncherCommandShortcuts([value])?.[0]
+      if (!choice || typeof isCurrent !== 'function') throw Error('Invalid command shortcut')
+      const current = () => { if (!isCurrent()) throw Error('Shortcut command owner changed') }
+      current()
+      const scan = iconScan(), inventory = (scan ? catalog()?.entry(choice.installationId, { launcherArtwork: true }) : catalog()?.entry(choice.installationId))?.inventory
+      current()
+      if (!inventory?.enabled) throw Error('Shortcut command is unavailable')
+      const command = inventory.commands.find(command => command.command === choice.command && command.launch)
+      if (!command?.launch || !command.mode) throw Error('Shortcut command is unavailable')
+      const imageUrl = await originalIcon(command, scan, current)
+      current()
+      // This explicit target shares ordinary input/admission; it does not retire either search scan.
+      return row(choice.installationId, inventory.candidate.title, command, undefined, false, imageUrl)
+    },
     async loadIndexedItems(signal?: AbortSignal): Promise<readonly LauncherInternalResultItem[]> {
       const sequence = ++scanSequence
       ++fallbackSequence

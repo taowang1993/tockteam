@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: an explicit shortcut prepares the fresh command row and inputs without selecting or importing it
+ok 1 - an explicit shortcut prepares the fresh command row and inputs without selecting or importing it
+  ---
+  duration_ms: 91.272791
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 182.669833

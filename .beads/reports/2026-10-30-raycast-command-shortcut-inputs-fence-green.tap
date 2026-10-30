@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: a Host-owned command frame cannot be replaced by an earlier pending search
+ok 1 - a Host-owned command frame cannot be replaced by an earlier pending search
+  ---
+  duration_ms: 0.979375
+  type: 'test'
+  ...
+# Subtest: image observation receives only a successfully published owner frame and cannot break its actions
+ok 2 - image observation receives only a successfully published owner frame and cannot break its actions
+  ---
+  duration_ms: 1.404041
+  type: 'test'
+  ...
+# Subtest: launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+ok 3 - launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+  ---
+  duration_ms: 0.894583
+  type: 'test'
+  ...
+# Subtest: workflow invocation fences a pending search while preserving cancellation
+ok 4 - workflow invocation fences a pending search while preserving cancellation
+  ---
+  duration_ms: 0.284416
+  type: 'test'
+  ...
+# Subtest: launcher IPC rechecks ownership after search and maps expiry without exposing internals
+ok 5 - launcher IPC rechecks ownership after search and maps expiry without exposing internals
+  ---
+  duration_ms: 0.128917
+  type: 'test'
+  ...
+# Subtest: overlay operations hide downstream path errors
+ok 6 - overlay operations hide downstream path errors
+  ---
+  duration_ms: 0.24225
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.080625

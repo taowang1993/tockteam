@@ -25,6 +25,9 @@ export type LauncherSearchProvider = (
 }>>
 
 type LauncherActions = Pick<LauncherActionStore, 'cancel' | 'invoke' | 'publish'>
+export type LauncherSearchIpcRegistration = (() => void) & Readonly<{
+  supersedeSearch: (owner: LauncherActionOwner) => void
+}>
 
 type LauncherSearchIpcArgs = Readonly<{
   actions: LauncherActions
@@ -54,11 +57,16 @@ function operationFailure(): Error {
   return new Error('TockLauncher operation failed')
 }
 
-export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => void {
+export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): LauncherSearchIpcRegistration {
   const latestSearchTokens = new Map<number, object>()
+  let disposed = false
+  const assertActiveOwner = (event: unknown): LauncherActionOwner => {
+    if (disposed) throw operationFailure()
+    return args.guard.assert(event, 'launcher')
+  }
   const registrations: Array<[string, (...args: any[]) => unknown]> = [
     [LAUNCHER_IPC_CHANNELS.commandInfo, (event: unknown, input: unknown, ...extra: unknown[]) => {
-      const owner = args.guard.assert(event, 'launcher')
+      const owner = assertActiveOwner(event)
       assertNoArguments(LAUNCHER_IPC_CHANNELS.commandInfo, extra)
       const request = parseLauncherCancelActionArgs(input)
       try {
@@ -69,7 +77,7 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => 
     [
       LAUNCHER_IPC_CHANNELS.search,
       async (event: unknown, input: unknown, ...extra: unknown[]): Promise<LauncherSearchResponse> => {
-        const owner = args.guard.assert(event, 'launcher')
+        const owner = assertActiveOwner(event)
         assertNoArguments(LAUNCHER_IPC_CHANNELS.search, extra)
         const request = parseLauncherSearchArgs(input)
         const token = Object.freeze({})
@@ -84,7 +92,7 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => 
           })
         } catch { throw operationFailure() }
         if (latestSearchTokens.get(id) !== token) throw new Error('TockLauncher search was superseded')
-        const activeOwner = args.guard.assert(event, 'launcher')
+        const activeOwner = assertActiveOwner(event)
         if (activeOwner.webContentsId !== owner.webContentsId) {
           throw new Error('TockLauncher search owner changed')
         }
@@ -124,7 +132,7 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => 
     [
       LAUNCHER_IPC_CHANNELS.cancelAction,
       async (event: unknown, input: unknown, ...extra: unknown[]): Promise<Readonly<{ ok: true }>> => {
-        const owner = args.guard.assert(event, 'launcher')
+        const owner = assertActiveOwner(event)
         assertNoArguments(LAUNCHER_IPC_CHANNELS.cancelAction, extra)
         const { actionId, resultSetId } = parseLauncherCancelActionArgs(input)
         try {
@@ -135,7 +143,7 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => 
     [
       LAUNCHER_IPC_CHANNELS.invokeAction,
       async (event: unknown, input: unknown, ...extra: unknown[]): Promise<Readonly<{ ok: true } | { ok: false; reason: 'expired' }>> => {
-        const owner = args.guard.assert(event, 'launcher')
+        const owner = assertActiveOwner(event)
         assertNoArguments(LAUNCHER_IPC_CHANNELS.invokeAction, extra)
         // Fence searches already waiting in main before consuming the action. The action store
         // also rejects publication while the consumed action remains active.
@@ -153,7 +161,7 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => 
   if (args.surface !== undefined) {
     registrations.push(
       [LAUNCHER_SURFACE_IPC_CHANNELS.getLocalExtensionSettings, (event: unknown, ...rawArgs: unknown[]): unknown => {
-        args.guard.assert(event, 'launcher')
+        assertActiveOwner(event)
         assertNoArguments(LAUNCHER_SURFACE_IPC_CHANNELS.getLocalExtensionSettings, rawArgs)
         try {
           if (args.surface!.getLocalExtensionSettings === undefined) throw new Error('Local extension settings are unavailable')
@@ -161,13 +169,13 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => 
         } catch { throw operationFailure() }
       }],
       [LAUNCHER_SURFACE_IPC_CHANNELS.getSettings, (event: unknown, ...rawArgs: unknown[]): LauncherSurfaceSettings => {
-        args.guard.assert(event, 'launcher')
+        assertActiveOwner(event)
         assertNoArguments(LAUNCHER_SURFACE_IPC_CHANNELS.getSettings, rawArgs)
         try { return args.surface!.getSettings() }
         catch { throw operationFailure() }
       }],
       [LAUNCHER_SURFACE_IPC_CHANNELS.recordSearch, async (event: unknown, rawQuery: unknown, ...extra: unknown[]): Promise<LauncherSurfaceSettings> => {
-        args.guard.assert(event, 'launcher')
+        assertActiveOwner(event)
         assertNoArguments(LAUNCHER_SURFACE_IPC_CHANNELS.recordSearch, extra)
         if (typeof rawQuery !== 'string' || rawQuery.length > 512 || /[\0\r\n]/u.test(rawQuery)) throw new Error('Invalid launcher search history query')
         try { return await args.surface!.recordSearch(rawQuery) }
@@ -175,5 +183,18 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => 
       }],
     )
   }
-  return registerLauncherOwnedIpcHandlers(args.ipcMain, registrations)
+  const dispose = registerLauncherOwnedIpcHandlers(args.ipcMain, registrations)
+  return Object.freeze(Object.assign(() => {
+    if (disposed) return
+    disposed = true
+    latestSearchTokens.clear()
+    dispose()
+  }, {
+    // Host-only: a shortcut may replace root results without issuing a renderer search.
+    supersedeSearch: (owner: LauncherActionOwner): void => {
+      if (disposed) throw Error('TockLauncher search is closed')
+      if (owner.role !== 'launcher' || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId <= 0) throw Error('Invalid launcher search owner')
+      latestSearchTokens.delete(owner.webContentsId)
+    },
+  }))
 }

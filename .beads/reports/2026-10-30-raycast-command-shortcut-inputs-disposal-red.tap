@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: a Host-owned command frame cannot be replaced by an earlier pending search
+ok 1 - a Host-owned command frame cannot be replaced by an earlier pending search
+  ---
+  duration_ms: 0.959166
+  type: 'test'
+  ...
+# Subtest: disposed search callbacks cannot publish another frame or reopen the Host fence
+not ok 2 - disposed search callbacks cannot publish another frame or reopen the Host fence
+  ---
+  duration_ms: 0.346709
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-ipc-owned-frame.test.ts:41:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-ipc-owned-frame.test.ts:54:3)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.449333
