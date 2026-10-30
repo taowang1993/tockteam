@@ -1,0 +1,20 @@
+{
+  "kind": "Public Mac Symbol Metadata Only",
+  "source": "system",
+  "total": 6430,
+  "categories": 32,
+  "firstPageCount": 32,
+  "coffee": [
+    "cup.and.saucer",
+    "cup.and.saucer.fill",
+    "cup.and.heat.waves",
+    "cup.and.heat.waves.fill",
+    "mug",
+    "mug.fill"
+  ],
+  "restrictedIphonePresent": false,
+  "localizedCharacterPresent": false,
+  "frozen": true,
+  "nativeCodeLoaded": false,
+  "guiLaunched": false
+}

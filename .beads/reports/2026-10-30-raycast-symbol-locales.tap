@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: injected well-formed OS metadata builds a filtered searchable system catalog
+ok 1 - injected well-formed OS metadata builds a filtered searchable system catalog
+  ---
+  duration_ms: 1.645875
+  type: 'test'
+  ...
+# Subtest: unavailable, rejected and malformed metadata return the suggested catalog without leaking reader errors
+ok 2 - unavailable, rejected and malformed metadata return the suggested catalog without leaking reader errors
+  ---
+  duration_ms: 1.281042
+  type: 'test'
+  ...
+# Subtest: a pre-aborted signal prevents metadata reads
+ok 3 - a pre-aborted signal prevents metadata reads
+  ---
+  duration_ms: 0.2485
+  type: 'test'
+  ...
+# Subtest: cancellation waits for the injected metadata reader and returns only a generic cancellation
+ok 4 - cancellation waits for the injected metadata reader and returns only a generic cancellation
+  ---
+  duration_ms: 1.908417
+  type: 'test'
+  ...
+# Subtest: the loader awaits its reader and passes through the exact abort signal
+ok 5 - the loader awaits its reader and passes through the exact abort signal
+  ---
+  duration_ms: 0.352958
+  type: 'test'
+  ...
+# Subtest: fallback catalog offers curated symbols and independent common-word aliases
+ok 6 - fallback catalog offers curated symbols and independent common-word aliases
+  ---
+  duration_ms: 1.947167
+  type: 'test'
+  ...
+# Subtest: system catalog filters restrictions and localized variants, and text search ignores category
+ok 7 - system catalog filters restrictions and localized variants, and text search ignores category
+  ---
+  duration_ms: 0.619834
+  type: 'test'
+  ...
+# Subtest: blank category browsing preserves source order, uniqueness, and bounded pagination
+ok 8 - blank category browsing preserves source order, uniqueness, and bounded pagination
+  ---
+  duration_ms: 0.180375
+  type: 'test'
+  ...
+# Subtest: the system catalog accepts repeated category tags without discarding the catalog
+ok 9 - the system catalog accepts repeated category tags without discarding the catalog
+  ---
+  duration_ms: 0.120625
+  type: 'test'
+  ...
+# Subtest: empty or wholly filtered system data offers suggestions while retaining known restrictions
+ok 10 - empty or wholly filtered system data offers suggestions while retaining known restrictions
+  ---
+  duration_ms: 0.443459
+  type: 'test'
+  ...
+# Subtest: system catalog excludes terminal localized variants without rejecting ordinary short suffixes
+ok 11 - system catalog excludes terminal localized variants without rejecting ordinary short suffixes
+  ---
+  duration_ms: 0.40775
+  type: 'test'
+  ...
+# Subtest: invalid, absent, sparse, accessor, or hostile metadata falls back as a whole without reading getters
+ok 12 - invalid, absent, sparse, accessor, or hostile metadata falls back as a whole without reading getters
+  ---
+  duration_ms: 1.046667
+  type: 'test'
+  ...
+# Subtest: metadata entry, category, term, and restriction bounds trigger whole-catalog fallback
+ok 13 - metadata entry, category, term, and restriction bounds trigger whole-catalog fallback
+  ---
+  duration_ms: 1.809459
+  type: 'test'
+  ...
+# Subtest: invalid search arguments fail with a fixed message
+ok 14 - invalid search arguments fail with a fixed message
+  ---
+  duration_ms: 0.42025
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.39925

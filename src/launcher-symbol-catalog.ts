@@ -3,7 +3,8 @@ export type LauncherSymbolCatalog = Readonly<{ source: 'system' | 'suggested'; c
 
 const SYMBOL = /^[a-z0-9][a-z0-9.]{0,127}$/u
 const CATEGORY = /^[a-z][a-z0-9_-]{0,63}$/u
-const LOCALE_SEGMENT = /(?:^|\.)(?:ar|he|hi|ja|ko|th|zh|rtl)(?:\.|$)/u
+const LOCALE_SUFFIX = /(?:^|\.)(?:ar|he|hi|ja|ko|th|zh|bn|gu|kn|ml|mni|mr|or|pa|sat|si|ta|te|el|ru|km|my)$/u
+const RTL_SEGMENT = /(?:^|\.)rtl(?:\.|$)/u
 const MAX_METADATA_ENTRIES = 16_384
 const MAX_METADATA_TEXT_BYTES = 4 * 1024 * 1024
 const INVALID_SEARCH = 'Invalid symbol catalog search.'
@@ -154,7 +155,7 @@ function validateSearch(query: unknown, options: unknown, categories: ReadonlySe
 
 export function createLauncherSymbolCatalog(metadata?: unknown): LauncherSymbolCatalog {
   const parsed = parseMetadata(metadata)
-  const order = parsed ? [...new Set(parsed.order)].filter(name => !parsed.restrictions.has(name) && !LOCALE_SEGMENT.test(name)) : []
+  const order = parsed ? [...new Set(parsed.order)].filter(name => !parsed.restrictions.has(name) && !LOCALE_SUFFIX.test(name) && !RTL_SEGMENT.test(name)) : []
   const source = order.length ? 'system' as const : 'suggested' as const
   let rawItems: Array<{ name: string; label: string; categories: string[]; search: string[] }>
   if (parsed && source === 'system') {

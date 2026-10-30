@@ -19,7 +19,8 @@ contexts on worker threads; actual behavior still needs the guarded app check.
 
 The TypeScript adapter checks macOS/browser process identity before filesystem
 inspection, then requires an absolute `menu-native.node` path, a regular file
-file of at most 8 MiB, menu ABI 6, symbol ABI 1 and an own-data entry point. It
+that is not a symbolic link, a size of at most 8 MiB, menu ABI 6, symbol ABI 1 and
+an own-data entry point. It
 snapshots the inert appearance and checks ownership before/after awaiting native
 work. Only pinned palette colors are sent. The returned Buffer must be at most
 64 KiB, have an 80 × 80 header and pass the existing complete PNG-container

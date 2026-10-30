@@ -78,6 +78,22 @@ test('empty or wholly filtered system data offers suggestions while retaining kn
   }
 })
 
+test('system catalog excludes terminal localized variants without rejecting ordinary short suffixes', () => {
+  const localized = [
+    'character.book.closed.bn', 'character.book.closed.gu', 'character.book.closed.kn', 'character.book.closed.ml',
+    'character.book.closed.mni', 'character.book.closed.mr', 'character.book.closed.or', 'character.book.closed.pa',
+    'character.book.closed.sat', 'character.book.closed.si', 'character.book.closed.ta', 'character.book.closed.te',
+    'textformat.el', 'characters.uppercase.ru', 'numbers.km', 'numbers.my',
+    'folder.badge.questionmark.ar', 'richtext.page.he', 'richtext.page.hi', 'richtext.page.ja',
+    'richtext.page.ko', 'richtext.page.th', 'richtext.page.zh',
+  ]
+  const ordinary = ['inset.filled.tv', 'plus.app', 'square.and.arrow.up', 'ar.folder']
+  const catalog = createLauncherSymbolCatalog({ order: [...localized, ...ordinary], categories: {}, search: {}, restrictions: {} })
+  for (const name of localized) assert.equal(catalog.has(name), false, `${name} should be excluded as a locale-specific variant`)
+  for (const name of ordinary) assert.equal(catalog.has(name), true, `${name} should remain a selectable symbol`)
+  assert.equal(createLauncherSymbolCatalog({ order: ['folder.rtl.back'], categories: {}, search: {}, restrictions: {} }).has('folder.rtl.back'), false)
+})
+
 test('invalid, absent, sparse, accessor, or hostile metadata falls back as a whole without reading getters', () => {
   assert.equal(createLauncherSymbolCatalog().source, 'suggested')
   let reads = 0
