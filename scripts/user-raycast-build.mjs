@@ -80,6 +80,7 @@ export async function buildUserRaycast(output) {
     build({ absWorkingDir: root, entryPoints: [join(root, 'src/user-raycast-child.ts')], outfile: join(output, 'child.mjs'), bundle: true, packages: 'bundle', external: ['react', 'react-reconciler', './api.mjs'], alias: aliases, format: 'esm', platform: 'node', target: 'node24', metafile: true, logLevel: 'silent' }),
     build({ entryPoints: [join(root, 'src/trusted-raycast-compat-api.ts')], outfile: join(output, 'api.mjs'), bundle: true, packages: 'external', format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
     build({ entryPoints: [join(root, 'src/user-raycast-build-storage-worker.ts')], outfile: join(output, 'build-storage-worker.mjs'), bundle: true, packages: 'bundle', format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
+    build({ entryPoints: [join(root, 'src/user-raycast-build-recovery-worker.ts')], outfile: join(output, 'build-recovery-worker.mjs'), bundle: true, packages: 'bundle', format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
   ])
   // Retain the exact source license for generated Lucide vectors without adding Lucide to the runtime bundle.
   retainNotices(output, aliases, [
