@@ -1,0 +1,103 @@
+TAP version 13
+# Subtest: presence checks use validated process or group numbers with only signal zero
+not ok 1 - presence checks use validated process or group numbers with only signal zero
+  ---
+  duration_ms: 0.362958
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:5:1'
+  failureType: 'testCodeFailure'
+  error: 'recovery.createUserRaycastBuildPresenceProbe is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:7:26)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: only an own ESRCH result means absent; refused, reused and malformed results preserve uncertainty
+not ok 2 - only an own ESRCH result means absent; refused, reused and malformed results preserve uncertainty
+  ---
+  duration_ms: 0.08025
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:13:1'
+  failureType: 'testCodeFailure'
+  error: 'recovery.createUserRaycastBuildPresenceProbe is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:14:27)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: invalid targets, getters and inherited fields never reach the presence callback
+not ok 3 - invalid targets, getters and inherited fields never reach the presence callback
+  ---
+  duration_ms: 0.060625
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:24:1'
+  failureType: 'testCodeFailure'
+  error: 'recovery.createUserRaycastBuildPresenceProbe is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:26:26)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: an error-code getter is never invoked as absence evidence
+not ok 4 - an error-code getter is never invoked as absence evidence
+  ---
+  duration_ms: 0.042458
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:33:1'
+  failureType: 'testCodeFailure'
+  error: 'recovery.createUserRaycastBuildPresenceProbe is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:35:26)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: the pure classifier composes with the adapter without signaling or adopting recovered identifiers
+not ok 5 - the pure classifier composes with the adapter without signaling or adopting recovered identifiers
+  ---
+  duration_ms: 0.105708
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:39:1'
+  failureType: 'testCodeFailure'
+  error: 'recovery.createUserRaycastBuildPresenceProbe is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-presence.test.ts:40:63)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.004208

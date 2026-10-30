@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "base": "062c73dc5d8daf0b6b663e495c0994019b903eea",
+  "pins": [
+    {
+      "path": "src/user-raycast-build-recovery.ts",
+      "bytes": 5153,
+      "sha256": "117f338934709c83807d7fbb5d6595d8e7e90197f7ac8399fd832a1cd6daeeca"
+    },
+    {
+      "path": "tests/user-raycast-build-presence.test.ts",
+      "bytes": 4160,
+      "sha256": "bcdd8fb4deec289430010071ec7f411085865fd3b0d0ce357e2db6b56df4eaa7"
+    },
+    {
+      "path": "tests/user-raycast-build-recovery.test.ts",
+      "bytes": 9906,
+      "sha256": "c48afab0a838e6b93a892f9b43d01901af3b1559e90fb05a9039f8a545394f62"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "build-storage-presence-red.tap",
+      "bytes": 4893,
+      "sha256": "aa465391c88398c582924dcd55d5801d87381764a0e6110baf1b7cea5b2f85d3"
+    },
+    {
+      "path": "build-storage-presence-green.tap",
+      "bytes": 3936,
+      "sha256": "f6f06be5668621e549f8a25970bc2e5a0ce8b9d8fe52970c8aa1dc1b941c6ecb"
+    },
+    {
+      "path": "build-storage-presence-final.tap",
+      "bytes": 5611,
+      "sha256": "ac4b78cf54284670984d6102be9df7b16e28093373ea06c31773fb6759828dc7"
+    },
+    {
+      "path": "build-storage-presence-independent-final.tap",
+      "bytes": 4160,
+      "sha256": "1327662ff6a4237dfc22900554a12624cad4e1858d01752817094b10894dfc9d"
+    },
+    {
+      "path": "build-storage-presence-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "checks": {
+    "parent": 24,
+    "independent": 18,
+    "typecheckExitCode": 0,
+    "whitespaceExitCode": 0,
+    "confirmedFindings": 0,
+    "allThreeReviewReferences": true,
+    "actualOsPresenceChecked": false,
+    "removalImplemented": false,
+    "fullGoalComplete": false
+  }
+}

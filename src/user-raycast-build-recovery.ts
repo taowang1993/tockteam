@@ -6,6 +6,24 @@ type Probe = (query: Readonly<{ pid: number; group: boolean }>) => 'absent' | 'p
 const validPid = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 1 && (value as number) <= 2_147_483_647
 const validToolId = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{32}$/u.test(value)
 
+/** Host-only adapter. Signal zero checks presence; it never stops or adopts a recorded process. */
+export function createUserRaycastBuildPresenceProbe(probe: (pid: number, signal: 0) => boolean = process.kill): (query: Readonly<{ pid: number; group: boolean }>) => 'absent' | 'present' | 'unknown' {
+  if (typeof probe !== 'function') throw Error('Invalid build process presence probe')
+  return query => {
+    try {
+      if (!query || typeof query !== 'object' || Object.getPrototypeOf(query) !== Object.prototype || Reflect.ownKeys(query).length !== 2) return 'unknown'
+      const pid = Object.getOwnPropertyDescriptor(query, 'pid'), group = Object.getOwnPropertyDescriptor(query, 'group')
+      if (!pid?.enumerable || !Object.hasOwn(pid, 'value') || !validPid(pid.value)
+        || !group?.enumerable || !Object.hasOwn(group, 'value') || typeof group.value !== 'boolean') return 'unknown'
+      try { return probe(group.value ? -pid.value : pid.value, 0) === true ? 'present' : 'unknown' }
+      catch (error) {
+        // Only the OS adapter's own data field can establish absence. Refusal or malformed errors stay uncertain.
+        return error && typeof error === 'object' && Object.getOwnPropertyDescriptor(error, 'code')?.value === 'ESRCH' ? 'absent' : 'unknown'
+      }
+    } catch { return 'unknown' }
+  }
+}
+
 /** Reports conservative status for recorded numeric identifiers; this never grants cleanup authority. */
 export async function classifyUserRaycastBuildRecovery(options: Readonly<{
   ownerPid: number

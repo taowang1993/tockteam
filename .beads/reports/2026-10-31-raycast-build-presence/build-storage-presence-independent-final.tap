@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: presence checks use validated process or group numbers with only signal zero
+ok 1 - presence checks use validated process or group numbers with only signal zero
+  ---
+  duration_ms: 0.82875
+  type: 'test'
+  ...
+# Subtest: the default adapter captures its callback without an automatic process check
+ok 2 - the default adapter captures its callback without an automatic process check
+  ---
+  duration_ms: 0.139708
+  type: 'test'
+  ...
+# Subtest: only an own ESRCH result means absent; refused, reused and malformed results preserve uncertainty
+ok 3 - only an own ESRCH result means absent; refused, reused and malformed results preserve uncertainty
+  ---
+  duration_ms: 0.155042
+  type: 'test'
+  ...
+# Subtest: invalid targets, getters and inherited fields never reach the presence callback
+ok 4 - invalid targets, getters and inherited fields never reach the presence callback
+  ---
+  duration_ms: 0.093833
+  type: 'test'
+  ...
+# Subtest: an error-code getter is never invoked as absence evidence
+ok 5 - an error-code getter is never invoked as absence evidence
+  ---
+  duration_ms: 0.066375
+  type: 'test'
+  ...
+# Subtest: the pure classifier composes with the adapter without signaling or adopting recovered identifiers
+ok 6 - the pure classifier composes with the adapter without signaling or adopting recovered identifiers
+  ---
+  duration_ms: 0.283375
+  type: 'test'
+  ...
+# Subtest: active recovery checks the owner first and then every recorded actor PID and group
+ok 7 - active recovery checks the owner first and then every recorded actor PID and group
+  ---
+  duration_ms: 1.214416
+  type: 'test'
+  ...
+# Subtest: released recovery ignores the owner but checks stopped actors; empty activity needs no probe
+ok 8 - released recovery ignores the owner but checks stopped actors; empty activity needs no probe
+  ---
+  duration_ms: 0.235041
+  type: 'test'
+  ...
+# Subtest: pending, malformed and invalid PID data stay unknown without invoking the probe
+ok 9 - pending, malformed and invalid PID data stay unknown without invoking the probe
+  ---
+  duration_ms: 0.191583
+  type: 'test'
+  ...
+# Subtest: present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown
+ok 10 - present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown
+  ---
+  duration_ms: 0.62025
+  type: 'test'
+  ...
+# Subtest: abort before a probe or during an awaited probe returns unknown
+ok 11 - abort before a probe or during an awaited probe returns unknown
+  ---
+  duration_ms: 0.161875
+  type: 'test'
+  ...
+# Subtest: all-absent maximum activity makes no more than five sequential probes
+ok 12 - all-absent maximum activity makes no more than five sequential probes
+  ---
+  duration_ms: 0.09775
+  type: 'test'
+  ...
+# Subtest: the classifier probes the same owner PID that it validated
+ok 13 - the classifier probes the same owner PID that it validated
+  ---
+  duration_ms: 0.082459
+  type: 'test'
+  ...
+# Subtest: actor PID and group checks use one captured value per field
+ok 14 - actor PID and group checks use one captured value per field
+  ---
+  duration_ms: 0.13225
+  type: 'test'
+  ...
+# Subtest: abort settles an in-flight asynchronous probe even if that probe never resolves
+ok 15 - abort settles an in-flight asynchronous probe even if that probe never resolves
+  ---
+  duration_ms: 0.197334
+  type: 'test'
+  ...
+# Subtest: metadata mutation during validation cannot expand the bounded probe set
+ok 16 - metadata mutation during validation cannot expand the bounded probe set
+  ---
+  duration_ms: 0.1015
+  type: 'test'
+  ...
+# Subtest: group presence, inconclusive groups and invalid released activity are all preserved
+ok 17 - group presence, inconclusive groups and invalid released activity are all preserved
+  ---
+  duration_ms: 0.132583
+  type: 'test'
+  ...
+# Subtest: asynchronous probes stay sequential and abort retires their listener
+ok 18 - asynchronous probes stay sequential and abort retires their listener
+  ---
+  duration_ms: 2.808667
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96.409584

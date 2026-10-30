@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: invalid cursors and limits reject; pre-canceled and missing inspections never create storage
+ok 1 - invalid cursors and limits reject; pre-canceled and missing inspections never create storage
+  ---
+  duration_ms: 44.574959
+  type: 'test'
+  ...
+# Subtest: unknown names and one unreadable member do not hide or rewrite healthy records
+ok 2 - unknown names and one unreadable member do not hide or rewrite healthy records
+  ---
+  duration_ms: 51.966459
+  type: 'test'
+  ...
+# Subtest: namespace and entries-root replacement return unavailable without recreating or following canaries
+ok 3 - namespace and entries-root replacement return unavailable without recreating or following canaries
+  ---
+  duration_ms: 43.876166
+  type: 'test'
+  ...
+# Subtest: a fresh list observes a changed but consistent title pair rather than a prior read cache
+ok 4 - a fresh list observes a changed but consistent title pair rather than a prior read cache
+  ---
+  duration_ms: 17.20975
+  type: 'test'
+  ...
+# Subtest: oversized directory listing is bounded and non-mutating
+ok 5 - oversized directory listing is bounded and non-mutating
+  ---
+  duration_ms: 263.324333
+  type: 'test'
+  ...
+# Subtest: recorded build inventory is read-only when missing and pages fresh ownership/activity records
+ok 6 - recorded build inventory is read-only when missing and pages fresh ownership/activity records
+  ---
+  duration_ms: 131.293666
+  type: 'test'
+  ...
+# Subtest: presence checks use validated process or group numbers with only signal zero
+ok 7 - presence checks use validated process or group numbers with only signal zero
+  ---
+  duration_ms: 0.837542
+  type: 'test'
+  ...
+# Subtest: the default adapter captures its callback without an automatic process check
+ok 8 - the default adapter captures its callback without an automatic process check
+  ---
+  duration_ms: 0.121458
+  type: 'test'
+  ...
+# Subtest: only an own ESRCH result means absent; refused, reused and malformed results preserve uncertainty
+ok 9 - only an own ESRCH result means absent; refused, reused and malformed results preserve uncertainty
+  ---
+  duration_ms: 0.144459
+  type: 'test'
+  ...
+# Subtest: invalid targets, getters and inherited fields never reach the presence callback
+ok 10 - invalid targets, getters and inherited fields never reach the presence callback
+  ---
+  duration_ms: 0.08625
+  type: 'test'
+  ...
+# Subtest: an error-code getter is never invoked as absence evidence
+ok 11 - an error-code getter is never invoked as absence evidence
+  ---
+  duration_ms: 0.079792
+  type: 'test'
+  ...
+# Subtest: the pure classifier composes with the adapter without signaling or adopting recovered identifiers
+ok 12 - the pure classifier composes with the adapter without signaling or adopting recovered identifiers
+  ---
+  duration_ms: 0.320917
+  type: 'test'
+  ...
+# Subtest: active recovery checks the owner first and then every recorded actor PID and group
+ok 13 - active recovery checks the owner first and then every recorded actor PID and group
+  ---
+  duration_ms: 1.411917
+  type: 'test'
+  ...
+# Subtest: released recovery ignores the owner but checks stopped actors; empty activity needs no probe
+ok 14 - released recovery ignores the owner but checks stopped actors; empty activity needs no probe
+  ---
+  duration_ms: 0.239792
+  type: 'test'
+  ...
+# Subtest: pending, malformed and invalid PID data stay unknown without invoking the probe
+ok 15 - pending, malformed and invalid PID data stay unknown without invoking the probe
+  ---
+  duration_ms: 0.239667
+  type: 'test'
+  ...
+# Subtest: present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown
+ok 16 - present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown
+  ---
+  duration_ms: 0.786375
+  type: 'test'
+  ...
+# Subtest: abort before a probe or during an awaited probe returns unknown
+ok 17 - abort before a probe or during an awaited probe returns unknown
+  ---
+  duration_ms: 0.248291
+  type: 'test'
+  ...
+# Subtest: all-absent maximum activity makes no more than five sequential probes
+ok 18 - all-absent maximum activity makes no more than five sequential probes
+  ---
+  duration_ms: 0.116208
+  type: 'test'
+  ...
+# Subtest: the classifier probes the same owner PID that it validated
+ok 19 - the classifier probes the same owner PID that it validated
+  ---
+  duration_ms: 0.299708
+  type: 'test'
+  ...
+# Subtest: actor PID and group checks use one captured value per field
+ok 20 - actor PID and group checks use one captured value per field
+  ---
+  duration_ms: 0.240291
+  type: 'test'
+  ...
+# Subtest: abort settles an in-flight asynchronous probe even if that probe never resolves
+ok 21 - abort settles an in-flight asynchronous probe even if that probe never resolves
+  ---
+  duration_ms: 0.248583
+  type: 'test'
+  ...
+# Subtest: metadata mutation during validation cannot expand the bounded probe set
+ok 22 - metadata mutation during validation cannot expand the bounded probe set
+  ---
+  duration_ms: 0.132875
+  type: 'test'
+  ...
+# Subtest: group presence, inconclusive groups and invalid released activity are all preserved
+ok 23 - group presence, inconclusive groups and invalid released activity are all preserved
+  ---
+  duration_ms: 0.178084
+  type: 'test'
+  ...
+# Subtest: asynchronous probes stay sequential and abort retires their listener
+ok 24 - asynchronous probes stay sequential and abort retires their listener
+  ---
+  duration_ms: 2.9265
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 494.365042
