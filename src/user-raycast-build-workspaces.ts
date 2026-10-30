@@ -1,16 +1,26 @@
 import { randomBytes } from 'node:crypto'
-import { closeSync, constants, fchmodSync, fsyncSync, fstatSync, lstatSync, openSync, readSync, realpathSync, writeFileSync } from 'node:fs'
+import { closeSync, constants, fchmodSync, fsyncSync, fstatSync, lstatSync, openSync, opendirSync, readSync, realpathSync, writeFileSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { createUserRaycastDirectory } from './user-raycast-file-modes.ts'
 
 export type UserRaycastBuildWorkspaceSource = Readonly<{ digest: string; command: string; title: string }>
 export type UserRaycastBuildWorkspaceInfo = Readonly<UserRaycastBuildWorkspaceSource & { id: string; workspace: string; ownerPid: number; createdAt: number }>
+export type UserRaycastBuildToolStage = 'install' | 'build'
+export type UserRaycastBuildToolInfo = Readonly<{ id: string; stage: UserRaycastBuildToolStage; phase: 'pending' | 'not-started' }>
+  | Readonly<{ id: string; stage: UserRaycastBuildToolStage; phase: 'running' | 'stopped'; pid: number; group: number }>
+export type UserRaycastBuildActivity = Readonly<{ state: 'active' | 'released' | 'unknown'; tools: readonly UserRaycastBuildToolInfo[] }>
+export type UserRaycastBuildToolWriter = Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void }>
+export type UserRaycastBuildWorkspaceLease = Readonly<{ id: string; workspace: string; assertCurrent: () => void
+  beginTool: (stage: UserRaycastBuildToolStage) => UserRaycastBuildToolWriter; release: () => void }>
 type DirectoryIdentity = Readonly<{ dev: string; ino: string; birth: string; uid: string; mode: string }>
 type Namespace = Readonly<{ version: 1; kind: 'tockteam-build-registry'; id: string; root: DirectoryIdentity; entries: DirectoryIdentity }>
 type Workspace = Readonly<UserRaycastBuildWorkspaceSource & { version: 1; kind: 'tockteam-build-workspace'; namespace: string; id: string
   ownerPid: number; createdAt: number; temporaryRoot: string; parent: DirectoryIdentity; root: DirectoryIdentity; entry: DirectoryIdentity }>
 const ID = /^[a-f0-9]{32}$/u, DIGEST = /^[a-f0-9]{64}$/u, COMMAND = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/u
 const MARKER = '.tockteam-build-workspace.json'
+const validPid = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) > 0 && (value as number) <= 2_147_483_647
+const validStage = (value: unknown): value is UserRaycastBuildToolStage => value === 'install' || value === 'build'
+const activity = (state: UserRaycastBuildActivity['state'], tools: readonly UserRaycastBuildToolInfo[]): UserRaycastBuildActivity => Object.freeze({ state, tools: Object.freeze([...tools]) })
 const failure = () => Error('Build workspace ownership changed or is unavailable')
 const same = (left: DirectoryIdentity, right: DirectoryIdentity) => left.dev === right.dev && left.ino === right.ino && left.birth === right.birth && left.uid === right.uid && left.mode === right.mode
 
@@ -51,7 +61,7 @@ function workspace(value: unknown): Workspace {
     temporaryRoot: row.temporaryRoot, parent: identity(row.parent), root: identity(row.root), entry: identity(row.entry) })
 }
 
-/** Create and reopen only new Host-owned build folders; this foundation never probes or removes them. */
+/** Host-only custody records; this module never probes, launches, signals or removes processes or folders. */
 export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registryRoot: string; temporaryRoot: string; ownerPid: number; now?: () => number; randomId?: () => string }>) {
   const uid = process.getuid?.()
   const { registryRoot: requestedRegistryRoot, temporaryRoot: requestedTemporaryRoot, ownerPid, now = Date.now, randomId = () => randomBytes(16).toString('hex') } = options
@@ -164,8 +174,88 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     try { if (typeof id !== 'string') throw failure(); return readWorkspace(id, expectedRecord) }
     catch { throw failure() }
   }
+  const equalFiles = (left: ReadonlyMap<string, Buffer>, right: ReadonlyMap<string, Buffer>) => left.size === right.size
+    && [...left].every(([name, bytes]) => right.get(name)?.equals(bytes))
+  const decodeActivity = (id: string, ns: Namespace, files: ReadonlyMap<string, Buffer>): UserRaycastBuildActivity => {
+    const used = new Set<string>(), tools: UserRaycastBuildToolInfo[] = []
+    const event = (name: string, phase: string) => {
+      const bytes = files.get(name)
+      if (!bytes) throw failure()
+      const withPid = phase === 'started' || phase === 'stopped'
+      const row = record(json(bytes), ['version', 'kind', 'namespace', 'workspace', 'id', 'stage', 'event', ...(withPid ? ['pid', 'group'] : [])])
+      if (row.version !== 1 || row.kind !== 'tockteam-build-tool' || row.namespace !== ns.id || row.workspace !== id
+        || typeof row.id !== 'string' || !ID.test(row.id) || !validStage(row.stage) || row.event !== phase
+        || withPid && (!validPid(row.pid) || row.group !== row.pid)) throw failure()
+      used.add(name)
+      return { id: row.id, stage: row.stage, ...(withPid ? { pid: row.pid as number, group: row.group as number } : {}) }
+    }
+    for (let index = 1; index <= 2; index++) {
+      const prefix = `tool-${index}-`
+      if (!files.has(`${prefix}intent.json`)) break
+      if (tools.some(tool => tool.phase === 'pending' || tool.phase === 'running')) throw failure()
+      const intent = event(`${prefix}intent.json`, 'intent')
+      if (tools.some(tool => tool.id === intent.id)) throw failure()
+      let tool: UserRaycastBuildToolInfo = { id: intent.id, stage: intent.stage, phase: 'pending' }
+      if (files.has(`${prefix}started.json`)) {
+        const started = event(`${prefix}started.json`, 'started')
+        if (started.id !== intent.id || started.stage !== intent.stage) throw failure()
+        tool = { id: intent.id, stage: intent.stage, phase: 'running', pid: started.pid!, group: started.group! }
+        if (files.has(`${prefix}stopped.json`)) {
+          const stopped = event(`${prefix}stopped.json`, 'stopped')
+          if (JSON.stringify(stopped) !== JSON.stringify(started)) throw failure()
+          tool = { ...tool, phase: 'stopped' }
+        }
+      } else if (files.has(`${prefix}not-started.json`)) {
+        const stopped = event(`${prefix}not-started.json`, 'not-started')
+        if (stopped.id !== intent.id || stopped.stage !== intent.stage) throw failure()
+        tool = { ...tool, phase: 'not-started' }
+      }
+      tools.push(Object.freeze(tool))
+    }
+    let state: 'active' | 'released' = 'active'
+    if (files.has('released.json')) {
+      const row = record(json(files.get('released.json')!), ['version', 'kind', 'namespace', 'workspace', 'tools'])
+      if (row.version !== 1 || row.kind !== 'tockteam-build-release' || row.namespace !== ns.id || row.workspace !== id
+        || tools.some(tool => tool.phase === 'pending' || tool.phase === 'running') || JSON.stringify(row.tools) !== JSON.stringify(tools)) throw failure()
+      used.add('released.json'); state = 'released'
+    }
+    if (used.size !== files.size) throw failure()
+    return activity(state, tools)
+  }
+  const inspectActivity = (id: string, expectedRecord?: Buffer): { value: UserRaycastBuildActivity; files?: Map<string, Buffer> } => {
+    readOwned(id, expectedRecord)
+    try {
+      const ns = loadNamespace(false), entry = join(entriesRoot, id), proof = directory(entry, true)
+      const scan = () => {
+        directory(entry, true, proof)
+        const dir = opendirSync(entry), names: string[] = []
+        try {
+          for (let row = dir.readSync(); row; row = dir.readSync()) {
+            if (names.length === 8) throw failure()
+            names.push(row.name)
+          }
+        } finally { dir.closeSync() }
+        if (!names.includes('identity.json')) throw failure()
+        const files = new Map<string, Buffer>()
+        for (const name of names.sort()) if (name !== 'identity.json') {
+          if (!/^(?:tool-[12]-(?:intent|started|stopped|not-started)|released)\.json$/u.test(name)) throw failure()
+          files.set(name, read(join(entry, name)))
+        }
+        directory(entry, true, proof)
+        return files
+      }
+      const files = scan(), value = decodeActivity(id, ns, files)
+      if (!equalFiles(files, scan())) throw failure()
+      readOwned(id, expectedRecord)
+      return { value, files }
+    } catch {
+      // Invalid base custody still throws; only the activity journal can be unknown.
+      readOwned(id, expectedRecord)
+      return { value: activity('unknown', []) }
+    }
+  }
   return Object.freeze({
-    create(value: UserRaycastBuildWorkspaceSource): Readonly<{ id: string; workspace: string; assertCurrent: () => void }> {
+    create(value: UserRaycastBuildWorkspaceSource): UserRaycastBuildWorkspaceLease {
       try {
         const selected = source(value), createdAt = now(), id = nextID()
         if (!Number.isSafeInteger(createdAt) || createdAt < 0) throw failure()
@@ -182,9 +272,61 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
         syncDirectory(temporaryRoot, temporaryProof, false)
         syncDirectory(entriesRoot, ns.entries)
         const info = readOwned(id, expectedRecord)
-        return Object.freeze({ id, workspace: info.workspace, assertCurrent: () => { readOwned(id, expectedRecord) } })
+        const expectedFiles = new Map<string, Buffer>()
+        const current = (allowReleased = false) => {
+          const inspected = inspectActivity(id, expectedRecord)
+          if (!inspected.files || !equalFiles(inspected.files, expectedFiles) || !allowReleased && inspected.value.state === 'released') throw failure()
+          return inspected.value
+        }
+        const append = (name: string, value: unknown) => {
+          current()
+          write(join(entry, name), value, entry, entryProof)
+          expectedFiles.set(name, Buffer.from(`${JSON.stringify(value)}\n`))
+          current(true)
+        }
+        current()
+        return Object.freeze({ id, workspace: info.workspace, assertCurrent: () => { current() },
+          beginTool: (stage: UserRaycastBuildToolStage) => {
+            const value = current()
+            if (!validStage(stage) || value.tools.length === 2 || value.tools.some(tool => tool.phase === 'pending' || tool.phase === 'running')) throw failure()
+            const toolId = nextID(), index = value.tools.length + 1, prefix = `tool-${index}-`
+            if (value.tools.some(tool => tool.id === toolId)) throw failure()
+            const base = { version: 1, kind: 'tockteam-build-tool', namespace: ns.id, workspace: id, id: toolId, stage }
+            append(`${prefix}intent.json`, { ...base, event: 'intent' })
+            const selected = () => {
+              const tool = current().tools[index - 1]
+              if (!tool || tool.id !== toolId || tool.stage !== stage) throw failure()
+              return tool
+            }
+            return Object.freeze({ id: toolId,
+              spawned: (pid: number) => {
+                if (!validPid(pid) || selected().phase !== 'pending') throw failure()
+                append(`${prefix}started.json`, { ...base, event: 'started', pid, group: pid })
+              },
+              stopped: () => {
+                const tool = selected()
+                if (tool.phase === 'stopped') return
+                if (tool.phase !== 'running') throw failure()
+                append(`${prefix}stopped.json`, { ...base, event: 'stopped', pid: tool.pid, group: tool.group })
+              },
+              notStarted: () => {
+                const tool = selected()
+                if (tool.phase === 'not-started') return
+                if (tool.phase !== 'pending') throw failure()
+                append(`${prefix}not-started.json`, { ...base, event: 'not-started' })
+              },
+            })
+          },
+          release: () => {
+            const value = current(true)
+            if (value.state === 'released') return
+            if (value.tools.some(tool => tool.phase === 'pending' || tool.phase === 'running')) throw failure()
+            append('released.json', { version: 1, kind: 'tockteam-build-release', namespace: ns.id, workspace: id, tools: value.tools })
+          },
+        })
       } catch { throw failure() }
     },
     read: (id: string) => readOwned(id),
+    readActivity: (id: string) => inspectActivity(id).value,
   })
 }

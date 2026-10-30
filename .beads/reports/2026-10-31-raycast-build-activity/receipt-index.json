@@ -1,0 +1,47 @@
+[
+  {
+    "path": "receipts/build-activity-red.tap",
+    "bytes": 989,
+    "sha256": "f3a816afdac8cdc42b5143cb6fcf19cced9f7f5758672aa786628862a731f28d"
+  },
+  {
+    "path": "receipts/build-activity-first-green.tap",
+    "bytes": 1299,
+    "sha256": "d557085e5a1298071138d6c52c5da20ddb4e43e7fab044578b42b17915fb5aee"
+  },
+  {
+    "path": "receipts/build-activity-first-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/build-activity-luna-final.tap",
+    "bytes": 2303,
+    "sha256": "31906f84d900d26ef294e29caf07f4cec17b0a8596afdcb4f6b3dc24262f82fa"
+  },
+  {
+    "path": "receipts/build-activity-luna-green.tap",
+    "bytes": 1310,
+    "sha256": "8d6967f179074119a40adfc8f721ac55c94330f424b1638363eae8ea8d680fed"
+  },
+  {
+    "path": "receipts/build-activity-parent-expanded.tap",
+    "bytes": 2133,
+    "sha256": "39aad55d1f5035694fa010898abe207a3a8495904fc41d10e25a9f41f65be9c3"
+  },
+  {
+    "path": "receipts/build-activity-parent-boundaries.tap",
+    "bytes": 2324,
+    "sha256": "b9c224c9ab330b38a6569a92ba765ba8bebbcbcb4346f636609b3deae005064c"
+  },
+  {
+    "path": "receipts/build-activity-expanded-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/build-activity-independent-final2.tap",
+    "bytes": 5283,
+    "sha256": "12426eb149692ecda17e38de7b1ce5153f29b9399360563133bef2510c5bb94f"
+  }
+]

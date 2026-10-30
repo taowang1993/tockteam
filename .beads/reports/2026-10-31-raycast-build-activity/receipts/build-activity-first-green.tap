@@ -1,0 +1,20 @@
+✔ build activity is durable before a tool launches and releases only after every tool is terminal (152.258458ms)
+✔ unknown existing registry files and registry symlinks are preserved and refused (19.09425ms)
+✔ a removed or replaced cached registry is never recreated or adopted (85.421583ms)
+✔ entries and individual entry directories are identity-bound (49.102292ms)
+✔ workspace replacement and symlink redirection cannot adopt another target (14.171625ms)
+✔ marker and entry identity tampering or absence refuse ownership without touching canaries (53.973291ms)
+✔ ownership records reject links, oversized files and non-private modes (114.935084ms)
+✔ malformed IDs, source records and identity factories fail before creating registry state (0.752875ms)
+✔ a retained lease rejects a consistently rewritten pair instead of accepting new metadata (14.0255ms)
+✔ a valid relocated pair cannot bless the original lease path after it becomes a symlink (13.663083ms)
+✔ a new private build folder can be reopened only through its durable ownership record (48.364542ms)
+✔ a shared system temp parent still creates an exclusively owned private workspace (43.48675ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 428.727292

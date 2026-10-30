@@ -1,0 +1,32 @@
+[
+  {
+    "path": "src/user-raycast-build-workspaces.ts",
+    "bytes": 22245,
+    "sha256": "e6afced62163a8c037c64a817180cee9a0fefc5df017f37785dcaf1248b07a0c"
+  },
+  {
+    "path": "tests/user-raycast-build-activity.test.ts",
+    "bytes": 2642,
+    "sha256": "711cee7da1c2bc8daaab47c7ab10000bc3242d29f2cefdea59e3ff175a2cbc63"
+  },
+  {
+    "path": "tests/user-raycast-build-activity-boundaries.test.ts",
+    "bytes": 9360,
+    "sha256": "04b4f73dc67d713662ae371585b8edf91a05449e57774388c375a96287fa0115"
+  },
+  {
+    "path": "tests/user-raycast-build-activity-write-failure.test.ts",
+    "bytes": 3507,
+    "sha256": "b48e7d21a751abe1b76f3dd478e2a504b43f733b5abc51991ab8f2c451480d03"
+  },
+  {
+    "path": "tests/user-raycast-build-workspaces.test.ts",
+    "bytes": 2228,
+    "sha256": "859e54f5fb66660fd64b7fda28db566eb816fe9692c552e8d9382f932205ec64"
+  },
+  {
+    "path": "tests/user-raycast-build-workspace-ownership.test.ts",
+    "bytes": 9522,
+    "sha256": "784e52e06c007d930bad79181a7b8bd303e0915107f3e4b7ef3834342fc936bc"
+  }
+]

@@ -1,0 +1,30 @@
+✔ rejected tool transitions leave the private journal unchanged (151.18725ms)
+✔ release works with no tools, is idempotent, and sequential tool IDs are unique (203.521625ms)
+✔ a journal append from another writer invalidates the retained writer without overwriting it (63.094458ms)
+✔ malformed, linked, oversized, noncanonical, partial and conflicting journals report unknown (568.962ms)
+✔ missing or malformed base ownership still throws, while deleted release history becomes unknown (65.595292ms)
+✔ valid-looking receipts cannot change tool identity, process group or sequential ownership (233.333458ms)
+✔ new activity operations remain pinned to the original ownership pair (17.8595ms)
+✔ a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease (183.946459ms)
+✔ a failed start or stop sync retains its visible evidence but revokes further journal use (319.154542ms)
+✔ release is not acknowledged when either its file or directory sync fails (150.088125ms)
+✔ build activity is durable before a tool launches and releases only after every tool is terminal (203.419625ms)
+✔ unknown existing registry files and registry symlinks are preserved and refused (48.539125ms)
+✔ a removed or replaced cached registry is never recreated or adopted (155.030167ms)
+✔ entries and individual entry directories are identity-bound (107.718834ms)
+✔ workspace replacement and symlink redirection cannot adopt another target (66.893417ms)
+✔ marker and entry identity tampering or absence refuse ownership without touching canaries (247.675583ms)
+✔ ownership records reject links, oversized files and non-private modes (272.647916ms)
+✔ malformed IDs, source records and identity factories fail before creating registry state (0.885916ms)
+✔ a retained lease rejects a consistently rewritten pair instead of accepting new metadata (41.650459ms)
+✔ a valid relocated pair cannot bless the original lease path after it becomes a symlink (42.686875ms)
+✔ a new private build folder can be reopened only through its durable ownership record (100.907709ms)
+✔ a shared system temp parent still creates an exclusively owned private workspace (73.693292ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1374.127041

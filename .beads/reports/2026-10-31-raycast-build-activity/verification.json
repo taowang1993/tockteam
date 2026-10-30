@@ -1,0 +1,20 @@
+{
+  "base": "e0e3e549300a035662b266520a6d1e7d6865bff5",
+  "parent": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "receipt": "build-activity-parent-boundaries.tap"
+  },
+  "independent": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "receipt": "build-activity-independent-final2.tap"
+  },
+  "allThreeReviewReferences": true,
+  "confirmedFindings": 0,
+  "processOperations": false,
+  "mainIntegration": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,28 @@
+✔ rejected tool transitions leave the private journal unchanged (133.395583ms)
+✔ release works with no tools, is idempotent, and sequential tool IDs are unique (212.495334ms)
+✔ a journal append from another writer invalidates the retained writer without overwriting it (48.960875ms)
+✔ malformed, linked, oversized, noncanonical, partial and conflicting journals report unknown (545.782916ms)
+✔ missing or malformed base ownership still throws, while deleted release history becomes unknown (63.037292ms)
+✔ a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease (173.387167ms)
+✔ a failed start or stop sync retains its visible evidence but revokes further journal use (335.083417ms)
+✔ release is not acknowledged when either its file or directory sync fails (127.926208ms)
+✔ build activity is durable before a tool launches and releases only after every tool is terminal (206.784417ms)
+✔ unknown existing registry files and registry symlinks are preserved and refused (30.074208ms)
+✔ a removed or replaced cached registry is never recreated or adopted (145.119125ms)
+✔ entries and individual entry directories are identity-bound (113.645791ms)
+✔ workspace replacement and symlink redirection cannot adopt another target (43.799958ms)
+✔ marker and entry identity tampering or absence refuse ownership without touching canaries (227.370458ms)
+✔ ownership records reject links, oversized files and non-private modes (285.623834ms)
+✔ malformed IDs, source records and identity factories fail before creating registry state (3.900083ms)
+✔ a retained lease rejects a consistently rewritten pair instead of accepting new metadata (50.243125ms)
+✔ a valid relocated pair cannot bless the original lease path after it becomes a symlink (28.721125ms)
+✔ a new private build folder can be reopened only through its durable ownership record (87.768667ms)
+✔ a shared system temp parent still creates an exclusively owned private workspace (77.465291ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1071.587042
