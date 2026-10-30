@@ -22,6 +22,8 @@ export type UserRaycastBuildDirectoryIdentity = Readonly<{ dev: string; ino: str
 /** Correlates two fresh readers. It confers no write, cleanup or process authority. */
 export type UserRaycastBuildInspectionPin = Readonly<{ id: string; namespaceDigest: string; recordDigest: string; root: UserRaycastBuildDirectoryIdentity }>
 export type UserRaycastBuildInspection = Readonly<{ info: UserRaycastBuildWorkspaceInfo; pin: UserRaycastBuildInspectionPin; assertCurrent: () => void }>
+/** Retains exact activity bytes across advisory liveness checks; never a cleanup lease. */
+export type UserRaycastBuildRecoveryInspection = Readonly<UserRaycastBuildInspection & { activity: UserRaycastBuildActivity; activityDigest: string }>
 type DirectoryIdentity = UserRaycastBuildDirectoryIdentity
 type Namespace = Readonly<{ version: 1; kind: 'tockteam-build-registry'; id: string; root: DirectoryIdentity; entries: DirectoryIdentity }>
 type Workspace = Readonly<UserRaycastBuildWorkspaceSource & { version: 1; kind: 'tockteam-build-workspace'; namespace: string; id: string
@@ -264,6 +266,17 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
       return { value: activity('unknown', []) }
     }
   }
+  const inspectBase = (id: string): UserRaycastBuildInspection => {
+    try {
+      readOwned(id)
+      const expectedRecord = read(join(entriesRoot, id, 'identity.json')), value = workspace(json(expectedRecord))
+      const info = readOwned(id, expectedRecord)
+      const pin = Object.freeze({ id, namespaceDigest: createHash('sha256').update(captured!).digest('hex'),
+        recordDigest: createHash('sha256').update(expectedRecord).digest('hex'), root: value.root })
+      // Every check re-reads the complete bytes, including the paired workspace marker.
+      return Object.freeze({ info, pin, assertCurrent: () => { readOwned(id, expectedRecord) } })
+    } catch { throw failure() }
+  }
   return Object.freeze({
     create(value: UserRaycastBuildWorkspaceSource): UserRaycastBuildWorkspaceLease {
       try {
@@ -337,15 +350,23 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
       } catch { throw failure() }
     },
     read: (id: string) => readOwned(id),
-    inspect(id: string): UserRaycastBuildInspection {
+    inspect: inspectBase,
+    inspectRecovery(id: string): UserRaycastBuildRecoveryInspection {
       try {
-        readOwned(id)
-        const expectedRecord = read(join(entriesRoot, id, 'identity.json')), value = workspace(json(expectedRecord))
-        const info = readOwned(id, expectedRecord)
-        const pin = Object.freeze({ id, namespaceDigest: createHash('sha256').update(captured!).digest('hex'),
-          recordDigest: createHash('sha256').update(expectedRecord).digest('hex'), root: value.root })
-        // Every check re-reads the complete bytes, including the paired workspace marker.
-        return Object.freeze({ info, pin, assertCurrent: () => { readOwned(id, expectedRecord) } })
+        const base = inspectBase(id), selected = inspectActivity(id), files = selected.files
+        base.assertCurrent()
+        if (!files) throw failure()
+        const hash = createHash('sha256')
+        for (const [name, bytes] of [...files].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)) {
+          hash.update(`${name.length}:`).update(name).update(`${bytes.length}:`).update(bytes)
+        }
+        return Object.freeze({ info: base.info, pin: base.pin, activity: selected.value, activityDigest: hash.digest('hex'),
+          assertCurrent: () => {
+            base.assertCurrent()
+            const current = inspectActivity(id)
+            if (!current.files || !equalFiles(files, current.files)) throw failure()
+            base.assertCurrent()
+          } })
       } catch { throw failure() }
     },
     readActivity: (id: string) => inspectActivity(id).value,
