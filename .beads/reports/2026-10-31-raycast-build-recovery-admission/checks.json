@@ -1,0 +1,106 @@
+{
+  "sourceCommit": "9e6229c230a2fe5fa32b98681ac02ddcd4dcd8f2",
+  "scope": "CPU/private first-party fixtures only",
+  "parent": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-recovery-admission.test.ts tests/user-raycast-build-recovery-actor.test.ts tests/user-raycast-build-recovery-actor-failures.test.ts tests/user-raycast-build-recovery-coordination.test.ts tests/user-raycast-build-recovery-claims.test.ts tests/user-raycast-build-recovery-claim-failures.test.ts tests/user-raycast-build-recovery-inspection.test.ts tests/user-raycast-build-presence.test.ts tests/user-raycast-build-inspection.test.ts tests/user-raycast-build-storage-packaging.test.ts tests/user-raycast-build-storage-protocol.test.ts tests/user-raycast-build-storage-walk.test.ts tests/user-raycast-build-storage-owner.test.ts tests/user-raycast-build-storage-worker.test.ts tests/user-raycast-build-inventory.test.ts tests/user-raycast-build-inventory-boundaries.test.ts tests/user-raycast-build-recovery.test.ts tests/user-raycast-build-workspaces.test.ts tests/user-raycast-build-workspace-ownership.test.ts tests/user-raycast-build-activity.test.ts tests/user-raycast-build-activity-boundaries.test.ts tests/user-raycast-build-activity-write-failure.test.ts tests/user-raycast-build.test.ts tests/user-raycast-build-tool-owner.test.ts tests/user-raycast-build-tool-owner-boundaries.test.ts tests/user-raycast-build-tool-owner-regressions.test.ts tests/user-raycast-build-tool-process.test.ts tests/user-raycast-source-build.test.ts tests/user-raycast-build-main.test.ts tests/user-raycast-build-main-boundaries.test.ts tests/user-raycast-build-main-source.test.ts",
+    "tests": 156,
+    "pass": 156,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "independent": {
+    "selectors": [
+      "tests/user-raycast-build-recovery-admission.test.ts",
+      "tests/user-raycast-build-recovery-actor.test.ts",
+      "tests/user-raycast-build-recovery-actor-failures.test.ts",
+      "tests/user-raycast-build-recovery-inspection.test.ts"
+    ],
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "reviewReferences": [
+      "code-judo",
+      "security-and-hardening",
+      "performance"
+    ],
+    "confirmedFindings": 0
+  },
+  "typecheck": {
+    "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+    "verifiedExitCode": 0,
+    "receipt": "build-recovery-admission-verified-tsc.txt"
+  },
+  "whitespace": {
+    "command": "git diff --check",
+    "exitCode": 0
+  },
+  "pins": [
+    {
+      "file": "src/user-raycast-build-workspaces.ts",
+      "commit": "9e6229c230a2fe5fa32b98681ac02ddcd4dcd8f2",
+      "bytes": 46459,
+      "sha256": "f5cb07f936762a22f9f6b70182c4568cab3084c8a90df744f7a1989363a58073"
+    },
+    {
+      "file": "tests/user-raycast-build-recovery-admission.test.ts",
+      "commit": "9e6229c230a2fe5fa32b98681ac02ddcd4dcd8f2",
+      "bytes": 11948,
+      "sha256": "3aea0fe63b39b2fd058a5685f2976bdf740707121ddcd98d84befa643d29ae70"
+    }
+  ],
+  "receipts": [
+    {
+      "file": "build-recovery-admission-red.tap",
+      "bytes": 952,
+      "sha256": "ce2b5ee31ea8c2fee7947c813d12911409f23662c26954cf44c71e7e857ac378"
+    },
+    {
+      "file": "build-recovery-admission-first-green.tap",
+      "bytes": 8715,
+      "sha256": "09a6551266b9a851eb95d1623dad35c36b7a3b3ea0c490816b4ad75f97208330"
+    },
+    {
+      "file": "build-recovery-admission-green.tap",
+      "bytes": 2860,
+      "sha256": "ed1dcc1bd4cfb3b0732222c9e9aad8d003da9a90ace4ca775632031c1a62e954"
+    },
+    {
+      "file": "build-recovery-admission-green-final.tap",
+      "bytes": 1842,
+      "sha256": "3e5c06b4cfac44c5c06c226f43b7be7dcc1243342c22808ce168ae3fa1d90194"
+    },
+    {
+      "file": "build-recovery-admission-parent-scoped.tap",
+      "bytes": 7206,
+      "sha256": "ecd6697dae97ca9a2d4b67e4f7fe44805b324f625962033d33bb53899d053d9c"
+    },
+    {
+      "file": "build-recovery-admission-parent-first-combined.tap",
+      "bytes": 37475,
+      "sha256": "45a75797fcf95ebfcc2274a11ce00458bc99c84f0a4bbd8564584996c19dd580"
+    },
+    {
+      "file": "build-recovery-admission-independent-final.tap",
+      "bytes": 3155,
+      "sha256": "72b0d7ef59beebfd98b9f89e3c554bc349ef4f3b7103c36b8ee924a693461791"
+    },
+    {
+      "file": "build-recovery-admission-first-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "build-recovery-admission-parent-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "build-recovery-admission-verified-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

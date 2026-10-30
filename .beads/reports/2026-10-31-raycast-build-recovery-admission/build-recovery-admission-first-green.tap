@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: retired claims and actors refuse before allocating another coordination directory
+ok 1 - retired claims and actors refuse before allocating another coordination directory
+  ---
+  duration_ms: 226.520166
+  type: 'test'
+  ...
+# Subtest: a changed claim during cancellation stops before removing the remaining actor evidence
+ok 2 - a changed claim during cancellation stops before removing the remaining actor evidence
+  ---
+  duration_ms: 228.374042
+  type: 'test'
+  ...
+# Subtest: unacknowledged actor event file or directory sync never grants or adopts its next phase
+ok 3 - unacknowledged actor event file or directory sync never grants or adopts its next phase
+  ---
+  duration_ms: 1615.49625
+  type: 'test'
+  ...
+# Subtest: an interrupted cancellation resumes only its remaining exact actor metadata
+ok 4 - an interrupted cancellation resumes only its remaining exact actor metadata
+  ---
+  duration_ms: 136.471459
+  type: 'test'
+  ...
+# Subtest: a removed event filename recreated before retry is preserved without borrowing its old identity
+ok 5 - a removed event filename recreated before retry is preserved without borrowing its old identity
+  ---
+  duration_ms: 88.384417
+  type: 'test'
+  ...
+# Subtest: an orphan actor directory fences writers and new claims even without a sidecar
+ok 6 - an orphan actor directory fences writers and new claims even without a sidecar
+  ---
+  duration_ms: 59.8205
+  type: 'test'
+  ...
+# Subtest: returned claim and actor handles expose a fixed ownership message when metadata disappears
+ok 7 - returned claim and actor handles expose a fixed ownership message when metadata disappears
+  ---
+  duration_ms: 78.805417
+  type: 'test'
+  ...
+# Subtest: recovery claims can begin one durable actor intent
+ok 8 - recovery claims can begin one durable actor intent
+  ---
+  duration_ms: 291.424459
+  type: 'test'
+  ...
+# Subtest: running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+ok 9 - running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+  ---
+  duration_ms: 406.3965
+  type: 'test'
+  ...
+# Subtest: a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+ok 10 - a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+  ---
+  duration_ms: 391.99225
+  type: 'test'
+  ...
+# Subtest: a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+ok 11 - a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+  ---
+  duration_ms: 240.890084
+  type: 'test'
+  ...
+# Subtest: unknown actor members refuse assertion and cancellation without deleting their canary
+ok 12 - unknown actor members refuse assertion and cancellation without deleting their canary
+  ---
+  duration_ms: 196.104333
+  type: 'test'
+  ...
+# Subtest: edited or identically replaced actor receipts refuse assertion and cancellation
+ok 13 - edited or identically replaced actor receipts refuse assertion and cancellation
+  ---
+  duration_ms: 366.367208
+  type: 'test'
+  ...
+# Subtest: a replaced actor directory and its canary are never adopted or removed
+ok 14 - a replaced actor directory and its canary are never adopted or removed
+  ---
+  duration_ms: 171.845875
+  type: 'test'
+  ...
+# Subtest: recovery actor admission can be inspected as a frozen private snapshot
+ok 15 - recovery actor admission can be inspected as a frozen private snapshot
+  ---
+  duration_ms: 179.642625
+  type: 'test'
+  ...
+# Subtest: a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+ok 16 - a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+  ---
+  duration_ms: 294.873375
+  type: 'test'
+  ...
+# Subtest: failed coordination cleanup never returns a new claim or adopts its leftover lock
+ok 17 - failed coordination cleanup never returns a new claim or adopts its leftover lock
+  ---
+  duration_ms: 130.065292
+  type: 'test'
+  ...
+# Subtest: cancel cannot acknowledge success while its coordination cleanup remains uncertain
+ok 18 - cancel cannot acknowledge success while its coordination cleanup remains uncertain
+  ---
+  duration_ms: 154.39275
+  type: 'test'
+  ...
+# Subtest: retrying a removed claim sync never unlinks a newer claimant
+ok 19 - retrying a removed claim sync never unlinks a newer claimant
+  ---
+  duration_ms: 204.374708
+  type: 'test'
+  ...
+# Subtest: a byte-identical replacement claim is preserved because its original file identity changed
+ok 20 - a byte-identical replacement claim is preserved because its original file identity changed
+  ---
+  duration_ms: 149.050959
+  type: 'test'
+  ...
+# Subtest: an unknown lock blocks creator assertions and writes without changing activity
+ok 21 - an unknown lock blocks creator assertions and writes without changing activity
+  ---
+  duration_ms: 123.62625
+  type: 'test'
+  ...
+# Subtest: a known running snapshot is only metadata coordination and cancel restores its retained writer
+ok 22 - a known running snapshot is only metadata coordination and cancel restores its retained writer
+  ---
+  duration_ms: 217.536
+  type: 'test'
+  ...
+# Subtest: one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+ok 23 - one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+  ---
+  duration_ms: 262.177542
+  type: 'test'
+  ...
+# Subtest: claims reject cloned, foreign, stale and pending recovery snapshots
+ok 24 - claims reject cloned, foreign, stale and pending recovery snapshots
+  ---
+  duration_ms: 285.530584
+  type: 'test'
+  ...
+# Subtest: a live claim fences its retained creator and cancel restores write authority
+ok 25 - a live claim fences its retained creator and cancel restores write authority
+  ---
+  duration_ms: 214.753416
+  type: 'test'
+  ...
+# Subtest: a pre-existing lock or claim sidecar is never adopted or removed
+ok 26 - a pre-existing lock or claim sidecar is never adopted or removed
+  ---
+  duration_ms: 130.445583
+  type: 'test'
+  ...
+# Subtest: tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+ok 27 - tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+  ---
+  duration_ms: 139.357625
+  type: 'test'
+  ...
+# Subtest: cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+ok 28 - cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+  ---
+  duration_ms: 163.711583
+  type: 'test'
+  ...
+# Subtest: namespace replacement preserves the displaced claim and refuses cancellation
+ok 29 - namespace replacement preserves the displaced claim and refuses cancellation
+  ---
+  duration_ms: 129.704292
+  type: 'test'
+  ...
+# Subtest: a re-entering callback cannot borrow another operation coordination capability
+ok 30 - a re-entering callback cannot borrow another operation coordination capability
+  ---
+  duration_ms: 106.36325
+  type: 'test'
+  ...
+# Subtest: recovery inspection returns a frozen stable full-custody pin and journal digest
+ok 31 - recovery inspection returns a frozen stable full-custody pin and journal digest
+  ---
+  duration_ms: 95.284208
+  type: 'test'
+  ...
+# Subtest: each valid activity transition invalidates the preceding exact recovery snapshot
+ok 32 - each valid activity transition invalidates the preceding exact recovery snapshot
+  ---
+  duration_ms: 167.146417
+  type: 'test'
+  ...
+# Subtest: deleted or malformed journal receipts cannot produce a recovery snapshot
+ok 33 - deleted or malformed journal receipts cannot produce a recovery snapshot
+  ---
+  duration_ms: 134.597167
+  type: 'test'
+  ...
+# Subtest: advisory readiness across an awaited presence check cannot keep changed activity current
+ok 34 - advisory readiness across an awaited presence check cannot keep changed activity current
+  ---
+  duration_ms: 95.95925
+  type: 'test'
+  ...
+# Subtest: paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+ok 35 - paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+  ---
+  duration_ms: 156.929208
+  type: 'test'
+  ...
+# Subtest: malformed IDs and absent registries fail without creating inspection state
+ok 36 - malformed IDs and absent registries fail without creating inspection state
+  ---
+  duration_ms: 0.838333
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2507.515084

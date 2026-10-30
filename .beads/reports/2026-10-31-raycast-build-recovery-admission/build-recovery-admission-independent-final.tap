@@ -1,0 +1,37 @@
+✔ retired claims and actors refuse before allocating another coordination directory (188.58ms)
+✔ a changed claim during cancellation stops before removing the remaining actor evidence (216.032542ms)
+✔ unacknowledged actor event file or directory sync never grants or adopts its next phase (1477.637375ms)
+✔ an interrupted cancellation resumes only its remaining exact actor metadata (177.733458ms)
+✔ a removed event filename recreated before retry is preserved without borrowing its old identity (144.42775ms)
+✔ an orphan actor directory fences writers and new claims even without a sidecar (116.827084ms)
+✔ returned claim and actor handles expose a fixed ownership message when metadata disappears (131.971458ms)
+✔ recovery claims can begin one durable actor intent (250.039416ms)
+✔ running actor acknowledgements are terminal, exact and do not allow claim cancellation early (388.519584ms)
+✔ a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement (328.689708ms)
+✔ a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible (221.567292ms)
+✔ unknown actor members refuse assertion and cancellation without deleting their canary (161.529ms)
+✔ edited or identically replaced actor receipts refuse assertion and cancellation (324.678209ms)
+✔ a replaced actor directory and its canary are never adopted or removed (174.196084ms)
+✔ admission snapshots track actor lifecycle, pin evidence, and invalidate on every transition (295.2795ms)
+✔ pending actors have distinct admitted state and strict nonce and ID inputs (229.622292ms)
+✔ admission rejects claim schema and correlation tampering without replacing the edited bytes (729.011625ms)
+✔ admission rejects invalid actor journal events and leaves each damaged journal in place (1139.494166ms)
+✔ retained admission detects byte changes and identical-byte replacement; fresh pins expose changed evidence (208.926625ms)
+✔ fresh admission refuses a replaced actor directory and preserves its canary (82.736917ms)
+✔ workspace and journal changes invalidate admission before actor data can be trusted (152.048166ms)
+✔ a fresh admission reader grants no creator handle and rejects a valid but unrelated nonce (80.493792ms)
+✔ base-pin mismatch, stopped-PID mismatch and unknown event names refuse without repairing evidence (206.002916ms)
+✔ recovery inspection returns a frozen stable full-custody pin and journal digest (62.804ms)
+✔ each valid activity transition invalidates the preceding exact recovery snapshot (169.18675ms)
+✔ deleted or malformed journal receipts cannot produce a recovery snapshot (159.211208ms)
+✔ advisory readiness across an awaited presence check cannot keep changed activity current (97.432125ms)
+✔ paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot (240.404125ms)
+✔ malformed IDs and absent registries fail without creating inspection state (3.391834ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3189.5435

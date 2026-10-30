@@ -1,0 +1,71 @@
+TAP version 13
+# Subtest: admission snapshots track actor lifecycle, pin evidence, and invalidate on every transition
+ok 1 - admission snapshots track actor lifecycle, pin evidence, and invalidate on every transition
+  ---
+  duration_ms: 164.999916
+  type: 'test'
+  ...
+# Subtest: pending actors have distinct admitted state and strict nonce and ID inputs
+ok 2 - pending actors have distinct admitted state and strict nonce and ID inputs
+  ---
+  duration_ms: 97.43425
+  type: 'test'
+  ...
+# Subtest: admission rejects claim schema and correlation tampering without replacing the edited bytes
+ok 3 - admission rejects claim schema and correlation tampering without replacing the edited bytes
+  ---
+  duration_ms: 318.559708
+  type: 'test'
+  ...
+# Subtest: admission rejects invalid actor journal events and leaves each damaged journal in place
+ok 4 - admission rejects invalid actor journal events and leaves each damaged journal in place
+  ---
+  duration_ms: 571.866333
+  type: 'test'
+  ...
+# Subtest: retained admission detects byte changes and identical-byte replacement; fresh pins expose changed evidence
+not ok 5 - retained admission detects byte changes and identical-byte replacement; fresh pins expose changed evidence
+  ---
+  duration_ms: 88.46475
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-admission.test.ts:131:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    '0b64dd055354b6dd78eadda21aa83963469b13e56eeae1adfd4fe3f42d56b093'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '0b64dd055354b6dd78eadda21aa83963469b13e56eeae1adfd4fe3f42d56b093'
+  actual: '0b64dd055354b6dd78eadda21aa83963469b13e56eeae1adfd4fe3f42d56b093'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-admission.test.ts:146:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: fresh admission refuses a replaced actor directory and preserves its canary
+ok 6 - fresh admission refuses a replaced actor directory and preserves its canary
+  ---
+  duration_ms: 87.446333
+  type: 'test'
+  ...
+# Subtest: workspace and journal changes invalidate admission before actor data can be trusted
+ok 7 - workspace and journal changes invalidate admission before actor data can be trusted
+  ---
+  duration_ms: 154.067375
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1547.531584
