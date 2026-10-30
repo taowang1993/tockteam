@@ -3439,6 +3439,23 @@ function initializeLauncher(): void {
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     reportCommandSettingsError: error => appendLog('desktop', formatLauncherCommandSettingsRecoveryError(error)),
+    symbolCatalog: async (_owner, request, isCurrent) => {
+      if (!userRaycastIconAssets) throw Error('Symbol choices are unavailable')
+      const generation = launcherOwnerGeneration
+      const catalog = await userRaycastIconAssets.catalog(() => !quitting && generation === launcherOwnerGeneration && isCurrent())
+      return { request, source: catalog.source, categories: catalog.categories, ...catalog.search(request.query, { category: request.category, offset: request.offset, limit: 32 }) }
+    },
+    symbolPreview: async (_owner, appearance, isCurrent) => {
+      if (!userRaycastIconAssets) throw Error('Icon previews are unavailable')
+      const generation = launcherOwnerGeneration
+      const imageUrl = await userRaycastIconAssets.symbol(appearance, () => !quitting && generation === launcherOwnerGeneration && isCurrent())
+      return { appearance, imageUrl }
+    },
+    extensionAppearanceUpdate: async (_owner, request, isCurrent) => {
+      if (!userRaycastSelection) throw Error('Extension icon choices are unavailable')
+      const generation = launcherOwnerGeneration
+      return userRaycastSelection.updateExtensionAppearance(request, () => generation === launcherOwnerGeneration && isCurrent())
+    },
     savedTextActionRemove: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Saved text actions are unavailable')
       const generation = launcherOwnerGeneration

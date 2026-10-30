@@ -36,6 +36,9 @@ import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibili
 import { USER_RAYCAST_EXTENSION_VISIBILITY_IPC, snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
 import { USER_RAYCAST_LAUNCHER_VISIBILITY_IPC, snapshotUserRaycastLauncherVisibilityUpdate, type UserRaycastLauncherVisibilityUpdate } from './user-raycast-launcher-visibility-contract.ts'
 import { USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, snapshotUserRaycastSavedTextActionRemoval, type UserRaycastSavedTextActionRemoval } from './user-raycast-saved-text-actions-contract.ts'
+import { USER_RAYCAST_EXTENSION_APPEARANCE_IPC, snapshotUserRaycastExtensionAppearanceUpdate, type UserRaycastExtensionAppearanceUpdate } from './user-raycast-extension-appearance-contract.ts'
+import { snapshotLauncherExtensionAppearance, type LauncherExtensionAppearance } from './launcher-extension-appearances.ts'
+import { USER_RAYCAST_SYMBOL_PICKER_IPC, snapshotUserRaycastSymbolCatalogRequest, snapshotUserRaycastSymbolCatalogPage, snapshotUserRaycastSymbolPreview, type UserRaycastSymbolCatalogRequest, type UserRaycastSymbolCatalogPage, type UserRaycastSymbolPreview } from './user-raycast-symbol-picker-contract.ts'
 
 type IpcInvoker = Readonly<{
   invoke: (channel: string, args?: unknown) => Promise<unknown>
@@ -69,6 +72,9 @@ export type LauncherPreloadBridge = Readonly<{
   userRaycastExtensionVisibilityUpdate: (request: UserRaycastExtensionVisibilityUpdate) => Promise<UserRaycastStatus>
   userRaycastLauncherVisibilityUpdate: (request: UserRaycastLauncherVisibilityUpdate) => Promise<UserRaycastStatus>
   userRaycastSavedTextActionRemove: (request: UserRaycastSavedTextActionRemoval) => Promise<UserRaycastStatus>
+  userRaycastExtensionAppearanceUpdate: (request: UserRaycastExtensionAppearanceUpdate) => Promise<UserRaycastStatus>
+  userRaycastSymbolCatalog: (request: UserRaycastSymbolCatalogRequest) => Promise<UserRaycastSymbolCatalogPage>
+  userRaycastSymbolPreview: (appearance: LauncherExtensionAppearance) => Promise<UserRaycastSymbolPreview>
   userRaycastChoose: () => Promise<UserRaycastCandidate | undefined>
   userRaycastSourcePrepare: (selection: Readonly<{ extensionId: string; command: string }>) => Promise<UserRaycastSourceCandidate>
   userRaycastSourceBuild: (digest: string) => Promise<UserRaycastStatus>
@@ -301,6 +307,36 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       const result = await ipcRenderer.invoke(USER_RAYCAST_COMMAND_ALIAS_IPC, request)
       if (!isUserRaycastStatus(result) || result.selectedId !== request.id || result.digest !== request.digest
         || result.commandAliases?.find(command => command.command === request.command)?.alias !== request.alias) throw Error('Invalid command nickname confirmation')
+      return result
+    },
+    userRaycastSymbolCatalog: async (value: UserRaycastSymbolCatalogRequest, ...extra: unknown[]): Promise<UserRaycastSymbolCatalogPage> => {
+      const request = snapshotUserRaycastSymbolCatalogRequest(value)
+      if (extra.length || !request) throw Error('Invalid symbol catalog request')
+      let result: unknown
+      try { result = await ipcRenderer.invoke(USER_RAYCAST_SYMBOL_PICKER_IPC.catalog, request) }
+      catch { throw Error('Symbol choices could not be read. Try again.') }
+      const page = snapshotUserRaycastSymbolCatalogPage(result)
+      if (!page || JSON.stringify(page.request) !== JSON.stringify(request)) throw Error('Invalid symbol catalog confirmation')
+      return page
+    },
+    userRaycastSymbolPreview: async (value: LauncherExtensionAppearance, ...extra: unknown[]): Promise<UserRaycastSymbolPreview> => {
+      const appearance = snapshotLauncherExtensionAppearance(value)
+      if (extra.length || !appearance) throw Error('Invalid symbol preview request')
+      let result: unknown
+      try { result = await ipcRenderer.invoke(USER_RAYCAST_SYMBOL_PICKER_IPC.preview, appearance) }
+      catch { throw Error('The icon preview could not be prepared. Try another symbol.') }
+      const preview = snapshotUserRaycastSymbolPreview(result)
+      if (!preview || JSON.stringify(preview.appearance) !== JSON.stringify(appearance)) throw Error('Invalid symbol preview confirmation')
+      return preview
+    },
+    userRaycastExtensionAppearanceUpdate: async (value: UserRaycastExtensionAppearanceUpdate, ...extra: unknown[]): Promise<UserRaycastStatus> => {
+      const request = snapshotUserRaycastExtensionAppearanceUpdate(value)
+      if (extra.length || !request) throw Error('Invalid extension icon update')
+      let result: unknown
+      try { result = await ipcRenderer.invoke(USER_RAYCAST_EXTENSION_APPEARANCE_IPC, request) }
+      catch { throw Error('The extension icon could not be confirmed. Reload its details and try again.') }
+      if (!isUserRaycastStatus(result) || result.selectedId !== request.id || result.digest !== request.digest || !Object.hasOwn(result, 'extensionAppearance')
+        || JSON.stringify(result.extensionAppearance) !== JSON.stringify(request.appearance)) throw Error('Invalid extension icon confirmation')
       return result
     },
     userRaycastChoose: async (...args: unknown[]): Promise<UserRaycastCandidate | undefined> => {

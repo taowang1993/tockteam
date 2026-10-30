@@ -12,6 +12,9 @@ import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibili
 import { USER_RAYCAST_EXTENSION_VISIBILITY_IPC, snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
 import { USER_RAYCAST_LAUNCHER_VISIBILITY_IPC, snapshotUserRaycastLauncherVisibilityUpdate, type UserRaycastLauncherVisibilityUpdate } from './user-raycast-launcher-visibility-contract.ts'
 import { USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, snapshotUserRaycastSavedTextActionRemoval, type UserRaycastSavedTextActionRemoval } from './user-raycast-saved-text-actions-contract.ts'
+import { USER_RAYCAST_EXTENSION_APPEARANCE_IPC, snapshotUserRaycastExtensionAppearanceUpdate, type UserRaycastExtensionAppearanceUpdate } from './user-raycast-extension-appearance-contract.ts'
+import { snapshotLauncherExtensionAppearance, type LauncherExtensionAppearance } from './launcher-extension-appearances.ts'
+import { USER_RAYCAST_SYMBOL_PICKER_IPC, snapshotUserRaycastSymbolCatalogRequest, snapshotUserRaycastSymbolCatalogPage, snapshotUserRaycastSymbolPreview, type UserRaycastSymbolCatalogRequest, type UserRaycastSymbolCatalogPage, type UserRaycastSymbolPreview } from './user-raycast-symbol-picker-contract.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
   guard: LauncherIpcGuard
@@ -31,6 +34,9 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   extensionVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastExtensionVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   launcherVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastLauncherVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   savedTextActionRemove?: (owner: UserRaycastOwner, request: UserRaycastSavedTextActionRemoval, isCurrent: () => boolean) => Promise<UserRaycastStatus>
+  extensionAppearanceUpdate?: (owner: UserRaycastOwner, request: UserRaycastExtensionAppearanceUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
+  symbolCatalog?: (owner: UserRaycastOwner, request: UserRaycastSymbolCatalogRequest, isCurrent: () => boolean) => Promise<UserRaycastSymbolCatalogPage>
+  symbolPreview?: (owner: UserRaycastOwner, appearance: LauncherExtensionAppearance, isCurrent: () => boolean) => Promise<UserRaycastSymbolPreview>
   reportCommandSettingsError?: (error: LauncherCommandSettingsRecoveryError) => void
   preferencesGet?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => UserRaycastPreferenceView
   preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
@@ -59,6 +65,45 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     try { return args.preferencesTarget?.(owner, request) === true } catch { return false }
   }
   return registerLauncherOwnedIpcHandlers(args.ipcMain, [
+    [USER_RAYCAST_SYMBOL_PICKER_IPC.catalog, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastSymbolCatalogRequest(raw)
+      if (extra.length || !request || !args.symbolCatalog) throw Error('Invalid symbol catalog request')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let result: UserRaycastSymbolCatalogPage
+      try { result = await args.symbolCatalog(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('Symbol choices could not be read. Try again.') }
+      assertOwner(event, owner)
+      const page = snapshotUserRaycastSymbolCatalogPage(result)
+      if (!page || JSON.stringify(page.request) !== JSON.stringify(request)) throw Error('Symbol choices changed before confirmation')
+      return page
+    }],
+    [USER_RAYCAST_SYMBOL_PICKER_IPC.preview, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), appearance = snapshotLauncherExtensionAppearance(raw)
+      if (extra.length || !appearance || !args.symbolPreview) throw Error('Invalid symbol preview request')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let result: UserRaycastSymbolPreview
+      try { result = await args.symbolPreview(owner, appearance, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('The icon preview could not be prepared. Try another symbol.') }
+      assertOwner(event, owner)
+      const preview = snapshotUserRaycastSymbolPreview(result)
+      if (!preview || JSON.stringify(preview.appearance) !== JSON.stringify(appearance)) throw Error('The icon preview changed before confirmation')
+      return preview
+    }],
+    [USER_RAYCAST_EXTENSION_APPEARANCE_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastExtensionAppearanceUpdate(raw)
+      if (extra.length || !request || !args.extensionAppearanceUpdate) throw Error('Invalid extension icon update')
+      const state = await readState(event, owner)
+      if (!state.installed || state.selectedId !== request.id || state.digest !== request.digest || !Object.hasOwn(state, 'extensionAppearance')
+        || JSON.stringify(state.extensionAppearance) !== JSON.stringify(request.previousAppearance)) throw Error('The extension icon changed. Reload its details.')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let next: UserRaycastStatus
+      try { next = await args.extensionAppearanceUpdate(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('The extension icon could not be confirmed. Reload its details and try again.') }
+      assertOwner(event, owner)
+      if (!isUserRaycastStatus(next) || next.selectedId !== request.id || next.digest !== request.digest || !Object.hasOwn(next, 'extensionAppearance')
+        || JSON.stringify(next.extensionAppearance) !== JSON.stringify(request.appearance)) throw Error('The extension icon changed before confirmation')
+      return next
+    }],
     [USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastSavedTextActionRemoval(raw)
       if (extra.length || !request || !args.savedTextActionRemove) throw Error('Invalid saved text-action removal')

@@ -23,6 +23,7 @@ const symbolKey = (appearance: LauncherExtensionAppearance) => `symbol:${appeara
 
 /** Host-only prepared pixels; bundle and command authority always remain elsewhere. */
 export function createLauncherExtensionIconAssets(options: Options): Readonly<{
+  catalog: (isCurrent: () => boolean) => Promise<LauncherSymbolCatalog>
   symbol: (appearance: LauncherExtensionAppearance, isCurrent: () => boolean) => Promise<string>
   createScan: () => Scan
   synchronize: () => Promise<void>
@@ -86,16 +87,23 @@ export function createLauncherExtensionIconAssets(options: Options): Readonly<{
     void job.then(finish, finish)
     return job
   }
-  const symbol = async (value: LauncherExtensionAppearance, isCurrent: () => boolean): Promise<string> => {
+  const catalog = async (isCurrent: () => boolean): Promise<LauncherSymbolCatalog> => {
     current(isCurrent)
-    const appearance = snapshotLauncherExtensionAppearance(value)
-    if (!appearance) throw Error('Invalid extension icon choice.')
     catalogLoading ??= Promise.resolve().then(async () => {
       if (closed) throw Error(CANCELED)
       return await options.catalog(catalogController.signal)
     })
+    let result: LauncherSymbolCatalog
+    try { result = await catalogLoading } catch { current(isCurrent); throw Error(UNAVAILABLE) }
+    current(isCurrent)
+    return result
+  }
+  const symbol = async (value: LauncherExtensionAppearance, isCurrent: () => boolean): Promise<string> => {
+    current(isCurrent)
+    const appearance = snapshotLauncherExtensionAppearance(value)
+    if (!appearance) throw Error('Invalid extension icon choice.')
     let available = false
-    try { available = (await catalogLoading).has(appearance.symbol) } catch { current(isCurrent); throw Error(UNAVAILABLE) }
+    try { available = (await catalog(isCurrent)).has(appearance.symbol) } catch { current(isCurrent); throw Error(UNAVAILABLE) }
     current(isCurrent)
     if (!available) throw Error('This extension symbol is unavailable on this Mac.')
     let result: string
@@ -150,6 +158,7 @@ export function createLauncherExtensionIconAssets(options: Options): Readonly<{
     reconcile(JSON.stringify(latest) === JSON.stringify(settings) ? settings : latest)
   }
   return Object.freeze({
+    catalog,
     symbol,
     createScan: (): Scan => {
       const prepared = new Map<string, string>(), failed = new Set<string>(), attempted = new Set<string>()

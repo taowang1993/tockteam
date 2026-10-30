@@ -20,6 +20,11 @@ export function rootSearchMainBindings(part = 'search') {
     if (part === 'image-publication' && ts.isCallExpression(node) && node.expression.getText(source) === 'registerLauncherIpcHandlers') {
       for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'onPublished') found.push(property.initializer.getText(source))
     }
+    if (['symbol-catalog', 'symbol-preview', 'appearance-update'].includes(part)
+      && ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
+      const key = { 'symbol-catalog': 'symbolCatalog', 'symbol-preview': 'symbolPreview', 'appearance-update': 'extensionAppearanceUpdate' }[part]
+      for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === key) found.push(property.initializer.getText(source))
+    }
     if ((part === 'persistent-sync' || part === 'flush') && ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken
       && node.left.getText(source) === (part === 'flush' ? 'launcherCoreFlush' : 'launcherPersistentSetsSync')
       && ts.isArrowFunction(node.right)) found.push(node.right.getText(source))

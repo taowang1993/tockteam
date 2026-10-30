@@ -1,0 +1,598 @@
+TAP version 13
+# Subtest: appearance choices default empty, update and reset one installation, and survive cold reopen
+ok 1 - appearance choices default empty, update and reset one installation, and survive cold reopen
+  ---
+  duration_ms: 84.558542
+  type: 'test'
+  ...
+# Subtest: a full appearance roster can update and reset existing choices before admitting another installation
+ok 2 - a full appearance roster can update and reset existing choices before admitting another installation
+  ---
+  duration_ms: 106.291
+  type: 'test'
+  ...
+# Subtest: queued appearance writes snapshot caller data and reject full-roster or prior-value conflicts
+ok 3 - queued appearance writes snapshot caller data and reject full-roster or prior-value conflicts
+  ---
+  duration_ms: 72.040834
+  type: 'test'
+  ...
+# Subtest: stale and aborted owners prevent appearance persistence
+ok 4 - stale and aborted owners prevent appearance persistence
+  ---
+  duration_ms: 18.046875
+  type: 'test'
+  ...
+# Subtest: prepare receives an immutable snapshot, then rechecks owner and complete settings state
+ok 5 - prepare receives an immutable snapshot, then rechecks owner and complete settings state
+  ---
+  duration_ms: 36.505625
+  type: 'test'
+  ...
+# Subtest: a preparation result is discarded if the complete saved roster changed before persistence
+ok 6 - a preparation result is discarded if the complete saved roster changed before persistence
+  ---
+  duration_ms: 37.437292
+  type: 'test'
+  ...
+# Subtest: failed storage and lost post-write confirmation notify the actual appearance state
+ok 7 - failed storage and lost post-write confirmation notify the actual appearance state
+  ---
+  duration_ms: 31.175833
+  type: 'test'
+  ...
+# Subtest: synchronize publishes a known symbol choice using only injected rendering and catalog dependencies
+ok 8 - synchronize publishes a known symbol choice using only injected rendering and catalog dependencies
+  ---
+  duration_ms: 2.628542
+  type: 'test'
+  ...
+# Subtest: a scan image operation uses the injected artwork renderer and returns its canonical result
+ok 9 - a scan image operation uses the injected artwork renderer and returns its canonical result
+  ---
+  duration_ms: 0.693958
+  type: 'test'
+  ...
+# Subtest: a pending duplicate scan image shares one asset-budget slot
+ok 10 - a pending duplicate scan image shares one asset-budget slot
+  ---
+  duration_ms: 267.776708
+  type: 'test'
+  ...
+# Subtest: a pending duplicate image is charged once against the encoded-byte budget
+ok 11 - a pending duplicate image is charged once against the encoded-byte budget
+  ---
+  duration_ms: 82.367583
+  type: 'test'
+  ...
+# Subtest: symbol metadata and renderer are lazy singletons and successful pixels share a content cache
+ok 12 - symbol metadata and renderer are lazy singletons and successful pixels share a content cache
+  ---
+  duration_ms: 0.3295
+  type: 'test'
+  ...
+# Subtest: LRU pixel cache is bounded to 256 entries
+ok 13 - LRU pixel cache is bounded to 256 entries
+  ---
+  duration_ms: 3.756875
+  type: 'test'
+  ...
+# Subtest: encoded cache memory is bounded before the entry limit is reached
+ok 14 - encoded cache memory is bounded before the entry limit is reached
+  ---
+  duration_ms: 258.754667
+  type: 'test'
+  ...
+# Subtest: at most eight unique renders are pending; duplicates join and a retired caller does not poison another
+ok 15 - at most eight unique renders are pending; duplicates join and a retired caller does not poison another
+  ---
+  duration_ms: 0.958709
+  type: 'test'
+  ...
+# Subtest: failed scan artwork is suppressed once per scan and can be retried by a fresh scan
+ok 16 - failed scan artwork is suppressed once per scan and can be retried by a fresh scan
+  ---
+  duration_ms: 0.346916
+  type: 'test'
+  ...
+# Subtest: unknown symbols retain saved choices without native work or metadata rewrites
+ok 17 - unknown symbols retain saved choices without native work or metadata rewrites
+  ---
+  duration_ms: 0.264333
+  type: 'test'
+  ...
+# Subtest: settings changed during symbol warming publish only the latest choices
+ok 18 - settings changed during symbol warming publish only the latest choices
+  ---
+  duration_ms: 0.259917
+  type: 'test'
+  ...
+# Subtest: close aborts catalog discovery, drains it, and prevents post-close rendering
+ok 19 - close aborts catalog discovery, drains it, and prevents post-close rendering
+  ---
+  duration_ms: 4.193167
+  type: 'test'
+  ...
+# Subtest: symbol rendering failures are generic and failed pixels are retried rather than cached
+ok 20 - symbol rendering failures are generic and failed pixels are retried rather than cached
+  ---
+  duration_ms: 1.863542
+  type: 'test'
+  ...
+# Subtest: synchronization retains earlier warmed choices while later work churns the LRU cache
+ok 21 - synchronization retains earlier warmed choices while later work churns the LRU cache
+  ---
+  duration_ms: 6.325542
+  type: 'test'
+  ...
+# Subtest: reset publishes synchronously before asynchronous catalog work and close drains work without late publication
+ok 22 - reset publishes synchronously before asynchronous catalog work and close drains work without late publication
+  ---
+  duration_ms: 0.411125
+  type: 'test'
+  ...
+# Subtest: the picker can read the owned lazy catalog without constructing the native renderer
+ok 23 - the picker can read the owned lazy catalog without constructing the native renderer
+  ---
+  duration_ms: 1.280375
+  type: 'test'
+  ...
+# Subtest: a retired picker read does not cancel a current reader sharing the owned catalog load
+ok 24 - a retired picker read does not cancel a current reader sharing the owned catalog load
+  ---
+  duration_ms: 1.180375
+  type: 'test'
+  ...
+# Subtest: closing aborts and drains a pending catalog read without publishing metadata or constructing native work
+ok 25 - closing aborts and drains a pending catalog read without publishing metadata or constructing native work
+  ---
+  duration_ms: 0.355209
+  type: 'test'
+  ...
+# Subtest: unavailable catalog diagnostics stay fixed and an invalid owner starts no load
+ok 26 - unavailable catalog diagnostics stay fixed and an invalid owner starts no load
+  ---
+  duration_ms: 0.224833
+  type: 'test'
+  ...
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 27 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 1.059875
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 28 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 1.847541
+  type: 'test'
+  ...
+# Subtest: preload accepts only bounded image packets and isolates removable subscribers without new authority
+ok 29 - preload accepts only bounded image packets and isolates removable subscribers without new authority
+  ---
+  duration_ms: 1.447584
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing compact rows without rerendering
+ok 30 - late command image patches update existing compact rows without rerendering
+  ---
+  duration_ms: 98.855291
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing detailed rows without rerendering
+ok 31 - late command image patches update existing detailed rows without rerendering
+  ---
+  duration_ms: 32.383292
+  type: 'test'
+  ...
+# Subtest: an image patch received before the matching search response is applied to that response
+ok 32 - an image patch received before the matching search response is applied to that response
+  ---
+  duration_ms: 22.670416
+  type: 'test'
+  ...
+# Subtest: failed searches discard image patches waiting for their result nonce
+ok 33 - failed searches discard image patches waiting for their result nonce
+  ---
+  duration_ms: 22.112541
+  type: 'test'
+  ...
+# Subtest: image observers repaint published frames with deduplicated pixels and preserve action leases
+ok 34 - image observers repaint published frames with deduplicated pixels and preserve action leases
+  ---
+  duration_ms: 2.243792
+  type: 'test'
+  ...
+# Subtest: image observers reject replaced and cleared result sets, including a replacement during projection
+ok 35 - image observers reject replaced and cleared result sets, including a replacement during projection
+  ---
+  duration_ms: 0.412291
+  type: 'test'
+  ...
+# Subtest: each image event is a complete current image snapshot so the latest event supersedes earlier events
+ok 36 - each image event is a complete current image snapshot so the latest event supersedes earlier events
+  ---
+  duration_ms: 0.304542
+  type: 'test'
+  ...
+# Subtest: image observers bound owners and rows and release cleared, closed, or failed deliveries
+ok 37 - image observers bound owners and rows and release cleared, closed, or failed deliveries
+  ---
+  duration_ms: 1.198542
+  type: 'test'
+  ...
+# Subtest: invalid pixel projections and projection failures do not affect action publication
+ok 38 - invalid pixel projections and projection failures do not affect action publication
+  ---
+  duration_ms: 0.229125
+  type: 'test'
+  ...
+# Subtest: nickname updates use a guarded current-command endpoint and retire its handler
+ok 39 - nickname updates use a guarded current-command endpoint and retire its handler
+  ---
+  duration_ms: 1.918417
+  type: 'test'
+  ...
+# Subtest: removal reports failed command display-choice recovery without exposing private storage errors
+ok 40 - removal reports failed command display-choice recovery without exposing private storage errors
+  ---
+  duration_ms: 3.142875
+  type: 'test'
+  ...
+# Subtest: installed command visibility metadata is a bounded status field independent of nicknames
+ok 41 - installed command visibility metadata is a bounded status field independent of nicknames
+  ---
+  duration_ms: 0.796584
+  type: 'test'
+  ...
+# Subtest: visibility IPC rejects stale requests before writing and disposes its finite endpoint
+ok 42 - visibility IPC rejects stale requests before writing and disposes its finite endpoint
+  ---
+  duration_ms: 1.670125
+  type: 'test'
+  ...
+# Subtest: visibility IPC revalidates the owner after an asynchronous state read
+ok 43 - visibility IPC revalidates the owner after an asynchronous state read
+  ---
+  duration_ms: 0.195625
+  type: 'test'
+  ...
+# Subtest: visibility IPC masks storage details and refuses unconfirmed or retired-owner replies
+ok 44 - visibility IPC masks storage details and refuses unconfirmed or retired-owner replies
+  ---
+  duration_ms: 0.513667
+  type: 'test'
+  ...
+# Subtest: preload snapshots visibility requests and checks the exact target confirmation
+ok 45 - preload snapshots visibility requests and checks the exact target confirmation
+  ---
+  duration_ms: 1.005583
+  type: 'test'
+  ...
+# Subtest: preload snapshots picker and appearance requests before asynchronous invoke and validates confirmations
+ok 46 - preload snapshots picker and appearance requests before asynchronous invoke and validates confirmations
+  ---
+  duration_ms: 1.999167
+  type: 'test'
+  ...
+# Subtest: preload rejects malformed requests and extra arguments before invoking IPC
+ok 47 - preload rejects malformed requests and extra arguments before invoking IPC
+  ---
+  duration_ms: 0.51975
+  type: 'test'
+  ...
+# Subtest: preload rejects echoed request, preview appearance, and mutation identity or value mismatches
+ok 48 - preload rejects echoed request, preview appearance, and mutation identity or value mismatches
+  ---
+  duration_ms: 0.427958
+  type: 'test'
+  ...
+# Subtest: preload does not leak private paths from preview transport errors
+ok 49 - preload does not leak private paths from preview transport errors
+  ---
+  duration_ms: 0.164208
+  type: 'test'
+  ...
+# Subtest: private disabled-install appearance roundtrip uses real preload, IPC, settings, selection and cached asset service
+ok 50 - private disabled-install appearance roundtrip uses real preload, IPC, settings, selection and cached asset service
+  ---
+  duration_ms: 441.746459
+  type: 'test'
+  ...
+# Subtest: disabled extensions retain one inherited icon choice and can reset to original without running
+ok 51 - disabled extensions retain one inherited icon choice and can reset to original without running
+  ---
+  duration_ms: 341.764375
+  type: 'test'
+  ...
+# Subtest: appearance metadata is validated for an installed selection and omitted when nothing is installed
+ok 52 - appearance metadata is validated for an installed selection and omitted when nothing is installed
+  ---
+  duration_ms: 119.6805
+  type: 'test'
+  ...
+# Subtest: malformed appearance storage produces a fixed metadata error while other state remains available
+ok 53 - malformed appearance storage produces a fixed metadata error while other state remains available
+  ---
+  duration_ms: 79.601167
+  type: 'test'
+  ...
+# Subtest: stale prior appearance, wrong identity or digest, and retired owner reject without settings writes
+ok 54 - stale prior appearance, wrong identity or digest, and retired owner reject without settings writes
+  ---
+  duration_ms: 76.021083
+  type: 'test'
+  ...
+# Subtest: queued appearance update rejects after selection changes before store admission
+ok 55 - queued appearance update rejects after selection changes before store admission
+  ---
+  duration_ms: 140.30025
+  type: 'test'
+  ...
+# Subtest: explicit removal retires only its appearance row and refuses without the cleanup coordinator
+ok 56 - explicit removal retires only its appearance row and refuses without the cleanup coordinator
+  ---
+  duration_ms: 278.040667
+  type: 'test'
+  ...
+# Subtest: the actual Main appearance-store binding prepares non-reset icons before persistence
+ok 57 - the actual Main appearance-store binding prepares non-reset icons before persistence
+  ---
+  duration_ms: 70.989042
+  type: 'test'
+  ...
+# Subtest: actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+ok 58 - actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+  ---
+  duration_ms: 155.239208
+  type: 'test'
+  ...
+# Subtest: non-Mac Main initialization avoids the artwork renderer and service factory
+ok 59 - non-Mac Main initialization avoids the artwork renderer and service factory
+  ---
+  duration_ms: 27.86025
+  type: 'test'
+  ...
+# Subtest: startup icon publication does not supersede a query already loading extension commands
+ok 60 - startup icon publication does not supersede a query already loading extension commands
+  ---
+  duration_ms: 60.645208
+  type: 'test'
+  ...
+# Subtest: actual Main refreshes late chosen and reset images only for the current registered result owner
+ok 61 - actual Main refreshes late chosen and reset images only for the current registered result owner
+  ---
+  duration_ms: 83.42925
+  type: 'test'
+  ...
+# Subtest: the actual Main flush closes and drains the injected extension icon service
+ok 62 - the actual Main flush closes and drains the injected extension icon service
+  ---
+  duration_ms: 17.220333
+  type: 'test'
+  ...
+# Subtest: an early fetch cleanup failure still drains icon work and preserves the original error
+ok 63 - an early fetch cleanup failure still drains icon work and preserves the original error
+  ---
+  duration_ms: 22.179792
+  type: 'test'
+  ...
+# Subtest: Main cleanup succeeds normally and retains both independent failures
+ok 64 - Main cleanup succeeds normally and retains both independent failures
+  ---
+  duration_ms: 27.638167
+  type: 'test'
+  ...
+# Subtest: extension visibility IPC accepts an exact complete roster for a disabled installation and disposes its endpoint
+ok 65 - extension visibility IPC accepts an exact complete roster for a disabled installation and disposes its endpoint
+  ---
+  duration_ms: 2.017125
+  type: 'test'
+  ...
+# Subtest: bad owner, extra arguments, malformed, partial, reordered, mismatched, or stale snapshots never write
+ok 66 - bad owner, extra arguments, malformed, partial, reordered, mismatched, or stale snapshots never write
+  ---
+  duration_ms: 0.85825
+  type: 'test'
+  ...
+# Subtest: IPC revalidates the owner after asynchronous state reads and writes
+ok 67 - IPC revalidates the owner after asynchronous state reads and writes
+  ---
+  duration_ms: 1.711792
+  type: 'test'
+  ...
+# Subtest: IPC masks storage errors and rejects mismatched full-roster confirmations
+ok 68 - IPC masks storage errors and rejects mismatched full-roster confirmations
+  ---
+  duration_ms: 0.714667
+  type: 'test'
+  ...
+# Subtest: preload freezes a detached roster snapshot and checks exact target confirmation
+ok 69 - preload freezes a detached roster snapshot and checks exact target confirmation
+  ---
+  duration_ms: 0.799917
+  type: 'test'
+  ...
+# Subtest: a Raycast command name may use camelCase without changing the extension ID rule
+ok 70 - a Raycast command name may use camelCase without changing the extension ID rule
+  ---
+  duration_ms: 0.537833
+  type: 'test'
+  ...
+# Subtest: menu-bar identity crosses only the same finite source, candidate and status checks
+ok 71 - menu-bar identity crosses only the same finite source, candidate and status checks
+  ---
+  duration_ms: 0.405541
+  type: 'test'
+  ...
+# Subtest: only the owning launcher may choose, approve and open a user extension
+ok 72 - only the owning launcher may choose, approve and open a user extension
+  ---
+  duration_ms: 3.336792
+  type: 'test'
+  ...
+# Subtest: only the owning launcher can fetch a selected source and build its reviewed digest
+ok 73 - only the owning launcher can fetch a selected source and build its reviewed digest
+  ---
+  duration_ms: 0.601417
+  type: 'test'
+  ...
+# Subtest: launcher visibility IPC writes with an empty catalog and accepts a changed selection
+ok 74 - launcher visibility IPC writes with an empty catalog and accepts a changed selection
+  ---
+  duration_ms: 1.450375
+  type: 'test'
+  ...
+# Subtest: bad sender, extra arguments, malformed requests, selectors, prior values, and unknown metadata never write
+ok 75 - bad sender, extra arguments, malformed requests, selectors, prior values, and unknown metadata never write
+  ---
+  duration_ms: 0.45825
+  type: 'test'
+  ...
+# Subtest: IPC revalidates the owner after deferred state reads and saves
+ok 76 - IPC revalidates the owner after deferred state reads and saves
+  ---
+  duration_ms: 1.584792
+  type: 'test'
+  ...
+# Subtest: IPC masks storage paths and requires the exact desired global boolean
+ok 77 - IPC masks storage paths and requires the exact desired global boolean
+  ---
+  duration_ms: 0.760666
+  type: 'test'
+  ...
+# Subtest: preload snapshots before async invoke, freezes its payload, and rejects invalid confirmations
+ok 78 - preload snapshots before async invoke, freezes its payload, and rejects invalid confirmations
+  ---
+  duration_ms: 1.057709
+  type: 'test'
+  ...
+# Subtest: IPC removes one saved action with no selected install and retains the other selector
+ok 79 - IPC removes one saved action with no selected install and retains the other selector
+  ---
+  duration_ms: 1.79125
+  type: 'test'
+  ...
+# Subtest: IPC rejects bad owners, extra arguments, invalid requests, unknown metadata, and stale selector rosters without writing
+ok 80 - IPC rejects bad owners, extra arguments, invalid requests, unknown metadata, and stale selector rosters without writing
+  ---
+  duration_ms: 0.565625
+  type: 'test'
+  ...
+# Subtest: IPC revalidates ownership after a deferred read and deferred save
+ok 81 - IPC revalidates ownership after a deferred read and deferred save
+  ---
+  duration_ms: 1.540583
+  type: 'test'
+  ...
+# Subtest: IPC masks storage paths and rejects retained, reordered, or extra confirmations
+ok 82 - IPC masks storage paths and rejects retained, reordered, or extra confirmations
+  ---
+  duration_ms: 0.683375
+  type: 'test'
+  ...
+# Subtest: preload snapshots caller data and rejects malformed requests and inexact confirmations
+ok 83 - preload snapshots caller data and rejects malformed requests and inexact confirmations
+  ---
+  duration_ms: 0.664084
+  type: 'test'
+  ...
+# Subtest: picker IPC names and request snapshots are frozen, bounded, and authority-free
+ok 84 - picker IPC names and request snapshots are frozen, bounded, and authority-free
+  ---
+  duration_ms: 1.41625
+  type: 'test'
+  ...
+# Subtest: real suggested catalog pages preserve pagination, categories and copied nested data
+ok 85 - real suggested catalog pages preserve pagination, categories and copied nested data
+  ---
+  duration_ms: 5.332125
+  type: 'test'
+  ...
+# Subtest: catalog pages reject bad echoed requests, inconsistent pagination and unlisted categories
+ok 86 - catalog pages reject bad echoed requests, inconsistent pagination and unlisted categories
+  ---
+  duration_ms: 0.610708
+  type: 'test'
+  ...
+# Subtest: page parser enforces row/category bounds and accepts a full boundary page
+ok 87 - page parser enforces row/category bounds and accepts a full boundary page
+  ---
+  duration_ms: 1.802625
+  type: 'test'
+  ...
+# Subtest: strict snapshots reject accessors, sparse/exotic arrays and hostile proxy traps
+ok 88 - strict snapshots reject accessors, sparse/exotic arrays and hostile proxy traps
+  ---
+  duration_ms: 0.878
+  type: 'test'
+  ...
+# Subtest: preview snapshots require only a palette appearance and bounded PNG data URL syntax
+ok 89 - preview snapshots require only a palette appearance and bounded PNG data URL syntax
+  ---
+  duration_ms: 0.838875
+  type: 'test'
+  ...
+# Subtest: catalog and preview are readonly owner-bound operations without requiring an installed extension
+ok 90 - catalog and preview are readonly owner-bound operations without requiring an installed extension
+  ---
+  duration_ms: 2.204083
+  type: 'test'
+  ...
+# Subtest: catalog and preview reject invalid or mismatched replies and mask callback failures
+ok 91 - catalog and preview reject invalid or mismatched replies and mask callback failures
+  ---
+  duration_ms: 1.238459
+  type: 'test'
+  ...
+# Subtest: appearance saves are allowed while disabled, confirm exact state, and support reset to null
+ok 92 - appearance saves are allowed while disabled, confirm exact state, and support reset to null
+  ---
+  duration_ms: 0.978042
+  type: 'test'
+  ...
+# Subtest: appearance updates reject stale prior data, wrong identity or digest, no install, and uncertain metadata before callback
+ok 93 - appearance updates reject stale prior data, wrong identity or digest, no install, and uncertain metadata before callback
+  ---
+  duration_ms: 0.483083
+  type: 'test'
+  ...
+# Subtest: appearance mutation requires an exact saved confirmation and masks uncertain callback failures
+ok 94 - appearance mutation requires an exact saved confirmation and masks uncertain callback failures
+  ---
+  duration_ms: 0.556166
+  type: 'test'
+  ...
+# Subtest: deferred catalog, preview, and appearance callbacks cannot publish after owner retirement
+ok 95 - deferred catalog, preview, and appearance callbacks cannot publish after owner retirement
+  ---
+  duration_ms: 2.608583
+  type: 'test'
+  ...
+# Subtest: actual Main symbol callbacks paginate without native rendering and bind previews and updates to current generation
+ok 96 - actual Main symbol callbacks paginate without native rendering and bind previews and updates to current generation
+  ---
+  duration_ms: 136.608708
+  type: 'test'
+  ...
+# Subtest: actual Main callbacks fail with a fixed message when Darwin icon assets are unavailable
+ok 97 - actual Main callbacks fail with a fixed message when Darwin icon assets are unavailable
+  ---
+  duration_ms: 65.4155
+  type: 'test'
+  ...
+# Subtest: actual Main retires catalog and preview replies when generation or quitting changes during the wait
+ok 98 - actual Main retires catalog and preview replies when generation or quitting changes during the wait
+  ---
+  duration_ms: 33.813875
+  type: 'test'
+  ...
+1..98
+# tests 98
+# suites 0
+# pass 98
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1254.889167
