@@ -1,0 +1,12 @@
+✔ publishes one frozen complete enabled-command inventory before caller filters it (146.856792ms)
+✔ missing catalog reports a successful frozen empty inventory; a current iteration failure clears the observer (0.930708ms)
+✔ an obsolete canceled scan cannot publish or clear a newer complete inventory (68.329667ms)
+✔ callback failures do not corrupt provider results, while callback cancellation is rechecked before return (66.434083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 370.227792

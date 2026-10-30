@@ -1,0 +1,42 @@
+✖ saving preferences retires command bindings while preserving inventory, without scanning even after failure (85.7895ms)
+✖ a caller opens its own settings without selecting it, then saves after its runtime is stopped (138.150458ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.12225
+
+✖ failing tests:
+
+test at tests/launcher-command-shortcut-main.test.ts:132:1
+✖ saving preferences retires command bindings while preserving inventory, without scanning even after failure (85.7895ms)
+  Error: preferences must not rescan the catalog
+      at rescan (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-main.test.ts:139:35)
+      at evalmachine.<anonymous>:18:11
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-main.test.ts:144:23)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/user-raycast-preferences-editor-owner.test.ts:55:1
+✖ a caller opens its own settings without selecting it, then saves after its runtime is stopped (138.150458ms)
+  AssertionError [ERR_ASSERTION]: stopping for preferences preserves the installed command inventory
+  + actual - expected
+  
+    [
+  +   undefined
+  -   'preferences'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-preferences-editor-owner.test.ts:71:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ undefined ],
+    expected: [ 'preferences' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

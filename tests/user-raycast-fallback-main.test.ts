@@ -10,6 +10,7 @@ import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proo
 import { LauncherActionStore, launcherActionCompletion } from '../src/launcher-actions.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER } from '../src/user-raycast-launcher-search.ts'
+import { USER_RAYCAST_SHORTCUT_HANDLER } from '../src/launcher-command-shortcut-intents.ts'
 import type { LauncherCommandFallback } from '../src/launcher-command-fallbacks.ts'
 
 async function fixture(t: TestContext) {
@@ -23,7 +24,7 @@ async function fixture(t: TestContext) {
   const provider = createUserRaycastLauncherSearch(() => catalog, { readFallbacks: () => saved, writeFallbacks: next => { saved = next } })
   const calls: unknown[][] = [], owner = { role: 'launcher' as const, webContentsId: 61 }
   const execute = runInNewContext(ts.transpileModule(`(${rootSearchMainBindings('execute')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText,
-    { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, launcherActionCompletion, userRaycastSearch: provider,
+    { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion, userRaycastSearch: provider,
       userRaycast: { startInstalledCommand: async (...args: unknown[]) => { calls.push(args) } }, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus() {} })
   const actions = new LauncherActionStore({ execute })
   const choose = async () => {

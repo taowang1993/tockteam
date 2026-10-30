@@ -1,0 +1,32 @@
+✖ only the live launcher reports hiding, using its captured web contents owner (1.258083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.182
+
+✖ failing tests:
+
+test at tests/launcher-window-controller.test.ts:147:1
+✖ only the live launcher reports hiding, using its captured web contents owner (1.258083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   77
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-window-controller.test.ts:152:30)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 77 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

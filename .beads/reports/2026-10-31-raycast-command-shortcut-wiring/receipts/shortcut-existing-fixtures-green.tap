@@ -1,0 +1,210 @@
+TAP version 13
+# Subtest: a queued Main search action cannot restore a saved text choice removed by a newer settings update
+ok 1 - a queued Main search action cannot restore a saved text choice removed by a newer settings update
+  ---
+  duration_ms: 274.070333
+  type: 'test'
+  ...
+# Subtest: the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+ok 2 - the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+  ---
+  duration_ms: 384.991584
+  type: 'test'
+  ...
+# Subtest: the actual Main appearance-store binding prepares non-reset icons before persistence
+ok 3 - the actual Main appearance-store binding prepares non-reset icons before persistence
+  ---
+  duration_ms: 78.9395
+  type: 'test'
+  ...
+# Subtest: actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+ok 4 - actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+  ---
+  duration_ms: 180.495625
+  type: 'test'
+  ...
+# Subtest: non-Mac Main initialization avoids the artwork renderer and service factory
+ok 5 - non-Mac Main initialization avoids the artwork renderer and service factory
+  ---
+  duration_ms: 23.362917
+  type: 'test'
+  ...
+# Subtest: startup icon publication does not supersede a query already loading extension commands
+ok 6 - startup icon publication does not supersede a query already loading extension commands
+  ---
+  duration_ms: 80.694167
+  type: 'test'
+  ...
+# Subtest: actual Main refreshes late chosen and reset images only for the current registered result owner
+ok 7 - actual Main refreshes late chosen and reset images only for the current registered result owner
+  ---
+  duration_ms: 140.679791
+  type: 'test'
+  ...
+# Subtest: the actual Main flush closes and drains the injected extension icon service
+ok 8 - the actual Main flush closes and drains the injected extension icon service
+  ---
+  duration_ms: 29.215958
+  type: 'test'
+  ...
+# Subtest: an early fetch cleanup failure still drains icon work and preserves the original error
+ok 9 - an early fetch cleanup failure still drains icon work and preserves the original error
+  ---
+  duration_ms: 20.869584
+  type: 'test'
+  ...
+# Subtest: Main cleanup succeeds normally and retains both independent failures
+ok 10 - Main cleanup succeeds normally and retains both independent failures
+  ---
+  duration_ms: 40.904542
+  type: 'test'
+  ...
+# Subtest: production Main forwards a chosen fallback with exact transient query and arguments
+ok 11 - production Main forwards a chosen fallback with exact transient query and arguments
+  ---
+  duration_ms: 234.10525
+  type: 'test'
+  ...
+# Subtest: Main applies an explicit fallback choice without launching and rejects missing or stale fallback input
+ok 12 - Main applies an explicit fallback choice without launching and rejects missing or stale fallback input
+  ---
+  duration_ms: 222.433708
+  type: 'test'
+  ...
+# Subtest: an explicit installed command launches independently of management selection with exact inputs
+ok 13 - an explicit installed command launches independently of management selection with exact inputs
+  ---
+  duration_ms: 2010.114958
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vF3k6s dev=16777234 ino=519181492
+# Stopped command-owner groups: 19664,19671,19689
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vF3k6s dev=16777234 ino=519181492
+# Subtest: closing a launcher cancels a queued menu intent before saving inputs or importing its command
+ok 14 - closing a launcher cancels a queued menu intent before saving inputs or importing its command
+  ---
+  duration_ms: 593.336334
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-GJRPtx dev=16777234 ino=519189610
+# Stopped command-owner groups: 19700
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-GJRPtx dev=16777234 ino=519189610
+# Subtest: root fallback actions reach real view and no-view children without changing management or saved inputs
+ok 15 - root fallback actions reach real view and no-view children without changing management or saved inputs
+  ---
+  duration_ms: 839.91125
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-sC938M dev=16777234 ino=519191791
+# Stopped command-owner groups: 19706,19711
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-sC938M dev=16777234 ino=519191791
+# Subtest: actual Main applies result refresh choices to an unselected command and republishes without running it
+ok 16 - actual Main applies result refresh choices to an unselected command and republishes without running it
+  ---
+  duration_ms: 694.450166
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ehlIlQ dev=16777234 ino=519181497
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ehlIlQ dev=16777234 ino=519181497
+# Subtest: actual Main result Disable waits for full child retirement
+ok 17 - actual Main result Disable waits for full child retirement
+  ---
+  duration_ms: 823.907208
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-DvWIr8 dev=16777234 ino=519183089
+# Stopped command-owner groups: 19670
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-DvWIr8 dev=16777234 ino=519183089
+# Subtest: actual Main result Disable waits for full child retirement and refuses after owner loss
+ok 18 - actual Main result Disable waits for full child retirement and refuses after owner loss
+  ---
+  duration_ms: 808.350792
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bWUfQm dev=16777234 ino=519186628
+# Stopped command-owner groups: 19695
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bWUfQm dev=16777234 ino=519186628
+# Subtest: actual root Refresh Now acknowledges background admission and preserves default
+ok 19 - actual root Refresh Now acknowledges background admission and preserves default
+  ---
+  duration_ms: 1067.856125
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-241Bzb dev=16777234 ino=519181499
+# Stopped command-owner groups: 19665
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-241Bzb dev=16777234 ino=519181499
+# Subtest: actual root Refresh Now acknowledges background admission and preserves off
+ok 20 - actual root Refresh Now acknowledges background admission and preserves off
+  ---
+  duration_ms: 855.825542
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-TtoxDz dev=16777234 ino=519184934
+# Stopped command-owner groups: 19687
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-TtoxDz dev=16777234 ino=519184934
+# Subtest: actual root Refresh Now acknowledges background admission and preserves on
+ok 21 - actual root Refresh Now acknowledges background admission and preserves on
+  ---
+  duration_ms: 790.986
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-HfJPsx dev=16777234 ino=519189184
+# Stopped command-owner groups: 19701
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-HfJPsx dev=16777234 ino=519189184
+# Subtest: a root Refresh Now action loses its authority with its launcher owner before admission
+ok 22 - a root Refresh Now action loses its authority with its launcher owner before admission
+  ---
+  duration_ms: 142.866208
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-rEBpZJ dev=16777234 ino=519192282
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-rEBpZJ dev=16777234 ino=519192282
+# Subtest: Refresh Now admission remains measurable with an 8 MiB inert asset bundle
+ok 23 - Refresh Now admission remains measurable with an 8 MiB inert asset bundle
+  ---
+  duration_ms: 1567.512083
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-kcPC4W dev=16777234 ino=519193383
+# Root Refresh Now admission timing: {"inertAssetBytes":8388608,"samplesMs":[301.70241699999997,255.17895799999997,248.10729100000026]}
+# Stopped command-owner groups: 19713,19716,19718
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-kcPC4W dev=16777234 ino=519193383
+# Subtest: no-view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+ok 24 - no-view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+  ---
+  duration_ms: 1132.445458
+  type: 'test'
+  ...
+# Stopped window proof child group: 19669
+# Subtest: view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+ok 25 - view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+  ---
+  duration_ms: 856.045417
+  type: 'test'
+  ...
+# Stopped window proof child group: 19696
+# Subtest: view suspended close crosses the real child, Main, IPC, preload and launcher before caller continuation
+ok 26 - view suspended close crosses the real child, Main, IPC, preload and launcher before caller continuation
+  ---
+  duration_ms: 651.862625
+  type: 'test'
+  ...
+# Stopped window proof child group: 19705
+# Subtest: root search applies a real no-view close while startup confirmation is delayed
+ok 27 - root search applies a real no-view close while startup confirmation is delayed
+  ---
+  duration_ms: 645.547166
+  type: 'test'
+  ...
+# Stopped root action proof child group: 19714
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4808.188209

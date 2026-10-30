@@ -43,7 +43,10 @@ export type LauncherOverlayWindow = Readonly<{
   isVisible: () => boolean
   loadURL: (url: string) => Promise<void>
   once: (event: 'closed', listener: () => void) => unknown
-  on: (event: 'blur', listener: () => void) => unknown
+  on: {
+    (event: 'blur', listener: () => void): unknown
+    (event: 'hide', listener: () => void): unknown
+  }
   setAlwaysOnTop: (alwaysOnTop: boolean) => void
   setBounds: (bounds: Rectangle) => void
   setVisibleOnAllWorkspaces: (
@@ -106,6 +109,7 @@ export class LauncherOverlayController {
       window: LauncherOverlayWindow,
     ) => void | (() => void)
     onWindowCleared?: (window: LauncherOverlayWindow, webContentsId: number) => void
+    onWindowHidden?: (window: LauncherOverlayWindow, webContentsId: number) => void
     getLocale?: () => LauncherLocale
     getThemeProjection?: () => LauncherThemeProjection
   }>
@@ -141,6 +145,7 @@ export class LauncherOverlayController {
       window: LauncherOverlayWindow,
     ) => void | (() => void)
     onWindowCleared?: (window: LauncherOverlayWindow, webContentsId: number) => void
+    onWindowHidden?: (window: LauncherOverlayWindow, webContentsId: number) => void
     getLocale?: () => LauncherLocale
     getThemeProjection?: () => LauncherThemeProjection
   }>) {
@@ -391,6 +396,9 @@ export class LauncherOverlayController {
     window.once('closed', () => { this.clearWindow(window) })
     window.on('blur', () => {
       if (!this.disposed && this.shouldHideOn('blur')) this.hide()
+    })
+    window.on('hide', () => {
+      if (this.window === window) this.args.onWindowHidden?.(window, webContentsId)
     })
     window.webContents.on('did-start-navigation', (_event: unknown, _url: string, isInPlace: boolean, isMainFrame: boolean) => {
       if (this.window === window && isMainFrame && !isInPlace) this.args.onWindowCleared?.(window, webContentsId)

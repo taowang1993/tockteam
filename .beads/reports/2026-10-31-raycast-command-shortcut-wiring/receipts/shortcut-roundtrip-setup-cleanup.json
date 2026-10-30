@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "root": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-shortcut-roundtrip-pQ0Jne",
+  "sourcePackageSha256": "d81106aac9655148e80649dadb36fcef17287e0770ef90e616640cff8acf63ab",
+  "origin": "First roundtrip fixture failed before its cleanup hook was registered; only this exact owned fixture was removed after rechecking its package and command bytes.",
+  "removed": true,
+  "fixtureCommandImported": false
+}

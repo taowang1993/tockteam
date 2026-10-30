@@ -1,0 +1,53 @@
+✔ only the live launcher reports hiding, using its captured web contents owner (1.337458ms)
+✔ destroyed launcher cleanup retains its captured owner without native getters (0.202875ms)
+✔ showing a command host can preserve its active view instead of resetting search (0.313042ms)
+✔ prepare creates, loads, registers, and reuses one hidden launcher window without opening it (0.158333ms)
+✔ prepare on an already visible launcher preserves its focus and sends no open signals (0.139833ms)
+✔ prepare does not create a window when its caller is already obsolete (0.051292ms)
+✔ prepare returns undefined when its caller becomes obsolete during document load (2.987417ms)
+✔ hide while prepare is loading invalidates the prepared result without showing it (0.31425ms)
+✔ concurrent prepares share one loaded and registered hidden window (0.48725ms)
+▶ destroying or disposing a launcher during prepare rejects without creating a replacement
+  ✔ close (0.560833ms)
+  ✔ dispose (0.292625ms)
+✔ destroying or disposing a launcher during prepare rejects without creating a replacement (1.157375ms)
+✔ prepare rejects a failed load and a later retry creates one replacement window (0.146458ms)
+✔ main-frame navigation revokes document ownership without discarding the reusable window (0.101375ms)
+✔ every opening captures its current originating app before focus changes (0.157417ms)
+✔ hiding during a pending before-show capture cannot reopen the launcher (0.5065ms)
+✔ launcher shortcut and geometry use the platform contract (0.085916ms)
+✔ smoke placement prefers a connected non-primary display with a safe cursor-display fallback (0.119792ms)
+✔ macOS activates the app before showing the launcher (0.078625ms)
+✔ bounded visual proof can show without activating or focusing the app (0.040291ms)
+✔ bounded visual proof fails closed without inactive window support (0.06225ms)
+✔ launcher lazily creates and reuses one focused, rebound window (0.733208ms)
+✔ concurrent shows wait for the shared load and reject together when it fails (0.224292ms)
+✔ concurrent toggles preserve both intents while the launcher loads (0.175416ms)
+✔ renderer owns Escape while the controller still hides on blur (0.142833ms)
+✔ window clear aborts an OS confirmation before renderer ownership is revoked (1.04125ms)
+✔ renderer cleanup notifies the action owner exactly once (0.085459ms)
+✔ failed load or renderer death destroys ownership and allows retry (0.119625ms)
+✔ renderer failure and disposal reject an in-flight load and destroy only launcher ownership (0.111875ms)
+✔ window preferences apply live and shortcut enablement stays owner-scoped (0.126833ms)
+✔ shortcut conflicts preserve fallback and disposal unregisters only owned shortcut (0.070834ms)
+✔ an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it (0.100875ms)
+✔ dialog visibility ownership does not survive window replacement or prevent explicit destruction (0.11675ms)
+✔ an invalid launcher opener is rejected before window admission (0.032584ms)
+✔ an opener invalidated while the initial document loads cannot focus or show (1.180625ms)
+✔ an opener invalidated during before-show capture cannot focus the app or launcher (0.0975ms)
+✔ owner hide admission requires the exact live window and no dialog hold (0.074542ms)
+✔ owner hide rejects foreign, held, and destroyed targets without changing visibility (0.111416ms)
+✔ owner hide hides only the captured window and rejects if hide refuses or replaces it (0.093625ms)
+✔ owner hide advances visibility ownership so an in-flight show cannot reappear (0.3425ms)
+✔ publishes one frozen complete enabled-command inventory before caller filters it (162.114875ms)
+✔ missing catalog reports a successful frozen empty inventory; a current iteration failure clears the observer (1.260667ms)
+✔ an obsolete canceled scan cannot publish or clear a newer complete inventory (75.630917ms)
+✔ callback failures do not corrupt provider results, while callback cancellation is rechecked before return (71.984583ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 414.439333

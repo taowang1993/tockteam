@@ -163,6 +163,7 @@ import {
   normalizeLauncherActionResult,
   type LauncherActionExecutionResult,
   type LauncherActionOwner,
+  type LauncherActionRecord,
 } from './launcher-actions.ts'
 import { resolveMacOSApplicationIconPath } from './launcher-application-icons.ts'
 import { createLauncherDiscoveryExtensions } from './launcher-discovery-extensions.ts'
@@ -220,6 +221,11 @@ import { createLauncherCommandVisibilityStore } from './launcher-command-visibil
 import { createLauncherCommandSettingsRetirement, formatLauncherCommandSettingsRecoveryError } from './launcher-command-settings-retirement.ts'
 import { createLauncherInstalledCommandVisibilityStore } from './launcher-installed-command-visibility-store.ts'
 import { createLauncherCommandFallbackStore } from './launcher-command-fallback-store.ts'
+import { LAUNCHER_COMMAND_SHORTCUT_SETTING } from './launcher-command-shortcuts.ts'
+import { createLauncherCommandShortcutRegistrations } from './launcher-command-shortcut-registrations.ts'
+import { createLauncherCommandShortcutIntents, USER_RAYCAST_SHORTCUT_HANDLER, type LauncherCommandShortcutOwner } from './launcher-command-shortcut-intents.ts'
+import { LAUNCHER_COMMAND_SHORTCUT_IPC } from './launcher-command-shortcut-contract.ts'
+import { registerLauncherCommandShortcutIpc } from './launcher-command-shortcut-ipc.ts'
 import { createLauncherExtensionAppearanceStore } from './launcher-extension-appearance-store.ts'
 import { LAUNCHER_EXTENSION_APPEARANCES_SETTING } from './launcher-extension-appearances.ts'
 import { createLauncherExtensionIconAssets } from './launcher-extension-icon-assets.ts'
@@ -233,7 +239,7 @@ import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, LAUNCHER_LOCAL_EXTENSION_IDS } from 
 import type { LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'
 import { isLauncherRendererSettingValue } from './launcher-settings-contract.ts'
 import { LAUNCHER_COMPOSITION, LAUNCHER_HIDE_WINDOW_ON_DEFAULT, normalizeLauncherLocale, type LauncherLocale, type LauncherProviderStatus } from './launcher-contract.ts'
-import { registerLauncherIpcHandlers } from './launcher-ipc.ts'
+import { registerLauncherIpcHandlers, type LauncherSearchIpcRegistration } from './launcher-ipc.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SEARCH_SOURCE } from './user-raycast-launcher-search.ts'
 import {
   executeTockTeamDestination,
@@ -1930,6 +1936,21 @@ function initializeLauncher(): void {
   resetLauncherWorkflowFixtureMarker()
   resetLauncherBrowserFixtureMarker()
   const repository = requireLauncherPersistence()
+  let commandShortcutRegistrations: ReturnType<typeof createLauncherCommandShortcutRegistrations> | undefined
+  let commandShortcutIntents: ReturnType<typeof createLauncherCommandShortcutIntents> | undefined
+  let commandShortcutInventoryRevision: object = {}
+  const commandShortcutItemIds = new Set<string>()
+  const commandShortcutsAvailable = () => process.platform === 'darwin' && !quitting && !trustedRaycastDenyEffectsProofEnabled
+    && !launcherProofMode.installedFirstUse && !!userRaycast && !!userRaycastSelection
+    && !userRaycastSourceBusy && !userRaycastSelection.busy && !userRaycastSelection.preferencesOpen
+  const syncCommandShortcuts = (): void => {
+    try {
+      commandShortcutRegistrations?.synchronize(repository.getSetting(LAUNCHER_COMMAND_SHORTCUT_SETTING, []), binding =>
+        commandShortcutsAvailable() && commandShortcutItemIds.has(`user-raycast:${binding.installationId}:${binding.command}`))
+    } catch { appendLog('desktop', 'Command shortcut registrations could not be confirmed.') }
+    try { commandShortcutIntents?.revalidate() } catch { appendLog('desktop', 'Command shortcut cleanup could not be confirmed.') }
+  }
+  const clearCommandShortcutAvailability = (): void => { commandShortcutItemIds.clear(); commandShortcutInventoryRevision = {}; syncCommandShortcuts() }
   const commandFallbacks = createLauncherCommandFallbackStore(repository, {
     run: operation => runLauncherSettingsOperation(
       async () => await runLauncherMutation('launcher-command-fallback-mutation', async () => await operation()),
@@ -2601,7 +2622,7 @@ function initializeLauncher(): void {
       changed: () => launcherPersistentSetsSync?.(),
     })
     userRaycastSelection = new UserRaycastInstallSelection({ catalog: userRaycastCatalog,
-      close: async () => { await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
+      close: async reason => { if (reason === 'preferences') syncCommandShortcuts(); else clearCommandShortcutAvailability(); await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
       commandAliases: createLauncherCommandAliasStore(repository, commandSettingsOperations),
       commandVisibility: createLauncherCommandVisibilityStore(repository, commandSettingsOperations),
       retireCommandSettings: createLauncherCommandSettingsRetirement(repository, commandSettingsOperations),
@@ -2673,12 +2694,15 @@ function initializeLauncher(): void {
         if (!current() || !window || !launcherController) throw Error('Extension preference owner is no longer current')
         const release = launcherController.retainForDialog(owner.webContentsId)
         try {
-          await userRaycastSelection.openPreferences(install, origin.command, origin.digest, {
+          const opening = userRaycastSelection.openPreferences(install, origin.command, origin.digest, {
             owner: owner.webContentsId, editorId: randomBytes(16).toString('hex'), isCurrent: current, signal,
             publish: view => { if (!current()) throw Error('Extension preference owner is no longer current'); window.webContents.send(USER_RAYCAST_PREFERENCE_IPC.view, view) },
-            close: editorId => { release(); if (!window.isDestroyed() && !window.webContents.isDestroyed()) window.webContents.send(USER_RAYCAST_PREFERENCE_IPC.view, { type: 'close', editorId }) },
+            close: editorId => { release(); syncCommandShortcuts(); if (!window.isDestroyed() && !window.webContents.isDestroyed()) window.webContents.send(USER_RAYCAST_PREFERENCE_IPC.view, { type: 'close', editorId }) },
           })
+          syncCommandShortcuts()
+          await opening
         } catch (error) { release(); throw error }
+        finally { syncCommandShortcuts() }
       },
       onMessage: (owner, message, command) => {
         if (message.type === 'metadata') void launcherRescan?.(undefined, undefined, 'installed-command-metadata').catch(() => appendLog('desktop', 'Installed command search could not be refreshed'))
@@ -3038,6 +3062,11 @@ function initializeLauncher(): void {
   const userRaycastSearch = createUserRaycastLauncherSearch(() => userRaycastCatalog, {
     readFallbacks: () => commandFallbacks.read(),
     writeFallbacks: (choices, previous) => commandFallbacks.write(choices, previous, () => true),
+    onIndexedItems: items => {
+      commandShortcutItemIds.clear()
+      for (const item of items) commandShortcutItemIds.add(item.id)
+      syncCommandShortcuts()
+    },
     ...(userRaycastIconAssets === undefined ? {} : { createIconScan: () => userRaycastIconAssets.createScan() }),
   })
   const coreSearch = createLauncherCoreSearch({
@@ -3086,7 +3115,7 @@ function initializeLauncher(): void {
   let controller: LauncherOverlayController | undefined
   const actions = new LauncherActionStore({
     // Installed no-view commands may clear root search before their SDK call returns.
-    allowSearchWhileActive: record => (record.handlerKey === USER_RAYCAST_SEARCH_HANDLER || record.handlerKey === USER_RAYCAST_FALLBACK_HANDLER) && record.acceptsCommandInput === true || userRaycastSearch.isRefreshAction(record) || userRaycastSearch.isRefreshNowAction(record),
+    allowSearchWhileActive: record => (record.handlerKey === USER_RAYCAST_SEARCH_HANDLER || record.handlerKey === USER_RAYCAST_FALLBACK_HANDLER || record.handlerKey === USER_RAYCAST_SHORTCUT_HANDLER) && record.acceptsCommandInput === true || userRaycastSearch.isRefreshAction(record) || userRaycastSearch.isRefreshNowAction(record),
     ...(launcherWorkflowFixtureActionTtlMs === undefined ? {} : { ttlMsForSource: sourceExtension => sourceExtension === 'Workflow' ? launcherWorkflowFixtureActionTtlMs : undefined }),
     cancel: async record => await workflow.cancelAction(record),
     onSuccessfulDefaultAction: async record => {
@@ -3094,7 +3123,19 @@ function initializeLauncher(): void {
       await coreSearch.recordUsage(record.resultItemId)
     },
     execute: async (record, commandInput) => {
-      if (commandInput !== undefined && record.handlerKey !== USER_RAYCAST_SEARCH_HANDLER && record.handlerKey !== USER_RAYCAST_FALLBACK_HANDLER) throw new Error('This action does not accept command inputs')
+      if (commandInput !== undefined && record.handlerKey !== USER_RAYCAST_SEARCH_HANDLER && record.handlerKey !== USER_RAYCAST_FALLBACK_HANDLER && record.handlerKey !== USER_RAYCAST_SHORTCUT_HANDLER) throw new Error('This action does not accept command inputs')
+      if (record.handlerKey === USER_RAYCAST_SHORTCUT_HANDLER) {
+        if (!userRaycast || !commandShortcutIntents || !commandShortcutsAvailable()) throw Error('Command shortcuts are unavailable or busy')
+        try {
+          const target = commandShortcutIntents.claim(record, commandInput)
+          await userRaycast.startInstalledCommand(record.owner, target.install, target.command, commandInput, target.digest)
+        } catch (error) {
+          try { await notifyCommandShortcutFailure(record) } catch { appendLog('desktop', 'Command shortcut failure could not be shown.') }
+          throw error
+        }
+        restoreUserRaycastMenus()
+        return launcherActionCompletion(true)
+      }
       if (userRaycastSearch.isRefreshNowAction(record)) {
         if (!userRaycast || !userRaycastRefresh || userRaycastSelection?.busy || userRaycastSourceBusy || quitting) throw new Error('Background refresh is unavailable or busy')
         const target = userRaycastSearch.resolveRefreshNow(record), generation = launcherOwnerGeneration
@@ -3242,6 +3283,7 @@ function initializeLauncher(): void {
     userRaycastApplications.clear()
     userRaycastSelections.clear()
     const owner = { role: 'launcher' as const, webContentsId }
+    try { commandShortcutIntents?.closeOwner(owner) } catch { appendLog('desktop', 'Command shortcut cleanup could not be confirmed.') }
     launcherResultImages?.clearOwner(owner)
     trustedRaycastFirstUse?.cancel(owner.webContentsId)
     // Revocation cannot be dropped by the bounded mutation queue; the manager coalesces cleanup.
@@ -3258,17 +3300,18 @@ function initializeLauncher(): void {
       try { await rescan() } catch { /* the next owner will surface a bounded status */ }
     })()
   }
+  const captureCommandOrigin = async (): Promise<void> => {
+    if (process.platform !== 'darwin' || trustedRaycastDenyEffectsProofEnabled) { trustedRaycastOrigin.clear(); userRaycastApplications.clear(); userRaycastSelections.clear(); return }
+    await Promise.all([
+      userRaycastApplications.capture(),
+      userRaycastSelections.capture(),
+      trustedRaycastOrigin.capture(() => selectionFixture || pasteFixture
+        ? Promise.resolve({ name: 'TockTeam Fixture Target', capturedAt: Date.now() })
+        : captureTrustedRaycastPriorApp(trustedRaycastNativeDeps, mainWindow)),
+    ])
+  }
   const nextController = new LauncherOverlayController({
-    beforeShow: async () => {
-      if (process.platform !== 'darwin' || trustedRaycastDenyEffectsProofEnabled) { trustedRaycastOrigin.clear(); userRaycastApplications.clear(); userRaycastSelections.clear(); return }
-      await Promise.all([
-        userRaycastApplications.capture(),
-        userRaycastSelections.capture(),
-        trustedRaycastOrigin.capture(() => selectionFixture || pasteFixture
-          ? Promise.resolve({ name: 'TockTeam Fixture Target', capturedAt: Date.now() })
-          : captureTrustedRaycastPriorApp(trustedRaycastNativeDeps, mainWindow)),
-      ])
-    },
+    beforeShow: captureCommandOrigin,
     createWindow: () => createLauncherWindow({ launcherSession, urlPolicy }),
     focusApp: async () => {
       app.focus({ steal: true })
@@ -3299,6 +3342,10 @@ function initializeLauncher(): void {
     },
     loadWindow: window => window.loadURL(urlPolicy.entryUrl).then(() => undefined),
     onWindowCleared,
+    onWindowHidden: (_window, webContentsId) => {
+      try { commandShortcutIntents?.ownerHidden({ role: 'launcher', webContentsId }) }
+      catch { appendLog('desktop', 'Command shortcut cleanup could not be confirmed.') }
+    },
     getThemeProjection: () => launcherThemeProjector.get(),
     platform: process.platform,
     showInactive: launcherInactiveVisualProofEnabled,
@@ -3309,6 +3356,27 @@ function initializeLauncher(): void {
   })
   controller = nextController
   launcherController = nextController
+  const notifyCommandShortcutFailure = async (record: LauncherActionRecord): Promise<void> => {
+    const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+      && window.webContents.id === record.owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+    if (!window || window.isVisible()) return
+    const generation = launcherOwnerGeneration, contents = window.webContents, frame = contents.mainFrame, url = contents.getURL()
+    const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !launcherProofMode.installedFirstUse
+      && generation === launcherOwnerGeneration && actions.currentResultSet(record.owner) === record.resultSetId
+      && !window.isDestroyed() && !contents.isDestroyed() && window.webContents === contents && contents.mainFrame === frame
+      && contents.session === launcherSession && contents.getURL() === url && frame.url === url && urlPolicy.isAllowed('launcher', url)
+      && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+    if (!current()) return
+    const title = 'Command Could Not Run', body = 'Review the extension in TockLauncher, then try the shortcut again.'
+    try {
+      if (Notification.isSupported()) { new Notification({ title, body, silent: true }).show(); return }
+    } catch { /* An unavailable notification falls back to this exact owned launcher. */ }
+    await nextController.show(current, { focusSearch: false })
+    if (!current() || !window.isVisible()) return
+    const release = nextController.retainForDialog(record.owner.webContentsId)
+    try { if (current()) await dialog.showMessageBox(window, { title, message: title, detail: body, type: 'warning', buttons: ['OK'] }) }
+    finally { release() }
+  }
   launcherCoreFlush = async () => {
     launcherResultImages?.close()
     const iconCleanup = userRaycastIconAssets?.close() ?? Promise.resolve()
@@ -3350,13 +3418,14 @@ function initializeLauncher(): void {
       await localClose
       await coreSearch.close()
     })()
-    const cleanup = await Promise.allSettled([existingCleanup, iconCleanup])
+    const cleanup = await Promise.allSettled([existingCleanup, iconCleanup, commandShortcutIntents?.close(), commandShortcutRegistrations?.close()])
     const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
     if (errors.length === 1) throw errors[0]
     if (errors.length) throw new AggregateError(errors, 'Launcher cleanup could not be confirmed')
   }
   launcherPersistentSetsSync = () => {
     syncLauncherPersistentSets(coreSearch)
+    syncCommandShortcuts()
     void userRaycastIconAssets?.synchronize().catch(() => appendLog('desktop', 'Extension icon choices could not be prepared.'))
   }
   launcherPersistentSetsSync()
@@ -3497,9 +3566,11 @@ function initializeLauncher(): void {
     },
     preferencesUpdate: async (owner, request) => {
       if (!userRaycastSelection) throw Error('Local extension preferences are unavailable')
-      const result = await userRaycastSelection.updatePreferences(request, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId), owner.webContentsId)
-      restoreUserRaycastMenus()
-      return result
+      try {
+        const result = await userRaycastSelection.updatePreferences(request, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId), owner.webContentsId)
+        restoreUserRaycastMenus()
+        return result
+      } finally { syncCommandShortcuts() }
     },
     preferencesPick: (owner, request) => {
       if (!userRaycastSelection) throw Error('Local extension preferences are unavailable')
@@ -3519,21 +3590,23 @@ function initializeLauncher(): void {
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!window || window.isDestroyed()) throw new Error('Extension owner is unavailable')
       userRaycastSourceBusy = true
+      syncCommandShortcuts()
       try {
         const result = await dialog.showOpenDialog(window, { title: 'Choose a Built Raycast Extension', properties: ['openDirectory', 'dontAddToRecent'] })
         if (result.canceled || result.filePaths.length !== 1 || window.isDestroyed() || quitting) return undefined
         return await userRaycastCatalog.prepare(result.filePaths[0]!)
-      } finally { userRaycastSourceBusy = false }
+      } finally { userRaycastSourceBusy = false; syncCommandShortcuts() }
     },
     sourcePrepare: async (_owner, selection) => {
       if (!userRaycastRegistry || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Public extensions are unavailable or busy')
       userRaycastSourceBusy = true
+      syncCommandShortcuts()
       const controller = new AbortController()
       userRaycastFetchAbort = controller
       const fetching = userRaycastRegistry.prepare(selection.extensionId, selection.command, controller.signal)
       userRaycastFetchDone = fetching.then(() => undefined, () => undefined)
       try { return await fetching }
-      finally { userRaycastFetchAbort = undefined; userRaycastFetchDone = undefined; userRaycastSourceBusy = false }
+      finally { userRaycastFetchAbort = undefined; userRaycastFetchDone = undefined; userRaycastSourceBusy = false; syncCommandShortcuts() }
     },
     sourceBuild: async (owner, digest) => {
       if (!userRaycastRegistry || !userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Public extensions are unavailable or busy')
@@ -3541,6 +3614,7 @@ function initializeLauncher(): void {
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!candidate || candidate.digest !== digest || !window || window.isDestroyed()) throw new Error('Review the public source again')
       userRaycastSourceBusy = true
+      syncCommandShortcuts()
       try {
         const decision = await dialog.showMessageBox(window, {
           title: 'Build a Public Extension', type: 'warning', buttons: ['Build Reviewed Source', 'Cancel'], defaultId: 1, cancelId: 1,
@@ -3559,7 +3633,7 @@ function initializeLauncher(): void {
           await userRaycastCatalog.prepare(built, candidate.command)
           return userRaycastState()
         } finally { userRaycastBuildAbort = undefined; userRaycastBuildDone = undefined; rmSync(workspace, { recursive: true, force: true }) }
-      } finally { userRaycastSourceBusy = false }
+      } finally { userRaycastSourceBusy = false; syncCommandShortcuts() }
     },
     approve: async (owner, digest) => {
       if (!userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Local extensions are unavailable or busy')
@@ -3567,6 +3641,7 @@ function initializeLauncher(): void {
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!candidate || candidate.digest !== digest || !window || window.isDestroyed()) throw new Error('Review the selected extension again')
       userRaycastSourceBusy = true
+      syncCommandShortcuts()
       try {
         const decision = await dialog.showMessageBox(window, {
           title: 'Approve a Local Extension', type: 'warning', buttons: ['Approve and Install', 'Cancel'], defaultId: 1, cancelId: 1,
@@ -3578,13 +3653,23 @@ function initializeLauncher(): void {
         destroyUserRaycastMenu(); restoreUserRaycastMenus()
         await rescan()
         return userRaycastState()
-      } finally { userRaycastSourceBusy = false }
+      } finally { userRaycastSourceBusy = false; syncCommandShortcuts() }
     },
     select: async (owner, selection) => {
       if (!userRaycastSelection) throw new Error('Local extensions are unavailable')
       const generation = launcherOwnerGeneration
       const current = () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
-      const state = await userRaycastSelection.select(selection, current)
+      const inventoryRevision = commandShortcutInventoryRevision
+      let state: UserRaycastStatus
+      try { state = await userRaycastSelection.select(selection, current) }
+      catch (error) {
+        if (inventoryRevision !== commandShortcutInventoryRevision) {
+          try { await rescan(undefined, undefined, 'installed-command-selection-failed') }
+          catch (refresh) { throw new AggregateError([error, refresh], 'Extension selection and command refresh failed') }
+        }
+        throw error
+      }
+      if (inventoryRevision !== commandShortcutInventoryRevision) await rescan(undefined, undefined, 'installed-command-selection')
       restoreUserRaycastMenus()
       return userRaycastState(state, current)
     },
@@ -3613,13 +3698,25 @@ function initializeLauncher(): void {
     ipcMain,
     openSettings: openWorkbenchSettings,
   })
+  let disposeSearchIpc: LauncherSearchIpcRegistration | undefined, disposeShortcutIpc: (() => void) | undefined
+  const disposeLauncherIpc = (): void => {
+    const errors: unknown[] = []
+    for (const dispose of [disposeShortcutIpc, disposeSearchIpc, disposeTrustedRaycast, disposeUserRaycast, disposeWindowIpc]) {
+      try { dispose?.() } catch (error) { errors.push(error) }
+    }
+    if (errors.length) throw new AggregateError(errors, 'Launcher IPC cleanup could not be confirmed')
+  }
   try {
-    const disposeSearchIpc = registerLauncherIpcHandlers({
+    const searchIpc = registerLauncherIpcHandlers({
       actions,
       guard: launcherGuard,
       ipcMain,
       onPublished: (owner, resultSetId, items) => launcherResultImages?.observe(owner, resultSetId, items),
-      commandInfo: input => userRaycastSearch.inspect(actions.inspect(input)),
+      allowPublication: owner => !commandShortcutIntents?.ownsFrame(owner),
+      commandInfo: input => {
+        const record = actions.inspect(input)
+        return record.handlerKey === USER_RAYCAST_SHORTCUT_HANDLER ? commandShortcutIntents!.info(record) : userRaycastSearch.inspect(record)
+      },
       search: async (searchTerm) => {
         await launcherOwnerReady
         const surface = launcherSurfaceSettings()
@@ -3635,16 +3732,70 @@ function initializeLauncher(): void {
         recordSearch: async query => await runLauncherSettingsOperation(async () => await recordLauncherSearch(query), { mutation: true }),
       },
     })
-    launcherIpcDisposer = () => {
-      disposeSearchIpc()
-      disposeTrustedRaycast()
-      disposeUserRaycast()
-      disposeWindowIpc()
+    disposeSearchIpc = searchIpc
+    const prepareCommandShortcutOwner = async (openingCurrent: () => boolean): Promise<LauncherCommandShortcutOwner> => {
+      const check = (current: () => boolean) => { if (!current()) throw Error('Command shortcut window changed') }
+      const resolutionGeneration = launcherOwnerGeneration
+      const resolving = () => openingCurrent() && resolutionGeneration === launcherOwnerGeneration
+      check(resolving)
+      await launcherOwnerReady
+      check(resolving)
+      const existing = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+        && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+      const preparing = () => openingCurrent() && (existing === undefined || resolutionGeneration === launcherOwnerGeneration)
+      const prepared = await nextController.prepare(preparing)
+      check(preparing)
+      const window = BrowserWindow.getAllWindows().find(window => window === prepared && !window.isDestroyed() && !window.webContents.isDestroyed()
+        && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+      if (!window || (existing ? window !== existing : launcherOwnerGeneration > resolutionGeneration + 1)) throw Error('Command shortcut window changed')
+      const generation = launcherOwnerGeneration, contents = window.webContents, frame = contents.mainFrame, url = contents.getURL()
+      // This document lease deliberately outlives the native callback's opening promise.
+      const current = () => !quitting && generation === launcherOwnerGeneration && !window.isDestroyed() && !contents.isDestroyed()
+        && window.webContents === contents && contents.mainFrame === frame && contents.getURL() === url && frame.url === url
+        && contents.session === launcherSession && urlPolicy.isAllowed('launcher', url)
+        && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+      await launcherOwnerReady
+      check(() => openingCurrent() && current())
+      return Object.freeze({
+        owner: Object.freeze({ role: 'launcher' as const, webContentsId: contents.id }), isCurrent: current, isVisible: () => current() && window.isVisible(),
+        show: async isCurrent => { await nextController.show(() => current() && isCurrent(), { focusSearch: false }) },
+        captureOrigin: async isCurrent => {
+          check(() => current() && isCurrent())
+          if (!window.isVisible() || !window.isFocused()) await captureCommandOrigin()
+          check(() => current() && isCurrent())
+        },
+        send: event => { check(current); contents.send(LAUNCHER_COMMAND_SHORTCUT_IPC.view, event) },
+      })
     }
+    commandShortcutRegistrations = createLauncherCommandShortcutRegistrations({
+      globalShortcut: {
+        isRegistered: accelerator => globalShortcut.isRegistered(accelerator),
+        register: (accelerator, callback) => commandShortcutsAvailable() && globalShortcut.register(accelerator, callback),
+        unregister: accelerator => globalShortcut.unregister(accelerator),
+      },
+      execute: async (binding, isCurrent, signal) => { await commandShortcutIntents!.open(binding, isCurrent, signal) },
+      onError: () => appendLog('desktop', 'This command shortcut could not be opened. Review Extensions and try again.'),
+    })
+    commandShortcutIntents = createLauncherCommandShortcutIntents({
+      actions, captureBinding: value => commandShortcutRegistrations!.captureBinding(value),
+      prepareTarget: async (binding, isCurrent) => {
+        const target = await userRaycastSearch.prepareShortcut(binding, isCurrent)
+        if (!isCurrent()) throw Error('Command shortcut changed')
+        return Object.freeze({ ...target, item: coreSearch.projectExtensionResultImages([target.item])[0]! })
+      },
+      resolve: userRaycastSearch.resolve,
+      onPublished: (owner, resultSetId, items) => launcherResultImages?.observe(owner, resultSetId, items),
+      prepareOwner: prepareCommandShortcutOwner, supersedeSearch: owner => searchIpc.supersedeSearch(owner), isAvailable: commandShortcutsAvailable,
+      onError: () => appendLog('desktop', 'Command shortcut cleanup could not be confirmed.'),
+    })
+    disposeShortcutIpc = registerLauncherCommandShortcutIpc({
+      guard: launcherGuard, ipcMain, refresh: (owner, request) => commandShortcutIntents!.refresh(owner, request),
+      dismiss: (owner, request) => commandShortcutIntents!.dismiss(owner, request),
+    })
+    syncCommandShortcuts()
+    launcherIpcDisposer = disposeLauncherIpc
   } catch (error) {
-    disposeTrustedRaycast()
-    disposeUserRaycast()
-    disposeWindowIpc()
+    try { disposeLauncherIpc() } catch (cleanup) { throw new AggregateError([error, cleanup], 'Launcher IPC initialization and cleanup failed') }
     throw error
   }
   workbenchLauncherIpcDisposer = registerWorkbenchLauncherIpcHandlers({

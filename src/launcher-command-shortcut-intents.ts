@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import type { LauncherActionOwner, LauncherActionRecord, LauncherActionStore } from './launcher-actions.ts'
+import type { LauncherActionOwner, LauncherActionRecord, LauncherActionStore, LauncherInternalResultItem } from './launcher-actions.ts'
 import { snapshotLauncherCommandShortcuts, type LauncherCommandShortcut } from './launcher-command-shortcuts.ts'
 import { snapshotLauncherCommandShortcutRequest, snapshotLauncherCommandShortcutViewEvent, type LauncherCommandShortcutOpenFrame, type LauncherCommandShortcutRequest, type LauncherCommandShortcutViewEvent } from './launcher-command-shortcut-contract.ts'
 import { snapshotUserRaycastRootCommandInfo, type UserRaycastRootCommandInfo, type UserRaycastRootInput } from './user-raycast-contract.ts'
@@ -23,6 +23,7 @@ type Options = Readonly<{
   prepareOwner: (isCurrent: () => boolean) => Promise<LauncherCommandShortcutOwner>
   resolve: (record: LauncherActionRecord) => ResolvedTarget
   supersedeSearch: (owner: LauncherActionOwner) => void
+  onPublished?: (owner: LauncherActionOwner, resultSetId: string, items: readonly LauncherInternalResultItem[]) => void
   isAvailable: () => boolean
   createIntentId?: () => string
   now?: () => number
@@ -116,6 +117,8 @@ export function createLauncherCommandShortcutIntents(options: Options) {
         item: published.items[0], info: target.info, activation })
       if (!frame || frame.type !== 'open') throw unavailable()
       const record = options.actions.inspect({ owner: owner.owner, resultSetId: frame.resultSetId, actionId: frame.item.defaultAction.actionId })
+      check(isCurrent)
+      try { options.onPublished?.(owner.owner, frame.resultSetId, [target.item]) } catch { /* Images cannot change action ownership. */ }
       check(isCurrent)
       return { frame, ordinaryRecord: Object.freeze({ ...record, argument: item.defaultAction.argument, handlerKey: item.defaultAction.handlerKey }) }
     } catch (error) {

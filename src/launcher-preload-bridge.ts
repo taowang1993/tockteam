@@ -39,6 +39,7 @@ import { USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, snapshotUserRaycastSavedText
 import { USER_RAYCAST_EXTENSION_APPEARANCE_IPC, snapshotUserRaycastExtensionAppearanceUpdate, type UserRaycastExtensionAppearanceUpdate } from './user-raycast-extension-appearance-contract.ts'
 import { snapshotLauncherExtensionAppearance, type LauncherExtensionAppearance } from './launcher-extension-appearances.ts'
 import { USER_RAYCAST_SYMBOL_PICKER_IPC, snapshotUserRaycastSymbolCatalogRequest, snapshotUserRaycastSymbolCatalogPage, snapshotUserRaycastSymbolPreview, type UserRaycastSymbolCatalogRequest, type UserRaycastSymbolCatalogPage, type UserRaycastSymbolPreview } from './user-raycast-symbol-picker-contract.ts'
+import { LAUNCHER_COMMAND_SHORTCUT_IPC, snapshotLauncherCommandShortcutRequest, snapshotLauncherCommandShortcutViewEvent, type LauncherCommandShortcutOpenFrame, type LauncherCommandShortcutRequest, type LauncherCommandShortcutViewEvent } from './launcher-command-shortcut-contract.ts'
 
 type IpcInvoker = Readonly<{
   invoke: (channel: string, args?: unknown) => Promise<unknown>
@@ -75,6 +76,9 @@ export type LauncherPreloadBridge = Readonly<{
   userRaycastExtensionAppearanceUpdate: (request: UserRaycastExtensionAppearanceUpdate) => Promise<UserRaycastStatus>
   userRaycastSymbolCatalog: (request: UserRaycastSymbolCatalogRequest) => Promise<UserRaycastSymbolCatalogPage>
   userRaycastSymbolPreview: (appearance: LauncherExtensionAppearance) => Promise<UserRaycastSymbolPreview>
+  commandShortcutRefresh: (request: LauncherCommandShortcutRequest) => Promise<LauncherCommandShortcutOpenFrame>
+  commandShortcutDismiss: (request: LauncherCommandShortcutRequest) => Promise<void>
+  onCommandShortcutView: (listener: (event: LauncherCommandShortcutViewEvent) => void) => () => void
   userRaycastChoose: () => Promise<UserRaycastCandidate | undefined>
   userRaycastSourcePrepare: (selection: Readonly<{ extensionId: string; command: string }>) => Promise<UserRaycastSourceCandidate>
   userRaycastSourceBuild: (digest: string) => Promise<UserRaycastStatus>
@@ -108,7 +112,9 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
   const trustedRaycastListeners = new Set<(message: TrustedRaycastViewMessage) => void>()
   const userRaycastListeners = new Set<(message: UserRaycastMessage) => void>()
   const preferenceListeners = new Set<(message: UserRaycastPreferenceViewEvent) => void>()
+  const commandShortcutListeners = new Set<(event: LauncherCommandShortcutViewEvent) => void>()
   let latestPreferenceView: UserRaycastPreferenceViewEvent | undefined
+  let latestCommandShortcutView: LauncherCommandShortcutViewEvent | undefined
   let latestLocale: import('./launcher-contract.ts').LauncherLocale | undefined
   let latestTheme: LauncherThemeProjection | undefined
   const receiveLocale = (_event: unknown, raw: unknown): void => {
@@ -154,6 +160,18 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
     try { message = snapshotUserRaycastPreferenceViewEvent(raw) } catch { return }
     latestPreferenceView = message
     for (const listener of preferenceListeners) { try { listener(message) } catch { /* One view cannot prevent another subscriber from observing revocation. */ } }
+  })
+  ipcRenderer.on?.(LAUNCHER_COMMAND_SHORTCUT_IPC.view, (_event: unknown, raw: unknown, ...extra: unknown[]) => {
+    if (extra.length !== 0) return
+    const event = snapshotLauncherCommandShortcutViewEvent(raw)
+    if (!event) return
+    if (event.type === 'open') latestCommandShortcutView = event
+    else if (latestCommandShortcutView?.type === 'open') {
+      if (latestCommandShortcutView.intentId === event.intentId) latestCommandShortcutView = undefined
+    } else latestCommandShortcutView = event
+    for (const listener of commandShortcutListeners) {
+      try { listener(event) } catch { /* A broken view cannot prevent another from receiving the current frame. */ }
+    }
   })
   const acknowledge = async (channel: string, args?: unknown): Promise<void> => {
     const result = await ipcRenderer.invoke(channel, args)
@@ -329,6 +347,21 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       if (!preview || JSON.stringify(preview.appearance) !== JSON.stringify(appearance)) throw Error('Invalid symbol preview confirmation')
       return preview
     },
+    commandShortcutRefresh: async (value: LauncherCommandShortcutRequest, ...extra: unknown[]): Promise<LauncherCommandShortcutOpenFrame> => {
+      const request = snapshotLauncherCommandShortcutRequest(value)
+      if (extra.length || !request) throw Error('Invalid command shortcut refresh request')
+      const response = snapshotLauncherCommandShortcutViewEvent(await ipcRenderer.invoke(LAUNCHER_COMMAND_SHORTCUT_IPC.refresh, request))
+      if (!response || response.type !== 'open' || response.activation !== 'review'
+        || response.intentId !== request.intentId || response.resultSetId === request.resultSetId) throw Error('Invalid command shortcut refresh confirmation')
+      if (latestCommandShortcutView?.type === 'open' && latestCommandShortcutView.intentId === request.intentId
+        && latestCommandShortcutView.resultSetId === request.resultSetId) latestCommandShortcutView = response
+      return response
+    },
+    commandShortcutDismiss: async (value: LauncherCommandShortcutRequest, ...extra: unknown[]): Promise<void> => {
+      const request = snapshotLauncherCommandShortcutRequest(value)
+      if (extra.length || !request) throw Error('Invalid command shortcut dismiss request')
+      await acknowledge(LAUNCHER_COMMAND_SHORTCUT_IPC.dismiss, request)
+    },
     userRaycastExtensionAppearanceUpdate: async (value: UserRaycastExtensionAppearanceUpdate, ...extra: unknown[]): Promise<UserRaycastStatus> => {
       const request = snapshotUserRaycastExtensionAppearanceUpdate(value)
       if (extra.length || !request) throw Error('Invalid extension icon update')
@@ -430,6 +463,16 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
         if (preferenceListeners.has(listener) && latestPreferenceView === pending) { try { listener(pending) } catch { /* Match live delivery isolation. */ } }
       })
       return () => { preferenceListeners.delete(listener) }
+    },
+    onCommandShortcutView: (listener: (event: LauncherCommandShortcutViewEvent) => void, ...extra: unknown[]): (() => void) => {
+      assertArity('onCommandShortcutView', [listener, ...extra], 1)
+      if (typeof listener !== 'function') throw Error('Invalid command shortcut view listener')
+      commandShortcutListeners.add(listener)
+      const pending = latestCommandShortcutView
+      if (pending) {
+        try { listener(pending) } catch { /* Match live delivery isolation. */ }
+      }
+      return () => { commandShortcutListeners.delete(listener) }
     },
     onUserRaycastView: (listener: (message: UserRaycastMessage) => void): (() => void) => {
       if (typeof listener !== 'function') throw new Error('Invalid extension view listener')

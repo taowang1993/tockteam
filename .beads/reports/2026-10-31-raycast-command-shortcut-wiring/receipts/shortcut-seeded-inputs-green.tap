@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: a validated shortcut seed builds command inputs without a metadata round trip and signals readiness asynchronously
+ok 1 - a validated shortcut seed builds command inputs without a metadata round trip and signals readiness asynchronously
+  ---
+  duration_ms: 40.728334
+  type: 'test'
+  ...
+# Subtest: invalid or mismatched seeds are rejected without falling back to commandInfo
+ok 2 - invalid or mismatched seeds are rejected without falling back to commandInfo
+  ---
+  duration_ms: 4.499
+  type: 'test'
+  ...
+# Subtest: a seed cannot signal ready after clear, replacement selection, or disposal
+ok 3 - a seed cannot signal ready after clear, replacement selection, or disposal
+  ---
+  duration_ms: 9.831333
+  type: 'test'
+  ...
+# Subtest: ordinary metadata still loads and readiness observers cannot invalidate the form
+ok 4 - ordinary metadata still loads and readiness observers cannot invalidate the form
+  ---
+  duration_ms: 6.329667
+  type: 'test'
+  ...
+# Subtest: selected command loads exact metadata, collects only its default action inputs, and validates required values
+ok 5 - selected command loads exact metadata, collects only its default action inputs, and validates required values
+  ---
+  duration_ms: 9.48975
+  type: 'test'
+  ...
+# Subtest: metadata requests are fenced by selection changes and sanitized when invalid or unavailable
+ok 6 - metadata requests are fenced by selection changes and sanitized when invalid or unavailable
+  ---
+  duration_ms: 5.21025
+  type: 'test'
+  ...
+# Subtest: switching targets preserves only bounded non-password drafts and success clears live passwords
+ok 7 - switching targets preserves only bounded non-password drafts and success clears live passwords
+  ---
+  duration_ms: 5.343375
+  type: 'test'
+  ...
+# Subtest: repeated selection is idempotent and same-target lease refresh keeps live passwords and busy state
+ok 8 - repeated selection is idempotent and same-target lease refresh keeps live passwords and busy state
+  ---
+  duration_ms: 4.5455
+  type: 'test'
+  ...
+# Subtest: draft cache is capped at sixteen targets and 64 KiB and never crosses a schema change
+ok 9 - draft cache is capped at sixteen targets and 64 KiB and never crosses a schema change
+  ---
+  duration_ms: 11.938875
+  type: 'test'
+  ...
+# Subtest: a __proto__ argument name survives an in-memory draft switch without becoming a prototype key
+ok 10 - a __proto__ argument name survives an in-memory draft switch without becoming a prototype key
+  ---
+  duration_ms: 4.029333
+  type: 'test'
+  ...
+# Subtest: busy state blocks collection, failed launches retain drafts, and clear discards them
+ok 11 - busy state blocks collection, failed launches retain drafts, and clear discards them
+  ---
+  duration_ms: 5.590125
+  type: 'test'
+  ...
+# Subtest: fallback text is sent only for a row whose explicit marker and metadata both allow fallback
+ok 12 - fallback text is sent only for a row whose explicit marker and metadata both allow fallback
+  ---
+  duration_ms: 3.591792
+  type: 'test'
+  ...
+# Subtest: menu metadata explains that input values, including passwords, are saved on this Mac
+ok 13 - menu metadata explains that input values, including passwords, are saved on this Mac
+  ---
+  duration_ms: 2.522208
+  type: 'test'
+  ...
+# Subtest: field keyboard navigation returns to search at the boundary and Enter respects native editing rules
+ok 14 - field keyboard navigation returns to search at the boundary and Enter respects native editing rules
+  ---
+  duration_ms: 4.060959
+  type: 'test'
+  ...
+# Subtest: command input keyboard navigation stays inside an open dialog
+ok 15 - command input keyboard navigation stays inside an open dialog
+  ---
+  duration_ms: 3.10875
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 381.695959

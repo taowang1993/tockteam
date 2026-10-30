@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "baseCommit": "7e2e8c417c526d347ce0fb75304ae8a61bfe365f",
+  "checkedAt": "2026-10-30T17:26:40.874Z",
+  "files": [
+    {
+      "path": "scripts/user-raycast-root-search-proof.mjs",
+      "bytes": 5892,
+      "sha256": "5f5f20d9cd14cf7537fce241b09024e73275797efc2255077148f4d5673c320b"
+    },
+    {
+      "path": "src/launcher-actions.ts",
+      "bytes": 20449,
+      "sha256": "f6eb80a45f97e4263a7af2934fe8cceb1de0b5e991838b4089eda9d30bf1d833"
+    },
+    {
+      "path": "src/launcher-command-inputs.ts",
+      "bytes": 11063,
+      "sha256": "6b8df77edbb6598677963ef717aded2df9ca6128cd263752fddeebaf0d2cd676"
+    },
+    {
+      "path": "src/launcher-command-shortcut-contract.ts",
+      "bytes": 5853,
+      "sha256": "3d897fb67b84d672507bc33fb2f24516e9d07696d77010c1317d139c7260912f"
+    },
+    {
+      "path": "src/launcher-command-shortcut-intents.ts",
+      "bytes": 14854,
+      "sha256": "c792c5f6c1b2c969072c408fe367ae2c1134f4387ea86ba8b7f62b3c276ab381"
+    },
+    {
+      "path": "src/launcher-command-shortcut-ipc.ts",
+      "bytes": 2605,
+      "sha256": "57b1f0c4b8820dfb1abda18b0e9a2ca89616bfaf8c3c1e0f60d6216886281999"
+    },
+    {
+      "path": "src/launcher-command-shortcut-registrations.ts",
+      "bytes": 6622,
+      "sha256": "d9cc68c9c0c0e50471d72af51317472327e6844ea30876318dba08e3629e24b6"
+    },
+    {
+      "path": "src/launcher-command-shortcuts.ts",
+      "bytes": 5980,
+      "sha256": "470c17404408d95bd9b881d92a1e182d4c9f14965026240a769ca66f8bcac02f"
+    },
+    {
+      "path": "src/launcher-core-search.ts",
+      "bytes": 32448,
+      "sha256": "c348a1955caa25e3488efbd15cc3ce49f2b7bae57f59934621e981f8395bdb0b"
+    },
+    {
+      "path": "src/launcher-ipc.ts",
+      "bytes": 9669,
+      "sha256": "079f5d552eb8e0ff55e3ef69db72eeb572b72588bffe5fe44fef1d7fd130b4a7"
+    },
+    {
+      "path": "src/launcher-preload-bridge.ts",
+      "bytes": 38542,
+      "sha256": "f2cc9e9ac5746fb846761aea47f33bfa5a15698268fbd1dcd167690165d2cdb7"
+    },
+    {
+      "path": "src/launcher-window-controller.ts",
+      "bytes": 17477,
+      "sha256": "e791c3162369e4393b65bee924d73265a02194c3a422fa9b69de64e6adf1fcc0"
+    },
+    {
+      "path": "src/launcher.ts",
+      "bytes": 83986,
+      "sha256": "86fdcf5f67a9518fd8768800b23ad2c6c0f572313df7622c668852305160b72b"
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 299116,
+      "sha256": "9001a691f5b9486f905989a18fc6353b529f123f08b8f5f80517def5238cbeb4"
+    },
+    {
+      "path": "src/user-raycast-install-selection.ts",
+      "bytes": 33077,
+      "sha256": "e56fe6d88e62ea57a92ddd8c89febd0b94e568cbc86b8195423e52bddc4d0e86"
+    },
+    {
+      "path": "src/user-raycast-launcher-search.ts",
+      "bytes": 18163,
+      "sha256": "4afa402847be70eef6f4261457c36754f1b11c79ef1533cfa5acb9ff83607234"
+    },
+    {
+      "path": "tests/launcher-command-inputs.test.ts",
+      "bytes": 20902,
+      "sha256": "2de4ce15f53d7fa35e90f0fc3af1d8e8f0a9ee99dccdb95ffe3a7777812f5d57"
+    },
+    {
+      "path": "tests/launcher-command-shortcut-intent-lifecycle.test.ts",
+      "bytes": 16086,
+      "sha256": "e3f28aa9d671381387eb450c5b64094f3f9bb6bf92767fb0a7c75856410fb141"
+    },
+    {
+      "path": "tests/launcher-command-shortcut-ipc.test.ts",
+      "bytes": 6489,
+      "sha256": "3a9e4a44339ce715da5d5e193920c113089a2ff70c54148aac59d3597f57be9f"
+    },
+    {
+      "path": "tests/launcher-command-shortcut-main.test.ts",
+      "bytes": 19912,
+      "sha256": "8c48904d453f83c083f7a157d6dbf6fafa398096550abc0f0be54629cba170a6"
+    },
+    {
+      "path": "tests/launcher-command-shortcut-preload.test.ts",
+      "bytes": 7133,
+      "sha256": "4f0e4761e5b4571a60b3353d1a3ef3f3b91749df92a63b65887a73268c16b258"
+    },
+    {
+      "path": "tests/launcher-command-shortcut-roundtrip.test.ts",
+      "bytes": 24516,
+      "sha256": "37d5894ab156f07d8dab79c78e9f25dd29bc67c4666ddc58de74c9e3715c5eb1"
+    },
+    {
+      "path": "tests/launcher-preload-bridge.test.ts",
+      "bytes": 8233,
+      "sha256": "6a5a00c37bb69ee052d607128dcfb17ce25574440c42b85839787f30c016181f"
+    },
+    {
+      "path": "tests/launcher-window-controller.test.ts",
+      "bytes": 35712,
+      "sha256": "37a333c0813c1474399b18143b22973fc6750f1ed6e0fa715c02b62e4f59059e"
+    },
+    {
+      "path": "tests/user-raycast-extension-icons-main.test.ts",
+      "bytes": 26897,
+      "sha256": "51c3fad379ca5dd2505754042ecdf4499cee07a133b3d9cfe06f6aff7583eba3"
+    },
+    {
+      "path": "tests/user-raycast-fallback-main.test.ts",
+      "bytes": 5816,
+      "sha256": "2bb44e4980eb2dd341c262fc4d4113224ffabe4290e8075ceee65184cbba37d1"
+    },
+    {
+      "path": "tests/user-raycast-preferences-editor-owner.test.ts",
+      "bytes": 19370,
+      "sha256": "b163a1ecea97eaf32bf5575592076c79d83456e6fd7ba14dcaf05046b984f02f"
+    },
+    {
+      "path": "tests/user-raycast-root-command-owner.test.ts",
+      "bytes": 9944,
+      "sha256": "eda67a205d2402fd33bd30567b5aa9d95ead57212de0f7e77081bf2af86c3f56"
+    },
+    {
+      "path": "tests/user-raycast-root-refresh-actions-main.test.ts",
+      "bytes": 8198,
+      "sha256": "e03a3bf5eb4970c3d861a56b13cde89d8e433215605341ff2d6260b94865f612"
+    },
+    {
+      "path": "tests/user-raycast-root-refresh-now-main.test.ts",
+      "bytes": 8131,
+      "sha256": "b56f2d3bce64b77e9b3f87e995d6ab57c92a6783cd583f0b64759f100df45d30"
+    },
+    {
+      "path": "tests/user-raycast-shortcut-availability.test.ts",
+      "bytes": 7863,
+      "sha256": "e5cb550341d16e704ef77a50ebb579d3280fb7f4d82e6ad15cf8f56be5550951"
+    },
+    {
+      "path": "tests/user-raycast-window-proof.test.ts",
+      "bytes": 27426,
+      "sha256": "172207c49e0ae1844d076ed726bece19051157686f9fab40ff2ac5972aacb4d4"
+    }
+  ]
+}

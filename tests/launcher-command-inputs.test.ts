@@ -21,14 +21,70 @@ const item = (id: string, actionId: string, commandInput: 'command' | 'fallback'
   id, name: id, description: id, sourceExtension: 'User Extensions', commandInput,
   defaultAction: { actionId, description: 'Open Command' },
 })
-function fixture(t: TestContext, commandInfo: (actionId: string, resultSetId: string) => Promise<UserRaycastRootCommandInfo>) {
+function fixture(t: TestContext, commandInfo: (actionId: string, resultSetId: string) => Promise<UserRaycastRootCommandInfo>, onReady?: (item: LauncherPublicResultItem, resultSetId: string, info: UserRaycastRootCommandInfo) => void) {
   const dom = new JSDOM('<!doctype html><body><input aria-label="Search Extension" value="typed query"></body>', { pretendToBeVisual: true })
   const document = dom.window.document as Document, search = document.querySelector<HTMLInputElement>('input')!
   const submitted: unknown[] = [], bridge = { commandInfo } as unknown as Pick<LauncherPreloadBridge, 'commandInfo'>
-  const inputs = createLauncherCommandInputs({ document, search, bridge, submit: () => submitted.push('submit') })
+  const inputs = createLauncherCommandInputs({ document, search, bridge, submit: () => submitted.push('submit'), ...(onReady ? { onReady } : {}) })
   document.body.append(inputs.element); t.after(() => { inputs.dispose(); dom.window.close() })
   return { dom, document, search, inputs, submitted }
 }
+
+test('a validated shortcut seed builds command inputs without a metadata round trip and signals readiness asynchronously', async t => {
+  let metadataCalls = 0
+  const ready: Array<[LauncherPublicResultItem, string, UserRaycastRootCommandInfo]> = []
+  const f = fixture(t, async () => { metadataCalls++; throw Error('seed must avoid commandInfo') }, (selected, resultSetId, value) => ready.push([selected, resultSetId, value]))
+  const selected = item('user-raycast:legacy:search', 'shortcut-action')
+  f.inputs.select(selected, 'launcher-results:9', info())
+  assert.equal(metadataCalls, 0)
+  assert.equal(ready.length, 0, 'readiness cannot run reentrantly during selection')
+  await Promise.resolve()
+  assert.equal(ready.length, 1)
+  assert.equal(ready[0]![0], selected)
+  assert.equal(ready[0]![1], 'launcher-results:9')
+  assert.equal(ready[0]![2].launch.command, 'search')
+  f.document.querySelector<HTMLInputElement>('[name="query"]')!.value = 'seeded input'
+  assert.deepEqual(f.inputs.collect('shortcut-action'), { arguments: { query: 'seeded input', secret: '' } })
+})
+
+test('invalid or mismatched seeds are rejected without falling back to commandInfo', async t => {
+  let calls = 0, ready = 0
+  const f = fixture(t, async () => { calls++; return info() }, () => { ready++ })
+  f.inputs.select(item('user-raycast:legacy:other', 'wrong-command'), 'launcher-results:1', info())
+  await Promise.resolve()
+  assert.equal(calls, 0)
+  assert.equal(ready, 0)
+  assert.match(f.inputs.element.textContent!, /unavailable/i)
+  f.inputs.select(item('user-raycast:legacy:search', 'fallback-seed', 'fallback'), 'launcher-results:2', info({ fallback: true }))
+  await Promise.resolve()
+  assert.equal(calls, 0)
+  assert.equal(ready, 0)
+  assert.match(f.inputs.element.textContent!, /unavailable/i)
+})
+
+test('a seed cannot signal ready after clear, replacement selection, or disposal', async t => {
+  for (const retire of ['clear', 'replace', 'dispose'] as const) {
+    const ready: string[] = []
+    const f = fixture(t, async () => info(), selected => ready.push(selected.defaultAction!.actionId))
+    f.inputs.select(item('user-raycast:legacy:search', `${retire}-old`), 'launcher-results:1', info())
+    if (retire === 'clear') f.inputs.clear()
+    else if (retire === 'replace') f.inputs.select(item('user-raycast:legacy:search', 'replacement'), 'launcher-results:2', info())
+    else f.inputs.dispose()
+    await Promise.resolve()
+    assert.deepEqual(ready, retire === 'replace' ? ['replacement'] : [], `${retire} retires the old readiness callback`)
+  }
+})
+
+test('ordinary metadata still loads and readiness observers cannot invalidate the form', async t => {
+  const ready: string[] = []
+  const f = fixture(t, async () => info(), selected => { ready.push(selected.defaultAction!.actionId); throw Error('observer') })
+  f.inputs.select(item('user-raycast:legacy:search', 'normal'), 'launcher-results:1')
+  await flush()
+  assert.deepEqual(ready, ['normal'])
+  assert.ok(f.document.querySelector('[name="query"]'))
+  f.document.querySelector<HTMLInputElement>('[name="query"]')!.value = 'normal input'
+  assert.deepEqual(f.inputs.collect('normal'), { arguments: { query: 'normal input', secret: '' } })
+})
 
 test('selected command loads exact metadata, collects only its default action inputs, and validates required values', async t => {
   const calls: unknown[] = []
@@ -218,4 +274,24 @@ test('field keyboard navigation returns to search at the boundary and Enter resp
   query.dispatchEvent(composing); assert.equal(composing.defaultPrevented, false); assert.deepEqual(f.submitted, [])
   const enter = new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
   query.dispatchEvent(enter); assert.equal(enter.defaultPrevented, true); assert.deepEqual(f.submitted, ['submit'])
+})
+
+test('command input keyboard navigation stays inside an open dialog', async t => {
+  const f = fixture(t, async () => info())
+  const dialog = f.document.createElement('dialog')
+  dialog.setAttribute('open', '')
+  f.document.body.append(dialog)
+  dialog.append(f.inputs.element)
+  f.inputs.select(item('user-raycast:legacy:search', 'dialog-action'), 'launcher-results:1')
+  await flush()
+  const query = f.document.querySelector<HTMLInputElement>('[name="query"]')!
+  query.focus(); query.setSelectionRange(0, 0)
+  const left = new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true })
+  query.dispatchEvent(left)
+  assert.equal(left.defaultPrevented, false)
+  assert.equal(f.document.activeElement, query)
+  const tab = new f.dom.window.KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true })
+  query.dispatchEvent(tab)
+  assert.equal(tab.defaultPrevented, false)
+  assert.equal(f.document.activeElement, query)
 })

@@ -4,6 +4,7 @@ import { createTrustedRaycastView } from './trusted-raycast-renderer.ts'
 import { createUserRaycastView } from './user-raycast-renderer.ts'
 import { createUserRaycastPreferencesDialog } from './launcher-user-raycast-preferences.ts'
 import { createLauncherCommandInputs } from './launcher-command-inputs.ts'
+import type { LauncherCommandShortcutOpenFrame, LauncherCommandShortcutViewEvent } from './launcher-command-shortcut-contract.ts'
 import { isUserRaycastViewMessage } from './user-raycast-contract.ts'
 import { createTrustedRaycastFirstUseView, createTrustedRaycastTrustView } from './trusted-raycast-trust-view.ts'
 import { trustedRaycastCommands, trustedRaycastSetupId, trustedRaycastAssetUrl, TRUSTED_RAYCAST_TRUST_RESULT_ID } from './trusted-raycast-catalog.ts'
@@ -283,6 +284,8 @@ async function bootstrap(): Promise<void> {
   let invoking = false
   let invokingWorkflow = false
   let invokingInstalledCommand = false
+  let commandShortcut: LauncherCommandShortcutOpenFrame | undefined
+  let commandShortcutEpoch = 0, shortcutAutomaticAction = '', shortcutUnavailable = false
   let installedInvocationView: ReturnType<typeof createUserRaycastView> | undefined
   let installedInvocationSession: string | undefined
   let userFeedback: ReturnType<typeof createUserRaycastView> | undefined
@@ -415,6 +418,7 @@ async function bootstrap(): Promise<void> {
   )
 
   const restoreSearchFocus = (): void => {
+    if (shortcutDialog.open) { if (!commandInputs.focusFirst()) shortcutRun.focus(); return }
     if (firstUseView !== undefined) { firstUseView.focus(); return }
     if (trustedView !== undefined) { trustedView.focus(); return }
     if (userView !== undefined) { userView.focus(); return }
@@ -431,11 +435,83 @@ async function bootstrap(): Promise<void> {
   const commandInputs = createLauncherCommandInputs({ document, search, bridge, submit: () => {
     const item = selectedItem()
     if (item) void invoke(item.defaultAction)
+  }, onReady: (item, resultSetId) => {
+    const frame = commandShortcut
+    if (!frame || frame.resultSetId !== resultSetId || frame.item.defaultAction.actionId !== item.defaultAction.actionId) return
+    if (frame.activation === 'automatic' && !shortcutUnavailable && shortcutAutomaticAction !== item.defaultAction.actionId) {
+      shortcutAutomaticAction = item.defaultAction.actionId
+      void invoke(item.defaultAction)
+    } else if (shortcutDialog.open) { if (!commandInputs.focusFirst()) shortcutRun.focus() }
   } })
   const commandPanel = document.createElement('div')
   commandPanel.dataset.launcherCommandPanel = 'true'; commandPanel.hidden = true
   commandInputs.element.classList.add('px-5', 'pb-3')
   commandPanel.append(commandInputs.element); searchForm.after(commandPanel)
+  const shortcutDialog = document.createElement('dialog'), shortcutHeading = document.createElement('h2'), shortcutMessage = document.createElement('p')
+  shortcutDialog.dataset.launcherCommandShortcut = 'true'
+  shortcutDialog.className = 'm-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-border bg-background p-4 text-foreground shadow-xl backdrop:bg-black/40'
+  shortcutHeading.id = 'launcher-command-shortcut-heading'; shortcutHeading.className = 'm-0 break-words text-lg font-semibold'; shortcutHeading.tabIndex = -1
+  shortcutDialog.setAttribute('aria-labelledby', shortcutHeading.id)
+  shortcutMessage.className = 'my-3 text-sm text-muted-foreground'; shortcutMessage.setAttribute('role', 'status'); shortcutMessage.setAttribute('aria-live', 'polite')
+  const shortcutButtons = document.createElement('div'); shortcutButtons.className = 'mt-4 flex justify-end gap-2'
+  const shortcutCancel = document.createElement('button'), shortcutRun = document.createElement('button')
+  for (const button of [shortcutCancel, shortcutRun]) {
+    button.type = 'button'; button.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+  }
+  shortcutCancel.textContent = 'Cancel'; shortcutCancel.dataset.commandShortcutCancel = 'true'; shortcutRun.dataset.commandShortcutRun = 'true'
+  shortcutButtons.append(shortcutCancel, shortcutRun); shortcutDialog.append(shortcutHeading, shortcutMessage, shortcutButtons); root.append(shortcutDialog)
+  let closingShortcutDialog = false, shortcutPreviousFocus: HTMLElement | null = null
+  const closeCommandShortcut = (notify: boolean): Promise<void> => {
+    const frame = commandShortcut
+    if (!frame) return Promise.resolve()
+    commandShortcut = undefined; commandShortcutEpoch++; shortcutAutomaticAction = ''; shortcutUnavailable = false
+    revision++; pendingImageSearchRevision = 0; pendingResultImagePatches.clear()
+    closingShortcutDialog = true
+    try { if (shortcutDialog.open) shortcutDialog.close() } finally { closingShortcutDialog = false }
+    commandInputs.clear(); commandInputs.element.classList.add('px-5', 'pb-3'); commandPanel.append(commandInputs.element)
+    if (currentResultSetId === frame.resultSetId) {
+      currentItems = []; currentSections = []; currentResultSetId = ''; selectedItemId = ''; renderResults()
+    }
+    const focus = shortcutPreviousFocus; shortcutPreviousFocus = null
+    if (focus?.isConnected) focus.focus()
+    return notify ? bridge.commandShortcutDismiss({ intentId: frame.intentId, resultSetId: frame.resultSetId }) : Promise.resolve()
+  }
+  const cancelCommandShortcut = (): void => {
+    if (!commandShortcut) return
+    void closeCommandShortcut(true).then(() => {
+      if (!commandShortcut && !workflowInteractionBlocked()) void renderSearch(search.value).then(restoreSearchFocus)
+    }).catch(() => setStatus('The command inputs could not be closed. Use the shortcut again.', 'error'))
+  }
+  const presentCommandShortcut = (frame: LauncherCommandShortcutOpenFrame): void => {
+    if (workflowInteractionBlocked()) { void bridge.commandShortcutDismiss({ intentId: frame.intentId, resultSetId: frame.resultSetId }).catch(() => {}); return }
+    const wasOpen = shortcutDialog.open
+    if (!wasOpen) shortcutPreviousFocus = document.activeElement as HTMLElement | null
+    commandShortcut = frame; commandShortcutEpoch++; shortcutAutomaticAction = ''; shortcutUnavailable = false
+    revision++; pendingImageSearchRevision = 0; pendingResultImagePatches.clear()
+    currentSections = [{ id: 'commands', items: [{ ...frame.item }] }]; currentItems = currentSections.flatMap(section => section.items)
+    currentResultSetId = frame.resultSetId; selectedItemId = frame.item.id
+    actionMenuOpen = false; historyOpen = false; historyPanel.hidden = true; historyToggle.setAttribute('aria-expanded', 'false')
+    shortcutHeading.textContent = frame.item.name; shortcutRun.textContent = frame.item.defaultAction.description; shortcutRun.disabled = false
+    shortcutMessage.textContent = frame.activation === 'review' && !frame.info.launch.arguments.length ? 'Review this command before running it.' : 'Enter the command inputs, then run it.'
+    renderResults()
+    if (frame.activation === 'review' || frame.info.launch.arguments.length) {
+      commandInputs.element.classList.remove('px-5', 'pb-3'); shortcutButtons.before(commandInputs.element)
+      try { if (!shortcutDialog.open) shortcutDialog.showModal(); shortcutHeading.focus() }
+      catch { cancelCommandShortcut() }
+    } else if (wasOpen) {
+      closingShortcutDialog = true
+      try { shortcutDialog.close() } finally { closingShortcutDialog = false }
+      commandPanel.append(commandInputs.element)
+    }
+  }
+  shortcutRun.addEventListener('click', () => { if (commandShortcut && !shortcutUnavailable) void invoke(commandShortcut.item.defaultAction) })
+  shortcutCancel.addEventListener('click', cancelCommandShortcut)
+  shortcutDialog.addEventListener('cancel', event => { event.preventDefault(); cancelCommandShortcut() })
+  shortcutDialog.addEventListener('close', () => { if (!closingShortcutDialog) cancelCommandShortcut() })
+  shortcutDialog.addEventListener('keydown', event => {
+    event.stopPropagation()
+    if (event.key === 'Escape' && !event.isComposing) { event.preventDefault(); cancelCommandShortcut() }
+  })
   window.addEventListener('pagehide', () => { commandInputs.dispose(); userFeedback?.dispose() }, { once: true })
   document.addEventListener('visibilitychange', () => { if (document.hidden) commandInputs.clear() })
 
@@ -702,6 +778,7 @@ async function bootstrap(): Promise<void> {
   }
 
   focusSearchHandler = (): void => {
+    if (commandShortcut) { restoreSearchFocus(); return }
     if (userView && userHudOwner?.suspended) { userView.focus(); return }
     // Hiding revoked the main-owned child; its old view cannot be resumed.
     if (trustedView || trustedOpening || trustedInvocation || firstUseView || userView) { closeLocalTool(); return }
@@ -748,6 +825,8 @@ async function bootstrap(): Promise<void> {
 
   const invoke = async (action: LauncherPublicAction): Promise<void> => {
     if (invoking || workflowInteractionBlocked()) return
+    const invocationShortcut = commandShortcut?.item.defaultAction.actionId === action.actionId ? commandShortcut : undefined
+    if (invocationShortcut && shortcutUnavailable) return
     const candidate = selectedItem()
     const fallbackResult = currentSections.some(section => section.id === 'fallbacks' && section.items.some(item => item.id === candidate?.id))
     const commandInput = commandInputs.collect(action.actionId, search.value)
@@ -784,6 +863,7 @@ async function bootstrap(): Promise<void> {
     invoking = true
     invokingWorkflow = isWorkflowAction
     invokingInstalledCommand = isInstalledCommand
+    if (invocationShortcut) shortcutRun.disabled = true
     installedInvocationView = undefined; installedInvocationSession = undefined
     commandInputs.setBusy(isInstalledCommand)
     if (invokingWorkflow || invokingInstalledCommand) {
@@ -814,7 +894,7 @@ async function bootstrap(): Promise<void> {
       activeCancellation = Object.freeze({ actionId: action.actionId, resultSetId: invocationResultSetId })
       renderDetails()
     }
-    const historyPending = fallbackResult ? Promise.resolve() : rememberSearch()
+    const historyPending = fallbackResult || invocationShortcut ? Promise.resolve() : rememberSearch()
     setStatus(messages().invoking(action.description), 'muted')
     try {
       await historyPending
@@ -835,6 +915,16 @@ async function bootstrap(): Promise<void> {
       }
       if (sequence !== toolSequence) return
       if (!result.ok) {
+        if (invocationShortcut) {
+          if (commandShortcut !== invocationShortcut) return
+          const epoch = commandShortcutEpoch
+          const refreshed = await bridge.commandShortcutRefresh({ intentId: invocationShortcut.intentId, resultSetId: invocationShortcut.resultSetId })
+          if (commandShortcut !== invocationShortcut || commandShortcutEpoch !== epoch) return
+          commandInputs.clearPasswords()
+          presentCommandShortcut(refreshed)
+          shortcutMessage.textContent = 'These inputs were refreshed. Review them and run the command again.'
+          return
+        }
         const refreshed = await renderSearch(search.value)
         if (refreshed) setStatus(messages().refreshed, 'muted')
         restoreSearchFocus()
@@ -842,8 +932,14 @@ async function bootstrap(): Promise<void> {
       }
       if (isInstalledCommand) {
         commandInputs.succeeded()
+        if (invocationShortcut && commandShortcut === invocationShortcut) await closeCommandShortcut(false)
         const startedView = currentInstalledInvocationView()
         if (startedView) { startedView.focus(); return }
+      }
+      if (invocationShortcut) {
+        if (!commandShortcut) await renderSearch(search.value)
+        restoreSearchFocus()
+        return
       }
       if (trustedView !== undefined) { trustedView.focus(); return }
       if (setupCommand) { openFirstUse(setupCommand.extensionId); return }
@@ -879,6 +975,18 @@ async function bootstrap(): Promise<void> {
         }
         commandInputs.failed()
       } else search.value = invocationSearchTerm(action)
+      if (invocationShortcut) {
+        if (commandShortcut === invocationShortcut) {
+          shortcutUnavailable = true; shortcutRun.disabled = true
+          shortcutMessage.textContent = 'Could not run this command. Use the shortcut again to retry.'
+          if (!shortcutDialog.open) {
+            commandInputs.element.classList.remove('px-5', 'pb-3'); shortcutButtons.before(commandInputs.element)
+            try { shortcutDialog.showModal(); shortcutCancel.focus() } catch { cancelCommandShortcut() }
+          }
+        }
+        setStatus(messages().invokeFailed(action.description), 'error')
+        return
+      }
       await renderSearch(search.value).catch(() => undefined)
       setStatus(cancellationRequested && isWorkflowAction ? messages().canceled : messages().invokeFailed(action.description), cancellationRequested && isWorkflowAction ? 'muted' : 'error')
       restoreSearchFocus()
@@ -895,6 +1003,7 @@ async function bootstrap(): Promise<void> {
         cancellationRequested = false
         setWorkflowBusy(false)
         renderDetails()
+        if (invocationShortcut && !commandShortcut && currentResultSetId === '') void renderSearch(search.value)
       }
     }
   }
@@ -1010,7 +1119,7 @@ async function bootstrap(): Promise<void> {
     details.replaceChildren()
     footerSelection.replaceChildren()
     const item = selectedItem()
-    commandInputs.select(item, currentResultSetId)
+    commandInputs.select(item, currentResultSetId, commandShortcut?.resultSetId === currentResultSetId ? commandShortcut.info : undefined)
     commandPanel.hidden = activeLocalTool !== undefined || item?.commandInput === undefined
     if (item === undefined) return
     const displayName = item.sourceExtension === 'Calculator' && item.id === 'calculator:instantResult'
@@ -1282,6 +1391,10 @@ async function bootstrap(): Promise<void> {
   async function renderSearch(term: string, ownedCommandUpdate = false): Promise<boolean> {
     const blocked = () => workflowInteractionBlocked() && !(ownedCommandUpdate && invokingInstalledCommand && !invokingWorkflow && activeCancellation === undefined && !cancellationPending)
     if (blocked()) return false
+    if (commandShortcut) {
+      try { await closeCommandShortcut(true) } catch { return false }
+      if (blocked() || commandShortcut) return false
+    }
     const currentRevision = ++revision
     pendingImageSearchRevision = currentRevision
     pendingResultImagePatches.clear()
@@ -1542,9 +1655,18 @@ async function bootstrap(): Promise<void> {
   })
 
   renderHistory()
-  await renderSearch('')
+  const stopShortcutView = bridge.onCommandShortcutView?.((event: LauncherCommandShortcutViewEvent) => {
+    if (event.type === 'open') presentCommandShortcut(event)
+    else if (commandShortcut?.intentId === event.intentId) {
+      void closeCommandShortcut(false).then(() => {
+        if (!commandShortcut && !workflowInteractionBlocked()) void renderSearch(search.value).then(restoreSearchFocus)
+      })
+    }
+  })
+  window.addEventListener('pagehide', () => { stopShortcutView?.(); void closeCommandShortcut(false) }, { once: true })
+  if (!commandShortcut) await renderSearch('')
   setReady(true)
-  search.focus()
+  if (!commandShortcut) search.focus()
 }
 
 setReady(false)

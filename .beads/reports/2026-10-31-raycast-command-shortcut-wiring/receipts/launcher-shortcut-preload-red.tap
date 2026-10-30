@@ -1,0 +1,264 @@
+TAP version 13
+# Subtest: refresh and dismiss use exact channels, validate snapshots, and require a new review frame
+not ok 1 - refresh and dismiss use exact channels, validate snapshots, and require a new review frame
+  ---
+  duration_ms: 0.674833
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:28:1'
+  failureType: 'testCodeFailure'
+  error: 'bridge.commandShortcutRefresh is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:31:40)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: refresh rejects stale identity, reused result set, automatic activation, and malformed dismissal acknowledgements
+not ok 2 - refresh rejects stale identity, reused result set, automatic activation, and malformed dismissal acknowledgements
+  ---
+  duration_ms: 0.1385
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:44:1'
+  failureType: 'testCodeFailure'
+  error: 'bridge.commandShortcutRefresh is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:53:48
+    waitForActual (node:assert:632:21)
+    strict.rejects (node:assert:769:31)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:53:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: view events are validated, frozen, isolated per subscriber, and can replay the latest open
+not ok 3 - view events are validated, frozen, isolated per subscriber, and can replay the latest open
+  ---
+  duration_ms: 1.7115
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(receive)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:62:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: stale closes do not erase newer buffered opens and matching close suppresses replay
+not ok 4 - stale closes do not erase newer buffered opens and matching close suppresses replay
+  ---
+  duration_ms: 0.199167
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:79:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(receive)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:82:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: malformed and extra-argument view events are ignored without getter execution
+not ok 5 - malformed and extra-argument view events are ignored without getter execution
+  ---
+  duration_ms: 0.197208
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:97:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(receive)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:100:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 6 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 0.794125
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+not ok 7 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 0.666209
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-preload-bridge.test.ts:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'cancelAction',
+        'commandInfo',
+    -   'commandShortcutDismiss',
+    -   'commandShortcutRefresh',
+        'dismiss',
+        'getLocalExtensionSettings',
+        'getSurfaceSettings',
+        'getTheme',
+        'getTrustedRaycastTrust',
+        'invokeAction',
+    -   'onCommandShortcutView',
+        'onLocale',
+        'onResultImages',
+        'onTheme',
+        'onTrustedRaycastView',
+        'onUserRaycastPreferencesView',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'cancelAction'
+    1: 'commandInfo'
+    2: 'commandShortcutDismiss'
+    3: 'commandShortcutRefresh'
+    4: 'dismiss'
+    5: 'getLocalExtensionSettings'
+    6: 'getSurfaceSettings'
+    7: 'getTheme'
+    8: 'getTrustedRaycastTrust'
+    9: 'invokeAction'
+    10: 'onCommandShortcutView'
+    11: 'onLocale'
+    12: 'onResultImages'
+    13: 'onTheme'
+    14: 'onTrustedRaycastView'
+    15: 'onUserRaycastPreferencesView'
+    16: 'onUserRaycastView'
+    17: 'openSettings'
+    18: 'recordSearch'
+    19: 'search'
+    20: 'trustedRaycastClose'
+    21: 'trustedRaycastEvent'
+    22: 'trustedRaycastFirstUse'
+    23: 'trustedRaycastTrustAction'
+    24: 'userRaycastApprove'
+    25: 'userRaycastChoose'
+    26: 'userRaycastClose'
+    27: 'userRaycastCommandAliasUpdate'
+    28: 'userRaycastCommandVisibilityUpdate'
+    29: 'userRaycastEvent'
+    30: 'userRaycastExtensionAppearanceUpdate'
+    31: 'userRaycastExtensionVisibilityUpdate'
+    32: 'userRaycastLauncherVisibilityUpdate'
+    33: 'userRaycastMutate'
+    34: 'userRaycastOpen'
+    35: 'userRaycastPreferencesDismiss'
+    36: 'userRaycastPreferencesGet'
+    37: 'userRaycastPreferencesPick'
+    38: 'userRaycastPreferencesPresented'
+    39: 'userRaycastPreferencesUpdate'
+    40: 'userRaycastSavedTextActionRemove'
+    41: 'userRaycastSelect'
+    42: 'userRaycastSourceBuild'
+    43: 'userRaycastSourcePrepare'
+    44: 'userRaycastState'
+    45: 'userRaycastSymbolCatalog'
+    46: 'userRaycastSymbolPreview'
+  actual:
+    0: 'cancelAction'
+    1: 'commandInfo'
+    2: 'dismiss'
+    3: 'getLocalExtensionSettings'
+    4: 'getSurfaceSettings'
+    5: 'getTheme'
+    6: 'getTrustedRaycastTrust'
+    7: 'invokeAction'
+    8: 'onLocale'
+    9: 'onResultImages'
+    10: 'onTheme'
+    11: 'onTrustedRaycastView'
+    12: 'onUserRaycastPreferencesView'
+    13: 'onUserRaycastView'
+    14: 'openSettings'
+    15: 'recordSearch'
+    16: 'search'
+    17: 'trustedRaycastClose'
+    18: 'trustedRaycastEvent'
+    19: 'trustedRaycastFirstUse'
+    20: 'trustedRaycastTrustAction'
+    21: 'userRaycastApprove'
+    22: 'userRaycastChoose'
+    23: 'userRaycastClose'
+    24: 'userRaycastCommandAliasUpdate'
+    25: 'userRaycastCommandVisibilityUpdate'
+    26: 'userRaycastEvent'
+    27: 'userRaycastExtensionAppearanceUpdate'
+    28: 'userRaycastExtensionVisibilityUpdate'
+    29: 'userRaycastLauncherVisibilityUpdate'
+    30: 'userRaycastMutate'
+    31: 'userRaycastOpen'
+    32: 'userRaycastPreferencesDismiss'
+    33: 'userRaycastPreferencesGet'
+    34: 'userRaycastPreferencesPick'
+    35: 'userRaycastPreferencesPresented'
+    36: 'userRaycastPreferencesUpdate'
+    37: 'userRaycastSavedTextActionRemove'
+    38: 'userRaycastSelect'
+    39: 'userRaycastSourceBuild'
+    40: 'userRaycastSourcePrepare'
+    41: 'userRaycastState'
+    42: 'userRaycastSymbolCatalog'
+    43: 'userRaycastSymbolPreview'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-preload-bridge.test.ts:45:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 1
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.920625

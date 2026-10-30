@@ -1,0 +1,14 @@
+✔ refresh and dismiss use exact channels, validate snapshots, and require a new review frame (1.555791ms)
+✔ refresh rejects stale identity, reused result set, automatic activation, and malformed dismissal acknowledgements (0.41625ms)
+✔ view events are validated, frozen, isolated per subscriber, and can replay the latest open (0.161667ms)
+✔ stale closes do not erase newer buffered opens and matching close suppresses replay (0.148583ms)
+✔ refresh advances late replay only for its still-current cached frame and cannot revive a closed or replaced intent (0.458417ms)
+✔ malformed and extra-argument view events are ignored without getter execution (0.15375ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.346833

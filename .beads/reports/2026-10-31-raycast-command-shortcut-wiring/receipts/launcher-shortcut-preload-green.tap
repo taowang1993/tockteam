@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: refresh and dismiss use exact channels, validate snapshots, and require a new review frame
+ok 1 - refresh and dismiss use exact channels, validate snapshots, and require a new review frame
+  ---
+  duration_ms: 1.627584
+  type: 'test'
+  ...
+# Subtest: refresh rejects stale identity, reused result set, automatic activation, and malformed dismissal acknowledgements
+ok 2 - refresh rejects stale identity, reused result set, automatic activation, and malformed dismissal acknowledgements
+  ---
+  duration_ms: 0.47175
+  type: 'test'
+  ...
+# Subtest: view events are validated, frozen, isolated per subscriber, and can replay the latest open
+ok 3 - view events are validated, frozen, isolated per subscriber, and can replay the latest open
+  ---
+  duration_ms: 0.232041
+  type: 'test'
+  ...
+# Subtest: stale closes do not erase newer buffered opens and matching close suppresses replay
+ok 4 - stale closes do not erase newer buffered opens and matching close suppresses replay
+  ---
+  duration_ms: 0.174791
+  type: 'test'
+  ...
+# Subtest: malformed and extra-argument view events are ignored without getter execution
+ok 5 - malformed and extra-argument view events are ignored without getter execution
+  ---
+  duration_ms: 0.196833
+  type: 'test'
+  ...
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 6 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 0.827292
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 7 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 1.503917
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.142416

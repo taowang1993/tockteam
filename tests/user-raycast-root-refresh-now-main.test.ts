@@ -7,6 +7,7 @@ import ts from 'typescript'
 import { LauncherActionStore, launcherActionCompletion, normalizeLauncherActionResult } from '../src/launcher-actions.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER } from '../src/user-raycast-launcher-search.ts'
+import { USER_RAYCAST_SHORTCUT_HANDLER } from '../src/launcher-command-shortcut-intents.ts'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 import { untilUserRaycastRefresh, userRaycastRefreshClock } from './fixtures/user-raycast-refresh-clock.ts'
 // @ts-expect-error First-party production binding extractor.
@@ -17,7 +18,7 @@ function mainActions(f: Awaited<ReturnType<typeof commandOwnerFixture>>) {
   const catalog = new UserRaycastInstallCatalog({ root: join(f.root, 'catalog'), legacyRoot: join(f.root, 'installed') })
   const provider = createUserRaycastLauncherSearch(() => catalog)
   let live = true, store!: LauncherActionStore
-  const context = { LauncherActionStore, launcherActionCompletion, normalizeLauncherActionResult, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER,
+  const context = { LauncherActionStore, launcherActionCompletion, normalizeLauncherActionResult, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER,
     userRaycastSearch: provider, userRaycastSelection: f.selection, userRaycast: f.owner, userRaycastRefresh: f.refreshScheduler,
     userRaycastSourceBusy: false, quitting: false, launcherOwnerGeneration: 0,
     launcherWorkflowFixtureActionTtlMs: undefined, workflow: { cancelAction: async () => false },

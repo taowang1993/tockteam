@@ -8,6 +8,7 @@ import ts from 'typescript'
 import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proof.mjs'
 import { LauncherActionStore, launcherActionCompletion, normalizeLauncherActionResult } from '../src/launcher-actions.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER } from '../src/user-raycast-launcher-search.ts'
+import { USER_RAYCAST_SHORTCUT_HANDLER } from '../src/launcher-command-shortcut-intents.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 import { userRaycastRefreshClock, untilUserRaycastRefresh } from './fixtures/user-raycast-refresh-clock.ts'
@@ -24,7 +25,7 @@ function mainActions(f: Awaited<ReturnType<typeof commandOwnerFixture>>) {
     setCommandBackgroundRefresh: (value: { id: string; digest: string }, command: string, enabled: boolean, current: () => boolean) =>
       f.selection.setCommandBackgroundRefresh({ id: value.id, digest: value.digest }, command, enabled, current),
   }
-  const context = { LauncherActionStore, launcherActionCompletion, normalizeLauncherActionResult, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER,
+  const context = { LauncherActionStore, launcherActionCompletion, normalizeLauncherActionResult, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER,
     userRaycastSearch: provider, userRaycastSelection: selection, userRaycast: f.owner, userRaycastSourceBusy: false, quitting: false, launcherOwnerGeneration: 0,
     launcherWorkflowFixtureActionTtlMs: undefined, workflow: { cancelAction: async () => false }, coreSearch: { recordUsage: async () => {}, executeAction: async () => { throw Error('Refresh setting was not routed by Main') } },
     trustedRaycastCommands: [], trustedRaycastFirstUse: undefined, TRUSTED_RAYCAST_TRUST_HANDLER: 'trust',

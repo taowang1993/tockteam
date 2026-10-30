@@ -4,7 +4,13 @@ import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts'
 
 type SelectedCommand = Readonly<{ actionId: string; resultSetId: string; itemId: string; mode: 'command' | 'fallback' }>
-type Options = Readonly<{ document: Document; search: HTMLInputElement; bridge: Pick<LauncherPreloadBridge, 'commandInfo'>; submit: () => void }>
+type Options = Readonly<{
+  document: Document
+  search: HTMLInputElement
+  bridge: Pick<LauncherPreloadBridge, 'commandInfo'>
+  submit: () => void
+  onReady?: (item: LauncherPublicResultItem, resultSetId: string, info: UserRaycastRootCommandInfo) => void
+}>
 const textBytes = (value: string): number => new TextEncoder().encode(value).byteLength
 
 /** A transient pre-launch form for one selected, authorized launcher action. */
@@ -62,7 +68,7 @@ export function createLauncherCommandInputs(options: Options) {
     argumentsForm.update(undefined, true, text)
     element.hidden = false
   }
-  const select = (item: LauncherPublicResultItem | undefined, resultSetId: string): void => {
+  const select = (item: LauncherPublicResultItem | undefined, resultSetId: string, seedInfo?: UserRaycastRootCommandInfo): void => {
     if (disposed) return
     if (item && selected?.actionId === item.defaultAction?.actionId && selected.resultSetId === resultSetId
       && selected.itemId === item.id && selected.mode === item.commandInput) return
@@ -92,10 +98,14 @@ export function createLauncherCommandInputs(options: Options) {
     if (!previous) element.hidden = false
     void (async () => {
       try {
-        const raw = await bridge.commandInfo(target.actionId, target.resultSetId)
+        const raw = seedInfo === undefined
+          ? await bridge.commandInfo(target.actionId, target.resultSetId)
+          : await Promise.resolve(seedInfo)
         if (disposed || token !== epoch || selected !== target) return
         const info = snapshotUserRaycastRootCommandInfo(raw)
-        if (!info || info.fallback !== (target.mode === 'fallback')) {
+        const seededTargetMatches = seedInfo === undefined || target.mode === 'command' && info !== undefined
+          && target.itemId === `user-raycast:${info.installationId}:${info.launch.command}`
+        if (!info || info.fallback !== (target.mode === 'fallback') || !seededTargetMatches) {
           showUnavailable('Command inputs are unavailable. Select the command again to retry.')
           return
         }
@@ -106,6 +116,7 @@ export function createLauncherCommandInputs(options: Options) {
         const savesInputs = (info as UserRaycastRootCommandInfo & { savesInputs?: true }).savesInputs === true
         status.textContent = savesInputs ? 'This menu saves these inputs, including passwords, on this Mac.' : ''
         element.hidden = !info.launch.arguments.length && !savesInputs
+        try { options.onReady?.(item!, target.resultSetId, info) } catch { /* Readiness observers cannot invalidate a valid input form. */ }
       } catch {
         if (disposed || token !== epoch || selected !== target) return
         showUnavailable('Command inputs could not be loaded. Select the command again to retry.')
@@ -163,6 +174,7 @@ export function createLauncherCommandInputs(options: Options) {
   }
   const keydown = (event: KeyboardEvent): void => {
     if (disposed || event.defaultPrevented || event.isComposing || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
+    if (element.closest('dialog[open]')) return
     const fields = [...argumentsForm.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')].filter(field => !field.disabled)
     const index = fields.indexOf(document.activeElement as HTMLInputElement | HTMLSelectElement)
     if (index < 0 || !fields.length) return
@@ -177,7 +189,7 @@ export function createLauncherCommandInputs(options: Options) {
     event.preventDefault(); event.stopPropagation(); search.focus(); search.select()
   }
   element.addEventListener('keydown', keydown)
-  return Object.freeze({ element, select, collect, setBusy, succeeded, failed, clear, dispose: () => {
+  return Object.freeze({ element, select, collect, setBusy, succeeded, failed, clear, clearPasswords: () => { if (!disposed) argumentsForm.clearPasswords() }, dispose: () => {
     if (disposed) return
     disposed = true; epoch++; selected = undefined; metadata = undefined; drafts.clear(); cacheBytes = 0
     element.removeEventListener('keydown', keydown); argumentsForm.dispose(); element.replaceChildren()

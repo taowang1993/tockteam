@@ -1,0 +1,51 @@
+✔ only a captured registered binding opens; command mode controls visibility and origin capture (4.374209ms)
+✔ binding retirement, re-add, owner close, abort, and deadline invalidate the exact claim frame (1.793291ms)
+✔ wrong owner or stale intent nonce cannot refresh or dismiss the current frame (0.358459ms)
+✔ close waits for preparation and prevents late publication (0.283375ms)
+✔ an already active action prevents shortcut publication from superseding its frame (0.736375ms)
+✔ retirement revokes claims before cleanup and retries independent timer, action, and notice cleanup (0.412875ms)
+✔ late dismiss and retirement cleanup cannot clear a newer unrelated result frame (0.146375ms)
+✔ a refreshed no-view frame requires visible review and retires when the palette is hidden (0.295875ms)
+✔ a registered shortcut opens one owned frame and transfers its admitted action to the existing command preparation (117.639709ms)
+✔ Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner (83.45375ms)
+✔ Main refuses unavailable shortcuts before consuming any pending input (40.206542ms)
+✔ the Main document lease outlives opening and fails on reload, role, frame, session or URL changes (152.814208ms)
+✔ production shortcut registration follows complete cached command availability and settings without changing stored choices (94.33025ms)
+✔ Main allows only a new hidden window to advance once through its first document load (113.273834ms)
+✔ saving preferences restores shortcut inventory cleared by the shared command stop, including a failed save (63.167125ms)
+✖ shortcut frames use the same chosen artwork and live image observer as ordinary search (14.131666ms)
+✔ a buffered shortcut reaches the real Root input form through Main, IPC and restricted preload without searching (374.088209ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1034.834416
+
+✖ failing tests:
+
+test at tests/launcher-command-shortcut-main.test.ts:149:1
+✖ shortcut frames use the same chosen artwork and live image observer as ordinary search (14.131666ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  [
+    {
+      id: 'user-raycast:legacy:run',
+      imageUrl: 'data:image/png;base64,AAAA'
+    }
+  ]
+  
+      at Object.projectExtensionResultImages (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-main.test.ts:155:80)
+      at Object.prepareTarget (evalmachine.<anonymous>:8:60)
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-main.test.ts:159:18)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { id: 'user-raycast:legacy:run', imageUrl: 'data:image/png;base64,AAAA' } ],
+    expected: [ { id: 'user-raycast:legacy:run', imageUrl: 'data:image/png;base64,AAAA' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

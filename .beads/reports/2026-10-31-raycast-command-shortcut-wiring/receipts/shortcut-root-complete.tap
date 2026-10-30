@@ -1,0 +1,24 @@
+✔ a buffered shortcut reaches the real Root input form through Main, IPC and restricted preload without searching (373.372667ms)
+✔ a buffered view shortcut with no arguments activates once using its existing visibility policy (218.709333ms)
+✔ a buffered no-view shortcut with no arguments activates once using its existing visibility policy (213.19875ms)
+✔ an expired shortcut refreshes a new review frame and clears its password without automatically running (221.096375ms)
+▶ cancel, hide, disable, and replacing a shortcut retire only its input frame
+  ✔ cancel (210.248708ms)
+  ✔ escape (207.023833ms)
+  ✔ hide (209.764916ms)
+  ✔ disable (204.992542ms)
+  ✔ replace (207.906917ms)
+✔ cancel, hide, disable, and replacing a shortcut retire only its input frame (1040.505208ms)
+✔ shortcut inputs leave an existing SDK screen and its draft mounted behind the dialog (224.603291ms)
+✔ a startup search finishing after the shortcut cannot replace its owned inputs or action (211.269833ms)
+✔ menu shortcut inputs use the existing save warning and explicit Start Menu action (211.639667ms)
+✔ an accepted command survives closing its inputs, while repeated keys and submits cannot start it twice (212.5435ms)
+✔ failed starts require pressing the shortcut again instead of replaying the consumed action (226.943875ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3651.794791

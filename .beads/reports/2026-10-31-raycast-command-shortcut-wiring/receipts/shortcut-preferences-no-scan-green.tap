@@ -1,0 +1,33 @@
+✔ Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner (63.754333ms)
+✔ Main refuses unavailable shortcuts before consuming any pending input (30.45475ms)
+✔ the Main document lease outlives opening and fails on reload, role, frame, session or URL changes (118.133042ms)
+✔ production shortcut registration follows complete cached command availability and settings without changing stored choices (66.034917ms)
+✔ Main allows only a new hidden window to advance once through its first document load (113.2285ms)
+✔ saving preferences retires command bindings while preserving inventory, without scanning even after failure (55.532708ms)
+✔ shortcut frames use the same chosen artwork and live image observer as ordinary search (13.750084ms)
+✔ a caller opens its own settings without selecting it, then saves after its runtime is stopped (147.74ms)
+✔ only the selected owner and token can acknowledge; unknown and late acknowledgements are ignored (97.070458ms)
+✔ a false presentation acknowledgement revokes the editor and rejects its open promise (95.410417ms)
+✔ source or signal loss before acknowledgement rejects the pending open and closes its token (191.629375ms)
+✔ failed publication releases the reservation and makes a late acknowledgement inert (86.055541ms)
+✔ a concurrent open is rejected without replacing the first pending editor (88.161417ms)
+✔ pre-ack editors cannot save or pick, but acknowledged authority survives source loss (99.949834ms)
+✔ dismissal during a save or pick revokes the post-await write and result (180.661292ms)
+✔ ordinary selection or mutation retires an acknowledged editor (167.577291ms)
+✔ unknown, disabled and unapproved installations cannot publish an editor (103.067625ms)
+✔ opening caller preferences lets other work run between admitted installations (203.614ms)
+✔ preparing preferences reserve admission without granting command or acknowledgement authority (90.932417ms)
+✔ preference preparation stops after source retirement between installations (93.907458ms)
+✔ preference preparation stops after blocked retirement between installations (91.156458ms)
+✔ preference preparation stops after signal retirement between installations (98.574125ms)
+✔ preference preparation stops after dismiss retirement between installations (104.323292ms)
+✔ a retired preference preparation cannot dismiss a replacement with the same owner and token (110.861542ms)
+✔ the target must remain enabled and approved through preparation (191.7655ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2334.409959

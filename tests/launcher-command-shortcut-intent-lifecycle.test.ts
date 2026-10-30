@@ -88,6 +88,20 @@ function recordFor(actions: LauncherActionStore, frame: LauncherCommandShortcutO
   return actions.inspect({ owner: actionOwner, resultSetId: frame.resultSetId, actionId: frame.item.defaultAction.actionId })
 }
 
+test('each shortcut publication observes its exact current frame without letting artwork failures change admission', async () => {
+  const seen: string[] = []
+  const f = fixture({ onPublished: (actualOwner, nonce, items) => {
+    assert.equal(actualOwner, owner); assert.equal(f.getCurrentResultSet(), nonce)
+    assert.equal(items.length, 1); assert.equal(items[0]!.id, `user-raycast:${binding.installationId}:run`)
+    seen.push(nonce); throw Error('optional artwork observation failed')
+  } })
+  try {
+    const first = await f.open(), next = await f.intents.refresh(owner, { intentId: first.intentId, resultSetId: first.resultSetId })
+    assert.deepEqual(seen, [first.resultSetId, next.resultSetId]); assert.notEqual(first.resultSetId, next.resultSetId)
+    assert.ok(f.intents.info(recordFor(f.actions, next)))
+  } finally { await f.intents.close() }
+})
+
 test('only a captured registered binding opens; command mode controls visibility and origin capture', async () => {
   const cases: readonly Readonly<{ mode: 'view' | 'no-view' | 'menu-bar'; args: readonly UserRaycastArgumentDefinition[]; shows: number; origins: number; activation: 'automatic' | 'review' }>[] = [
     { mode: 'view', args: [], shows: 1, origins: 0, activation: 'automatic' },

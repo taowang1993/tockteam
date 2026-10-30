@@ -26,6 +26,7 @@ type Options = Readonly<{
   readFallbacks: () => unknown
   writeFallbacks: (choices: readonly LauncherCommandFallback[], previous: readonly LauncherCommandFallback[]) => void | Promise<void>
   createIconScan?: () => IconScan | undefined
+  onIndexedItems?: (items: readonly LauncherInternalResultItem[]) => void
 }>
 const sameChoice = (left: LauncherCommandFallback, right: LauncherCommandFallback) => left.installationId === right.installationId && left.command === right.command
 
@@ -181,10 +182,16 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
           await setImmediate(); current()
         }
         current(); lastError = scanError
-        return Object.freeze(items)
+        const result = Object.freeze(items)
+        try { options?.onIndexedItems?.(result) } catch { /* Inventory observers do not own provider results. */ }
+        current()
+        return result
       } catch {
         current(); lastError = 'Installed commands could not be read. Review Extensions.'
-        return Object.freeze([])
+        const result = Object.freeze([]) as readonly LauncherInternalResultItem[]
+        try { options?.onIndexedItems?.(result) } catch { /* Inventory observers do not own provider errors. */ }
+        current()
+        return result
       }
     },
     async searchFallbacks(query: string): Promise<readonly LauncherInternalResultItem[]> {

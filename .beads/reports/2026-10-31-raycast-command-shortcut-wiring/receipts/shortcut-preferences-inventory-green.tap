@@ -1,0 +1,14 @@
+✔ Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner (60.8065ms)
+✔ Main refuses unavailable shortcuts before consuming any pending input (29.246625ms)
+✔ the Main document lease outlives opening and fails on reload, role, frame, session or URL changes (119.26675ms)
+✔ production shortcut registration follows complete cached command availability and settings without changing stored choices (64.478833ms)
+✔ Main allows only a new hidden window to advance once through its first document load (79.802708ms)
+✔ saving preferences restores shortcut inventory cleared by the shared command stop, including a failed save (55.625375ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 575.825167

@@ -24,6 +24,7 @@ import { USER_RAYCAST_IPC, type UserRaycastEvent, type UserRaycastRootInput } fr
 import { LauncherActionStore, launcherActionCompletion } from '../src/launcher-actions.ts'
 import { registerLauncherIpcHandlers } from '../src/launcher-ipc.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER } from '../src/user-raycast-launcher-search.ts'
+import { USER_RAYCAST_SHORTCUT_HANDLER } from '../src/launcher-command-shortcut-intents.ts'
 // @ts-expect-error First-party Main command binding extractor.
 import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proof.mjs'
 
@@ -220,7 +221,7 @@ test('root search applies a real no-view close while startup confirmation is del
     destroyUserRaycastMenu: () => {}, userRaycastApplications: { forSession: () => async () => [], application: async () => undefined },
     userRaycastHud: { present: async () => undefined }, userRaycastAlerts: { present: async () => undefined },
     clipboard: { writeText: () => {}, readText: () => '' }, shell: { openExternal: async () => '', openPath: async () => '', trashItem: async () => {}, showItemInFolder: () => {} },
-    USER_RAYCAST_IPC, USER_RAYCAST_SEARCH_HANDLER, launcherActionCompletion,
+    USER_RAYCAST_IPC, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion,
     restoreUserRaycastMenus: () => {},
   }
   const bindings = argumentMainBindings({ commandOwner: true, windowCloser: true })

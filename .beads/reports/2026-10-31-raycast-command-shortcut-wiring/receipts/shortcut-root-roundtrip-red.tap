@@ -1,0 +1,19 @@
+✖ a buffered shortcut reaches the real Root input form through Main, IPC and restricted preload without searching (317.058708ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 842.239292
+
+✖ failing tests:
+
+test at tests/launcher-command-shortcut-roundtrip.test.ts:112:1
+✖ a buffered shortcut reaches the real Root input form through Main, IPC and restricted preload without searching (317.058708ms)
+  TypeError: Cannot read properties of undefined (reading 'createLauncherPreloadBridge')
+      at fixture (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-roundtrip.test.ts:92:60)
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-roundtrip.test.ts:113:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

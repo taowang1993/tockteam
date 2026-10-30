@@ -31,7 +31,8 @@ async function fixture(t: TestContext) {
   const candidate = await catalog.prepare(source('caller-extension')), caller = await catalog.approve(candidate.digest)
   caller.install.enable(); await catalog.select('legacy', first.digest)
   let closes = 0, sourceCurrent = true, blocked = false, closeProvider: () => Promise<void> = async () => { closes++; sourceCurrent = false }
-  selection = new UserRaycastInstallSelection({ catalog, close: () => closeProvider(), blocked: () => blocked })
+  const closeReasons: unknown[] = []
+  selection = new UserRaycastInstallSelection({ catalog, close: (reason?: 'preferences') => { closeReasons.push(reason); return closeProvider() }, blocked: () => blocked })
   const request = { id: caller.id, digest: candidate.digest, command: 'run' }
   const publications: unknown[] = [], dismissed: string[] = [], controller = new AbortController(), editorId = 'a'.repeat(32)
   const options = { owner: 42, editorId, isCurrent: () => sourceCurrent, signal: controller.signal, publish: (value: unknown) => { publications.push(value) }, close: (id: string) => { dismissed.push(id) } }
@@ -46,7 +47,7 @@ async function fixture(t: TestContext) {
     return pending
   }
   return { root, marker, legacy, first, caller, catalog, selection, request, options, publications, dismissed, controller, open, published: (pending: Promise<void>) => publicationsReady.get(pending)!,
-    closes: () => closes, sourceCurrent: () => sourceCurrent, setSourceCurrent: (value: boolean) => { sourceCurrent = value },
+    closes: () => closes, closeReasons, sourceCurrent: () => sourceCurrent, setSourceCurrent: (value: boolean) => { sourceCurrent = value },
     setBlocked: (value: boolean) => { blocked = value },
     setCloseProvider: (provider: () => Promise<void>) => { closeProvider = provider } }
 }
@@ -67,6 +68,7 @@ test('a caller opens its own settings without selecting it, then saves after its
   assert.equal(settled, true); assert.equal(f.selection.busy, false)
   const saved = await f.selection.updatePreferences({ ...f.request, revision: null, patch: { query: 'saved for caller' } }, () => true, 42)
   assert.equal(saved.values.query, 'saved for caller'); assert.equal(f.sourceCurrent(), false); assert.equal(f.closes(), 1)
+  assert.deepEqual(f.closeReasons, ['preferences'], 'stopping for preferences preserves the installed command inventory')
   assert.equal(f.catalog.selected().id, 'legacy'); assert.equal(f.legacy.preferences('run', f.first.digest).values.query, 'primary-extension')
   f.selection.dismissPreferences(42, f.options.editorId)
   assert.deepEqual(f.dismissed, [f.options.editorId])

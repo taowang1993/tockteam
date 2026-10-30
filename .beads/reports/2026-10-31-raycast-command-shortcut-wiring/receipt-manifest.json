@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "sourceRoot": "/Users/taowang/Documents/Codex/2026-10-30/read/work",
+  "files": [
+    {
+      "sourceFile": "launcher-shortcut-preload-green.tap",
+      "relativePath": "receipts/launcher-shortcut-preload-green.tap",
+      "bytes": 1846,
+      "sha256": "27c2f231bc6b8ae794b829cb5eeb302e2724a3df3b967f660342b03836b75b49"
+    },
+    {
+      "sourceFile": "launcher-shortcut-preload-red.tap",
+      "relativePath": "receipts/launcher-shortcut-preload-red.tap",
+      "bytes": 9930,
+      "sha256": "488a09c9af7aefa2d67c33d01fe29e0ef18dd34dbcf90f4e157eac27169b2e91"
+    },
+    {
+      "sourceFile": "shortcut-appearance-fixed.tap",
+      "relativePath": "receipts/shortcut-appearance-fixed.tap",
+      "bytes": 1985,
+      "sha256": "539d393bdceee575a6bf1703c043586b64dff8ad054e03f1ddb52d2dc50805fa"
+    },
+    {
+      "sourceFile": "shortcut-appearance-green.tap",
+      "relativePath": "receipts/shortcut-appearance-green.tap",
+      "bytes": 3150,
+      "sha256": "03c80cef36b6bbca6bd5ab2aced8dd82060fcc9f5a4cb785aa705f1058e62cd5"
+    },
+    {
+      "sourceFile": "shortcut-appearance-red.tap",
+      "relativePath": "receipts/shortcut-appearance-red.tap",
+      "bytes": 1071,
+      "sha256": "d98d981ed83c46b2b56558a9638a188d51ec060abd1e864818883a7b86a55e70"
+    },
+    {
+      "sourceFile": "shortcut-appearance-reset-behavior-red.tap",
+      "relativePath": "receipts/shortcut-appearance-reset-behavior-red.tap",
+      "bytes": 899,
+      "sha256": "23daf67cc41e58a40d4946ace29d54aa4f1b85d2bbbd2627dc84f30d4cfeec86"
+    },
+    {
+      "sourceFile": "shortcut-appearance-reset-fixed.tap",
+      "relativePath": "receipts/shortcut-appearance-reset-fixed.tap",
+      "bytes": 1951,
+      "sha256": "371908eb0ecc651680171f83fc4ce0d52f90455aa46a48b6d2d63d778c69b63f"
+    },
+    {
+      "sourceFile": "shortcut-appearance-reset-green.tap",
+      "relativePath": "receipts/shortcut-appearance-reset-green.tap",
+      "bytes": 2703,
+      "sha256": "6f00a1a5327528e2efde7209bbf689bfa49b554de67e493a9d777036e1e0e152"
+    },
+    {
+      "sourceFile": "shortcut-appearance-reset-red.tap",
+      "relativePath": "receipts/shortcut-appearance-reset-red.tap",
+      "bytes": 832,
+      "sha256": "56e5865112399a61aff5af215d994d1798baaf2456f62e45901184daeb6fa2bc"
+    },
+    {
+      "sourceFile": "shortcut-availability-green.tap",
+      "relativePath": "receipts/shortcut-availability-green.tap",
+      "bytes": 560,
+      "sha256": "1428880d04129dd852f73edad399993b97d21ec7ee74e7a6acff5e52dcdca00f"
+    },
+    {
+      "sourceFile": "shortcut-availability-parent-red.tap",
+      "relativePath": "receipts/shortcut-availability-parent-red.tap",
+      "bytes": 3315,
+      "sha256": "c21dbc5f8edd33e6b7105eb89a6821dc0a973d951b3b8d65a61ee46160052218"
+    },
+    {
+      "sourceFile": "shortcut-availability-window-green.tap",
+      "relativePath": "receipts/shortcut-availability-window-green.tap",
+      "bytes": 4246,
+      "sha256": "7c6ed510bccc28dc53eb50b90c6c3f8d5f1d3a726d98a0a6ba9f846cb2747c49"
+    },
+    {
+      "sourceFile": "shortcut-existing-fixtures-green.tap",
+      "relativePath": "receipts/shortcut-existing-fixtures-green.tap",
+      "bytes": 10880,
+      "sha256": "295d60e70c3b7c9adef69720069e14d13070c2b035605b88fbcef10f546ab771"
+    },
+    {
+      "sourceFile": "shortcut-existing-fixtures-red.tap",
+      "relativePath": "receipts/shortcut-existing-fixtures-red.tap",
+      "bytes": 21778,
+      "sha256": "d1c200b94a0896208cb71a5ac4c96d4745fe19e5a45265989f68d0d24ce7f3f1"
+    },
+    {
+      "sourceFile": "shortcut-focus-preserve-green.tap",
+      "relativePath": "receipts/shortcut-focus-preserve-green.tap",
+      "bytes": 1016,
+      "sha256": "ad35fb0278070d88a49802d1a982f6142e04433861304c18727efa5a90752575"
+    },
+    {
+      "sourceFile": "shortcut-focus-preserve-red.tap",
+      "relativePath": "receipts/shortcut-focus-preserve-red.tap",
+      "bytes": 970,
+      "sha256": "e9a52ce4b667ffba5881ebbbff95ad4c2ab2c8a1dac930fd041d5ab6b1ec594b"
+    },
+    {
+      "sourceFile": "shortcut-hidden-failure-green.tap",
+      "relativePath": "receipts/shortcut-hidden-failure-green.tap",
+      "bytes": 3501,
+      "sha256": "777663c03ed50b0ef0aa5632b2ec1149792d5760e136cd896629c096336ddd94"
+    },
+    {
+      "sourceFile": "shortcut-hidden-failure-owner-green.tap",
+      "relativePath": "receipts/shortcut-hidden-failure-owner-green.tap",
+      "bytes": 3001,
+      "sha256": "c34f16cbab34c5305d09ce3268be50754b408bcc02a981e0128168e64a2e514b"
+    },
+    {
+      "sourceFile": "shortcut-hidden-failure-red.tap",
+      "relativePath": "receipts/shortcut-hidden-failure-red.tap",
+      "bytes": 982,
+      "sha256": "54b7f34ab11da4516324de3c252d867c3c7086d44fe786b23dc223982a28f667"
+    },
+    {
+      "sourceFile": "shortcut-host-first.tap",
+      "relativePath": "receipts/shortcut-host-first.tap",
+      "bytes": 5607,
+      "sha256": "7cb9bb89fc199147e33ae4998fabc417797a4f80b265273f1b355de1ea202481"
+    },
+    {
+      "sourceFile": "shortcut-ipc-publication-behavior-red.tap",
+      "relativePath": "receipts/shortcut-ipc-publication-behavior-red.tap",
+      "bytes": 922,
+      "sha256": "b5622e012e3fe623542da2f4d71ba9ba0b7c4b4adbb2a32b1817e6a3fd608b52"
+    },
+    {
+      "sourceFile": "shortcut-ipc-publication-fixed.tap",
+      "relativePath": "receipts/shortcut-ipc-publication-fixed.tap",
+      "bytes": 712,
+      "sha256": "e85d867f4dbe081fafc37b71ef82108d33d072ed40798823d758174a058fb14c"
+    },
+    {
+      "sourceFile": "shortcut-ipc-publication-green.tap",
+      "relativePath": "receipts/shortcut-ipc-publication-green.tap",
+      "bytes": 1764,
+      "sha256": "0a02481575de48df5735051a04d6e6d27bc07aef2a3e3f5578f8b7c1972921f1"
+    },
+    {
+      "sourceFile": "shortcut-ipc-publication-red.tap",
+      "relativePath": "receipts/shortcut-ipc-publication-red.tap",
+      "bytes": 1283,
+      "sha256": "0e2a047a4da2bbf5fe1658a7d43485308c6adfac74cf5fa2426af7183b13cb6d"
+    },
+    {
+      "sourceFile": "shortcut-main-launch-green.tap",
+      "relativePath": "receipts/shortcut-main-launch-green.tap",
+      "bytes": 236,
+      "sha256": "ffdac799cf5f7ee533af8a9cab6ba7400f29aafea58131accecbf66918ccfad4"
+    },
+    {
+      "sourceFile": "shortcut-main-launch-red.tap",
+      "relativePath": "receipts/shortcut-main-launch-red.tap",
+      "bytes": 907,
+      "sha256": "76b6bb28343bec8c59a3d28097ef8f260b67a0435163f5e6e9fdfbdf2d63830e"
+    },
+    {
+      "sourceFile": "shortcut-preferences-inventory-green.tap",
+      "relativePath": "receipts/shortcut-preferences-inventory-green.tap",
+      "bytes": 807,
+      "sha256": "e1a11848bbf17048743e1c7b7cbdee1760d3d8d311dc99d46fa18247bced6737"
+    },
+    {
+      "sourceFile": "shortcut-preferences-inventory-red.tap",
+      "relativePath": "receipts/shortcut-preferences-inventory-red.tap",
+      "bytes": 1048,
+      "sha256": "76977150da25ee381705b6427efbbf80ef956881a3a5ee115b3fb2192652a9c8"
+    },
+    {
+      "sourceFile": "shortcut-preferences-no-scan-green.tap",
+      "relativePath": "receipts/shortcut-preferences-no-scan-green.tap",
+      "bytes": 2685,
+      "sha256": "9020811dbe13bee0862fc4b7c2d29664bc63fd36978b2bd683987fb49d66b563"
+    },
+    {
+      "sourceFile": "shortcut-preferences-no-scan-red.tap",
+      "relativePath": "receipts/shortcut-preferences-no-scan-red.tap",
+      "bytes": 1845,
+      "sha256": "813f396f065a2c2c5e7b15d1e74b102918ce41cff6118a437c5c4c0b938ccc8d"
+    },
+    {
+      "sourceFile": "shortcut-preload-refresh-cache-green.tap",
+      "relativePath": "receipts/shortcut-preload-refresh-cache-green.tap",
+      "bytes": 787,
+      "sha256": "2ccbce79fa2b6d98134bb37af651fc9adba03207b30333bc13d72a29b1f3d156"
+    },
+    {
+      "sourceFile": "shortcut-preload-refresh-cache-red.tap",
+      "relativePath": "receipts/shortcut-preload-refresh-cache-red.tap",
+      "bytes": 1089,
+      "sha256": "d69ad0a1bad69fd758c06b7d337aa4526cbe48715092ed1ccddf2b653671d292"
+    },
+    {
+      "sourceFile": "shortcut-root-complete.tap",
+      "relativePath": "receipts/shortcut-root-complete.tap",
+      "bytes": 1459,
+      "sha256": "e6e40475b466c0a707d7ca3e9fa640794ebd688a631b5e8ad896970b1c3baaba"
+    },
+    {
+      "sourceFile": "shortcut-root-edges-fixed.tap",
+      "relativePath": "receipts/shortcut-root-edges-fixed.tap",
+      "bytes": 1017,
+      "sha256": "56eeb96255379b56c4b37e090b2823b28c7a7b81461cb85233afac4517b8cf70"
+    },
+    {
+      "sourceFile": "shortcut-root-edges.tap",
+      "relativePath": "receipts/shortcut-root-edges.tap",
+      "bytes": 1782,
+      "sha256": "98db3cbab09c7a023f8347a60e5c9aab747176cc7aaf68894910a93972b83e8a"
+    },
+    {
+      "sourceFile": "shortcut-root-roundtrip-first-green.tap",
+      "relativePath": "receipts/shortcut-root-roundtrip-first-green.tap",
+      "bytes": 243,
+      "sha256": "756af9bdfa9cde0141e898c6d8e2b02b3a25c799380083662118df91e1f06a0b"
+    },
+    {
+      "sourceFile": "shortcut-root-roundtrip-red.tap",
+      "relativePath": "receipts/shortcut-root-roundtrip-red.tap",
+      "bytes": 952,
+      "sha256": "5f4338d90392f15c8b308c175e2b321e6e6a88db6e5e5e48784a3e5127565814"
+    },
+    {
+      "sourceFile": "shortcut-root-roundtrip-setup2.tap",
+      "relativePath": "receipts/shortcut-root-roundtrip-setup2.tap",
+      "bytes": 970,
+      "sha256": "78d5998b1495dda0c6efa2b2a0e37ea1382d039e11dda3f456365e4462510cd3"
+    },
+    {
+      "sourceFile": "shortcut-roundtrip-setup-cleanup.json",
+      "relativePath": "receipts/shortcut-roundtrip-setup-cleanup.json",
+      "bytes": 439,
+      "sha256": "5f86d95df5558c6185039517ed9fe3ca1c5925904aa73a9ef36e02e3c347c944"
+    },
+    {
+      "sourceFile": "shortcut-seeded-inputs-green.tap",
+      "relativePath": "receipts/shortcut-seeded-inputs-green.tap",
+      "bytes": 3853,
+      "sha256": "ab944a48bfd12f2306aaa73e27a1650ddc2ae57415ed1a85359eb35bf3cb49cf"
+    },
+    {
+      "sourceFile": "shortcut-seeded-inputs-red.tap",
+      "relativePath": "receipts/shortcut-seeded-inputs-red.tap",
+      "bytes": 4660,
+      "sha256": "b803492b1c72a027adb5c365806933730a66ea6dc8b1c2656c7c2f84f8bcc738"
+    },
+    {
+      "sourceFile": "shortcut-selection-rescan-green.tap",
+      "relativePath": "receipts/shortcut-selection-rescan-green.tap",
+      "bytes": 1143,
+      "sha256": "b2eb9af28682875029400ea882bd5208313c08fc194af938aaa5b0096d4016f8"
+    },
+    {
+      "sourceFile": "shortcut-selection-rescan-red.tap",
+      "relativePath": "receipts/shortcut-selection-rescan-red.tap",
+      "bytes": 923,
+      "sha256": "be157be32aa263542c350d7b50851cbb172d6103e97aa84f251fb71c452a2f1d"
+    },
+    {
+      "sourceFile": "shortcut-window-hide-red.tap",
+      "relativePath": "receipts/shortcut-window-hide-red.tap",
+      "bytes": 930,
+      "sha256": "cbb1d13cd98b4910ddba3f15bb81bcdb66576737ad96ada962e5ed9047698cb0"
+    },
+    {
+      "sourceFile": "shortcut-wiring-broad.tap",
+      "relativePath": "receipts/shortcut-wiring-broad.tap",
+      "bytes": 25436,
+      "sha256": "bed29a27b7942fbd2d40d39e7fd4a0bfa5b6c1a40be696d06675de05e9c7b744"
+    },
+    {
+      "sourceFile": "shortcut-wiring-final-after-feedback.tap",
+      "relativePath": "receipts/shortcut-wiring-final-after-feedback.tap",
+      "bytes": 74391,
+      "sha256": "3c30a5efa59ad9658d4fe4f1a0c1a9a7eb84bf51ae24825238172ceb8f3d6067"
+    },
+    {
+      "sourceFile": "shortcut-wiring-final.tap",
+      "relativePath": "receipts/shortcut-wiring-final.tap",
+      "bytes": 73637,
+      "sha256": "3877da4c035095417d6730e4c2d1783dc2aed534e394113cff1359e3875d66e0"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+✔ Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner (72.592292ms)
+✔ Main refuses unavailable shortcuts before consuming any pending input (35.008375ms)
+✔ the Main document lease outlives opening and fails on reload, role, frame, session or URL changes (129.669917ms)
+✔ production shortcut registration follows complete cached command availability and settings without changing stored choices (69.369625ms)
+✔ Main allows only a new hidden window to advance once through its first document load (114.036584ms)
+✔ saving preferences retires command bindings while preserving inventory, without scanning even after failure (56.403334ms)
+✔ selection refreshes a cleared inventory, while a no-op or rejection before closing cannot trigger a full scan (50.001ms)
+✔ shortcut frames use the same chosen artwork and live image observer as ordinary search (15.03375ms)
+✔ resetting an extension icon restores original artwork on the current shortcut frame (15.164875ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 743.213583

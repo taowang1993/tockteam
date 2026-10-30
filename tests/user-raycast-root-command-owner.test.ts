@@ -10,6 +10,7 @@ import { LauncherActionStore, launcherActionCompletion } from '../src/launcher-a
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER } from '../src/user-raycast-launcher-search.ts'
+import { USER_RAYCAST_SHORTCUT_HANDLER } from '../src/launcher-command-shortcut-intents.ts'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 
 test('an explicit installed command launches independently of management selection with exact inputs', { timeout: 20000 }, async t => {
@@ -23,7 +24,7 @@ test('an explicit installed command launches independently of management selecti
   install.enable(); await catalog.select('legacy', f.selected.digest)
   const provider = createUserRaycastLauncherSearch(() => catalog)
   const sourceCode = ts.transpileModule(`(${rootSearchMainBindings('execute')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
-  const execute = runInNewContext(sourceCode, { USER_RAYCAST_SEARCH_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
+  const execute = runInNewContext(sourceCode, { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
   const store = new LauncherActionStore({ execute }), actionOwner = { role: 'launcher' as const, webContentsId: 61 }
   for (const command of commands) {
     const row = (await provider.loadIndexedItems()).find(row => row.id.endsWith(':' + command.name))!
@@ -70,7 +71,7 @@ test('root fallback actions reach real view and no-view children without changin
   const catalog = new UserRaycastInstallCatalog({ root: join(f.root, 'fallback-catalog'), legacyRoot: join(f.root, 'fallback-installed') })
   const provider = createUserRaycastLauncherSearch(() => catalog, { readFallbacks: () => commands.map(command => ({ installationId: 'legacy', command: command.name })), writeFallbacks: () => { throw Error('Launch must not change fallback settings') } })
   const code = ts.transpileModule(`(${rootSearchMainBindings('execute')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
-  const execute = runInNewContext(code, { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
+  const execute = runInNewContext(code, { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SHORTCUT_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
   const actions = new LauncherActionStore({ execute }), owner = { role: 'launcher' as const, webContentsId: 61 }
   for (const command of commands) {
     const row = (await provider.searchFallbacks(input.fallbackText)).find(row => row.id.endsWith(':' + command.name))!, published = actions.publish({ items: [row], owner })

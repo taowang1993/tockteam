@@ -1,0 +1,14 @@
+✔ a queued search cannot replace a pending shortcut, including requests arriving after supersession (1.232709ms)
+✔ image observation receives only a successfully published owner frame and cannot break its actions (1.350833ms)
+✔ launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes (0.744042ms)
+✔ workflow invocation fences a pending search while preserving cancellation (0.310042ms)
+✔ launcher IPC rechecks ownership after search and maps expiry without exposing internals (0.205375ms)
+✔ overlay operations hide downstream path errors (0.254041ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.335583

@@ -1,0 +1,25 @@
+✖ a queued search cannot replace a pending shortcut, including requests arriving after supersession (0.442709ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.369333
+
+✖ failing tests:
+
+test at tests/launcher-command-shortcut-ipc.test.ts:15:1
+✖ a queued search cannot replace a pending shortcut, including requests arriving after supersession (0.442709ms)
+  Error: Invalid launcher result description
+      at assertBoundedText (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:137:11)
+      at LauncherActionStore.publishItem (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:344:5)
+      at file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:193:48
+      at Array.map (<anonymous>)
+      at LauncherActionStore.publish (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:193:31)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-ipc.test.ts:17:25)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)

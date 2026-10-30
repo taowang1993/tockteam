@@ -34,6 +34,7 @@ type LauncherSearchIpcArgs = Readonly<{
   guard: LauncherIpcGuard
   ipcMain: LauncherIpcMain
   search: LauncherSearchProvider
+  allowPublication?: (owner: LauncherActionOwner) => boolean
   onPublished?: (owner: LauncherActionOwner, resultSetId: string, items: readonly LauncherInternalResultItem[]) => void
   commandInfo?: (input: Readonly<{ actionId: string; resultSetId: string; owner: LauncherActionOwner }>) => UserRaycastRootCommandInfo
   surface?: Readonly<{
@@ -104,6 +105,7 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): Launch
         }
         let published
         try {
+          if (args.allowPublication && !args.allowPublication(activeOwner)) throw operationFailure()
           published = args.actions.publish({
             items: internalItems,
             owner: activeOwner,

@@ -1,0 +1,79 @@
+✖ publishes one frozen complete enabled-command inventory before caller filters it (162.718792ms)
+✖ missing catalog reports a successful frozen empty inventory; a current iteration failure clears the observer (0.641333ms)
+✖ an obsolete canceled scan cannot publish or clear a newer complete inventory (73.262041ms)
+✖ callback failures do not corrupt provider results, while callback cancellation is rechecked before return (73.047083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 405.130334
+
+✖ failing tests:
+
+test at tests/user-raycast-shortcut-availability.test.ts:54:1
+✖ publishes one frozen complete enabled-command inventory before caller filters it (162.718792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-shortcut-availability.test.ts:69:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-shortcut-availability.test.ts:82:1
+✖ missing catalog reports a successful frozen empty inventory; a current iteration failure clears the observer (0.641333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-shortcut-availability.test.ts:87:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [],
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-shortcut-availability.test.ts:101:1
+✖ an obsolete canceled scan cannot publish or clear a newer complete inventory (73.262041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-shortcut-availability.test.ts:120:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-shortcut-availability.test.ts:129:1
+✖ callback failures do not corrupt provider results, while callback cancellation is rechecked before return (73.047083ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-shortcut-availability.test.ts:138:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /canceled/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

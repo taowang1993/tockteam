@@ -29,7 +29,7 @@ export class UserRaycastInstallSelection {
   private changing = false
   private picking: Readonly<{ owner: number; controller: AbortController; done: Promise<void> }> | undefined
   private editor: PreferenceEditor | undefined
-  private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean;
+  private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: (reason?: 'preferences') => Promise<void>; blocked: () => boolean;
     commandAliases?: ReturnType<typeof createLauncherCommandAliasStore>; commandVisibility?: ReturnType<typeof createLauncherCommandVisibilityStore>;
     retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement>; launcherVisibility?: ReturnType<typeof createLauncherInstalledCommandVisibilityStore>;
     savedTextActions?: ReturnType<typeof createLauncherCommandFallbackStore>; extensionAppearance?: ReturnType<typeof createLauncherExtensionAppearanceStore> }>
@@ -374,7 +374,7 @@ export class UserRaycastInstallSelection {
       const before = install.preferences(request.command, request.digest)
       if (before.revision !== request.revision) throw Error('Extension preferences changed. Reopen their settings.')
       userRaycastPreferencePatch(before.definitions, request.patch)
-      await this.options.close()
+      await this.options.close('preferences')
       this.current(ownerCurrent)
       const target = this.preferenceTarget(request, owner)
       return redactUserRaycastPreferences(request.id, target.install.updatePreferences(request.command, request.digest, request.revision, request.patch))

@@ -1,0 +1,41 @@
+✔ a buffered shortcut reaches the real Root input form through Main, IPC and restricted preload without searching (378.609ms)
+✔ a buffered view shortcut with no arguments activates once using its existing visibility policy (221.357625ms)
+✔ a buffered no-view shortcut with no arguments activates once using its existing visibility policy (222.756292ms)
+✖ an expired shortcut refreshes a new review frame and clears its password without automatically running (219.302333ms)
+▶ cancel, hide, disable, and replacing a shortcut retire only its input frame
+  ✔ cancel (203.865667ms)
+  ✔ escape (203.744625ms)
+  ✔ hide (201.978208ms)
+  ✔ disable (202.077916ms)
+  ✔ replace (202.369875ms)
+✔ cancel, hide, disable, and replacing a shortcut retire only its input frame (1014.6205ms)
+✔ shortcut inputs leave an existing SDK screen and its draft mounted behind the dialog (221.670042ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2767.095
+
+✖ failing tests:
+
+test at tests/launcher-command-shortcut-roundtrip.test.ts:148:1
+✖ an expired shortcut refreshes a new review frame and clears its password without automatically running (219.302333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Do Not Replay'
+  - ''
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-roundtrip.test.ts:157:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Do Not Replay',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

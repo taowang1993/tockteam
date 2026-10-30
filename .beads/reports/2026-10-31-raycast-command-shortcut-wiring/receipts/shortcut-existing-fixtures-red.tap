@@ -1,0 +1,393 @@
+TAP version 13
+# Subtest: a queued Main search action cannot restore a saved text choice removed by a newer settings update
+ok 1 - a queued Main search action cannot restore a saved text choice removed by a newer settings update
+  ---
+  duration_ms: 259.517625
+  type: 'test'
+  ...
+# Subtest: the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+ok 2 - the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+  ---
+  duration_ms: 363.859291
+  type: 'test'
+  ...
+# Subtest: the actual Main appearance-store binding prepares non-reset icons before persistence
+ok 3 - the actual Main appearance-store binding prepares non-reset icons before persistence
+  ---
+  duration_ms: 73.049166
+  type: 'test'
+  ...
+# Subtest: actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+not ok 4 - actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+  ---
+  duration_ms: 156.075916
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:98:1'
+  failureType: 'testCodeFailure'
+  error: 'valid choice: ReferenceError: syncCommandShortcuts is not defined'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:206:27)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: non-Mac Main initialization avoids the artwork renderer and service factory
+ok 5 - non-Mac Main initialization avoids the artwork renderer and service factory
+  ---
+  duration_ms: 20.651917
+  type: 'test'
+  ...
+# Subtest: startup icon publication does not supersede a query already loading extension commands
+ok 6 - startup icon publication does not supersede a query already loading extension commands
+  ---
+  duration_ms: 75.8745
+  type: 'test'
+  ...
+# Subtest: actual Main refreshes late chosen and reset images only for the current registered result owner
+ok 7 - actual Main refreshes late chosen and reset images only for the current registered result owner
+  ---
+  duration_ms: 143.774917
+  type: 'test'
+  ...
+# Subtest: the actual Main flush closes and drains the injected extension icon service
+not ok 8 - the actual Main flush closes and drains the injected extension icon service
+  ---
+  duration_ms: 21.031917
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:311:1'
+  failureType: 'unhandledRejection'
+  error: 'commandShortcutIntents is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:44:77
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:329:16)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: an early fetch cleanup failure still drains icon work and preserves the original error
+not ok 9 - an early fetch cleanup failure still drains icon work and preserves the original error
+  ---
+  duration_ms: 18.464833
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:353:1'
+  failureType: 'unhandledRejection'
+  error: 'injected fetch cleanup failure'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:355:20)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: Main cleanup succeeds normally and retains both independent failures
+not ok 10 - Main cleanup succeeds normally and retains both independent failures
+  ---
+  duration_ms: 14.96725
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:374:1'
+  failureType: 'testCodeFailure'
+  error: 'commandShortcutIntents is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:44:77
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-extension-icons-main.test.ts:380:35)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# (node:19476) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 4)
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: production Main forwards a chosen fallback with exact transient query and arguments
+not ok 11 - production Main forwards a chosen fallback with exact transient query and arguments
+  ---
+  duration_ms: 217.349333
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-fallback-main.test.ts:36:1'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:5:31)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-fallback-main.test.ts:45:19)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: Main applies an explicit fallback choice without launching and rejects missing or stale fallback input
+not ok 12 - Main applies an explicit fallback choice without launching and rejects missing or stale fallback input
+  ---
+  duration_ms: 179.517583
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-fallback-main.test.ts:52:1'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:5:31)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    Object.choose (file:///Users/taowang/projects/tockteam/tests/user-raycast-fallback-main.test.ts:31:19)
+    async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-fallback-main.test.ts:54:3)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: an explicit installed command launches independently of management selection with exact inputs
+not ok 13 - an explicit installed command launches independently of management selection with exact inputs
+  ---
+  duration_ms: 541.065208
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-root-command-owner.test.ts:15:1'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:5:31)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-command-owner.test.ts:31:17)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-n4N5Es dev=16777234 ino=519174911
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-n4N5Es dev=16777234 ino=519174911
+# Subtest: closing a launcher cancels a queued menu intent before saving inputs or importing its command
+ok 14 - closing a launcher cancels a queued menu intent before saving inputs or importing its command
+  ---
+  duration_ms: 664.954583
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Kbsle1 dev=16777234 ino=519175355
+# Stopped command-owner groups: 19491
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Kbsle1 dev=16777234 ino=519175355
+# Subtest: root fallback actions reach real view and no-view children without changing management or saved inputs
+not ok 15 - root fallback actions reach real view and no-view children without changing management or saved inputs
+  ---
+  duration_ms: 209.572958
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-root-command-owner.test.ts:62:1'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:5:31)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-command-owner.test.ts:77:19)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Hrxekn dev=16777234 ino=519178296
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Hrxekn dev=16777234 ino=519178296
+# Subtest: actual Main applies result refresh choices to an unselected command and republishes without running it
+not ok 16 - actual Main applies result refresh choices to an unselected command and republishes without running it
+  ---
+  duration_ms: 543.586666
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-actions-main.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:15:35)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    Object.choose (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-actions-main.test.ts:41:18)
+    async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-actions-main.test.ts:56:5)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Cmm2Cd dev=16777234 ino=519174912
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Cmm2Cd dev=16777234 ino=519174912
+# Subtest: actual Main result Disable waits for full child retirement
+not ok 17 - actual Main result Disable waits for full child retirement
+  ---
+  duration_ms: 675.888083
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-actions-main.test.ts:69:40'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:15:35)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    Object.choose (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-actions-main.test.ts:41:18)
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xspWz6 dev=16777234 ino=519175376
+# Stopped command-owner groups: 19492
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xspWz6 dev=16777234 ino=519175376
+# Subtest: actual Main result Disable waits for full child retirement and refuses after owner loss
+not ok 18 - actual Main result Disable waits for full child retirement and refuses after owner loss
+  ---
+  duration_ms: 455.412375
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-actions-main.test.ts:69:40'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:15:35)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    Object.choose (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-actions-main.test.ts:41:18)
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-8crxpz dev=16777234 ino=519178315
+# Stopped command-owner groups: 19498
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-8crxpz dev=16777234 ino=519178315
+# Subtest: actual root Refresh Now acknowledges background admission and preserves default
+not ok 19 - actual root Refresh Now acknowledges background admission and preserves default
+  ---
+  duration_ms: 573.949167
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-now-main.test.ts:40:57'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:15:35)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-now-main.test.ts:55:22)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-F5xAtw dev=16777234 ino=519174927
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-F5xAtw dev=16777234 ino=519174927
+# Subtest: actual root Refresh Now acknowledges background admission and preserves off
+not ok 20 - actual root Refresh Now acknowledges background admission and preserves off
+  ---
+  duration_ms: 290.624375
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-now-main.test.ts:40:57'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:15:35)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-now-main.test.ts:55:22)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-dLjeL8 dev=16777234 ino=519175439
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-dLjeL8 dev=16777234 ino=519175439
+# Subtest: actual root Refresh Now acknowledges background admission and preserves on
+not ok 21 - actual root Refresh Now acknowledges background admission and preserves on
+  ---
+  duration_ms: 295.624833
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-now-main.test.ts:40:57'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:15:35)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-now-main.test.ts:55:22)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ib3bwe dev=16777234 ino=519176781
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ib3bwe dev=16777234 ino=519176781
+# Subtest: a root Refresh Now action loses its authority with its launcher owner before admission
+ok 22 - a root Refresh Now action loses its authority with its launcher owner before admission
+  ---
+  duration_ms: 155.021666
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-sItrzw dev=16777234 ino=519178275
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-sItrzw dev=16777234 ino=519178275
+# Subtest: Refresh Now admission remains measurable with an 8 MiB inert asset bundle
+not ok 23 - Refresh Now admission remains measurable with an 8 MiB inert asset bundle
+  ---
+  duration_ms: 176.01725
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-now-main.test.ts:85:1'
+  failureType: 'testCodeFailure'
+  error: 'USER_RAYCAST_SHORTCUT_HANDLER is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    LauncherActionStore.execute (evalmachine.<anonymous>:15:35)
+    LauncherActionStore.invoke (file:///Users/taowang/projects/tockteam/src/launcher-actions.ts:258:37)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-root-refresh-now-main.test.ts:91:24)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-hRQFGr dev=16777234 ino=519178429
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-hRQFGr dev=16777234 ino=519178429
+# Subtest: no-view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+ok 24 - no-view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+  ---
+  duration_ms: 947.788625
+  type: 'test'
+  ...
+# Stopped window proof child group: 19493
+# Subtest: view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+ok 25 - view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+  ---
+  duration_ms: 520.340083
+  type: 'test'
+  ...
+# Stopped window proof child group: 19499
+# Subtest: view suspended close crosses the real child, Main, IPC, preload and launcher before caller continuation
+ok 26 - view suspended close crosses the real child, Main, IPC, preload and launcher before caller continuation
+  ---
+  duration_ms: 416.240875
+  type: 'test'
+  ...
+# Stopped window proof child group: 19504
+# Subtest: root search applies a real no-view close while startup confirmation is delayed
+not ok 27 - root search applies a real no-view close while startup confirmation is delayed
+  ---
+  duration_ms: 230.851042
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-window-proof.test.ts:161:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    launcher action execution should succeed: Main execute: ReferenceError: USER_RAYCAST_SHORTCUT_HANDLER is not defined
+    + actual - expected
+    
+    + 'Error: TockLauncher operation failed'
+    - ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ''
+  actual: 'Error: TockLauncher operation failed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-window-proof.test.ts:296:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 11
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2736.732375

@@ -1,0 +1,38 @@
+✔ each shortcut publication observes its exact current frame without letting artwork failures change admission (2.78825ms)
+✔ only a captured registered binding opens; command mode controls visibility and origin capture (1.567458ms)
+✔ binding retirement, re-add, owner close, abort, and deadline invalidate the exact claim frame (0.880417ms)
+✔ wrong owner or stale intent nonce cannot refresh or dismiss the current frame (0.186ms)
+✔ close waits for preparation and prevents late publication (0.126541ms)
+✔ an already active action prevents shortcut publication from superseding its frame (0.489ms)
+✔ retirement revokes claims before cleanup and retries independent timer, action, and notice cleanup (0.298583ms)
+✔ late dismiss and retirement cleanup cannot clear a newer unrelated result frame (0.162875ms)
+✔ a refreshed no-view frame requires visible review and retires when the palette is hidden (0.226875ms)
+✔ Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner (63.149458ms)
+✔ Main refuses unavailable shortcuts before consuming any pending input (32.785708ms)
+✔ the Main document lease outlives opening and fails on reload, role, frame, session or URL changes (128.612708ms)
+✔ production shortcut registration follows complete cached command availability and settings without changing stored choices (66.25525ms)
+✔ Main allows only a new hidden window to advance once through its first document load (82.054917ms)
+✔ saving preferences retires command bindings while preserving inventory, without scanning even after failure (55.023042ms)
+✔ shortcut frames use the same chosen artwork and live image observer as ordinary search (15.590583ms)
+✖ resetting an extension icon restores original artwork on the current shortcut frame (1.381667ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 628.15375
+
+✖ failing tests:
+
+test at tests/launcher-command-shortcut-main.test.ts:171:1
+✖ resetting an extension icon restores original artwork on the current shortcut frame (1.381667ms)
+  ReferenceError: LauncherActionStore is not defined
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-main.test.ts:180:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

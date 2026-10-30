@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner
+ok 1 - Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner
+  ---
+  duration_ms: 60.230458
+  type: 'test'
+  ...
+# Subtest: Main refuses unavailable shortcuts before consuming any pending input
+ok 2 - Main refuses unavailable shortcuts before consuming any pending input
+  ---
+  duration_ms: 29.753417
+  type: 'test'
+  ...
+# Subtest: the Main document lease outlives opening and fails on reload, role, frame, session or URL changes
+ok 3 - the Main document lease outlives opening and fails on reload, role, frame, session or URL changes
+  ---
+  duration_ms: 116.464333
+  type: 'test'
+  ...
+# Subtest: production shortcut registration follows complete cached command availability and settings without changing stored choices
+ok 4 - production shortcut registration follows complete cached command availability and settings without changing stored choices
+  ---
+  duration_ms: 63.510542
+  type: 'test'
+  ...
+# Subtest: Main allows only a new hidden window to advance once through its first document load
+ok 5 - Main allows only a new hidden window to advance once through its first document load
+  ---
+  duration_ms: 89.947084
+  type: 'test'
+  ...
+# Subtest: saving preferences retires command bindings while preserving inventory, without scanning even after failure
+ok 6 - saving preferences retires command bindings while preserving inventory, without scanning even after failure
+  ---
+  duration_ms: 54.129958
+  type: 'test'
+  ...
+# Subtest: selection refreshes a cleared inventory, while a no-op or rejection before closing cannot trigger a full scan
+ok 7 - selection refreshes a cleared inventory, while a no-op or rejection before closing cannot trigger a full scan
+  ---
+  duration_ms: 52.617084
+  type: 'test'
+  ...
+# Subtest: shortcut frames use the same chosen artwork and live image observer as ordinary search
+ok 8 - shortcut frames use the same chosen artwork and live image observer as ordinary search
+  ---
+  duration_ms: 17.677458
+  type: 'test'
+  ...
+# Subtest: resetting an extension icon restores original artwork on the current shortcut frame
+ok 9 - resetting an extension icon restores original artwork on the current shortcut frame
+  ---
+  duration_ms: 25.46475
+  type: 'test'
+  ...
+# Subtest: a hidden shortcut failure uses generic owned feedback, with an owned dialog fallback
+ok 10 - a hidden shortcut failure uses generic owned feedback, with an owned dialog fallback
+  ---
+  duration_ms: 40.38225
+  type: 'test'
+  ...
+# Subtest: failure notices cannot target a replaced frame, unrelated window, visible launcher, or proof session
+ok 11 - failure notices cannot target a replaced frame, unrelated window, visible launcher, or proof session
+  ---
+  duration_ms: 94.487708
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 819.477125

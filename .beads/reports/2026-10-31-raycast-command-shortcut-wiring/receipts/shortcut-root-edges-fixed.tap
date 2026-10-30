@@ -1,0 +1,20 @@
+✔ a buffered shortcut reaches the real Root input form through Main, IPC and restricted preload without searching (364.976459ms)
+✔ a buffered view shortcut with no arguments activates once using its existing visibility policy (215.071042ms)
+✔ a buffered no-view shortcut with no arguments activates once using its existing visibility policy (211.0735ms)
+✔ an expired shortcut refreshes a new review frame and clears its password without automatically running (212.865583ms)
+▶ cancel, hide, disable, and replacing a shortcut retire only its input frame
+  ✔ cancel (202.039792ms)
+  ✔ escape (196.965625ms)
+  ✔ hide (205.026ms)
+  ✔ disable (208.211916ms)
+  ✔ replace (213.057959ms)
+✔ cancel, hide, disable, and replacing a shortcut retire only its input frame (1025.912709ms)
+✔ shortcut inputs leave an existing SDK screen and its draft mounted behind the dialog (229.190458ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2739.478333

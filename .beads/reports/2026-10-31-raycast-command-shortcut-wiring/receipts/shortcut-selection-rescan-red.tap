@@ -1,0 +1,28 @@
+✖ selection refreshes a cleared inventory, while a no-op or rejection before closing cannot trigger a full scan (66.099041ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 250.096083
+
+✖ failing tests:
+
+test at tests/launcher-command-shortcut-main.test.ts:154:1
+✖ selection refreshes a cleared inventory, while a no-op or rejection before closing cannot trigger a full scan (66.099041ms)
+  AssertionError [ERR_ASSERTION]: noop
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-main.test.ts:167:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

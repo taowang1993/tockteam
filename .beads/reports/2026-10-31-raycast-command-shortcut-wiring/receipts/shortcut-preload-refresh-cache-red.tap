@@ -1,0 +1,31 @@
+✖ refresh advances late replay only for its still-current cached frame and cannot revive a closed or replaced intent (1.590167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.0005
+
+✖ failing tests:
+
+test at tests/launcher-command-shortcut-preload.test.ts:97:1
+✖ refresh advances late replay only for its still-current cached frame and cannot revive a closed or replaced intent (1.590167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'launcher-results:1'
+  - 'launcher-results:2'
+                      ^
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-command-shortcut-preload.test.ts:112:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'launcher-results:1',
+    expected: 'launcher-results:2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

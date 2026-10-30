@@ -59,6 +59,8 @@ function flushContext(userRaycastIconAssets: Readonly<{ close: () => Promise<voi
     destroyUserRaycastMenu: () => undefined, trustedRaycast: closed(), launcherCustomBrowser: closed(),
     discovery: closed(), fileSearch: closed(), network: closed(), os: closed(), terminal: closed(), workflow: closed(), local: closed(), coreSearch: closed(),
     userRaycastIconAssets,
+    commandShortcutIntents: undefined,
+    commandShortcutRegistrations: undefined,
     launcherResultImages: undefined,
   }
 }
@@ -137,6 +139,7 @@ test('actual Darwin Main initialization, store and sync wire symbols, original c
     ...context, userRaycastCatalog: f.catalog, commandFallbacks: { read: () => [], write: () => undefined }, userRaycastIconAssets: assets,
   }) as ReturnType<typeof createUserRaycastLauncherSearch>
   context.userRaycastIconAssets = assets
+  context.syncCommandShortcuts = () => undefined
   let loads = 0
   const core = createLauncherCoreSearch({
     loadIndexedItems: async signal => { loads++; return await provider.loadIndexedItems(signal) },

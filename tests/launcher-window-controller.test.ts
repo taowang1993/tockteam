@@ -99,6 +99,7 @@ function setup(
   onWindowCleared?: (window: { webContents: { id: number } }, webContentsId: number) => void,
   showInactive = false,
   beforeShow?: () => Promise<void>,
+  onWindowHidden?: (window: { webContents: { id: number } }, webContentsId: number) => void,
 ) {
   const windows: FakeWindow[] = []
   const registered: FakeWindow[] = []
@@ -126,6 +127,7 @@ function setup(
     },
     loadWindow: window => window.loadURL('file:///launcher.html'),
     ...(onWindowCleared === undefined ? {} : { onWindowCleared }),
+    ...(onWindowHidden === undefined ? {} : { onWindowHidden }),
     ...(beforeShow === undefined ? {} : { beforeShow }),
     platform,
     showInactive,
@@ -141,6 +143,21 @@ function setup(
     windows,
   }
 }
+
+test('only the live launcher reports hiding, using its captured web contents owner', async () => {
+  const hidden: number[] = []
+  const result = setup('darwin', undefined, undefined, false, undefined, (_window, id) => { hidden.push(id) })
+  try {
+    const old = await result.controller.prepare() as FakeWindow
+    old.emit('hide'); assert.deepEqual(hidden, [77])
+    old.destroy()
+    const current = await result.controller.prepare() as FakeWindow
+    Object.defineProperty(old, 'webContents', { get: () => { throw Error('retired native getter') } })
+    assert.doesNotThrow(() => old.emit('hide'))
+    current.emit('hide')
+    assert.deepEqual(hidden, [77, 77])
+  } finally { result.controller.dispose() }
+})
 
 test('destroyed launcher cleanup retains its captured owner without native getters', async () => {
   const cleared:number[]=[]

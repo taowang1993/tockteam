@@ -1,0 +1,25 @@
+✔ only a captured registered binding opens; command mode controls visibility and origin capture (3.782042ms)
+✔ binding retirement, re-add, owner close, abort, and deadline invalidate the exact claim frame (1.460625ms)
+✔ wrong owner or stale intent nonce cannot refresh or dismiss the current frame (0.284833ms)
+✔ close waits for preparation and prevents late publication (0.141291ms)
+✔ an already active action prevents shortcut publication from superseding its frame (0.618208ms)
+✔ retirement revokes claims before cleanup and retries independent timer, action, and notice cleanup (0.451833ms)
+✔ late dismiss and retirement cleanup cannot clear a newer unrelated result frame (0.1655ms)
+✔ a refreshed no-view frame requires visible review and retires when the palette is hidden (0.227625ms)
+✔ a registered shortcut opens one owned frame and transfers its admitted action to the existing command preparation (101.187667ms)
+✔ Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner (68.953042ms)
+✔ Main refuses unavailable shortcuts before consuming any pending input (30.8865ms)
+✔ the Main document lease outlives opening and fails on reload, role, frame, session or URL changes (123.393042ms)
+✔ production shortcut registration follows complete cached command availability and settings without changing stored choices (70.008458ms)
+✔ Main allows only a new hidden window to advance once through its first document load (114.838ms)
+✔ saving preferences restores shortcut inventory cleared by the shared command stop, including a failed save (58.049333ms)
+✔ shortcut frames use the same chosen artwork and live image observer as ordinary search (22.194084ms)
+✔ a buffered shortcut reaches the real Root input form through Main, IPC and restricted preload without searching (373.900958ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 910.861334
