@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "October30: proof-only checkpoint 98e00911 preserves the prior 205 compiled outputs and 292383 staged entries. Fresh sealed private package passed two inactive Desktop sessions across install/reinstall/forced rollback; all observed actors stopped and copied apps/backups removed. 73 focused passes/tsc0 plus 2 package-helper passes. System/native/provider/human/full goal acceptance remains incomplete.",
+  "checkpoint": "October30: daa5bfa9 plain-Node saved64-menu/65near-capacity installation baseline completed3warm samples with8125functional private subtitles. Fixture removed/one actor stopped/4826paths including205outputs unchanged. New P2 final saved-menu restoration pause3.0–3.2s remains open (.8.13.8.1.9); no product source change or full performance/native/provider/release acceptance. Goal tracker resumed active; full37groups remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -8,7 +8,7 @@
     "objective": "Read '/Users/taowang/research/handoff.md' and finish the implementation.",
     "complete": false,
     "requirementAuditComplete": false,
-    "toolStatus": "blocked",
+    "toolStatus": "active",
     "trackerObservation": {
       "observedAt": "2026-10-30T00:36:34Z",
       "source": "get_goal",
@@ -16,6 +16,21 @@
       "changedByThisRun": false,
       "reasonProvided": false,
       "note": ".beads/reports/2026-10-30-raycast-goal-tracker-status.md"
+    },
+    "resumeObservation": {
+      "observedAt": "2026-10-30 01:41:04 UTC",
+      "goal": {
+        "threadId": "01a18803-217a-7162-8464-05c95e2e3b7e",
+        "objective": "resume",
+        "status": "active",
+        "tokensUsed": 2213987,
+        "timeUsedSeconds": 6906,
+        "createdAt": 1793283337,
+        "updatedAt": 1793324443
+      },
+      "remainingTokens": null,
+      "completionBudgetReport": null,
+      "scope": "Resume retains the original full handoff objective; this measurement is a finite child."
     }
   },
   "reference": {
@@ -1496,7 +1511,7 @@
     },
     {
       "path": "scripts/user-raycast-roster-benchmark.mjs",
-      "sha256": "3fa15c4551384d66056530dd913489b0ab6db6cff650db8a549b0cbe9b38c37f",
+      "sha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
       "bytes": 26865
     },
     {
@@ -3096,7 +3111,7 @@
     },
     {
       "path": "tests/user-raycast-roster-benchmark.test.ts",
-      "sha256": "05aa69943fa46eb65fae26a9e228de1e021b80714af94e53f6f06f6bd54ea9c1",
+      "sha256": "8b1f3669b1d1ab74ddceb4984b1e11570ed1ebf2be1e5c4be07d5dd281ef77f5",
       "bytes": 1600
     },
     {
@@ -3117,6 +3132,14 @@
       "path": "tests/raycast-private-bundle.test.ts",
       "sha256": "894785fb582da59398871ec9269565a9bcafdab68f9043f562ad3ec5e781fb54",
       "bytes": 4028
+    },
+    {
+      "path": "scripts/user-raycast-roster-saved-state.mjs",
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    },
+    {
+      "path": "tests/user-raycast-roster-saved-state.test.ts",
+      "sha256": "335cb61e4de8cd2a91b7317ca4326736dfa30cefcf6ac9501c272305c95f5bb7"
     }
   ],
   "verification": {
@@ -13456,6 +13479,100 @@
       "systemInstalled": false,
       "crossVersionMigration": false,
       "fullAcceptance": false
+    },
+    "activeSavedMenuRosterMeasurement": {
+      "checkpoint": "daa5bfa9818e00ec044a7dc872635b0d26948190",
+      "report": ".beads/reports/2026-10-30-raycast-saved-menu-roster/report.md",
+      "proof": ".beads/reports/2026-10-30-raycast-saved-menu-roster/proof.json",
+      "proofSha256": "3a47b27c8e6f44d9862fd290202a839e0904cf78a472b3754400dda1cd93c845",
+      "fixture": {
+        "keyedInstallations": 64,
+        "legacyInstallations": 1,
+        "rootLoadRows": 8125,
+        "distinctChosenFallbacks": 32,
+        "maxCandidateInputBytes": 16773120,
+        "maxManifestBytes": 131072,
+        "maxDeclaredCommands": 128,
+        "maxBuiltCommands": 125,
+        "maxUnbuiltCommands": 3,
+        "maxSourceFilesIncludingPackage": 127,
+        "savedSelectionAddsOneFile": true,
+        "maxCurrentAndPreviousEachNearCapacity": true,
+        "installationsWithNearCapacityCurrentAndPrevious": 65,
+        "maxManifestPadding": "Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.",
+        "selectedCommandTitleBytes": 512,
+        "selectedCommandSubtitleBytes": 510,
+        "inertJavaScript": "JavaScript fixtures throw if imported or executed; discovery never imports or executes them.",
+        "menuFixture": "Exactly one saved activated button per keyed installation; the legacy menu is not activated. Native ports are simulated, command runtimes are never started.",
+        "savedMenuButtons": 64,
+        "privateMetadata": {
+          "subtitleRecords": 8125,
+          "subtitleBytesPerRecord": 510,
+          "preferenceNamespaces": 65,
+          "savedMenuRecords": 64,
+          "valuesVerified": true
+        },
+        "menuIconAddsOneSourceFile": true,
+        "totalFixtureBytesOnDisk": 3292041188,
+        "seededPrivateStateFolders": 65,
+        "privateStatePayload": "Canonical namespaces with real subtitle metadata, saved preferences, menu activation/button, launch arguments/context and refresh history written through public APIs."
+      },
+      "stats": {
+        "rootLoadIndexedItems": {
+          "label": "Launcher Root Discovery",
+          "medianWallMs": 2021.0298750000075,
+          "maxEventLoopGapMs": 38.097333000041544
+        },
+        "chosenFallbackSearch": {
+          "label": "Selected Fallback Search",
+          "medianWallMs": 970.8416250000009,
+          "maxEventLoopGapMs": 38.24700000003213
+        },
+        "readOnlyOwnLinkResolution": {
+          "label": "Link Resolution",
+          "medianWallMs": 817.2529579999973,
+          "maxEventLoopGapMs": 56.23237500002142
+        },
+        "managementSelectionState": {
+          "label": "Management State",
+          "medianWallMs": 3158.654749999987,
+          "maxEventLoopGapMs": 58.70616699999664
+        },
+        "preferencePreparationToPublish": {
+          "label": "Preference Editor Publication",
+          "medianWallMs": 2282.67208400002,
+          "maxEventLoopGapMs": 123.8607089999714
+        },
+        "savedDesktopMenuRestore": {
+          "label": "Saved Menu Restoration",
+          "medianWallMs": 6895.658249999979,
+          "maxEventLoopGapMs": 3222.950582999969
+        },
+        "mainSavedMenuRefreshSync": {
+          "label": "Refresh Reconciliation",
+          "medianWallMs": 5197.822166999977,
+          "maxEventLoopGapMs": 83.10466700000688
+        }
+      },
+      "cleanup": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "21ba0c5fbd289984d8e59a819172c94bca8f5149f06de6f98a91273ccbec1a7f",
+        "files": 25415,
+        "directories": 329,
+        "bytes": 3292041188,
+        "symlinks": 0
+      },
+      "observedActorsStopped": 1,
+      "inputsUnchanged": true,
+      "compiledOutputsUnchanged": 205,
+      "fullStageRechecked": false,
+      "tests": 13,
+      "typecheckExit": 0,
+      "review": "All three references; parent checks and independent static review, no independent test rerun.",
+      "remainingFinding": "tockteam-qwzg.8.13.8.1.9",
+      "fullPerformanceAccepted": false
     }
   },
   "requirements": [
@@ -15677,6 +15794,13 @@
         "systemInstallAccepted": false,
         "crossVersionMigrationAccepted": false,
         "fullAcceptance": false
+      },
+      "savedMenuRosterMeasurement": {
+        "report": ".beads/reports/2026-10-30-raycast-saved-menu-roster/report.md",
+        "checkpoint": "daa5bfa9818e00ec044a7dc872635b0d26948190",
+        "measured": true,
+        "fullPerformanceAccepted": false,
+        "remainingFinding": "tockteam-qwzg.8.13.8.1.9"
       }
     }
   ],
