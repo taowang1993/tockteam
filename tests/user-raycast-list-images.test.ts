@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
+import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 import { createRequire, registerHooks } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { test } from 'node:test'
@@ -46,9 +47,9 @@ async function setup(root: Node) {
     onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = undefined } },
   } as unknown as LauncherPreloadBridge
   const view = createUserRaycastView(document, bridge, () => {})
-  document.body.append(view.element); await flush()
+  document.body.append(view.element); const media = createUserRaycastMediaQueries(document); await flush()
   document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
-  return { dom, document, view, emit, applyTheme,
+  return { dom, document, media, view, emit, applyTheme,
     outcome: (message: string) => listener?.({ type: 'outcome', extensionId: 'list-images', sessionId: 'list-session', revision, eventId: 'fixture-action', succeeded: false, message }),
     close: () => { view.dispose(); dom.window.close() } }
 }
@@ -106,15 +107,15 @@ test('a bad live List tint palette reports owned feedback and recovers on a fres
   const root = frame([item('Live Tint', { source: png, tintColor: '#202020' })]), f = await setup(root), errors: string[] = []
   f.dom.window.addEventListener('error', (event: ErrorEvent) => errors.push(event.message))
   try {
-    const old = f.document.querySelector('img')!
+    const old = f.media.querySelector('img')!
     f.document.documentElement.style.setProperty('--dsw-alias-label-primary', 'invalid'); await flush()
-    assert.deepEqual(errors, []); assert.equal(f.document.querySelector('img'), null)
+    assert.deepEqual(errors, []); assert.equal(f.media.querySelector('img'), null)
     assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This item icon cannot be displayed.')
     f.applyTheme({ mode: 'dark', skinId: null, revision: 1 }); f.emit(root); await flush()
-    const current = f.document.querySelector('img')!
+    const current = f.media.querySelector('img')!
     assert.ok(current); assert.equal(userRaycastUnhiddenAlert(f.document), null)
     old.dispatchEvent(new f.dom.window.Event('error'))
-    assert.equal(f.document.querySelector('img'), current)
+    assert.equal(f.media.querySelector('img'), current)
   } finally { f.close() }
 })
 
@@ -150,11 +151,11 @@ test('malformed private List icon packets fail locally and a corrected patch cle
       { iconLight: vector('url(https://example.invalid)'), iconDark: png },
     ]) {
       f.emit(frame([{ type: 'raycast-list-item', props: { id: 'Bad', title: 'Bad', ...props }, children: [] }])); await flush()
-      assert.equal(f.document.querySelector('img'), null); assert.ok(f.document.querySelector('[data-item-icon-error]'))
+      assert.equal(f.media.querySelector('img'), null); assert.ok(f.document.querySelector('[data-item-icon-error]'))
       assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This item icon cannot be displayed.')
     }
     f.emit(frame([valid])); await flush()
-    assert.ok(f.document.querySelector('[data-slot="item-icon"] img')); assert.equal(userRaycastUnhiddenAlert(f.document), null)
+    assert.ok(f.media.querySelector('[data-slot="item-icon"] img')); assert.equal(userRaycastUnhiddenAlert(f.document), null)
     f.outcome('Owned action rejected'); f.emit(frame([valid])); await flush()
     assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Owned action rejected')
   } finally { f.close() }

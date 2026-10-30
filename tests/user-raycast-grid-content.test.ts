@@ -11,6 +11,7 @@ import { launcherOriginalThemeTokens, type LauncherThemeProjection } from '../sr
 import { TOCKTEAM_SKINS, tockTeamSkin } from '../plugins/skins/src/skins.ts'
 import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
 import { decodeUserRaycastSVG } from '../src/user-raycast-grid-content.ts'
+import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 
 const require = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
 const react = pathToFileURL(require.resolve('react')).href
@@ -51,9 +52,9 @@ async function setup(root: Node, appearance?: LauncherThemeProjection) {
     onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = undefined } },
   } as unknown as LauncherPreloadBridge
   const view = createUserRaycastView(document, bridge, () => {})
-  document.body.append(view.element); await flush()
+  document.body.append(view.element); const media = createUserRaycastMediaQueries(document); await flush()
   document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
-  return { dom, document, view, emit, applyTheme,
+  return { dom, document, view, media, emit, applyTheme,
     outcome: (message: string) => listener?.({ type: 'outcome', extensionId: 'grid-colors', sessionId: 'grid-session', revision, eventId: 'fixture-action', succeeded: false, message }),
     close: () => { view.dispose(); dom.window.close() } }
 }
@@ -73,7 +74,7 @@ test('public Grid color content paints tile-sized swatches, keeps captions outsi
     assert.equal(swatch.title, tooltip); assert.equal(swatch.getAttribute('aria-label'), tooltip)
     assert.equal(row.querySelector('[data-slot="item-title"]')?.textContent, 'Color Tile')
     assert.ok(row.textContent?.includes('Caption')); assert.equal(content.contains(row.querySelector('[data-slot="item-title"]')), false)
-    assert.equal(f.document.querySelector('img, script, iframe, svg'), null)
+    assert.equal(f.media.querySelector('img, script, iframe, svg'), null)
   } finally { f.close() }
 })
 
@@ -163,7 +164,7 @@ test('the browser reports semantically invalid or forged colors explicitly inste
     assert.equal(f.document.querySelector('[data-slot="grid-content"] [role="img"]'), null)
     f.emit(frame([{ ...invalid, props: { ...invalid.props, contentColorLight: 'url(https://example.invalid/)' } }]))
     assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /cannot be displayed/)
-    assert.equal(f.document.querySelector('img, script, iframe, svg'), null)
+    assert.equal(f.media.querySelector('img, script, iframe, svg'), null)
   } finally { f.close() }
 })
 
@@ -244,7 +245,7 @@ test('swatch contrast packets are bounded and owned while one-sided public color
   const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
   assert.equal(isUserRaycastGridImageProjection({ contentLight: png, contentDark: png, contentColorAdjustContrast: true }), false)
   const f = await setup(frame([{ type: 'raycast-grid-item', props: { id: 'Orphan', title: 'Orphan', contentColorAdjustContrast: true }, children: [] }]))
-  try { assert.equal(f.document.querySelector('[role="img"],img'), null); assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /cannot be displayed/u) } finally { f.close() }
+  try { assert.equal(f.media.querySelector('[role="img"],img'), null); assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /cannot be displayed/u) } finally { f.close() }
 })
 
 test('a malformed live swatch palette has bounded feedback and a fresh valid render recovers', async () => {
@@ -332,7 +333,7 @@ test('Grid tint data is complete, bounded and inert, with literal null and expli
     const projected = tile('Original', { source: png, tintColor }).props
     assert.equal(Object.keys(projected).some(key => key.startsWith('contentTint')), false)
     const f = await setup(frame([{ type: 'raycast-grid-item', props: projected, children: [] }]))
-    try { assert.ok(f.document.querySelector('img')); assert.equal(f.document.querySelector('[data-grid-image-tint]'), null) } finally { f.close() }
+    try { assert.ok(f.media.querySelector('img')); assert.equal(f.document.querySelector('[data-grid-image-tint]'), null) } finally { f.close() }
   }
   let reads = 0
   const getterTint = Object.defineProperty({ dark: 'red' }, 'light', { enumerable: true, get: () => { reads++; return 'blue' } })
@@ -360,17 +361,17 @@ test('invalid live Grid tint palettes report bounded feedback and a valid curren
   const f = await setup(root, theme), errors: string[] = []
   f.dom.window.addEventListener('error', (event: ErrorEvent) => errors.push(event.message))
   try {
-    const old = f.document.querySelector('img')!
+    const old = f.media.querySelector('img')!
     f.document.documentElement.style.setProperty('--dsw-alias-bg-overlay', 'invalid'); await flush()
     assert.deepEqual(errors, []); assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /cannot be displayed/u)
-    old.dispatchEvent(new f.dom.window.Event('error')); assert.equal(f.document.querySelector('img'), null)
+    old.dispatchEvent(new f.dom.window.Event('error')); assert.equal(f.media.querySelector('img'), null)
     f.applyTheme(theme); f.emit(root); await flush()
     assert.ok(f.document.querySelector('[data-grid-image-tint]')); assert.equal(userRaycastUnhiddenAlert(f.document), null)
     for (const bad of ['notacolor', 'hsl(1 2 / 3)']) {
       const props = tile('Unsupported', { source: png, tintColor: bad }).props
       f.emit(frame([{ type: 'raycast-grid-item', props, children: [] }])); await flush()
       assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /cannot be displayed/u)
-      assert.equal(f.document.querySelector('img'), null, 'Unsupported color formats fail before a resource is loaded')
+      assert.equal(f.media.querySelector('img'), null, 'Unsupported color formats fail before a resource is loaded')
     }
   } finally { f.close() }
 })
@@ -414,10 +415,10 @@ test('image artwork follows live application appearance, section fit and disposa
 test('image decode failure uses a bounded fallback once, then reports a recoverable display error', async () => {
   const f = await setup(frame([tile('Fallback', { source: rasterPNG, fallback: rasterGIF, mask: api.Image.Mask.RoundedRectangle })]))
   try {
-    const image = f.document.querySelector<HTMLImageElement>('img')!
+    const image = f.media.querySelector<HTMLImageElement>('img')!
     assert.equal(image.style.borderRadius, '12%')
     image.dispatchEvent(new f.dom.window.Event('error'))
-    const fallback = f.document.querySelector<HTMLImageElement>('img')!
+    const fallback = f.media.querySelector<HTMLImageElement>('img')!
     assert.notEqual(image, fallback); assert.equal(fallback.src, rasterGIF)
     fallback.dispatchEvent(new f.dom.window.Event('error'))
     assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /image cannot be displayed/)
@@ -459,7 +460,7 @@ test('forged image packets cannot grant the browser file, remote, mixed color or
     assert.equal(isUserRaycastGridColorProjection(props), false)
     const f = await setup(frame([{ type: 'raycast-grid-item', props: { ...props, id: 'forged', title: 'Forged' }, children: [] }]))
     try {
-      assert.equal(f.document.querySelector('img, svg, iframe, script'), null)
+      assert.equal(f.media.querySelector('img, svg, iframe, script'), null)
       assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /cannot be displayed/)
     } finally { f.close() }
   }
@@ -553,11 +554,11 @@ test('a malformed live palette reports a bounded image failure without an uncaug
     f.document.documentElement.style.setProperty('--dsw-alias-label-primary', 'url(https://example.invalid/)'); await flush()
     assert.deepEqual(errors, [])
     assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /image cannot be displayed/iu)
-    assert.equal(f.document.querySelector('img, svg, iframe, script'), null)
+    assert.equal(f.media.querySelector('img, svg, iframe, script'), null)
     f.applyTheme({ mode: 'dark', skinId: null, revision: 1 })
     f.emit(frame([tile('Palette Failure', source)])); await flush()
     assert.equal(userRaycastUnhiddenAlert(f.document), null)
-    assert.ok(f.document.querySelector('img'))
+    assert.ok(f.media.querySelector('img'))
   } finally { f.close() }
 })
 
@@ -566,7 +567,7 @@ test('the browser refuses forged SVG resources and malformed markup before assig
     const source = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
     const f = await setup(frame([{ type: 'raycast-grid-item', props: { contentKind: 'image', contentLight: source, contentDark: source, id: 'forged-vector', title: 'Forged Vector' }, children: [] }]))
     try {
-      assert.equal(f.document.querySelector('img, svg, iframe, script'), null)
+      assert.equal(f.media.querySelector('img, svg, iframe, script'), null)
       assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /cannot be displayed/)
     } finally { f.close() }
   }
@@ -575,7 +576,7 @@ test('the browser refuses forged SVG resources and malformed markup before assig
 test('a public Circle mask remains circular inside a non-square Grid content region', async () => {
   const f = await setup(frame([tile('Circle Artwork', { source: rasterPNG, mask: api.Image.Mask.Circle })], { columns: 3, aspectRatio: '4/3', fit: 'contain' }))
   try {
-    const image = f.document.querySelector<HTMLImageElement>('[data-slot="grid-content"] img')!
+    const image = f.media.querySelector<HTMLImageElement>('[data-slot="grid-content"] img')!
     assert.ok(image)
     assert.equal(image.style.clipPath, 'circle(closest-side)', 'A percentage border radius alone creates an ellipse in a rectangular tile')
   } finally { f.close() }
@@ -585,7 +586,7 @@ test('safe inline SVG artwork is decoded as an image without inserting SVG nodes
   const source = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80"><rect width="120" height="80" fill="#647ee5"/></svg>').toString('base64')}`
   const f = await setup(frame([tile('Vector Artwork', { source })]))
   try {
-    const image = f.document.querySelector<HTMLImageElement>('[data-slot="grid-content"] img')!
+    const image = f.media.querySelector<HTMLImageElement>('[data-slot="grid-content"] img')!
     assert.ok(image); assert.equal(image.src, source)
     assert.equal(f.document.querySelector('svg, script, iframe'), null)
     assert.equal(userRaycastUnhiddenAlert(f.document), null)

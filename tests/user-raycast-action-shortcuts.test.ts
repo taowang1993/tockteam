@@ -5,6 +5,7 @@ import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { userRaycastCommonShortcuts } from '../src/user-raycast-common-shortcuts.ts'
+import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const flush = () => new Promise(resolve => setImmediate(() => setImmediate(resolve)))
@@ -18,10 +19,10 @@ async function fixture(t: TestContext, content: Node, run?: (event: any) => Prom
   const outcome = (succeeded = true, eventId = 'action', message = '') => listener?.({ type: 'outcome', extensionId: 'keyboard-fixture', sessionId: 'session', revision: 9, eventId, succeeded, message })
   const bridge = { userRaycastState: async () => ({ digest: 'a'.repeat(64), installed: true, enabled: true, hasPrevious: false }), userRaycastOpen: async () => message('ready', 7), userRaycastClose: async () => {}, userRaycastEvent: async (event: any) => { events.push(event); if (run) await run(event); else setImmediate(() => outcome(true, event.eventId)) }, onUserRaycastView: (callback: (message: UserRaycastMessage) => void) => { listener = callback; return () => { listener = undefined } } } as unknown as LauncherPreloadBridge
   const view = createUserRaycastView(document, bridge, () => {})
-  document.body.append(view.element); t.after(() => { view.dispose(); dom.window.close() }); await flush()
+  document.body.append(view.element); const media = createUserRaycastMediaQueries(document); t.after(() => { view.dispose(); dom.window.close() }); await flush()
   document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
   const key = (key: string, options: KeyboardEventInit = {}, target: Element = view.element) => { const event = new dom.window.KeyboardEvent('keydown', { bubbles: true, cancelable: true, key, ...options }); target.dispatchEvent(event); return event as KeyboardEvent }
-  return { dom, document, view, events, message, outcome, key }
+  return { dom, document, view, media, events, message, outcome, key }
 }
 
 test('a modified shortcut activates its visible action using the current session and revision', async t => {
@@ -93,7 +94,7 @@ test('malformed shortcuts remain inert without breaking the visible action or in
     assert.ok(button, `invalid shortcut ${index} must not remove the action`)
     assert.equal(button.hasAttribute('aria-keyshortcuts'), false)
     assert.equal(button.textContent, '<img> Literal Action')
-    assert.equal(f.document.querySelector('img,script'), null)
+    assert.equal(f.media.querySelector('img,script'), null)
     const event = f.key('j', { metaKey: true }); await flush()
     assert.equal(event.defaultPrevented, false); assert.deepEqual(f.events, [])
     button.click(); await flush(); assert.equal(f.events.length, 1)

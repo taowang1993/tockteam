@@ -1,0 +1,214 @@
+{
+  "files": [
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-baseline-comparison.json",
+      "path": "receipts/shortcut-recorder-baseline-comparison.json",
+      "bytes": 5250,
+      "sha256": "5ea21e8e6accb2414890ceb7034bc9313500008e8dd17de1dd7990866d1d2b7f"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-baseline-images.tap",
+      "path": "receipts/shortcut-recorder-baseline-images.tap",
+      "bytes": 52344,
+      "sha256": "96a6be4bf4f5e57fa5082c97aafa2e2952b6b86811904897a93e2aaab5093531"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-baseline-invocation.json",
+      "path": "receipts/shortcut-recorder-baseline-invocation.json",
+      "bytes": 1001,
+      "sha256": "50901a1ad22b941cbbd139ffb5da0f55f4e68d2a6d64000f2a8e9d3a4f067c32"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-baseline-loader.mjs",
+      "path": "receipts/shortcut-recorder-baseline-loader.mjs",
+      "bytes": 157835,
+      "sha256": "510f29d483f8a0a0d1cc86b97bd64b8f9d47ce85c865ae102d3ee70fdcbba15b"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-media-fixtures-independent-final.tap",
+      "path": "receipts/shortcut-recorder-media-fixtures-independent-final.tap",
+      "bytes": 818,
+      "sha256": "b6101545bd1f115b2e63cf81f014516d2c2d49fefd1727dff291b09eab884fb8"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-media-group-a.tap",
+      "path": "receipts/shortcut-recorder-media-group-a.tap",
+      "bytes": 9155,
+      "sha256": "14d2c785b53f03399bd48fd1571ca93a28f450d433397849900163c2b77c29e3"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-media-group-b-20261031.tap",
+      "path": "receipts/shortcut-recorder-media-group-b-20261031.tap",
+      "bytes": 16544,
+      "sha256": "ca2c4def1751ea8f003d88701700b6165cc8558f5afbf32034e9216bce88f9bc"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-media-group-b-final.tap",
+      "path": "receipts/shortcut-recorder-media-group-b-final.tap",
+      "bytes": 16525,
+      "sha256": "7ed19e432c59f32c1bf70451aeb5f7e3e113d8a1fe271dac7b4afea081488214"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-media-group-b-scope-correction.json",
+      "path": "receipts/shortcut-recorder-media-group-b-scope-correction.json",
+      "bytes": 1702,
+      "sha256": "391b7dce5e2d3e796ff48d13850477f79b0750f4a2b3e950fc51ab94c82fdf79"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-media-guards-green.tap",
+      "path": "receipts/shortcut-recorder-media-guards-green.tap",
+      "bytes": 817,
+      "sha256": "dc9ef802a47d86c4bc40ea5394f53405d4ed72d3ed17514191646bdbc3ba9197"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-media-independent-final.tap",
+      "path": "receipts/shortcut-recorder-media-independent-final.tap",
+      "bytes": 817,
+      "sha256": "2769b3b47670b3730dd5dd069615917f8e2d3802c64131979dd5a7112cf47653"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-media-selector-review.json",
+      "path": "receipts/shortcut-recorder-media-selector-review.json",
+      "bytes": 1594,
+      "sha256": "182eec1293d015407ace6a3324d27489ea06f3fbb2777ddae756f72686f99667"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-real-backend-corrected-green.tap",
+      "path": "receipts/shortcut-recorder-real-backend-corrected-green.tap",
+      "bytes": 1276,
+      "sha256": "9191d33f65b03bd4e35af0a6e078ff0de932372d6f73651148482887efd95b2c"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-real-backend-first.tap",
+      "path": "receipts/shortcut-recorder-real-backend-first.tap",
+      "bytes": 2430,
+      "sha256": "3b365187d5ee4bd9e5b1b3a14859efa74a715bd04398746d47e206418dec0f54"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-real-backend-independent-final.tap",
+      "path": "receipts/shortcut-recorder-real-backend-independent-final.tap",
+      "bytes": 1276,
+      "sha256": "4c7bd7a63f35515eb59f8f80702d6dae6efb573e7ba402e08e949587aa1621b3"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-renderer-event-diagnostic.tap",
+      "path": "receipts/shortcut-recorder-renderer-event-diagnostic.tap",
+      "bytes": 1114,
+      "sha256": "090ecc08a0f7cb3ecf300a5bc1211f2c95560c2399c05040a6253cc9f6aaa4b9"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-renderer-first-green-attempt.tap",
+      "path": "receipts/shortcut-recorder-renderer-first-green-attempt.tap",
+      "bytes": 2376,
+      "sha256": "6a83a6cb67fbddcef53aacfad00e662796c0ea188b665a2ffcae2ead9a5c8199"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-renderer-first-green.tap",
+      "path": "receipts/shortcut-recorder-renderer-first-green.tap",
+      "bytes": 3382,
+      "sha256": "f57a4f4067a1c20dacebf652993f287f471e63f5a9b410430b8a61c480f4853e"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-renderer-red.tap",
+      "path": "receipts/shortcut-recorder-renderer-red.tap",
+      "bytes": 990,
+      "sha256": "dac6ca6e01cec879168ee7e1c2b47f5ba37c29dad44f7ad3be0d2eb38c5ae818"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-renderer-second-green-attempt.tap",
+      "path": "receipts/shortcut-recorder-renderer-second-green-attempt.tap",
+      "bytes": 4049,
+      "sha256": "5429120f9b5582a4df9a68e005040dfa5aa83dbfd556797210d165d4ddc6017b"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-first-green-attempt.tap",
+      "path": "receipts/shortcut-recorder-ui-first-green-attempt.tap",
+      "bytes": 1485,
+      "sha256": "d4fe9051a83afad4e01ed7f2d08e2124646049077bd763d7c362387cf4e08255"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-first-red.tap",
+      "path": "receipts/shortcut-recorder-ui-first-red.tap",
+      "bytes": 1046,
+      "sha256": "c7b284c3056dd66eca5c1b40379c85bcbefd9b9d947cddb2b82924e9826c6a8b"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-first-typecheck.txt",
+      "path": "receipts/shortcut-recorder-ui-first-typecheck.txt",
+      "bytes": 401,
+      "sha256": "e2d7ffbdfb24cba2e1027085a98a89572fb1d90fba7150cc4a8d8a9518a4891b"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-independent-final.tap",
+      "path": "receipts/shortcut-recorder-ui-independent-final.tap",
+      "bytes": 2928,
+      "sha256": "5d2244532aa0cf7004f32754810518810123680e5accc6f9cfe1595c17142dec"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-parent-broad-first.tap",
+      "path": "receipts/shortcut-recorder-ui-parent-broad-first.tap",
+      "bytes": 253593,
+      "sha256": "fbd13eee7cdf900d68ba0073c525036d2c15005a547dc7f3b2669207eee8ebcc"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-parent-broad-invocation.json",
+      "path": "receipts/shortcut-recorder-ui-parent-broad-invocation.json",
+      "bytes": 7543,
+      "sha256": "0064ba71b4117fb48e4d1a586c9228d05ea2ddc1b8d59fff2b34f19073ba5148"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-parent-broad-result.json",
+      "path": "receipts/shortcut-recorder-ui-parent-broad-result.json",
+      "bytes": 58,
+      "sha256": "98dde1be938cf31a3b55f4804bdc27d3911bb48e01778d17a285f0c2baaf755c"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-parent-current-typecheck.txt",
+      "path": "receipts/shortcut-recorder-ui-parent-current-typecheck.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-parent-final-invocation.json",
+      "path": "receipts/shortcut-recorder-ui-parent-final-invocation.json",
+      "bytes": 7591,
+      "sha256": "43b991c36941bcb9c6a90349be5184a385f84ebd84f7e5aa628e8f5f6ddce03d"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-parent-final-result.json",
+      "path": "receipts/shortcut-recorder-ui-parent-final-result.json",
+      "bytes": 58,
+      "sha256": "d5c6d034a99b96abf97fcdced03d0263eb488568652d94d412f1b57fe84de96c"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-parent-final-typecheck.txt",
+      "path": "receipts/shortcut-recorder-ui-parent-final-typecheck.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-ui-parent-final.tap",
+      "path": "receipts/shortcut-recorder-ui-parent-final.tap",
+      "bytes": 241589,
+      "sha256": "ee3f3dfe7ebddb156d677ce48f010c4dccd8e8f807c8d96875f7e7a9dac4e41c"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-ui-lifecycle-green-2.tap",
+      "path": "receipts/shortcut-ui-lifecycle-green-2.tap",
+      "bytes": 1720,
+      "sha256": "139849b71e5b167778a0c18cb07fe3bed01522f03c07d952d5dc8929ba31d0fc"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-ui-lifecycle-green.tap",
+      "path": "receipts/shortcut-ui-lifecycle-green.tap",
+      "bytes": 1722,
+      "sha256": "129c6547c2f5558699e2d98a6ce7dfeefd5527e0525ecbdfa4f9272e6560212b"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-ui-lifecycle-strengthened-green.tap",
+      "path": "receipts/shortcut-ui-lifecycle-strengthened-green.tap",
+      "bytes": 2401,
+      "sha256": "c7b654ef0ae5efdff38a3b2aa9adef5238c84fb7b5623ea21c5fd16c2045c564"
+    }
+  ]
+}

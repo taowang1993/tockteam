@@ -5,6 +5,7 @@ import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
+import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const flush = () => new Promise(resolve => setImmediate(resolve))
 type Node = { type: string; props: Record<string, unknown>; children: Node[] }
@@ -18,13 +19,13 @@ async function setup(root = frame(), onEvent?: (event: UserRaycastEvent) => unkn
   const bridge = { userRaycastState: async () => ({ installed: true, enabled: true, digest: 'a'.repeat(64), hasPrevious: false }), userRaycastOpen: async () => emit(root),
     userRaycastEvent: async (event: UserRaycastEvent) => { events.push(event); await onEvent?.(event) }, userRaycastClose: async () => {}, onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = undefined } },
   } as unknown as LauncherPreloadBridge
-  const view = createUserRaycastView(document, bridge, () => {}); document.body.append(view.element); await flush()
+  const view = createUserRaycastView(document, bridge, () => {}); document.body.append(view.element); const media = createUserRaycastMediaQueries(document); await flush()
   document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
   const trigger = () => { const result = document.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]'); assert.ok(result, 'Collection search accessory must be visible'); return result }
   const search = () => document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]')!
   const choices = () => [...document.querySelectorAll<HTMLButtonElement>('[role="option"]')]
   const reopen = (tree: Node, sessionId: string): void => { revision = 0; listener?.({ type: 'ready', extensionId: 'dropdown-fixture', sessionId, revision, root: tree }) }
-  return { dom, document, events, emit, reopen, view, trigger, search, choices,
+  return { dom, document, media, events, emit, reopen, view, trigger, search, choices,
     outcome: (event: UserRaycastEvent) => listener?.({ type: 'outcome', extensionId: 'dropdown-fixture', sessionId: event.sessionId!, revision: event.revision, eventId: event.eventId, succeeded: true, message: '' }),
     key: async (key: string, extra = {}) => { const event = new dom.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...extra }); document.activeElement!.dispatchEvent(event); await flush(); return event },
     query: (value: string) => { search().value = value; search().dispatchEvent(new dom.window.Event('input', { bubbles: true })) },
@@ -169,7 +170,7 @@ test('empty and literal option labels are honest, and detached filters cannot ed
   try {
     f.trigger().click(); assert.ok(f.document.body.textContent!.includes('No Options')); assert.equal(f.events.length, 0)
     f.emit(frame(accessory({ seedSelection: false, value: 'literal' }, [option('literal', '<img src=x>')])))
-    assert.equal(f.document.querySelector('img'), null); assert.match(f.trigger().textContent!, /<img src=x>/)
+    assert.equal(f.media.querySelector('img'), null); assert.match(f.trigger().textContent!, /<img src=x>/)
     const old = f.choices()[0]!, before = f.events.length
     f.emit(frame(accessory({ fieldEventId: 'filter-2', seedSelection: false }), false, { navigationKey: 1, navigationDepth: 1 })); old.click(); await flush()
     assert.equal(f.events.length, before); assert.equal(f.trigger().getAttribute('aria-expanded'), 'false')

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { createRequire } from 'node:module'
 import { runInNewContext } from 'node:vm'
 import { test, type TestContext } from 'node:test'
 import ts from 'typescript'
@@ -14,6 +15,7 @@ import { LAUNCHER_COMMAND_SHORTCUT_SETTING, snapshotLauncherCommandShortcuts } f
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
 import { createLauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import { LauncherOverlayController } from '../src/launcher-window-controller.ts'
+import { createUserRaycastCommandShortcuts } from '../src/launcher-user-raycast-command-shortcuts.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from '../src/user-raycast-install-selection.ts'
 import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
@@ -296,4 +298,36 @@ test('document replacement restores an abandoned lease and an old nonce cannot a
     await f.bridge.userRaycastCommandShortcutRecordingEnd({ type: 'cancel', requestId: current.requestId, nonce: current.nonce })
     assert.equal(f.commandPaused(), false)
   } finally { await f.close() }
+})
+
+test('DOM recording crosses the actual Main and restricted bridge, then saves only after explicit confirmation', { timeout: 5_000 }, async t => {
+  const f = await fixture(t)
+  const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
+  const dom = new JSDOM('<!doctype html><body></body>', { pretendToBeVisual: true }), { document } = dom.window
+  const saved = Promise.withResolvers<void>()
+  const editor = createUserRaycastCommandShortcuts(document, async request => {
+    await f.selection.updateCommandShortcut(request, () => true)
+    editor.update(await f.selection.state(), false)
+    saved.resolve()
+  }, () => {}, { recording: f.bridge })
+  t.after(() => { editor.dispose(); dom.window.close() })
+  document.body.append(editor.element); editor.update(await f.selection.state(), false)
+  const button = (text: string) => [...document.querySelectorAll('button')].find(node => node.textContent === text) as HTMLButtonElement
+  const input = document.querySelector('input') as HTMLInputElement
+  button('Record Shortcut').click(); await turn(); await turn()
+  assert.equal(f.commandPaused(), true)
+  assert.equal(f.controller.getState().shortcut.status, 'unavailable')
+  const key = (type: string, key: string, code: string, metaKey = false) => document.activeElement!.dispatchEvent(new dom.window.KeyboardEvent(type, { key, code, metaKey, bubbles: true, cancelable: true }))
+  key('keydown', 'k', 'KeyK', true); key('keyup', 'k', 'KeyK', true)
+  assert.equal(f.commandPaused(), true, 'recording retains both pauses while a modifier is held')
+  key('keyup', 'Meta', 'MetaLeft'); await turn(); await turn()
+  assert.equal(f.commandPaused(), false)
+  assert.equal(f.controller.getState().shortcut.status, 'registered')
+  assert.equal(input.value, 'Command+K')
+  assert.equal(f.settingWrites(), 0)
+  assert.deepEqual(f.repository.getSetting(LAUNCHER_COMMAND_SHORTCUT_SETTING, []), f.commandStoreBefore)
+  button('Save Shortcut').click(); await saved.promise
+  assert.equal(f.settingWrites(), 1)
+  assert.deepEqual(f.repository.getSetting(LAUNCHER_COMMAND_SHORTCUT_SETTING, []), [{ installationId: f.install.id, command: 'run', accelerator: 'Command+K' }])
+  assert.equal(existsSync(f.marker), false)
 })

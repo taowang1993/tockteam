@@ -7,6 +7,7 @@ import { TOCKTEAM_SKINS, tockTeamSkin } from '../plugins/skins/src/skins.ts'
 import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
 import { formatUserRaycastAccessoryDate } from '../src/user-raycast-list-accessory-renderer.ts'
 import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
+import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 
@@ -35,9 +36,9 @@ async function setup(root: Node) {
     onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = undefined } },
   } as unknown as LauncherPreloadBridge
   const view = createUserRaycastView(document, bridge, () => {})
-  document.body.append(view.element); await flush()
+  document.body.append(view.element); const media = createUserRaycastMediaQueries(document); await flush()
   document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
-  return { dom, document, view, emit, events, applyTheme,
+  return { dom, document, media, view, emit, events, applyTheme,
     retire: () => listener?.({ type: 'retired', extensionId: 'accessories', sessionId: 'accessory-session', revision }),
     outcome: (message: string) => listener?.({ type: 'outcome', extensionId: 'accessories', sessionId: 'accessory-session', revision, eventId: 'fixture-action', succeeded: false, message }),
     close: () => { view.dispose(); dom.window.close() } }
@@ -167,7 +168,7 @@ test('malformed accessory packets stay inert and recover without clearing unrela
     ]) {
       f.emit(frame([item('Visible', [accessory(props)])]))
       assert.equal(f.document.querySelector('[data-slot="item-title"]')?.textContent, 'Visible')
-      assert.equal(f.document.querySelector('img,script,iframe'), null)
+      assert.equal(f.media.querySelector('img,script,iframe'), null)
       assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'These item accessories cannot be displayed.')
       f.emit(good); assert.equal(userRaycastUnhiddenAlert(f.document), null)
     }

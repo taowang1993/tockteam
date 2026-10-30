@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: preload begin and complete pause real selected backend owners without saving until explicit selection update
+ok 1 - preload begin and complete pause real selected backend owners without saving until explicit selection update
+  ---
+  duration_ms: 334.174709
+  type: 'test'
+  ...
+# Subtest: selection busy epoch stops an active recording, forwards stop, rejects stale completion, and restores only after matching ACK
+ok 2 - selection busy epoch stops an active recording, forwards stop, rejects stale completion, and restores only after matching ACK
+  ---
+  duration_ms: 240.698458
+  type: 'test'
+  ...
+# Subtest: document replacement restores an abandoned lease and an old nonce cannot affect its replacement
+ok 3 - document replacement restores an abandoned lease and an old nonce cannot affect its replacement
+  ---
+  duration_ms: 195.465917
+  type: 'test'
+  ...
+# Subtest: DOM recording crosses the actual Main and restricted bridge, then saves only after explicit confirmation
+not ok 4 - DOM recording crosses the actual Main and restricted bridge, then saves only after explicit confirmation
+  ---
+  duration_ms: 447.692916
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-wiring.test.ts:303:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        {
+    +     accelerator: 'Command+J',
+    -     accelerator: 'Command+K',
+          command: 'run',
+          installationId: '9f237803841d4c614549237ce3f3c7e6f040a2e183053b506810f86b9b9f3f72'
+        }
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      installationId: '9f237803841d4c614549237ce3f3c7e6f040a2e183053b506810f86b9b9f3f72'
+      command: 'run'
+      accelerator: 'Command+K'
+  actual:
+    0:
+      installationId: '9f237803841d4c614549237ce3f3c7e6f040a2e183053b506810f86b9b9f3f72'
+      command: 'run'
+      accelerator: 'Command+J'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-recording-wiring.test.ts:329:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1429.938167

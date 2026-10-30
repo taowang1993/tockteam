@@ -1,0 +1,38 @@
+[
+  {
+    "path": "tests/user-raycast-form-files-renderer.test.ts",
+    "beforeSha256": "2a57e60544fb60bf95ceed961343bc6724ed421da8b5cab228c8f24da8ae9193",
+    "afterSha256": "7a6e4c9ec66febf464b506b3e19cba6f6c4eba5a46bb66b5907fe42c575de119",
+    "restoredNonImageReceivers": 2
+  },
+  {
+    "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+    "beforeSha256": "b7aa36c9fdceb39bb30194664602e5ee0b6aa4d7e1aaa1a58359b6a393b877e4",
+    "afterSha256": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+    "restoredNonImageReceivers": 14
+  },
+  {
+    "path": "tests/user-raycast-list-images.test.ts",
+    "beforeSha256": "351fa18f50f82b333beb6e7f027a93e8fdfbbbfe772a694f4f124bf49e95c9f1",
+    "afterSha256": "19c4ce3e0c72eed54d2ce2bfe880763806788c57e490e9592c1f9886d7bba061",
+    "restoredNonImageReceivers": 10
+  },
+  {
+    "path": "tests/user-raycast-preferences-renderer.test.ts",
+    "beforeSha256": "e3b8e0e35fb936e5ad7f4d080238a9410ea8a70c25b89d0548f1fb76cd50370a",
+    "afterSha256": "5716658fbd5ec34ec9ca1ece28b35877557ab8b5c30e0c98ddf5327932138467",
+    "restoredNonImageReceivers": 25
+  },
+  {
+    "path": "tests/user-raycast-refresh-settings-renderer.test.ts",
+    "beforeSha256": "d825771fdfac870fce04ea2ea2b3f9bd6736f6f316ef30053712d6fcac935dfe",
+    "afterSha256": "3635c25b58393e0aa948c60a5fc428c1327d453c13a699236fa7bd67b9523046",
+    "restoredNonImageReceivers": 11
+  },
+  {
+    "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+    "beforeSha256": "85b54ddd69e5bfb4082c72347eb24ecb5d4080dd36a7717e4e05597e69bc2c9c",
+    "afterSha256": "bcbb9840c2257247e762161376dd251ae005d705caf1b0c51f040e9b9e6e119f",
+    "restoredNonImageReceivers": 12
+  }
+]

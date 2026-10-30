@@ -3,6 +3,7 @@ import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
+import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
@@ -20,9 +21,9 @@ async function setup(tree: unknown, onEvent?: (event: { kind: string; value?: st
     userRaycastEvent: async (event: typeof events[number]) => { events.push(event); await onEvent?.(event) }, userRaycastClose: async () => {}, onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = undefined } },
   } as unknown as LauncherPreloadBridge
   const view = createUserRaycastView(document, bridge, () => {})
-  document.body.append(view.element); await flush(); document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
+  document.body.append(view.element); const media = createUserRaycastMediaQueries(document); await flush(); document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
   const input = () => document.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')!
-  return { dom, document, view, emit, events, input,
+  return { dom, document, view, media, emit, events, input,
     button: (name: string) => [...document.querySelectorAll<HTMLButtonElement>('button')].find(button => button.getAttribute('aria-label') === name || button.textContent === name)!,
     outcome: () => { const event = events.at(-1)!; listener?.({ type: 'outcome', extensionId: 'collections', sessionId: event.sessionId, revision: event.revision, eventId: event.eventId, succeeded: true, message: '' }) },
     search: (value: string) => { input().value = value; input().dispatchEvent(new dom.window.Event('input', { bubbles: true })) },
@@ -38,7 +39,7 @@ test('List and Grid show the declared search hint without losing drafts or treat
       assert.equal(f.input().placeholder, 'Search Applications…')
       f.input().focus(); f.search('Co')
       f.emit(frame([item('Cobalt')], { searchBarPlaceholder: '<img>Literal Hint' }, grid))
-      assert.equal(f.input().placeholder, '<img>Literal Hint'); assert.equal(f.input().value, 'Co'); assert.equal(f.document.querySelector('img'), null)
+      assert.equal(f.input().placeholder, '<img>Literal Hint'); assert.equal(f.input().value, 'Co'); assert.equal(f.media.querySelector('img'), null)
       f.emit(frame([item('Cobalt')], {}, grid)); assert.equal(f.input().placeholder, '')
     } finally { f.close() }
   }

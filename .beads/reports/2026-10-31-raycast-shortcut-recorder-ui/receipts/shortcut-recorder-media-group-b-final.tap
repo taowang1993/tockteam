@@ -1,0 +1,418 @@
+TAP version 13
+# Subtest: a file field chooses through one owned request, renders only names and retains its input through acknowledgement
+ok 1 - a file field chooses through one owned request, renders only names and retains its input through acknowledgement
+  ---
+  duration_ms: 110.086875
+  type: 'test'
+  ...
+# Subtest: List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden
+ok 2 - List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden
+  ---
+  duration_ms: 163.208333
+  type: 'test'
+  ...
+# Subtest: accessory label and tag colors follow all eight appearances without replacing the focused row
+ok 3 - accessory label and tag colors follow all eight appearances without replacing the focused row
+  ---
+  duration_ms: 51.559833
+  type: 'test'
+  ...
+# Subtest: one owned clock updates all relative dates and stops when dates leave the view or the view is disposed
+ok 4 - one owned clock updates all relative dates and stops when dates leave the view or the view is disposed
+  ---
+  duration_ms: 34.672708
+  type: 'test'
+  ...
+# Subtest: accessory date labels distinguish recent, past and future instants
+ok 5 - accessory date labels distinguish recent, past and future instants
+  ---
+  duration_ms: 0.183292
+  type: 'test'
+  ...
+# Subtest: accessory decode fallback retains labels and ignores failures from a replaced theme or disposed view
+ok 6 - accessory decode fallback retains labels and ignores failures from a replaced theme or disposed view
+  ---
+  duration_ms: 24.390791
+  type: 'test'
+  ...
+# Subtest: malformed accessory packets stay inert and recover without clearing unrelated action feedback
+ok 7 - malformed accessory packets stay inert and recover without clearing unrelated action feedback
+  ---
+  duration_ms: 25.113875
+  type: 'test'
+  ...
+# Subtest: invalid live accessory colors report owned feedback and recover on a valid patch
+ok 8 - invalid live accessory colors report owned feedback and recover on a valid patch
+  ---
+  duration_ms: 15.6955
+  type: 'test'
+  ...
+# Subtest: accessory content preserves the selected row action and keyboard navigation
+ok 9 - accessory content preserves the selected row action and keyboard navigation
+  ---
+  duration_ms: 20.012666
+  type: 'test'
+  ...
+# Subtest: public List item icons use bounded leading artwork and literal tooltips without replacing row text
+ok 10 - public List item icons use bounded leading artwork and literal tooltips without replacing row text
+  ---
+  duration_ms: 115.468084
+  type: 'test'
+  ...
+# Subtest: List icons retain the same focused row while tint and inline SVG palettes follow every appearance
+ok 11 - List icons retain the same focused row while tint and inline SVG palettes follow every appearance
+  ---
+  duration_ms: 80.257625
+  type: 'test'
+  ...
+# Subtest: a bad live List tint palette reports owned feedback and recovers on a fresh valid render
+ok 12 - a bad live List tint palette reports owned feedback and recovers on a fresh valid render
+  ---
+  duration_ms: 23.899041
+  type: 'test'
+  ...
+# Subtest: List fallback icons survive palette-only changes and ignore stale decode failures after theme replacement or disposal
+ok 13 - List fallback icons survive palette-only changes and ignore stale decode failures after theme replacement or disposal
+  ---
+  duration_ms: 21.406625
+  type: 'test'
+  ...
+# Subtest: malformed private List icon packets fail locally and a corrected patch clears only its own feedback
+ok 14 - malformed private List icon packets fail locally and a corrected patch clears only its own feedback
+  ---
+  duration_ms: 24.883083
+  type: 'test'
+  ...
+# Subtest: optional List icon wrappers admit null values and bound their own tooltip descriptors
+ok 15 - optional List icon wrappers admit null values and bound their own tooltip descriptors
+  ---
+  duration_ms: 49.134458
+  type: 'test'
+  ...
+# Subtest: a preference chooser returns a draft that is saved only by Save Preferences
+ok 16 - a preference chooser returns a draft that is saved only by Save Preferences
+  ---
+  duration_ms: 123.00825
+  type: 'test'
+  ...
+# Subtest: a pending preference dialog blocks editing and management, and cancel preserves every draft
+ok 17 - a pending preference dialog blocks editing and management, and cancel preserves every draft
+  ---
+  duration_ms: 26.095458
+  type: 'test'
+  ...
+# Subtest: a failed or retargeted preference choice keeps the current fields, drafts and focus
+ok 18 - a failed or retargeted preference choice keeps the current fields, drafts and focus
+  ---
+  duration_ms: 48.414041
+  type: 'test'
+  ...
+# Subtest: disposing preferences clears passwords and discards a late chooser result
+ok 19 - disposing preferences clears passwords and discards a late chooser result
+  ---
+  duration_ms: 16.369667
+  type: 'test'
+  ...
+# Subtest: an installed disabled extension exposes Edit Preferences without enabling, running or switching it
+ok 20 - an installed disabled extension exposes Edit Preferences without enabling, running or switching it
+  ---
+  duration_ms: 12.968958
+  type: 'test'
+  ...
+# Subtest: the editor renders all preference kinds as text and never reveals saved password contents
+ok 21 - the editor renders all preference kinds as text and never reveals saved password contents
+  ---
+  duration_ms: 15.567291
+  type: 'test'
+  ...
+# Subtest: saving sends only changed values with their exact types and keeps an untouched saved password
+ok 22 - saving sends only changed values with their exact types and keeps an untouched saved password
+  ---
+  duration_ms: 15.9605
+  type: 'test'
+  ...
+# Subtest: Reset to Default submits a null patch for that preference
+ok 23 - Reset to Default submits a null patch for that preference
+  ---
+  duration_ms: 17.241125
+  type: 'test'
+  ...
+# Subtest: a pending save blocks editor and management controls, then clears drafts after success
+ok 24 - a pending save blocks editor and management controls, then clears drafts after success
+  ---
+  duration_ms: 18.048125
+  type: 'test'
+  ...
+# Subtest: saving preferences retires the active view and clears its live password input
+ok 25 - saving preferences retires the active view and clears its live password input
+  ---
+  duration_ms: 19.63125
+  type: 'test'
+  ...
+# Subtest: a failed save keeps the exact editor fields, values and focus for retry
+ok 26 - a failed save keeps the exact editor fields, values and focus for retry
+  ---
+  duration_ms: 13.288167
+  type: 'test'
+  ...
+# Subtest: closing preferences clears a password draft
+ok 27 - closing preferences clears a password draft
+  ---
+  duration_ms: 13.168917
+  type: 'test'
+  ...
+# Subtest: disposal ignores a late preferences load
+ok 28 - disposal ignores a late preferences load
+  ---
+  duration_ms: 8.812125
+  type: 'test'
+  ...
+# Subtest: disposal clears a password draft and ignores a late save response
+ok 29 - disposal clears a password draft and ignores a late save response
+  ---
+  duration_ms: 11.598708
+  type: 'test'
+  ...
+# Subtest: switching installations while preferences load ignores the old result
+ok 30 - switching installations while preferences load ignores the old result
+  ---
+  duration_ms: 7.996708
+  type: 'test'
+  ...
+# Subtest: application preferences use a chooser instead of typed paths and can be reset
+ok 31 - application preferences use a chooser instead of typed paths and can be reset
+  ---
+  duration_ms: 8.906375
+  type: 'test'
+  ...
+# Subtest: an empty dropdown value keeps the declared option title
+ok 32 - an empty dropdown value keeps the declared option title
+  ---
+  duration_ms: 7.013375
+  type: 'test'
+  ...
+# Subtest: Escape closes preferences before clearing the hidden command search
+ok 33 - Escape closes preferences before clearing the hidden command search
+  ---
+  duration_ms: 10.64775
+  type: 'test'
+  ...
+# Subtest: Settings distinguishes the first-run default from a saved off choice, including required-input commands
+ok 34 - Settings distinguishes the first-run default from a saved off choice, including required-input commands
+  ---
+  duration_ms: 111.826042
+  type: 'test'
+  ...
+# Subtest: refresh choices are single-flight and retain the current control and keyboard focus
+ok 35 - refresh choices are single-flight and retain the current control and keyboard focus
+  ---
+  duration_ms: 22.44175
+  type: 'test'
+  ...
+# Subtest: a failed choice reconciles a published result and leaves a readable error without losing its draft
+ok 36 - a failed choice reconciles a published result and leaves a readable error without losing its draft
+  ---
+  duration_ms: 16.911458
+  type: 'test'
+  ...
+# Subtest: refresh settings render bounded text, interval/history and errors, while disabled installs can still choose off
+ok 37 - refresh settings render bounded text, interval/history and errors, while disabled installs can still choose off
+  ---
+  duration_ms: 14.974708
+  type: 'test'
+  ...
+# Subtest: optional metadata errors expose no controls and disposed or detached choices cannot mutate
+ok 38 - optional metadata errors expose no controls and disposed or detached choices cannot mutate
+  ---
+  duration_ms: 20.151541
+  type: 'test'
+  ...
+# Subtest: Reload Details reads current history without starting a command or losing its draft and focus
+ok 39 - Reload Details reads current history without starting a command or losing its draft and focus
+  ---
+  duration_ms: 20.462583
+  type: 'test'
+  ...
+# Subtest: a rejected write with failed reconciliation withholds further changes until details can be read
+ok 40 - a rejected write with failed reconciliation withholds further changes until details can be read
+  ---
+  duration_ms: 17.718
+  type: 'test'
+  ...
+# Subtest: a late Settings choice reply cannot retire a newer command
+ok 41 - a late Settings choice reply cannot retire a newer command
+  ---
+  duration_ms: 16.703
+  type: 'test'
+  ...
+# Subtest: a late Settings reload reply cannot retire a newer command
+ok 42 - a late Settings reload reply cannot retire a newer command
+  ---
+  duration_ms: 13.399833
+  type: 'test'
+  ...
+# Subtest: closing Settings while a reload is pending ignores its late result
+ok 43 - closing Settings while a reload is pending ignores its late result
+  ---
+  duration_ms: 12.3685
+  type: 'test'
+  ...
+# Subtest: Settings choice clears review consent when the next source changes
+ok 44 - Settings choice clears review consent when the next source changes
+  ---
+  duration_ms: 19.394708
+  type: 'test'
+  ...
+# Subtest: Settings reload clears review consent when the next source changes
+ok 45 - Settings reload clears review consent when the next source changes
+  ---
+  duration_ms: 13.486375
+  type: 'test'
+  ...
+# Subtest: Reload Details clears removal confirmation when the selected installation changes
+ok 46 - Reload Details clears removal confirmation when the selected installation changes
+  ---
+  duration_ms: 14.001833
+  type: 'test'
+  ...
+# Subtest: command surfaces do not mount management refresh controls
+ok 47 - command surfaces do not mount management refresh controls
+  ---
+  duration_ms: 6.620833
+  type: 'test'
+  ...
+# Subtest: feedback surfaces do not mount management refresh controls
+ok 48 - feedback surfaces do not mount management refresh controls
+  ---
+  duration_ms: 6.9375
+  type: 'test'
+  ...
+# Subtest: an initially empty collection initializes its delayed filter before its first item exists
+ok 49 - an initially empty collection initializes its delayed filter before its first item exists
+  ---
+  duration_ms: 112.566333
+  type: 'test'
+  ...
+# Subtest: List and Grid display their filter, seed its owned choice once, and keep search independent
+ok 50 - List and Grid display their filter, seed its owned choice once, and keep search independent
+  ---
+  duration_ms: 53.857333
+  type: 'test'
+  ...
+# Subtest: the filter uses a decorative Lucide chevron and mutually exclusive Tailwind visibility states
+ok 51 - the filter uses a decorative Lucide chevron and mutually exclusive Tailwind visibility states
+  ---
+  duration_ms: 17.100833
+  type: 'test'
+  ...
+# Subtest: a replacement command never reuses a disposed filter with the same local handle or misses its initial callback
+ok 52 - a replacement command never reuses a disposed filter with the same local handle or misses its initial callback
+  ---
+  duration_ms: 21.269458
+  type: 'test'
+  ...
+# Subtest: an outside pointer dismisses the filter without stealing focus from its target
+ok 53 - an outside pointer dismisses the filter without stealing focus from its target
+  ---
+  duration_ms: 17.699
+  type: 'test'
+  ...
+# Subtest: closed filter panels remain hidden even when production flex styling overrides the hidden attribute
+ok 54 - closed filter panels remain hidden even when production flex styling overrides the hidden attribute
+  ---
+  duration_ms: 48.46525
+  type: 'test'
+  ...
+# Subtest: controlled filters do not seed a callback and pending choices survive older patches until acknowledged
+ok 55 - controlled filters do not seed a callback and pending choices survive older patches until acknowledged
+  ---
+  duration_ms: 20.722583
+  type: 'test'
+  ...
+# Subtest: filter queries, focus and section identities survive loading patches without becoming main search edits
+ok 56 - filter queries, focus and section identities survive loading patches without becoming main search edits
+  ---
+  duration_ms: 20.619083
+  type: 'test'
+  ...
+# Subtest: keyboard opening, selection, Escape and composition stay owned by the filter rather than collection navigation
+ok 57 - keyboard opening, selection, Escape and composition stay owned by the filter rather than collection navigation
+  ---
+  duration_ms: 24.859375
+  type: 'test'
+  ...
+# Subtest: empty and literal option labels are honest, and detached filters cannot edit a replacement screen
+ok 58 - empty and literal option labels are honest, and detached filters cannot edit a replacement screen
+  ---
+  duration_ms: 14.787958
+  type: 'test'
+  ...
+# Subtest: collection actions wait for filter edits without losing their live handle during an owned redraw
+ok 59 - collection actions wait for filter edits without losing their live handle during an owned redraw
+  ---
+  duration_ms: 13.327333
+  type: 'test'
+  ...
+# Subtest: a queued collection action is refused if its handle, screen or owner retires during a filter edit
+ok 60 - a queued collection action is refused if its handle, screen or owner retires during a filter edit
+  ---
+  duration_ms: 34.999792
+  type: 'test'
+  ...
+# Subtest: a filter mounted during an action seeds its initial callback after that action is acknowledged
+ok 61 - a filter mounted during an action seeds its initial callback after that action is acknowledged
+  ---
+  duration_ms: 11.657
+  type: 'test'
+  ...
+# Subtest: a rejected filter edit can recover without leaving its old failure message visible
+ok 62 - a rejected filter edit can recover without leaving its old failure message visible
+  ---
+  duration_ms: 9.777458
+  type: 'test'
+  ...
+# Subtest: large filters have finite visible option pages and search the whole admitted choice list
+ok 63 - large filters have finite visible option pages and search the whole admitted choice list
+  ---
+  duration_ms: 33.627042
+  type: 'test'
+  ...
+# Subtest: pointer selection and paging retain the query as first responder during control updates
+ok 64 - pointer selection and paging retain the query as first responder during control updates
+  ---
+  duration_ms: 16.128917
+  type: 'test'
+  ...
+# Subtest: owned collection patches never detach the live filter or interrupt its focused query
+ok 65 - owned collection patches never detach the live filter or interrupt its focused query
+  ---
+  duration_ms: 12.310208
+  type: 'test'
+  ...
+# Subtest: hover highlights a choice without detaching the pointer target or losing query focus
+ok 66 - hover highlights a choice without detaching the pointer target or losing query focus
+  ---
+  duration_ms: 8.102458
+  type: 'test'
+  ...
+# Subtest: mounted Back restores the filter query without replaying its initial change callback
+ok 67 - mounted Back restores the filter query without replaying its initial change callback
+  ---
+  duration_ms: 9.672125
+  type: 'test'
+  ...
+# Subtest: closing a view rejects late dropdown interactions without sending more events
+ok 68 - closing a view rejects late dropdown interactions without sending more events
+  ---
+  duration_ms: 6.891959
+  type: 'test'
+  ...
+1..68
+# tests 68
+# suites 0
+# pass 68
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 935.462583

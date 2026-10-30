@@ -1,0 +1,60 @@
+{
+  "note": "All query strings, arguments and counts unchanged; only HTML-image query receivers changed.",
+  "files": [
+    {
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "queryCount": 84,
+      "changedImageReceivers": 15
+    },
+    {
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "queryCount": 20,
+      "changedImageReceivers": 1
+    },
+    {
+      "path": "tests/user-raycast-action-style.test.ts",
+      "queryCount": 4,
+      "changedImageReceivers": 2
+    },
+    {
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "queryCount": 45,
+      "changedImageReceivers": 1
+    },
+    {
+      "path": "tests/user-raycast-command-metadata-renderer.test.ts",
+      "queryCount": 6,
+      "changedImageReceivers": 1
+    },
+    {
+      "path": "tests/user-raycast-form-files-renderer.test.ts",
+      "queryCount": 3,
+      "changedImageReceivers": 1
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+      "queryCount": 32,
+      "changedImageReceivers": 1
+    },
+    {
+      "path": "tests/user-raycast-list-images.test.ts",
+      "queryCount": 35,
+      "changedImageReceivers": 6
+    },
+    {
+      "path": "tests/user-raycast-preferences-renderer.test.ts",
+      "queryCount": 31,
+      "changedImageReceivers": 1
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-renderer.test.ts",
+      "queryCount": 24,
+      "changedImageReceivers": 1
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "queryCount": 16,
+      "changedImageReceivers": 1
+    }
+  ]
+}

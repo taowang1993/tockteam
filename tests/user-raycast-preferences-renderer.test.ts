@@ -4,6 +4,7 @@ import { test, type TestContext } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const flush = () => new Promise(resolve => setImmediate(resolve))
@@ -40,14 +41,14 @@ async function fixture(t: TestContext, options: { enabled?: boolean; launchArgum
     userRaycastOpen: async (request: unknown) => { opens.push(request) }, userRaycastClose: async () => {}, userRaycastEvent: async () => {},
     onUserRaycastView: (callback: typeof emit) => { emit = callback; return () => { emit = () => {} } },
   } as unknown as LauncherPreloadBridge
-  const view = createUserRaycastView(document, bridge, () => {}); document.body.append(view.element)
+  const view = createUserRaycastView(document, bridge, () => {}); document.body.append(view.element); const media = createUserRaycastMediaQueries(document)
   t.after(() => { view.dispose(); dom.window.close() }); await flush()
   const action = (name: string) => document.querySelector<HTMLButtonElement>(`[data-user-raycast-action="${name}"]`)
   const preferences = () => document.querySelector<HTMLElement>('[data-user-raycast-preferences]')
   const fields = () => Array.from(document.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-preference-name]'))
   const field = (name: string) => fields().find(candidate => candidate.dataset.preferenceName === name)
   const edit = async () => { const button = action('preferences'); assert.ok(button); button.click(); await flush() }
-  return { dom, document, view, state, gets, updates, selects, mutations, opens, picks, action, preferences, fields, field, edit, emit: (message: UserRaycastMessage) => emit(message) }
+  return { dom, document, media, view, state, gets, updates, selects, mutations, opens, picks, action, preferences, fields, field, edit, emit: (message: UserRaycastMessage) => emit(message) }
 }
 
 test('a preference chooser returns a draft that is saved only by Save Preferences', async t => {
@@ -145,7 +146,7 @@ test('the editor renders all preference kinds as text and never reveals saved pa
   assert.equal(f.field('text')?.getAttribute('aria-label'), hostile)
   assert.equal(f.field('secret')?.getAttribute('placeholder'), 'Saved Password')
   assert.equal((f.field('secret') as HTMLInputElement).value, '')
-  assert.deepEqual(Array.from(f.document.querySelectorAll('img')), [])
+  assert.deepEqual(Array.from(f.media.querySelectorAll('img')), [])
   assert.match(f.preferences()!.textContent!, /Enter the full path or choose it\./)
   assert.doesNotMatch(f.preferences()!.textContent!, /actual-secret-value/)
 })

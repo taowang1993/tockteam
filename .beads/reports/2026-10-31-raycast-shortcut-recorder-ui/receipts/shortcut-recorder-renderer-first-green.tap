@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: normalizes assigned shortcuts and clears the exact saved binding
+ok 1 - normalizes assigned shortcuts and clears the exact saved binding
+  ---
+  duration_ms: 52.495916
+  type: 'test'
+  ...
+# Subtest: rejects reserved and malformed input without dispatching; status labels and orphan clearing are safe
+ok 2 - rejects reserved and malformed input without dispatching; status labels and orphan clearing are safe
+  ---
+  duration_ms: 11.724292
+  type: 'test'
+  ...
+# Subtest: blocked, uninstalled, and retired rows cannot dispatch saves
+ok 3 - blocked, uninstalled, and retired rows cannot dispatch saves
+  ---
+  duration_ms: 10.932583
+  type: 'test'
+  ...
+# Subtest: save rejection retains the draft; newer draft and server conflict require reload
+ok 4 - save rejection retains the draft; newer draft and server conflict require reload
+  ---
+  duration_ms: 14.484875
+  type: 'test'
+  ...
+# Subtest: pending refresh preserves focus and draft; identity changes retire late completion
+ok 5 - pending refresh preserves focus and draft; identity changes retire late completion
+  ---
+  duration_ms: 6.746
+  type: 'test'
+  ...
+# Subtest: canceling a pending begin withdraws it and a late valid lease is nonce-canceled without changing the draft
+ok 6 - canceling a pending begin withdraws it and a late valid lease is nonce-canceled without changing the draft
+  ---
+  duration_ms: 54.751792
+  type: 'test'
+  ...
+# Subtest: repeat, IME, AltGraph, modifiers and reserved keys are ignored until the first valid candidate is fully released
+ok 7 - repeat, IME, AltGraph, modifiers and reserved keys are ignored until the first valid candidate is fully released
+  ---
+  duration_ms: 9.567625
+  type: 'test'
+  ...
+# Subtest: matching Host stop is acknowledged even after the editor DOM is detached; wrong identity and nonce are ignored
+ok 8 - matching Host stop is acknowledged even after the editor DOM is detached; wrong identity and nonce are ignored
+  ---
+  duration_ms: 7.716917
+  type: 'test'
+  ...
+# Subtest: hiding then showing never resumes capture; blur, pagehide and dispose withdraw active leases
+ok 9 - hiding then showing never resumes capture; blur, pagehide and dispose withdraw active leases
+  ---
+  duration_ms: 31.877375
+  type: 'test'
+  ...
+# Subtest: a changed disabled-command row cancels capture but preserves the users typed draft
+ok 10 - a changed disabled-command row cancels capture but preserves the users typed draft
+  ---
+  duration_ms: 5.970042
+  type: 'test'
+  ...
+# Subtest: begin and end failures leave the typed draft intact and clear pending recording state
+ok 11 - begin and end failures leave the typed draft intact and clear pending recording state
+  ---
+  duration_ms: 8.072333
+  type: 'test'
+  ...
+# Subtest: recording waits for Host confirmation and released keys, then offers an unsaved draft
+ok 12 - recording waits for Host confirmation and released keys, then offers an unsaved draft
+  ---
+  duration_ms: 55.351208
+  type: 'test'
+  ...
+# Subtest: extension settings record through the finite bridge without invoking SDK keys or losing independent drafts
+ok 13 - extension settings record through the finite bridge without invoking SDK keys or losing independent drafts
+  ---
+  duration_ms: 97.477834
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 581.820709

@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: canceling a pending begin withdraws it and a late valid lease is nonce-canceled without changing the draft
+ok 1 - canceling a pending begin withdraws it and a late valid lease is nonce-canceled without changing the draft
+  ---
+  duration_ms: 43.479917
+  type: 'test'
+  ...
+# Subtest: repeat, IME, AltGraph, modifiers and reserved keys are ignored until the first valid candidate is fully released
+ok 2 - repeat, IME, AltGraph, modifiers and reserved keys are ignored until the first valid candidate is fully released
+  ---
+  duration_ms: 10.913042
+  type: 'test'
+  ...
+# Subtest: matching Host stop is acknowledged even after the editor DOM is detached; wrong identity and nonce are ignored
+ok 3 - matching Host stop is acknowledged even after the editor DOM is detached; wrong identity and nonce are ignored
+  ---
+  duration_ms: 4.673209
+  type: 'test'
+  ...
+# Subtest: Host stop disarms capture before a synchronous ACK callback dispatches another key
+ok 4 - Host stop disarms capture before a synchronous ACK callback dispatches another key
+  ---
+  duration_ms: 4.18975
+  type: 'test'
+  ...
+# Subtest: Enter on the focused Cancel Recording button cancels the lease accessibly
+ok 5 - Enter on the focused Cancel Recording button cancels the lease accessibly
+  ---
+  duration_ms: 4.2215
+  type: 'test'
+  ...
+# Subtest: local 30-second deadlines cancel pending and active capture and ignore late keys
+ok 6 - local 30-second deadlines cancel pending and active capture and ignore late keys
+  ---
+  duration_ms: 4.843333
+  type: 'test'
+  ...
+# Subtest: hiding then showing never resumes capture; blur, pagehide and dispose withdraw active leases
+ok 7 - hiding then showing never resumes capture; blur, pagehide and dispose withdraw active leases
+  ---
+  duration_ms: 15.60125
+  type: 'test'
+  ...
+# Subtest: a changed disabled-command row cancels capture but preserves the users typed draft
+ok 8 - a changed disabled-command row cancels capture but preserves the users typed draft
+  ---
+  duration_ms: 4.258666
+  type: 'test'
+  ...
+# Subtest: begin and end failures leave the typed draft intact and clear pending recording state
+ok 9 - begin and end failures leave the typed draft intact and clear pending recording state
+  ---
+  duration_ms: 8.837209
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 363.435166

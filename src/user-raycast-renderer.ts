@@ -160,13 +160,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
   close.addEventListener('click', () => goBack())
   const argumentInputs = createUserRaycastArguments(document, () => controls.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')?.click())
-  let preferencesBusy = false
+  let preferencesBusy = false, recordingBusy = false
   let preferenceRequest: UserRaycastPreferenceRequest | undefined
   const preferenceControl = document.createElement('button')
   preferenceControl.type = 'button'; preferenceControl.textContent = 'Edit Preferences'; preferenceControl.dataset.userRaycastAction = 'preferences'
   preferenceControl.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
   preferenceControl.addEventListener('click', () => {
-    if (!disposed && !busy && !preferencesBusy && preferenceRequest && preferenceControl.isConnected) void preferences.open(preferenceRequest)
+    if (!disposed && !busy && !recordingBusy && !preferencesBusy && preferenceRequest && preferenceControl.isConnected) void preferences.open(preferenceRequest)
   })
   const preferences = createUserRaycastPreferencesEditor(document, bridge, {
     busy: (value, operation) => { preferencesBusy = value && operation !== 'load'; if (!disposed) paint() },
@@ -174,7 +174,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     saved: () => { if (!disposed) { running = active = undefined; acceptViews = false; retireView(); argumentInputs.clearPasswords() } },
   })
   const installations = createUserRaycastInstallations(document, request => {
-    if (busy || preferencesBusy || disposed) return
+    if (busy || recordingBusy || preferencesBusy || disposed) return
     void execute(async () => {
       selecting = true
       try {
@@ -196,7 +196,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     })
   })
   const reloadDetails = () => {
-    if (disposed || busy || preferencesBusy || preferences.opened) return
+    if (disposed || busy || recordingBusy || preferencesBusy || preferences.opened) return
     void execute(async () => {
       const operation = operationRevision
       let next: UserRaycastStatus
@@ -242,7 +242,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (disposed || operation !== operationRevision || state.selectedId !== request.id || state.digest !== request.digest) throw Error('The shortcut editor changed. Reload its details.')
       applyInstallationMetadata(next)
     }, { rethrow: true })
-  }, reloadDetails)
+  }, reloadDetails, {
+    ...((['userRaycastCommandShortcutRecordingBegin', 'userRaycastCommandShortcutRecordingEnd', 'userRaycastCommandShortcutRecordingAck', 'onUserRaycastCommandShortcutRecordingView'] as const)
+      .every(method => typeof bridge[method] === 'function') ? { recording: bridge } : {}),
+    onRecordingChange: value => { recordingBusy = value; if (!disposed) paint() },
+  })
   const assertAppearanceEditor = (): void => {
     if (disposed || busy || preferencesBusy || preferences.opened) throw Error('The icon editor is unavailable')
   }
@@ -357,8 +361,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const result = document.createElement('button')
     result.type = 'button'; result.textContent = text; result.dataset.userRaycastAction = action
     result.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
-    result.disabled = disabled || busy || preferencesBusy
-    result.addEventListener('click', () => { if (busy || preferencesBusy || disposed || !result.isConnected) return; void execute(run) })
+    result.disabled = disabled || busy || recordingBusy || preferencesBusy
+    result.addEventListener('click', () => { if (busy || recordingBusy || preferencesBusy || disposed || !result.isConnected) return; void execute(run) })
     return result
   }
   const actionShortcuts = new WeakMap<HTMLButtonElement, ActionShortcut>()
@@ -402,6 +406,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   })
   element.append(toasts.element)
   const execute = async (action: () => Promise<unknown> | void, execution: Readonly<{ rethrow?: boolean }> = {}): Promise<void> => {
+    if (recordingBusy) { if (execution.rethrow) throw Error('Finish recording the shortcut first.'); return }
     const argumentFocus = argumentInputs.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const installationFocus = installations.element.contains(document.activeElement)
     const refreshFocus = refreshSettings.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
@@ -443,37 +448,40 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     commandSubtitle.textContent = launch?.subtitle ?? ''
   }
   const paint = (): void => {
+    const interactionBusy = busy || recordingBusy
     title.textContent = running?.launch.title ?? 'Raycast-Compatible Extensions'
-    installations.update(state, busy || preferencesBusy)
-    preferences.setBlocked(busy)
+    installations.update(state, interactionBusy || preferencesBusy)
+    preferences.setBlocked(interactionBusy)
     rendered.hidden = preferences.opened
-    actionsMenu?.setBlocked(busy || preferencesBusy || preferences.opened || actionPending || !active)
+    rendered.inert = recordingBusy; toasts.element.inert = recordingBusy
+    extensionInput.disabled = commandInput.disabled = interactionBusy || preferencesBusy
+    actionsMenu?.setBlocked(interactionBusy || preferencesBusy || preferences.opened || actionPending || !active)
     if (preferences.opened) actionsMenu?.close(false)
-    toasts.setBlocked(!active || preferences.opened)
+    toasts.setBlocked(recordingBusy || !active || preferences.opened)
     paintSubtitle()
     if (options.presentation) return
-    launcherVisibility.update(state, busy || preferencesBusy || preferences.opened)
+    launcherVisibility.update(state, interactionBusy || preferencesBusy || preferences.opened)
     if (preferences.opened) launcherVisibility.element.hidden = true
-    savedTextActions.update(state, busy || preferencesBusy || preferences.opened)
+    savedTextActions.update(state, interactionBusy || preferencesBusy || preferences.opened)
     if (preferences.opened) savedTextActions.element.hidden = true
-    extensionVisibility.update(state, busy || preferencesBusy || preferences.opened)
+    extensionVisibility.update(state, interactionBusy || preferencesBusy || preferences.opened)
     if (preferences.opened) extensionVisibility.element.hidden = true
-    commandVisibility.update(state, busy || preferencesBusy || preferences.opened)
+    commandVisibility.update(state, interactionBusy || preferencesBusy || preferences.opened)
     if (preferences.opened) commandVisibility.element.hidden = true
-    commandAliases.update(state, busy || preferencesBusy || preferences.opened)
+    commandAliases.update(state, interactionBusy || preferencesBusy || preferences.opened)
     if (preferences.opened) commandAliases.element.hidden = true
     commandShortcuts.update(state, busy || preferencesBusy || preferences.opened)
     if (preferences.opened) commandShortcuts.element.hidden = true
     appearanceRegion.hidden = preferences.opened
-    extensionAppearance.update(state, busy || preferencesBusy || preferences.opened)
+    extensionAppearance.update(state, interactionBusy || preferencesBusy || preferences.opened)
     appearanceRegion.hidden = preferences.opened || extensionAppearance.element.hidden
-    refreshSettings.update(state, busy || preferencesBusy || preferences.opened)
+    refreshSettings.update(state, interactionBusy || preferencesBusy || preferences.opened)
     if (preferences.opened) refreshSettings.element.hidden = true
-    argumentInputs.update(state.launch, busy || preferencesBusy || !state.installed || !state.enabled, state.launchError)
+    argumentInputs.update(state.launch, interactionBusy || preferencesBusy || !state.installed || !state.enabled, state.launchError)
     if (preferences.opened) argumentInputs.element.hidden = true
     argumentInputs.element.style.display = argumentInputs.element.hidden ? 'none' : ''
     if (!state.enabled || !state.installed) argumentInputs.clearPasswords()
-    argumentInputs.element.setAttribute('aria-busy', String(busy))
+    argumentInputs.element.setAttribute('aria-busy', String(interactionBusy))
     controls.replaceChildren()
     const candidate = state.candidate
     const source = state.sourceCandidate
@@ -488,6 +496,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       label.className = 'flex items-start gap-2 text-sm'
       const checkbox = document.createElement('input')
       checkbox.type = 'checkbox'; checkbox.checked = reviewedSource; checkbox.dataset.userRaycastSourceReview = 'true'; checkbox.className = 'mt-1 accent-primary'
+      checkbox.disabled = interactionBusy || preferencesBusy
       checkbox.addEventListener('change', () => { reviewedSource = checkbox.checked; paint() })
       label.append(checkbox, document.createTextNode('I reviewed this exact public source and want to download build packages.'))
       controls.append(label, button('Build Reviewed Source', 'source-build', async () => { state = await bridge.userRaycastSourceBuild(source.digest); reviewedSource = false; reviewed = false }, !reviewedSource))
@@ -498,6 +507,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       label.className = 'flex items-start gap-2 text-sm'
       const checkbox = document.createElement('input')
       checkbox.type = 'checkbox'; checkbox.checked = reviewed; checkbox.dataset.userRaycastBuiltReview = 'true'; checkbox.className = 'mt-1 accent-primary'
+      checkbox.disabled = interactionBusy || preferencesBusy
       checkbox.addEventListener('change', () => { reviewed = checkbox.checked; paint() })
       label.append(checkbox, document.createTextNode('I reviewed the selected source and accept account-level access.'))
       controls.append(label, button('Review and Install', 'approve', async () => { const next = await bridge.userRaycastApprove(candidate.digest); if (!disposed) applyInstallation(next); reviewed = false }, !reviewed))
@@ -531,7 +541,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     } else controls.append(button('Enable', 'enable', () => mutate('enable')))
     const confirmationCommand = running?.launch ?? state.launch ?? state.installations?.find(entry => entry.id === selected?.id)?.extension
     preferenceRequest = selected && confirmationCommand?.digest === selected.digest ? Object.freeze({ ...selected, command: confirmationCommand.command }) : undefined
-    preferenceControl.disabled = busy || preferencesBusy
+    preferenceControl.disabled = interactionBusy || preferencesBusy
     if (preferenceRequest) controls.append(preferenceControl)
     if (selected && confirmationCommand?.digest === selected.digest) controls.append(button('Reset Confirmation Dialogs', 'reset-confirmations', async () => {
       const next = await bridge.userRaycastMutate('reset-confirmations', selected, confirmationCommand.command)
@@ -881,6 +891,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   let closeDatePicker: (() => void) | undefined
   const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {
+    if (recordingBusy) return
     if (submitForm !== undefined) for (const field of fields.values()) if (field.formId === submitForm && field.dateControl && !field.dateControl.commit()) {
       field.dateError = dateError(field); paintFieldError(field); field.dateControl.control.focus(); throw new Error(field.dateError ?? 'Choose a date suggestion.')
     }
@@ -892,6 +903,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (field.dateError) { (field.accessory?.control ?? field.input).focus(); throw new Error(field.dateError) }
     }
     if (fieldFailures.size) throw fieldFailures.values().next().value
+    if (recordingBusy) return
     if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')
     if (isCurrent && !isCurrent()) throw new Error('Detail action is no longer visible')
     if (actionPending) return
@@ -1730,11 +1742,16 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const goBack = (): void => {
     if (disposed) return
+    commandShortcuts.cancelRecording()
     if (preferences.opened) { if (!preferencesBusy && !busy) preferences.close(); return }
     if (navigationEventId && active) { if (!busy && !actionPending) void runAction(navigationEventId, active.sessionId) }
     else void bridge.userRaycastClose().then(onClose).catch(error => { setFeedback(String(error).slice(0, 512), 'alert') })
   }
   const keydown = (event: KeyboardEvent): void => {
+    if (recordingBusy) {
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); commandShortcuts.cancelRecording() }
+      return
+    }
     if (event.defaultPrevented || event.isComposing || event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || disposed) return
     const target = event.target as HTMLElement | null
     if (event.key === 'Enter' && !busy && !actionPending && active && !formMode && !preferences.opened && !actionsMenu?.opened && !target?.closest('input, textarea, select, button, [contenteditable]:not([contenteditable="false"])')) {
@@ -1754,7 +1771,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     } else goBack()
   }
   const shortcutKeydown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || !active) return
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || recordingBusy || !active) return
     const target = event.target as HTMLElement | null
     if (preferences.opened || target?.closest('[data-user-raycast-arguments]')) return
     const windows = /^win/i.test(document.defaultView?.navigator.platform ?? ''), primary = windows ? event.ctrlKey && !event.metaKey : event.metaKey && !event.ctrlKey

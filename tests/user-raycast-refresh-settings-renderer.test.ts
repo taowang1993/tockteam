@@ -5,6 +5,7 @@ import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { isUserRaycastStatus, type UserRaycastMutation, type UserRaycastStatus } from '../src/user-raycast-contract.ts'
+import { createUserRaycastMediaQueries } from './fixtures/user-raycast-media-queries.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const flush = () => new Promise<void>(resolve => setImmediate(resolve))
@@ -33,10 +34,10 @@ async function fixture(t: TestContext, overrides: Partial<UserRaycastStatus> = {
     onUserRaycastView: (listener: typeof emit) => { emit = listener; return () => { emit = () => {} } },
   } as unknown as LauncherPreloadBridge
   const view = createUserRaycastView(document, bridge, () => {}, presentation ? { presentation } : {}); document.body.append(view.element)
-  t.after(() => { view.dispose(); dom.window.close() }); await flush()
+  const media = createUserRaycastMediaQueries(document); t.after(() => { view.dispose(); dom.window.close() }); await flush()
   const select = (command = 'daily') => document.querySelector<HTMLSelectElement>(`[data-user-raycast-refresh-command="${command}"]`)
   const change = (control: HTMLSelectElement, value: string) => { control.value = value; control.dispatchEvent(new dom.window.Event('change', { bubbles: true })) }
-  return { dom, document, view, select, change, mutations, opens, mutate: (next: typeof mutation) => { mutation = next }, failedReply: () => { failReply = true },
+  return { dom, document, media, view, select, change, mutations, opens, mutate: (next: typeof mutation) => { mutation = next }, failedReply: () => { failReply = true },
     replace: (next: Partial<UserRaycastStatus>) => { state = { ...state, ...next }; assert.equal(isUserRaycastStatus(state), true, 'Updated state is an admitted public Host projection') }, failedRead: (failed = true) => { failRead = failed }, read: (next: typeof read) => { read = next }, emit: (message: UserRaycastMessage) => emit(message) }
 }
 
@@ -78,7 +79,7 @@ test('refresh settings render bounded text, interval/history and errors, while d
   const f = await fixture(t, { enabled: false, backgroundRefresh: [{ command: 'daily', title: '<img src=x onerror=alert(1)>', interval: 90_000, configured: true, enabled: true, requiresManualRun: false, lastRun: 0, lastError: 'The background refresh failed. Try again later.' }] })
   const select = f.select(); assert.ok(select)
   assert.equal(select.value, 'on'); assert.equal(select.querySelector<HTMLOptionElement>('option[value="on"]')!.disabled, true)
-  assert.equal(select.disabled, false); assert.equal(f.view.element.querySelector('img'), null)
+  assert.equal(select.disabled, false); assert.equal(f.media.querySelector('img'), null)
   assert.match(f.view.element.textContent!, /90 Seconds/); assert.match(f.view.element.textContent!, /Last Refresh/)
   assert.equal(f.view.element.querySelector('time')!.getAttribute('datetime'), '1970-01-01T00:00:00.000Z')
   assert.match(f.view.element.textContent!, /background refresh failed/)

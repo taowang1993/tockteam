@@ -1,0 +1,83 @@
+{
+  "baselineCommit": "c92190698a4a5739dab712a0cc448a59c056df10",
+  "sameFailures": true,
+  "baseline": {
+    "failures": [
+      "List and Grid show the declared search hint without losing drafts or treating it as HTML",
+      "a bad live List tint palette reports owned feedback and recovers on a fresh valid render",
+      "a file field chooses through one owned request, renders only names and retains its input through acknowledgement",
+      "a malformed live palette reports a bounded image failure without an uncaught view error",
+      "a selected List detail preserves caution presentation and literal labels",
+      "empty and literal option labels are honest, and detached filters cannot edit a replacement screen",
+      "forged image packets cannot grant the browser file, remote, mixed color or markup authority",
+      "image decode failure uses a bounded fallback once, then reports a recoverable display error",
+      "invalid live Grid tint palettes report bounded feedback and a valid current render recovers",
+      "malformed accessory packets stay inert and recover without clearing unrelated action feedback",
+      "malformed private List icon packets fail locally and a corrected patch clears only its own feedback",
+      "malformed shortcuts remain inert without breaking the visible action or injecting markup",
+      "only the current installed command metadata updates inert subtitle text without replacing its controls",
+      "public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips",
+      "refresh settings render bounded text, interval/history and errors, while disabled installs can still choose off",
+      "regular, omitted and malformed styles cannot inject styling or leave a stale caution description",
+      "swatch contrast packets are bounded and owned while one-sided public colors stand in for either theme",
+      "the browser refuses forged SVG resources and malformed markup before assigning an image source",
+      "the browser reports semantically invalid or forged colors explicitly instead of creating a resource or hiding an error",
+      "the editor renders all preference kinds as text and never reveals saved password contents"
+    ],
+    "summary": [
+      "  type: 'test'",
+      "  ...",
+      "1..149",
+      "# tests 151",
+      "# suites 0",
+      "# pass 131",
+      "# fail 20",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 1514.547125",
+      ""
+    ],
+    "sha256": "96a6be4bf4f5e57fa5082c97aafa2e2952b6b86811904897a93e2aaab5093531"
+  },
+  "current": {
+    "failures": [
+      "List and Grid show the declared search hint without losing drafts or treating it as HTML",
+      "a bad live List tint palette reports owned feedback and recovers on a fresh valid render",
+      "a file field chooses through one owned request, renders only names and retains its input through acknowledgement",
+      "a malformed live palette reports a bounded image failure without an uncaught view error",
+      "a selected List detail preserves caution presentation and literal labels",
+      "empty and literal option labels are honest, and detached filters cannot edit a replacement screen",
+      "forged image packets cannot grant the browser file, remote, mixed color or markup authority",
+      "image decode failure uses a bounded fallback once, then reports a recoverable display error",
+      "invalid live Grid tint palettes report bounded feedback and a valid current render recovers",
+      "malformed accessory packets stay inert and recover without clearing unrelated action feedback",
+      "malformed private List icon packets fail locally and a corrected patch clears only its own feedback",
+      "malformed shortcuts remain inert without breaking the visible action or injecting markup",
+      "only the current installed command metadata updates inert subtitle text without replacing its controls",
+      "public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips",
+      "refresh settings render bounded text, interval/history and errors, while disabled installs can still choose off",
+      "regular, omitted and malformed styles cannot inject styling or leave a stale caution description",
+      "swatch contrast packets are bounded and owned while one-sided public colors stand in for either theme",
+      "the browser refuses forged SVG resources and malformed markup before assigning an image source",
+      "the browser reports semantically invalid or forged colors explicitly instead of creating a resource or hiding an error",
+      "the editor renders all preference kinds as text and never reveals saved password contents"
+    ],
+    "summary": [
+      "  ...",
+      "# Stopped root action proof child group: 44941",
+      "1..937",
+      "# tests 963",
+      "# suites 0",
+      "# pass 943",
+      "# fail 20",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 17971.445584",
+      ""
+    ],
+    "sha256": "fbd13eee7cdf900d68ba0073c525036d2c15005a547dc7f3b2669207eee8ebcc"
+  },
+  "note": "Only11failedselectorsrerunwithtwoUIWIPmodulesloadedfromGitbytesinmemory;checkoutunchanged"
+}

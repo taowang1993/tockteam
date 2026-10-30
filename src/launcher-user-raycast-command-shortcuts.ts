@@ -1,6 +1,7 @@
 import type { UserRaycastStatus } from './user-raycast-contract.ts'
 import { normalizeLauncherCommandAccelerator } from './launcher-command-shortcuts.ts'
 import { snapshotUserRaycastCommandShortcutUpdate, type UserRaycastCommandShortcutUpdate } from './user-raycast-command-shortcut-contract.ts'
+import { createUserRaycastShortcutRecorder, type UserRaycastShortcutRecordingBridge } from './launcher-user-raycast-shortcut-recorder.ts'
 
 const FAILURE = 'Shortcut could not be saved. Your changes are still here.'
 const CONFLICT = 'This shortcut changed. Reload it before saving.'
@@ -11,6 +12,7 @@ type Row = {
   saved: string; baseline: string; version: number; conflict: boolean
   section: HTMLElement; title: HTMLElement; status: HTMLElement; form: HTMLFormElement; input: HTMLInputElement
   save: HTMLButtonElement; clear: HTMLButtonElement; reload: HTMLButtonElement; error: HTMLElement
+  record: HTMLButtonElement; recordHint: HTMLElement
   pending?: { token: object; accelerator: string; version: number }
 }
 
@@ -23,7 +25,8 @@ export function createUserRaycastCommandShortcuts(
   document: Document,
   onSave: (request: UserRaycastCommandShortcutUpdate) => Promise<void>,
   onReload: () => void,
-): { element: HTMLElement; update(state: UserRaycastStatus, blocked: boolean): void; dispose(): void } {
+  options: Readonly<{ recording?: UserRaycastShortcutRecordingBridge; onRecordingChange?: (active: boolean) => void }> = {},
+): { element: HTMLElement; update(state: UserRaycastStatus, blocked: boolean): void; cancelRecording(): void; dispose(): void } {
   const prefix = `user-raycast-shortcut-${++instances}`
   const element = document.createElement('section')
   element.className = 'flex min-w-0 flex-col gap-3 border-t border-border pt-4'
@@ -37,18 +40,25 @@ export function createUserRaycastCommandShortcuts(
   reloadAll.className = 'self-start rounded-md border border-input bg-background px-3 py-2 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
   const list = document.createElement('div'); list.className = 'flex min-w-0 flex-col gap-4'
   const rows = new Map<string, Row>()
-  let current: UserRaycastStatus | undefined, blocked = false, disposed = false
+  let current: UserRaycastStatus | undefined, blocked = false, disposed = false, recordingBusy = false
+  let recorder: ReturnType<typeof createUserRaycastShortcutRecorder> | undefined
   element.append(heading, help, error, list, reloadAll)
 
   const retained = (row: Row) => !disposed && rows.get(row.key) === row && current?.selectedId === row.id && current.digest === row.digest
   const visible = (row: Row) => retained(row) && element.isConnected && !element.hidden && !list.hidden && row.section.isConnected
   const refresh = (row: Row) => {
-    const connected = visible(row), pending = row.pending !== undefined
-    row.input.disabled = blocked || !connected || !row.canAssign
-    row.save.disabled = blocked || !connected || !row.canAssign || pending || row.conflict || normalizeLauncherCommandAccelerator(row.input.value.trim()) === undefined && row.input.value.trim() !== ''
-    row.clear.disabled = blocked || !connected || pending || row.conflict || row.saved === '' && row.input.value.trim() === ''
-    row.reload.disabled = blocked || !connected || !row.conflict
-    row.section.setAttribute('aria-busy', String(pending))
+    const connected = visible(row), pending = row.pending !== undefined, recording = recorder?.state(), own = recording?.key === row.key
+    row.input.disabled = blocked || !!recording || !connected || !row.canAssign
+    row.save.disabled = blocked || !!recording || !connected || !row.canAssign || pending || row.conflict || normalizeLauncherCommandAccelerator(row.input.value.trim()) === undefined && row.input.value.trim() !== ''
+    row.clear.disabled = blocked || !!recording || !connected || pending || row.conflict || row.saved === '' && row.input.value.trim() === ''
+    row.reload.disabled = blocked || !!recording || !connected || !row.conflict
+    row.record.hidden = !options.recording
+    row.record.disabled = !recorder || !connected || (own ? recording.phase === 'finishing' : blocked || !!recording || pending || row.conflict || !row.canAssign)
+    row.record.textContent = own ? (recording.phase === 'finishing' ? 'Finishing Recording' : 'Cancel Recording') : 'Record Shortcut'
+    row.record.setAttribute('aria-label', `${row.record.textContent} for ${row.title.textContent ?? row.command}`)
+    row.record.toggleAttribute('data-shortcut-record-cancel', !!own)
+    if (own) { row.recordHint.textContent = recording.hint; row.recordHint.hidden = false }
+    row.section.setAttribute('aria-busy', String(pending || own))
   }
   const createRow = (key: string, id: string, digest: string, setting: NonNullable<UserRaycastStatus['commandShortcuts']>[number]) => {
     const section = document.createElement('div'); section.className = 'flex min-w-0 flex-col gap-2'
@@ -64,13 +74,17 @@ export function createUserRaycastCommandShortcuts(
     const save = document.createElement('button'); save.type = 'submit'; save.textContent = 'Save Shortcut'; save.className = buttonClass
     const clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear Shortcut'; clear.className = buttonClass
     const reload = document.createElement('button'); reload.type = 'button'; reload.textContent = 'Reload Shortcut'; reload.className = buttonClass; reload.hidden = true
+    const record = document.createElement('button'); record.type = 'button'; record.textContent = 'Record Shortcut'; record.className = buttonClass
+    const recordHint = document.createElement('p'); recordHint.className = 'm-0 text-xs text-muted-foreground'; recordHint.hidden = true
+    recordHint.id = `${input.id}-recording`; recordHint.setAttribute('role', 'status'); recordHint.setAttribute('aria-live', 'polite'); recordHint.setAttribute('aria-atomic', 'true')
+    record.setAttribute('aria-describedby', recordHint.id)
     const rowError = document.createElement('p'); rowError.className = 'm-0 break-words text-sm text-destructive'; rowError.setAttribute('role', 'alert'); rowError.hidden = true
-    buttons.append(save, clear, reload); form.append(label, buttons, rowError); section.append(title, status, form)
+    buttons.append(record, save, clear, reload); form.append(label, buttons, recordHint, rowError); section.append(title, status, form)
     const row: Row = { key, id, digest, command: setting.command, canAssign: setting.canAssign, saved: setting.accelerator,
-      baseline: setting.accelerator, version: 0, conflict: false, section, title, status, form, input, save, clear, reload, error: rowError }
+      baseline: setting.accelerator, version: 0, conflict: false, section, title, status, form, input, save, clear, reload, record, recordHint, error: rowError }
 
     const submit = (raw = input.value.trim()) => {
-      if (!visible(row) || blocked || row.pending || row.conflict) return
+      if (!visible(row) || blocked || recorder?.active || row.pending || row.conflict) return
       const accelerator = raw === '' ? '' : normalizeLauncherCommandAccelerator(raw)
       if (accelerator === undefined) {
         row.error.textContent = 'Enter a valid shortcut, such as Command+Shift+K.'; row.error.hidden = false; refresh(row); return
@@ -100,19 +114,47 @@ export function createUserRaycastCommandShortcuts(
     }
     input.addEventListener('input', () => {
       if (!visible(row) || blocked || input.disabled) return
-      row.version++; row.error.textContent = ''; row.error.hidden = true; refresh(row)
+      row.version++; row.error.textContent = ''; row.error.hidden = true; row.recordHint.textContent = ''; row.recordHint.hidden = true; refresh(row)
+    })
+    record.addEventListener('click', () => {
+      if (!visible(row) || !recorder || record.disabled) return
+      if (recorder.state()?.key === row.key) { recorder.cancel(); return }
+      if (blocked || row.pending || row.conflict || !row.canAssign || recorder.active) return
+      const baseline = row.baseline
+      row.error.textContent = ''; row.error.hidden = true
+      record.focus()
+      recorder.start({ key: row.key, id: row.id, digest: row.digest, command: row.command, previousAccelerator: baseline,
+        isCurrent: () => visible(row) && !blocked && !row.pending && !row.conflict && row.canAssign && row.baseline === baseline,
+        isCancelTarget: target => target === record,
+        draft: accelerator => { if (visible(row) && row.baseline === baseline) { row.input.value = accelerator; row.version++; refresh(row); row.input.focus() } },
+        message: (message, failed) => {
+          if (!retained(row)) return
+          if (failed) { row.error.textContent = message; row.error.hidden = false; row.recordHint.textContent = ''; row.recordHint.hidden = true }
+          else { row.recordHint.textContent = message; row.recordHint.hidden = false }
+        },
+      })
     })
     form.addEventListener('submit', event => { event.preventDefault(); submit() })
     clear.addEventListener('click', () => { if (clear.isConnected) submit('') })
     reload.addEventListener('click', () => {
-      if (!visible(row) || blocked || !row.conflict) return
+      if (!visible(row) || blocked || recorder?.active || !row.conflict) return
       row.baseline = row.saved; row.input.value = row.saved; row.conflict = false; row.version++
       row.error.textContent = ''; row.error.hidden = true; row.reload.hidden = true; refresh(row); row.input.focus()
     })
     return row
   }
 
-  reloadAll.addEventListener('click', () => { if (!disposed && !blocked && element.isConnected && !element.hidden) onReload() })
+  const recordingChanged = () => {
+    for (const row of rows.values()) refresh(row)
+    reloadAll.disabled = blocked || recorder?.active === true || !current?.installed || !!element.hidden
+    const active = recorder?.active === true
+    if (recordingBusy !== active) { recordingBusy = active; options.onRecordingChange?.(active) }
+  }
+  if (options.recording) {
+    try { recorder = createUserRaycastShortcutRecorder(document, options.recording, recordingChanged) }
+    catch { help.textContent = 'Recording is unavailable. You can still type and save a shortcut.' }
+  }
+  reloadAll.addEventListener('click', () => { if (!disposed && !blocked && !recorder?.active && element.isConnected && !element.hidden) onReload() })
   return {
     element,
     update(next, pending) {
@@ -121,16 +163,16 @@ export function createUserRaycastCommandShortcuts(
       current = next; blocked = pending
       const hasData = next.commandShortcuts !== undefined || next.commandShortcutError !== undefined
       const available = next.installed && next.selectedId !== undefined && hasData
-      element.hidden = !available; reloadAll.disabled = pending || !available
+      element.hidden = !available; reloadAll.disabled = pending || !available || recorder?.active === true
       list.hidden = next.commandShortcuts === undefined
       error.textContent = next.commandShortcutError ?? ''; error.hidden = !next.commandShortcutError
-      if (!available) { for (const row of rows.values()) row.section.remove(); rows.clear(); return }
+      if (!available) { recorder?.cancel(); for (const row of rows.values()) row.section.remove(); rows.clear(); return }
       if (next.commandShortcuts === undefined) {
         for (const [key, row] of rows) {
           if (row.id !== next.selectedId || row.digest !== next.digest) { row.section.remove(); rows.delete(key) }
           else refresh(row)
         }
-        return
+        recorder?.revalidate(); return
       }
       const retainedKeys = new Set<string>()
       for (const [index, setting] of next.commandShortcuts.entries()) {
@@ -157,8 +199,10 @@ export function createUserRaycastCommandShortcuts(
         refresh(row)
       }
       for (const [key, row] of rows) if (!retainedKeys.has(key)) { row.section.remove(); rows.delete(key) }
+      recorder?.revalidate()
       if (focused?.isConnected && list.contains(focused) && document.activeElement === document.body) focused.focus()
     },
-    dispose() { disposed = true; current = undefined; rows.clear(); list.replaceChildren() },
+    cancelRecording() { recorder?.cancel() },
+    dispose() { disposed = true; recorder?.dispose(); current = undefined; rows.clear(); list.replaceChildren() },
   }
 }

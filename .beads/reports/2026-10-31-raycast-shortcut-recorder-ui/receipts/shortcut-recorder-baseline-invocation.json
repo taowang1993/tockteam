@@ -1,0 +1,22 @@
+{
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "--import",
+    "/Users/taowang/Documents/Codex/2026-10-30/read/work/shortcut-recorder-baseline-loader.mjs",
+    "--test",
+    "--test-reporter=tap",
+    "tests/user-raycast-action-shortcuts.test.ts",
+    "tests/user-raycast-action-style.test.ts",
+    "tests/user-raycast-collection-renderer.test.ts",
+    "tests/user-raycast-command-metadata-renderer.test.ts",
+    "tests/user-raycast-form-files-renderer.test.ts",
+    "tests/user-raycast-grid-content.test.ts",
+    "tests/user-raycast-list-accessory-renderer.test.ts",
+    "tests/user-raycast-list-images.test.ts",
+    "tests/user-raycast-preferences-renderer.test.ts",
+    "tests/user-raycast-refresh-settings-renderer.test.ts",
+    "tests/user-raycast-search-dropdown-renderer.test.ts"
+  ],
+  "sourceCommit": "c92190698a4a5739dab712a0cc448a59c056df10",
+  "note": "Two modified renderer modules loaded from Git bytes in memory; checkout never changed."
+}
