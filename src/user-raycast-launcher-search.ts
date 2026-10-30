@@ -3,6 +3,7 @@ import type { LauncherActionRecord, LauncherInternalAction, LauncherInternalResu
 import { LAUNCHER_MAX_COMMAND_FALLBACKS, snapshotLauncherCommandFallbacks, type LauncherCommandFallback } from './launcher-command-fallbacks.ts'
 import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import type { UserRaycastInstalledCommand } from './user-raycast-install.ts'
+import { isLauncherImageUrl } from './launcher-image-url.ts'
 
 export const USER_RAYCAST_SEARCH_SOURCE = 'User Extensions'
 export const USER_RAYCAST_SEARCH_HANDLER = 'user-raycast-command'
@@ -13,7 +14,12 @@ const ENABLE_REFRESH = 'user-raycast-enable-refresh', DISABLE_REFRESH = 'user-ra
 const REFRESH_NOW = 'user-raycast-refresh-now'
 type CommandTarget = LauncherCommandFallback & Readonly<{ digest: string }>
 type AvailableCommand = Extract<UserRaycastInstalledCommand, { launch: unknown }>
-type Options = Readonly<{ readFallbacks: () => unknown; writeFallbacks: (choices: readonly LauncherCommandFallback[], previous: readonly LauncherCommandFallback[]) => void | Promise<void> }>
+type IconScan = Readonly<{ image: (png: Buffer | undefined, isCurrent: () => boolean) => Promise<string | undefined> }>
+type Options = Readonly<{
+  readFallbacks: () => unknown
+  writeFallbacks: (choices: readonly LauncherCommandFallback[], previous: readonly LauncherCommandFallback[]) => void | Promise<void>
+  createIconScan?: () => IconScan | undefined
+}>
 const sameChoice = (left: LauncherCommandFallback, right: LauncherCommandFallback) => left.installationId === right.installationId && left.command === right.command
 
 function targetFrom(argument: string, hasDigest = true): CommandTarget {
@@ -35,6 +41,19 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
     const choices = snapshotLauncherCommandFallbacks(options ? options.readFallbacks() : [])
     if (!choices) throw Error('Fallback choices could not be read. Review Settings.')
     return choices
+  }
+  const iconScan = (): IconScan | undefined => {
+    try { return options?.createIconScan?.() } catch { return }
+  }
+  const originalIcon = async (command: AvailableCommand, scan: IconScan | undefined, current: () => void): Promise<string | undefined> => {
+    const png = command.launcherArtwork?.png
+    if (!scan || !png) return
+    current()
+    let imageUrl: unknown
+    try { imageUrl = await scan.image(png, () => { try { current(); return true } catch { return false } }) }
+    catch { current(); return }
+    current()
+    return isLauncherImageUrl(imageUrl) ? imageUrl : undefined
   }
   const resolveTarget = (target: CommandTarget) => {
     const { install } = catalog()!.reviewSelection(target.installationId, target.digest)
@@ -82,7 +101,7 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
     return Object.freeze([action(REMOVE_FALLBACK, 'Remove From Fallbacks'), ...(index > 0 ? [action(MOVE_UP, 'Move Fallback Up')] : []),
       ...(index < choices.length - 1 ? [action(MOVE_DOWN, 'Move Fallback Down')] : [])])
   }
-  const row = (installationId: string, title: string, command: AvailableCommand, choices?: readonly LauncherCommandFallback[], fallback = false): LauncherInternalResultItem => {
+  const row = (installationId: string, title: string, command: AvailableCommand, choices?: readonly LauncherCommandFallback[], fallback = false, imageUrl?: string): LauncherInternalResultItem => {
     const actions = [...(command.mode !== 'menu-bar' && choices ? choiceActions({ installationId, command: command.command }, choices, command.launch.digest) : [])]
     const state = command.backgroundRefresh?.state
     if (state === 'on' || state === 'off' && command.canEnableBackgroundRefresh) actions.push(Object.freeze({
@@ -98,6 +117,8 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
       id: `${fallback ? 'user-raycast-fallback' : 'user-raycast'}:${installationId}:${command.command}`,
       name: command.launch.title, description: command.launch.subtitle || title, details: title,
       sourceExtension: USER_RAYCAST_SEARCH_SOURCE, imageKey: 'ueli-command', commandInput: fallback ? 'fallback' : 'command',
+      ...(imageUrl === undefined ? {} : { imageUrl }),
+      ...(command.launcherArtwork === undefined ? {} : { inheritsExtensionIcon: command.launcherArtwork.inheritsExtensionIcon }),
       ...(command.backgroundRefresh === undefined ? {} : { backgroundRefresh: command.backgroundRefresh }),
       ...(actions.length ? { additionalActions: Object.freeze(actions) } : {}),
       defaultAction: Object.freeze({ argument: JSON.stringify({ installationId, digest: command.launch.digest, command: command.command }),
@@ -116,11 +137,15 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
       try {
         current()
         const items: LauncherInternalResultItem[] = []
-        for (const entry of catalog()?.iterateEntries() ?? []) {
+        const scan = iconScan(), entries = scan ? catalog()?.iterateEntries({ launcherArtwork: true }) : catalog()?.iterateEntries()
+        for (const entry of entries ?? []) {
           if (entry.inventory?.enabled) {
             for (const command of entry.inventory.commands) {
+              current()
               if (!command.launch) { scanError ??= 'Some extension commands are unavailable. Review Extensions.'; continue }
-              items.push(row(entry.id, entry.inventory.candidate.title, command, choices))
+              const imageUrl = await originalIcon(command, scan, current)
+              current()
+              items.push(row(entry.id, entry.inventory.candidate.title, command, choices, false, imageUrl))
             }
           }
           await setImmediate(); current()
@@ -136,13 +161,20 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
       const sequence = ++fallbackSequence, choices = readChoices()
       if (typeof query !== 'string' || !query.trim() || !query.isWellFormed() || query.includes('\0') || query.length > 512) return Object.freeze([])
       const current = () => { if (sequence !== fallbackSequence) throw Error('Fallback search was canceled') }
+      const scan = iconScan()
       const rows = new Map<LauncherCommandFallback, LauncherInternalResultItem>(), remaining = new Set(choices.map(choice => choice.installationId))
       for (const installationId of remaining) {
+        current()
         let inventory
-        try { inventory = catalog()?.entry(installationId).inventory } catch { /* Preserve a removable choice when its installation is unavailable. */ }
+        try { inventory = (scan ? catalog()?.entry(installationId, { launcherArtwork: true }) : catalog()?.entry(installationId))?.inventory } catch { /* Preserve a removable choice when its installation is unavailable. */ }
         for (const choice of choices.filter(choice => choice.installationId === installationId)) {
+          current()
           const command = inventory?.commands.find(command => command.command === choice.command)
-          if (inventory?.enabled && command?.launch && command.mode !== 'menu-bar') rows.set(choice, row(choice.installationId, inventory.candidate.title, command, choices, true))
+          if (inventory?.enabled && command?.launch && command.mode !== 'menu-bar') {
+            const imageUrl = await originalIcon(command, scan, current)
+            current()
+            rows.set(choice, row(choice.installationId, inventory.candidate.title, command, choices, true, imageUrl))
+          }
           else {
             const actions = choiceActions(choice, choices)
             rows.set(choice, Object.freeze({ id: `user-raycast-fallback:${choice.installationId}:${choice.command}`, name: `${choice.command} (Unavailable)`,

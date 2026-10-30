@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: synchronize publishes a known symbol choice using only injected rendering and catalog dependencies
+ok 1 - synchronize publishes a known symbol choice using only injected rendering and catalog dependencies
+  ---
+  duration_ms: 2.526791
+  type: 'test'
+  ...
+# Subtest: a scan image operation uses the injected artwork renderer and returns its canonical result
+ok 2 - a scan image operation uses the injected artwork renderer and returns its canonical result
+  ---
+  duration_ms: 0.636208
+  type: 'test'
+  ...
+# Subtest: a pending duplicate scan image shares one asset-budget slot
+ok 3 - a pending duplicate scan image shares one asset-budget slot
+  ---
+  duration_ms: 229.587292
+  type: 'test'
+  ...
+# Subtest: a pending duplicate image is charged once against the encoded-byte budget
+ok 4 - a pending duplicate image is charged once against the encoded-byte budget
+  ---
+  duration_ms: 81.600542
+  type: 'test'
+  ...
+# Subtest: symbol metadata and renderer are lazy singletons and successful pixels share a content cache
+ok 5 - symbol metadata and renderer are lazy singletons and successful pixels share a content cache
+  ---
+  duration_ms: 0.33
+  type: 'test'
+  ...
+# Subtest: LRU pixel cache is bounded to 256 entries
+ok 6 - LRU pixel cache is bounded to 256 entries
+  ---
+  duration_ms: 2.861833
+  type: 'test'
+  ...
+# Subtest: encoded cache memory is bounded before the entry limit is reached
+ok 7 - encoded cache memory is bounded before the entry limit is reached
+  ---
+  duration_ms: 259.072459
+  type: 'test'
+  ...
+# Subtest: at most eight unique renders are pending; duplicates join and a retired caller does not poison another
+ok 8 - at most eight unique renders are pending; duplicates join and a retired caller does not poison another
+  ---
+  duration_ms: 0.626792
+  type: 'test'
+  ...
+# Subtest: failed scan artwork is suppressed once per scan and can be retried by a fresh scan
+ok 9 - failed scan artwork is suppressed once per scan and can be retried by a fresh scan
+  ---
+  duration_ms: 0.255833
+  type: 'test'
+  ...
+# Subtest: unknown symbols retain saved choices without native work or metadata rewrites
+ok 10 - unknown symbols retain saved choices without native work or metadata rewrites
+  ---
+  duration_ms: 0.2295
+  type: 'test'
+  ...
+# Subtest: settings changed during symbol warming publish only the latest choices
+ok 11 - settings changed during symbol warming publish only the latest choices
+  ---
+  duration_ms: 0.327542
+  type: 'test'
+  ...
+# Subtest: close aborts catalog discovery, drains it, and prevents post-close rendering
+ok 12 - close aborts catalog discovery, drains it, and prevents post-close rendering
+  ---
+  duration_ms: 3.114834
+  type: 'test'
+  ...
+# Subtest: symbol rendering failures are generic and failed pixels are retried rather than cached
+ok 13 - symbol rendering failures are generic and failed pixels are retried rather than cached
+  ---
+  duration_ms: 0.251084
+  type: 'test'
+  ...
+# Subtest: synchronization retains earlier warmed choices while later work churns the LRU cache
+ok 14 - synchronization retains earlier warmed choices while later work churns the LRU cache
+  ---
+  duration_ms: 6.6725
+  type: 'test'
+  ...
+# Subtest: reset publishes synchronously before asynchronous catalog work and close drains work without late publication
+ok 15 - reset publishes synchronously before asynchronous catalog work and close drains work without late publication
+  ---
+  duration_ms: 0.297459
+  type: 'test'
+  ...
+# Subtest: both engines overlay only exact inheriting extension command IDs in indexed and opening-screen results
+ok 16 - both engines overlay only exact inheriting extension command IDs in indexed and opening-screen results
+  ---
+  duration_ms: 9.645459
+  type: 'test'
+  ...
+# Subtest: replacing or resetting choices changes only display images and never rescans or aborts inventory
+ok 17 - replacing or resetting choices changes only display images and never rescans or aborts inventory
+  ---
+  duration_ms: 0.463167
+  type: 'test'
+  ...
+# Subtest: a changed icon map supersedes pending scan and fallback searches without aborting the scan
+ok 18 - a changed icon map supersedes pending scan and fallback searches without aborting the scan
+  ---
+  duration_ms: 1.0105
+  type: 'test'
+  ...
+# Subtest: an unchanged map keeps an in-flight query current and the completed result uses the current icon
+ok 19 - an unchanged map keeps an in-flight query current and the completed result uses the current icon
+  ---
+  duration_ms: 1.65975
+  type: 'test'
+  ...
+# Subtest: visibility still filters hidden commands and map changes retire stale favorite actions
+ok 20 - visibility still filters hidden commands and map changes retire stale favorite actions
+  ---
+  duration_ms: 1.214541
+  type: 'test'
+  ...
+# Subtest: public action snapshots omit the private inheritance marker and preserve icon and action authority
+ok 21 - public action snapshots omit the private inheritance marker and preserve icon and action authority
+  ---
+  duration_ms: 1.090333
+  type: 'test'
+  ...
+# Subtest: prepared icon rows are bounded, independently snapshotted and immutable
+ok 22 - prepared icon rows are bounded, independently snapshotted and immutable
+  ---
+  duration_ms: 3.332042
+  type: 'test'
+  ...
+# Subtest: invalid selectors, duplicate rows, exotic records and malformed arrays fail closed
+ok 23 - invalid selectors, duplicate rows, exotic records and malformed arrays fail closed
+  ---
+  duration_ms: 0.72075
+  type: 'test'
+  ...
+# Subtest: getter records are rejected without reads and hostile traps are contained
+ok 24 - getter records are rejected without reads and hostile traps are contained
+  ---
+  duration_ms: 0.117375
+  type: 'test'
+  ...
+# Subtest: only exact canonical bounded 80px PNG data is admitted
+ok 25 - only exact canonical bounded 80px PNG data is admitted
+  ---
+  duration_ms: 0.4835
+  type: 'test'
+  ...
+# Subtest: inheritance requires both the private marker and an exact installed result selector
+ok 26 - inheritance requires both the private marker and an exact installed result selector
+  ---
+  duration_ms: 0.183042
+  type: 'test'
+  ...
+# Subtest: a nickname travels from the management view through preload and IPC to storage and real command search
+ok 27 - a nickname travels from the management view through preload and IPC to storage and real command search
+  ---
+  duration_ms: 360.482625
+  type: 'test'
+  ...
+# Subtest: management visibility travels through preload, IPC and persistence to both command search engines
+ok 28 - management visibility travels through preload, IPC and persistence to both command search engines
+  ---
+  duration_ms: 940.937917
+  type: 'test'
+  ...
+# Subtest: ordinary installed commands offer an explicit Add to Fallbacks action without importing code
+ok 29 - ordinary installed commands offer an explicit Add to Fallbacks action without importing code
+  ---
+  duration_ms: 300.107209
+  type: 'test'
+  ...
+# Subtest: chosen fallbacks are ordered, searchable, removable and persisted independently of selected installation
+ok 30 - chosen fallbacks are ordered, searchable, removable and persisted independently of selected installation
+  ---
+  duration_ms: 465.051167
+  type: 'test'
+  ...
+# Subtest: fallback rows are only configured commands and unavailable selections can be removed without launching
+ok 31 - fallback rows are only configured commands and unavailable selections can be removed without launching
+  ---
+  duration_ms: 138.843458
+  type: 'test'
+  ...
+# Subtest: fallback actions reject stale additions and failed persistence without showing a false change
+ok 32 - fallback actions reject stale additions and failed persistence without showing a false change
+  ---
+  duration_ms: 230.691458
+  type: 'test'
+  ...
+# Subtest: a full fallback list does not offer an Add action that cannot succeed
+ok 33 - a full fallback list does not offer an Add action that cannot succeed
+  ---
+  duration_ms: 138.853667
+  type: 'test'
+  ...
+# Subtest: indexed command rows expose original admitted extension and own artwork through the injected scan
+ok 34 - indexed command rows expose original admitted extension and own artwork through the injected scan
+  ---
+  duration_ms: 49.512875
+  type: 'test'
+  ...
+# Subtest: saved fallback rows keep original artwork while core choices overlay and reset without reindexing
+ok 35 - saved fallback rows keep original artwork while core choices overlay and reset without reindexing
+  ---
+  duration_ms: 53.680625
+  type: 'test'
+  ...
+# Subtest: normalization failures and invalid image URLs are soft and do not leak image details
+ok 36 - normalization failures and invalid image URLs are soft and do not leak image details
+  ---
+  duration_ms: 48.117458
+  type: 'test'
+  ...
+# Subtest: disabled command inventory stays absent and hidden rows remain filtered after icon enrichment
+ok 37 - disabled command inventory stays absent and hidden rows remain filtered after icon enrichment
+  ---
+  duration_ms: 58.241459
+  type: 'test'
+  ...
+# Subtest: a warm pixel cache cannot bypass fresh installed-byte admission or action resolution
+ok 38 - a warm pixel cache cannot bypass fresh installed-byte admission or action resolution
+  ---
+  duration_ms: 35.380208
+  type: 'test'
+  ...
+# Subtest: a canceled scan can share renderer work with a newer live scan without publishing stale rows
+ok 39 - a canceled scan can share renderer work with a newer live scan without publishing stale rows
+  ---
+  duration_ms: 51.399417
+  type: 'test'
+  ...
+# Subtest: indexes enabled commands by exact installation namespace without importing command files
+ok 40 - indexes enabled commands by exact installation namespace without importing command files
+  ---
+  duration_ms: 238.182959
+  type: 'test'
+  ...
+# Subtest: re-admits an action against disable, update, removal, and trust digest tampering
+ok 41 - re-admits an action against disable, update, removal, and trust digest tampering
+  ---
+  duration_ms: 331.541458
+  type: 'test'
+  ...
+# Subtest: keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+ok 42 - keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+  ---
+  duration_ms: 167.807584
+  type: 'test'
+  ...
+# Subtest: indexes only declared commands when installed manifests also contain tools and an AI provider
+ok 43 - indexes only declared commands when installed manifests also contain tools and an AI provider
+  ---
+  duration_ms: 125.047333
+  type: 'test'
+  ...
+# Subtest: a tools-only manifest cannot replace or publish over the current approved command installation
+ok 44 - a tools-only manifest cannot replace or publish over the current approved command installation
+  ---
+  duration_ms: 159.721834
+  type: 'test'
+  ...
+# Subtest: turns a corrupt cold catalog into an empty generic result without leaking paths
+ok 45 - turns a corrupt cold catalog into an empty generic result without leaking paths
+  ---
+  duration_ms: 6.595667
+  type: 'test'
+  ...
+# Subtest: roster discovery yields to launcher cancellation before publishing stale installed commands
+ok 46 - roster discovery yields to launcher cancellation before publishing stale installed commands
+  ---
+  duration_ms: 214.026916
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1435.167917
