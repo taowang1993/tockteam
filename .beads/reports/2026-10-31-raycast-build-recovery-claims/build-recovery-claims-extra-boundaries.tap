@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+ok 1 - a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+  ---
+  duration_ms: 155.164708
+  type: 'test'
+  ...
+# Subtest: a failed start or stop sync retains its visible evidence but revokes further journal use
+ok 2 - a failed start or stop sync retains its visible evidence but revokes further journal use
+  ---
+  duration_ms: 388.838916
+  type: 'test'
+  ...
+# Subtest: release is not acknowledged when either its file or directory sync fails
+ok 3 - release is not acknowledged when either its file or directory sync fails
+  ---
+  duration_ms: 121.9185
+  type: 'test'
+  ...
+# Subtest: a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+ok 4 - a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+  ---
+  duration_ms: 267.09075
+  type: 'test'
+  ...
+# Subtest: failed coordination cleanup never returns a new claim or adopts its leftover lock
+ok 5 - failed coordination cleanup never returns a new claim or adopts its leftover lock
+  ---
+  duration_ms: 109.966084
+  type: 'test'
+  ...
+# Subtest: cancel cannot acknowledge success while its coordination cleanup remains uncertain
+ok 6 - cancel cannot acknowledge success while its coordination cleanup remains uncertain
+  ---
+  duration_ms: 123.4205
+  type: 'test'
+  ...
+# Subtest: retrying a removed claim sync never unlinks a newer claimant
+ok 7 - retrying a removed claim sync never unlinks a newer claimant
+  ---
+  duration_ms: 170.92225
+  type: 'test'
+  ...
+# Subtest: a byte-identical replacement claim is preserved because its original file identity changed
+ok 8 - a byte-identical replacement claim is preserved because its original file identity changed
+  ---
+  duration_ms: 91.696916
+  type: 'test'
+  ...
+# Subtest: an unknown lock blocks creator assertions and writes without changing activity
+ok 9 - an unknown lock blocks creator assertions and writes without changing activity
+  ---
+  duration_ms: 75.565584
+  type: 'test'
+  ...
+# Subtest: a known running snapshot is only metadata coordination and cancel restores its retained writer
+ok 10 - a known running snapshot is only metadata coordination and cancel restores its retained writer
+  ---
+  duration_ms: 145.586959
+  type: 'test'
+  ...
+# Subtest: one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+ok 11 - one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+  ---
+  duration_ms: 193.045375
+  type: 'test'
+  ...
+# Subtest: claims reject cloned, foreign, stale and pending recovery snapshots
+ok 12 - claims reject cloned, foreign, stale and pending recovery snapshots
+  ---
+  duration_ms: 245.407916
+  type: 'test'
+  ...
+# Subtest: a live claim fences its retained creator and cancel restores write authority
+ok 13 - a live claim fences its retained creator and cancel restores write authority
+  ---
+  duration_ms: 171.650334
+  type: 'test'
+  ...
+# Subtest: a pre-existing lock or claim sidecar is never adopted or removed
+ok 14 - a pre-existing lock or claim sidecar is never adopted or removed
+  ---
+  duration_ms: 91.536708
+  type: 'test'
+  ...
+# Subtest: tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+ok 15 - tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+  ---
+  duration_ms: 90.027292
+  type: 'test'
+  ...
+# Subtest: cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+ok 16 - cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+  ---
+  duration_ms: 111.004083
+  type: 'test'
+  ...
+# Subtest: namespace replacement preserves the displaced claim and refuses cancellation
+ok 17 - namespace replacement preserves the displaced claim and refuses cancellation
+  ---
+  duration_ms: 81.535917
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1051.342208

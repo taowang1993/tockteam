@@ -1,0 +1,131 @@
+TAP version 13
+# Subtest: a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+not ok 1 - a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+  ---
+  duration_ms: 47.511083
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-activity-write-failure.test.ts:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    failSync (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-activity-write-failure.test.ts:27:39)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-activity-write-failure.test.ts:34:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: a failed start or stop sync retains its visible evidence but revokes further journal use
+not ok 2 - a failed start or stop sync retains its visible evidence but revokes further journal use
+  ---
+  duration_ms: 56.904625
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-activity-write-failure.test.ts:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    failSync (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-activity-write-failure.test.ts:27:39)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-activity-write-failure.test.ts:49:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: release is not acknowledged when either its file or directory sync fails
+not ok 3 - release is not acknowledged when either its file or directory sync fails
+  ---
+  duration_ms: 34.467958
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-activity-write-failure.test.ts:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    failSync (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-activity-write-failure.test.ts:27:39)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-activity-write-failure.test.ts:62:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+ok 4 - one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+  ---
+  duration_ms: 162.894833
+  type: 'test'
+  ...
+# Subtest: claims reject cloned, foreign, stale and pending recovery snapshots
+ok 5 - claims reject cloned, foreign, stale and pending recovery snapshots
+  ---
+  duration_ms: 103.154917
+  type: 'test'
+  ...
+# Subtest: a live claim fences its retained creator and cancel restores write authority
+ok 6 - a live claim fences its retained creator and cancel restores write authority
+  ---
+  duration_ms: 88.353375
+  type: 'test'
+  ...
+# Subtest: a pre-existing lock or claim sidecar is never adopted or removed
+ok 7 - a pre-existing lock or claim sidecar is never adopted or removed
+  ---
+  duration_ms: 43.188375
+  type: 'test'
+  ...
+# Subtest: tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+ok 8 - tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+  ---
+  duration_ms: 52.919042
+  type: 'test'
+  ...
+# Subtest: cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+ok 9 - cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+  ---
+  duration_ms: 53.985458
+  type: 'test'
+  ...
+# Subtest: namespace replacement preserves the displaced claim and refuses cancellation
+ok 10 - namespace replacement preserves the displaced claim and refuses cancellation
+  ---
+  duration_ms: 50.089875
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 7
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 619.227791

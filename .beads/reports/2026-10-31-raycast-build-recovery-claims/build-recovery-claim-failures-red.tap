@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+ok 1 - a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+  ---
+  duration_ms: 109.417833
+  type: 'test'
+  ...
+# Subtest: failed coordination cleanup never returns a new claim or adopts its leftover lock
+ok 2 - failed coordination cleanup never returns a new claim or adopts its leftover lock
+  ---
+  duration_ms: 48.673541
+  type: 'test'
+  ...
+# Subtest: cancel cannot acknowledge success while its coordination cleanup remains uncertain
+not ok 3 - cancel cannot acknowledge success while its coordination cleanup remains uncertain
+  ---
+  duration_ms: 51.651375
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claim-failures.test.ts:61:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: An interrupted cancellation must not silently acknowledge its leftover lock'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claim-failures.test.ts:67:12
+    failedRmdir (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claim-failures.test.ts:26:9)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claim-failures.test.ts:63:3)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: retrying a removed claim sync never unlinks a newer claimant
+ok 4 - retrying a removed claim sync never unlinks a newer claimant
+  ---
+  duration_ms: 78.568833
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 349.189292

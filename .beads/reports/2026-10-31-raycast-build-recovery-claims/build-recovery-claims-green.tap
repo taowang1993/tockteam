@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+ok 1 - one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+  ---
+  duration_ms: 97.653458
+  type: 'test'
+  ...
+# Subtest: claims reject cloned, foreign, stale and pending recovery snapshots
+ok 2 - claims reject cloned, foreign, stale and pending recovery snapshots
+  ---
+  duration_ms: 94.26125
+  type: 'test'
+  ...
+# Subtest: a live claim fences its retained creator and cancel restores write authority
+ok 3 - a live claim fences its retained creator and cancel restores write authority
+  ---
+  duration_ms: 70.453167
+  type: 'test'
+  ...
+# Subtest: a pre-existing lock or claim sidecar is never adopted or removed
+ok 4 - a pre-existing lock or claim sidecar is never adopted or removed
+  ---
+  duration_ms: 39.847542
+  type: 'test'
+  ...
+# Subtest: tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+ok 5 - tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+  ---
+  duration_ms: 51.021917
+  type: 'test'
+  ...
+# Subtest: cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+ok 6 - cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+  ---
+  duration_ms: 49.940625
+  type: 'test'
+  ...
+# Subtest: namespace replacement preserves the displaced claim and refuses cancellation
+ok 7 - namespace replacement preserves the displaced claim and refuses cancellation
+  ---
+  duration_ms: 43.093167
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 511.267416

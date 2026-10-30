@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "base": "d6eea46cdd06b8df17739e8cb30b301e0527f738",
+  "sourceCommit": "42dfddc414c52595efa6a9162144d6abd63b6494",
+  "pins": [
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 32537,
+      "sha256": "eca9849c618d7c17da756ac428428df2ed89921ec4373ef7c8dafe3bb85ac747"
+    },
+    {
+      "path": "tests/user-raycast-build-recovery-claims.test.ts",
+      "bytes": 6882,
+      "sha256": "57b2d3a848c700a6fb42cf1868f022fe4eadc064abd040e382956e909805fe89"
+    },
+    {
+      "path": "tests/user-raycast-build-recovery-claim-failures.test.ts",
+      "bytes": 6122,
+      "sha256": "e798095438f796641cedda6820308f22b9c0cef4f90526d383c82f04085cf76f"
+    },
+    {
+      "path": "tests/user-raycast-build-activity-write-failure.test.ts",
+      "bytes": 4019,
+      "sha256": "caa346a96bb31c8bfb2e34cc8b2f27c68a7f01c4f3edb3e595baa13fd41ee71d"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "build-recovery-claims-red.tap",
+      "bytes": 8681,
+      "sha256": "fb393c8cb42bbb1ce8328fe425407175bf774cd9bb0fe56eac0e3d6df7ea2c05"
+    },
+    {
+      "path": "build-recovery-claims-first.tap",
+      "bytes": 5211,
+      "sha256": "5a1343c16f143f0dcb6e1460d930b2802e6ec167810e82096b2c528fce00afee"
+    },
+    {
+      "path": "build-recovery-claims-first-green.tap",
+      "bytes": 2498,
+      "sha256": "87f2f2a8a6fbd2fd890454bd4fd395c6757584bd660a579d7489a79b4f0f27cb"
+    },
+    {
+      "path": "build-recovery-claims-green.tap",
+      "bytes": 1770,
+      "sha256": "68bccde82babff3062d1ab777aa3d347381c911a2a66d0ec3775a3d99857af9c"
+    },
+    {
+      "path": "build-recovery-claim-failures-red.tap",
+      "bytes": 2096,
+      "sha256": "cfc9d9e9d85fd7ed64158f07dfa559efc41280f3449ed673dd6267ef08a205b5"
+    },
+    {
+      "path": "build-recovery-claim-failures-green.tap",
+      "bytes": 1027,
+      "sha256": "d6ecbae80aecf3b2a36678f3929d0a2e0355f354849f74f1edef453697432d28"
+    },
+    {
+      "path": "build-recovery-claims-first-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-recovery-claims-parent-first-combined.tap",
+      "bytes": 30885,
+      "sha256": "985eddab902b3346f58f0e285d3f030740078daa460898108015efaa4db61031"
+    },
+    {
+      "path": "build-recovery-claims-parent-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-recovery-claims-extra-boundaries.tap",
+      "bytes": 4157,
+      "sha256": "e8a4938b5fa9456e455f14ccde37cc3234de494b7da3852ddce71f7414500f63"
+    },
+    {
+      "path": "build-recovery-claims-parent-final.tap",
+      "bytes": 31637,
+      "sha256": "acad2cf7bcffba48e8eab0df62d9b6d421d1b5c86c5ba5d75f969858ad9f8b57"
+    },
+    {
+      "path": "build-recovery-claims-parent-final-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-recovery-claims-3selector-independent-final.tap",
+      "bytes": 1847,
+      "sha256": "8fa72fc2d17cc2856ffedb3ed1ebed2e2a4a84278c379d58fe81dff9e9d4cc03"
+    }
+  ],
+  "checks": {
+    "parent": 132,
+    "independent": 17,
+    "typecheckExitCode": 0,
+    "whitespaceExitCode": 0,
+    "findingsFixed": 2,
+    "remainingFindings": 0,
+    "allThreeReviewReferences": true,
+    "actualSavedPidProbes": false,
+    "cleanupActorImplemented": false,
+    "removalImplemented": false,
+    "mainIpcUiConnected": false,
+    "fullGoalComplete": false
+  }
+}

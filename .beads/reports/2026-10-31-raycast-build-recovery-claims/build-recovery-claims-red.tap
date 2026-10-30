@@ -1,0 +1,181 @@
+TAP version 13
+# Subtest: one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+not ok 1 - one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+  ---
+  duration_ms: 33.320375
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:23:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.claimRecovery is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:25:73)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: claims reject cloned, foreign, stale and pending recovery snapshots
+not ok 2 - claims reject cloned, foreign, stale and pending recovery snapshots
+  ---
+  duration_ms: 27.232708
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Build workspace ownership changed or is unavailable/u. Input:
+    
+    'TypeError: f.store.claimRecovery is not a function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'f.store.claimRecovery is not a function'
+  name: 'TypeError'
+  stack: |-
+    file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:47:31
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:47:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:47:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: a live claim fences its retained creator and cancel restores write authority
+not ok 3 - a live claim fences its retained creator and cancel restores write authority
+  ---
+  duration_ms: 29.4465
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:60:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.claimRecovery is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:62:73)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: a pre-existing lock or claim sidecar is never adopted or removed
+not ok 4 - a pre-existing lock or claim sidecar is never adopted or removed
+  ---
+  duration_ms: 26.198916
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Build workspace ownership changed or is unavailable/u. Input:
+    
+    'TypeError: f.store.claimRecovery is not a function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'f.store.claimRecovery is not a function'
+  name: 'TypeError'
+  stack: |-
+    file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:75:31
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:75:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:75:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+not ok 5 - tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+  ---
+  duration_ms: 25.7645
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:85:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.claimRecovery is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:87:25)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+not ok 6 - cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+  ---
+  duration_ms: 25.863667
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:95:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.claimRecovery is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:97:25)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: namespace replacement preserves the displaced claim and refuses cancellation
+not ok 7 - namespace replacement preserves the displaced claim and refuses cancellation
+  ---
+  duration_ms: 29.046375
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:109:1'
+  failureType: 'testCodeFailure'
+  error: 'f.store.claimRecovery is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-recovery-claims.test.ts:111:25)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 0
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 257.432667

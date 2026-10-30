@@ -1,0 +1,25 @@
+✔ a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease (150.154583ms)
+✔ a failed start or stop sync retains its visible evidence but revokes further journal use (392.908292ms)
+✔ release is not acknowledged when either its file or directory sync fails (128.304959ms)
+✔ a failed claim file or parent sync withholds the lease and preserves uncertain metadata (227.453667ms)
+✔ failed coordination cleanup never returns a new claim or adopts its leftover lock (111.590166ms)
+✔ cancel cannot acknowledge success while its coordination cleanup remains uncertain (129.911291ms)
+✔ retrying a removed claim sync never unlinks a newer claimant (199.9225ms)
+✔ a byte-identical replacement claim is preserved because its original file identity changed (105.303083ms)
+✔ an unknown lock blocks creator assertions and writes without changing activity (79.811666ms)
+✔ a known running snapshot is only metadata coordination and cancel restores its retained writer (160.90075ms)
+✔ one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files (184.108208ms)
+✔ claims reject cloned, foreign, stale and pending recovery snapshots (268.682ms)
+✔ a live claim fences its retained creator and cancel restores write authority (181.081917ms)
+✔ a pre-existing lock or claim sidecar is never adopted or removed (103.034958ms)
+✔ tampered claim metadata refuses assertion and cancellation without overwriting the replacement (89.179083ms)
+✔ cancel can release its exact claim after the workspace is replaced, while preserving the outside canary (103.223291ms)
+✔ namespace replacement preserves the displaced claim and refuses cancellation (85.615833ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1079.924958
