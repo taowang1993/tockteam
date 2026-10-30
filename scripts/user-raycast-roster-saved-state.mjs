@@ -92,7 +92,8 @@ export function removeRosterFixture(root, expected) {
     checkDirectory(relative)
     rmdirSync(join(root, relative))
   }
-  return { removed: !existsSync(root), verifiedIdentity: true, verifiedContents: true, inventorySha256: expected.sha256, ...actual.totals }
+  assert.equal(existsSync(root), false, 'Fixture path was recreated after removal; preserving data')
+  return { removed: true, verifiedIdentity: true, verifiedContents: true, inventorySha256: expected.sha256, ...actual.totals }
 }
 
 export const SAVED_MENU_COMMAND = 'bench000'

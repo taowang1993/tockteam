@@ -163,3 +163,51 @@ test('saved-roster removal rechecks inventory at the first destructive filesyste
   assert.equal(report.lateFilePreserved,true)
   assert.equal(report.rootPreserved,true)
 })
+
+test('saved-roster removal rejects a root recreated immediately after final rmdir',()=>{
+  const program=`
+    import assert from 'node:assert/strict'
+    import fs from 'node:fs'
+    import { syncBuiltinESMExports } from 'node:module'
+    import { tmpdir } from 'node:os'
+    import { join, resolve } from 'node:path'
+    import { randomUUID } from 'node:crypto'
+    const helper=await import(${JSON.stringify(helperUrl)})
+    assert.equal(typeof helper.captureRosterFixture,'function','captureRosterFixture is public')
+    assert.equal(typeof helper.removeRosterFixture,'function','removeRosterFixture is public')
+    const root=join(tmpdir(),'tockteam-user-raycast-roster-'+randomUUID()+'.noindex')
+    const real={rmdirSync:fs.rmdirSync,rmSync:fs.rmSync,writeFileSync:fs.writeFileSync,readFileSync:fs.readFileSync}
+    let armed=false,recreated=false
+    fs.rmdirSync=(target,...args)=>{
+      const result=real.rmdirSync(target,...args)
+      if(armed&&!recreated&&resolve(String(target))===root){
+        recreated=true
+        fs.mkdirSync(root,{mode:0o700});fs.chmodSync(root,0o700)
+        real.writeFileSync(join(root,'replacement.txt'),'Preserve recreated root payload',{flag:'wx',mode:0o600})
+      }
+      return result
+    }
+    syncBuiltinESMExports()
+    try{
+      fs.mkdirSync(root,{mode:0o700});fs.chmodSync(root,0o700)
+      fs.writeFileSync(join(root,'fixture.json'),'Captured fixture payload',{flag:'wx',mode:0o600})
+      const snapshot=helper.captureRosterFixture(root)
+      armed=true
+      assert.throws(()=>helper.removeRosterFixture(root,snapshot),'A recreated root must not be reported as a successful removal')
+      assert.equal(recreated,true,'The root was recreated synchronously after its rmdir')
+      assert.equal(real.readFileSync(join(root,'replacement.txt'),'utf8'),'Preserve recreated root payload')
+      console.log(JSON.stringify({recreated,payloadPreserved:true,rootExists:fs.existsSync(root)}))
+    }finally{
+      armed=false
+      fs.rmdirSync=real.rmdirSync
+      syncBuiltinESMExports()
+      real.rmSync(root,{recursive:true,force:true})
+    }
+  `
+  const result=spawnSync(process.execPath,['--input-type=module','-e',program],{encoding:'utf8',timeout:10_000})
+  assert.equal(result.status,0,result.stderr||result.stdout)
+  const report=JSON.parse(result.stdout.trim().split('\n').at(-1)!)
+  assert.equal(report.recreated,true)
+  assert.equal(report.payloadPreserved,true)
+  assert.equal(report.rootExists,true)
+})
