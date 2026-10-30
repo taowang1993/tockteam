@@ -1,0 +1,39 @@
+✔ same-installation nickname save preserves the active SDK Form and later patches (87.800292ms)
+✔ same-installation command visibility save preserves the active SDK Form and later patches (14.798625ms)
+✔ same-installation launcher visibility save preserves the active SDK Form and later patches (12.199667ms)
+✔ same-installation extension visibility save preserves the active SDK Form and later patches (10.717375ms)
+✖ same-installation saved text action removal save preserves the active SDK Form and later patches (11.829375ms)
+✔ an actual enablement change still retires the active Form (12.319292ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 458.947083
+
+✖ failing tests:
+
+test at tests/user-raycast-adjacent-settings-drafts.test.ts:97:31
+✖ same-installation saved text action removal save preserves the active SDK Form and later patches (11.829375ms)
+  AssertionError [ERR_ASSERTION]: Keep the live Form DOM node
+  + actual - expected
+  
+  + null
+  - HTMLFormElement {
+  -   Symbol(SameObject caches): [Object: null prototype] {
+  -     attributes: NamedNodeMap {}
+  -   }
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:110:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: [HTMLFormElement],
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

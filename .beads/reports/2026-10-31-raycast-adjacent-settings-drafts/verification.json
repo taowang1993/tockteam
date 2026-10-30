@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "base": "45b8a2e1753e3bdb497406113a23ef10dd7a39f1",
+  "parent": {
+    "selectors": 65,
+    "tests": 405,
+    "pass": 405,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "selection": "receipts/adjacent-settings-drafts-selection.json",
+    "receipt": "receipts/adjacent-settings-drafts-parent-final.tap"
+  },
+  "independent": {
+    "tests": 6,
+    "pass": 6,
+    "exitCode": 0,
+    "receipt": "receipts/adjacent-settings-independent.tap"
+  },
+  "typecheck": {
+    "parentExitCode": 0,
+    "independentExitCode": 0
+  },
+  "review": {
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "confirmedFindingsFixed": 1,
+    "remaining": 0
+  },
+  "sourcePrivateComplete": true,
+  "desktopAcceptance": false,
+  "nativeAcceptance": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: same-installation nickname save preserves the active SDK Form and later patches
+ok 1 - same-installation nickname save preserves the active SDK Form and later patches
+  ---
+  duration_ms: 91.392417
+  type: 'test'
+  ...
+# Subtest: same-installation command visibility save preserves the active SDK Form and later patches
+ok 2 - same-installation command visibility save preserves the active SDK Form and later patches
+  ---
+  duration_ms: 16.991916
+  type: 'test'
+  ...
+# Subtest: same-installation launcher visibility save preserves the active SDK Form and later patches
+ok 3 - same-installation launcher visibility save preserves the active SDK Form and later patches
+  ---
+  duration_ms: 12.309875
+  type: 'test'
+  ...
+# Subtest: same-installation extension visibility save preserves the active SDK Form and later patches
+ok 4 - same-installation extension visibility save preserves the active SDK Form and later patches
+  ---
+  duration_ms: 11.454958
+  type: 'test'
+  ...
+# Subtest: same-installation saved text action removal save preserves the active SDK Form and later patches
+ok 5 - same-installation saved text action removal save preserves the active SDK Form and later patches
+  ---
+  duration_ms: 13.007
+  type: 'test'
+  ...
+# Subtest: an actual enablement change still retires the active Form
+ok 6 - an actual enablement change still retires the active Form
+  ---
+  duration_ms: 12.633958
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 508.640458

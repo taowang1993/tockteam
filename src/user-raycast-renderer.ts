@@ -215,7 +215,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     await execute(async () => {
       const operation = operationRevision
       const next = await bridge.userRaycastSavedTextActionRemove(request)
-      if (!disposed && operation === operationRevision) applyInstallation(next)
+      if (!disposed && operation === operationRevision) applyInstallationMetadata(next)
     }, { rethrow: true })
   }, reloadDetails)
   const launcherVisibility = createUserRaycastLauncherVisibility(document, async request => {
@@ -223,7 +223,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     await execute(async () => {
       const operation = operationRevision
       const next = await bridge.userRaycastLauncherVisibilityUpdate(request)
-      if (!disposed && operation === operationRevision) applyInstallation(next)
+      if (!disposed && operation === operationRevision) applyInstallationMetadata(next)
     }, { rethrow: true })
   }, reloadDetails)
   const commandAliases = createUserRaycastCommandAliases(document, async request => {
@@ -231,7 +231,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     await execute(async () => {
       const operation = operationRevision
       const next = await bridge.userRaycastCommandAliasUpdate(request)
-      if (!disposed && operation === operationRevision) applyInstallation(next)
+      if (!disposed && operation === operationRevision) applyInstallationMetadata(next)
     }, { rethrow: true })
   }, reloadDetails)
   const commandShortcuts = createUserRaycastCommandShortcuts(document, async request => {
@@ -240,11 +240,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       const operation = operationRevision
       const next = await bridge.userRaycastCommandShortcutUpdate(request)
       if (disposed || operation !== operationRevision || state.selectedId !== request.id || state.digest !== request.digest) throw Error('The shortcut editor changed. Reload its details.')
-      if (next.selectedId !== state.selectedId || next.digest !== state.digest || next.enabled !== state.enabled || next.installed !== state.installed) applyInstallation(next)
-      else {
-        const sourceCandidate = next.sourceCandidate ?? state.sourceCandidate
-        state = sourceCandidate ? { ...next, sourceCandidate } : next
-      }
+      applyInstallationMetadata(next)
     }, { rethrow: true })
   }, reloadDetails)
   const assertAppearanceEditor = (): void => {
@@ -290,7 +286,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     await execute(async () => {
       const operation = operationRevision
       const next = await bridge.userRaycastExtensionVisibilityUpdate(request)
-      if (!disposed && operation === operationRevision) applyInstallation(next)
+      if (!disposed && operation === operationRevision) applyInstallationMetadata(next)
     }, { rethrow: true })
   }, reloadDetails)
   const commandVisibility = createUserRaycastCommandVisibility(document, async request => {
@@ -298,7 +294,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     await execute(async () => {
       const operation = operationRevision
       const next = await bridge.userRaycastCommandVisibilityUpdate(request)
-      if (!disposed && operation === operationRevision) applyInstallation(next)
+      if (!disposed && operation === operationRevision) applyInstallationMetadata(next)
     }, { rethrow: true })
   }, reloadDetails, extensionVisibility.element)
   const refreshSettings = createUserRaycastRefreshSettings(document, (selection, command, enabled) => {
@@ -1257,6 +1253,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     reviewed = reviewedSource = removing = false
     state = next; running = active = undefined; acceptViews = false
     retireView(); argumentInputs.clearPasswords()
+  }
+  const applyInstallationMetadata = (next: UserRaycastStatus): void => {
+    if (next.selectedId !== state.selectedId || next.digest !== state.digest || next.enabled !== state.enabled || next.installed !== state.installed) applyInstallation(next)
+    else {
+      const sourceCandidate = next.sourceCandidate ?? state.sourceCandidate
+      state = sourceCandidate ? { ...next, sourceCandidate } : next
+    }
   }
   const update = (message: UserRaycastMessage): void => {
     if (message.type === 'toast' && message.toastId !== undefined) {

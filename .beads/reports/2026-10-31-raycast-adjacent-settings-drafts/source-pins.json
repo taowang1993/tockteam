@@ -1,0 +1,12 @@
+[
+  {
+    "path": "src/user-raycast-renderer.ts",
+    "bytes": 143469,
+    "sha256": "bd3616e458514a60c4a4415191547d28307bf57bb81ca82529a68ae0882053ac"
+  },
+  {
+    "path": "tests/user-raycast-adjacent-settings-drafts.test.ts",
+    "bytes": 10598,
+    "sha256": "da1556be894f3e6c1b3bd913735b4a1b8630bebb33b94e81f60851063f8ce1a5"
+  }
+]

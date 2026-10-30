@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: same-installation nickname save preserves the active SDK Form and later patches
+not ok 1 - same-installation nickname save preserves the active SDK Form and later patches
+  ---
+  duration_ms: 86.012292
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:85:31'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'initial-password'
+    - 'draft-password'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'draft-password'
+  actual: 'initial-password'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:102:12)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: same-installation command visibility save preserves the active SDK Form and later patches
+not ok 2 - same-installation command visibility save preserves the active SDK Form and later patches
+  ---
+  duration_ms: 14.825833
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:85:31'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'initial-password'
+    - 'draft-password'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'draft-password'
+  actual: 'initial-password'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:102:12)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: same-installation launcher visibility save preserves the active SDK Form and later patches
+not ok 3 - same-installation launcher visibility save preserves the active SDK Form and later patches
+  ---
+  duration_ms: 11.892917
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:85:31'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'initial-password'
+    - 'draft-password'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'draft-password'
+  actual: 'initial-password'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:102:12)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: same-installation extension visibility save preserves the active SDK Form and later patches
+not ok 4 - same-installation extension visibility save preserves the active SDK Form and later patches
+  ---
+  duration_ms: 11.052708
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:85:31'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'initial-password'
+    - 'draft-password'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'draft-password'
+  actual: 'initial-password'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:102:12)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: an actual enablement change still retires the active Form
+ok 5 - an actual enablement change still retires the active Form
+  ---
+  duration_ms: 11.407333
+  type: 'test'
+  ...
+# Subtest: management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+ok 6 - management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+  ---
+  duration_ms: 81.145041
+  type: 'test'
+  ...
+# Subtest: failed save retains the typed draft and shows the editor save error
+ok 7 - failed save retains the typed draft and shows the editor save error
+  ---
+  duration_ms: 10.232666
+  type: 'test'
+  ...
+# Subtest: pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+ok 8 - pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+  ---
+  duration_ms: 18.644792
+  type: 'test'
+  ...
+# Subtest: saving a shortcut preserves the current command argument password draft
+ok 9 - saving a shortcut preserves the current command argument password draft
+  ---
+  duration_ms: 9.53875
+  type: 'test'
+  ...
+# Subtest: saving a shortcut keeps the running extension form mounted and accepts later patches
+ok 10 - saving a shortcut keeps the running extension form mounted and accepts later patches
+  ---
+  duration_ms: 11.571125
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 6
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 500.381375
