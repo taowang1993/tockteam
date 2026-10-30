@@ -25,7 +25,8 @@ export type UserRaycastBuildInspection = Readonly<{ info: UserRaycastBuildWorksp
 /** Retains exact activity bytes across advisory liveness checks; never a cleanup lease. */
 export type UserRaycastBuildRecoveryInspection = Readonly<UserRaycastBuildInspection & { activity: UserRaycastBuildActivity; activityDigest: string }>
 /** Exclusive metadata coordination only; no worker, process or build-folder removal authority. */
-export type UserRaycastBuildRecoveryClaim = Readonly<{ id: string; nonce: string; assertCurrent: () => void; cancel: () => void }>
+export type UserRaycastBuildRecoveryActorWriter = Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void }>
+export type UserRaycastBuildRecoveryClaim = Readonly<{ id: string; nonce: string; assertCurrent: () => void; beginActor: () => UserRaycastBuildRecoveryActorWriter; cancel: () => void }>
 type DirectoryIdentity = UserRaycastBuildDirectoryIdentity
 type Namespace = Readonly<{ version: 1; kind: 'tockteam-build-registry'; id: string; root: DirectoryIdentity; entries: DirectoryIdentity }>
 type Workspace = Readonly<UserRaycastBuildWorkspaceSource & { version: 1; kind: 'tockteam-build-workspace'; namespace: string; id: string
@@ -145,6 +146,16 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     } finally { closeSync(fd) }
     syncDirectory(parentPath, proof)
     return written!
+  }
+  type OwnedFile = Readonly<{ bytes: Buffer; proof: ReturnType<typeof checkedFile> }>
+  const exactFile = (path: string, expected: OwnedFile) => {
+    const check = () => {
+      const stat = lstatSync(path, { bigint: true }), proof = expected.proof
+      if (!stat.isFile() || stat.dev !== proof.dev || stat.ino !== proof.ino || stat.birthtimeNs !== proof.birthtimeNs
+        || stat.mode !== proof.mode || stat.uid !== proof.uid || stat.nlink !== proof.nlink || stat.size !== proof.size
+        || stat.mtimeNs !== proof.mtimeNs || stat.ctimeNs !== proof.ctimeNs) throw failure()
+    }
+    check(); if (!read(path).equals(expected.bytes)) throw failure(); check()
   }
   const nextID = () => {
     const id = randomId()
@@ -283,33 +294,42 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
     } catch { throw failure() }
   }
   const recoverySnapshots = new WeakSet<UserRaycastBuildRecoveryInspection>()
-  const coordinating = new Set<string>()
+  type Coordination = Readonly<{ id: string; proof: DirectoryIdentity }>
+  const coordinating = new WeakSet<Coordination>()
   const claimPath = (id: string) => join(registryRoot, `recovery-claim-${id}.json`)
+  const actorPath = (id: string) => join(registryRoot, `recovery-actor-${id}`)
   const lockPath = (id: string) => join(registryRoot, `recovery-lock-${id}`)
-  const noClaim = (id: string) => {
+  const checkCoordination = (id: string, coordination: Coordination) => {
+    if (!coordinating.has(coordination) || coordination.id !== id) throw failure()
+    directory(lockPath(id), true, coordination.proof)
+  }
+  const noClaim = (id: string, coordination?: Coordination) => {
     loadNamespace(false)
-    if (!coordinating.has(id)) {
+    if (coordination !== undefined) checkCoordination(id, coordination)
+    else {
       try { lstatSync(lockPath(id)); throw failure() }
       catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw failure() }
     }
-    try { lstatSync(claimPath(id)) }
-    catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return; throw failure() }
-    throw failure()
+    for (const path of [claimPath(id), actorPath(id)]) {
+      try { lstatSync(path) }
+      catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') continue; throw failure() }
+      throw failure()
+    }
   }
-  const coordinate = <T>(id: string, work: () => T): T => {
+  const coordinate = <T>(id: string, work: (coordination: Coordination) => T): T => {
     if (!ID.test(id)) throw failure()
     const ns = loadNamespace(false), path = lockPath(id)
     // An exclusive live mutex, not durable authority. Existing/partial locks are never adopted.
     createUserRaycastDirectory(path)
-    const proof = directory(path, true), errors: unknown[] = []
-    coordinating.add(id)
+    const proof = directory(path, true), errors: unknown[] = [], coordination = Object.freeze({ id, proof })
+    coordinating.add(coordination)
     let result: T | undefined
-    try { loadNamespace(false); result = work() } catch (error) { errors.push(error) }
+    try { loadNamespace(false); directory(path, true, proof); result = work(coordination) } catch (error) { errors.push(error) }
     try {
       loadNamespace(false); directory(path, true, proof)
       rmdirSync(path); syncDirectory(registryRoot, ns.root)
     } catch (error) { errors.push(error) }
-    coordinating.delete(id)
+    coordinating.delete(coordination)
     if (errors.length === 1) throw errors[0]
     if (errors.length > 1) throw new AggregateError(errors, failure().message)
     return result!
@@ -333,18 +353,18 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
         syncDirectory(entriesRoot, ns.entries)
         const info = readOwned(id, expectedRecord)
         const expectedFiles = new Map<string, Buffer>()
-        const current = (allowReleased = false) => {
-          noClaim(id)
+        const current = (allowReleased = false, coordination?: Coordination) => {
+          noClaim(id, coordination)
           const inspected = inspectActivity(id, expectedRecord)
           if (!inspected.files || !equalFiles(inspected.files, expectedFiles) || !allowReleased && inspected.value.state === 'released') throw failure()
-          noClaim(id)
+          noClaim(id, coordination)
           return inspected.value
         }
-        const append = (name: string, value: unknown) => coordinate(id, () => {
-          current()
+        const append = (name: string, value: unknown) => coordinate(id, coordination => {
+          current(false, coordination)
           write(join(entry, name), value, entry, entryProof)
           expectedFiles.set(name, Buffer.from(`${JSON.stringify(value)}\n`))
-          current(true)
+          current(true, coordination)
         })
         current()
         return Object.freeze({ id, workspace: info.workspace, assertCurrent: () => { current() },
@@ -415,41 +435,131 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
         || snapshot.activity.tools.some(tool => tool.phase === 'pending')) throw failure()
       try {
         const id = snapshot.info.id
-        return coordinate(id, () => {
-          snapshot.assertCurrent(); noClaim(id)
+        return coordinate(id, coordination => {
+          snapshot.assertCurrent(); noClaim(id, coordination)
           const ns = loadNamespace(false), nonce = nextID(), createdAt = now(), path = claimPath(id)
           if (!Number.isSafeInteger(createdAt) || createdAt < 0) throw failure()
-          const metadata = { version: 1, kind: 'tockteam-build-recovery-claim', namespace: ns.id, workspace: id, nonce, claimantPid: ownerPid,
-            createdAt, pin: snapshot.pin, activityDigest: snapshot.activityDigest }
+          const actorDirectory = actorPath(id)
+          createUserRaycastDirectory(actorDirectory)
+          const actorProof = directory(actorDirectory, true)
+          const metadata = { version: 2, kind: 'tockteam-build-recovery-claim', namespace: ns.id, workspace: id, nonce, claimantPid: ownerPid,
+            createdAt, pin: snapshot.pin, activityDigest: snapshot.activityDigest, actorDirectory: actorProof }
           const bytes = Buffer.from(`${JSON.stringify(metadata)}\n`), proof = write(path, metadata, registryRoot, ns.root)
-          let state: 'active' | 'removed' | 'canceled' = 'active'
+          let state: 'active' | 'retiring' | 'removed' | 'canceled' = 'active', actorRemoved = false
+          type Actor = { id: string; phase: 'pending' | 'not-started' } | { id: string; phase: 'running' | 'stopped'; pid: number }
+          let actor: Actor | undefined
+          const actorFiles = new Map<string, OwnedFile>()
           const exactClaim = () => {
             loadNamespace(false)
-            const check = () => {
-              const stat = lstatSync(path, { bigint: true })
-              if (!stat.isFile() || stat.dev !== proof.dev || stat.ino !== proof.ino || stat.birthtimeNs !== proof.birthtimeNs
-                || stat.mode !== proof.mode || stat.uid !== proof.uid || stat.nlink !== proof.nlink || stat.size !== proof.size
-                || stat.mtimeNs !== proof.mtimeNs || stat.ctimeNs !== proof.ctimeNs) throw failure()
-            }
-            check()
-            if (!read(path).equals(bytes)) throw failure()
-            check(); loadNamespace(false)
+            exactFile(path, { bytes, proof }); loadNamespace(false)
           }
+          const exactActor = () => {
+            loadNamespace(false); directory(actorDirectory, true, actorProof)
+            const dir = opendirSync(actorDirectory), names: string[] = []
+            try {
+              for (let row = dir.readSync(); row; row = dir.readSync()) {
+                if (names.length === 4 || !/^(?:intent|started|stopped|not-started)\.json$/u.test(row.name)) throw failure()
+                names.push(row.name)
+              }
+            } finally { dir.closeSync() }
+            if (names.length !== actorFiles.size) throw failure()
+            for (const name of names) {
+              const file = actorFiles.get(name)
+              if (!file) throw failure()
+              exactFile(join(actorDirectory, name), file)
+            }
+            directory(actorDirectory, true, actorProof); loadNamespace(false)
+          }
+          const metadataCurrent = () => {
+            if (state !== 'active') throw failure()
+            exactClaim(); exactActor(); exactClaim()
+          }
+          const fullCurrent = () => {
+            if (state !== 'active') throw failure()
+            snapshot.assertCurrent(); metadataCurrent(); snapshot.assertCurrent()
+          }
+          const guarded = <T>(work: () => T): T => {
+            try { return work() } catch (cause) { throw Error(failure().message, { cause }) }
+          }
+          const appendActor = (name: string, value: unknown, coordination: Coordination) => {
+            checkCoordination(id, coordination); metadataCurrent()
+            const proof = write(join(actorDirectory, name), value, actorDirectory, actorProof)
+            actorFiles.set(name, { bytes: Buffer.from(`${JSON.stringify(value)}\n`), proof })
+            metadataCurrent()
+          }
+          const coordinateActiveClaim = <T>(work: (coordination: Coordination) => T): T => guarded(() => {
+            if (state !== 'active') throw failure()
+            return coordinate(id, work)
+          })
           const claim: UserRaycastBuildRecoveryClaim = Object.freeze({ id, nonce,
-            assertCurrent: () => {
-              if (state !== 'active') throw failure()
-              snapshot.assertCurrent(); exactClaim(); snapshot.assertCurrent()
-            },
-            cancel: () => {
+            assertCurrent: () => guarded(fullCurrent),
+            beginActor: () => coordinateActiveClaim(coordination => {
+              fullCurrent()
+              if (actor) throw failure()
+              const actorId = nextID(), base = { version: 1, kind: 'tockteam-build-recovery-actor', namespace: ns.id, workspace: id, claim: nonce, id: actorId }
+              appendActor('intent.json', { ...base, event: 'intent' }, coordination)
+              actor = { id: actorId, phase: 'pending' }
+              const selected = () => {
+                metadataCurrent()
+                if (!actor || actor.id !== actorId) throw failure()
+                return actor
+              }
+              return Object.freeze({ id: actorId,
+                spawned: (pid: number) => coordinateActiveClaim(coordination => {
+                  fullCurrent()
+                  if (!validPid(pid) || selected().phase !== 'pending') throw failure()
+                  appendActor('started.json', { ...base, event: 'started', pid }, coordination)
+                  actor = { id: actorId, phase: 'running', pid }
+                }),
+                // The Host must prove exact-child closure (or definitive no-spawn) before these acknowledgements.
+                stopped: () => coordinateActiveClaim(coordination => {
+                  const value = selected()
+                  if (value.phase === 'stopped') return
+                  if (value.phase !== 'running') throw failure()
+                  appendActor('stopped.json', { ...base, event: 'stopped', pid: value.pid }, coordination)
+                  actor = { ...value, phase: 'stopped' }
+                }),
+                notStarted: () => coordinateActiveClaim(coordination => {
+                  const value = selected()
+                  if (value.phase === 'not-started') return
+                  if (value.phase !== 'pending') throw failure()
+                  appendActor('not-started.json', { ...base, event: 'not-started' }, coordination)
+                  actor = { id: actorId, phase: 'not-started' }
+                }),
+              })
+            }),
+            cancel: () => guarded(() => {
               if (state === 'canceled') return
-              // Retire only this exact metadata file, even if the separate workspace has changed.
-              coordinate(id, () => {
-                if (state === 'active') { exactClaim(); unlinkSync(path); state = 'removed' }
+              // Retire only exact known metadata, retaining the claim fence until its actor directory is gone.
+              coordinate(id, coordination => {
+                if (state === 'active') {
+                  metadataCurrent()
+                  if (actor?.phase === 'pending' || actor?.phase === 'running') throw failure()
+                  state = 'retiring'
+                }
+                if (state === 'retiring') {
+                  exactClaim()
+                  if (!actorRemoved) {
+                    exactActor()
+                    for (const [name, file] of actorFiles) {
+                      checkCoordination(id, coordination); exactClaim(); exactActor()
+                      exactFile(join(actorDirectory, name), file)
+                      unlinkSync(join(actorDirectory, name)); actorFiles.delete(name)
+                    }
+                    exactClaim(); exactActor(); checkCoordination(id, coordination)
+                    rmdirSync(actorDirectory); actorRemoved = true
+                  }
+                  // Never adopt or remove a directory recreated after our own successful rmdir.
+                  try { lstatSync(actorDirectory); throw failure() }
+                  catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw failure() }
+                  exactClaim(); checkCoordination(id, coordination)
+                  unlinkSync(path); state = 'removed'
+                }
                 // A failed durability acknowledgement can retry the sync without unlinking a newer claim.
                 syncDirectory(registryRoot, ns.root)
               })
               state = 'canceled'
-            },
+            }),
           })
           claim.assertCurrent()
           return claim
