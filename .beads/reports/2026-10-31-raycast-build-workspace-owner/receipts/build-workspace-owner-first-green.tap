@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: a new private build folder can be reopened only through its durable ownership record
+ok 1 - a new private build folder can be reopened only through its durable ownership record
+  ---
+  duration_ms: 17.25975
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.284416

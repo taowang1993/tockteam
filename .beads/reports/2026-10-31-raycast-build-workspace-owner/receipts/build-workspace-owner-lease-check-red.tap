@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: unknown existing registry files and registry symlinks are preserved and refused
+ok 1 - unknown existing registry files and registry symlinks are preserved and refused
+  ---
+  duration_ms: 14.622875
+  type: 'test'
+  ...
+# Subtest: a removed or replaced cached registry is never recreated or adopted
+ok 2 - a removed or replaced cached registry is never recreated or adopted
+  ---
+  duration_ms: 73.193542
+  type: 'test'
+  ...
+# Subtest: entries and individual entry directories are identity-bound
+ok 3 - entries and individual entry directories are identity-bound
+  ---
+  duration_ms: 25.933166
+  type: 'test'
+  ...
+# Subtest: workspace replacement and symlink redirection cannot adopt another target
+ok 4 - workspace replacement and symlink redirection cannot adopt another target
+  ---
+  duration_ms: 13.355708
+  type: 'test'
+  ...
+# Subtest: marker and entry identity tampering or absence refuse ownership without touching canaries
+not ok 5 - marker and entry identity tampering or absence refuse ownership without touching canaries
+  ---
+  duration_ms: 38.676291
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-workspace-ownership.test.ts:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Build workspace ownership changed or is unavailable/u. Input:
+    
+    "Error: ENOENT: no such file or directory, open '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-build-workspace-boundary-YG0SjW/temporary/tockteam-raycast-build-v1-00000000000000000000000000000014-00000000000000000000000000000013/.tockteam-build-workspace.json'"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: "ENOENT: no such file or directory, open '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-build-workspace-boundary-YG0SjW/temporary/tockteam-raycast-build-v1-00000000000000000000000000000014-00000000000000000000000000000013/.tockteam-build-workspace.json'"
+  stack: |-
+    openSync (node:fs:622:18)
+    read (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:96:16)
+    readWorkspace (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:156:10)
+    Object.assertCurrent (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:178:86)
+    file:///Users/taowang/projects/tockteam/tests/user-raycast-build-workspace-ownership.test.ts:88:24
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    reject (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-workspace-ownership.test.ts:18:49)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-workspace-ownership.test.ts:88:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+  operator: 'throws'
+  stack: |-
+    reject (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-workspace-ownership.test.ts:18:49)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-workspace-ownership.test.ts:88:5)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: ownership records reject links, oversized files and non-private modes
+ok 6 - ownership records reject links, oversized files and non-private modes
+  ---
+  duration_ms: 88.3535
+  type: 'test'
+  ...
+# Subtest: malformed IDs, source records and identity factories fail before creating registry state
+ok 7 - malformed IDs, source records and identity factories fail before creating registry state
+  ---
+  duration_ms: 0.710875
+  type: 'test'
+  ...
+# Subtest: a new private build folder can be reopened only through its durable ownership record
+ok 8 - a new private build folder can be reopened only through its durable ownership record
+  ---
+  duration_ms: 33.688167
+  type: 'test'
+  ...
+# Subtest: a shared system temp parent still creates an exclusively owned private workspace
+ok 9 - a shared system temp parent still creates an exclusively owned private workspace
+  ---
+  duration_ms: 48.485375
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 314.508041

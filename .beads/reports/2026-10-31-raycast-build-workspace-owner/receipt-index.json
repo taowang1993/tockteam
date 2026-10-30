@@ -1,0 +1,94 @@
+{
+  "files": [
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-storage-directory-fd-probe.json",
+      "path": "receipts/build-storage-directory-fd-probe.json",
+      "bytes": 170,
+      "sha256": "fe1c79366d9a1c217d64a121804e68124a1c49df4c8dfe9c7ad1c0baa161ea3c"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-corrected-red.tap",
+      "path": "receipts/build-workspace-owner-corrected-red.tap",
+      "bytes": 1038,
+      "sha256": "85a4a3039d8009a19ed118bc27a5f02aafb7263e8c56dd648e0937a12ea78086"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-first-green.tap",
+      "path": "receipts/build-workspace-owner-first-green.tap",
+      "bytes": 357,
+      "sha256": "fa71c4404e56e367361836696d7a14602fa1232b9177eba602ec9db09026bf6f"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-first-red.tap",
+      "path": "receipts/build-workspace-owner-first-red.tap",
+      "bytes": 1072,
+      "sha256": "94fa3780d910f60ab5839dfa440d681dcecc80198bc478783e71aeda712ce2f1"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-first-typecheck.txt",
+      "path": "receipts/build-workspace-owner-first-typecheck.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-independent-final-rereview.tap",
+      "path": "receipts/build-workspace-owner-independent-final-rereview.tap",
+      "bytes": 2142,
+      "sha256": "8c168be30deb70aac7dd35d48dd5e92397f5975c096a31f97363b597e7fe2094"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-independent-final.tap",
+      "path": "receipts/build-workspace-owner-independent-final.tap",
+      "bytes": 590,
+      "sha256": "b81ae4caa0a45692f179ff3503a48a06944beb7c2f9884243f322a0e575d9aac"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-lease-check-green.tap",
+      "path": "receipts/build-workspace-owner-lease-check-green.tap",
+      "bytes": 2142,
+      "sha256": "0877e52737d5cf174227ff24370fd53536ea552118f7ae0754e9a66c0d0841b5"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-lease-check-red.tap",
+      "path": "receipts/build-workspace-owner-lease-check-red.tap",
+      "bytes": 4516,
+      "sha256": "0421120379518c3c8ec282e546f0edd4b9d1cc92bbebfc31afbf8cc6419078d3"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-parent-final-typecheck.txt",
+      "path": "receipts/build-workspace-owner-parent-final-typecheck.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-parent-final.tap",
+      "path": "receipts/build-workspace-owner-parent-final.tap",
+      "bytes": 2141,
+      "sha256": "b900b358925049cfaa221d820a4fbeadb4653c63ef03fdbec600660e8e759cf0"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-shared-temp-green.tap",
+      "path": "receipts/build-workspace-owner-shared-temp-green.tap",
+      "bytes": 589,
+      "sha256": "c8fc45c393ba3305e9381883125c2944a482711056937cddc987112e59ab2647"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-owner-shared-temp-red.tap",
+      "path": "receipts/build-workspace-owner-shared-temp-red.tap",
+      "bytes": 1510,
+      "sha256": "3dcd8c54e49951908ecfc2f7b68f0f30e0c1fb71d5eb9eacb2037612572ec96d"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-ownership-20261031.tap",
+      "path": "receipts/build-workspace-ownership-20261031.tap",
+      "bytes": 1665,
+      "sha256": "3404749710025683acbf757ce4dc5985bf600945d06e37f662846fd72cc4c11b"
+    },
+    {
+      "originalAbsolutePath": "/Users/taowang/Documents/Codex/2026-10-30/read/work/build-workspace-ownership-final.tap",
+      "path": "receipts/build-workspace-ownership-final.tap",
+      "bytes": 1663,
+      "sha256": "7a79b1a3de9de638f48d6c60738a7826cf7a56c68bcac46c361babfcb4c143c7"
+    }
+  ]
+}

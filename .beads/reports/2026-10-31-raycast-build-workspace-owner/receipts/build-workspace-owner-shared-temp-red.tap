@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: a new private build folder can be reopened only through its durable ownership record
+ok 1 - a new private build folder can be reopened only through its durable ownership record
+  ---
+  duration_ms: 19.497958
+  type: 'test'
+  ...
+# Subtest: a shared system temp parent still creates an exclusively owned private workspace
+not ok 2 - a shared system temp parent still creates an exclusively owned private workspace
+  ---
+  duration_ms: 4.798
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-workspaces.test.ts:25:1'
+  failureType: 'testCodeFailure'
+  error: 'Build workspace ownership changed or is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failure (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:15:23)
+    Object.create (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:164:23)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-workspaces.test.ts:30:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.657042

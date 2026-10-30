@@ -1,0 +1,8 @@
+{
+  "node": "v24.20.0",
+  "platform": "darwin",
+  "directoryFDPathSupported": false,
+  "protectedFixtureUnchanged": true,
+  "fixtureRemoved": true,
+  "code": "ENOTDIR"
+}

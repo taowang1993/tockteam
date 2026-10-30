@@ -1,0 +1,20 @@
+{
+  "baseCommit": "11c99033885d677746c4d305e77cc069741d41bd",
+  "pins": [
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 13286,
+      "sha256": "b9488e3a9051ffd9db61e4098d01e8b7efc7531cfd5516662354851e5e1e496c"
+    },
+    {
+      "path": "tests/user-raycast-build-workspaces.test.ts",
+      "bytes": 2228,
+      "sha256": "859e54f5fb66660fd64b7fda28db566eb816fe9692c552e8d9382f932205ec64"
+    },
+    {
+      "path": "tests/user-raycast-build-workspace-ownership.test.ts",
+      "bytes": 7279,
+      "sha256": "a66bf8f439495fa909cd0b5dc10ef135fa39c1776927e35124ed0978d378bf89"
+    }
+  ]
+}

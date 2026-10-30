@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: unknown existing registry files and registry symlinks are preserved and refused
+ok 1 - unknown existing registry files and registry symlinks are preserved and refused
+  ---
+  duration_ms: 5.644
+  type: 'test'
+  ...
+# Subtest: a removed or replaced cached registry is never recreated or adopted
+ok 2 - a removed or replaced cached registry is never recreated or adopted
+  ---
+  duration_ms: 27.740583
+  type: 'test'
+  ...
+# Subtest: entries and individual entry directories are identity-bound
+ok 3 - entries and individual entry directories are identity-bound
+  ---
+  duration_ms: 24.24825
+  type: 'test'
+  ...
+# Subtest: workspace replacement and symlink redirection cannot adopt another target
+ok 4 - workspace replacement and symlink redirection cannot adopt another target
+  ---
+  duration_ms: 11.387875
+  type: 'test'
+  ...
+# Subtest: marker and entry identity tampering or absence refuse ownership without touching canaries
+ok 5 - marker and entry identity tampering or absence refuse ownership without touching canaries
+  ---
+  duration_ms: 51.928375
+  type: 'test'
+  ...
+# Subtest: ownership records reject links, oversized files and non-private modes
+ok 6 - ownership records reject links, oversized files and non-private modes
+  ---
+  duration_ms: 43.154166
+  type: 'test'
+  ...
+# Subtest: malformed IDs, source records and identity factories fail before creating registry state
+ok 7 - malformed IDs, source records and identity factories fail before creating registry state
+  ---
+  duration_ms: 0.689833
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 223.903416

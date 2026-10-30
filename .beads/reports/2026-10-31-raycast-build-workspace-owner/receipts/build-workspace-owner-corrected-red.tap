@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: a new private build folder can be reopened only through its durable ownership record
+not ok 1 - a new private build folder can be reopened only through its durable ownership record
+  ---
+  duration_ms: 3.054166
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-workspaces.test.ts:8:1'
+  failureType: 'testCodeFailure'
+  error: 'Build workspace ownership is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.create (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:4:107)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-workspaces.test.ts:16:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.422291
