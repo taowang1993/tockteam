@@ -1,0 +1,442 @@
+TAP version 13
+# Subtest: launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+ok 1 - launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+  ---
+  duration_ms: 1.514584
+  type: 'test'
+  ...
+# Subtest: source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+ok 2 - source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+  ---
+  duration_ms: 0.185917
+  type: 'test'
+  ...
+# Subtest: explicit cancellation is owner- and result-set-bound and single-use
+ok 3 - explicit cancellation is owner- and result-set-bound and single-use
+  ---
+  duration_ms: 1.911083
+  type: 'test'
+  ...
+# Subtest: active actions fence publication without invalidating their result set
+ok 4 - active actions fence publication without invalidating their result set
+  ---
+  duration_ms: 1.772208
+  type: 'test'
+  ...
+# Subtest: owner cleanup removes consumed active actions while their effect is settling
+ok 5 - owner cleanup removes consumed active actions while their effect is settling
+  ---
+  duration_ms: 2.932542
+  type: 'test'
+  ...
+# Subtest: only successfully completed default actions report their item identity
+ok 6 - only successfully completed default actions report their item identity
+  ---
+  duration_ms: 0.730083
+  type: 'test'
+  ...
+# Subtest: usage observation failures do not fail a successful invocation
+ok 7 - usage observation failures do not fail a successful invocation
+  ---
+  duration_ms: 0.134416
+  type: 'test'
+  ...
+# Subtest: successful default actions remain observable after invalidation clears active actions
+ok 8 - successful default actions remain observable after invalidation clears active actions
+  ---
+  duration_ms: 0.11425
+  type: 'test'
+  ...
+# Subtest: denied default action completions do not report usage
+ok 9 - denied default action completions do not report usage
+  ---
+  duration_ms: 0.124917
+  type: 'test'
+  ...
+# Subtest: invocation resolves with in-memory Recent while ranking persistence is deferred
+ok 10 - invocation resolves with in-memory Recent while ranking persistence is deferred
+  ---
+  duration_ms: 8.517375
+  type: 'test'
+  ...
+# Subtest: canceled default actions do not report successful usage
+ok 11 - canceled default actions do not report successful usage
+  ---
+  duration_ms: 0.458792
+  type: 'test'
+  ...
+# Subtest: cancellation suppresses usage even when the effect settles successfully
+ok 12 - cancellation suppresses usage even when the effect settles successfully
+  ---
+  duration_ms: 0.36625
+  type: 'test'
+  ...
+# Subtest: failed launcher effects are consumed and owner cleanup removes pending actions
+ok 13 - failed launcher effects are consumed and owner cleanup removes pending actions
+  ---
+  duration_ms: 0.374167
+  type: 'test'
+  ...
+# Subtest: hiding and showing a command preserves its favorite slot, nickname and usage
+ok 14 - hiding and showing a command preserves its favorite slot, nickname and usage
+  ---
+  duration_ms: 10.573167
+  type: 'test'
+  ...
+# Subtest: concurrent first searches share one scan without returning stale results
+ok 15 - concurrent first searches share one scan without returning stale results
+  ---
+  duration_ms: 3.223583
+  type: 'test'
+  ...
+# Subtest: core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions
+ok 16 - core search matches both engines, instant ordering, empty ordering, limits, favorites, and exclusions
+  ---
+  duration_ms: 8.088709
+  type: 'test'
+  ...
+# Subtest: a calculator answer leads matching files but hides unrelated matches and commands
+ok 17 - a calculator answer leads matching files but hides unrelated matches and commands
+  ---
+  duration_ms: 0.63075
+  type: 'test'
+  ...
+# Subtest: calculation also matches indexed filenames without the math symbols
+ok 18 - calculation also matches indexed filenames without the math symbols
+  ---
+  duration_ms: 0.188875
+  type: 'test'
+  ...
+# Subtest: symbolic calculations still show matching files when other results fill the limit
+ok 19 - symbolic calculations still show matching files when other results fill the limit
+  ---
+  duration_ms: 0.327834
+  type: 'test'
+  ...
+# Subtest: calculator remains available when file search finds no matches
+ok 20 - calculator remains available when file search finds no matches
+  ---
+  duration_ms: 0.178334
+  type: 'test'
+  ...
+# Subtest: excluding a calculator answer leaves ordinary search choices available
+ok 21 - excluding a calculator answer leaves ordinary search choices available
+  ---
+  duration_ms: 0.157291
+  type: 'test'
+  ...
+# Subtest: both search engines find macOS app aliases while keeping exact displayed names first
+ok 22 - both search engines find macOS app aliases while keeping exact displayed names first
+  ---
+  duration_ms: 1.1485
+  type: 'test'
+  ...
+# Subtest: typed matches use launch history only to break equal-quality ties for both engines
+ok 23 - typed matches use launch history only to break equal-quality ties for both engines
+  ---
+  duration_ms: 1.281667
+  type: 'test'
+  ...
+# Subtest: typed search does not repeat an indexed File Search action as an instant suggestion
+ok 24 - typed search does not repeat an indexed File Search action as an instant suggestion
+  ---
+  duration_ms: 0.473291
+  type: 'test'
+  ...
+# Subtest: a one-off browser address cannot be pinned, hidden, or saved in usage history
+ok 25 - a one-off browser address cannot be pinned, hidden, or saved in usage history
+  ---
+  duration_ms: 0.345167
+  type: 'test'
+  ...
+# Subtest: core exclusions suppress instant results in both provider positions
+ok 26 - core exclusions suppress instant results in both provider positions
+  ---
+  duration_ms: 0.131666
+  type: 'test'
+  ...
+# Subtest: empty search publishes decayed recent items before deduplicated command and application sections
+ok 27 - empty search publishes decayed recent items before deduplicated command and application sections
+  ---
+  duration_ms: 0.398292
+  type: 'test'
+  ...
+# Subtest: empty search publishes ordered pinned, command, and application sections without content flood
+ok 28 - empty search publishes ordered pinned, command, and application sections without content flood
+  ---
+  duration_ms: 0.199959
+  type: 'test'
+  ...
+# Subtest: successful usage updates the opening screen before persistence settles
+ok 29 - successful usage updates the opening screen before persistence settles
+  ---
+  duration_ms: 0.204708
+  type: 'test'
+  ...
+# Subtest: core search serializes a stale in-flight index write before publishing the newest write
+ok 30 - core search serializes a stale in-flight index write before publishing the newest write
+  ---
+  duration_ms: 3.18575
+  type: 'test'
+  ...
+# Subtest: empty core search surfaces indexed provider status after rescan
+ok 31 - empty core search surfaces indexed provider status after rescan
+  ---
+  duration_ms: 0.138042
+  type: 'test'
+  ...
+# Subtest: core search surfaces bounded instant provider status
+ok 32 - core search surfaces bounded instant provider status
+  ---
+  duration_ms: 0.07775
+  type: 'test'
+  ...
+# Subtest: core search keeps newest instant status and index persistence after races and failures
+ok 33 - core search keeps newest instant status and index persistence after races and failures
+  ---
+  duration_ms: 0.301292
+  type: 'test'
+  ...
+# Subtest: core search persists a queued snapshot after its successor fails
+ok 34 - core search persists a queued snapshot after its successor fails
+  ---
+  duration_ms: 1.121375
+  type: 'test'
+  ...
+# Subtest: favorite persistence remains unique when settings are synchronized during the write
+ok 35 - favorite persistence remains unique when settings are synchronized during the write
+  ---
+  duration_ms: 0.235917
+  type: 'test'
+  ...
+# Subtest: core search serializes concurrent favorite and exclusion persistence
+ok 36 - core search serializes concurrent favorite and exclusion persistence
+  ---
+  duration_ms: 0.350958
+  type: 'test'
+  ...
+# Subtest: persisted cache cannot publish actions when current providers fail validation
+ok 37 - persisted cache cannot publish actions when current providers fail validation
+  ---
+  duration_ms: 0.166292
+  type: 'test'
+  ...
+# Subtest: rescan start immediately revokes core actions from the previous generation
+ok 38 - rescan start immediately revokes core actions from the previous generation
+  ---
+  duration_ms: 0.11425
+  type: 'test'
+  ...
+# Subtest: core flush waits for accepted rescans and close fences new work
+ok 39 - core flush waits for accepted rescans and close fences new work
+  ---
+  duration_ms: 0.578375
+  type: 'test'
+  ...
+# Subtest: core parent cancellation fences a delayed rescan commit
+ok 40 - core parent cancellation fences a delayed rescan commit
+  ---
+  duration_ms: 0.288709
+  type: 'test'
+  ...
+# Subtest: core search rejects slow instant results from a superseded index generation
+ok 41 - core search rejects slow instant results from a superseded index generation
+  ---
+  duration_ms: 0.428417
+  type: 'test'
+  ...
+# Subtest: excluding a pinned item does not restore it when another item is pinned
+ok 42 - excluding a pinned item does not restore it when another item is pinned
+  ---
+  duration_ms: 0.228958
+  type: 'test'
+  ...
+# Subtest: invalidating the first search cannot publish unvalidated cached items
+ok 43 - invalidating the first search cannot publish unvalidated cached items
+  ---
+  duration_ms: 0.106208
+  type: 'test'
+  ...
+# Subtest: both engines overlay only exact inheriting extension command IDs in indexed and opening-screen results
+ok 44 - both engines overlay only exact inheriting extension command IDs in indexed and opening-screen results
+  ---
+  duration_ms: 9.429666
+  type: 'test'
+  ...
+# Subtest: replacing or resetting choices changes only display images and never rescans or aborts inventory
+ok 45 - replacing or resetting choices changes only display images and never rescans or aborts inventory
+  ---
+  duration_ms: 0.324833
+  type: 'test'
+  ...
+# Subtest: a changed icon map supersedes pending scan and fallback searches without aborting the scan
+ok 46 - a changed icon map supersedes pending scan and fallback searches without aborting the scan
+  ---
+  duration_ms: 0.536542
+  type: 'test'
+  ...
+# Subtest: an unchanged map keeps an in-flight query current and the completed result uses the current icon
+ok 47 - an unchanged map keeps an in-flight query current and the completed result uses the current icon
+  ---
+  duration_ms: 0.237625
+  type: 'test'
+  ...
+# Subtest: visibility still filters hidden commands and map changes retire stale favorite actions
+ok 48 - visibility still filters hidden commands and map changes retire stale favorite actions
+  ---
+  duration_ms: 0.802291
+  type: 'test'
+  ...
+# Subtest: public action snapshots omit the private inheritance marker and preserve icon and action authority
+ok 49 - public action snapshots omit the private inheritance marker and preserve icon and action authority
+  ---
+  duration_ms: 1.252917
+  type: 'test'
+  ...
+# Subtest: prepared icon rows are bounded, independently snapshotted and immutable
+ok 50 - prepared icon rows are bounded, independently snapshotted and immutable
+  ---
+  duration_ms: 2.874667
+  type: 'test'
+  ...
+# Subtest: invalid selectors, duplicate rows, exotic records and malformed arrays fail closed
+ok 51 - invalid selectors, duplicate rows, exotic records and malformed arrays fail closed
+  ---
+  duration_ms: 0.641958
+  type: 'test'
+  ...
+# Subtest: getter records are rejected without reads and hostile traps are contained
+ok 52 - getter records are rejected without reads and hostile traps are contained
+  ---
+  duration_ms: 0.142833
+  type: 'test'
+  ...
+# Subtest: only exact canonical bounded 80px PNG data is admitted
+ok 53 - only exact canonical bounded 80px PNG data is admitted
+  ---
+  duration_ms: 0.412916
+  type: 'test'
+  ...
+# Subtest: inheritance requires both the private marker and an exact installed result selector
+ok 54 - inheritance requires both the private marker and an exact installed result selector
+  ---
+  duration_ms: 0.188
+  type: 'test'
+  ...
+# Subtest: fuzzysort keeps the equally relevant pinned result when launch history is empty
+ok 55 - fuzzysort keeps the equally relevant pinned result when launch history is empty
+  ---
+  duration_ms: 2.411708
+  type: 'test'
+  ...
+# Subtest: fuzzysort applies pin and usage priority across large tied inventories
+ok 56 - fuzzysort applies pin and usage priority across large tied inventories
+  ---
+  duration_ms: 1.333166
+  type: 'test'
+  ...
+# Subtest: fuzzysort keeps a stronger ordinary match ahead of a weaker pinned match
+ok 57 - fuzzysort keeps a stronger ordinary match ahead of a weaker pinned match
+  ---
+  duration_ms: 0.194208
+  type: 'test'
+  ...
+# Subtest: Fuse.js keeps the equally relevant pinned result when launch history is empty
+ok 58 - Fuse.js keeps the equally relevant pinned result when launch history is empty
+  ---
+  duration_ms: 0.93125
+  type: 'test'
+  ...
+# Subtest: Fuse.js applies pin and usage priority across large tied inventories
+ok 59 - Fuse.js applies pin and usage priority across large tied inventories
+  ---
+  duration_ms: 2.010416
+  type: 'test'
+  ...
+# Subtest: Fuse.js keeps a stronger ordinary match ahead of a weaker pinned match
+ok 60 - Fuse.js keeps a stronger ordinary match ahead of a weaker pinned match
+  ---
+  duration_ms: 0.391167
+  type: 'test'
+  ...
+# Subtest: Main skips installed text-action discovery while its global display choice is off
+ok 61 - Main skips installed text-action discovery while its global display choice is off
+  ---
+  duration_ms: 47.81775
+  type: 'test'
+  ...
+# Subtest: the global display choice hides installed commands while preserving their saved choices and provider inventory
+ok 62 - the global display choice hides installed commands while preserving their saved choices and provider inventory
+  ---
+  duration_ms: 3.837833
+  type: 'test'
+  ...
+# Subtest: hidden installed commands also hide their saved text-action rows without losing those choices
+ok 63 - hidden installed commands also hide their saved text-action rows without losing those choices
+  ---
+  duration_ms: 0.435417
+  type: 'test'
+  ...
+# Subtest: changing global visibility retires an older in-flight query including its instant command rows
+ok 64 - changing global visibility retires an older in-flight query including its instant command rows
+  ---
+  duration_ms: 0.449958
+  type: 'test'
+  ...
+# Subtest: a global visibility choice lets an already-started provider scan finish
+ok 65 - a global visibility choice lets an already-started provider scan finish
+  ---
+  duration_ms: 0.117833
+  type: 'test'
+  ...
+# Subtest: indexes enabled commands by exact installation namespace without importing command files
+ok 66 - indexes enabled commands by exact installation namespace without importing command files
+  ---
+  duration_ms: 128.137125
+  type: 'test'
+  ...
+# Subtest: re-admits an action against disable, update, removal, and trust digest tampering
+ok 67 - re-admits an action against disable, update, removal, and trust digest tampering
+  ---
+  duration_ms: 240.963375
+  type: 'test'
+  ...
+# Subtest: keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+ok 68 - keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+  ---
+  duration_ms: 83.187417
+  type: 'test'
+  ...
+# Subtest: indexes only declared commands when installed manifests also contain tools and an AI provider
+ok 69 - indexes only declared commands when installed manifests also contain tools and an AI provider
+  ---
+  duration_ms: 72.583916
+  type: 'test'
+  ...
+# Subtest: a tools-only manifest cannot replace or publish over the current approved command installation
+ok 70 - a tools-only manifest cannot replace or publish over the current approved command installation
+  ---
+  duration_ms: 71.711458
+  type: 'test'
+  ...
+# Subtest: turns a corrupt cold catalog into an empty generic result without leaking paths
+ok 71 - turns a corrupt cold catalog into an empty generic result without leaking paths
+  ---
+  duration_ms: 1.226583
+  type: 'test'
+  ...
+# Subtest: roster discovery yields to launcher cancellation before publishing stale installed commands
+ok 72 - roster discovery yields to launcher cancellation before publishing stale installed commands
+  ---
+  duration_ms: 116.483875
+  type: 'test'
+  ...
+1..72
+# tests 72
+# suites 0
+# pass 72
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 850.247667

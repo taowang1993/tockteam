@@ -1,6 +1,7 @@
 import Fuse from 'fuse.js'
 import fuzzysort from 'fuzzysort'
 import { snapshotLauncherCommandAliases, type LauncherCommandAlias } from './launcher-command-aliases.ts'
+import { launcherExtensionIconInstallation, snapshotLauncherExtensionIcons, type LauncherExtensionIcon } from './launcher-extension-icons.ts'
 import { launcherFileSearchFilenameTerm } from './launcher-contract.ts'
 import {
   LAUNCHER_MAX_RESULT_ITEMS,
@@ -85,6 +86,7 @@ export type LauncherCoreSearchOptions = Readonly<{
   initialExcludedItemIds?: readonly string[]
   initialFavoriteItemIds?: readonly string[]
   initialCommandAliases?: readonly LauncherCommandAlias[]
+  initialExtensionIcons?: readonly LauncherExtensionIcon[]
   initialInstalledCommandsVisible?: boolean
   initialIndexedItems?: readonly LauncherInternalResultItem[]
   initialRanking?: readonly LauncherRankingEntry[]
@@ -181,6 +183,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   flush: () => Promise<void>
   recordUsage: (itemId: string) => Promise<void>
   replaceRanking: (ranking: readonly LauncherRankingEntry[]) => void
+  replaceExtensionIcons: (icons: readonly LauncherExtensionIcon[]) => void
   invalidate: (reason?: string, preserveSignal?: AbortSignal) => void
   replacePersistentSettings: (settings: Readonly<{
     excludedItemIds: readonly string[]
@@ -210,6 +213,12 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     return new Map(aliases.map(alias => [`user-raycast:${alias.installationId}:${alias.command}`, alias.alias]))
   }
   let commandAliases = aliasMap(options.initialCommandAliases ?? [])
+  const iconMap = (value: readonly LauncherExtensionIcon[]): ReadonlyMap<string, string> => {
+    const icons = snapshotLauncherExtensionIcons(value)
+    if (!icons) throw Error('Extension icons are invalid')
+    return new Map(icons.map(icon => [icon.installationId, icon.imageUrl]))
+  }
+  let extensionIcons = iconMap(options.initialExtensionIcons ?? [])
   let installedCommandsVisible = options.initialInstalledCommandsVisible ?? true
   const favoriteOrder: string[] = []
   for (const id of options.initialFavoriteItemIds ?? []) {
@@ -493,11 +502,15 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         movesById.set(item.id, moves)
       })
     }
-    const before = Object.freeze(beforeItems.map(item => decorate(item, movesById.get(item.id))))
-    const after = Object.freeze(afterItems.map(item => fallbackIds.has(item.id) ? item : decorate(item)))
+    const present = (item: LauncherInternalResultItem): LauncherInternalResultItem => {
+      const installation = launcherExtensionIconInstallation(item), imageUrl = installation === undefined ? undefined : extensionIcons.get(installation)
+      return imageUrl === undefined ? item : Object.freeze({ ...item, imageUrl })
+    }
+    const before = Object.freeze(beforeItems.map(item => present(decorate(item, movesById.get(item.id)))))
+    const after = Object.freeze(afterItems.map(item => present(fallbackIds.has(item.id) ? item : decorate(item))))
     sections = Object.freeze(sections.map(section => Object.freeze({
       id: section.id,
-      items: Object.freeze(section.items.map(item => fallbackIds.has(item.id) ? item : decorate(item, movesById.get(item.id)))),
+      items: Object.freeze(section.items.map(item => present(fallbackIds.has(item.id) ? item : decorate(item, movesById.get(item.id))))),
     })))
     if (latestSearchToken === searchToken) {
       knownItemIds.clear()
@@ -612,6 +625,16 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     })
   }
 
+  const replaceExtensionIcons = (value: readonly LauncherExtensionIcon[]): void => {
+    const icons = iconMap(value)
+    if (icons.size === extensionIcons.size && [...icons].every(([id, image]) => extensionIcons.get(id) === image)) return
+    extensionIcons = icons
+    ++indexGeneration
+    latestSearchToken = undefined
+    knownItemIds.clear()
+    favoriteMoves.clear()
+  }
+
   const track = <T>(operation: () => Promise<T>): Promise<T> => {
     if (closed) return Promise.reject(new Error('TockLauncher core search is closed'))
     const active = operation()
@@ -643,6 +666,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     replaceRanking,
     invalidate,
     replacePersistentSettings,
+    replaceExtensionIcons,
     rescan: (signal?: AbortSignal, preserveSignal?: AbortSignal) => track(async () => await rescan(signal, preserveSignal)),
     search: (searchTerm: string, searchOptions: LauncherSearchOptions) => track(async () => await search(searchTerm, searchOptions)),
   })

@@ -30,6 +30,7 @@ export type LauncherInternalResultItem = Readonly<{
   id: string
   imageKey?: string
   imageUrl?: string
+  inheritsExtensionIcon?: boolean
   name: string
   searchAliases?: readonly string[]
   sourceExtension: string

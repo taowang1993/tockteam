@@ -1,0 +1,30 @@
+✖ initial extension icon choices overlay inheriting installed commands without changing source images (1.631083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.093167
+
+✖ failing tests:
+
+test at tests/launcher-extension-icons-core.test.ts:29:1
+✖ initial extension icon choices overlay inheriting installed commands without changing source images (1.631083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'data:image/png;base64,b3JpZ2luYWwtZXh0ZW5zaW9uLWltYWdl'
+  - 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAm0lEQVR4nO3QMQ0AIADAMOQgHUfIAQ88ZEmP/UvH3OvovfF7oB5AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMN0FQGY53yVf7IwAAAAASUVORK5CYII='
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-extension-icons-core.test.ts:39:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'data:image/png;base64,b3JpZ2luYWwtZXh0ZW5zaW9uLWltYWdl',
+    expected: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAm0lEQVR4nO3QMQ0AIADAMOQgHUfIAQ88ZEmP/UvH3OvovfF7oB5AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMB1AgADTAQQIMN0FQGY53yVf7IwAAAAASUVORK5CYII=',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
