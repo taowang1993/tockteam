@@ -3,28 +3,34 @@ import { randomBytes } from 'node:crypto'
 import { basename, isAbsolute, resolve } from 'node:path'
 // @ts-expect-error First-party retirement uses only the newly retained fixed child.
 import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
-import type { UserRaycastBuildRecoveryActorWriter, UserRaycastBuildRecoveryAdmission, UserRaycastBuildRecoveryClaim } from './user-raycast-build-workspaces.ts'
+import type { UserRaycastBuildRecoveryActorWriter, UserRaycastBuildRecoveryAdmission, UserRaycastBuildRecoveryClaim, UserRaycastBuildRecoveryInspection } from './user-raycast-build-workspaces.ts'
+import { classifyUserRaycastBuildRecovery, createUserRaycastBuildPresenceProbe } from './user-raycast-build-recovery.ts'
 import { decodeUserRaycastBuildRecoveryFrame, encodeUserRaycastBuildRecoveryFrame, snapshotUserRaycastBuildRecoveryRequest,
-  snapshotUserRaycastBuildRecoveryResponse, USER_RAYCAST_BUILD_RECOVERY_FRAME_BYTES } from './user-raycast-build-recovery-protocol.ts'
+  snapshotUserRaycastBuildRecoveryResponse, snapshotUserRaycastBuildRemovalLimits, snapshotUserRaycastBuildRemovalRequest, snapshotUserRaycastBuildRemovalResponse,
+  USER_RAYCAST_BUILD_RECOVERY_FRAME_BYTES, type UserRaycastBuildRemovalLimits } from './user-raycast-build-recovery-protocol.ts'
 
 type LaunchOptions = Readonly<{ cwd: string; env: NodeJS.ProcessEnv; detached: true; shell: false; stdio: ['pipe', 'pipe', 'pipe']; windowsHide: true }>
 type Result = Readonly<{ id: string; actorId: string }>
-export type UserRaycastBuildRecoveryOwner = Readonly<{ admit: (claim: UserRaycastBuildRecoveryClaim, signal?: AbortSignal) => Promise<Result>; close: () => Promise<void> }>
+type RemovedResult = Readonly<Result & { state: 'removed' }>
+type Outcome = Readonly<Result & { state: 'admitted' | 'removed' }>
+export type UserRaycastBuildRecoveryOwner = Readonly<{ admit: (claim: UserRaycastBuildRecoveryClaim, signal?: AbortSignal) => Promise<Result>
+  remove: (claim: UserRaycastBuildRecoveryClaim, signal?: AbortSignal) => Promise<RemovedResult>; close: () => Promise<void> }>
 type Owned = { child: ChildProcess; actor: UserRaycastBuildRecoveryActorWriter; acknowledged: boolean
   closedPromise: Promise<void>; stopIO: () => void; detach: () => void; stopping: Promise<void> | undefined }
 
 /** Owns only an actual new fixed child. Recorded PIDs never become process handles. */
 export function createUserRaycastBuildRecoveryOwner(options: Readonly<{
-  nodePath: string; workerPath: string; registryRoot: string; temporaryRoot: string; milliseconds?: number
-  store: Readonly<{ inspectRecoveryActor: (id: string, nonce: string) => UserRaycastBuildRecoveryAdmission }>
+  nodePath: string; workerPath: string; registryRoot: string; temporaryRoot: string; milliseconds?: number; removalLimits?: UserRaycastBuildRemovalLimits
+  store: Readonly<{ inspectRecoveryActor: (id: string, nonce: string) => UserRaycastBuildRecoveryAdmission; inspectRecovery?: (id: string) => UserRaycastBuildRecoveryInspection }>
+  probe?: Parameters<typeof classifyUserRaycastBuildRecovery>[0]['probe']
   launch?: (file: string, args: string[], options: LaunchOptions) => ChildProcess; stop?: (child: ChildProcess) => Promise<void>
 }>): UserRaycastBuildRecoveryOwner {
-  const { nodePath, workerPath, registryRoot, temporaryRoot, store, milliseconds = 15_000, launch = spawn,
+  const { nodePath, workerPath, registryRoot, temporaryRoot, store, milliseconds = 15_000, launch = spawn, probe = createUserRaycastBuildPresenceProbe(),
     stop = (child: ChildProcess) => stopOwnedChild(child, 250, false) } = options
   if (![nodePath, workerPath, registryRoot, temporaryRoot].every(path => typeof path === 'string' && isAbsolute(path) && resolve(path) === path && !path.includes('\0'))
-    || basename(workerPath) !== 'build-recovery-worker.mjs' || !Number.isSafeInteger(milliseconds) || milliseconds < 1 || milliseconds > 30_000) throw Error('Invalid build recovery worker options')
-  const lifetime = new AbortController(), owned = new Set<Owned>()
-  let sealed = false, running: Promise<Result> | undefined, closing: Promise<void> | undefined
+    || basename(workerPath) !== 'build-recovery-worker.mjs' || typeof probe !== 'function' || !Number.isSafeInteger(milliseconds) || milliseconds < 1 || milliseconds > 30_000) throw Error('Invalid build recovery worker options')
+  const removalLimits = snapshotUserRaycastBuildRemovalLimits(options.removalLimits), lifetime = new AbortController(), owned = new Set<Owned>()
+  let sealed = false, running: Promise<unknown> | undefined, closing: Promise<void> | undefined
   const cleanup = (entry: Owned): Promise<void> => {
     if (entry.stopping) return entry.stopping
     const task = (async () => {
@@ -40,12 +46,21 @@ export function createUserRaycastBuildRecoveryOwner(options: Readonly<{
     void task.finally(() => { if (entry.stopping === task) entry.stopping = undefined }).catch(() => {})
     return task
   }
-  const execute = async (claim: UserRaycastBuildRecoveryClaim, signal?: AbortSignal): Promise<Result> => {
+  const execute = async (mode: 'admit' | 'remove', claim: UserRaycastBuildRecoveryClaim, signal?: AbortSignal): Promise<Outcome> => {
     const errors: unknown[] = []
-    let actor: UserRaycastBuildRecoveryActorWriter | undefined, entry: Owned | undefined, result: Result | undefined, detachAbort = () => {}
-    const current = () => { if (sealed || lifetime.signal.aborted || signal?.aborted) throw Error('Build recovery admission was canceled') }
+    const combined = AbortSignal.any([lifetime.signal, ...(signal ? [signal] : []), AbortSignal.timeout(milliseconds + 2_000)])
+    let actor: UserRaycastBuildRecoveryActorWriter | undefined, entry: Owned | undefined, result: Outcome | undefined, detachAbort = () => {}
+    const current = () => { if (sealed || combined.aborted) throw Error('Build recovery admission was canceled') }
     try {
-      current(); claim.assertCurrent(); actor = claim.beginActor()
+      current(); claim.assertCurrent()
+      if (mode === 'remove') {
+        const inspected = store.inspectRecovery?.(claim.id)
+        if (!inspected || inspected.info.id !== claim.id || inspected.pin.id !== claim.id) throw Error('Build removal recovery evidence is unavailable')
+        const readiness = await classifyUserRaycastBuildRecovery({ ownerPid: inspected.info.ownerPid, activity: inspected.activity, probe, signal: combined })
+        current(); inspected.assertCurrent(); claim.assertCurrent()
+        if (readiness !== 'ready') throw Error('Build storage is busy or its process state is unknown')
+      }
+      actor = claim.beginActor()
       current(); claim.assertCurrent()
       const env = Object.fromEntries(['HOME', 'TMPDIR', 'LANG', 'LC_ALL', 'LC_CTYPE', '__CF_USER_TEXT_ENCODING'].flatMap(key => process.env[key] === undefined ? [] : [[key, process.env[key]!]]))
       const child = launch(nodePath, ['--max-old-space-size=64', '--max-semi-space-size=4', workerPath], {
@@ -84,9 +99,10 @@ export function createUserRaycastBuildRecoveryOwner(options: Readonly<{
       current(); actor.spawned(pid!); observed.acknowledged = true
       const admission = store.inspectRecoveryActor(claim.id, claim.nonce)
       if (admission.claimantPid !== process.pid || admission.actor.phase !== 'running' || admission.actor.id !== actor.id || admission.actor.pid !== pid) throw Error('Build recovery admission changed')
-      const request = snapshotUserRaycastBuildRecoveryRequest({ version: 1, nonce: randomBytes(16).toString('hex'), registryRoot, temporaryRoot, actorId: actor.id, pin: admission.pin, milliseconds })
+      const base = { version: 1, nonce: randomBytes(16).toString('hex'), registryRoot, temporaryRoot, actorId: actor.id, pin: admission.pin, milliseconds }
+      const request = mode === 'remove' ? snapshotUserRaycastBuildRemovalRequest({ ...base, version: 2, operation: 'remove', limits: removalLimits })
+        : snapshotUserRaycastBuildRecoveryRequest(base)
       const frame = encodeUserRaycastBuildRecoveryFrame(request)
-      const combined = AbortSignal.any([lifetime.signal, ...(signal ? [signal] : []), AbortSignal.timeout(milliseconds + 2_000)])
       const canceled = new Promise<never>((_resolve, reject) => {
         const abort = () => reject(Error('Build recovery admission was canceled or timed out'))
         if (combined.aborted) { abort(); return }
@@ -95,9 +111,10 @@ export function createUserRaycastBuildRecoveryOwner(options: Readonly<{
       // GO is the first framed request; the child cannot inspect a target before this durable running acknowledgement.
       current(); claim.assertCurrent(); admission.assertCurrent(); child.stdin.write(frame)
       const raw = await Promise.race([completed, canceled]); current()
-      snapshotUserRaycastBuildRecoveryResponse(decodeUserRaycastBuildRecoveryFrame(raw), request, pid!)
-      claim.assertCurrent(); admission.assertCurrent()
-      result = Object.freeze({ id: claim.id, actorId: actor.id })
+      const response = decodeUserRaycastBuildRecoveryFrame(raw)
+      if (request.version === 2) snapshotUserRaycastBuildRemovalResponse(response, request, pid!)
+      else { snapshotUserRaycastBuildRecoveryResponse(response, request, pid!); claim.assertCurrent(); admission.assertCurrent() }
+      result = Object.freeze({ id: claim.id, actorId: actor.id, state: mode === 'remove' ? 'removed' : 'admitted' })
     } catch (error) { errors.push(error) }
     finally {
       detachAbort()
@@ -105,7 +122,9 @@ export function createUserRaycastBuildRecoveryOwner(options: Readonly<{
       try { if (entry) await cleanup(entry); else if (actor) actor.notStarted() } catch (error) { errors.push(error) }
     }
     if (!errors.length) {
-      current(); claim.assertCurrent()
+      current()
+      if (mode === 'remove') { claim.assertRemoved(); return result! }
+      claim.assertCurrent()
       const final = store.inspectRecoveryActor(claim.id, claim.nonce).actor
       if (final.phase !== 'stopped' || final.id !== result!.actorId || final.pid !== entry!.child.pid) throw Error('Build recovery admission changed during cleanup')
       return result!
@@ -113,13 +132,18 @@ export function createUserRaycastBuildRecoveryOwner(options: Readonly<{
     if (errors.length === 1) throw errors[0]
     throw new AggregateError(errors, 'Build recovery admission and cleanup failed')
   }
+  const start = <T>(mode: 'admit' | 'remove', claim: UserRaycastBuildRecoveryClaim, signal: AbortSignal | undefined, project: (outcome: Outcome) => T): Promise<T> => {
+    if (sealed || running || owned.size) return Promise.reject(Error('Build recovery admission is unavailable or busy'))
+    // Own preparation and final result projection before the first await.
+    const task = Promise.resolve().then(() => execute(mode, claim, signal)).then(project).finally(() => { if (running === task) running = undefined })
+    running = task; return task
+  }
   return Object.freeze({
-    admit: (claim, signal) => {
-      if (sealed || running || owned.size) return Promise.reject(Error('Build recovery admission is unavailable or busy'))
-      // Own preparation too: close cannot pass an admitted operation before its first await.
-      const task = Promise.resolve().then(() => execute(claim, signal)).finally(() => { if (running === task) running = undefined })
-      running = task; return task
-    },
+    admit: (claim, signal) => start('admit', claim, signal, result => Object.freeze({ id: result.id, actorId: result.actorId })),
+    remove: (claim, signal) => start('remove', claim, signal, result => {
+      if (result.state !== 'removed') throw Error('Invalid build removal result')
+      return Object.freeze({ id: result.id, actorId: result.actorId, state: 'removed' })
+    }),
     close: () => {
       sealed = true; lifetime.abort()
       if (closing) return closing
