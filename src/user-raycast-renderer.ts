@@ -5,6 +5,7 @@ import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts
 import { createUserRaycastInstallations } from './launcher-user-raycast-installations.ts'
 import { createUserRaycastRefreshSettings } from './launcher-user-raycast-refresh-settings.ts'
 import { createUserRaycastCommandAliases } from './launcher-user-raycast-command-aliases.ts'
+import { createUserRaycastCommandShortcuts } from './launcher-user-raycast-command-shortcuts.ts'
 import { createUserRaycastExtensionAppearance } from './launcher-user-raycast-extension-appearance.ts'
 import { createUserRaycastCommandVisibility } from './launcher-user-raycast-command-visibility.ts'
 import { createUserRaycastExtensionVisibility } from './launcher-user-raycast-extension-visibility.ts'
@@ -233,6 +234,19 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!disposed && operation === operationRevision) applyInstallation(next)
     }, { rethrow: true })
   }, reloadDetails)
+  const commandShortcuts = createUserRaycastCommandShortcuts(document, async request => {
+    if (disposed || busy || preferencesBusy || preferences.opened) throw Error('The shortcut editor is unavailable')
+    await execute(async () => {
+      const operation = operationRevision
+      const next = await bridge.userRaycastCommandShortcutUpdate(request)
+      if (disposed || operation !== operationRevision || state.selectedId !== request.id || state.digest !== request.digest) throw Error('The shortcut editor changed. Reload its details.')
+      if (next.selectedId !== state.selectedId || next.digest !== state.digest || next.enabled !== state.enabled || next.installed !== state.installed) applyInstallation(next)
+      else {
+        const sourceCandidate = next.sourceCandidate ?? state.sourceCandidate
+        state = sourceCandidate ? { ...next, sourceCandidate } : next
+      }
+    }, { rethrow: true })
+  }, reloadDetails)
   const assertAppearanceEditor = (): void => {
     if (disposed || busy || preferencesBusy || preferences.opened) throw Error('The icon editor is unavailable')
   }
@@ -305,7 +319,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }, reloadDetails)
   if (options.presentation === 'feedback') element.append(feedback)
   else if (options.presentation === 'command') element.append(close, title, commandSubtitle, preferences.element, feedback, rendered)
-  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, launcherVisibility.element, savedTextActions.element, commandVisibility.element, commandAliases.element, appearanceRegion, refreshSettings.element, preferences.element, feedback, rendered)
+  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, launcherVisibility.element, savedTextActions.element, commandVisibility.element, commandAliases.element, commandShortcuts.element, appearanceRegion, refreshSettings.element, preferences.element, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false, selecting = false, acceptViews = true
   let operationRevision = 0
@@ -396,6 +410,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const installationFocus = installations.element.contains(document.activeElement)
     const refreshFocus = refreshSettings.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const aliasFocus = commandAliases.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
+    const shortcutFocus = commandShortcuts.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const appearanceFocus = extensionAppearance.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const visibilityFocus = commandVisibility.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const launcherVisibilityFocus = launcherVisibility.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
@@ -416,6 +431,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           else if (savedTextActionsFocus) savedTextActions.focus()
           else if (visibilityFocus?.isConnected) visibilityFocus.focus()
           else if (aliasFocus?.isConnected) aliasFocus.focus()
+          else if (shortcutFocus?.isConnected && !shortcutFocus.matches(':disabled') && !shortcutFocus.closest('[hidden]')) shortcutFocus.focus()
           else if (appearanceFocus?.isConnected && !appearanceFocus.matches(':disabled') && !appearanceFocus.closest('[hidden]')) appearanceFocus.focus()
           else if (appearanceFocus) extensionAppearance.focus()
           else if (refreshFocus?.isConnected && refreshSettings.element.contains(refreshFocus)) refreshFocus.focus()
@@ -450,6 +466,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (preferences.opened) commandVisibility.element.hidden = true
     commandAliases.update(state, busy || preferencesBusy || preferences.opened)
     if (preferences.opened) commandAliases.element.hidden = true
+    commandShortcuts.update(state, busy || preferencesBusy || preferences.opened)
+    if (preferences.opened) commandShortcuts.element.hidden = true
     appearanceRegion.hidden = preferences.opened
     extensionAppearance.update(state, busy || preferencesBusy || preferences.opened)
     appearanceRegion.hidden = preferences.opened || extensionAppearance.element.hidden
@@ -1766,5 +1784,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); commandShortcuts.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

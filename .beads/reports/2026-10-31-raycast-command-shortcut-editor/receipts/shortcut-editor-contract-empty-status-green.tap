@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: snapshots exact command shortcut edits with canonical accelerator spelling
+ok 1 - snapshots exact command shortcut edits with canonical accelerator spelling
+  ---
+  duration_ms: 0.906542
+  type: 'test'
+  ...
+# Subtest: edit rejects invalid selectors and noncanonical, reserved, duplicate, or malformed accelerators
+ok 2 - edit rejects invalid selectors and noncanonical, reserved, duplicate, or malformed accelerators
+  ---
+  duration_ms: 0.58075
+  type: 'test'
+  ...
+# Subtest: edit requires exact own enumerable data fields and does not invoke getters or proxy traps
+ok 3 - edit requires exact own enumerable data fields and does not invoke getters or proxy traps
+  ---
+  duration_ms: 0.1115
+  type: 'test'
+  ...
+# Subtest: settings snapshot accepts optional status and valid command ownership combinations
+ok 4 - settings snapshot accepts optional status and valid command ownership combinations
+  ---
+  duration_ms: 2.380542
+  type: 'test'
+  ...
+# Subtest: settings reject duplicate command or accelerator and invalid assignment/status combinations
+ok 5 - settings reject duplicate command or accelerator and invalid assignment/status combinations
+  ---
+  duration_ms: 0.154125
+  type: 'test'
+  ...
+# Subtest: settings validate dense arrays, exact rows, bounded text and hostile reflection safely
+ok 6 - settings validate dense arrays, exact rows, bounded text and hostile reflection safely
+  ---
+  duration_ms: 0.19475
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.336541

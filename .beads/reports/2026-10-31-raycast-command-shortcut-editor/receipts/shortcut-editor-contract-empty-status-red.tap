@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: snapshots exact command shortcut edits with canonical accelerator spelling
+ok 1 - snapshots exact command shortcut edits with canonical accelerator spelling
+  ---
+  duration_ms: 0.868958
+  type: 'test'
+  ...
+# Subtest: edit rejects invalid selectors and noncanonical, reserved, duplicate, or malformed accelerators
+ok 2 - edit rejects invalid selectors and noncanonical, reserved, duplicate, or malformed accelerators
+  ---
+  duration_ms: 0.67175
+  type: 'test'
+  ...
+# Subtest: edit requires exact own enumerable data fields and does not invoke getters or proxy traps
+ok 3 - edit requires exact own enumerable data fields and does not invoke getters or proxy traps
+  ---
+  duration_ms: 0.153291
+  type: 'test'
+  ...
+# Subtest: settings snapshot accepts optional status and valid command ownership combinations
+not ok 4 - settings snapshot accepts optional status and valid command ownership combinations
+  ---
+  duration_ms: 0.881667
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-contract.test.ts:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + undefined
+    - [
+    -   {
+    -     accelerator: 'Command+Alt+K',
+    -     canAssign: true,
+    -     command: 'Open-Tool_2',
+    -     title: 'Open Tool'
+    -   },
+    -   {
+    -     accelerator: '',
+    -     canAssign: true,
+    -     command: 'second',
+    -     status: 'unassigned',
+    -     title: 'Second'
+    -   },
+    -   {
+    -     accelerator: 'Control+F1',
+    -     canAssign: true,
+    -     command: 'third',
+    -     status: 'registered',
+    -     title: 'Third'
+    -   },
+    -   {
+    -     accelerator: 'Command+Alt+R',
+    -     canAssign: true,
+    -     command: 'fourth',
+    -     status: 'unavailable',
+    -     title: 'Fourth'
+    -   },
+    -   {
+    -     accelerator: 'Shift+F2',
+    -     canAssign: true,
+    -     command: 'fifth',
+    -     status: 'paused',
+    -     title: 'Fifth'
+    -   },
+    -   {
+    -     accelerator: 'Command+Alt+O',
+    -     canAssign: false,
+    -     command: 'orphan',
+    -     status: 'inactive',
+    -     title: 'Removed Command'
+    -   },
+    -   {
+    -     accelerator: 'Command+Alt+L',
+    -     canAssign: true,
+    -     command: 'legacy-row',
+    -     title: 'No Status'
+    -   },
+    -   {
+    -     accelerator: '',
+    -     canAssign: true,
+    -     command: 'unbound',
+    -     title: 'Unassigned Metadata'
+    -   }
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      command: 'Open-Tool_2'
+      title: 'Open Tool'
+      accelerator: 'Command+Alt+K'
+      canAssign: true
+    1:
+      command: 'second'
+      title: 'Second'
+      accelerator: ''
+      canAssign: true
+      status: 'unassigned'
+    2:
+      command: 'third'
+      title: 'Third'
+      accelerator: 'Control+F1'
+      canAssign: true
+      status: 'registered'
+    3:
+      command: 'fourth'
+      title: 'Fourth'
+      accelerator: 'Command+Alt+R'
+      canAssign: true
+      status: 'unavailable'
+    4:
+      command: 'fifth'
+      title: 'Fifth'
+      accelerator: 'Shift+F2'
+      canAssign: true
+      status: 'paused'
+    5:
+      command: 'orphan'
+      title: 'Removed Command'
+      accelerator: 'Command+Alt+O'
+      canAssign: false
+      status: 'inactive'
+    6:
+      command: 'legacy-row'
+      title: 'No Status'
+      accelerator: 'Command+Alt+L'
+      canAssign: true
+    7:
+      command: 'unbound'
+      title: 'Unassigned Metadata'
+      accelerator: ''
+      canAssign: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-contract.test.ts:66:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: settings reject duplicate command or accelerator and invalid assignment/status combinations
+ok 5 - settings reject duplicate command or accelerator and invalid assignment/status combinations
+  ---
+  duration_ms: 0.145917
+  type: 'test'
+  ...
+# Subtest: settings validate dense arrays, exact rows, bounded text and hostile reflection safely
+ok 6 - settings validate dense arrays, exact rows, bounded text and hostile reflection safely
+  ---
+  duration_ms: 0.182459
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.566833

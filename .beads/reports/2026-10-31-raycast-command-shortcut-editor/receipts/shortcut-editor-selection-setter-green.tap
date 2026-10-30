@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: snapshots exact command shortcut edits with canonical accelerator spelling
+ok 1 - snapshots exact command shortcut edits with canonical accelerator spelling
+  ---
+  duration_ms: 0.979375
+  type: 'test'
+  ...
+# Subtest: edit rejects invalid selectors and noncanonical, reserved, duplicate, or malformed accelerators
+ok 2 - edit rejects invalid selectors and noncanonical, reserved, duplicate, or malformed accelerators
+  ---
+  duration_ms: 0.62125
+  type: 'test'
+  ...
+# Subtest: edit requires exact own enumerable data fields and does not invoke getters or proxy traps
+ok 3 - edit requires exact own enumerable data fields and does not invoke getters or proxy traps
+  ---
+  duration_ms: 0.124333
+  type: 'test'
+  ...
+# Subtest: settings snapshot accepts optional status and valid command ownership combinations
+ok 4 - settings snapshot accepts optional status and valid command ownership combinations
+  ---
+  duration_ms: 2.922791
+  type: 'test'
+  ...
+# Subtest: settings reject duplicate command or accelerator and invalid assignment/status combinations
+ok 5 - settings reject duplicate command or accelerator and invalid assignment/status combinations
+  ---
+  duration_ms: 0.184
+  type: 'test'
+  ...
+# Subtest: settings validate dense arrays, exact rows, bounded text and hostile reflection safely
+ok 6 - settings validate dense arrays, exact rows, bounded text and hostile reflection safely
+  ---
+  duration_ms: 0.350584
+  type: 'test'
+  ...
+# Subtest: selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+ok 7 - selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+  ---
+  duration_ms: 105.368709
+  type: 'test'
+  ...
+# Subtest: the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+ok 8 - the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+  ---
+  duration_ms: 181.591083
+  type: 'test'
+  ...
+# Subtest: the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+ok 9 - the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+  ---
+  duration_ms: 90.737542
+  type: 'test'
+  ...
+# Subtest: a saved orphan can be cleared but cannot be assigned a new shortcut
+ok 10 - a saved orphan can be cleared but cannot be assigned a new shortcut
+  ---
+  duration_ms: 102.638042
+  type: 'test'
+  ...
+# Subtest: failed persistence and owner loss during a queued write preserve prior choices
+ok 11 - failed persistence and owner loss during a queued write preserve prior choices
+  ---
+  duration_ms: 84.340292
+  type: 'test'
+  ...
+# Subtest: shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+ok 12 - shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+  ---
+  duration_ms: 101.522708
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 756.205875

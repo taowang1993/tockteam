@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: only the current selected command shortcut can be edited through owned IPC
+ok 1 - only the current selected command shortcut can be edited through owned IPC
+  ---
+  duration_ms: 2.29725
+  type: 'test'
+  ...
+# Subtest: retained shortcut handlers and queued writes lose their owner when IPC closes
+not ok 2 - retained shortcut handlers and queued writes lose their owner when IPC closes
+  ---
+  duration_ms: 0.412625
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-ipc.test.ts:46:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-ipc.test.ts:49:3)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.562709

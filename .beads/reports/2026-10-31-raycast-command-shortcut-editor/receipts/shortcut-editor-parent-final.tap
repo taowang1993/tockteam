@@ -1,0 +1,2432 @@
+TAP version 13
+# Subtest: launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+ok 1 - launcher actions are opaque, owner-bound, expiring, replaced, and single-use
+  ---
+  duration_ms: 1.342
+  type: 'test'
+  ...
+# Subtest: source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+ok 2 - source-specific action TTLs keep deterministic fixture expiry scoped to one provider
+  ---
+  duration_ms: 0.187875
+  type: 'test'
+  ...
+# Subtest: explicit cancellation is owner- and result-set-bound and single-use
+ok 3 - explicit cancellation is owner- and result-set-bound and single-use
+  ---
+  duration_ms: 2.619459
+  type: 'test'
+  ...
+# Subtest: active actions fence publication without invalidating their result set
+ok 4 - active actions fence publication without invalidating their result set
+  ---
+  duration_ms: 0.801666
+  type: 'test'
+  ...
+# Subtest: owner cleanup removes consumed active actions while their effect is settling
+ok 5 - owner cleanup removes consumed active actions while their effect is settling
+  ---
+  duration_ms: 1.526791
+  type: 'test'
+  ...
+# Subtest: only successfully completed default actions report their item identity
+ok 6 - only successfully completed default actions report their item identity
+  ---
+  duration_ms: 0.713833
+  type: 'test'
+  ...
+# Subtest: usage observation failures do not fail a successful invocation
+ok 7 - usage observation failures do not fail a successful invocation
+  ---
+  duration_ms: 0.123333
+  type: 'test'
+  ...
+# Subtest: successful default actions remain observable after invalidation clears active actions
+ok 8 - successful default actions remain observable after invalidation clears active actions
+  ---
+  duration_ms: 0.10225
+  type: 'test'
+  ...
+# Subtest: denied default action completions do not report usage
+ok 9 - denied default action completions do not report usage
+  ---
+  duration_ms: 0.097459
+  type: 'test'
+  ...
+# Subtest: invocation resolves with in-memory Recent while ranking persistence is deferred
+ok 10 - invocation resolves with in-memory Recent while ranking persistence is deferred
+  ---
+  duration_ms: 8.1725
+  type: 'test'
+  ...
+# Subtest: canceled default actions do not report successful usage
+ok 11 - canceled default actions do not report successful usage
+  ---
+  duration_ms: 0.739125
+  type: 'test'
+  ...
+# Subtest: cancellation suppresses usage even when the effect settles successfully
+ok 12 - cancellation suppresses usage even when the effect settles successfully
+  ---
+  duration_ms: 0.3775
+  type: 'test'
+  ...
+# Subtest: failed launcher effects are consumed and owner cleanup removes pending actions
+ok 13 - failed launcher effects are consumed and owner cleanup removes pending actions
+  ---
+  duration_ms: 0.310959
+  type: 'test'
+  ...
+# Subtest: a validated shortcut seed builds command inputs without a metadata round trip and signals readiness asynchronously
+ok 14 - a validated shortcut seed builds command inputs without a metadata round trip and signals readiness asynchronously
+  ---
+  duration_ms: 82.759541
+  type: 'test'
+  ...
+# Subtest: invalid or mismatched seeds are rejected without falling back to commandInfo
+ok 15 - invalid or mismatched seeds are rejected without falling back to commandInfo
+  ---
+  duration_ms: 7.738
+  type: 'test'
+  ...
+# Subtest: a seed cannot signal ready after clear, replacement selection, or disposal
+ok 16 - a seed cannot signal ready after clear, replacement selection, or disposal
+  ---
+  duration_ms: 32.917209
+  type: 'test'
+  ...
+# Subtest: ordinary metadata still loads and readiness observers cannot invalidate the form
+ok 17 - ordinary metadata still loads and readiness observers cannot invalidate the form
+  ---
+  duration_ms: 11.999708
+  type: 'test'
+  ...
+# Subtest: selected command loads exact metadata, collects only its default action inputs, and validates required values
+ok 18 - selected command loads exact metadata, collects only its default action inputs, and validates required values
+  ---
+  duration_ms: 57.1905
+  type: 'test'
+  ...
+# Subtest: metadata requests are fenced by selection changes and sanitized when invalid or unavailable
+ok 19 - metadata requests are fenced by selection changes and sanitized when invalid or unavailable
+  ---
+  duration_ms: 126.045041
+  type: 'test'
+  ...
+# Subtest: switching targets preserves only bounded non-password drafts and success clears live passwords
+ok 20 - switching targets preserves only bounded non-password drafts and success clears live passwords
+  ---
+  duration_ms: 9.673625
+  type: 'test'
+  ...
+# Subtest: repeated selection is idempotent and same-target lease refresh keeps live passwords and busy state
+ok 21 - repeated selection is idempotent and same-target lease refresh keeps live passwords and busy state
+  ---
+  duration_ms: 8.491166
+  type: 'test'
+  ...
+# Subtest: draft cache is capped at sixteen targets and 64 KiB and never crosses a schema change
+ok 22 - draft cache is capped at sixteen targets and 64 KiB and never crosses a schema change
+  ---
+  duration_ms: 47.404584
+  type: 'test'
+  ...
+# Subtest: a __proto__ argument name survives an in-memory draft switch without becoming a prototype key
+ok 23 - a __proto__ argument name survives an in-memory draft switch without becoming a prototype key
+  ---
+  duration_ms: 8.896292
+  type: 'test'
+  ...
+# Subtest: busy state blocks collection, failed launches retain drafts, and clear discards them
+ok 24 - busy state blocks collection, failed launches retain drafts, and clear discards them
+  ---
+  duration_ms: 7.1485
+  type: 'test'
+  ...
+# Subtest: fallback text is sent only for a row whose explicit marker and metadata both allow fallback
+ok 25 - fallback text is sent only for a row whose explicit marker and metadata both allow fallback
+  ---
+  duration_ms: 11.33225
+  type: 'test'
+  ...
+# Subtest: menu metadata explains that input values, including passwords, are saved on this Mac
+ok 26 - menu metadata explains that input values, including passwords, are saved on this Mac
+  ---
+  duration_ms: 5.516667
+  type: 'test'
+  ...
+# Subtest: field keyboard navigation returns to search at the boundary and Enter respects native editing rules
+ok 27 - field keyboard navigation returns to search at the boundary and Enter respects native editing rules
+  ---
+  duration_ms: 14.53225
+  type: 'test'
+  ...
+# Subtest: command input keyboard navigation stays inside an open dialog
+ok 28 - command input keyboard navigation stays inside an open dialog
+  ---
+  duration_ms: 5.728125
+  type: 'test'
+  ...
+# Subtest: exports the fixed event names and snapshots automatic open and close events
+ok 29 - exports the fixed event names and snapshots automatic open and close events
+  ---
+  duration_ms: 1.366458
+  type: 'test'
+  ...
+# Subtest: review frames can preserve declared arguments and save-input metadata
+ok 30 - review frames can preserve declared arguments and save-input metadata
+  ---
+  duration_ms: 0.326375
+  type: 'test'
+  ...
+# Subtest: snapshots exact dismiss requests into frozen detached copies
+ok 31 - snapshots exact dismiss requests into frozen detached copies
+  ---
+  duration_ms: 0.136417
+  type: 'test'
+  ...
+# Subtest: rejects mismatched command activation, target, source, fallback, nonce and exact shape
+ok 32 - rejects mismatched command activation, target, source, fallback, nonce and exact shape
+  ---
+  duration_ms: 0.563
+  type: 'test'
+  ...
+# Subtest: rejects sparse arrays, custom prototypes, symbols and accessors without invoking getters
+ok 33 - rejects sparse arrays, custom prototypes, symbols and accessors without invoking getters
+  ---
+  duration_ms: 0.283583
+  type: 'test'
+  ...
+# Subtest: enforces bounded safe JSON data before calling public-item and command-info validators
+ok 34 - enforces bounded safe JSON data before calling public-item and command-info validators
+  ---
+  duration_ms: 0.342583
+  type: 'test'
+  ...
+# Subtest: rejects oversized strings and keys before asking TextEncoder to encode them
+ok 35 - rejects oversized strings and keys before asking TextEncoder to encode them
+  ---
+  duration_ms: 0.260041
+  type: 'test'
+  ...
+# Subtest: each shortcut publication observes its exact current frame without letting artwork failures change admission
+ok 36 - each shortcut publication observes its exact current frame without letting artwork failures change admission
+  ---
+  duration_ms: 3.086292
+  type: 'test'
+  ...
+# Subtest: only a captured registered binding opens; command mode controls visibility and origin capture
+ok 37 - only a captured registered binding opens; command mode controls visibility and origin capture
+  ---
+  duration_ms: 9.242125
+  type: 'test'
+  ...
+# Subtest: binding retirement, re-add, owner close, abort, and deadline invalidate the exact claim frame
+ok 38 - binding retirement, re-add, owner close, abort, and deadline invalidate the exact claim frame
+  ---
+  duration_ms: 2.186417
+  type: 'test'
+  ...
+# Subtest: wrong owner or stale intent nonce cannot refresh or dismiss the current frame
+ok 39 - wrong owner or stale intent nonce cannot refresh or dismiss the current frame
+  ---
+  duration_ms: 0.599875
+  type: 'test'
+  ...
+# Subtest: close waits for preparation and prevents late publication
+ok 40 - close waits for preparation and prevents late publication
+  ---
+  duration_ms: 0.247
+  type: 'test'
+  ...
+# Subtest: an already active action prevents shortcut publication from superseding its frame
+ok 41 - an already active action prevents shortcut publication from superseding its frame
+  ---
+  duration_ms: 0.664917
+  type: 'test'
+  ...
+# Subtest: retirement revokes claims before cleanup and retries independent timer, action, and notice cleanup
+ok 42 - retirement revokes claims before cleanup and retries independent timer, action, and notice cleanup
+  ---
+  duration_ms: 0.912625
+  type: 'test'
+  ...
+# Subtest: late dismiss and retirement cleanup cannot clear a newer unrelated result frame
+ok 43 - late dismiss and retirement cleanup cannot clear a newer unrelated result frame
+  ---
+  duration_ms: 0.696041
+  type: 'test'
+  ...
+# Subtest: a refreshed no-view frame requires visible review and retires when the palette is hidden
+ok 44 - a refreshed no-view frame requires visible review and retires when the palette is hidden
+  ---
+  duration_ms: 0.491417
+  type: 'test'
+  ...
+# Subtest: a registered shortcut opens one owned frame and transfers its admitted action to the existing command preparation
+ok 45 - a registered shortcut opens one owned frame and transfers its admitted action to the existing command preparation
+  ---
+  duration_ms: 368.124708
+  type: 'test'
+  ...
+# Subtest: a queued search cannot replace a pending shortcut, including requests arriving after supersession
+ok 46 - a queued search cannot replace a pending shortcut, including requests arriving after supersession
+  ---
+  duration_ms: 2.498583
+  type: 'test'
+  ...
+# Subtest: only a guarded launcher can refresh or dismiss its exact shortcut request; no opening authority is exposed
+ok 47 - only a guarded launcher can refresh or dismiss its exact shortcut request; no opening authority is exposed
+  ---
+  duration_ms: 1.579333
+  type: 'test'
+  ...
+# Subtest: shortcut refresh rechecks window ownership, lifetime and review response after asynchronous work
+ok 48 - shortcut refresh rechecks window ownership, lifetime and review response after asynchronous work
+  ---
+  duration_ms: 0.469333
+  type: 'test'
+  ...
+# Subtest: Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner
+ok 49 - Main consumes a shortcut intent before transferring its inputs to the existing installed-command owner
+  ---
+  duration_ms: 130.942459
+  type: 'test'
+  ...
+# Subtest: Main refuses unavailable shortcuts before consuming any pending input
+ok 50 - Main refuses unavailable shortcuts before consuming any pending input
+  ---
+  duration_ms: 45.85225
+  type: 'test'
+  ...
+# Subtest: the Main document lease outlives opening and fails on reload, role, frame, session or URL changes
+ok 51 - the Main document lease outlives opening and fails on reload, role, frame, session or URL changes
+  ---
+  duration_ms: 236.829958
+  type: 'test'
+  ...
+# Subtest: production shortcut registration follows complete cached command availability and settings without changing stored choices
+ok 52 - production shortcut registration follows complete cached command availability and settings without changing stored choices
+  ---
+  duration_ms: 90.912833
+  type: 'test'
+  ...
+# Subtest: Main allows only a new hidden window to advance once through its first document load
+ok 53 - Main allows only a new hidden window to advance once through its first document load
+  ---
+  duration_ms: 158.990875
+  type: 'test'
+  ...
+# Subtest: saving preferences retires command bindings while preserving inventory, without scanning even after failure
+ok 54 - saving preferences retires command bindings while preserving inventory, without scanning even after failure
+  ---
+  duration_ms: 175.161458
+  type: 'test'
+  ...
+# Subtest: selection refreshes a cleared inventory, while a no-op or rejection before closing cannot trigger a full scan
+ok 55 - selection refreshes a cleared inventory, while a no-op or rejection before closing cannot trigger a full scan
+  ---
+  duration_ms: 102.770708
+  type: 'test'
+  ...
+# Subtest: shortcut frames use the same chosen artwork and live image observer as ordinary search
+ok 56 - shortcut frames use the same chosen artwork and live image observer as ordinary search
+  ---
+  duration_ms: 38.599833
+  type: 'test'
+  ...
+# Subtest: resetting an extension icon restores original artwork on the current shortcut frame
+ok 57 - resetting an extension icon restores original artwork on the current shortcut frame
+  ---
+  duration_ms: 87.321708
+  type: 'test'
+  ...
+# Subtest: a hidden shortcut failure uses generic owned feedback, with an owned dialog fallback
+ok 58 - a hidden shortcut failure uses generic owned feedback, with an owned dialog fallback
+  ---
+  duration_ms: 100.158625
+  type: 'test'
+  ...
+# Subtest: failure notices cannot target a replaced frame, unrelated window, visible launcher, or proof session
+ok 59 - failure notices cannot target a replaced frame, unrelated window, visible launcher, or proof session
+  ---
+  duration_ms: 142.002041
+  type: 'test'
+  ...
+# Subtest: command shortcuts are typed backup metadata with a dedicated write owner
+ok 60 - command shortcuts are typed backup metadata with a dedicated write owner
+  ---
+  duration_ms: 2.016667
+  type: 'test'
+  ...
+# Subtest: saved command shortcuts survive backup, restore and cold reopen without changing the launcher shortcut
+ok 61 - saved command shortcuts survive backup, restore and cold reopen without changing the launcher shortcut
+  ---
+  duration_ms: 300.247084
+  type: 'test'
+  ...
+# Subtest: invalid imported command shortcuts cannot partially replace settings or saved choices
+ok 62 - invalid imported command shortcuts cannot partially replace settings or saved choices
+  ---
+  duration_ms: 103.187125
+  type: 'test'
+  ...
+# Subtest: refresh and dismiss use exact channels, validate snapshots, and require a new review frame
+ok 63 - refresh and dismiss use exact channels, validate snapshots, and require a new review frame
+  ---
+  duration_ms: 2.17475
+  type: 'test'
+  ...
+# Subtest: refresh rejects stale identity, reused result set, automatic activation, and malformed dismissal acknowledgements
+ok 64 - refresh rejects stale identity, reused result set, automatic activation, and malformed dismissal acknowledgements
+  ---
+  duration_ms: 0.599917
+  type: 'test'
+  ...
+# Subtest: view events are validated, frozen, isolated per subscriber, and can replay the latest open
+ok 65 - view events are validated, frozen, isolated per subscriber, and can replay the latest open
+  ---
+  duration_ms: 0.2225
+  type: 'test'
+  ...
+# Subtest: stale closes do not erase newer buffered opens and matching close suppresses replay
+ok 66 - stale closes do not erase newer buffered opens and matching close suppresses replay
+  ---
+  duration_ms: 0.202416
+  type: 'test'
+  ...
+# Subtest: refresh advances late replay only for its still-current cached frame and cannot revive a closed or replaced intent
+ok 67 - refresh advances late replay only for its still-current cached frame and cannot revive a closed or replaced intent
+  ---
+  duration_ms: 1.758125
+  type: 'test'
+  ...
+# Subtest: malformed and extra-argument view events are ignored without getter execution
+ok 68 - malformed and extra-argument view events are ignored without getter execution
+  ---
+  duration_ms: 0.246083
+  type: 'test'
+  ...
+# Subtest: a false registration stays unavailable and never unregisters an unowned accelerator
+ok 69 - a false registration stays unavailable and never unregisters an unowned accelerator
+  ---
+  duration_ms: 1.219667
+  type: 'test'
+  ...
+# Subtest: an accelerator already registered by this app is left untouched and cannot dispatch
+ok 70 - an accelerator already registered by this app is left untouched and cannot dispatch
+  ---
+  duration_ms: 2.544125
+  type: 'test'
+  ...
+# Subtest: thrown registration checks are reported safely and never expose a live callback
+ok 71 - thrown registration checks are reported safely and never expose a live callback
+  ---
+  duration_ms: 10.348042
+  type: 'test'
+  ...
+# Subtest: availability failures keep choices inactive and a later sync can register them
+ok 72 - availability failures keep choices inactive and a later sync can register them
+  ---
+  duration_ms: 8.841333
+  type: 'test'
+  ...
+# Subtest: failed unregistration revokes callbacks immediately and close can retry cleanup
+ok 73 - failed unregistration revokes callbacks immediately and close can retry cleanup
+  ---
+  duration_ms: 3.771375
+  type: 'test'
+  ...
+# Subtest: invalid snapshots retire callbacks without dispatching or persisting choices
+ok 74 - invalid snapshots retire callbacks without dispatching or persisting choices
+  ---
+  duration_ms: 4.474458
+  type: 'test'
+  ...
+# Subtest: pause makes captured callbacks inert through unregister failure and retries cleanup
+ok 75 - pause makes captured callbacks inert through unregister failure and retries cleanup
+  ---
+  duration_ms: 2.07
+  type: 'test'
+  ...
+# Subtest: synchronous register callbacks wait for success and closing cannot be undone
+ok 76 - synchronous register callbacks wait for success and closing cannot be undone
+  ---
+  duration_ms: 1.707042
+  type: 'test'
+  ...
+# Subtest: a configured available shortcut registers and dispatches its immutable choice
+ok 77 - a configured available shortcut registers and dispatches its immutable choice
+  ---
+  duration_ms: 10.531834
+  type: 'test'
+  ...
+# Subtest: edits replace only the changed binding and retained callbacks cannot acquire a new command
+ok 78 - edits replace only the changed binding and retained callbacks cannot acquire a new command
+  ---
+  duration_ms: 36.493167
+  type: 'test'
+  ...
+# Subtest: inactive choices remain configured and availability changes retire only their owned registrations
+ok 79 - inactive choices remain configured and availability changes retire only their owned registrations
+  ---
+  duration_ms: 6.034417
+  type: 'test'
+  ...
+# Subtest: one admitted dispatch coalesces repeated shortcuts and changing its binding aborts its owner
+ok 80 - one admitted dispatch coalesces repeated shortcuts and changing its binding aborts its owner
+  ---
+  duration_ms: 1.924583
+  type: 'test'
+  ...
+# Subtest: a callback retired before its queued dispatch starts cannot invoke the command owner
+ok 81 - a callback retired before its queued dispatch starts cannot invoke the command owner
+  ---
+  duration_ms: 0.484083
+  type: 'test'
+  ...
+# Subtest: pause releases only owned keys and resume creates fresh callbacks without changing saved choices
+ok 82 - pause releases only owned keys and resume creates fresh callbacks without changing saved choices
+  ---
+  duration_ms: 0.739583
+  type: 'test'
+  ...
+# Subtest: close revokes keys immediately and awaits the cancelled admitted dispatch
+ok 83 - close revokes keys immediately and awaits the cancelled admitted dispatch
+  ---
+  duration_ms: 0.575417
+  type: 'test'
+  ...
+# Subtest: a pending input intent remains bound to its exact registration after dispatch and cannot revive after replacement
+ok 84 - a pending input intent remains bound to its exact registration after dispatch and cannot revive after replacement
+  ---
+  duration_ms: 0.600875
+  type: 'test'
+  ...
+# Subtest: a buffered shortcut reaches the real Root input form through Main, IPC and restricted preload without searching
+ok 85 - a buffered shortcut reaches the real Root input form through Main, IPC and restricted preload without searching
+  ---
+  duration_ms: 714.109542
+  type: 'test'
+  ...
+# Subtest: a buffered view shortcut with no arguments activates once using its existing visibility policy
+ok 86 - a buffered view shortcut with no arguments activates once using its existing visibility policy
+  ---
+  duration_ms: 688.730375
+  type: 'test'
+  ...
+# Subtest: a buffered no-view shortcut with no arguments activates once using its existing visibility policy
+ok 87 - a buffered no-view shortcut with no arguments activates once using its existing visibility policy
+  ---
+  duration_ms: 775.719667
+  type: 'test'
+  ...
+# Subtest: an expired shortcut refreshes a new review frame and clears its password without automatically running
+ok 88 - an expired shortcut refreshes a new review frame and clears its password without automatically running
+  ---
+  duration_ms: 651.940375
+  type: 'test'
+  ...
+# Subtest: cancel, hide, disable, and replacing a shortcut retire only its input frame
+    # Subtest: cancel
+    ok 1 - cancel
+      ---
+      duration_ms: 627.772875
+      type: 'test'
+      ...
+    # Subtest: escape
+    ok 2 - escape
+      ---
+      duration_ms: 520.003834
+      type: 'test'
+      ...
+    # Subtest: hide
+    ok 3 - hide
+      ---
+      duration_ms: 479.603959
+      type: 'test'
+      ...
+    # Subtest: disable
+    ok 4 - disable
+      ---
+      duration_ms: 352.985042
+      type: 'test'
+      ...
+    # Subtest: replace
+    ok 5 - replace
+      ---
+      duration_ms: 339.794875
+      type: 'test'
+      ...
+    1..5
+ok 89 - cancel, hide, disable, and replacing a shortcut retire only its input frame
+  ---
+  duration_ms: 2321.291084
+  type: 'test'
+  ...
+# Subtest: shortcut inputs leave an existing SDK screen and its draft mounted behind the dialog
+ok 90 - shortcut inputs leave an existing SDK screen and its draft mounted behind the dialog
+  ---
+  duration_ms: 339.873334
+  type: 'test'
+  ...
+# Subtest: a startup search finishing after the shortcut cannot replace its owned inputs or action
+ok 91 - a startup search finishing after the shortcut cannot replace its owned inputs or action
+  ---
+  duration_ms: 332.746667
+  type: 'test'
+  ...
+# Subtest: menu shortcut inputs use the existing save warning and explicit Start Menu action
+ok 92 - menu shortcut inputs use the existing save warning and explicit Start Menu action
+  ---
+  duration_ms: 348.398833
+  type: 'test'
+  ...
+# Subtest: an accepted command survives closing its inputs, while repeated keys and submits cannot start it twice
+ok 93 - an accepted command survives closing its inputs, while repeated keys and submits cannot start it twice
+  ---
+  duration_ms: 345.279833
+  type: 'test'
+  ...
+# Subtest: failed starts require pressing the shortcut again instead of replaying the consumed action
+ok 94 - failed starts require pressing the shortcut again instead of replaying the consumed action
+  ---
+  duration_ms: 323.250708
+  type: 'test'
+  ...
+# Subtest: a hidden no-view failure requests owned visible feedback and never retries automatically
+ok 95 - a hidden no-view failure requests owned visible feedback and never retries automatically
+  ---
+  duration_ms: 300.884542
+  type: 'test'
+  ...
+# Subtest: a successful nickname edit restores its registered shortcut after the selection becomes idle
+ok 96 - a successful nickname edit restores its registered shortcut after the selection becomes idle
+  ---
+  duration_ms: 726.660541
+  type: 'test'
+  ...
+# Subtest: a failed nickname edit restores its registered shortcut after the selection becomes idle
+ok 97 - a failed nickname edit restores its registered shortcut after the selection becomes idle
+  ---
+  duration_ms: 306.418917
+  type: 'test'
+  ...
+# Subtest: a queued write snapshots the complete next and prior shortcut rosters
+ok 98 - a queued write snapshots the complete next and prior shortcut rosters
+  ---
+  duration_ms: 1.409709
+  type: 'test'
+  ...
+# Subtest: a stale full prior roster rejects before writing or publishing changed settings
+ok 99 - a stale full prior roster rejects before writing or publishing changed settings
+  ---
+  duration_ms: 0.307125
+  type: 'test'
+  ...
+# Subtest: invalid, duplicate, and reserved bindings are rejected before entering the settings queue
+ok 100 - invalid, duplicate, and reserved bindings are rejected before entering the settings queue
+  ---
+  duration_ms: 0.196875
+  type: 'test'
+  ...
+# Subtest: retired owner or aborted signal before queued dispatch causes no write
+ok 101 - retired owner or aborted signal before queued dispatch causes no write
+  ---
+  duration_ms: 0.164125
+  type: 'test'
+  ...
+# Subtest: lost ownership after persistence reports uncertainty but retains the durable choice
+ok 102 - lost ownership after persistence reports uncertainty but retains the durable choice
+  ---
+  duration_ms: 0.723417
+  type: 'test'
+  ...
+# Subtest: failed persistence calls changed and preserves prior bindings; clearing one retains the rest
+ok 103 - failed persistence calls changed and preserves prior bindings; clearing one retains the rest
+  ---
+  duration_ms: 0.197959
+  type: 'test'
+  ...
+# Subtest: normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+ok 104 - normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation
+  ---
+  duration_ms: 0.770125
+  type: 'test'
+  ...
+# Subtest: rejects ambiguous, incomplete, unsafe and unsupported accelerators
+ok 105 - rejects ambiguous, incomplete, unsafe and unsupported accelerators
+  ---
+  duration_ms: 0.120542
+  type: 'test'
+  ...
+# Subtest: covers the finite key set and maps US shifted punctuation without a second Shift
+ok 106 - covers the finite key set and maps US shifted punctuation without a second Shift
+  ---
+  duration_ms: 0.819916
+  type: 'test'
+  ...
+# Subtest: snapshots exact canonical rows into detached frozen records
+ok 107 - snapshots exact canonical rows into detached frozen records
+  ---
+  duration_ms: 0.700417
+  type: 'test'
+  ...
+# Subtest: accepts the bounded 512-entry roster and rejects 513 entries
+ok 108 - accepts the bounded 512-entry roster and rejects 513 entries
+  ---
+  duration_ms: 1.942584
+  type: 'test'
+  ...
+# Subtest: rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+ok 109 - rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings
+  ---
+  duration_ms: 7.173583
+  type: 'test'
+  ...
+# Subtest: rejects hostile input traps without invoking row getters
+ok 110 - rejects hostile input traps without invoking row getters
+  ---
+  duration_ms: 0.112667
+  type: 'test'
+  ...
+# Subtest: a queued Main search action cannot restore a saved text choice removed by a newer settings update
+ok 111 - a queued Main search action cannot restore a saved text choice removed by a newer settings update
+  ---
+  duration_ms: 530.125334
+  type: 'test'
+  ...
+# Subtest: the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+ok 112 - the extracted Main provider persists ordered fallback choices across a cold reopen without saving query or changing command management state
+  ---
+  duration_ms: 406.225625
+  type: 'test'
+  ...
+# Subtest: a fallback sends the original search text transiently without adding it to enabled history
+ok 113 - a fallback sends the original search text transiently without adding it to enabled history
+  ---
+  duration_ms: 164.751333
+  type: 'test'
+  ...
+# Subtest: removing an unavailable fallback also keeps its query out of search history
+ok 114 - removing an unavailable fallback also keeps its query out of search history
+  ---
+  duration_ms: 49.216584
+  type: 'test'
+  ...
+# Subtest: an installed command reveals bounded fields and Enter focuses a missing required value
+ok 115 - an installed command reveals bounded fields and Enter focuses a missing required value
+  ---
+  duration_ms: 83.290291
+  type: 'test'
+  ...
+# Subtest: failed invocation keeps draft values and password for a fresh retry, then success clears the password
+ok 116 - failed invocation keeps draft values and password for a fresh retry, then success clears the password
+  ---
+  duration_ms: 70.563125
+  type: 'test'
+  ...
+# Subtest: view launch opens the existing extension view and repeated submits are single-flight
+ok 117 - view launch opens the existing extension view and repeated submits are single-flight
+  ---
+  duration_ms: 140.78675
+  type: 'test'
+  ...
+# Subtest: no-view launch keeps the launcher root visible and blocks a second invocation while pending
+ok 118 - no-view launch keeps the launcher root visible and blocks a second invocation while pending
+  ---
+  duration_ms: 95.409416
+  type: 'test'
+  ...
+# Subtest: a no-view search command presents its toast and acknowledges it while root search stays visible
+ok 119 - a no-view search command presents its toast and acknowledges it while root search stays visible
+  ---
+  duration_ms: 61.830167
+  type: 'test'
+  ...
+# Subtest: superseding one owner fences only its pending search and permits a fresh search
+ok 120 - superseding one owner fences only its pending search and permits a fresh search
+  ---
+  duration_ms: 3.094292
+  type: 'test'
+  ...
+# Subtest: supersede rejects invalid owners and remains a Host-only operation
+ok 121 - supersede rejects invalid owners and remains a Host-only operation
+  ---
+  duration_ms: 0.811417
+  type: 'test'
+  ...
+# Subtest: disposal fences pending search and every captured callback before side effects
+ok 122 - disposal fences pending search and every captured callback before side effects
+  ---
+  duration_ms: 1.7175
+  type: 'test'
+  ...
+# Subtest: handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+ok 123 - handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+  ---
+  duration_ms: 0.255209
+  type: 'test'
+  ...
+# Subtest: a Host-owned command frame cannot be replaced by an earlier pending search
+ok 124 - a Host-owned command frame cannot be replaced by an earlier pending search
+  ---
+  duration_ms: 1.300042
+  type: 'test'
+  ...
+# Subtest: disposed search callbacks cannot publish another frame or reopen the Host fence
+ok 125 - disposed search callbacks cannot publish another frame or reopen the Host fence
+  ---
+  duration_ms: 0.363917
+  type: 'test'
+  ...
+# Subtest: image observation receives only a successfully published owner frame and cannot break its actions
+ok 126 - image observation receives only a successfully published owner frame and cannot break its actions
+  ---
+  duration_ms: 1.481166
+  type: 'test'
+  ...
+# Subtest: launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+ok 127 - launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+  ---
+  duration_ms: 1.18
+  type: 'test'
+  ...
+# Subtest: workflow invocation fences a pending search while preserving cancellation
+ok 128 - workflow invocation fences a pending search while preserving cancellation
+  ---
+  duration_ms: 0.4175
+  type: 'test'
+  ...
+# Subtest: launcher IPC rechecks ownership after search and maps expiry without exposing internals
+ok 129 - launcher IPC rechecks ownership after search and maps expiry without exposing internals
+  ---
+  duration_ms: 0.192834
+  type: 'test'
+  ...
+# Subtest: overlay operations hide downstream path errors
+ok 130 - overlay operations hide downstream path errors
+  ---
+  duration_ms: 0.266542
+  type: 'test'
+  ...
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 131 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 1.116208
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 132 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 1.921667
+  type: 'test'
+  ...
+# Subtest: the search-preservation action hint crosses the bounded public contract without execution authority
+ok 133 - the search-preservation action hint crosses the bounded public contract without execution authority
+  ---
+  duration_ms: 1.793375
+  type: 'test'
+  ...
+# Subtest: Refresh Now keeps the search and argument drafts after success
+ok 134 - Refresh Now keeps the search and argument drafts after success
+  ---
+  duration_ms: 132.953209
+  type: 'test'
+  ...
+# Subtest: Refresh Now keeps the search and argument drafts after failure
+ok 135 - Refresh Now keeps the search and argument drafts after failure
+  ---
+  duration_ms: 114.069709
+  type: 'test'
+  ...
+# Subtest: workflow success refreshes consumed actions before allowing another invocation
+ok 136 - workflow success refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 131.260583
+  type: 'test'
+  ...
+# Subtest: workflow failure refreshes consumed actions before allowing another invocation
+ok 137 - workflow failure refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 85.853583
+  type: 'test'
+  ...
+# Subtest: workflow cancel refreshes consumed actions before allowing another invocation
+ok 138 - workflow cancel refreshes consumed actions before allowing another invocation
+  ---
+  duration_ms: 49.227
+  type: 'test'
+  ...
+# Subtest: result image patch snapshots a chosen local asset and freezes detached nested data
+ok 139 - result image patch snapshots a chosen local asset and freezes detached nested data
+  ---
+  duration_ms: 1.093375
+  type: 'test'
+  ...
+# Subtest: result image patch supports renderer-keyed assets and reset rows with no asset fields
+ok 140 - result image patch supports renderer-keyed assets and reset rows with no asset fields
+  ---
+  duration_ms: 0.178167
+  type: 'test'
+  ...
+# Subtest: result image patch enforces asset, item, identity, and PNG data URL bounds
+ok 141 - result image patch enforces asset, item, identity, and PNG data URL bounds
+  ---
+  duration_ms: 9.802625
+  type: 'test'
+  ...
+# Subtest: result image patch rejects malformed selectors, image keys, URLs, duplicate IDs, and authority fields
+ok 142 - result image patch rejects malformed selectors, image keys, URLs, duplicate IDs, and authority fields
+  ---
+  duration_ms: 0.221333
+  type: 'test'
+  ...
+# Subtest: result image patch rejects getters, sparse and exotic arrays, symbols, and hostile traps without evaluating getters
+ok 143 - result image patch rejects getters, sparse and exotic arrays, symbols, and hostile traps without evaluating getters
+  ---
+  duration_ms: 0.147166
+  type: 'test'
+  ...
+# Subtest: preload accepts only bounded image packets and isolates removable subscribers without new authority
+ok 144 - preload accepts only bounded image packets and isolates removable subscribers without new authority
+  ---
+  duration_ms: 1.543583
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing compact rows without rerendering
+ok 145 - late command image patches update existing compact rows without rerendering
+  ---
+  duration_ms: 158.463167
+  type: 'test'
+  ...
+# Subtest: late command image patches update existing detailed rows without rerendering
+ok 146 - late command image patches update existing detailed rows without rerendering
+  ---
+  duration_ms: 75.13075
+  type: 'test'
+  ...
+# Subtest: an image patch received before the matching search response is applied to that response
+ok 147 - an image patch received before the matching search response is applied to that response
+  ---
+  duration_ms: 39.935542
+  type: 'test'
+  ...
+# Subtest: failed searches discard image patches waiting for their result nonce
+ok 148 - failed searches discard image patches waiting for their result nonce
+  ---
+  duration_ms: 36.767042
+  type: 'test'
+  ...
+# Subtest: image observers repaint published frames with deduplicated pixels and preserve action leases
+ok 149 - image observers repaint published frames with deduplicated pixels and preserve action leases
+  ---
+  duration_ms: 1.936167
+  type: 'test'
+  ...
+# Subtest: image observers reject replaced and cleared result sets, including a replacement during projection
+ok 150 - image observers reject replaced and cleared result sets, including a replacement during projection
+  ---
+  duration_ms: 0.365125
+  type: 'test'
+  ...
+# Subtest: each image event is a complete current image snapshot so the latest event supersedes earlier events
+ok 151 - each image event is a complete current image snapshot so the latest event supersedes earlier events
+  ---
+  duration_ms: 0.192791
+  type: 'test'
+  ...
+# Subtest: image observers bound owners and rows and release cleared, closed, or failed deliveries
+ok 152 - image observers bound owners and rows and release cleared, closed, or failed deliveries
+  ---
+  duration_ms: 1.126792
+  type: 'test'
+  ...
+# Subtest: invalid pixel projections and projection failures do not affect action publication
+ok 153 - invalid pixel projections and projection failures do not affect action publication
+  ---
+  duration_ms: 0.326417
+  type: 'test'
+  ...
+# Subtest: root rows show safe refresh status in compact layout without changing selection or actions
+ok 154 - root rows show safe refresh status in compact layout without changing selection or actions
+  ---
+  duration_ms: 232.732208
+  type: 'test'
+  ...
+# Subtest: root rows show safe refresh status in detailed layout without changing selection or actions
+ok 155 - root rows show safe refresh status in detailed layout without changing selection or actions
+  ---
+  duration_ms: 111.524417
+  type: 'test'
+  ...
+# Subtest: renders and explicitly submits a command nickname
+ok 156 - renders and explicitly submits a command nickname
+  ---
+  duration_ms: 120.174834
+  type: 'test'
+  ...
+# Subtest: clears a saved nickname with the exact current previous value
+ok 157 - clears a saved nickname with the exact current previous value
+  ---
+  duration_ms: 12.526792
+  type: 'test'
+  ...
+# Subtest: keeps invalid nickname drafts and announces the validation failure
+ok 158 - keeps invalid nickname drafts and announces the validation failure
+  ---
+  duration_ms: 9.078791
+  type: 'test'
+  ...
+# Subtest: preserves a dirty draft, node, and focus across unrelated refreshes
+ok 159 - preserves a dirty draft, node, and focus across unrelated refreshes
+  ---
+  duration_ms: 7.391417
+  type: 'test'
+  ...
+# Subtest: marks external saved changes as conflicts until the user reloads the nickname
+ok 160 - marks external saved changes as conflicts until the user reloads the nickname
+  ---
+  duration_ms: 9.30275
+  type: 'test'
+  ...
+# Subtest: submit followed by an immediate identity switch does not dispatch the retired save
+ok 161 - submit followed by an immediate identity switch does not dispatch the retired save
+  ---
+  duration_ms: 11.560958
+  type: 'test'
+  ...
+# Subtest: late save completion cannot change another selected installation
+ok 162 - late save completion cannot change another selected installation
+  ---
+  duration_ms: 13.544916
+  type: 'test'
+  ...
+# Subtest: blocked, detached, and disposed controls cannot save or reload
+ok 163 - blocked, detached, and disposed controls cannot save or reload
+  ---
+  duration_ms: 36.279208
+  type: 'test'
+  ...
+# Subtest: late save completion preserves a newer draft and accepts a matching state update
+ok 164 - late save completion preserves a newer draft and accepts a matching state update
+  ---
+  duration_ms: 11.550458
+  type: 'test'
+  ...
+# Subtest: save failures preserve the draft and announce recovery
+ok 165 - save failures preserve the draft and announce recovery
+  ---
+  duration_ms: 10.662666
+  type: 'test'
+  ...
+# Subtest: a temporarily unreadable nickname list releases a successful save before reload
+ok 166 - a temporarily unreadable nickname list releases a successful save before reload
+  ---
+  duration_ms: 8.592541
+  type: 'test'
+  ...
+# Subtest: a temporarily unreadable nickname list releases a failed save before reload
+ok 167 - a temporarily unreadable nickname list releases a failed save before reload
+  ---
+  duration_ms: 7.293208
+  type: 'test'
+  ...
+# Subtest: normalizes assigned shortcuts and clears the exact saved binding
+ok 168 - normalizes assigned shortcuts and clears the exact saved binding
+  ---
+  duration_ms: 155.574333
+  type: 'test'
+  ...
+# Subtest: rejects reserved and malformed input without dispatching; status labels and orphan clearing are safe
+ok 169 - rejects reserved and malformed input without dispatching; status labels and orphan clearing are safe
+  ---
+  duration_ms: 45.497583
+  type: 'test'
+  ...
+# Subtest: blocked, uninstalled, and retired rows cannot dispatch saves
+ok 170 - blocked, uninstalled, and retired rows cannot dispatch saves
+  ---
+  duration_ms: 25.588833
+  type: 'test'
+  ...
+# Subtest: save rejection retains the draft; newer draft and server conflict require reload
+ok 171 - save rejection retains the draft; newer draft and server conflict require reload
+  ---
+  duration_ms: 23.164417
+  type: 'test'
+  ...
+# Subtest: pending refresh preserves focus and draft; identity changes retire late completion
+ok 172 - pending refresh preserves focus and draft; identity changes retire late completion
+  ---
+  duration_ms: 14.912583
+  type: 'test'
+  ...
+# Subtest: renders visibility as inert metadata and explicitly saves hide and show for disabled extensions
+ok 173 - renders visibility as inert metadata and explicitly saves hide and show for disabled extensions
+  ---
+  duration_ms: 121.768875
+  type: 'test'
+  ...
+# Subtest: blocked, detached, and retired rows cannot dispatch deferred changes
+ok 174 - blocked, detached, and retired rows cannot dispatch deferred changes
+  ---
+  duration_ms: 26.903792
+  type: 'test'
+  ...
+# Subtest: a blocked refresh with unchanged metadata keeps the pending requested checkbox value
+ok 175 - a blocked refresh with unchanged metadata keeps the pending requested checkbox value
+  ---
+  duration_ms: 8.232334
+  type: 'test'
+  ...
+# Subtest: a rejected save restores confirmed visibility, announces generic recovery, and permits retry
+ok 176 - a rejected save restores confirmed visibility, announces generic recovery, and permits retry
+  ---
+  duration_ms: 10.169208
+  type: 'test'
+  ...
+# Subtest: a failed save error is retired when another installation becomes selected
+ok 177 - a failed save error is retired when another installation becomes selected
+  ---
+  duration_ms: 9.412625
+  type: 'test'
+  ...
+# Subtest: late save completion cannot overwrite a different installation identity
+ok 178 - late save completion cannot overwrite a different installation identity
+  ---
+  duration_ms: 9.148042
+  type: 'test'
+  ...
+# Subtest: a metadata error hides the list but retains and settles a successful save
+ok 179 - a metadata error hides the list but retains and settles a successful save
+  ---
+  duration_ms: 19.401458
+  type: 'test'
+  ...
+# Subtest: a metadata error hides the list but retains and settles a failed save
+ok 180 - a metadata error hides the list but retains and settles a failed save
+  ---
+  duration_ms: 6.995792
+  type: 'test'
+  ...
+# Subtest: external confirmed state wins over a later pending completion and focus survives updates
+ok 181 - external confirmed state wins over a later pending completion and focus survives updates
+  ---
+  duration_ms: 24.640583
+  type: 'test'
+  ...
+# Subtest: reload details respects blocking and focus targets a current available checkbox
+ok 182 - reload details respects blocking and focus targets a current available checkbox
+  ---
+  duration_ms: 12.908042
+  type: 'test'
+  ...
+# Subtest: reload stays hidden without an error and is blocked while any row save is pending
+ok 183 - reload stays hidden without an error and is blocked while any row save is pending
+  ---
+  duration_ms: 7.461
+  type: 'test'
+  ...
+# Subtest: disabled installations can browse, preview and save a confirmed icon choice
+ok 184 - disabled installations can browse, preview and save a confirmed icon choice
+  ---
+  duration_ms: 141.64825
+  type: 'test'
+  ...
+# Subtest: an external appearance change blocks a stale save while retaining the local draft
+ok 185 - an external appearance change blocks a stale save while retaining the local draft
+  ---
+  duration_ms: 47.884917
+  type: 'test'
+  ...
+# Subtest: disconnected controls cannot start new catalog or preview requests
+ok 186 - disconnected controls cannot start new catalog or preview requests
+  ---
+  duration_ms: 206.68525
+  type: 'test'
+  ...
+# Subtest: a blocked editor starts no new preview or catalog work until it becomes available
+ok 187 - a blocked editor starts no new preview or catalog work until it becomes available
+  ---
+  duration_ms: 194.091833
+  type: 'test'
+  ...
+# Subtest: a new identity defers its initial catalog and saved preview until the manager unblocks
+ok 188 - a new identity defers its initial catalog and saved preview until the manager unblocks
+  ---
+  duration_ms: 11.85575
+  type: 'test'
+  ...
+# Subtest: an empty catalog page has an understandable result label
+ok 189 - an empty catalog page has an understandable result label
+  ---
+  duration_ms: 20.379708
+  type: 'test'
+  ...
+# Subtest: a query change retires the old catalog response before the debounce delay ends
+ok 190 - a query change retires the old catalog response before the debounce delay ends
+  ---
+  duration_ms: 194.772125
+  type: 'test'
+  ...
+# Subtest: an unavailable preview is retried only for an explicit choice rather than unrelated state repaints
+ok 191 - an unavailable preview is retried only for an explicit choice rather than unrelated state repaints
+  ---
+  duration_ms: 11.581167
+  type: 'test'
+  ...
+# Subtest: queued save and reload operations do not dispatch after their editor is detached or hidden
+ok 192 - queued save and reload operations do not dispatch after their editor is detached or hidden
+  ---
+  duration_ms: 29.138125
+  type: 'test'
+  ...
+# Subtest: Use Original skips preview and saves an exact reset, while a new unsaved draft can cancel locally
+ok 193 - Use Original skips preview and saves an exact reset, while a new unsaved draft can cancel locally
+  ---
+  duration_ms: 22.951166
+  type: 'test'
+  ...
+# Subtest: a newer color preview wins while older preview work is pending
+ok 194 - a newer color preview wins while older preview work is pending
+  ---
+  duration_ms: 14.081208
+  type: 'test'
+  ...
+# Subtest: search debounce and bounded catalog pages retain the requested category and offset
+ok 195 - search debounce and bounded catalog pages retain the requested category and offset
+  ---
+  duration_ms: 192.503125
+  type: 'test'
+  ...
+# Subtest: identity changes retire a late catalog reply and initialize a clean draft for the new digest
+ok 196 - identity changes retire a late catalog reply and initialize a clean draft for the new digest
+  ---
+  duration_ms: 6.371875
+  type: 'test'
+  ...
+# Subtest: temporary metadata loss preserves the draft and requires an explicit confirmed reload before save
+ok 197 - temporary metadata loss preserves the draft and requires an explicit confirmed reload before save
+  ---
+  duration_ms: 9.13925
+  type: 'test'
+  ...
+# Subtest: uncertain save cannot retry until an explicit reload confirms metadata
+ok 198 - uncertain save cannot retry until an explicit reload confirms metadata
+  ---
+  duration_ms: 14.998458
+  type: 'test'
+  ...
+# Subtest: blocked updates retain controls and values, and completion does not steal newer focus
+ok 199 - blocked updates retain controls and values, and completion does not steal newer focus
+  ---
+  duration_ms: 9.2035
+  type: 'test'
+  ...
+# Subtest: same-identity refreshes do not replace a dirty draft, and disposed editors ignore late callbacks
+ok 200 - same-identity refreshes do not replace a dirty draft, and disposed editors ignore late callbacks
+  ---
+  duration_ms: 7.753708
+  type: 'test'
+  ...
+# Subtest: older finite states hide an unsupported editor until metadata is explicitly reported
+ok 201 - older finite states hide an unsupported editor until metadata is explicitly reported
+  ---
+  duration_ms: 5.076792
+  type: 'test'
+  ...
+# Subtest: unconfirmed save and failed reload remain uncertain until exact identity metadata is returned
+ok 202 - unconfirmed save and failed reload remain uncertain until exact identity metadata is returned
+  ---
+  duration_ms: 9.438667
+  type: 'test'
+  ...
+# Subtest: an identity change before save dispatch retires the queued callback
+ok 203 - an identity change before save dispatch retires the queued callback
+  ---
+  duration_ms: 8.1495
+  type: 'test'
+  ...
+# Subtest: focused own mutation restores focus after a blur but does not override a newer focus target
+ok 204 - focused own mutation restores focus after a blur but does not override a newer focus target
+  ---
+  duration_ms: 9.981291
+  type: 'test'
+  ...
+# Subtest: only the live launcher reports hiding, using its captured web contents owner
+ok 205 - only the live launcher reports hiding, using its captured web contents owner
+  ---
+  duration_ms: 1.419542
+  type: 'test'
+  ...
+# Subtest: destroyed launcher cleanup retains its captured owner without native getters
+ok 206 - destroyed launcher cleanup retains its captured owner without native getters
+  ---
+  duration_ms: 0.215
+  type: 'test'
+  ...
+# Subtest: showing a command host can preserve its active view instead of resetting search
+ok 207 - showing a command host can preserve its active view instead of resetting search
+  ---
+  duration_ms: 0.325625
+  type: 'test'
+  ...
+# Subtest: prepare creates, loads, registers, and reuses one hidden launcher window without opening it
+ok 208 - prepare creates, loads, registers, and reuses one hidden launcher window without opening it
+  ---
+  duration_ms: 0.166542
+  type: 'test'
+  ...
+# Subtest: prepare on an already visible launcher preserves its focus and sends no open signals
+ok 209 - prepare on an already visible launcher preserves its focus and sends no open signals
+  ---
+  duration_ms: 0.111125
+  type: 'test'
+  ...
+# Subtest: prepare does not create a window when its caller is already obsolete
+ok 210 - prepare does not create a window when its caller is already obsolete
+  ---
+  duration_ms: 0.051875
+  type: 'test'
+  ...
+# Subtest: prepare returns undefined when its caller becomes obsolete during document load
+ok 211 - prepare returns undefined when its caller becomes obsolete during document load
+  ---
+  duration_ms: 3.554208
+  type: 'test'
+  ...
+# Subtest: hide while prepare is loading invalidates the prepared result without showing it
+ok 212 - hide while prepare is loading invalidates the prepared result without showing it
+  ---
+  duration_ms: 0.46925
+  type: 'test'
+  ...
+# Subtest: concurrent prepares share one loaded and registered hidden window
+ok 213 - concurrent prepares share one loaded and registered hidden window
+  ---
+  duration_ms: 0.32125
+  type: 'test'
+  ...
+# Subtest: destroying or disposing a launcher during prepare rejects without creating a replacement
+    # Subtest: close
+    ok 1 - close
+      ---
+      duration_ms: 1.264583
+      type: 'test'
+      ...
+    # Subtest: dispose
+    ok 2 - dispose
+      ---
+      duration_ms: 0.3485
+      type: 'test'
+      ...
+    1..2
+ok 214 - destroying or disposing a launcher during prepare rejects without creating a replacement
+  ---
+  duration_ms: 1.907084
+  type: 'test'
+  ...
+# Subtest: prepare rejects a failed load and a later retry creates one replacement window
+ok 215 - prepare rejects a failed load and a later retry creates one replacement window
+  ---
+  duration_ms: 0.146125
+  type: 'test'
+  ...
+# Subtest: main-frame navigation revokes document ownership without discarding the reusable window
+ok 216 - main-frame navigation revokes document ownership without discarding the reusable window
+  ---
+  duration_ms: 0.093709
+  type: 'test'
+  ...
+# Subtest: every opening captures its current originating app before focus changes
+ok 217 - every opening captures its current originating app before focus changes
+  ---
+  duration_ms: 0.199792
+  type: 'test'
+  ...
+# Subtest: hiding during a pending before-show capture cannot reopen the launcher
+ok 218 - hiding during a pending before-show capture cannot reopen the launcher
+  ---
+  duration_ms: 0.630459
+  type: 'test'
+  ...
+# Subtest: launcher shortcut and geometry use the platform contract
+ok 219 - launcher shortcut and geometry use the platform contract
+  ---
+  duration_ms: 0.128375
+  type: 'test'
+  ...
+# Subtest: smoke placement prefers a connected non-primary display with a safe cursor-display fallback
+ok 220 - smoke placement prefers a connected non-primary display with a safe cursor-display fallback
+  ---
+  duration_ms: 0.103042
+  type: 'test'
+  ...
+# Subtest: macOS activates the app before showing the launcher
+ok 221 - macOS activates the app before showing the launcher
+  ---
+  duration_ms: 0.059166
+  type: 'test'
+  ...
+# Subtest: bounded visual proof can show without activating or focusing the app
+ok 222 - bounded visual proof can show without activating or focusing the app
+  ---
+  duration_ms: 0.037417
+  type: 'test'
+  ...
+# Subtest: bounded visual proof fails closed without inactive window support
+ok 223 - bounded visual proof fails closed without inactive window support
+  ---
+  duration_ms: 0.223875
+  type: 'test'
+  ...
+# Subtest: launcher lazily creates and reuses one focused, rebound window
+ok 224 - launcher lazily creates and reuses one focused, rebound window
+  ---
+  duration_ms: 2.331042
+  type: 'test'
+  ...
+# Subtest: concurrent shows wait for the shared load and reject together when it fails
+ok 225 - concurrent shows wait for the shared load and reject together when it fails
+  ---
+  duration_ms: 0.461
+  type: 'test'
+  ...
+# Subtest: concurrent toggles preserve both intents while the launcher loads
+ok 226 - concurrent toggles preserve both intents while the launcher loads
+  ---
+  duration_ms: 0.226833
+  type: 'test'
+  ...
+# Subtest: renderer owns Escape while the controller still hides on blur
+ok 227 - renderer owns Escape while the controller still hides on blur
+  ---
+  duration_ms: 0.1335
+  type: 'test'
+  ...
+# Subtest: window clear aborts an OS confirmation before renderer ownership is revoked
+ok 228 - window clear aborts an OS confirmation before renderer ownership is revoked
+  ---
+  duration_ms: 1.446541
+  type: 'test'
+  ...
+# Subtest: renderer cleanup notifies the action owner exactly once
+ok 229 - renderer cleanup notifies the action owner exactly once
+  ---
+  duration_ms: 0.160791
+  type: 'test'
+  ...
+# Subtest: failed load or renderer death destroys ownership and allows retry
+ok 230 - failed load or renderer death destroys ownership and allows retry
+  ---
+  duration_ms: 0.144541
+  type: 'test'
+  ...
+# Subtest: renderer failure and disposal reject an in-flight load and destroy only launcher ownership
+ok 231 - renderer failure and disposal reject an in-flight load and destroy only launcher ownership
+  ---
+  duration_ms: 0.147083
+  type: 'test'
+  ...
+# Subtest: window preferences apply live and shortcut enablement stays owner-scoped
+ok 232 - window preferences apply live and shortcut enablement stays owner-scoped
+  ---
+  duration_ms: 0.128625
+  type: 'test'
+  ...
+# Subtest: shortcut conflicts preserve fallback and disposal unregisters only owned shortcut
+ok 233 - shortcut conflicts preserve fallback and disposal unregisters only owned shortcut
+  ---
+  duration_ms: 0.09925
+  type: 'test'
+  ...
+# Subtest: an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it
+ok 234 - an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it
+  ---
+  duration_ms: 0.118542
+  type: 'test'
+  ...
+# Subtest: dialog visibility ownership does not survive window replacement or prevent explicit destruction
+ok 235 - dialog visibility ownership does not survive window replacement or prevent explicit destruction
+  ---
+  duration_ms: 0.124709
+  type: 'test'
+  ...
+# Subtest: an invalid launcher opener is rejected before window admission
+ok 236 - an invalid launcher opener is rejected before window admission
+  ---
+  duration_ms: 0.043208
+  type: 'test'
+  ...
+# Subtest: an opener invalidated while the initial document loads cannot focus or show
+ok 237 - an opener invalidated while the initial document loads cannot focus or show
+  ---
+  duration_ms: 1.507834
+  type: 'test'
+  ...
+# Subtest: an opener invalidated during before-show capture cannot focus the app or launcher
+ok 238 - an opener invalidated during before-show capture cannot focus the app or launcher
+  ---
+  duration_ms: 0.14025
+  type: 'test'
+  ...
+# Subtest: owner hide admission requires the exact live window and no dialog hold
+ok 239 - owner hide admission requires the exact live window and no dialog hold
+  ---
+  duration_ms: 0.164667
+  type: 'test'
+  ...
+# Subtest: owner hide rejects foreign, held, and destroyed targets without changing visibility
+ok 240 - owner hide rejects foreign, held, and destroyed targets without changing visibility
+  ---
+  duration_ms: 0.189875
+  type: 'test'
+  ...
+# Subtest: owner hide hides only the captured window and rejects if hide refuses or replaces it
+ok 241 - owner hide hides only the captured window and rejects if hide refuses or replaces it
+  ---
+  duration_ms: 0.122958
+  type: 'test'
+  ...
+# Subtest: owner hide advances visibility ownership so an in-flight show cannot reappear
+ok 242 - owner hide advances visibility ownership so an in-flight show cannot reappear
+  ---
+  duration_ms: 0.659083
+  type: 'test'
+  ...
+# Subtest: nickname updates use a guarded current-command endpoint and retire its handler
+ok 243 - nickname updates use a guarded current-command endpoint and retire its handler
+  ---
+  duration_ms: 2.826459
+  type: 'test'
+  ...
+# Subtest: removal reports failed command display-choice recovery without exposing private storage errors
+ok 244 - removal reports failed command display-choice recovery without exposing private storage errors
+  ---
+  duration_ms: 1.076625
+  type: 'test'
+  ...
+# Subtest: preload copies bounded nickname requests and requires the exact saved command reply
+ok 245 - preload copies bounded nickname requests and requires the exact saved command reply
+  ---
+  duration_ms: 2.238666
+  type: 'test'
+  ...
+# Subtest: a nickname travels from the management view through preload and IPC to storage and real command search
+ok 246 - a nickname travels from the management view through preload and IPC to storage and real command search
+  ---
+  duration_ms: 803.215208
+  type: 'test'
+  ...
+# Subtest: extension management lists current command nicknames even while the installation is disabled
+ok 247 - extension management lists current command nicknames even while the installation is disabled
+  ---
+  duration_ms: 263.744041
+  type: 'test'
+  ...
+# Subtest: nickname edits refuse stale targets, stale owners and storage failures
+ok 248 - nickname edits refuse stale targets, stale owners and storage failures
+  ---
+  duration_ms: 202.2315
+  type: 'test'
+  ...
+# Subtest: unreadable nickname metadata leaves ordinary extension management available
+ok 249 - unreadable nickname metadata leaves ordinary extension management available
+  ---
+  duration_ms: 219.395
+  type: 'test'
+  ...
+# Subtest: saving and clearing a nickname preserves other commands and refuses an overwritten draft
+ok 250 - saving and clearing a nickname preserves other commands and refuses an overwritten draft
+  ---
+  duration_ms: 765.917416
+  type: 'test'
+  ...
+# Subtest: explicit removal retires only that installation nicknames after stopping its commands
+ok 251 - explicit removal retires only that installation nicknames after stopping its commands
+  ---
+  duration_ms: 904.78325
+  type: 'test'
+  ...
+# Subtest: failed installation removal restores its nickname and leaves the command available
+ok 252 - failed installation removal restores its nickname and leaves the command available
+  ---
+  duration_ms: 828.899458
+  type: 'test'
+  ...
+# Subtest: snapshots exact command shortcut edits with canonical accelerator spelling
+ok 253 - snapshots exact command shortcut edits with canonical accelerator spelling
+  ---
+  duration_ms: 1.232667
+  type: 'test'
+  ...
+# Subtest: edit rejects invalid selectors and noncanonical, reserved, duplicate, or malformed accelerators
+ok 254 - edit rejects invalid selectors and noncanonical, reserved, duplicate, or malformed accelerators
+  ---
+  duration_ms: 0.29
+  type: 'test'
+  ...
+# Subtest: edit requires exact own enumerable data fields and does not invoke getters or proxy traps
+ok 255 - edit requires exact own enumerable data fields and does not invoke getters or proxy traps
+  ---
+  duration_ms: 0.135875
+  type: 'test'
+  ...
+# Subtest: settings snapshot accepts optional status and valid command ownership combinations
+ok 256 - settings snapshot accepts optional status and valid command ownership combinations
+  ---
+  duration_ms: 66.59625
+  type: 'test'
+  ...
+# Subtest: settings reject duplicate command or accelerator and invalid assignment/status combinations
+ok 257 - settings reject duplicate command or accelerator and invalid assignment/status combinations
+  ---
+  duration_ms: 0.303416
+  type: 'test'
+  ...
+# Subtest: settings validate dense arrays, exact rows, bounded text and hostile reflection safely
+ok 258 - settings validate dense arrays, exact rows, bounded text and hostile reflection safely
+  ---
+  duration_ms: 0.392584
+  type: 'test'
+  ...
+# Subtest: the real selected editor persists a shortcut, confirms registration, and clears it without disturbing other choices
+ok 259 - the real selected editor persists a shortcut, confirms registration, and clears it without disturbing other choices
+  ---
+  duration_ms: 864.347375
+  type: 'test'
+  ...
+# Subtest: a conflicting system key keeps the saved shortcut unavailable and a disabled installation remains inactive
+ok 260 - a conflicting system key keeps the saved shortcut unavailable and a disabled installation remains inactive
+  ---
+  duration_ms: 1801.550625
+  type: 'test'
+  ...
+# Subtest: stale edit, invalid digest, owner loss and failed persistence leave the saved namespace untouched
+ok 261 - stale edit, invalid digest, owner loss and failed persistence leave the saved namespace untouched
+  ---
+  duration_ms: 684.870084
+  type: 'test'
+  ...
+# Subtest: a saved orphan remains visible for removal and clearing it drops only that exact record
+ok 262 - a saved orphan remains visible for removal and clearing it drops only that exact record
+  ---
+  duration_ms: 646.045291
+  type: 'test'
+  ...
+# Subtest: an explicit shortcut prepares the fresh command row and inputs without selecting or importing it
+ok 263 - an explicit shortcut prepares the fresh command row and inputs without selecting or importing it
+  ---
+  duration_ms: 506.38325
+  type: 'test'
+  ...
+# Subtest: shortcut preparation returns one coherent immutable target and input definition snapshot
+ok 264 - shortcut preparation returns one coherent immutable target and input definition snapshot
+  ---
+  duration_ms: 612.355625
+  type: 'test'
+  ...
+# Subtest: a hidden shortcut target uses opaque actions and the existing required, dropdown and password input path
+ok 265 - a hidden shortcut target uses opaque actions and the existing required, dropdown and password input path
+  ---
+  duration_ms: 981.936709
+  type: 'test'
+  ...
+# Subtest: only the current selected command shortcut can be edited through owned IPC
+ok 266 - only the current selected command shortcut can be edited through owned IPC
+  ---
+  duration_ms: 5.88975
+  type: 'test'
+  ...
+# Subtest: retained shortcut handlers and queued writes lose their owner when IPC closes
+ok 267 - retained shortcut handlers and queued writes lose their owner when IPC closes
+  ---
+  duration_ms: 0.35175
+  type: 'test'
+  ...
+# Subtest: a settings response projects native shortcut state after its busy selection has settled
+ok 268 - a settings response projects native shortcut state after its busy selection has settled
+  ---
+  duration_ms: 111.801208
+  type: 'test'
+  ...
+# Subtest: updates one selected shortcut over its fixed channel with a copied frozen request and exact arity
+ok 269 - updates one selected shortcut over its fixed channel with a copied frozen request and exact arity
+  ---
+  duration_ms: 2.207208
+  type: 'test'
+  ...
+# Subtest: rejects malformed or noncanonical edit input before IPC and never invokes accessors
+ok 270 - rejects malformed or noncanonical edit input before IPC and never invokes accessors
+  ---
+  duration_ms: 0.36825
+  type: 'test'
+  ...
+# Subtest: requires a matching confirmed status and allows a missing row only when clearing
+ok 271 - requires a matching confirmed status and allows a missing row only when clearing
+  ---
+  duration_ms: 0.573166
+  type: 'test'
+  ...
+# Subtest: contains Host failures behind a generic confirmation message
+ok 272 - contains Host failures behind a generic confirmation message
+  ---
+  duration_ms: 0.202792
+  type: 'test'
+  ...
+# Subtest: management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+ok 273 - management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+  ---
+  duration_ms: 128.983125
+  type: 'test'
+  ...
+# Subtest: failed save retains the typed draft and shows the editor save error
+ok 274 - failed save retains the typed draft and shows the editor save error
+  ---
+  duration_ms: 20.374208
+  type: 'test'
+  ...
+# Subtest: pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+ok 275 - pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+  ---
+  duration_ms: 28.326042
+  type: 'test'
+  ...
+# Subtest: selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+ok 276 - selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+  ---
+  duration_ms: 356.176167
+  type: 'test'
+  ...
+# Subtest: the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+ok 277 - the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+  ---
+  duration_ms: 1148.20775
+  type: 'test'
+  ...
+# Subtest: the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+ok 278 - the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+  ---
+  duration_ms: 596.450625
+  type: 'test'
+  ...
+# Subtest: a saved orphan can be cleared but cannot be assigned a new shortcut
+ok 279 - a saved orphan can be cleared but cannot be assigned a new shortcut
+  ---
+  duration_ms: 755.461583
+  type: 'test'
+  ...
+# Subtest: failed persistence and owner loss during a queued write preserve prior choices
+ok 280 - failed persistence and owner loss during a queued write preserve prior choices
+  ---
+  duration_ms: 485.244625
+  type: 'test'
+  ...
+# Subtest: shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+ok 281 - shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+  ---
+  duration_ms: 493.344958
+  type: 'test'
+  ...
+# Subtest: shortcut display reports only the matching acquired binding and keeps metadata immutable
+ok 282 - shortcut display reports only the matching acquired binding and keeps metadata immutable
+  ---
+  duration_ms: 1.385083
+  type: 'test'
+  ...
+# Subtest: shortcut targets produce ordinary admitted rows for view, no-view, and input-saving menu commands
+ok 283 - shortcut targets produce ordinary admitted rows for view, no-view, and input-saving menu commands
+  ---
+  duration_ms: 430.324083
+  type: 'test'
+  ...
+# Subtest: shortcut target admission rejects disabled, unapproved, missing, removed, and tampered targets; a new approved digest is re-admitted
+ok 284 - shortcut target admission rejects disabled, unapproved, missing, removed, and tampered targets; a new approved digest is re-admitted
+  ---
+  duration_ms: 1597.68475
+  type: 'test'
+  ...
+# Subtest: a stale owner is checked before catalog lookup
+ok 285 - a stale owner is checked before catalog lookup
+  ---
+  duration_ms: 0.490208
+  type: 'test'
+  ...
+# Subtest: owner retirement during optional artwork preparation does not cancel an ordinary index scan
+ok 286 - owner retirement during optional artwork preparation does not cancel an ordinary index scan
+  ---
+  duration_ms: 725.560667
+  type: 'test'
+  ...
+# Subtest: the actual Main appearance-store binding prepares non-reset icons before persistence
+ok 287 - the actual Main appearance-store binding prepares non-reset icons before persistence
+  ---
+  duration_ms: 93.570125
+  type: 'test'
+  ...
+# Subtest: actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+ok 288 - actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+  ---
+  duration_ms: 336.669542
+  type: 'test'
+  ...
+# Subtest: non-Mac Main initialization avoids the artwork renderer and service factory
+ok 289 - non-Mac Main initialization avoids the artwork renderer and service factory
+  ---
+  duration_ms: 22.893666
+  type: 'test'
+  ...
+# Subtest: startup icon publication does not supersede a query already loading extension commands
+ok 290 - startup icon publication does not supersede a query already loading extension commands
+  ---
+  duration_ms: 205.166042
+  type: 'test'
+  ...
+# Subtest: actual Main refreshes late chosen and reset images only for the current registered result owner
+ok 291 - actual Main refreshes late chosen and reset images only for the current registered result owner
+  ---
+  duration_ms: 305.481667
+  type: 'test'
+  ...
+# Subtest: the actual Main flush closes and drains the injected extension icon service
+ok 292 - the actual Main flush closes and drains the injected extension icon service
+  ---
+  duration_ms: 25.268708
+  type: 'test'
+  ...
+# Subtest: an early fetch cleanup failure still drains icon work and preserves the original error
+ok 293 - an early fetch cleanup failure still drains icon work and preserves the original error
+  ---
+  duration_ms: 19.610125
+  type: 'test'
+  ...
+# Subtest: Main cleanup succeeds normally and retains both independent failures
+ok 294 - Main cleanup succeeds normally and retains both independent failures
+  ---
+  duration_ms: 32.7945
+  type: 'test'
+  ...
+# Subtest: production Main forwards a chosen fallback with exact transient query and arguments
+ok 295 - production Main forwards a chosen fallback with exact transient query and arguments
+  ---
+  duration_ms: 523.652709
+  type: 'test'
+  ...
+# Subtest: Main applies an explicit fallback choice without launching and rejects missing or stale fallback input
+ok 296 - Main applies an explicit fallback choice without launching and rejects missing or stale fallback input
+  ---
+  duration_ms: 606.348416
+  type: 'test'
+  ...
+# Subtest: default HUD root return detaches the screen without closing its accepted command
+ok 297 - default HUD root return detaches the screen without closing its accepted command
+  ---
+  duration_ms: 161.660875
+  type: 'test'
+  ...
+# Subtest: immediate HUD root return detaches the screen without closing its accepted command
+ok 298 - immediate HUD root return detaches the screen without closing its accepted command
+  ---
+  duration_ms: 51.032167
+  type: 'test'
+  ...
+# Subtest: Suspended preserves the mounted command and draft when the launcher reopens
+ok 299 - Suspended preserves the mounted command and draft when the launcher reopens
+  ---
+  duration_ms: 48.341583
+  type: 'test'
+  ...
+# Subtest: clearRootSearch clears the outer query and scroll, including an already popped command
+ok 300 - clearRootSearch clears the outer query and scroll, including an already popped command
+  ---
+  duration_ms: 42.776667
+  type: 'test'
+  ...
+# Subtest: foreign or future-screen HUD requests cannot clear or pop the displayed command
+ok 301 - foreign or future-screen HUD requests cannot clear or pop the displayed command
+  ---
+  duration_ms: 40.398083
+  type: 'test'
+  ...
+# Subtest: a captured older revision remains owned while retirement clears Suspended reopening
+ok 302 - a captured older revision remains owned while retirement clears Suspended reopening
+  ---
+  duration_ms: 44.795375
+  type: 'test'
+  ...
+# Subtest: Desktop state exposes independent approved/disabled entries and a separate pending review without executing code
+ok 303 - Desktop state exposes independent approved/disabled entries and a separate pending review without executing code
+  ---
+  duration_ms: 710.745167
+  type: 'test'
+  ...
+# Subtest: selection state waits for its event-loop heartbeat and remains a read-only snapshot
+ok 304 - selection state waits for its event-loop heartbeat and remains a read-only snapshot
+  ---
+  duration_ms: 772.457625
+  type: 'test'
+  ...
+# Subtest: selection state rejects an owner that is already stale without changing installation data
+ok 305 - selection state rejects an owner that is already stale without changing installation data
+  ---
+  duration_ms: 654.953375
+  type: 'test'
+  ...
+# Subtest: selection state cancels when its owner becomes stale during the read
+ok 306 - selection state cancels when its owner becomes stale during the read
+  ---
+  duration_ms: 724.011208
+  type: 'test'
+  ...
+# Subtest: selection state refuses a selected installation changed during its read
+ok 307 - selection state refuses a selected installation changed during its read
+  ---
+  duration_ms: 544.725541
+  type: 'test'
+  ...
+# Subtest: selection waits for complete command/menu/background teardown, then selects without enabling or running
+ok 308 - selection waits for complete command/menu/background teardown, then selects without enabling or running
+  ---
+  duration_ms: 459.093
+  type: 'test'
+  ...
+# Subtest: failed teardown retains the selected installation and allows an explicit safe retry
+ok 309 - failed teardown retains the selected installation and allows an explicit safe retry
+  ---
+  duration_ms: 333.176375
+  type: 'test'
+  ...
+# Subtest: unknown, stale or changed selections fail before retiring a valid current command
+ok 310 - unknown, stale or changed selections fail before retiring a valid current command
+  ---
+  duration_ms: 221.944
+  type: 'test'
+  ...
+# Subtest: a owner change during teardown cannot publish a late selection
+ok 311 - a owner change during teardown cannot publish a late selection
+  ---
+  duration_ms: 190.50325
+  type: 'test'
+  ...
+# Subtest: a bytes change during teardown cannot publish a late selection
+ok 312 - a bytes change during teardown cannot publish a late selection
+  ---
+  duration_ms: 159.991833
+  type: 'test'
+  ...
+# Subtest: a blocked change during teardown cannot publish a late selection
+ok 313 - a blocked change during teardown cannot publish a late selection
+  ---
+  duration_ms: 197.624334
+  type: 'test'
+  ...
+# Subtest: a foreign previous namespace is rejected before teardown or consuming recovery data
+ok 314 - a foreign previous namespace is rejected before teardown or consuming recovery data
+  ---
+  duration_ms: 225.33775
+  type: 'test'
+  ...
+# Subtest: valid recovery stays scoped to its installation and remains disabled until explicit enablement
+ok 315 - valid recovery stays scoped to its installation and remains disabled until explicit enablement
+  ---
+  duration_ms: 335.850125
+  type: 'test'
+  ...
+# Subtest: management mutations keep exact selected identity and recheck it after teardown
+ok 316 - management mutations keep exact selected identity and recheck it after teardown
+  ---
+  duration_ms: 385.412334
+  type: 'test'
+  ...
+# Subtest: a Raycast command name may use camelCase without changing the extension ID rule
+ok 317 - a Raycast command name may use camelCase without changing the extension ID rule
+  ---
+  duration_ms: 0.619167
+  type: 'test'
+  ...
+# Subtest: menu-bar identity crosses only the same finite source, candidate and status checks
+ok 318 - menu-bar identity crosses only the same finite source, candidate and status checks
+  ---
+  duration_ms: 0.345167
+  type: 'test'
+  ...
+# Subtest: only the owning launcher may choose, approve and open a user extension
+ok 319 - only the owning launcher may choose, approve and open a user extension
+  ---
+  duration_ms: 2.133917
+  type: 'test'
+  ...
+# Subtest: only the owning launcher can fetch a selected source and build its reviewed digest
+ok 320 - only the owning launcher can fetch a selected source and build its reviewed digest
+  ---
+  duration_ms: 0.693542
+  type: 'test'
+  ...
+# Subtest: artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+ok 321 - artwork is opt-in, frozen and bound to admitted bytes without executing command modules
+  ---
+  duration_ms: 362.622084
+  type: 'test'
+  ...
+# Subtest: malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+ok 322 - malformed PNG content, CRC, size and dimensions are omitted without damaging healthy rows
+  ---
+  duration_ms: 350.812375
+  type: 'test'
+  ...
+# Subtest: artwork strips ancillary PNG metadata while preserving the admitted original file
+ok 323 - artwork strips ancillary PNG metadata while preserving the admitted original file
+  ---
+  duration_ms: 434.309541
+  type: 'test'
+  ...
+# Subtest: opt-in artwork performs the same file reads as ordinary fresh inventory
+ok 324 - opt-in artwork performs the same file reads as ordinary fresh inventory
+  ---
+  duration_ms: 302.252208
+  type: 'test'
+  ...
+# Subtest: unsafe icon locations never escape assets or use root fallback
+ok 325 - unsafe icon locations never escape assets or use root fallback
+  ---
+  duration_ms: 1879.351542
+  type: 'test'
+  ...
+# Subtest: tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+ok 326 - tampered or symlinked installed artwork rejects the authenticated inventory without mutation
+  ---
+  duration_ms: 149.970542
+  type: 'test'
+  ...
+# Subtest: catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+ok 327 - catalog keeps the default row shape and propagates artwork opt-in through owned discovery
+  ---
+  duration_ms: 502.248166
+  type: 'test'
+  ...
+# Subtest: guarded preferences IPC permits only the exact Host-opened caller target outside the management selection
+ok 328 - guarded preferences IPC permits only the exact Host-opened caller target outside the management selection
+  ---
+  duration_ms: 4.050042
+  type: 'test'
+  ...
+# Subtest: target authorization failures do not disclose private Host diagnostics
+ok 329 - target authorization failures do not disclose private Host diagnostics
+  ---
+  duration_ms: 0.389208
+  type: 'test'
+  ...
+# Subtest: a revoked editor cannot return a late update result
+ok 330 - a revoked editor cannot return a late update result
+  ---
+  duration_ms: 0.360333
+  type: 'test'
+  ...
+# Subtest: a revoked editor cannot return a late pick result
+ok 331 - a revoked editor cannot return a late pick result
+  ---
+  duration_ms: 0.266541
+  type: 'test'
+  ...
+# Subtest: retiring the owner during get authorization cannot enter the preference callback
+ok 332 - retiring the owner during get authorization cannot enter the preference callback
+  ---
+  duration_ms: 0.311334
+  type: 'test'
+  ...
+# Subtest: retiring the owner during update authorization cannot enter the preference callback
+ok 333 - retiring the owner during update authorization cannot enter the preference callback
+  ---
+  duration_ms: 0.1905
+  type: 'test'
+  ...
+# Subtest: retiring the owner during pick authorization cannot enter the preference callback
+ok 334 - retiring the owner during pick authorization cannot enter the preference callback
+  ---
+  duration_ms: 0.128833
+  type: 'test'
+  ...
+# Subtest: a caller opens its own settings without selecting it, then saves after its runtime is stopped
+ok 335 - a caller opens its own settings without selecting it, then saves after its runtime is stopped
+  ---
+  duration_ms: 756.401375
+  type: 'test'
+  ...
+# Subtest: only the selected owner and token can acknowledge; unknown and late acknowledgements are ignored
+ok 336 - only the selected owner and token can acknowledge; unknown and late acknowledgements are ignored
+  ---
+  duration_ms: 813.034875
+  type: 'test'
+  ...
+# Subtest: a false presentation acknowledgement revokes the editor and rejects its open promise
+ok 337 - a false presentation acknowledgement revokes the editor and rejects its open promise
+  ---
+  duration_ms: 780.606958
+  type: 'test'
+  ...
+# Subtest: source or signal loss before acknowledgement rejects the pending open and closes its token
+ok 338 - source or signal loss before acknowledgement rejects the pending open and closes its token
+  ---
+  duration_ms: 930.626375
+  type: 'test'
+  ...
+# Subtest: failed publication releases the reservation and makes a late acknowledgement inert
+ok 339 - failed publication releases the reservation and makes a late acknowledgement inert
+  ---
+  duration_ms: 372.205416
+  type: 'test'
+  ...
+# Subtest: a concurrent open is rejected without replacing the first pending editor
+ok 340 - a concurrent open is rejected without replacing the first pending editor
+  ---
+  duration_ms: 291.640792
+  type: 'test'
+  ...
+# Subtest: pre-ack editors cannot save or pick, but acknowledged authority survives source loss
+ok 341 - pre-ack editors cannot save or pick, but acknowledged authority survives source loss
+  ---
+  duration_ms: 248.306166
+  type: 'test'
+  ...
+# Subtest: dismissal during a save or pick revokes the post-await write and result
+ok 342 - dismissal during a save or pick revokes the post-await write and result
+  ---
+  duration_ms: 468.553
+  type: 'test'
+  ...
+# Subtest: ordinary selection or mutation retires an acknowledged editor
+ok 343 - ordinary selection or mutation retires an acknowledged editor
+  ---
+  duration_ms: 361.161
+  type: 'test'
+  ...
+# Subtest: unknown, disabled and unapproved installations cannot publish an editor
+ok 344 - unknown, disabled and unapproved installations cannot publish an editor
+  ---
+  duration_ms: 251.986458
+  type: 'test'
+  ...
+# Subtest: opening caller preferences lets other work run between admitted installations
+ok 345 - opening caller preferences lets other work run between admitted installations
+  ---
+  duration_ms: 250.212875
+  type: 'test'
+  ...
+# Subtest: preparing preferences reserve admission without granting command or acknowledgement authority
+ok 346 - preparing preferences reserve admission without granting command or acknowledgement authority
+  ---
+  duration_ms: 210.47375
+  type: 'test'
+  ...
+# Subtest: preference preparation stops after source retirement between installations
+ok 347 - preference preparation stops after source retirement between installations
+  ---
+  duration_ms: 146.203666
+  type: 'test'
+  ...
+# Subtest: preference preparation stops after blocked retirement between installations
+ok 348 - preference preparation stops after blocked retirement between installations
+  ---
+  duration_ms: 181.757666
+  type: 'test'
+  ...
+# Subtest: preference preparation stops after signal retirement between installations
+ok 349 - preference preparation stops after signal retirement between installations
+  ---
+  duration_ms: 129.579916
+  type: 'test'
+  ...
+# Subtest: preference preparation stops after dismiss retirement between installations
+ok 350 - preference preparation stops after dismiss retirement between installations
+  ---
+  duration_ms: 143.135292
+  type: 'test'
+  ...
+# Subtest: a retired preference preparation cannot dismiss a replacement with the same owner and token
+ok 351 - a retired preference preparation cannot dismiss a replacement with the same owner and token
+  ---
+  duration_ms: 152.457416
+  type: 'test'
+  ...
+# Subtest: the target must remain enabled and approved through preparation
+ok 352 - the target must remain enabled and approved through preparation
+  ---
+  duration_ms: 278.328167
+  type: 'test'
+  ...
+# Subtest: an explicit installed command launches independently of management selection with exact inputs
+ok 353 - an explicit installed command launches independently of management selection with exact inputs
+  ---
+  duration_ms: 6775.467083
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-jj4TRo dev=16777234 ino=519275509
+# Stopped command-owner groups: 28868,28878,28884
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-jj4TRo dev=16777234 ino=519275509
+# Subtest: closing a launcher cancels a queued menu intent before saving inputs or importing its command
+ok 354 - closing a launcher cancels a queued menu intent before saving inputs or importing its command
+  ---
+  duration_ms: 386.625958
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-YYXUOJ dev=16777234 ino=519286734
+# Stopped command-owner groups: 28891
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-YYXUOJ dev=16777234 ino=519286734
+# Subtest: root fallback actions reach real view and no-view children without changing management or saved inputs
+ok 355 - root fallback actions reach real view and no-view children without changing management or saved inputs
+  ---
+  duration_ms: 643.098125
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-YfUnYB dev=16777234 ino=519289417
+# Stopped command-owner groups: 28896,28900
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-YfUnYB dev=16777234 ino=519289417
+# Subtest: root input snapshots are a public inert contract
+ok 356 - root input snapshots are a public inert contract
+  ---
+  duration_ms: 0.333916
+  type: 'test'
+  ...
+# Subtest: root input copies and freezes the bounded scalar arguments and fallback text
+ok 357 - root input copies and freezes the bounded scalar arguments and fallback text
+  ---
+  duration_ms: 0.824875
+  type: 'test'
+  ...
+# Subtest: root input rejects malformed shapes, values, accessor properties, and byte overflow without invoking accessors
+ok 358 - root input rejects malformed shapes, values, accessor properties, and byte overflow without invoking accessors
+  ---
+  duration_ms: 0.343542
+  type: 'test'
+  ...
+# Subtest: root command info contains only canonical frozen launch metadata and installation identity
+ok 359 - root command info contains only canonical frozen launch metadata and installation identity
+  ---
+  duration_ms: 0.838375
+  type: 'test'
+  ...
+# Subtest: actual Main applies result refresh choices to an unselected command and republishes without running it
+ok 360 - actual Main applies result refresh choices to an unselected command and republishes without running it
+  ---
+  duration_ms: 2475.535625
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-tIb8MN dev=16777234 ino=519275597
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-tIb8MN dev=16777234 ino=519275597
+# Subtest: actual Main result Disable waits for full child retirement
+ok 361 - actual Main result Disable waits for full child retirement
+  ---
+  duration_ms: 2932.22425
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-hhDO5U dev=16777234 ino=519277416
+# Stopped command-owner groups: 28871
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-hhDO5U dev=16777234 ino=519277416
+# Subtest: actual Main result Disable waits for full child retirement and refuses after owner loss
+ok 362 - actual Main result Disable waits for full child retirement and refuses after owner loss
+  ---
+  duration_ms: 1074.109834
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-44sfzy dev=16777234 ino=519282177
+# Stopped command-owner groups: 28880
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-44sfzy dev=16777234 ino=519282177
+# Subtest: actual root Refresh Now acknowledges background admission and preserves default
+ok 363 - actual root Refresh Now acknowledges background admission and preserves default
+  ---
+  duration_ms: 5144.361875
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-6cBBrL dev=16777234 ino=519275706
+# Stopped command-owner groups: 28869
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-6cBBrL dev=16777234 ino=519275706
+# Subtest: actual root Refresh Now acknowledges background admission and preserves off
+ok 364 - actual root Refresh Now acknowledges background admission and preserves off
+  ---
+  duration_ms: 1189.779833
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lKRQ0s dev=16777234 ino=519281936
+# Stopped command-owner groups: 28881
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lKRQ0s dev=16777234 ino=519281936
+# Subtest: actual root Refresh Now acknowledges background admission and preserves on
+ok 365 - actual root Refresh Now acknowledges background admission and preserves on
+  ---
+  duration_ms: 591.031166
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xXAexP dev=16777234 ino=519286584
+# Stopped command-owner groups: 28890
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xXAexP dev=16777234 ino=519286584
+# Subtest: a root Refresh Now action loses its authority with its launcher owner before admission
+ok 366 - a root Refresh Now action loses its authority with its launcher owner before admission
+  ---
+  duration_ms: 144.0015
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-T8Ki4A dev=16777234 ino=519289440
+# Stopped command-owner groups: 
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-T8Ki4A dev=16777234 ino=519289440
+# Subtest: Refresh Now admission remains measurable with an 8 MiB inert asset bundle
+ok 367 - Refresh Now admission remains measurable with an 8 MiB inert asset bundle
+  ---
+  duration_ms: 1238.1325
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JUBa7R dev=16777234 ino=519289661
+# Root Refresh Now admission timing: {"inertAssetBytes":8388608,"samplesMs":[227.63716699999986,199.28604199999972,198.14699999999903]}
+# Stopped command-owner groups: 28901,28903,28916
+# Removed owned command-owner fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JUBa7R dev=16777234 ino=519289661
+# Subtest: ordinary production search offers enabled installed view commands without importing code or selecting them
+ok 368 - ordinary production search offers enabled installed view commands without importing code or selecting them
+  ---
+  duration_ms: 308.363167
+  type: 'test'
+  ...
+# Subtest: ordinary production search offers enabled installed no-view commands without importing code or selecting them
+ok 369 - ordinary production search offers enabled installed no-view commands without importing code or selecting them
+  ---
+  duration_ms: 194.866542
+  type: 'test'
+  ...
+# Subtest: indexes enabled commands by exact installation namespace without importing command files
+ok 370 - indexes enabled commands by exact installation namespace without importing command files
+  ---
+  duration_ms: 884.53275
+  type: 'test'
+  ...
+# Subtest: re-admits an action against disable, update, removal, and trust digest tampering
+ok 371 - re-admits an action against disable, update, removal, and trust digest tampering
+  ---
+  duration_ms: 990.814459
+  type: 'test'
+  ...
+# Subtest: keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+ok 372 - keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles
+  ---
+  duration_ms: 435.893208
+  type: 'test'
+  ...
+# Subtest: indexes only declared commands when installed manifests also contain tools and an AI provider
+ok 373 - indexes only declared commands when installed manifests also contain tools and an AI provider
+  ---
+  duration_ms: 453.938292
+  type: 'test'
+  ...
+# Subtest: a tools-only manifest cannot replace or publish over the current approved command installation
+ok 374 - a tools-only manifest cannot replace or publish over the current approved command installation
+  ---
+  duration_ms: 299.868709
+  type: 'test'
+  ...
+# Subtest: turns a corrupt cold catalog into an empty generic result without leaking paths
+ok 375 - turns a corrupt cold catalog into an empty generic result without leaking paths
+  ---
+  duration_ms: 17.060333
+  type: 'test'
+  ...
+# Subtest: roster discovery yields to launcher cancellation before publishing stale installed commands
+ok 376 - roster discovery yields to launcher cancellation before publishing stale installed commands
+  ---
+  duration_ms: 379.631125
+  type: 'test'
+  ...
+# Subtest: publishes one frozen complete enabled-command inventory before caller filters it
+ok 377 - publishes one frozen complete enabled-command inventory before caller filters it
+  ---
+  duration_ms: 1504.555375
+  type: 'test'
+  ...
+# Subtest: missing catalog reports a successful frozen empty inventory; a current iteration failure clears the observer
+ok 378 - missing catalog reports a successful frozen empty inventory; a current iteration failure clears the observer
+  ---
+  duration_ms: 20.314958
+  type: 'test'
+  ...
+# Subtest: an obsolete canceled scan cannot publish or clear a newer complete inventory
+ok 379 - an obsolete canceled scan cannot publish or clear a newer complete inventory
+  ---
+  duration_ms: 506.023584
+  type: 'test'
+  ...
+# Subtest: callback failures do not corrupt provider results, while callback cancellation is rechecked before return
+ok 380 - callback failures do not corrupt provider results, while callback cancellation is rechecked before return
+  ---
+  duration_ms: 433.989209
+  type: 'test'
+  ...
+# Subtest: default window close detaches the screen while its command remains alive
+ok 381 - default window close detaches the screen while its command remains alive
+  ---
+  duration_ms: 124.37325
+  type: 'test'
+  ...
+# Subtest: immediate window close detaches the screen while its command remains alive
+ok 382 - immediate window close detaches the screen while its command remains alive
+  ---
+  duration_ms: 41.279333
+  type: 'test'
+  ...
+# Subtest: suspended preserves the mounted command and its draft when the launcher reopens
+ok 383 - suspended preserves the mounted command and its draft when the launcher reopens
+  ---
+  duration_ms: 32.970791
+  type: 'test'
+  ...
+# Subtest: clearRootSearch clears query and scroll and waits until search rendering completes before applied receipt
+ok 384 - clearRootSearch clears query and scroll and waits until search rendering completes before applied receipt
+  ---
+  duration_ms: 37.569292
+  type: 'test'
+  ...
+# Subtest: foreign and future window-close requests are discarded without changing the current command
+ok 385 - foreign and future window-close requests are discarded without changing the current command
+  ---
+  duration_ms: 35.07075
+  type: 'test'
+  ...
+# Subtest: a source replacement during clear search discards the old receipt and failed search is never applied
+ok 386 - a source replacement during clear search discards the old receipt and failed search is never applied
+  ---
+  duration_ms: 62.446167
+  type: 'test'
+  ...
+# Subtest: no-view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+ok 387 - no-view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+  ---
+  duration_ms: 4153.551666
+  type: 'test'
+  ...
+# Stopped window proof child group: 28870
+# Subtest: view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+ok 388 - view immediate close crosses the real child, Main, IPC, preload and launcher before caller continuation
+  ---
+  duration_ms: 1122.535583
+  type: 'test'
+  ...
+# Stopped window proof child group: 28879
+# Subtest: view suspended close crosses the real child, Main, IPC, preload and launcher before caller continuation
+ok 389 - view suspended close crosses the real child, Main, IPC, preload and launcher before caller continuation
+  ---
+  duration_ms: 528.035833
+  type: 'test'
+  ...
+# Stopped window proof child group: 28889
+# Subtest: root search applies a real no-view close while startup confirmation is delayed
+ok 390 - root search applies a real no-view close while startup confirmation is delayed
+  ---
+  duration_ms: 516.880083
+  type: 'test'
+  ...
+# Stopped root action proof child group: 28897
+1..390
+# tests 397
+# suites 0
+# pass 397
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10529.698958

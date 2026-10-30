@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+ok 1 - management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+  ---
+  duration_ms: 81.987792
+  type: 'test'
+  ...
+# Subtest: failed save retains the typed draft and shows the editor save error
+ok 2 - failed save retains the typed draft and shows the editor save error
+  ---
+  duration_ms: 10.413542
+  type: 'test'
+  ...
+# Subtest: pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+ok 3 - pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+  ---
+  duration_ms: 15.403542
+  type: 'test'
+  ...
+# Subtest: saving a shortcut preserves the current command argument password draft
+not ok 4 - saving a shortcut preserves the current command argument password draft
+  ---
+  duration_ms: 10.59675
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-renderer.test.ts:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + ''
+    - 'private-fixture-only'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'private-fixture-only'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-renderer.test.ts:112:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: saving a shortcut keeps the running extension form mounted and accepts later patches
+not ok 5 - saving a shortcut keeps the running extension form mounted and accepts later patches
+  ---
+  duration_ms: 12.523167
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-renderer.test.ts:115:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - HTMLInputElement {
+    -   Symbol(SameObject caches): [Object: null prototype] {
+    -     attributes: NamedNodeMap {}
+    -   }
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-renderer.test.ts:130:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 441.012917

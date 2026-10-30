@@ -8,6 +8,9 @@ import type { UserRaycastInstalledInventory } from './user-raycast-install.ts'
 import { snapshotLauncherCommandAliases, type LauncherCommandAlias } from './launcher-command-aliases.ts'
 import { isUserRaycastCommandAliasSettings, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
 import type { createLauncherCommandAliasStore } from './launcher-command-alias-store.ts'
+import type { createLauncherCommandShortcutStore } from './launcher-command-shortcut-store.ts'
+import { snapshotLauncherCommandShortcuts } from './launcher-command-shortcuts.ts'
+import { snapshotUserRaycastCommandShortcutSettings, snapshotUserRaycastCommandShortcutUpdate, type UserRaycastCommandShortcutSetting, type UserRaycastCommandShortcutUpdate } from './user-raycast-command-shortcut-contract.ts'
 import type { createLauncherCommandVisibilityStore } from './launcher-command-visibility-store.ts'
 import { isUserRaycastCommandVisibilitySettings, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 import type { createLauncherCommandSettingsRetirement } from './launcher-command-settings-retirement.ts'
@@ -32,6 +35,7 @@ export class UserRaycastInstallSelection {
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: (reason?: 'preferences') => Promise<void>; blocked: () => boolean;
     onIdle?: () => void;
     commandAliases?: ReturnType<typeof createLauncherCommandAliasStore>; commandVisibility?: ReturnType<typeof createLauncherCommandVisibilityStore>;
+    commandShortcuts?: ReturnType<typeof createLauncherCommandShortcutStore>;
     retireCommandSettings?: ReturnType<typeof createLauncherCommandSettingsRetirement>; launcherVisibility?: ReturnType<typeof createLauncherInstalledCommandVisibilityStore>;
     savedTextActions?: ReturnType<typeof createLauncherCommandFallbackStore>; extensionAppearance?: ReturnType<typeof createLauncherExtensionAppearanceStore> }>
   constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
@@ -77,6 +81,23 @@ export class UserRaycastInstallSelection {
       catch { result = { ...result, launcherVisibilityError: 'Launcher visibility could not be read. Reload the extension details.' } }
     }
     if (status.installed) {
+      if (this.options.commandShortcuts) {
+        try {
+          const saved = snapshotLauncherCommandShortcuts(this.options.commandShortcuts.read())
+          if (!saved || !selectedInventory || selectedInventory.candidate.digest !== status.digest) throw Error('Command shortcut identity changed')
+          const choices = new Map(saved.filter(row => row.installationId === selected.id).map(row => [row.command, row]))
+          const rows = new Map<string, UserRaycastCommandShortcutSetting>()
+          for (const command of selectedInventory.commands) if (command.launch) rows.set(command.command, {
+            command: command.command, title: command.launch.title, accelerator: choices.get(command.command)?.accelerator ?? '', canAssign: true,
+          })
+          for (const choice of choices.values()) if (!rows.has(choice.command)) rows.set(choice.command, {
+            command: choice.command, title: choice.command, accelerator: choice.accelerator, canAssign: false,
+          })
+          const commandShortcuts = snapshotUserRaycastCommandShortcutSettings([...rows.values()])
+          if (!commandShortcuts) throw Error('Command shortcuts are unavailable')
+          result = { ...result, commandShortcuts }
+        } catch { result = { ...result, commandShortcutError: 'Command shortcuts could not be read. Reload the extension details.' } }
+      }
       if (this.options.extensionAppearance) {
         try {
           const saved = this.options.extensionAppearance.read().find(row => row.installationId === selected.id)
@@ -225,6 +246,39 @@ export class UserRaycastInstallSelection {
       await this.options.commandAliases.write(next, () => { try { current(); return true } catch { return false } }, aliases)
       current()
       return this.state(isCurrent)
+    })
+  }
+  updateCommandShortcut(value: UserRaycastCommandShortcutUpdate, isCurrent: () => boolean): Promise<void> {
+    const request = snapshotUserRaycastCommandShortcutUpdate(value)
+    if (!request) return Promise.reject(Error('Invalid command shortcut'))
+    return this.change(async () => {
+      if (!this.options.commandShortcuts) throw Error('Command shortcuts are unavailable')
+      const current = () => {
+        this.current(isCurrent)
+        const { install } = this.target({ id: request.id, digest: request.digest }, true), inventory = install.inventory()
+        if (!inventory || inventory.candidate.digest !== request.digest || request.accelerator
+          && !inventory.commands.some(command => command.command === request.command && command.launch)) throw Error('The installed command changed. Reload its shortcuts.')
+      }
+      current()
+      const previous = snapshotLauncherCommandShortcuts(this.options.commandShortcuts.read())
+      if (!previous) throw Error('Command shortcuts could not be read. Reload the extension details.')
+      const index = previous.findIndex(row => row.installationId === request.id && row.command === request.command)
+      if ((previous[index]?.accelerator ?? '') !== request.previousAccelerator) throw Error('This shortcut changed. Reload it before saving.')
+      if (!request.accelerator && index < 0) {
+        const { install } = this.target({ id: request.id, digest: request.digest }, true)
+        if (!install.inventory()?.commands.some(command => command.command === request.command && command.launch)) throw Error('The installed command changed. Reload its shortcuts.')
+        return
+      }
+      const next = [...previous]
+      if (request.accelerator) {
+        const choice = { installationId: request.id, command: request.command, accelerator: request.accelerator }
+        if (index < 0) next.push(choice)
+        else next[index] = choice
+      } else next.splice(index, 1)
+      const choices = snapshotLauncherCommandShortcuts(next)
+      if (!choices) throw Error('This shortcut is already assigned, or too many shortcuts are saved.')
+      await this.options.commandShortcuts.write(choices, () => { try { current(); return true } catch { return false } }, previous)
+      current()
     })
   }
   private async change<T>(operation: () => Promise<T>): Promise<T> {

@@ -1,0 +1,187 @@
+[
+  {
+    "path": "receipts/shortcut-editor-component-behavior-red.tap",
+    "bytes": 4394,
+    "sha256": "d268a765a953e65041c23a3febf641947fa95dd2e4b6731e4f7ddd377469de40"
+  },
+  {
+    "path": "receipts/shortcut-editor-component-green.tap",
+    "bytes": 592,
+    "sha256": "9d3ef0ba609d5191525bf49c7e3b6ec993c3ccc57783b81e80f8d35eaa36bdf8"
+  },
+  {
+    "path": "receipts/shortcut-editor-component-red.tap",
+    "bytes": 4381,
+    "sha256": "a6fce8060b4ad01ba23af0ee9bf6de4abd01e7e01d02c088952cc38e42c279dd"
+  },
+  {
+    "path": "receipts/shortcut-editor-contract-empty-status-green.tap",
+    "bytes": 1574,
+    "sha256": "621f36bd50f1a2e8e6989a31d829d7ecf439ad4a5f8da528ff7b380b408dd523"
+  },
+  {
+    "path": "receipts/shortcut-editor-contract-empty-status-red.tap",
+    "bytes": 4752,
+    "sha256": "1d8afc8330fe5d5f6923e2d8684a10c913994316619689ea020e314c94575eff"
+  },
+  {
+    "path": "receipts/shortcut-editor-contract-green-final.tap",
+    "bytes": 1573,
+    "sha256": "c956d5d09975bac24ba8d4726ff6d011a10bd0c4476abc3de83c8bc762f9bfe9"
+  },
+  {
+    "path": "receipts/shortcut-editor-contract-green.tap",
+    "bytes": 1573,
+    "sha256": "630dd3f4b53870a9abfe009d989855c7cc13ea5edb962baf2f7a02b325415699"
+  },
+  {
+    "path": "receipts/shortcut-editor-contract-red.tap",
+    "bytes": 5624,
+    "sha256": "9961ab1dee723d15fc85e8a5ad5011f2d006492db066eddf54b4ab7f7dea9a9e"
+  },
+  {
+    "path": "receipts/shortcut-editor-ipc-disposal-green.tap",
+    "bytes": 562,
+    "sha256": "4698808d87d6f67fef7c2facca59d64f285c673d73b81e2a21451031ace4d864"
+  },
+  {
+    "path": "receipts/shortcut-editor-ipc-disposal-red.tap",
+    "bytes": 1097,
+    "sha256": "9ab0127cae6e9ae23efa30a2e837249b574a47fc5b6d3d2336a5d1b78b53c028"
+  },
+  {
+    "path": "receipts/shortcut-editor-ipc-green.tap",
+    "bytes": 337,
+    "sha256": "747283b85280eb70deaeb4da49a95964801ab2e90de9eaca63680300f2db3c2d"
+  },
+  {
+    "path": "receipts/shortcut-editor-ipc-red.tap",
+    "bytes": 1113,
+    "sha256": "bd7fc84f23b9e9b9dddcfebf964a2e0e50e0c028a703623a56a9c69271eccb27"
+  },
+  {
+    "path": "receipts/shortcut-editor-main-settled-green.tap",
+    "bytes": 871,
+    "sha256": "2691a81241fd80044f389be6778cad5dead0e9d85c3191f6f1764a44617bdf2e"
+  },
+  {
+    "path": "receipts/shortcut-editor-main-settled-red.tap",
+    "bytes": 1001,
+    "sha256": "d2d27c909f7d57a707c9b9a17de24cec94ac5bc1653aaa15d9736b5b0dafcff1"
+  },
+  {
+    "path": "receipts/shortcut-editor-parent-final-after-review.tap",
+    "bytes": 98932,
+    "sha256": "61a533ae9d936ee5c6e89551ba6fe56f77167d4c06cb8b1d214e994eb424b221"
+  },
+  {
+    "path": "receipts/shortcut-editor-parent-final-selection.json",
+    "bytes": 3613,
+    "sha256": "368df8afc1b2cdf80794426e3c5413f653963cc94b06d510828d4b37eb93347e"
+  },
+  {
+    "path": "receipts/shortcut-editor-parent-final.tap",
+    "bytes": 98467,
+    "sha256": "96b682b21dec10e1504594a3f6655e6027124a7cfd6680b50c552798b6e30b69"
+  },
+  {
+    "path": "receipts/shortcut-editor-parent-impact-first.tap",
+    "bytes": 26872,
+    "sha256": "a770227de5bf85a9e98179d360c9d74c8025f0c570477a10f13b283b6feeeae6"
+  },
+  {
+    "path": "receipts/shortcut-editor-parent-typecheck-after-review.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/shortcut-editor-parent-typecheck.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/shortcut-editor-preload-green-final.tap",
+    "bytes": 1501,
+    "sha256": "3a1409f0b69444bb99a28583cd5d8bd0af80200c66f052b449ccc315e00bcd26"
+  },
+  {
+    "path": "receipts/shortcut-editor-preload-green.tap",
+    "bytes": 1509,
+    "sha256": "bcca3deef946141aef1970303811a70860b9fcdc773a0813c3f51e9c1125d01c"
+  },
+  {
+    "path": "receipts/shortcut-editor-preload-red.tap",
+    "bytes": 4294,
+    "sha256": "07295e44211c84c8bf5f2d94f06dbcfc5e8c11d0ab9d2437ebcd97e6dcf29e4b"
+  },
+  {
+    "path": "receipts/shortcut-editor-renderer-green.tap",
+    "bytes": 483,
+    "sha256": "e6c353fd56b2040a5a50f155a973939a12936733f43b767100e869416111edf4"
+  },
+  {
+    "path": "receipts/shortcut-editor-renderer-parent-strengthened.tap",
+    "bytes": 873,
+    "sha256": "9bbe675d08afd1fb0464d089557d6947ad67ae108d9ef7f2979ece57362f4cb4"
+  },
+  {
+    "path": "receipts/shortcut-editor-renderer-red.tap",
+    "bytes": 2245,
+    "sha256": "bbfc54a98489d40686ae214a81fca97f2097c4138049c1ef93e5ec52f6ff0b8b"
+  },
+  {
+    "path": "receipts/shortcut-editor-retained-view-green.tap",
+    "bytes": 1330,
+    "sha256": "05ffc955363093316a73e9e0ebed5d052fda982677329d8192753190f953983a"
+  },
+  {
+    "path": "receipts/shortcut-editor-retained-view-red.tap",
+    "bytes": 2761,
+    "sha256": "a638ddb37660ffe2c772952b29d869e97f6f38b9808ce2337e8a769c7a103087"
+  },
+  {
+    "path": "receipts/shortcut-editor-roundtrip-green.tap",
+    "bytes": 1222,
+    "sha256": "2fb4afff35df94e5b3d5a7c50fce9b1bc2acb64f012a6725e56153b818da8965"
+  },
+  {
+    "path": "receipts/shortcut-editor-selection-setter-corrected-red.tap",
+    "bytes": 5747,
+    "sha256": "b2f6bfdc38c018006ddc6271fd8e659a24ee1b82f51ccdf4244dff0c51b884c1"
+  },
+  {
+    "path": "receipts/shortcut-editor-selection-setter-green.tap",
+    "bytes": 3195,
+    "sha256": "3f103304fe7dbb272f79e2ed2df3ac998f9fd344798ee5d81aa66c0548953a03"
+  },
+  {
+    "path": "receipts/shortcut-editor-selection-setter-red.tap",
+    "bytes": 5747,
+    "sha256": "feeedaad950d32d8b95fba10341156c0f04fb34aaf1e7f6ff9c4fd5e854beb3f"
+  },
+  {
+    "path": "receipts/shortcut-editor-selection-state-green.tap",
+    "bytes": 1893,
+    "sha256": "31a2a42a209dd2e12142d9cf4f23738465dfb2d88d036e96e831fbb6e572110d"
+  },
+  {
+    "path": "receipts/shortcut-editor-selection-state-red.tap",
+    "bytes": 1837,
+    "sha256": "cb24a10bac9f2c68e6ab66e9ff10134890b73bb81fbccf3db5b2da856d76c981"
+  },
+  {
+    "path": "receipts/shortcut-editor-status-green.tap",
+    "bytes": 3445,
+    "sha256": "be1b4821257406f659d74a3d7c3b96e7498f7569ece8542aa9712b9396c4eeda"
+  },
+  {
+    "path": "receipts/shortcut-editor-status-red.tap",
+    "bytes": 1379,
+    "sha256": "459922a55867f95888315326855c43911c21be6113b641d05842b63efbcfa626"
+  },
+  {
+    "path": "receipts/shortcut-editor-independent-ui-review.tap",
+    "bytes": 2461,
+    "sha256": "b786b1232db6af73040396bd0e2f189db85a5b8f829f5f05db1f241b696a56bf"
+  }
+]

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: normalizes assigned shortcuts and clears the exact saved binding
+ok 1 - normalizes assigned shortcuts and clears the exact saved binding
+  ---
+  duration_ms: 40.932333
+  type: 'test'
+  ...
+# Subtest: rejects reserved and malformed input without dispatching; status labels and orphan clearing are safe
+ok 2 - rejects reserved and malformed input without dispatching; status labels and orphan clearing are safe
+  ---
+  duration_ms: 7.353417
+  type: 'test'
+  ...
+# Subtest: blocked, uninstalled, and retired rows cannot dispatch saves
+ok 3 - blocked, uninstalled, and retired rows cannot dispatch saves
+  ---
+  duration_ms: 6.256333
+  type: 'test'
+  ...
+# Subtest: save rejection retains the draft; newer draft and server conflict require reload
+ok 4 - save rejection retains the draft; newer draft and server conflict require reload
+  ---
+  duration_ms: 5.776334
+  type: 'test'
+  ...
+# Subtest: pending refresh preserves focus and draft; identity changes retire late completion
+ok 5 - pending refresh preserves focus and draft; identity changes retire late completion
+  ---
+  duration_ms: 4.892917
+  type: 'test'
+  ...
+# Subtest: management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+ok 6 - management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+  ---
+  duration_ms: 85.391542
+  type: 'test'
+  ...
+# Subtest: failed save retains the typed draft and shows the editor save error
+ok 7 - failed save retains the typed draft and shows the editor save error
+  ---
+  duration_ms: 10.404541
+  type: 'test'
+  ...
+# Subtest: pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+ok 8 - pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+  ---
+  duration_ms: 15.133292
+  type: 'test'
+  ...
+# Subtest: saving a shortcut preserves the current command argument password draft
+ok 9 - saving a shortcut preserves the current command argument password draft
+  ---
+  duration_ms: 8.972125
+  type: 'test'
+  ...
+# Subtest: saving a shortcut keeps the running extension form mounted and accepts later patches
+ok 10 - saving a shortcut keeps the running extension form mounted and accepts later patches
+  ---
+  duration_ms: 12.018792
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 443.79975

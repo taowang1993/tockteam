@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 1 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 0.807417
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 2 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 1.355375
+  type: 'test'
+  ...
+# Subtest: updates one selected shortcut over its fixed channel with a copied frozen request and exact arity
+ok 3 - updates one selected shortcut over its fixed channel with a copied frozen request and exact arity
+  ---
+  duration_ms: 1.519
+  type: 'test'
+  ...
+# Subtest: rejects malformed or noncanonical edit input before IPC and never invokes accessors
+ok 4 - rejects malformed or noncanonical edit input before IPC and never invokes accessors
+  ---
+  duration_ms: 0.203
+  type: 'test'
+  ...
+# Subtest: requires a matching confirmed status and allows a missing row only when clearing
+ok 5 - requires a matching confirmed status and allows a missing row only when clearing
+  ---
+  duration_ms: 0.414417
+  type: 'test'
+  ...
+# Subtest: contains Host failures behind a generic confirmation message
+ok 6 - contains Host failures behind a generic confirmation message
+  ---
+  duration_ms: 0.150541
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.928

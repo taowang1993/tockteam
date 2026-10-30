@@ -1,0 +1,51 @@
+TAP version 13
+# Subtest: shortcut display reports only the matching acquired binding and keeps metadata immutable
+not ok 1 - shortcut display reports only the matching acquired binding and keeps metadata immutable
+  ---
+  duration_ms: 0.983125
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-state.test.ts:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   undefined,
+    +   undefined,
+    +   undefined,
+    +   undefined,
+    +   undefined
+    -   'registered',
+    -   'paused',
+    -   'unassigned',
+    -   'inactive',
+    -   'unavailable'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'registered'
+    1: 'paused'
+    2: 'unassigned'
+    3: 'inactive'
+    4: 'unavailable'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-state.test.ts:24:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52.983792

@@ -40,6 +40,7 @@ import { USER_RAYCAST_EXTENSION_APPEARANCE_IPC, snapshotUserRaycastExtensionAppe
 import { snapshotLauncherExtensionAppearance, type LauncherExtensionAppearance } from './launcher-extension-appearances.ts'
 import { USER_RAYCAST_SYMBOL_PICKER_IPC, snapshotUserRaycastSymbolCatalogRequest, snapshotUserRaycastSymbolCatalogPage, snapshotUserRaycastSymbolPreview, type UserRaycastSymbolCatalogRequest, type UserRaycastSymbolCatalogPage, type UserRaycastSymbolPreview } from './user-raycast-symbol-picker-contract.ts'
 import { LAUNCHER_COMMAND_SHORTCUT_IPC, snapshotLauncherCommandShortcutRequest, snapshotLauncherCommandShortcutViewEvent, type LauncherCommandShortcutOpenFrame, type LauncherCommandShortcutRequest, type LauncherCommandShortcutViewEvent } from './launcher-command-shortcut-contract.ts'
+import { USER_RAYCAST_COMMAND_SHORTCUT_IPC, snapshotUserRaycastCommandShortcutUpdate, type UserRaycastCommandShortcutUpdate } from './user-raycast-command-shortcut-contract.ts'
 
 type IpcInvoker = Readonly<{
   invoke: (channel: string, args?: unknown) => Promise<unknown>
@@ -79,6 +80,7 @@ export type LauncherPreloadBridge = Readonly<{
   commandShortcutRefresh: (request: LauncherCommandShortcutRequest) => Promise<LauncherCommandShortcutOpenFrame>
   commandShortcutDismiss: (request: LauncherCommandShortcutRequest) => Promise<void>
   onCommandShortcutView: (listener: (event: LauncherCommandShortcutViewEvent) => void) => () => void
+  userRaycastCommandShortcutUpdate: (request: UserRaycastCommandShortcutUpdate) => Promise<UserRaycastStatus>
   userRaycastChoose: () => Promise<UserRaycastCandidate | undefined>
   userRaycastSourcePrepare: (selection: Readonly<{ extensionId: string; command: string }>) => Promise<UserRaycastSourceCandidate>
   userRaycastSourceBuild: (digest: string) => Promise<UserRaycastStatus>
@@ -325,6 +327,18 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       const result = await ipcRenderer.invoke(USER_RAYCAST_COMMAND_ALIAS_IPC, request)
       if (!isUserRaycastStatus(result) || result.selectedId !== request.id || result.digest !== request.digest
         || result.commandAliases?.find(command => command.command === request.command)?.alias !== request.alias) throw Error('Invalid command nickname confirmation')
+      return result
+    },
+    userRaycastCommandShortcutUpdate: async (value: UserRaycastCommandShortcutUpdate, ...extra: unknown[]): Promise<UserRaycastStatus> => {
+      const request = snapshotUserRaycastCommandShortcutUpdate(value)
+      if (extra.length || !request) throw Error('Invalid command shortcut update')
+      let result: unknown
+      try { result = await ipcRenderer.invoke(USER_RAYCAST_COMMAND_SHORTCUT_IPC, request) }
+      catch { throw Error('Command shortcut could not be confirmed. Reload the extension details and try again.') }
+      if (!isUserRaycastStatus(result) || result.selectedId !== request.id || result.digest !== request.digest
+        || !Object.hasOwn(result, 'commandShortcuts') || !Array.isArray(result.commandShortcuts)) throw Error('Invalid command shortcut confirmation')
+      const confirmed = result.commandShortcuts.find(row => row.command === request.command)
+      if (confirmed ? confirmed.accelerator !== request.accelerator : request.accelerator !== '') throw Error('Invalid command shortcut confirmation')
       return result
     },
     userRaycastSymbolCatalog: async (value: UserRaycastSymbolCatalogRequest, ...extra: unknown[]): Promise<UserRaycastSymbolCatalogPage> => {

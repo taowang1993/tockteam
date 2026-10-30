@@ -7,6 +7,7 @@ import { registerLauncherOwnedIpcHandlers } from './launcher-window-ipc.ts'
 import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
 import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
+import { USER_RAYCAST_COMMAND_SHORTCUT_IPC, snapshotUserRaycastCommandShortcutUpdate, type UserRaycastCommandShortcutUpdate } from './user-raycast-command-shortcut-contract.ts'
 import { LauncherCommandSettingsRecoveryError, LAUNCHER_COMMAND_SETTINGS_RECOVERY_MESSAGE } from './launcher-command-settings-retirement.ts'
 import { USER_RAYCAST_COMMAND_VISIBILITY_IPC, snapshotUserRaycastCommandVisibilityUpdate, type UserRaycastCommandVisibilityUpdate } from './user-raycast-command-visibility-contract.ts'
 import { USER_RAYCAST_EXTENSION_VISIBILITY_IPC, snapshotUserRaycastExtensionVisibilityUpdate, type UserRaycastExtensionVisibilityUpdate } from './user-raycast-extension-visibility-contract.ts'
@@ -30,6 +31,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
   close: (owner: UserRaycastOwner) => Promise<void>
   commandAliasUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandAliasUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
+  commandShortcutUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandShortcutUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   commandVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   extensionVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastExtensionVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   launcherVisibilityUpdate?: (owner: UserRaycastOwner, request: UserRaycastLauncherVisibilityUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
@@ -45,8 +47,10 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   preferencesPresented?: (owner: UserRaycastOwner, request: UserRaycastPreferencePresented) => void
   preferencesDismiss?: (owner: UserRaycastOwner, request: UserRaycastPreferenceDismiss) => void | Promise<void>
 }>): () => void {
+  let disposed = false
   const noArgs = (name: string, extra: unknown[]): void => { if (extra.length) throw new Error(`${name} accepts no arguments`) }
   const assertOwner = (event: unknown, owner: UserRaycastOwner): void => {
+    if (disposed) throw Error('Extension IPC is unavailable')
     if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId) throw new Error('Extension owner changed')
   }
   const readState = async (event: unknown, owner: UserRaycastOwner): Promise<UserRaycastStatus> => {
@@ -64,7 +68,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     if (state.installed && state.selectedId === request.id && state.digest === request.digest) return true
     try { return args.preferencesTarget?.(owner, request) === true } catch { return false }
   }
-  return registerLauncherOwnedIpcHandlers(args.ipcMain, [
+  const dispose = registerLauncherOwnedIpcHandlers(args.ipcMain, [
     [USER_RAYCAST_SYMBOL_PICKER_IPC.catalog, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastSymbolCatalogRequest(raw)
       if (extra.length || !request || !args.symbolCatalog) throw Error('Invalid symbol catalog request')
@@ -177,6 +181,21 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       assertOwner(event, owner)
       if (!isUserRaycastStatus(next) || next.selectedId !== request.id || next.digest !== request.digest
         || next.commandAliases?.find(command => command.command === request.command)?.alias !== request.alias) throw Error('Command nickname changed before confirmation')
+      return next
+    }],
+    [USER_RAYCAST_COMMAND_SHORTCUT_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastCommandShortcutUpdate(raw)
+      if (extra.length || !request || !args.commandShortcutUpdate) throw Error('Invalid command shortcut update')
+      const state = await readState(event, owner), command = state.commandShortcuts?.find(command => command.command === request.command)
+      if (!state.installed || state.selectedId !== request.id || state.digest !== request.digest || !command
+        || command.accelerator !== request.previousAccelerator || request.accelerator && !command.canAssign) throw Error('The command shortcut changed. Reload the extension details.')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let next: UserRaycastStatus
+      try { next = await args.commandShortcutUpdate(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('Command shortcut could not be saved. Reload the extension details and try again.') }
+      assertOwner(event, owner)
+      if (!isUserRaycastStatus(next) || next.selectedId !== request.id || next.digest !== request.digest || !next.commandShortcuts
+        || (next.commandShortcuts.find(command => command.command === request.command)?.accelerator ?? '') !== request.accelerator) throw Error('Command shortcut changed before confirmation')
       return next
     }],
     ...(['applied', 'dismiss'] as const).map((kind): [string, LauncherIpcHandler] => [USER_RAYCAST_PREFERENCE_IPC[kind], async (event: unknown, raw: unknown, ...extra: unknown[]) => {
@@ -326,4 +345,5 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       return Object.freeze({ ok: true as const })
     }],
   ])
+  return () => { if (!disposed) { disposed = true; dispose() } }
 }

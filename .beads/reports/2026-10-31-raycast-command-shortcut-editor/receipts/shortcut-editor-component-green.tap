@@ -1,0 +1,13 @@
+✔ normalizes assigned shortcuts and clears the exact saved binding (39.411083ms)
+✔ rejects reserved and malformed input without dispatching; status labels and orphan clearing are safe (7.626917ms)
+✔ blocked, uninstalled, and retired rows cannot dispatch saves (6.621791ms)
+✔ save rejection retains the draft; newer draft and server conflict require reload (6.321125ms)
+✔ pending refresh preserves focus and draft; identity changes retire late completion (5.193584ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.859542

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+ok 1 - management view saves canonical shortcut through the finite bridge, then clears and removes an unavailable binding
+  ---
+  duration_ms: 78.219083
+  type: 'test'
+  ...
+# Subtest: failed save retains the typed draft and shows the editor save error
+ok 2 - failed save retains the typed draft and shows the editor save error
+  ---
+  duration_ms: 14.170792
+  type: 'test'
+  ...
+# Subtest: pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+ok 3 - pending repaint preserves shortcut and alias drafts; disposal retires the old confirmation
+  ---
+  duration_ms: 19.176958
+  type: 'test'
+  ...
+# Subtest: saving a shortcut preserves the current command argument password draft
+ok 4 - saving a shortcut preserves the current command argument password draft
+  ---
+  duration_ms: 14.49475
+  type: 'test'
+  ...
+# Subtest: saving a shortcut keeps the running extension form mounted and accepts later patches
+ok 5 - saving a shortcut keeps the running extension form mounted and accepts later patches
+  ---
+  duration_ms: 12.913125
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 477.447875

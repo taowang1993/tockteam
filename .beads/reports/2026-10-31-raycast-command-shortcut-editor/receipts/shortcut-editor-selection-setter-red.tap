@@ -1,0 +1,141 @@
+TAP version 13
+# Subtest: selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+ok 1 - selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+  ---
+  duration_ms: 104.759708
+  type: 'test'
+  ...
+# Subtest: the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+not ok 2 - the selected shortcut editor sets, changes and clears only its command while preserving order and disabled state
+  ---
+  duration_ms: 93.025042
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    selection exposes its validated command shortcut setter
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    updateShortcut (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:34:10)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:70:9)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+not ok 3 - the setter rejects stale state, owner loss, unavailable commands and duplicate accelerators before persistence
+  ---
+  duration_ms: 76.39475
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    selection exposes its validated command shortcut setter
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    updateShortcut (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:34:10)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:95:56)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: a saved orphan can be cleared but cannot be assigned a new shortcut
+not ok 4 - a saved orphan can be cleared but cannot be assigned a new shortcut
+  ---
+  duration_ms: 73.884334
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    selection exposes its validated command shortcut setter
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    updateShortcut (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:34:10)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:105:24)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: failed persistence and owner loss during a queued write preserve prior choices
+not ok 5 - failed persistence and owner loss during a queued write preserve prior choices
+  ---
+  duration_ms: 80.172209
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:111:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    selection exposes its validated command shortcut setter
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    updateShortcut (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:34:10)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:121:24)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+not ok 6 - shortcut metadata rereads saved choices and corrupt shortcut settings do not block management state
+  ---
+  duration_ms: 79.350792
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:137:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    selection exposes its validated command shortcut setter
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    updateShortcut (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:34:10)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:139:9)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 599.12875

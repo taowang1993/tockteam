@@ -11,6 +11,7 @@ import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from '../src/user-raycast-install-selection.ts'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
 import { createLauncherCommandAliasStore } from '../src/launcher-command-alias-store.ts'
+import { createLauncherCommandShortcutStore } from '../src/launcher-command-shortcut-store.ts'
 import { LAUNCHER_COMMAND_ALIAS_SETTING } from '../src/launcher-command-aliases.ts'
 import { LAUNCHER_COMMAND_SHORTCUT_SETTING } from '../src/launcher-command-shortcuts.ts'
 import { createLauncherCommandShortcutRegistrations } from '../src/launcher-command-shortcut-registrations.ts'
@@ -39,7 +40,7 @@ for (const failure of [false, true]) test(`a ${failure ? 'failed' : 'successful'
     repository: { getSetting: repository.getSetting.bind(repository), updateSetting: async (...args: Parameters<LauncherPersistenceRepository['updateSetting']>) => {
       writes++; if (failure) throw Error('private settings write failure'); await repository!.updateSetting(...args)
     } },
-    LAUNCHER_COMMAND_SHORTCUT_SETTING, UserRaycastInstallSelection, createLauncherCommandAliasStore,
+    LAUNCHER_COMMAND_SHORTCUT_SETTING, UserRaycastInstallSelection, createLauncherCommandAliasStore, createLauncherCommandShortcutStore,
     createLauncherCommandVisibilityStore: () => undefined, createLauncherCommandSettingsRetirement: () => undefined,
     createLauncherInstalledCommandVisibilityStore: () => undefined, createLauncherExtensionAppearanceStore: () => undefined,
     appendLog: () => {}, clearCommandShortcutAvailability: () => { throw Error('nickname must not clear installed availability') },

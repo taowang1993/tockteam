@@ -1,0 +1,90 @@
+TAP version 13
+# Subtest: updates one selected shortcut over its fixed channel with a copied frozen request and exact arity
+not ok 1 - updates one selected shortcut over its fixed channel with a copied frozen request and exact arity
+  ---
+  duration_ms: 0.651667
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:25:1'
+  failureType: 'testCodeFailure'
+  error: 'bridge.userRaycastCommandShortcutUpdate is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:30:35)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: rejects malformed or noncanonical edit input before IPC and never invokes accessors
+not ok 2 - rejects malformed or noncanonical edit input before IPC and never invokes accessors
+  ---
+  duration_ms: 0.151291
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:46:1'
+  failureType: 'testCodeFailure'
+  error: 'method is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:54:33
+    waitForActual (node:assert:632:21)
+    strict.rejects (node:assert:769:31)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:54:19)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: requires a matching confirmed status and allows a missing row only when clearing
+not ok 3 - requires a matching confirmed status and allows a missing row only when clearing
+  ---
+  duration_ms: 0.097917
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:59:1'
+  failureType: 'testCodeFailure'
+  error: 'bridge.userRaycastCommandShortcutUpdate is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:69:48
+    waitForActual (node:assert:632:21)
+    strict.rejects (node:assert:769:31)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:69:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: contains Host failures behind a generic confirmation message
+not ok 4 - contains Host failures behind a generic confirmation message
+  ---
+  duration_ms: 0.079459
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:77:1'
+  failureType: 'testCodeFailure'
+  error: 'bridge.userRaycastCommandShortcutUpdate is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-preload.test.ts:79:40)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 77.709375

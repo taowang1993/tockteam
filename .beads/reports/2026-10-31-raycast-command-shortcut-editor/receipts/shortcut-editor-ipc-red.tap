@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: only the current selected command shortcut can be edited through owned IPC
+not ok 1 - only the current selected command shortcut can be edited through owned IPC
+  ---
+  duration_ms: 1.016541
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-ipc.test.ts:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the selected command shortcut has a finite owned write channel
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-ipc.test.ts:33:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.429125

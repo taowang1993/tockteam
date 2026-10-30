@@ -221,6 +221,8 @@ import { createLauncherCommandVisibilityStore } from './launcher-command-visibil
 import { createLauncherCommandSettingsRetirement, formatLauncherCommandSettingsRecoveryError } from './launcher-command-settings-retirement.ts'
 import { createLauncherInstalledCommandVisibilityStore } from './launcher-installed-command-visibility-store.ts'
 import { createLauncherCommandFallbackStore } from './launcher-command-fallback-store.ts'
+import { createLauncherCommandShortcutStore } from './launcher-command-shortcut-store.ts'
+import { projectUserRaycastCommandShortcutState } from './user-raycast-command-shortcut-state.ts'
 import { LAUNCHER_COMMAND_SHORTCUT_SETTING } from './launcher-command-shortcuts.ts'
 import { createLauncherCommandShortcutRegistrations } from './launcher-command-shortcut-registrations.ts'
 import { createLauncherCommandShortcutIntents, USER_RAYCAST_SHORTCUT_HANDLER, type LauncherCommandShortcutOwner } from './launcher-command-shortcut-intents.ts'
@@ -2623,6 +2625,7 @@ function initializeLauncher(): void {
     })
     userRaycastSelection = new UserRaycastInstallSelection({ catalog: userRaycastCatalog,
       onIdle: syncCommandShortcuts,
+      commandShortcuts: createLauncherCommandShortcutStore(repository, commandSettingsOperations),
       close: async reason => { if (reason === 'preferences') syncCommandShortcuts(); else clearCommandShortcutAvailability(); await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
       commandAliases: createLauncherCommandAliasStore(repository, commandSettingsOperations),
       commandVisibility: createLauncherCommandVisibilityStore(repository, commandSettingsOperations),
@@ -3497,6 +3500,8 @@ function initializeLauncher(): void {
       }
     },
   })
+  const presentCommandShortcuts = (state: UserRaycastStatus): UserRaycastStatus => state.commandShortcuts
+    ? projectUserRaycastCommandShortcutState(state, commandShortcutRegistrations?.states() ?? []) : state
   const userRaycastState = async (snapshot?: UserRaycastStatus, isCurrent: () => boolean = () => true) => {
     const generation = launcherOwnerGeneration
     const current = () => !quitting && generation === launcherOwnerGeneration && isCurrent()
@@ -3504,7 +3509,8 @@ function initializeLauncher(): void {
     const status = snapshot ?? await userRaycastSelection?.state(current) ?? { digest: '', enabled: false, hasPrevious: false, installed: false }
     if (!current()) throw new Error('Extension state owner changed')
     const sourceCandidate = userRaycastRegistry?.inspect()
-    return sourceCandidate ? { ...status, sourceCandidate } : status
+    const presented = presentCommandShortcuts(status)
+    return sourceCandidate ? { ...presented, sourceCandidate } : presented
   }
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
@@ -3524,33 +3530,40 @@ function initializeLauncher(): void {
     extensionAppearanceUpdate: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Extension icon choices are unavailable')
       const generation = launcherOwnerGeneration
-      return userRaycastSelection.updateExtensionAppearance(request, () => generation === launcherOwnerGeneration && isCurrent())
+      return presentCommandShortcuts(await userRaycastSelection.updateExtensionAppearance(request, () => generation === launcherOwnerGeneration && isCurrent()))
     },
     savedTextActionRemove: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Saved text actions are unavailable')
       const generation = launcherOwnerGeneration
-      return userRaycastSelection.removeSavedTextAction(request, () => generation === launcherOwnerGeneration && isCurrent())
+      return presentCommandShortcuts(await userRaycastSelection.removeSavedTextAction(request, () => generation === launcherOwnerGeneration && isCurrent()))
     },
     launcherVisibilityUpdate: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Launcher visibility is unavailable')
       const generation = launcherOwnerGeneration
-      return userRaycastSelection.updateLauncherVisibility(request, () => generation === launcherOwnerGeneration && isCurrent())
+      return presentCommandShortcuts(await userRaycastSelection.updateLauncherVisibility(request, () => generation === launcherOwnerGeneration && isCurrent()))
     },
     extensionVisibilityUpdate: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Extension visibility is unavailable')
       const generation = launcherOwnerGeneration
-      return userRaycastSelection.updateExtensionVisibility(request, () => generation === launcherOwnerGeneration && isCurrent())
+      return presentCommandShortcuts(await userRaycastSelection.updateExtensionVisibility(request, () => generation === launcherOwnerGeneration && isCurrent()))
     },
     getState: isCurrent => userRaycastState(undefined, isCurrent),
     commandVisibilityUpdate: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Command visibility is unavailable')
       const generation = launcherOwnerGeneration
-      return userRaycastSelection.updateCommandVisibility(request, () => generation === launcherOwnerGeneration && isCurrent())
+      return presentCommandShortcuts(await userRaycastSelection.updateCommandVisibility(request, () => generation === launcherOwnerGeneration && isCurrent()))
     },
     commandAliasUpdate: async (_owner, request, isCurrent) => {
       if (!userRaycastSelection) throw Error('Command nicknames are unavailable')
       const generation = launcherOwnerGeneration
-      return userRaycastSelection.updateCommandAlias(request, () => generation === launcherOwnerGeneration && isCurrent())
+      return presentCommandShortcuts(await userRaycastSelection.updateCommandAlias(request, () => generation === launcherOwnerGeneration && isCurrent()))
+    },
+    commandShortcutUpdate: async (_owner, request, isCurrent) => {
+      if (!userRaycastSelection) throw Error('Command shortcuts are unavailable')
+      const generation = launcherOwnerGeneration
+      const current = () => generation === launcherOwnerGeneration && isCurrent()
+      await userRaycastSelection.updateCommandShortcut(request, current)
+      return userRaycastState(undefined, current)
     },
     preferencesTarget: (owner, request) => userRaycastSelection?.hasPreferencesEditor(owner.webContentsId, request) === true,
     preferencesPresented: (owner, request) => {

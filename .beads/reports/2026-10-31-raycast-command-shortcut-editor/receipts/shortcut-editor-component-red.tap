@@ -1,0 +1,70 @@
+$ .stage/node-runtime/bin/node --experimental-strip-types --test tests/launcher-user-raycast-command-shortcuts.test.ts
+✖ normalizes assigned shortcuts and clears the exact saved binding (33.691291ms)
+✖ rejects reserved and malformed input without dispatching; status labels and orphan clearing are safe (3.821625ms)
+✖ blocked, uninstalled, and retired rows cannot dispatch saves (3.003875ms)
+✖ save rejection retains the draft; newer draft and server conflict require reload (2.804666ms)
+✖ pending refresh preserves focus and draft; identity changes retire late completion (2.840125ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 300.429834
+
+✖ failing tests:
+
+test at tests/launcher-user-raycast-command-shortcuts.test.ts:21:1
+✖ normalizes assigned shortcuts and clears the exact saved binding (33.691291ms)
+  TypeError: Cannot set properties of null (setting 'value')
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-user-raycast-command-shortcuts.test.ts:23:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests/launcher-user-raycast-command-shortcuts.test.ts:34:1
+✖ rejects reserved and malformed input without dispatching; status labels and orphan clearing are safe (3.821625ms)
+  TypeError: Cannot set properties of null (setting 'value')
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-user-raycast-command-shortcuts.test.ts:37:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/launcher-user-raycast-command-shortcuts.test.ts:56:1
+✖ blocked, uninstalled, and retired rows cannot dispatch saves (3.003875ms)
+  TypeError: Cannot read properties of null (reading 'disabled')
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-user-raycast-command-shortcuts.test.ts:60:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/launcher-user-raycast-command-shortcuts.test.ts:72:1
+✖ save rejection retains the draft; newer draft and server conflict require reload (2.804666ms)
+  TypeError: Cannot set properties of null (setting 'value')
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-user-raycast-command-shortcuts.test.ts:75:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/launcher-user-raycast-command-shortcuts.test.ts:91:1
+✖ pending refresh preserves focus and draft; identity changes retire late completion (2.840125ms)
+  TypeError: Cannot read properties of null (reading 'focus')
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-user-raycast-command-shortcuts.test.ts:94:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+EXIT=1

@@ -1,0 +1,67 @@
+TAP version 13
+# Subtest: selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+not ok 1 - selected shortcut settings include assignable commands and removable unavailable choices without enabling or selecting them
+  ---
+  duration_ms: 108.992292
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + undefined
+    - [
+    -   {
+    -     accelerator: 'Command+Alt+R',
+    -     canAssign: true,
+    -     command: 'run',
+    -     title: 'First Command'
+    -   },
+    -   {
+    -     accelerator: '',
+    -     canAssign: true,
+    -     command: 'later',
+    -     title: 'Second Command'
+    -   },
+    -   {
+    -     accelerator: 'Command+Alt+M',
+    -     canAssign: false,
+    -     command: 'removed',
+    -     title: 'removed'
+    -   }
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      command: 'run'
+      title: 'First Command'
+      accelerator: 'Command+Alt+R'
+      canAssign: true
+    1:
+      command: 'later'
+      title: 'Second Command'
+      accelerator: ''
+      canAssign: true
+    2:
+      command: 'removed'
+      title: 'removed'
+      accelerator: 'Command+Alt+M'
+      canAssign: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-command-shortcut-selection.test.ts:39:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 207.904042
