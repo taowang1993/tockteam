@@ -536,7 +536,9 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   }>): void => {
     const aliases = aliasMap(settings.commandAliases ?? [])
     if (aliases.size !== commandAliases.size || [...aliases].some(([id, alias]) => commandAliases.get(id) !== alias)) {
-      invalidate('Command nicknames changed')
+      ++indexGeneration
+      latestSearchToken = undefined
+      knownItemIds.clear()
     }
     excluded.clear()
     favorites.clear()

@@ -215,6 +215,7 @@ import { createLauncherSettingsOperations } from './launcher-settings-operations
 import { launcherSettingRequiresProviderRescan } from './launcher-setting-keys.ts'
 import { assertNoLauncherIpcArguments } from './launcher-window-contract.ts'
 import { createLauncherCoreSearch } from './launcher-core-search.ts'
+import { createLauncherCommandAliasStore } from './launcher-command-alias-store.ts'
 import { createLauncherLocalExtensions, resolveLauncherEnabledExtensionIds } from './launcher-local-extensions.ts'
 import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, LAUNCHER_LOCAL_EXTENSION_IDS } from './launcher-local-extension-config.ts'
 import type { LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'
@@ -2566,6 +2567,11 @@ function initializeLauncher(): void {
     userRaycastCatalog = new UserRaycastInstallCatalog({ root: join(app.getPath('userData'), 'launcher', 'user-raycast-catalog'), legacyRoot: join(app.getPath('userData'), 'launcher', 'user-raycast-install') })
     userRaycastSelection = new UserRaycastInstallSelection({ catalog: userRaycastCatalog,
       close: async () => { await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
+      commandAliases: createLauncherCommandAliasStore(repository, {
+        run: operation => runLauncherSettingsOperation(operation, { mutation: true }),
+        signal: () => launcherInvalidationController.signal,
+        changed: () => launcherPersistentSetsSync?.(),
+      }),
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({
@@ -3368,6 +3374,11 @@ function initializeLauncher(): void {
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     getState: isCurrent => userRaycastState(undefined, isCurrent),
+    commandAliasUpdate: async (_owner, request, isCurrent) => {
+      if (!userRaycastSelection) throw Error('Command nicknames are unavailable')
+      const generation = launcherOwnerGeneration
+      return userRaycastSelection.updateCommandAlias(request, () => generation === launcherOwnerGeneration && isCurrent())
+    },
     preferencesTarget: (owner, request) => userRaycastSelection?.hasPreferencesEditor(owner.webContentsId, request) === true,
     preferencesPresented: (owner, request) => {
       if (!userRaycastSelection) throw Error('Extension preferences are unavailable')

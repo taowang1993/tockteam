@@ -6,6 +6,7 @@ import type { LauncherIpcGuard, LauncherIpcMain, LauncherIpcHandler } from './la
 import { registerLauncherOwnedIpcHandlers } from './launcher-window-ipc.ts'
 import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
+import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
   guard: LauncherIpcGuard
@@ -20,6 +21,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   open: (owner: UserRaycastOwner, request?: UserRaycastOpenRequest) => Promise<void>
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
   close: (owner: UserRaycastOwner) => Promise<void>
+  commandAliasUpdate?: (owner: UserRaycastOwner, request: UserRaycastCommandAliasUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   preferencesGet?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => UserRaycastPreferenceView
   preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
   preferencesPick?: (owner: UserRaycastOwner, request: UserRaycastPreferencePick) => Promise<UserRaycastPreferencePicked>
@@ -47,6 +49,21 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     try { return args.preferencesTarget?.(owner, request) === true } catch { return false }
   }
   return registerLauncherOwnedIpcHandlers(args.ipcMain, [
+    [USER_RAYCAST_COMMAND_ALIAS_IPC, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastCommandAliasUpdate(raw)
+      if (extra.length || !request || !args.commandAliasUpdate) throw Error('Invalid command nickname update')
+      const state = await readState(event, owner)
+      if (!state.installed || state.selectedId !== request.id || state.digest !== request.digest
+        || !state.commandAliases?.some(command => command.command === request.command)) throw Error('The installed command changed. Reload its nickname.')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let next: UserRaycastStatus
+      try { next = await args.commandAliasUpdate(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('Command nickname could not be saved. Reload the extension details and try again.') }
+      assertOwner(event, owner)
+      if (!isUserRaycastStatus(next) || next.selectedId !== request.id || next.digest !== request.digest
+        || next.commandAliases?.find(command => command.command === request.command)?.alias !== request.alias) throw Error('Command nickname changed before confirmation')
+      return next
+    }],
     ...(['applied', 'dismiss'] as const).map((kind): [string, LauncherIpcHandler] => [USER_RAYCAST_PREFERENCE_IPC[kind], async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher')
       if (extra.length) throw Error('Invalid extension preference presentation')

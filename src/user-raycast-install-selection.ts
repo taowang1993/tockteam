@@ -4,6 +4,9 @@ import { isUserRaycastApplication, snapshotUserRaycastMutation, snapshotUserRayc
 import { redactUserRaycastPreferences, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferencePresentation, snapshotUserRaycastPreferencePresented, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView, type UserRaycastPreferencePresentation, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
 import { userRaycastPreferencePatch } from './user-raycast-preferences.ts'
 import type { UserRaycastInstall } from './user-raycast-install.ts'
+import type { UserRaycastInstalledInventory } from './user-raycast-install.ts'
+import { snapshotLauncherCommandAliases, type LauncherCommandAlias } from './launcher-command-aliases.ts'
+import { isUserRaycastCommandAliasSettings, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
 
 type PreferenceEditorOptions = Readonly<{ owner: number; editorId: string; isCurrent: () => boolean; signal: AbortSignal; publish: (view: UserRaycastPreferencePresentation) => void; close: (editorId: string) => void }>
 type PreferenceEditor = { request?: UserRaycastPreferenceRequest; owner: number; editorId: string; close: (editorId: string) => void;
@@ -14,7 +17,8 @@ export class UserRaycastInstallSelection {
   private changing = false
   private picking: Readonly<{ owner: number; controller: AbortController; done: Promise<void> }> | undefined
   private editor: PreferenceEditor | undefined
-  private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean }>
+  private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean;
+    commandAliases?: Readonly<{ read: () => unknown; write: (aliases: readonly LauncherCommandAlias[], isCurrent: () => boolean, previous: readonly LauncherCommandAlias[]) => Promise<void> }> }>
   constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
   get busy(): boolean { return this.changing || this.editor?.pending !== undefined }
   get preferencesOpen(): boolean { return this.editor !== undefined }
@@ -26,9 +30,11 @@ export class UserRaycastInstallSelection {
     const catalog = this.options.catalog, selected = catalog.selected(), { candidate: _staged, ...status } = selected.install.status()
     await setImmediate(); current()
     const installations: UserRaycastInstallation[] = []
+    let selectedInventory: UserRaycastInstalledInventory | undefined
     for (const entry of catalog.iterateEntries()) {
       if (entry.inventory || entry.recoveryAvailable) {
         const inventory = entry.inventory, install = catalog.installation(entry.id)
+        if (entry.id === selected.id) selectedInventory = inventory
         const entryStatus = inventory ? { digest: inventory.candidate.digest, hasPrevious: install.previousIdentity() !== undefined } : install.status()
         installations.push(Object.freeze({ id: entry.id, digest: entryStatus.digest, enabled: inventory?.enabled ?? false, installed: !!inventory, hasPrevious: entryStatus.hasPrevious,
           ...(inventory ? { extension: inventory.candidate, ...(inventory.ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName: inventory.ownerOrAuthorName }) } : {}) }))
@@ -39,11 +45,23 @@ export class UserRaycastInstallSelection {
     await setImmediate(); current()
     let result = base
     if (status.installed) {
+      if (this.options.commandAliases) {
+        try {
+          const aliases = this.readCommandAliases()
+          if (!selectedInventory || selectedInventory.candidate.digest !== status.digest) throw Error('Command identity changed')
+          const commandAliases = selectedInventory.commands.flatMap(command => command.launch ? [Object.freeze({
+            command: command.command, title: command.launch.title,
+            alias: aliases.find(alias => alias.installationId === selected.id && alias.command === command.command)?.alias ?? '',
+          })] : [])
+          if (!isUserRaycastCommandAliasSettings(commandAliases)) throw Error('Command nicknames are unavailable')
+          result = { ...result, commandAliases: Object.freeze(commandAliases) }
+        } catch { result = { ...result, commandAliasError: 'Command nicknames could not be read. Reload the extension details.' } }
+      }
       try {
         const launch = selected.install.launchInfo()
-        if (launch?.digest === status.digest) result = { ...base, launch }
+        if (launch?.digest === status.digest) result = { ...result, launch }
       } catch (error) {
-        result = { ...base, launchError: error instanceof Error && error.message === 'This command declares unsupported argument metadata.' ? error.message : 'Command details could not be read. Review this installation.' }
+        result = { ...result, launchError: error instanceof Error && error.message === 'This command declares unsupported argument metadata.' ? error.message : 'Command details could not be read. Review this installation.' }
       }
       try { result = { ...result, backgroundRefresh: selected.install.noViewRefreshSettings(status.digest) } }
       catch { result = { ...result, backgroundRefreshError: 'Background refresh details could not be read. Review this installation.' } }
@@ -53,6 +71,32 @@ export class UserRaycastInstallSelection {
     if (latest.id !== selected.id || !(['digest', 'enabled', 'hasPrevious', 'installed', 'mode'] as const).every(key => latestStatus[key] === status[key])
       || selectedEntry && !(['digest', 'enabled', 'hasPrevious', 'installed'] as const).every(key => selectedEntry[key] === base[key])) throw new Error('The installed selection changed. Read its settings again.')
     return Object.freeze(result)
+  }
+  private readCommandAliases(): readonly LauncherCommandAlias[] {
+    const aliases = snapshotLauncherCommandAliases(this.options.commandAliases?.read())
+    if (!aliases) throw Error('Command nicknames could not be read')
+    return aliases
+  }
+  updateCommandAlias(value: UserRaycastCommandAliasUpdate, isCurrent: () => boolean): Promise<UserRaycastStatus> {
+    const request = snapshotUserRaycastCommandAliasUpdate(value)
+    if (!request) return Promise.reject(Error('Invalid command nickname'))
+    return this.change(async () => {
+      if (!this.options.commandAliases) throw Error('Command nicknames are unavailable')
+      const current = () => {
+        this.current(isCurrent)
+        const { install } = this.target({ id: request.id, digest: request.digest }, true), inventory = install.inventory()
+        if (inventory?.candidate.digest !== request.digest || !inventory.commands.some(command => command.command === request.command && command.launch)) throw Error('The installed command changed. Reload its nickname.')
+      }
+      current()
+      const aliases = this.readCommandAliases()
+      const matches = (alias: LauncherCommandAlias) => alias.installationId === request.id && alias.command === request.command
+      if ((aliases.find(matches)?.alias ?? '') !== request.previousAlias) throw Error('This nickname changed. Reload it before saving.')
+      const next = snapshotLauncherCommandAliases([...aliases.filter(alias => !matches(alias)), ...(request.alias ? [{ installationId: request.id, command: request.command, alias: request.alias }] : [])])
+      if (!next) throw Error('Too many command nicknames')
+      await this.options.commandAliases.write(next, () => { try { current(); return true } catch { return false } }, aliases)
+      current()
+      return this.state(isCurrent)
+    })
   }
   private async change<T>(operation: () => Promise<T>): Promise<T> {
     if (this.busy || this.options.blocked()) throw new Error('Local extensions are unavailable or busy')

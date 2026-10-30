@@ -67,3 +67,17 @@ test('a nickname edit retires a search still waiting for an instant provider', a
     await rejected
   } finally { release(); await core.close() }
 })
+
+test('a nickname edit lets an existing provider scan finish', async () => {
+  let signal!: AbortSignal, release!: () => void
+  const waiting = new Promise<void>(resolve => { release = resolve })
+  const core = createLauncherCoreSearch({ loadIndexedItems: async current => { signal = current; await waiting; return [command] } })
+  const scanning = core.rescan()
+  try {
+    core.replacePersistentSettings({ excludedItemIds: [], favoriteItemIds: [], commandAliases: [{ installationId: 'legacy', command: 'translate', alias: '翻译' }] })
+    assert.equal(signal.aborted, false, 'A nickname edit must not cancel provider discovery')
+    release()
+    assert.equal((await scanning).rescanStatus, 'idle')
+    assert.equal((await core.search('翻译', { fuzziness: 0, maxSearchResultItems: 10, searchEngineId: 'fuzzysort' })).after[0]?.id, command.id)
+  } finally { release(); await core.close() }
+})

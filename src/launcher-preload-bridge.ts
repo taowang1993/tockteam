@@ -30,6 +30,7 @@ import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, snapshotUserRaycastPreferenceViewEvent, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented, type UserRaycastPreferenceViewEvent } from './user-raycast-preference-contract.ts'
+import { USER_RAYCAST_COMMAND_ALIAS_IPC, snapshotUserRaycastCommandAliasUpdate, type UserRaycastCommandAliasUpdate } from './user-raycast-command-alias-contract.ts'
 
 type IpcInvoker = Readonly<{
   invoke: (channel: string, args?: unknown) => Promise<unknown>
@@ -57,6 +58,7 @@ export type LauncherPreloadBridge = Readonly<{
   trustedRaycastEvent: (event: TrustedRaycastViewEvent) => Promise<Readonly<{ ok: true }>>
   trustedRaycastClose: () => Promise<Readonly<{ ok: true }>>
   userRaycastState: () => Promise<UserRaycastStatus>
+  userRaycastCommandAliasUpdate: (request: UserRaycastCommandAliasUpdate) => Promise<UserRaycastStatus>
   userRaycastChoose: () => Promise<UserRaycastCandidate | undefined>
   userRaycastSourcePrepare: (selection: Readonly<{ extensionId: string; command: string }>) => Promise<UserRaycastSourceCandidate>
   userRaycastSourceBuild: (digest: string) => Promise<UserRaycastStatus>
@@ -231,6 +233,14 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       assertArity('userRaycastState', args, 0)
       const result = await ipcRenderer.invoke(USER_RAYCAST_IPC.state)
       if (!isUserRaycastStatus(result)) throw new Error('Invalid extension state')
+      return result
+    },
+    userRaycastCommandAliasUpdate: async (value: UserRaycastCommandAliasUpdate, ...extra: unknown[]): Promise<UserRaycastStatus> => {
+      const request = snapshotUserRaycastCommandAliasUpdate(value)
+      if (extra.length || !request) throw Error('Invalid command nickname update')
+      const result = await ipcRenderer.invoke(USER_RAYCAST_COMMAND_ALIAS_IPC, request)
+      if (!isUserRaycastStatus(result) || result.selectedId !== request.id || result.digest !== request.digest
+        || result.commandAliases?.find(command => command.command === request.command)?.alias !== request.alias) throw Error('Invalid command nickname confirmation')
       return result
     },
     userRaycastChoose: async (...args: unknown[]): Promise<UserRaycastCandidate | undefined> => {
