@@ -6,13 +6,18 @@ import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, createPrivateMacInstallation } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, createPrivateMacInstallation, createPackagedProofProgress } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
 // First-party installer with an inert signature-free fixture check.
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
 // @ts-expect-error First-party no-follow bundle seal.
 const { fingerprintMacBundle } = await import('../scripts/raycast-private-bundle.mjs')
 
 const repo=resolve(import.meta.dirname,'..')
+function packagedProgress(root:string, baseline: {pid:number;birth:string;command:string}[], clock:()=>Date) {
+  assert.equal(typeof createPackagedProofProgress,'function','Packaged proof exposes a progress and interruption recorder')
+  return createPackagedProofProgress(root,{baseline,now:clock})
+}
 function privateMacFixture(t: import('node:test').TestContext, options: { copyBundle?: (from:string,pending:string)=>Promise<void>, validateBundle?: (path:string)=>Promise<void>|void } = {}) {
   const root=mkdtempSync(join(repo,'.cache/raycast-installed-proof.noindex-')),source=join(root,'source.app')
   t.after(()=>rmSync(root,{recursive:true,force:true}))
@@ -230,6 +235,174 @@ test('owned removal excludes a new install while its destination validation is p
 test('packaged native loader refuses plain Node before reading files or scheduling app work', () => {
   const electron=new Proxy({},{get:()=>{throw Error('Must not access Electron outside Main')}})
   assert.throws(()=>installPackagedNativeLoad(electron,'/not/a/native/file','0'.repeat(64),()=>{throw Error('Must not write outside Main')}),/macOS Electron Main/u)
+})
+
+test('packaged proof progress records phases and detects only new SecurityAgent identities', t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-proof-progress.noindex-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const original={pid:9123,birth:'Mon Oct 26 10:00:00 2026',command:'/System/Library/CoreServices/SecurityAgent.app/Contents/MacOS/SecurityAgent'}
+  const baseline=[{...original}],times=[new Date('2026-10-30T10:00:00.000Z'),new Date('2026-10-30T10:00:01.000Z')]
+  let clockCalls=0
+  const progress=packagedProgress(root,baseline,()=>times[clockCalls++]!)
+  baseline[0]!.birth='mutated after recorder creation'
+
+  const initial=progress.phase('proof-started')
+  assert.equal(initial.sequence,1)
+  assert.equal(initial.recordedAt,times[0]!.toISOString())
+  const phase=progress.phase('desktop-capture-started')
+  assert.equal(phase.phase,'desktop-capture-started')
+  assert.equal(phase.sequence,2)
+  assert.equal(phase.recordedAt,times[1]!.toISOString())
+  assert.equal(resolve(phase.path),phase.path)
+  assert.ok(phase.path.startsWith(root+'/'))
+  const savedPhase=JSON.parse(readFileSync(phase.path,'utf8'))
+  assert.equal(savedPhase.phase,phase.phase)
+  assert.equal(savedPhase.sequence,phase.sequence)
+  assert.equal(savedPhase.recordedAt,phase.recordedAt)
+
+  const oldIdentity={...original}
+  assert.doesNotThrow(()=>progress.inspectSecurityAgent([
+    oldIdentity,
+    {pid:9124,birth:'Mon Oct 26 10:01:00 2026',command:'/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder'}
+  ]),'A captured baseline identity and unrelated processes do not interrupt the proof')
+
+  const reusedPid={...original,birth:'Tue Oct 27 11:00:00 2026'}
+  times.push(new Date('2026-10-30T10:00:02.000Z'))
+  let interruption: Error & {proofInterruption?: {kind:string;detectedAt:string;phase:string;processes:typeof reusedPid[]}}
+  assert.throws(()=>progress.inspectSecurityAgent([reusedPid]),error=>{
+    interruption=error as typeof interruption
+    assert.match(interruption.message,/SecurityAgent appeared/u)
+    return true
+  })
+  const receiptPath=join(root,'security-agent-interruption.json')
+  const firstBytes=readFileSync(receiptPath)
+  assert.deepEqual(JSON.parse(firstBytes.toString()),interruption!.proofInterruption)
+  assert.equal(interruption!.proofInterruption?.kind,'security-agent')
+  assert.equal(interruption!.proofInterruption?.phase,'desktop-capture-started')
+  assert.equal(interruption!.proofInterruption?.detectedAt,times[2]!.toISOString())
+  assert.deepEqual(interruption!.proofInterruption?.processes,[reusedPid])
+  reusedPid.command='mutated after detection'
+  assert.equal(interruption!.proofInterruption?.processes[0]?.command,original.command,'The interruption records process values at detection time')
+
+  let repeated: typeof interruption | undefined
+  assert.throws(()=>progress.inspectSecurityAgent([{...original,birth:'Tue Oct 27 11:00:00 2026'}]),error=>{
+    repeated=error as typeof interruption
+    assert.match(repeated.message,/SecurityAgent appeared/u)
+    return true
+  })
+  assert.deepEqual(repeated!.proofInterruption,interruption!.proofInterruption)
+  assert.deepEqual(readFileSync(receiptPath),firstBytes,'Repeated inspection does not overwrite the first interruption receipt')
+  assert.throws(()=>progress.phase('after-interruption'),/interruption|stopped|SecurityAgent/u)
+  assert.equal(readdirSync(root).some(name=>/after-interruption/u.test(name)),false)
+})
+
+test('packaged proof progress preserves a replaced evidence root', t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-proof-progress-owner.noindex-')),moved=root+'-moved'
+  t.after(()=>{rmSync(root,{recursive:true,force:true});rmSync(moved,{recursive:true,force:true})})
+  const progress=packagedProgress(root,[],()=>new Date('2026-10-30T11:00:00.000Z'))
+  const first=progress.phase('prepared')
+  renameSync(root,moved);mkdirSync(root,{mode:0o700})
+  writeFileSync(join(root,'keep.txt'),'Keep replacement data')
+  assert.throws(()=>progress.phase('capture-started'),/directory changed/u)
+  assert.deepEqual(readdirSync(root),['keep.txt'])
+  assert.equal(readFileSync(join(root,'keep.txt'),'utf8'),'Keep replacement data')
+  assert.equal(JSON.parse(readFileSync(join(moved,first.path.split('/').at(-1)!),'utf8')).phase,'prepared')
+})
+
+test('packaged proof finalization waits for cleanup and preserves an existing terminal receipt', async t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-proof-finalize.noindex-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const progress=packagedProgress(root,[],()=>new Date('2026-10-30T11:00:00.000Z'))
+  const resultPath=join(root,'result.json'),report={cleanupPassed:false}
+  const entered=Promise.withResolvers<void>(),release=Promise.withResolvers<void>()
+  const finalizing=progress.finalize(report,async()=>{entered.resolve();await release.promise;report.cleanupPassed=true})
+  try {
+    await entered.promise
+    assert.equal(existsSync(resultPath),false,'A terminal receipt cannot precede full cleanup')
+  } finally { release.resolve() }
+  assert.equal(await finalizing,resultPath)
+  const saved=readFileSync(resultPath)
+  assert.deepEqual(JSON.parse(saved.toString()),{cleanupPassed:true})
+  let stopped=false
+  await assert.rejects(progress.finalize(report,async()=>{stopped=true}),/EEXIST|already exists/u)
+  assert.equal(stopped,true,'An existing receipt cannot prevent cleanup')
+  assert.deepEqual(readFileSync(resultPath),saved)
+})
+
+test('packaged proof finalization refuses replaced evidence roots after completing process stop', async t => {
+  for(const replacement of ['directory','symlink'])await t.test(replacement,async t=>{
+    const root=mkdtempSync(join(repo,'.cache/raycast-proof-finalize-owner.noindex-')),moved=root+'-moved',foreign=root+'-foreign'
+    t.after(()=>{rmSync(root,{recursive:true,force:true});rmSync(moved,{recursive:true,force:true});rmSync(foreign,{recursive:true,force:true})})
+    const progress=packagedProgress(root,[],()=>new Date('2026-10-30T11:00:00.000Z'))
+    const first=progress.phase('prepared')
+    renameSync(root,moved)
+    if(replacement==='directory')mkdirSync(root,{mode:0o700})
+    else {mkdirSync(foreign,{mode:0o700});symlinkSync(foreign,root,'dir')}
+    writeFileSync(join(root,'keep.txt'),'Keep replacement data')
+    const report:{cleanupPassed:boolean;progressFailure?:string}={cleanupPassed:false}
+    let stopCalls=0
+    await assert.rejects(progress.finalize(report,async()=>{
+      try { progress.phase('cleanup-stop-processes') } catch(error) { report.progressFailure=String(error) }
+      await Promise.resolve()
+      stopCalls++
+      report.cleanupPassed=true
+    }),/directory changed/u,'Cleanup must not write the terminal report into a replacement directory')
+    assert.equal(stopCalls,1,'Root validation failure must not bypass process stopping')
+    assert.equal(report.cleanupPassed,true)
+    assert.match(report.progressFailure??'',/directory changed/u)
+    assert.deepEqual(readdirSync(root),['keep.txt'])
+    assert.equal(readFileSync(join(root,'keep.txt'),'utf8'),'Keep replacement data')
+    assert.deepEqual(readdirSync(moved),[first.path.split('/').at(-1)!])
+  })
+})
+
+test('packaged proof saves a SecurityAgent interruption before supervised stop and preserves an existing receipt', async t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-proof-progress-supervisor.noindex-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const baseline=[{pid:41,birth:'baseline',command:'/System/Library/CoreServices/SecurityAgent.app/Contents/MacOS/SecurityAgent'}]
+  const newAgent={pid:42,birth:'new-process',command:'/System/Library/CoreServices/SecurityAgent.app/Contents/MacOS/SecurityAgent'}
+
+  await t.test('the supervisor stop sees the already persisted event',async()=>{
+    const caseRoot=join(root,'saved-before-stop');mkdirSync(caseRoot,{mode:0o700})
+    const caseReceipt=join(caseRoot,'security-agent-interruption.json')
+    const progress=packagedProgress(caseRoot,baseline,()=>new Date('2026-10-30T11:00:00.000Z'))
+    progress.phase('capture-started')
+    let captureStarted=false,stopCalls=0,receiptAtStop:unknown
+    await assert.rejects(superviseMainDisplayCapture({
+      inspect:()=>progress.inspectSecurityAgent([newAgent]),
+      capture:async()=>{captureStarted=true},
+      stop:()=>{stopCalls++;receiptAtStop=JSON.parse(readFileSync(caseReceipt,'utf8'))}
+    }),/SecurityAgent appeared/u)
+    assert.equal(captureStarted,false,'The faulting process check prevents capture work')
+    assert.equal(stopCalls,1)
+    assert.equal((receiptAtStop as {kind?:string}).kind,'security-agent','The stop path observes a persisted interruption receipt')
+  })
+
+  await t.test('a receipt write failure still interrupts and reaches supervised stop',async()=>{
+    const caseRoot=join(root,'receipt-write-failure');mkdirSync(caseRoot,{mode:0o700})
+    const caseReceipt=join(caseRoot,'security-agent-interruption.json')
+    const sentinel=Buffer.from('preserve pre-existing interruption evidence\n')
+    writeFileSync(caseReceipt,sentinel,{flag:'wx'})
+    const progress=packagedProgress(caseRoot,baseline,()=>new Date('2026-10-30T11:01:00.000Z'))
+    let stopCalls=0,receiptAtStop:Buffer|undefined
+    let rejection:unknown
+    try {
+      await superviseMainDisplayCapture({
+        inspect:()=>progress.inspectSecurityAgent([newAgent]),
+        capture:async()=>{},
+        stop:()=>{stopCalls++;receiptAtStop=readFileSync(caseReceipt)}
+      })
+      assert.fail('A new SecurityAgent must stop the supervised proof')
+    } catch(error) { rejection=error }
+    const errorText=(error:unknown):string=>error instanceof AggregateError
+      ?[String(error),...error.errors.map(errorText)].join('\n')
+      :error instanceof Error?`${error.name}: ${error.message}`:String(error)
+    assert.match(errorText(rejection),/SecurityAgent appeared/u)
+    assert.match(errorText(rejection),/EEXIST|already exists|interrupt.*(record|write)|record.*interrupt/iu,'The failure reports that interruption evidence could not be saved')
+    assert.equal(stopCalls,1,'A receipt write failure does not suppress supervised stop')
+    assert.deepEqual(receiptAtStop,sentinel)
+    assert.deepEqual(readFileSync(caseReceipt),sentinel,'The existing receipt remains untouched')
+  })
 })
 
 test('packaged fault recorder preserves fatal exception behavior', () => {
