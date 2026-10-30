@@ -45,10 +45,14 @@ The Beads epic is `tockteam-qwzg.10`; these children are the task status source.
    reversible in management and expose explicit ordering without confusing
    hiding with disabling an extension. Preserve command shortcut availability
    according to the selected enabled/current command policy.
-3. **Choose Command Icons — `tockteam-qwzg.10.3`.** Resolve bounded user choices
-   through existing main-owned assets and inert images. Support reset and
-   unavailable-asset fallback; retain the renderer's existing file/network
-   restrictions. Verify appearance when the guarded driver is available.
+3. **Choose Command Icons — `tockteam-qwzg.10.3`.** Follow the documented
+   per-extension SF Symbol/tint override: commands without their own icon inherit
+   the extension choice, and command-owned icons remain intact. Resolve bounded
+   choices through existing main-owned assets and inert images. Support reset,
+   settings backup and unavailable-symbol fallback; retain the renderer's existing
+   file/network restrictions. The documentation does not imply a custom image-file
+   picker or per-command appearance override. Verify appearance when the guarded
+   driver is available.
 4. **Launch Commands With Custom Shortcuts — `tockteam-qwzg.10.4`.** Extend the
    Desktop shortcut owner with command bindings, conflict feedback and complete
    disable/update/shutdown retirement. Reuse normal argument and command
@@ -92,3 +96,27 @@ second runtime or unmeasured native reader is introduced by these controls.
 Outer Desktop proof integration remains open under `tockteam-qwzg.7.3.5`.
 Whole compatibility, provider, native/fidelity, installed/release and human
 acceptance remain incomplete.
+
+## October 30 Source Checkpoints
+
+Nicknames through `d229959e` passed one CPU build; later source checkpoints are
+favorite ordering `1f07ae29`, per-command visibility `3cce678f` and coordinated
+display-setting retirement `950cdbed`. Final source verification at the latter
+passed 215 checks and TypeScript, with zero remaining independent findings. These
+later changes have not received a product build or actual guarded Desktop check.
+
+Grouped/global visibility remains under `.10.2.4`. A whole-extension write must
+snapshot every launchable command's prior visibility, validate that exact roster
+against the current selected digest and persist one exclusion update. The control
+reads on while any command is visible; disabled installations remain editable.
+Global display visibility must preserve individual choices and remain separate
+from command admission and shortcut availability. Neither change should rescan
+providers or erase favorite/nickname/ranking data.
+
+The icon scope above follows `docs/features/extensions.md:864` and `891–917` in
+the pinned Tinycast behavior snapshot; the earlier per-command wording was an
+agent inference, not a user requirement. Storage behavior is documented at
+`844–860`: private build roots under the current TMPDIR, launch cleanup independent
+of extension enablement, a Storage view outside the enabled group, off-main size
+inventory and no shared pnpm/npm cleanup. Identity/liveness bounds remain local
+TockTeam ownership requirements, not a claimed Tinycast implementation copy.
