@@ -1,0 +1,77 @@
+[
+  {
+    "path": "receipts/shortcut-pause-cleanup-errors-green.tap",
+    "bytes": 18510,
+    "sha256": "dad995cf7ba479aedb59a09eb159a21bf208dd6a341e054e7588bb9f622016d8"
+  },
+  {
+    "path": "receipts/shortcut-pause-cleanup-errors-red.tap",
+    "bytes": 6439,
+    "sha256": "776c83068abe586d71eb0bff33436e9de363b9232ea354b204e7bf9e6caa2b85"
+  },
+  {
+    "path": "receipts/shortcut-pause-cleanup-load-red.tap",
+    "bytes": 11432,
+    "sha256": "fbb96febf574e6fc86e7a30bf86b25a5af66d9885898f362351dad0ca2570526"
+  },
+  {
+    "path": "receipts/shortcut-pause-disposal-green.tap",
+    "bytes": 18002,
+    "sha256": "25967b5df0c9a87fdef2b6f04d4dae5822de8ee59d43fc846e7b7f56b1f935c0"
+  },
+  {
+    "path": "receipts/shortcut-pause-disposal-red.tap",
+    "bytes": 2309,
+    "sha256": "a47ac4940f9dcb1e4a860df9ce8d6aa656719a6149ddb82cc96db4ecf8187e01"
+  },
+  {
+    "path": "receipts/shortcut-pause-first-green.tap",
+    "bytes": 13884,
+    "sha256": "67e2e466485ec3c89feade1d07569f7ce01631850139afda00f96fd8e2e628af"
+  },
+  {
+    "path": "receipts/shortcut-pause-mac-fixture-green.tap",
+    "bytes": 1715,
+    "sha256": "160f7f8df37e6a82cac040f4a69b1606d88afba269867543e286a70f4e18eec5"
+  },
+  {
+    "path": "receipts/shortcut-pause-parent-final-fixture.tap",
+    "bytes": 2224,
+    "sha256": "71f3287a67b1a9dd7c6fd5ffc180f29de23f21824d8ae2aa203b14b350231e8e"
+  },
+  {
+    "path": "receipts/shortcut-pause-parent-final.tap",
+    "bytes": 106268,
+    "sha256": "b1d95bb72cd3f79c99e219d69e5b38bef38bb9ce1ab3dfbebcf1db02dfca5bc6"
+  },
+  {
+    "path": "receipts/shortcut-pause-parent-red.tap",
+    "bytes": 6393,
+    "sha256": "13b755690ea62f2c56bb88598bc118063b6baf30104f17cd292d7be8108e94fb"
+  },
+  {
+    "path": "receipts/shortcut-pause-parent-selection.json",
+    "bytes": 3824,
+    "sha256": "84360fd96282b50961ffbf4f00465c37bd3c873adc1fbb716df51dcca07ee928"
+  },
+  {
+    "path": "receipts/shortcut-pause-parent-typecheck-final.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "receipts/shortcut-pause-parent-typecheck.txt",
+    "bytes": 1687,
+    "sha256": "2d636f5c6da01645a628137f61ffca94f1bb07a1d5e142880c6c6699f957f47d"
+  },
+  {
+    "path": "receipts/shortcut-pause-red.tap",
+    "bytes": 4768,
+    "sha256": "64623d8fb8fa40d543c3dbc6f2830e9fd1baf0a0be03c3d2a30c157f3c18d764"
+  },
+  {
+    "path": "receipts/shortcut-pause-independent-final.tap",
+    "bytes": 10907,
+    "sha256": "1ea76ffe606b7760f34d911bf20b6ef8fc495339c69f087df820d90e7acc890a"
+  }
+]

@@ -1,0 +1,395 @@
+TAP version 13
+# Subtest: overlapping readiness signals preserve a failed startup toggle for a later retry
+ok 1 - overlapping readiness signals preserve a failed startup toggle for a later retry
+  ---
+  duration_ms: 0.8975
+  type: 'test'
+  ...
+# Subtest: overlapping cold readiness signals wait for setup and show the launcher once
+ok 2 - overlapping cold readiness signals wait for setup and show the launcher once
+  ---
+  duration_ms: 0.180833
+  type: 'test'
+  ...
+# Subtest: overlapping readiness signals share a display failure and allow a fresh startup attempt
+ok 3 - overlapping readiness signals share a display failure and allow a fresh startup attempt
+  ---
+  duration_ms: 0.145292
+  type: 'test'
+  ...
+# Subtest: lifecycle settings use safe TockTeam fallbacks and reject malformed values
+ok 4 - lifecycle settings use safe TockTeam fallbacks and reject malformed values
+  ---
+  duration_ms: 0.891708
+  type: 'test'
+  ...
+# Subtest: toggle intents coalesce before readiness and drain once
+ok 5 - toggle intents coalesce before readiness and drain once
+  ---
+  duration_ms: 0.131834
+  type: 'test'
+  ...
+# Subtest: toggle intent remains pending when startup toggle fails
+ok 6 - toggle intent remains pending when startup toggle fails
+  ---
+  duration_ms: 0.228208
+  type: 'test'
+  ...
+# Subtest: startup decision remains retryable after a retained toggle failure
+ok 7 - startup decision remains retryable after a retained toggle failure
+  ---
+  duration_ms: 0.221583
+  type: 'test'
+  ...
+# Subtest: startup captures arriving during the toggle remain pending for the next readiness pass
+ok 8 - startup captures arriving during the toggle remain pending for the next readiness pass
+  ---
+  duration_ms: 2.769042
+  type: 'test'
+  ...
+# Subtest: relaunch failure reports without requesting quit
+ok 9 - relaunch failure reports without requesting quit
+  ---
+  duration_ms: 0.154542
+  type: 'test'
+  ...
+# Subtest: secure relaunch recovery reconciles before reporting failure
+ok 10 - secure relaunch recovery reconciles before reporting failure
+  ---
+  duration_ms: 0.086375
+  type: 'test'
+  ...
+# Subtest: only a visible Windows tray keeps the workbench alive on close
+ok 11 - only a visible Windows tray keeps the workbench alive on close
+  ---
+  duration_ms: 0.0395
+  type: 'test'
+  ...
+# Subtest: owned tray is singleton and destroys only its own instance
+ok 12 - owned tray is singleton and destroys only its own instance
+  ---
+  duration_ms: 0.197208
+  type: 'test'
+  ...
+# Subtest: login item helpers read back the app-owned setting
+ok 13 - login item helpers read back the app-owned setting
+  ---
+  duration_ms: 0.128208
+  type: 'test'
+  ...
+# Subtest: lifecycle routes native commands through one owner and relaunch callback
+ok 14 - lifecycle routes native commands through one owner and relaunch callback
+  ---
+  duration_ms: 0.343541
+  type: 'test'
+  ...
+# Subtest: owner cancellation still fences delayed self-invalidating lifecycle commands
+ok 15 - owner cancellation still fences delayed self-invalidating lifecycle commands
+  ---
+  duration_ms: 1.174916
+  type: 'test'
+  ...
+# Subtest: lifecycle waits for workbench readiness before showing startup launcher
+ok 16 - lifecycle waits for workbench readiness before showing startup launcher
+  ---
+  duration_ms: 0.15525
+  type: 'test'
+  ...
+# Subtest: shutdown during a Dock update cannot restore the tray or launcher controls
+ok 17 - shutdown during a Dock update cannot restore the tray or launcher controls
+  ---
+  duration_ms: 0.112167
+  type: 'test'
+  ...
+# Subtest: shutdown during startup display leaves queued launcher toggles unexecuted
+ok 18 - shutdown during startup display leaves queued launcher toggles unexecuted
+  ---
+  duration_ms: 0.116417
+  type: 'test'
+  ...
+# Subtest: pausing releases the owned shortcut and stale callbacks stay inert after resume
+ok 19 - pausing releases the owned shortcut and stale callbacks stay inert after resume
+  ---
+  duration_ms: 2.375958
+  type: 'test'
+  ...
+# Subtest: persisted disabled preference is independent of pause and enabling while paused waits for resume
+ok 20 - persisted disabled preference is independent of pause and enabling while paused waits for resume
+  ---
+  duration_ms: 0.180834
+  type: 'test'
+  ...
+# Subtest: failed or borrowed registration is never unregistered by pause or disposal
+ok 21 - failed or borrowed registration is never unregistered by pause or disposal
+  ---
+  duration_ms: 0.084667
+  type: 'test'
+  ...
+# Subtest: throwing unregister retires the captured callback and preserves ownership for cleanup retry
+ok 22 - throwing unregister retires the captured callback and preserves ownership for cleanup retry
+  ---
+  duration_ms: 0.8145
+  type: 'test'
+  ...
+# Subtest: pausing revokes a queued shortcut before it creates a window
+ok 23 - pausing revokes a queued shortcut before it creates a window
+  ---
+  duration_ms: 0.272625
+  type: 'test'
+  ...
+# Subtest: an opening shortcut cannot show its window after pause and resume
+ok 24 - an opening shortcut cannot show its window after pause and resume
+  ---
+  duration_ms: 0.321
+  type: 'test'
+  ...
+# Subtest: only the live launcher reports hiding, using its captured web contents owner
+ok 25 - only the live launcher reports hiding, using its captured web contents owner
+  ---
+  duration_ms: 0.998916
+  type: 'test'
+  ...
+# Subtest: destroyed launcher cleanup retains its captured owner without native getters
+ok 26 - destroyed launcher cleanup retains its captured owner without native getters
+  ---
+  duration_ms: 0.134583
+  type: 'test'
+  ...
+# Subtest: showing a command host can preserve its active view instead of resetting search
+ok 27 - showing a command host can preserve its active view instead of resetting search
+  ---
+  duration_ms: 0.172042
+  type: 'test'
+  ...
+# Subtest: prepare creates, loads, registers, and reuses one hidden launcher window without opening it
+ok 28 - prepare creates, loads, registers, and reuses one hidden launcher window without opening it
+  ---
+  duration_ms: 0.107292
+  type: 'test'
+  ...
+# Subtest: prepare on an already visible launcher preserves its focus and sends no open signals
+ok 29 - prepare on an already visible launcher preserves its focus and sends no open signals
+  ---
+  duration_ms: 0.10475
+  type: 'test'
+  ...
+# Subtest: prepare does not create a window when its caller is already obsolete
+ok 30 - prepare does not create a window when its caller is already obsolete
+  ---
+  duration_ms: 0.044333
+  type: 'test'
+  ...
+# Subtest: prepare returns undefined when its caller becomes obsolete during document load
+ok 31 - prepare returns undefined when its caller becomes obsolete during document load
+  ---
+  duration_ms: 2.167792
+  type: 'test'
+  ...
+# Subtest: hide while prepare is loading invalidates the prepared result without showing it
+ok 32 - hide while prepare is loading invalidates the prepared result without showing it
+  ---
+  duration_ms: 0.252667
+  type: 'test'
+  ...
+# Subtest: concurrent prepares share one loaded and registered hidden window
+ok 33 - concurrent prepares share one loaded and registered hidden window
+  ---
+  duration_ms: 0.200458
+  type: 'test'
+  ...
+# Subtest: destroying or disposing a launcher during prepare rejects without creating a replacement
+    # Subtest: close
+    ok 1 - close
+      ---
+      duration_ms: 0.445542
+      type: 'test'
+      ...
+    # Subtest: dispose
+    ok 2 - dispose
+      ---
+      duration_ms: 0.197458
+      type: 'test'
+      ...
+    1..2
+ok 34 - destroying or disposing a launcher during prepare rejects without creating a replacement
+  ---
+  duration_ms: 0.826166
+  type: 'test'
+  ...
+# Subtest: prepare rejects a failed load and a later retry creates one replacement window
+ok 35 - prepare rejects a failed load and a later retry creates one replacement window
+  ---
+  duration_ms: 0.096
+  type: 'test'
+  ...
+# Subtest: main-frame navigation revokes document ownership without discarding the reusable window
+ok 36 - main-frame navigation revokes document ownership without discarding the reusable window
+  ---
+  duration_ms: 0.069834
+  type: 'test'
+  ...
+# Subtest: every opening captures its current originating app before focus changes
+ok 37 - every opening captures its current originating app before focus changes
+  ---
+  duration_ms: 0.133416
+  type: 'test'
+  ...
+# Subtest: hiding during a pending before-show capture cannot reopen the launcher
+ok 38 - hiding during a pending before-show capture cannot reopen the launcher
+  ---
+  duration_ms: 0.32625
+  type: 'test'
+  ...
+# Subtest: launcher shortcut and geometry use the platform contract
+ok 39 - launcher shortcut and geometry use the platform contract
+  ---
+  duration_ms: 0.057958
+  type: 'test'
+  ...
+# Subtest: smoke placement prefers a connected non-primary display with a safe cursor-display fallback
+ok 40 - smoke placement prefers a connected non-primary display with a safe cursor-display fallback
+  ---
+  duration_ms: 0.075292
+  type: 'test'
+  ...
+# Subtest: macOS activates the app before showing the launcher
+ok 41 - macOS activates the app before showing the launcher
+  ---
+  duration_ms: 0.041792
+  type: 'test'
+  ...
+# Subtest: bounded visual proof can show without activating or focusing the app
+ok 42 - bounded visual proof can show without activating or focusing the app
+  ---
+  duration_ms: 0.029208
+  type: 'test'
+  ...
+# Subtest: bounded visual proof fails closed without inactive window support
+ok 43 - bounded visual proof fails closed without inactive window support
+  ---
+  duration_ms: 0.044917
+  type: 'test'
+  ...
+# Subtest: launcher lazily creates and reuses one focused, rebound window
+ok 44 - launcher lazily creates and reuses one focused, rebound window
+  ---
+  duration_ms: 0.44
+  type: 'test'
+  ...
+# Subtest: concurrent shows wait for the shared load and reject together when it fails
+ok 45 - concurrent shows wait for the shared load and reject together when it fails
+  ---
+  duration_ms: 0.127208
+  type: 'test'
+  ...
+# Subtest: concurrent toggles preserve both intents while the launcher loads
+ok 46 - concurrent toggles preserve both intents while the launcher loads
+  ---
+  duration_ms: 0.149292
+  type: 'test'
+  ...
+# Subtest: renderer owns Escape while the controller still hides on blur
+ok 47 - renderer owns Escape while the controller still hides on blur
+  ---
+  duration_ms: 0.106416
+  type: 'test'
+  ...
+# Subtest: window clear aborts an OS confirmation before renderer ownership is revoked
+ok 48 - window clear aborts an OS confirmation before renderer ownership is revoked
+  ---
+  duration_ms: 0.861459
+  type: 'test'
+  ...
+# Subtest: renderer cleanup notifies the action owner exactly once
+ok 49 - renderer cleanup notifies the action owner exactly once
+  ---
+  duration_ms: 0.06375
+  type: 'test'
+  ...
+# Subtest: failed load or renderer death destroys ownership and allows retry
+ok 50 - failed load or renderer death destroys ownership and allows retry
+  ---
+  duration_ms: 0.07875
+  type: 'test'
+  ...
+# Subtest: renderer failure and disposal reject an in-flight load and destroy only launcher ownership
+ok 51 - renderer failure and disposal reject an in-flight load and destroy only launcher ownership
+  ---
+  duration_ms: 0.104708
+  type: 'test'
+  ...
+# Subtest: window preferences apply live and shortcut enablement stays owner-scoped
+ok 52 - window preferences apply live and shortcut enablement stays owner-scoped
+  ---
+  duration_ms: 0.079084
+  type: 'test'
+  ...
+# Subtest: shortcut conflicts preserve fallback and disposal unregisters only owned shortcut
+ok 53 - shortcut conflicts preserve fallback and disposal unregisters only owned shortcut
+  ---
+  duration_ms: 0.06975
+  type: 'test'
+  ...
+# Subtest: an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it
+ok 54 - an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it
+  ---
+  duration_ms: 0.079375
+  type: 'test'
+  ...
+# Subtest: dialog visibility ownership does not survive window replacement or prevent explicit destruction
+ok 55 - dialog visibility ownership does not survive window replacement or prevent explicit destruction
+  ---
+  duration_ms: 0.089291
+  type: 'test'
+  ...
+# Subtest: an invalid launcher opener is rejected before window admission
+ok 56 - an invalid launcher opener is rejected before window admission
+  ---
+  duration_ms: 0.027959
+  type: 'test'
+  ...
+# Subtest: an opener invalidated while the initial document loads cannot focus or show
+ok 57 - an opener invalidated while the initial document loads cannot focus or show
+  ---
+  duration_ms: 0.9635
+  type: 'test'
+  ...
+# Subtest: an opener invalidated during before-show capture cannot focus the app or launcher
+ok 58 - an opener invalidated during before-show capture cannot focus the app or launcher
+  ---
+  duration_ms: 0.124667
+  type: 'test'
+  ...
+# Subtest: owner hide admission requires the exact live window and no dialog hold
+ok 59 - owner hide admission requires the exact live window and no dialog hold
+  ---
+  duration_ms: 0.076625
+  type: 'test'
+  ...
+# Subtest: owner hide rejects foreign, held, and destroyed targets without changing visibility
+ok 60 - owner hide rejects foreign, held, and destroyed targets without changing visibility
+  ---
+  duration_ms: 0.117166
+  type: 'test'
+  ...
+# Subtest: owner hide hides only the captured window and rejects if hide refuses or replaces it
+ok 61 - owner hide hides only the captured window and rejects if hide refuses or replaces it
+  ---
+  duration_ms: 0.093666
+  type: 'test'
+  ...
+# Subtest: owner hide advances visibility ownership so an in-flight show cannot reappear
+ok 62 - owner hide advances visibility ownership so an in-flight show cannot reappear
+  ---
+  duration_ms: 0.300417
+  type: 'test'
+  ...
+1..62
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.348708

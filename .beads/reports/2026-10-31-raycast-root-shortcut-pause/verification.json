@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "base": "8d48e1d148decd5be0e77b53c388dc75b7708782",
+  "parent": {
+    "selectors": 68,
+    "tests": 432,
+    "pass": 432,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "selection": "receipts/shortcut-pause-parent-selection.json",
+    "receipt": "receipts/shortcut-pause-parent-final.tap"
+  },
+  "finalFixture": {
+    "tests": 9,
+    "pass": 9,
+    "exitCode": 0,
+    "receipt": "receipts/shortcut-pause-parent-final-fixture.tap"
+  },
+  "independent": {
+    "selectors": 2,
+    "tests": 49,
+    "pass": 49,
+    "exitCode": 0,
+    "receipt": "receipts/shortcut-pause-independent-final.tap"
+  },
+  "typecheck": {
+    "parentExitCode": 0,
+    "independentExitCode": 0,
+    "receipt": "receipts/shortcut-pause-parent-typecheck-final.txt"
+  },
+  "review": {
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ],
+    "confirmedFindingsFixed": 2,
+    "remaining": 0
+  },
+  "rootPausePrimitiveSourceComplete": true,
+  "recordingLeaseComplete": false,
+  "recorderUiComplete": false,
+  "desktopAcceptance": false,
+  "nativeAcceptance": false,
+  "fullGoalComplete": false
+}

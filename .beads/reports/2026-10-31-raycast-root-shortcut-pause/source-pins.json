@@ -1,0 +1,12 @@
+[
+  {
+    "path": "src/launcher-window-controller.ts",
+    "bytes": 18969,
+    "sha256": "55469408a5a805eeaff6fe48b03f8d604ce0cba29133da2a50ab08a31421ec1a"
+  },
+  {
+    "path": "tests/launcher-shortcut-pause.test.ts",
+    "bytes": 9624,
+    "sha256": "a4c05683a6441e09e5f6ca188dbe08437a3b26f667e00be818ce7a454c191b37"
+  }
+]

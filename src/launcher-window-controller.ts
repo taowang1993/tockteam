@@ -15,6 +15,11 @@ export const TOCKLAUNCHER_WINDOW_SIZE = Object.freeze({
   width: 750,
 })
 
+function requireLauncherCleanup(errors: readonly unknown[]): void {
+  if (errors.length === 1) throw errors[0]
+  if (errors.length) throw new AggregateError(errors, 'Launcher cleanup could not be confirmed')
+}
+
 export function resolveLauncherDisplayWorkArea(
   displays: readonly Readonly<{ id: number; workArea: Rectangle }>[],
   primaryId: number,
@@ -121,6 +126,8 @@ export class LauncherOverlayController {
   private pendingLoad: { window: LauncherOverlayWindow; reject: (error: Error) => void } | undefined
   private ownsShortcut = false
   private shortcutEnabled = true
+  private shortcutPaused = false
+  private shortcutRegistration: object | undefined
   private shortcutState: LauncherShortcutState
   private disposed = false
   private visibilityEpoch = 0
@@ -165,28 +172,37 @@ export class LauncherOverlayController {
         message: DISPOSED_SHORTCUT_MESSAGE,
         status: 'unavailable',
       })
+      this.releaseShortcut()
       return this.shortcutState
     }
-    if (!this.shortcutEnabled) {
+    if (!this.shortcutEnabled || this.shortcutPaused) {
       this.shortcutState = Object.freeze({
         accelerator,
-        message: `${accelerator} is disabled. Use the TockLauncher button in the TockTeam navigation bar.`,
+        message: !this.shortcutEnabled
+          ? `${accelerator} is disabled. Use the TockLauncher button in the TockTeam navigation bar.`
+          : `${accelerator} is paused while recording a shortcut.`,
         status: 'unavailable',
       })
+      this.releaseShortcut()
       return this.shortcutState
     }
-    if (this.ownsShortcut) return this.shortcutState
+    if (this.ownsShortcut && this.shortcutRegistration) return this.shortcutState
+    this.releaseShortcut()
 
+    const registration = {}
+    const isCurrent = () => !this.disposed && !this.shortcutPaused && this.shortcutEnabled
+      && this.ownsShortcut && this.shortcutRegistration === registration
     let registered = false
     try {
       registered = this.args.globalShortcut.register(accelerator, () => {
-        if (this.disposed) return
-        void this.toggle().catch(() => {})
+        if (!isCurrent()) return
+        void this.toggle(isCurrent).catch(() => {})
       })
     } catch {
       registered = false
     }
     this.ownsShortcut = registered
+    this.shortcutRegistration = registered ? registration : undefined
     this.shortcutState = Object.freeze({
       accelerator,
       message: registered
@@ -265,18 +281,13 @@ export class LauncherOverlayController {
   setShortcutEnabled(enabled: boolean): void {
     if (typeof enabled !== 'boolean') throw new Error('TockLauncher shortcut state must be a boolean')
     this.shortcutEnabled = enabled
-    if (!enabled) {
-      if (this.ownsShortcut) {
-        this.args.globalShortcut.unregister(this.shortcutState.accelerator)
-        this.ownsShortcut = false
-      }
-      this.shortcutState = Object.freeze({
-        accelerator: resolveLauncherShortcut(this.args.platform),
-        message: `${resolveLauncherShortcut(this.args.platform)} is disabled. Use the TockLauncher button in the TockTeam navigation bar.`,
-        status: 'unavailable',
-      })
-      return
-    }
+    this.registerShortcut()
+  }
+
+  /** A recording pause is independent of the user's saved shortcut preference. */
+  setShortcutPaused(paused: boolean): void {
+    if (typeof paused !== 'boolean') throw new Error('TockLauncher shortcut pause must be a boolean')
+    this.shortcutPaused = paused
     this.registerShortcut()
   }
 
@@ -302,15 +313,16 @@ export class LauncherOverlayController {
     window.webContents.send(LAUNCHER_WINDOW_IPC_CHANNELS.locale, next)
   }
 
-  toggle(): Promise<void> {
+  toggle(isCurrent: () => boolean = () => true): Promise<void> {
     const operation = this.togglePromise.then(async () => {
       this.assertUsable()
+      if (!isCurrent()) return
       const currentWindow = this.liveWindow()
       if (currentWindow?.isVisible()) {
         this.hide()
         return
       }
-      await this.show()
+      await this.show(isCurrent)
     })
     this.togglePromise = operation.catch(() => {})
     return operation
@@ -353,18 +365,30 @@ export class LauncherOverlayController {
   destroyWindow(): void {
     const window = this.window
     if (window === null) return
-    this.clearWindow(window)
-    if (!window.isDestroyed()) window.destroy()
+    this.destroyOwnedWindow(window)
   }
 
   dispose(): void {
-    if (this.disposed) return
     this.disposed = true
-    if (this.ownsShortcut) {
-      this.args.globalShortcut.unregister(this.shortcutState.accelerator)
-      this.ownsShortcut = false
-    }
-    this.destroyWindow()
+    const errors: unknown[] = []
+    try { this.registerShortcut() } catch (error) { errors.push(error) }
+    try { this.destroyWindow() } catch (error) { errors.push(error) }
+    requireLauncherCleanup(errors)
+  }
+
+  private destroyOwnedWindow(window: LauncherOverlayWindow): void {
+    const errors: unknown[] = []
+    try { this.clearWindow(window) } catch (error) { errors.push(error) }
+    try { if (!window.isDestroyed()) window.destroy() } catch (error) { errors.push(error) }
+    requireLauncherCleanup(errors)
+  }
+
+  private releaseShortcut(): void {
+    // Revoke callbacks before native cleanup; retain ownership if unregister throws.
+    this.shortcutRegistration = undefined
+    if (!this.ownsShortcut) return
+    this.args.globalShortcut.unregister(this.shortcutState.accelerator)
+    this.ownsShortcut = false
   }
 
   private assertUsable(): void {
@@ -406,8 +430,7 @@ export class LauncherOverlayController {
     window.webContents.on('destroyed', () => { this.clearWindow(window) })
     window.webContents.on('render-process-gone', () => {
       if (this.window !== window) return
-      this.clearWindow(window)
-      if (!window.isDestroyed()) window.destroy()
+      this.destroyOwnedWindow(window)
     })
   }
 
@@ -418,13 +441,15 @@ export class LauncherOverlayController {
     this.dialogHolds.clear()
     const dispose = this.windowDisposer
     this.windowDisposer = undefined
-    dispose?.()
-    this.args.onWindowCleared?.(window, this.windowOwners.get(window)!)
     const pendingLoad = this.pendingLoad
     if (pendingLoad?.window === window) {
       this.pendingLoad = undefined
       pendingLoad.reject(new Error('Launcher window was destroyed while loading'))
     }
+    const errors: unknown[] = []
+    try { dispose?.() } catch (error) { errors.push(error) }
+    try { this.args.onWindowCleared?.(window, this.windowOwners.get(window)!) } catch (error) { errors.push(error) }
+    requireLauncherCleanup(errors)
   }
 
   private async getOrCreateWindow(): Promise<LauncherOverlayWindow> {
@@ -460,8 +485,8 @@ export class LauncherOverlayController {
         this.sendLocale()
         return window
       } catch (error) {
-        this.clearWindow(window)
-        if (!window.isDestroyed()) window.destroy()
+        try { this.destroyOwnedWindow(window) }
+        catch (cleanupError) { throw new AggregateError([error, cleanupError], 'Launcher window loading and cleanup failed') }
         throw error
       }
     })()

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: pausing releases the owned shortcut and stale callbacks stay inert after resume
+ok 1 - pausing releases the owned shortcut and stale callbacks stay inert after resume
+  ---
+  duration_ms: 1.637375
+  type: 'test'
+  ...
+# Subtest: persisted disabled preference is independent of pause and enabling while paused waits for resume
+ok 2 - persisted disabled preference is independent of pause and enabling while paused waits for resume
+  ---
+  duration_ms: 0.108916
+  type: 'test'
+  ...
+# Subtest: failed or borrowed registration is never unregistered by pause or disposal
+ok 3 - failed or borrowed registration is never unregistered by pause or disposal
+  ---
+  duration_ms: 0.059541
+  type: 'test'
+  ...
+# Subtest: throwing unregister retires the captured callback and preserves ownership for cleanup retry
+ok 4 - throwing unregister retires the captured callback and preserves ownership for cleanup retry
+  ---
+  duration_ms: 0.582041
+  type: 'test'
+  ...
+# Subtest: pausing revokes a queued shortcut before it creates a window
+ok 5 - pausing revokes a queued shortcut before it creates a window
+  ---
+  duration_ms: 0.240791
+  type: 'test'
+  ...
+# Subtest: an opening shortcut cannot show its window after pause and resume
+ok 6 - an opening shortcut cannot show its window after pause and resume
+  ---
+  duration_ms: 0.320625
+  type: 'test'
+  ...
+# Subtest: failed shortcut cleanup still destroys its window and disposal can retry the owned key
+ok 7 - failed shortcut cleanup still destroys its window and disposal can retry the owned key
+  ---
+  duration_ms: 0.3535
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.180958
