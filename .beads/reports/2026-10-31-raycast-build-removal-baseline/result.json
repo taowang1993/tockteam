@@ -1,0 +1,82 @@
+{
+  "kind": "private-first-party-removal-profile",
+  "head": "cb484c94137bcdc8c4a1154a0eb812ba000ae363",
+  "node": "v24.20.0",
+  "shape": {
+    "entries": 100000,
+    "depth": 64,
+    "directories": 64,
+    "filesIncludingMarker": 99936
+  },
+  "workerSha256": "0afb069a6f5927aaf4329d0eb56b9daf7d86ac5378a7556263e7c2a97b03d6d9",
+  "pins": [
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-file-modes.ts",
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+      "bytes": 4034
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts",
+      "sha256": "e26e9d4f968d5f4cde5093fa6af042787587458524769fd2a65fc03f459c7bd2",
+      "bytes": 56826
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-storage-protocol.ts",
+      "sha256": "84d17b4e86f39f53d7c2439200df24670955a1786151b00282342a64b1f35483",
+      "bytes": 7235
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-recovery-protocol.ts",
+      "sha256": "0a68449bc3dd421e4a3e87ae78cdcbff5ec026292b10207197f11c8ac1bea0cd",
+      "bytes": 8730
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-removal.ts",
+      "sha256": "237598b3556ace68f00fed8c11ec3c42076e3972bfbf370a685312937410bb32",
+      "bytes": 10356
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-recovery.ts",
+      "sha256": "117f338934709c83807d7fbb5d6595d8e7e90197f7ac8399fd832a1cd6daeeca",
+      "bytes": 5153
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-recovery-worker.ts",
+      "sha256": "5ee9110e566cf09ac8b2ef7f2de41eadde8c38d349b22b77cf1352d436c40231",
+      "bytes": 4496
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-recovery-owner.ts",
+      "sha256": "3467339d3affde0d3146b917b56f297c68e712392797a67e6a430732947212f2",
+      "bytes": 12408
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+      "sha256": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056",
+      "bytes": 1418
+    }
+  ],
+  "outcome": "unknown",
+  "errors": [
+    "Error: Build recovery worker failed"
+  ],
+  "creationMilliseconds": 9300.383875,
+  "removalMilliseconds": 30104.037084,
+  "probeQueries": 0,
+  "sourcePresent": false,
+  "holdingPresent": true,
+  "remainingDeepestEntries": 64222,
+  "actorStopped": true,
+  "result": null,
+  "children": [
+    {
+      "pid": 78487,
+      "closed": true,
+      "exitCode": 1,
+      "signalCode": null
+    }
+  ],
+  "fixtureCleaned": true,
+  "inputsUnchanged": true,
+  "elapsedMilliseconds": 44440.545750000005
+}
