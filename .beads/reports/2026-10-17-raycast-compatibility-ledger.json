@@ -8,7 +8,15 @@
     "objective": "Read '/Users/taowang/research/handoff.md' and finish the implementation.",
     "complete": false,
     "requirementAuditComplete": false,
-    "toolStatus": "active"
+    "toolStatus": "blocked",
+    "trackerObservation": {
+      "observedAt": "2026-10-30T00:36:34Z",
+      "source": "get_goal",
+      "status": "blocked",
+      "changedByThisRun": false,
+      "reasonProvided": false,
+      "note": ".beads/reports/2026-10-30-raycast-goal-tracker-status.md"
+    }
   },
   "reference": {
     "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
