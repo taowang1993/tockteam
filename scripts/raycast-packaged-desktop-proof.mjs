@@ -18,11 +18,15 @@ import { fingerprintMacBundle } from './raycast-private-bundle.mjs'
 export { createPrivateMacInstallation } from './raycast-private-installation.mjs'
 
 const repo=resolve(import.meta.dirname,'..'),hash=bytes=>createHash('sha256').update(bytes).digest('hex'),read=path=>JSON.parse(readFileSync(path)),save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'}),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
-/** Write diagnostic evidence before throwing, so an external guard can stop this process safely. */
-export function createPackagedProofProgress(root, { baseline = [], now = () => new Date() } = {}) {
+function privateProofDirectory(root) {
   const stat=lstatSync(root)
   assert.ok(stat.isDirectory()&&!stat.isSymbolicLink()&&stat.uid===process.getuid()&&(stat.mode&0o077)===0,'Proof progress requires an owned private directory')
   assert.equal(realpathSync(root),root,'Proof progress requires a canonical root')
+  return stat
+}
+/** Write diagnostic evidence before throwing, so an external guard can stop this process safely. */
+export function createPackagedProofProgress(root, { baseline = [], now = () => new Date(), readConsumerPhase } = {}) {
+  const stat=privateProofDirectory(root)
   const security=row=>/\/SecurityAgent(?:\s|$)/u.test(row.command)
   const existing=new Set(baseline.filter(security).map(identity))
   const record=(path,event)=>{
@@ -46,7 +50,10 @@ export function createPackagedProofProgress(root, { baseline = [], now = () => n
       if(interruption)throw interruption
       const processes=rows.filter(row=>security(row)&&!existing.has(identity(row))).map(row=>Object.freeze({...row}))
       if(!processes.length)return
-      const event=Object.freeze({kind:'security-agent',detectedAt:now().toISOString(),phase:lastPhase?.phase??'not-started',phaseReceipt:lastPhase??null,processes:Object.freeze(processes)})
+      let consumer={}
+      if(readConsumerPhase)try{consumer={consumerPhase:JSON.parse(JSON.stringify(readConsumerPhase()))}}
+      catch(error){consumer={consumerPhase:null,consumerPhaseFailure:String(error)}}
+      const event=Object.freeze({kind:'security-agent',detectedAt:now().toISOString(),phase:lastPhase?.phase??'not-started',phaseReceipt:lastPhase??null,processes:Object.freeze(processes),...consumer})
       interruption=Object.assign(new Error('SecurityAgent appeared; stopping owned proof'),{proofInterruption:event})
       try{record(join(root,'security-agent-interruption.json'),event)}
       catch(error){interruption=Object.assign(new AggregateError([interruption,error],'SecurityAgent appeared; interruption evidence could not be saved'),{proofInterruption:event})}
@@ -59,6 +66,15 @@ export function createPackagedProofProgress(root, { baseline = [], now = () => n
       return path
     },
   }
+}
+/** Outer guard only: capture supplies an owned consumer, never launch or attachment authority. */
+export function supervisePackagedProof({ root, baseline, now, readConsumerPhase, capture, inspect, stop, cleanup, intervalMs }) {
+  privateProofDirectory(root)
+  const progressRoot=join(root,'supervisor-progress')
+  mkdirSync(progressRoot,{mode:0o700})
+  const progress=createPackagedProofProgress(progressRoot,{baseline,now,readConsumerPhase})
+  progress.phase('supervisor-started')
+  return superviseMainDisplayCapture({capture,stop,cleanup,intervalMs,inspect:()=>progress.inspectSecurityAgent(inspect())})
 }
 export function recordPackagedMainFaults(process, writeProof) {
   process.on('uncaughtExceptionMonitor', (error, origin) => {

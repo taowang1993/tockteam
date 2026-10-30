@@ -29,30 +29,37 @@ export function collectMainDisplayProcesses(rows, observed) {
   return rows.filter(row => observed.has(identity(row)))
 }
 
-export async function superviseMainDisplayCapture({ capture, inspect, stop, intervalMs = 200 }) {
+export async function superviseMainDisplayCapture({ capture, inspect, stop, cleanup, intervalMs = 200 }) {
   const controller = new AbortController()
-  let failure, timer, stopPromise, stopFailure, rejectFault
-  const fault = new Promise((_resolve, reject) => { rejectFault = reject })
-  const stopOnce = () => { stopPromise ??= Promise.resolve().then(stop).catch(error => { stopFailure = error }) }
-  const fail = error => {
-    if (failure) return
-    failure = error
-    controller.abort(error)
-    stopOnce()
-    rejectFault(error)
+  let timer, stopPromise, rejectFault
+  const errors = []
+  const recordFailure = error => {
+    if (!errors.some(saved => saved === error || saved instanceof Error && error instanceof Error && saved.name === error.name && saved.message === error.message)) errors.push(error)
   }
+  const fault = new Promise((_resolve, reject) => { rejectFault = reject })
+  const stopOnce = () => { stopPromise ??= Promise.resolve().then(stop).catch(recordFailure) }
+  const interrupt = error => { recordFailure(error); controller.abort(error); stopOnce() }
+  const fail = error => { interrupt(error); rejectFault(error) }
+  const inspectTerminal = () => { try { inspect() } catch (error) { interrupt(error) } }
   try {
     inspect()
     timer = setInterval(() => { try { inspect() } catch (error) { fail(error) } }, intervalMs)
     return await Promise.race([Promise.resolve().then(() => capture(controller.signal)), fault])
   } catch (error) {
-    controller.abort(error)
-    stopOnce()
+    interrupt(error)
     throw error
   } finally {
-    clearInterval(timer)
-    await stopPromise
-    if (stopFailure) throw new AggregateError([failure, stopFailure].filter(Boolean), 'Capture stop failed')
+    try {
+      try { await stopPromise; await cleanup?.(controller.signal) }
+      catch (error) { interrupt(error) }
+      await stopPromise
+      const previousStop = stopPromise
+      inspectTerminal()
+      await stopPromise
+      if (stopPromise !== previousStop) inspectTerminal()
+    } finally { clearInterval(timer) }
+    if (errors.length > 1) throw new AggregateError(errors, 'Capture or cleanup failed')
+    if (errors.length) throw errors[0]
   }
 }
 const portForRun = () => new Promise((resolve, reject) => {

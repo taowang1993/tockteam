@@ -15,6 +15,7 @@ export function superviseMainDisplayCapture<T>(options: {
   capture: (signal: AbortSignal) => T | Promise<T>
   inspect: () => void
   stop: () => void | Promise<void>
+  cleanup?: (signal: AbortSignal) => void | Promise<void>
   intervalMs?: number
 }): Promise<T>
 

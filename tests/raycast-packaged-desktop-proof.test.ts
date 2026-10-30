@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 // @ts-expect-error Reusable first-party private app proof helper.
-const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, createPrivateMacInstallation, createPackagedProofProgress } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
+const { readPrivateMacProof, recordPackagedMainFaults, installPackagedNativeLoad, createPrivateMacInstallation, createPackagedProofProgress, supervisePackagedProof } = await import('../scripts/raycast-packaged-desktop-proof.mjs')
 const { superviseMainDisplayCapture } = await import('../scripts/tocktutor-main-display-proof.mjs')
 // First-party installer with an inert signature-free fixture check.
 const { validateMacBundle } = await import('../scripts/install-mac.mjs')
@@ -403,6 +403,106 @@ test('packaged proof saves a SecurityAgent interruption before supervised stop a
     assert.deepEqual(receiptAtStop,sentinel)
     assert.deepEqual(readFileSync(caseReceipt),sentinel,'The existing receipt remains untouched')
   })
+})
+
+test('packaged outer supervision records the consumer phase before stopping during final cleanup', async t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-proof-outer.noindex-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const consumerRoot=join(root,'consumer'),outerRoot=join(root,'supervisor-progress')
+  mkdirSync(consumerRoot,{mode:0o700})
+  const consumer=packagedProgress(consumerRoot,[],()=>new Date('2026-10-30T12:00:00.000Z'))
+  let consumerPhase=consumer.phase('launch-2-stopped')
+  const agent={pid:4242,birth:'new-system-process',command:'/System/Library/CoreServices/SecurityAgent.app/Contents/MacOS/SecurityAgent'}
+  let rows:typeof agent[]=[],cleanupReached=false,stopCalls=0,receiptAtStop:any
+  await assert.rejects(supervisePackagedProof({
+    root,baseline:[],now:()=>new Date('2026-10-30T12:00:01.000Z'),
+    readConsumerPhase:()=>JSON.parse(readFileSync(consumerPhase.path,'utf8')),
+    capture:async()=> 'consumer-finished',
+    cleanup:async(signal:AbortSignal)=>{
+      cleanupReached=true
+      consumerPhase=consumer.phase('cleanup-source-bundle-validation')
+      rows=[agent]
+      await new Promise<void>(resolve=>{signal.addEventListener('abort',()=>resolve(),{once:true});setTimeout(resolve,50)})
+    },
+    inspect:()=>rows,
+    stop:()=>{stopCalls++;receiptAtStop=JSON.parse(readFileSync(join(outerRoot,'security-agent-interruption.json'),'utf8'))},
+    intervalMs:1,
+  }),/SecurityAgent appeared/u)
+  assert.equal(cleanupReached,true,'Monitoring includes the final cleanup callback')
+  assert.equal(stopCalls,1)
+  assert.equal(receiptAtStop.detectedAt,'2026-10-30T12:00:01.000Z')
+  assert.deepEqual(receiptAtStop.processes,[agent])
+  assert.deepEqual(receiptAtStop.consumerPhase,JSON.parse(readFileSync(consumerPhase.path,'utf8')))
+  assert.equal(existsSync(join(consumerRoot,'security-agent-interruption.json')),false,'Outer and consumer receipts never share an output root')
+})
+
+test('packaged outer supervision keeps recording while a failed consumer stops', async t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-proof-outer-stopping.noindex-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const agent={pid:4243,birth:'new-during-stop',command:'/System/Library/CoreServices/SecurityAgent.app/Contents/MacOS/SecurityAgent'}
+  let rows:typeof agent[]=[],stops=0,cleaned=false
+  const failure=Error('Consumer failed before cleanup')
+  await assert.rejects(supervisePackagedProof({
+    root,baseline:[],readConsumerPhase:()=>null,intervalMs:1,
+    inspect:()=>rows,
+    capture:async()=>{throw failure},
+    stop:async()=>{stops++;rows=[agent];await new Promise(resolve=>setTimeout(resolve,20))},
+    cleanup:async()=>{cleaned=true},
+  }),error=>error instanceof AggregateError&&error.errors.includes(failure)&&error.errors.some(cause=>/SecurityAgent appeared/u.test(String(cause))))
+  assert.equal(stops,1)
+  assert.equal(cleaned,true)
+  const receipt=JSON.parse(readFileSync(join(root,'supervisor-progress/security-agent-interruption.json'),'utf8'))
+  assert.deepEqual(receipt.processes,[agent])
+})
+
+test('packaged outer supervision retains inspection failures when cleanup is absent or fails', async t => {
+  for(const cleanup of ['omitted','throws'])for(const polling of ['during-stop','terminal-only'])await t.test(`${cleanup} / ${polling}`,async t=>{
+    const root=mkdtempSync(join(repo,'.cache/raycast-proof-outer-terminal.noindex-'))
+    t.after(()=>rmSync(root,{recursive:true,force:true}))
+    const agent={pid:4244,birth:'new-at-stopping-boundary',command:'/System/Library/CoreServices/SecurityAgent.app/Contents/MacOS/SecurityAgent'}
+    let rows:typeof agent[]=[],stops=0
+    const original=Error('Original consumer failure'),cleanupFailure=Error('Cleanup could not finish')
+    await assert.rejects(supervisePackagedProof({
+      root,baseline:[],readConsumerPhase:()=>null,
+      intervalMs:polling==='during-stop'?1:60000,
+      inspect:()=>rows,capture:async()=>{throw original},
+      stop:async()=>{stops++;rows=[agent];if(polling==='during-stop')await new Promise(resolve=>setTimeout(resolve,20))},
+      ...(cleanup==='throws'?{cleanup:async()=>{throw cleanupFailure}}:{}),
+    }),error=>{
+      assert.ok(error instanceof AggregateError,'Original and inspection failures must both survive teardown')
+      assert.ok(error.errors.includes(original))
+      assert.ok(error.errors.some(cause=>/SecurityAgent appeared/u.test(String(cause))))
+      if(cleanup==='throws')assert.ok(error.errors.includes(cleanupFailure))
+      return true
+    })
+    assert.equal(stops,1)
+    const receipt=JSON.parse(readFileSync(join(root,'supervisor-progress/security-agent-interruption.json'),'utf8'))
+    assert.deepEqual(receipt.processes,[agent])
+  })
+})
+
+test('packaged cleanup failures still stop and cannot become a successful result', async t => {
+  for(const failure of [undefined,Error('Cleanup failed')])await t.test(String(failure),async()=>{
+    let stops=0,cleanups=0,rejected=false
+    try {
+      await superviseMainDisplayCapture({capture:async()=> 'finished',inspect:()=>{},stop:()=>{stops++},cleanup:async()=>{cleanups++;throw failure}})
+    } catch(error) {rejected=true;assert.equal(error,failure)}
+    assert.equal(rejected,true)
+    assert.equal(stops,1)
+    assert.equal(cleanups,1)
+  })
+})
+
+test('packaged outer interruption preserves process evidence when its consumer phase is unreadable', t => {
+  const root=mkdtempSync(join(repo,'.cache/raycast-proof-outer-phase-fault.noindex-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const progress=createPackagedProofProgress(root,{baseline:[],readConsumerPhase:()=>{throw Error('Consumer phase directory changed')}})
+  const agent={pid:4242,birth:'new-system-process',command:'/System/Library/CoreServices/SecurityAgent.app/Contents/MacOS/SecurityAgent'}
+  assert.throws(()=>progress.inspectSecurityAgent([agent]),/SecurityAgent appeared/u)
+  const receipt=JSON.parse(readFileSync(join(root,'security-agent-interruption.json'),'utf8'))
+  assert.deepEqual(receipt.processes,[agent])
+  assert.equal(receipt.consumerPhase,null)
+  assert.match(receipt.consumerPhaseFailure,/Consumer phase directory changed/u)
 })
 
 test('packaged fault recorder preserves fatal exception behavior', () => {
