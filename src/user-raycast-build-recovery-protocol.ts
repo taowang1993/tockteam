@@ -6,6 +6,10 @@ export const USER_RAYCAST_BUILD_RECOVERY_FRAME_BYTES = USER_RAYCAST_BUILD_STORAG
 export type UserRaycastBuildRecoveryRequest = Readonly<{ version: 1; nonce: string; registryRoot: string; temporaryRoot: string
   actorId: string; pin: UserRaycastBuildRecoveryAdmissionPin; milliseconds: number }>
 export type UserRaycastBuildRecoveryResponse = Readonly<{ version: 1; nonce: string; id: string; actorId: string; pid: number; state: 'admitted' }>
+export type UserRaycastBuildRemovalLimits = Readonly<{ depth: number; entries: number; directories: number; bytes: number; pathBytes: number }>
+export const USER_RAYCAST_BUILD_REMOVAL_LIMITS: UserRaycastBuildRemovalLimits = Object.freeze({ depth: 64, entries: 100_000, directories: 10_000, bytes: 1_099_511_627_776, pathBytes: 4_096 })
+export type UserRaycastBuildRemovalRequest = Readonly<Omit<UserRaycastBuildRecoveryRequest, 'version'> & { version: 2; operation: 'remove'; limits: UserRaycastBuildRemovalLimits }>
+export type UserRaycastBuildRemovalResponse = Readonly<{ version: 2; nonce: string; id: string; actorId: string; pid: number; state: 'removed' }>
 const invalid = () => Error('Invalid build recovery worker message')
 const id = (value: unknown): value is string => typeof value === 'string' && value.length === 32 && /^[a-f0-9]{32}$/u.test(value)
 const digest = (value: unknown): value is string => typeof value === 'string' && value.length === 64 && /^[a-f0-9]{64}$/u.test(value)
@@ -59,6 +63,25 @@ export function snapshotUserRaycastBuildRecoveryResponse(value: unknown, request
   if (!integer(pid, 2_147_483_647) || row.version !== 1 || row.nonce !== request.nonce || row.id !== request.pin.id || row.actorId !== request.actorId
     || row.pid !== pid || row.state !== 'admitted') throw invalid()
   return Object.freeze({ version: 1, nonce: row.nonce as string, id: row.id as string, actorId: row.actorId as string, pid, state: 'admitted' })
+}
+export function snapshotUserRaycastBuildRemovalLimits(value: unknown = USER_RAYCAST_BUILD_REMOVAL_LIMITS): UserRaycastBuildRemovalLimits {
+  const row = record(value, ['depth', 'entries', 'directories', 'bytes', 'pathBytes'])
+  if (!integer(row.depth, 64) || !integer(row.entries, 100_000) || !integer(row.directories, 10_000)
+    || !integer(row.bytes, 1_099_511_627_776) || !integer(row.pathBytes, 4_096)) throw invalid()
+  return Object.freeze({ depth: row.depth, entries: row.entries, directories: row.directories, bytes: row.bytes, pathBytes: row.pathBytes })
+}
+export function snapshotUserRaycastBuildRemovalRequest(value: unknown): UserRaycastBuildRemovalRequest {
+  const row = record(value, ['version', 'nonce', 'registryRoot', 'temporaryRoot', 'actorId', 'pin', 'milliseconds', 'operation', 'limits'])
+  if (row.version !== 2 || row.operation !== 'remove') throw invalid()
+  const base = snapshotUserRaycastBuildRecoveryRequest({ version: 1, nonce: row.nonce, registryRoot: row.registryRoot, temporaryRoot: row.temporaryRoot,
+    actorId: row.actorId, pin: row.pin, milliseconds: row.milliseconds })
+  return Object.freeze({ ...base, version: 2, operation: 'remove', limits: snapshotUserRaycastBuildRemovalLimits(row.limits) })
+}
+export function snapshotUserRaycastBuildRemovalResponse(value: unknown, request: UserRaycastBuildRemovalRequest, pid: number): UserRaycastBuildRemovalResponse {
+  const row = record(value, ['version', 'nonce', 'id', 'actorId', 'pid', 'state'])
+  if (!integer(pid, 2_147_483_647) || row.version !== 2 || row.nonce !== request.nonce || row.id !== request.pin.id || row.actorId !== request.actorId
+    || row.pid !== pid || row.state !== 'removed') throw invalid()
+  return Object.freeze({ version: 2, nonce: row.nonce as string, id: row.id as string, actorId: row.actorId as string, pid, state: 'removed' })
 }
 export function encodeUserRaycastBuildRecoveryFrame(value: unknown): Buffer {
   const bytes = Buffer.from(JSON.stringify(value))
