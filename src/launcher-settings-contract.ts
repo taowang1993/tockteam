@@ -5,6 +5,7 @@ import { LAUNCHER_INTERNAL_SETTING_KEYS, LAUNCHER_RUNTIME_SETTING_KEYS, LAUNCHER
 import { LAUNCHER_TERMINALS, isLauncherTerminalIds, isLauncherTerminalPrefix } from './launcher-terminal-config.ts'
 import { isLauncherWorkflowSettings } from './launcher-workflow-contract.ts'
 import { LAUNCHER_COMMAND_FALLBACK_SETTING, snapshotLauncherCommandFallbacks } from './launcher-command-fallbacks.ts'
+import { LAUNCHER_COMMAND_ALIAS_SETTING, snapshotLauncherCommandAliases } from './launcher-command-aliases.ts'
 
 export { LAUNCHER_INTERNAL_SETTING_KEYS, LAUNCHER_SENSITIVE_SETTING_KEYS, LAUNCHER_MAIN_OWNED_SETTING_KEYS, LAUNCHER_RUNTIME_SETTING_KEYS }
 
@@ -145,7 +146,7 @@ function safeScalar(value: unknown, maxLength = MAX_TEXT): boolean {
   return typeof value === 'string' && value.length <= maxLength && !/[\0\r\n]/u.test(value)
 }
 
-/** Validate a renderer-provided value for any one of the 103 allowlisted keys. */
+/** Validate a value for an allowlisted launcher setting. */
 export function isLauncherRendererSettingValue(key: string, value: unknown): boolean {
   if (!isLauncherRuntimeSettingKey(key)) return false
   switch (key) {
@@ -250,6 +251,7 @@ export function isLauncherRendererSettingValue(key: string, value: unknown): boo
     case 'window.scrollBehavior': return value === 'auto' || value === 'smooth' || value === 'instant'
     case 'window.vibrancy': return typeof value === 'string' && VIBRANCY.has(value)
     case LAUNCHER_COMMAND_FALLBACK_SETTING: return snapshotLauncherCommandFallbacks(value) !== undefined
+    case LAUNCHER_COMMAND_ALIAS_SETTING: return snapshotLauncherCommandAliases(value) !== undefined
     case 'favorites':
     case 'searchEngine.excludedItems': return boundedStringArray(value, 50_000)
     default: return safeScalar(value)

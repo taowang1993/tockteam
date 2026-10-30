@@ -1838,7 +1838,7 @@ async function recordLauncherSearch(query: string): Promise<import('./launcher-c
   return launcherSurfaceSettings()
 }
 
-function syncLauncherPersistentSets(core: Readonly<{ replacePersistentSettings: (settings: Readonly<{ excludedItemIds: readonly string[]; favoriteItemIds: readonly string[] }>) => void }>): void {
+function syncLauncherPersistentSets(core: ReturnType<typeof createLauncherCoreSearch>): void {
   const repository = launcherPersistence
   if (repository === undefined) return
   const favorites = repository.getSetting('favorites', [])
@@ -1846,6 +1846,7 @@ function syncLauncherPersistentSets(core: Readonly<{ replacePersistentSettings: 
   core.replacePersistentSettings({
     excludedItemIds: Array.isArray(excluded) ? excluded.filter(item => typeof item === 'string') : [],
     favoriteItemIds: Array.isArray(favorites) ? favorites.filter(item => typeof item === 'string') : [],
+    commandAliases: repository.getSetting('searchEngine.commandAliases', []),
   })
 }
 
@@ -2999,6 +3000,7 @@ function initializeLauncher(): void {
   const coreSearch = createLauncherCoreSearch({
     initialExcludedItemIds: repository.getSetting('searchEngine.excludedItems', []),
     initialFavoriteItemIds: repository.getSetting('favorites', []),
+    initialCommandAliases: repository.getSetting('searchEngine.commandAliases', []),
     initialIndexedItems: repository.readIndex().filter(item => !item.id.startsWith('trusted-raycast:') && item.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE),
     initialRanking: repository.readRanking(),
     appendLog: async (_level, message) => { await repository.appendLog('ERROR', message) },

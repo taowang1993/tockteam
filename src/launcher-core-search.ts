@@ -1,5 +1,6 @@
 import Fuse from 'fuse.js'
 import fuzzysort from 'fuzzysort'
+import { snapshotLauncherCommandAliases, type LauncherCommandAlias } from './launcher-command-aliases.ts'
 import { launcherFileSearchFilenameTerm } from './launcher-contract.ts'
 import {
   LAUNCHER_MAX_RESULT_ITEMS,
@@ -81,6 +82,7 @@ export type LauncherCoreSearchOptions = Readonly<{
   appendLog?: (level: 'ERROR', message: string) => Promise<void>
   initialExcludedItemIds?: readonly string[]
   initialFavoriteItemIds?: readonly string[]
+  initialCommandAliases?: readonly LauncherCommandAlias[]
   initialIndexedItems?: readonly LauncherInternalResultItem[]
   initialRanking?: readonly LauncherRankingEntry[]
   getIndexedError?: () => string | undefined
@@ -180,6 +182,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   replacePersistentSettings: (settings: Readonly<{
     excludedItemIds: readonly string[]
     favoriteItemIds: readonly string[]
+    commandAliases?: readonly LauncherCommandAlias[]
   }>) => void
   rescan: (signal?: AbortSignal, preserveSignal?: AbortSignal) => Promise<LauncherCoreStatus>
   search: (searchTerm: string, searchOptions: LauncherSearchOptions) => Promise<LauncherCoreSearchResult>
@@ -197,6 +200,12 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   let rescanStatus: LauncherCoreStatus['rescanStatus'] = 'idle'
   const excluded = new Set<string>(options.initialExcludedItemIds ?? [])
   const favorites = new Set<string>()
+  const aliasMap = (value: readonly LauncherCommandAlias[]): ReadonlyMap<string, string> => {
+    const aliases = snapshotLauncherCommandAliases(value)
+    if (!aliases) throw new Error('Command nicknames are invalid')
+    return new Map(aliases.map(alias => [`user-raycast:${alias.installationId}:${alias.command}`, alias.alias]))
+  }
+  let commandAliases = aliasMap(options.initialCommandAliases ?? [])
   const favoriteOrder: string[] = []
   for (const id of options.initialFavoriteItemIds ?? []) {
     if (favorites.has(id)) continue
@@ -317,13 +326,26 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     }
 
     const searchGeneration = indexGeneration
-    const available = indexedItems.filter(({ id }) => !excluded.has(id))
+    const available = indexedItems.filter(({ id }) => !excluded.has(id)).map(item => {
+      const alias = item.sourceExtension === 'User Extensions' ? commandAliases.get(item.id) : undefined
+      return alias === undefined ? item : { ...item, searchAliases: [...(item.searchAliases ?? []), alias] }
+    })
     const availableById = new Map<string, LauncherInternalResultItem>()
     for (const item of available) if (!availableById.has(item.id)) availableById.set(item.id, item)
     const trimmedSearchTerm = searchTerm.trim()
-    const filtered = trimmedSearchTerm.length > 0
+    let filtered = trimmedSearchTerm.length > 0
       ? searchIndexedItems(available, trimmedSearchTerm, searchOptions, ranking, favorites, now())
       : available.toSorted(alphabetically)
+    if (trimmedSearchTerm) {
+      // An explicit exact nickname remains usable at the strictest fuzzy threshold.
+      const nicknameTerm = trimmedSearchTerm.toLocaleLowerCase('en-US')
+      const exact = available.filter(item => item.sourceExtension === 'User Extensions'
+        && commandAliases.get(item.id)?.toLocaleLowerCase('en-US') === nicknameTerm)
+      if (exact.length) {
+        const ids = new Set(exact.map(item => item.id))
+        filtered = [...exact, ...filtered.filter(item => !ids.has(item.id))].slice(0, searchOptions.maxSearchResultItems)
+      }
+    }
     const favoriteItems = trimmedSearchTerm.length > 0
       ? filtered.filter(({ id }) => favorites.has(id))
       : favoriteOrder
@@ -510,10 +532,16 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   const replacePersistentSettings = (settings: Readonly<{
     excludedItemIds: readonly string[]
     favoriteItemIds: readonly string[]
+    commandAliases?: readonly LauncherCommandAlias[]
   }>): void => {
+    const aliases = aliasMap(settings.commandAliases ?? [])
+    if (aliases.size !== commandAliases.size || [...aliases].some(([id, alias]) => commandAliases.get(id) !== alias)) {
+      invalidate('Command nicknames changed')
+    }
     excluded.clear()
     favorites.clear()
     favoriteOrder.splice(0, favoriteOrder.length)
+    commandAliases = aliases
     settings.excludedItemIds.forEach(id => excluded.add(id))
     settings.favoriteItemIds.forEach(id => {
       if (favorites.has(id)) return
