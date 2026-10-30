@@ -1,0 +1,2 @@
+tests/user-raycast-build-recovery-worker.test.ts(169,1): error TS1128: Declaration or statement expected.
+tests/user-raycast-build-recovery-worker.test.ts(169,2): error TS1128: Declaration or statement expected.

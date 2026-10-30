@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: retained children keep an error listener alive through failed-stop retries
+ok 1 - retained children keep an error listener alive through failed-stop retries
+  ---
+  duration_ms: 134.745042
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203.469125

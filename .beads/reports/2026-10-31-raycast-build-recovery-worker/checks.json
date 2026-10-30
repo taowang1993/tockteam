@@ -1,0 +1,219 @@
+{
+  "sourceCommit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+  "sourceCommits": [
+    "168ea963",
+    "3dd4cc8d",
+    "d85743db"
+  ],
+  "parent": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-recovery-owner.test.ts tests/user-raycast-build-recovery-worker.test.ts tests/user-raycast-build-recovery-protocol.test.ts tests/user-raycast-build-recovery-admission.test.ts tests/user-raycast-build-recovery-actor.test.ts tests/user-raycast-build-recovery-actor-failures.test.ts tests/user-raycast-build-recovery-coordination.test.ts tests/user-raycast-build-recovery-claims.test.ts tests/user-raycast-build-recovery-claim-failures.test.ts tests/user-raycast-build-recovery-inspection.test.ts tests/user-raycast-build-presence.test.ts tests/user-raycast-build-inspection.test.ts tests/user-raycast-build-storage-packaging.test.ts tests/user-raycast-build-storage-protocol.test.ts tests/user-raycast-build-storage-walk.test.ts tests/user-raycast-build-storage-owner.test.ts tests/user-raycast-build-storage-worker.test.ts tests/user-raycast-build-inventory.test.ts tests/user-raycast-build-inventory-boundaries.test.ts tests/user-raycast-build-recovery.test.ts tests/user-raycast-build-workspaces.test.ts tests/user-raycast-build-workspace-ownership.test.ts tests/user-raycast-build-activity.test.ts tests/user-raycast-build-activity-boundaries.test.ts tests/user-raycast-build-activity-write-failure.test.ts tests/user-raycast-build.test.ts tests/user-raycast-build-tool-owner.test.ts tests/user-raycast-build-tool-owner-boundaries.test.ts tests/user-raycast-build-tool-owner-regressions.test.ts tests/user-raycast-build-tool-process.test.ts tests/user-raycast-source-build.test.ts tests/user-raycast-build-main.test.ts tests/user-raycast-build-main-boundaries.test.ts tests/user-raycast-build-main-source.test.ts",
+    "tests": 184,
+    "pass": 184,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "independent": {
+    "selectors": [
+      "tests/user-raycast-build-recovery-owner.test.ts",
+      "tests/user-raycast-build-recovery-worker.test.ts",
+      "tests/user-raycast-build-recovery-protocol.test.ts",
+      "tests/user-raycast-build-storage-owner.test.ts",
+      "tests/user-raycast-build-storage-packaging.test.ts"
+    ],
+    "tests": 40,
+    "pass": 40,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "confirmedFindings": 0,
+    "references": [
+      "simplification",
+      "security-and-hardening",
+      "performance"
+    ]
+  },
+  "typecheck": {
+    "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+    "exitCode": 0,
+    "receipt": "build-recovery-worker-parent-tsc.txt"
+  },
+  "whitespace": {
+    "command": "git diff --check",
+    "exitCode": 0
+  },
+  "pins": [
+    {
+      "file": "src/user-raycast-build-recovery-owner.ts",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 9997,
+      "sha256": "66cf65274ee273249a26afff54b5b012fbd580d5c6bc4581b76460c30c076500"
+    },
+    {
+      "file": "src/user-raycast-build-recovery-protocol.ts",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 6219,
+      "sha256": "de0bb8a1f34ed38fa14a444753a578f16195aaff399ef43f73a47a0710509f7a"
+    },
+    {
+      "file": "src/user-raycast-build-recovery-worker.ts",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 3137,
+      "sha256": "1ea916981609b47da599ec741b5290b82fa99085adcf67d5494cf8bc501a945a"
+    },
+    {
+      "file": "src/user-raycast-build-storage-owner.ts",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 10525,
+      "sha256": "c3811368370e019b8bbcb7fd4447e90df686e3fc3b1ce8d92f46ad8a2fdb38a8"
+    },
+    {
+      "file": "scripts/user-raycast-build.mjs",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 6358,
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212"
+    },
+    {
+      "file": "tests/user-raycast-build-recovery-owner.test.ts",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 17488,
+      "sha256": "e5a6163891526d387104106cf9f4a4cd4fd51ea2d342eda68f3ad2247c0e5890"
+    },
+    {
+      "file": "tests/user-raycast-build-recovery-worker.test.ts",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 11759,
+      "sha256": "b8f7b1a61d9e90eed2aa1cc402ad309261f763ca3d09ba6e5f4a5a9b3dd98810"
+    },
+    {
+      "file": "tests/user-raycast-build-recovery-protocol.test.ts",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 7282,
+      "sha256": "9e0dd9df2aad8727c73ecb83e390fce7ac3eb033ffbde2c25022f28bacec0687"
+    },
+    {
+      "file": "tests/user-raycast-build-storage-owner.test.ts",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 12201,
+      "sha256": "46fe6a73a71da56a59afcfc3af24bb47936dc5f25caf0a2ce55a1aa89a9b41eb"
+    },
+    {
+      "file": "tests/user-raycast-build-storage-packaging.test.ts",
+      "commit": "d85743dbfc3b391ba7e9b288f196c0929f5e8203",
+      "bytes": 1314,
+      "sha256": "39532b57241fd78a441b39afb89e32035c59aedc8827bf55f0969dbb54634d62"
+    }
+  ],
+  "receipts": [
+    {
+      "file": "build-recovery-owner-red.tap",
+      "bytes": 1424,
+      "sha256": "f5ebf83645228bbedde0b6cb113a1a58152f382ece4a9c82f31c9edda98dbb17"
+    },
+    {
+      "file": "build-recovery-owner-first-green.tap",
+      "bytes": 387,
+      "sha256": "84be946cdf8b4b44ace0a2fe9ee03d02f50f050057125ac9b9ee86cec7c402a0"
+    },
+    {
+      "file": "build-recovery-packaging-red.tap",
+      "bytes": 1080,
+      "sha256": "c9115cdece2fd6dc27c32733341fa2460f764eb63ddbd3a86e6fb4e290e16c36"
+    },
+    {
+      "file": "build-recovery-owner-packaging-green.tap",
+      "bytes": 640,
+      "sha256": "11a4bd0342a5376221477071a88d3156c46deef9551420ba4443eedeb693be73"
+    },
+    {
+      "file": "build-recovery-owner-expanded-first.tap",
+      "bytes": 3042,
+      "sha256": "65c5e23a0ba70569415d3041f8217d548702ee21951d075a224fdf2239b7164f"
+    },
+    {
+      "file": "build-recovery-owner-protocol-packaging.tap",
+      "bytes": 4871,
+      "sha256": "4bff05b325098763e020266c25bae935f7c63f6dcaaf2a7d7c1c3aabb6dd5c40"
+    },
+    {
+      "file": "build-recovery-owner-errors-red.tap",
+      "bytes": 691,
+      "sha256": "2cbbee97b1c3d52d6089ca9df6379a857918c0d4b12c0a4fc60578a635d94b13"
+    },
+    {
+      "file": "build-recovery-owner-errors-green.tap",
+      "bytes": 340,
+      "sha256": "783a3c29b710f2c755612c6c54f492174474404a9573fc842a22e3c97bcd9188"
+    },
+    {
+      "file": "build-storage-owner-errors-red.tap",
+      "bytes": 703,
+      "sha256": "ea10ee1e372bd527da15482f450525095a47f1153151a9727ca772c06783bf27"
+    },
+    {
+      "file": "build-storage-owner-errors-green.tap",
+      "bytes": 354,
+      "sha256": "1e51843566870ed239deb485790d2b95808d8f199416730303e555fdc53dbf22"
+    },
+    {
+      "file": "build-recovery-protocol-green.tap",
+      "bytes": 1974,
+      "sha256": "d06fc369d63b7769d61ff04c8a82b92141e6d712bfa45bd8ecbaf1ebae34f3c1"
+    },
+    {
+      "file": "build-recovery-protocol-green-final.tap",
+      "bytes": 1972,
+      "sha256": "8f80a9f00b5822de287a1a2a4728d22d9a8f5e32142d18fe570a044db6eac7c3"
+    },
+    {
+      "file": "build-recovery-protocol-green-final2.tap",
+      "bytes": 1206,
+      "sha256": "0f0a55ed56478fbb39f38b4b59dc856959adae6e1cfcd00c1945ad037ce258e1"
+    },
+    {
+      "file": "build-recovery-worker-luna-final.tap",
+      "bytes": 1514,
+      "sha256": "feac1894724534da3a2310cc39699766ef58e7abba691519b6374f2ea33d8ee8"
+    },
+    {
+      "file": "build-recovery-worker-luna-final2.tap",
+      "bytes": 1513,
+      "sha256": "673ee8f4a35d73cdf46d6d0bfdb5da03c384fa451d4be69afb9ae539dea4620b"
+    },
+    {
+      "file": "build-recovery-owner-first-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "build-recovery-owner-expanded-tsc.txt",
+      "bytes": 212,
+      "sha256": "296f7d82b55e9b05d40b424cd0c6a5522e1d52f79144d283bdf1cd8d6a90ede2"
+    },
+    {
+      "file": "build-recovery-owner-worker-types.txt",
+      "bytes": 1666,
+      "sha256": "9d16a4605352e9db5893e287e9116addd256bae5f47db347d21dd061d05f9e4c"
+    },
+    {
+      "file": "build-recovery-worker-parent-focused.tap",
+      "bytes": 9484,
+      "sha256": "a825b5c85dbe2cd5f128db987213d1315249a352a3b5f9a42b61e98e0a753f15"
+    },
+    {
+      "file": "build-recovery-worker-parent-full.tap",
+      "bytes": 44129,
+      "sha256": "798438e0022287bc68842bc7445672652287d92a30135feda41e4fb1ffacbb6c"
+    },
+    {
+      "file": "build-recovery-worker-parent-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "build-recovery-worker-independent-final.tap",
+      "bytes": 9477,
+      "sha256": "2f7eeaa301e4d06ba1538de28d2c4f077dbf6aef4718754ca93431a40fccb82a"
+    }
+  ]
+}

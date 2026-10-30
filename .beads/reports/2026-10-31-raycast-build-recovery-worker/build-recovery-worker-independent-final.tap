@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+ok 1 - the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+  ---
+  duration_ms: 246.831333
+  type: 'test'
+  ...
+# Subtest: close owns preparation before its first await and leaves an unstarted claim cancellable
+ok 2 - close owns preparation before its first await and leaves an unstarted claim cancellable
+  ---
+  duration_ms: 117.751875
+  type: 'test'
+  ...
+# Subtest: a synchronous launch failure acknowledges no child without sending GO
+ok 3 - a synchronous launch failure acknowledges no child without sending GO
+  ---
+  duration_ms: 165.391
+  type: 'test'
+  ...
+# Subtest: an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+ok 4 - an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+  ---
+  duration_ms: 145.635792
+  type: 'test'
+  ...
+# Subtest: workspace changes after launch cannot bypass stopping the retained child
+ok 5 - workspace changes after launch cannot bypass stopping the retained child
+  ---
+  duration_ms: 92.134375
+  type: 'test'
+  ...
+# Subtest: missing pipes after a returned handle still stop it without falsely acknowledging no child
+ok 6 - missing pipes after a returned handle still stop it without falsely acknowledging no child
+  ---
+  duration_ms: 104.007917
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for retries and keep the actor running until closure succeeds
+ok 7 - failed stops retain the exact child for retries and keep the actor running until closure succeeds
+  ---
+  duration_ms: 167.172042
+  type: 'test'
+  ...
+# Subtest: close waits for the actual stop, closes pipes promptly and rejects concurrent work
+ok 8 - close waits for the actual stop, closes pipes promptly and rejects concurrent work
+  ---
+  duration_ms: 184.285541
+  type: 'test'
+  ...
+# Subtest: a changed workspace during asynchronous cleanup rejects the previous successful response
+ok 9 - a changed workspace during asynchronous cleanup rejects the previous successful response
+  ---
+  duration_ms: 135.07775
+  type: 'test'
+  ...
+# Subtest: forged response correlations fail while the known child and actor still close
+ok 10 - forged response correlations fail while the known child and actor still close
+  ---
+  duration_ms: 482.303
+  type: 'test'
+  ...
+# Subtest: oversized output closes bounded pipes and retains a failed-stop handle for retry
+ok 11 - oversized output closes bounded pipes and retains a failed-stop handle for retry
+  ---
+  duration_ms: 95.805875
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker is never signalled through any saved numeric identifier
+ok 12 - an already-closed fixed worker is never signalled through any saved numeric identifier
+  ---
+  duration_ms: 106.874916
+  type: 'test'
+  ...
+# Subtest: a stop callback cannot acknowledge a running actor without the actual close event
+ok 13 - a stop callback cannot acknowledge a running actor without the actual close event
+  ---
+  duration_ms: 2122.087291
+  type: 'test'
+  ...
+# Subtest: the Host deadline retires an actual unresponsive first-party child before rejecting
+ok 14 - the Host deadline retires an actual unresponsive first-party child before rejecting
+  ---
+  duration_ms: 2103.970167
+  type: 'test'
+  ...
+# Subtest: retained children keep an error listener alive through failed-stop retries
+ok 15 - retained children keep an error listener alive through failed-stop retries
+  ---
+  duration_ms: 102.805875
+  type: 'test'
+  ...
+# Subtest: the actual packaged worker and owner complete the fresh admission and terminal journal flow
+ok 16 - the actual packaged worker and owner complete the fresh admission and terminal journal flow
+  ---
+  duration_ms: 164.228209
+  type: 'test'
+  ...
+# Subtest: request snapshots validate and deeply freeze an admission pin
+ok 17 - request snapshots validate and deeply freeze an admission pin
+  ---
+  duration_ms: 1.03375
+  type: 'test'
+  ...
+# Subtest: request rejects malformed roots, correlation fields, identities, and exact schemas
+ok 18 - request rejects malformed roots, correlation fields, identities, and exact schemas
+  ---
+  duration_ms: 1.401708
+  type: 'test'
+  ...
+# Subtest: request validators reject accessors without evaluating them and reject unsafe arrays
+ok 19 - request validators reject accessors without evaluating them and reject unsafe arrays
+  ---
+  duration_ms: 0.169334
+  type: 'test'
+  ...
+# Subtest: responses are tied to the exact request owner, actor, and expected PID
+ok 20 - responses are tied to the exact request owner, actor, and expected PID
+  ---
+  duration_ms: 0.35225
+  type: 'test'
+  ...
+# Subtest: request and response frames use bounded length-prefixed canonical JSON
+ok 21 - request and response frames use bounded length-prefixed canonical JSON
+  ---
+  duration_ms: 0.392334
+  type: 'test'
+  ...
+# Subtest: a pinned worker admits one unchanged running actor and leaves all workspace data present
+ok 22 - a pinned worker admits one unchanged running actor and leaves all workspace data present
+  ---
+  duration_ms: 240.30475
+  type: 'test'
+  ...
+# Subtest: stale expected pins and replaced actor-file identities are refused without data removal
+ok 23 - stale expected pins and replaced actor-file identities are refused without data removal
+  ---
+  duration_ms: 345.417667
+  type: 'test'
+  ...
+# Subtest: wrong recorded actor PID and wrong claimant parent are refused without probing numeric metadata
+ok 24 - wrong recorded actor PID and wrong claimant parent are refused without probing numeric metadata
+  ---
+  duration_ms: 245.889167
+  type: 'test'
+  ...
+# Subtest: wrong actor identifiers and nonmatching claim nonces are refused
+ok 25 - wrong actor identifiers and nonmatching claim nonces are refused
+  ---
+  duration_ms: 242.911667
+  type: 'test'
+  ...
+# Subtest: missing, extra, oversized, noncanonical, and trailing framed requests are refused
+ok 26 - missing, extra, oversized, noncanonical, and trailing framed requests are refused
+  ---
+  duration_ms: 541.288667
+  type: 'test'
+  ...
+# Subtest: early EOF and no-GO startup terminate within their fixed bounds
+ok 27 - early EOF and no-GO startup terminate within their fixed bounds
+  ---
+  duration_ms: 2238.387542
+  type: 'test'
+  ...
+# Subtest: the real fixed worker counts a private recorded tree and its actual group is stopped
+ok 28 - the real fixed worker counts a private recorded tree and its actual group is stopped
+  ---
+  duration_ms: 100.7685
+  type: 'test'
+  ...
+# Subtest: close owns preparation before the first await and rejects further work without spawning
+ok 29 - close owns preparation before the first await and rejects further work without spawning
+  ---
+  duration_ms: 51.288125
+  type: 'test'
+  ...
+# Subtest: invalid and unknown IDs never spawn and uncertain records stay unavailable
+ok 30 - invalid and unknown IDs never spawn and uncertain records stay unavailable
+  ---
+  duration_ms: 53.75925
+  type: 'test'
+  ...
+# Subtest: cancel waits for the actual child stop even after its folder marker changes
+ok 31 - cancel waits for the actual child stop even after its folder marker changes
+  ---
+  duration_ms: 42.247417
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for close retries and block another scan
+ok 32 - failed stops retain the exact child for close retries and block another scan
+  ---
+  duration_ms: 50.1615
+  type: 'test'
+  ...
+# Subtest: oversized output closes both read pipes while a failed stop remains retained
+ok 33 - oversized output closes both read pipes while a failed stop remains retained
+  ---
+  duration_ms: 46.596166
+  type: 'test'
+  ...
+# Subtest: forged responses are rejected and still stop the owned handle
+ok 34 - forged responses are rejected and still stop the owned handle
+  ---
+  duration_ms: 43.82
+  type: 'test'
+  ...
+# Subtest: ownership changed during cleanup cannot publish a successful measurement
+ok 35 - ownership changed during cleanup cannot publish a successful measurement
+  ---
+  duration_ms: 63.537834
+  type: 'test'
+  ...
+# Subtest: target count is captured and bounded before inspecting proxy-backed input arrays
+ok 36 - target count is captured and bounded before inspecting proxy-backed input arrays
+  ---
+  duration_ms: 34.207708
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker never receives signals through its former numeric group
+ok 37 - an already-closed fixed worker never receives signals through its former numeric group
+  ---
+  duration_ms: 41.963458
+  type: 'test'
+  ...
+# Subtest: the Host deadline stops an owned unresponsive first-party worker before returning
+ok 38 - the Host deadline stops an owned unresponsive first-party worker before returning
+  ---
+  duration_ms: 2054.687708
+  type: 'test'
+  ...
+# Subtest: retained storage children keep an error listener alive through failed-stop retries
+ok 39 - retained storage children keep an error listener alive through failed-stop retries
+  ---
+  duration_ms: 19.3505
+  type: 'test'
+  ...
+# Subtest: the approved first-party packaging entry emits separate build storage and recovery workers
+ok 40 - the approved first-party packaging entry emits separate build storage and recovery workers
+  ---
+  duration_ms: 194.888208
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6610.341334

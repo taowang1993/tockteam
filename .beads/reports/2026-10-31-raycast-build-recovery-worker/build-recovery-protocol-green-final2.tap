@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: request snapshots validate and deeply freeze an admission pin
+ok 1 - request snapshots validate and deeply freeze an admission pin
+  ---
+  duration_ms: 0.798333
+  type: 'test'
+  ...
+# Subtest: request rejects malformed roots, correlation fields, identities, and exact schemas
+ok 2 - request rejects malformed roots, correlation fields, identities, and exact schemas
+  ---
+  duration_ms: 0.814459
+  type: 'test'
+  ...
+# Subtest: request validators reject accessors without evaluating them and reject unsafe arrays
+ok 3 - request validators reject accessors without evaluating them and reject unsafe arrays
+  ---
+  duration_ms: 0.122166
+  type: 'test'
+  ...
+# Subtest: responses are tied to the exact request owner, actor, and expected PID
+ok 4 - responses are tied to the exact request owner, actor, and expected PID
+  ---
+  duration_ms: 0.299333
+  type: 'test'
+  ...
+# Subtest: request and response frames use bounded length-prefixed canonical JSON
+ok 5 - request and response frames use bounded length-prefixed canonical JSON
+  ---
+  duration_ms: 0.31975
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.226958

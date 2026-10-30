@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+ok 1 - the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+  ---
+  duration_ms: 147.895792
+  type: 'test'
+  ...
+# Subtest: close owns preparation before its first await and leaves an unstarted claim cancellable
+ok 2 - close owns preparation before its first await and leaves an unstarted claim cancellable
+  ---
+  duration_ms: 52.546791
+  type: 'test'
+  ...
+# Subtest: a synchronous launch failure acknowledges no child without sending GO
+ok 3 - a synchronous launch failure acknowledges no child without sending GO
+  ---
+  duration_ms: 84.140292
+  type: 'test'
+  ...
+# Subtest: an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+ok 4 - an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+  ---
+  duration_ms: 78.798791
+  type: 'test'
+  ...
+# Subtest: workspace changes after launch cannot bypass stopping the retained child
+ok 5 - workspace changes after launch cannot bypass stopping the retained child
+  ---
+  duration_ms: 70.902333
+  type: 'test'
+  ...
+# Subtest: missing pipes after a returned handle still stop it without falsely acknowledging no child
+ok 6 - missing pipes after a returned handle still stop it without falsely acknowledging no child
+  ---
+  duration_ms: 61.886292
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for retries and keep the actor running until closure succeeds
+ok 7 - failed stops retain the exact child for retries and keep the actor running until closure succeeds
+  ---
+  duration_ms: 111.793125
+  type: 'test'
+  ...
+# Subtest: close waits for the actual stop, closes pipes promptly and rejects concurrent work
+ok 8 - close waits for the actual stop, closes pipes promptly and rejects concurrent work
+  ---
+  duration_ms: 113.107541
+  type: 'test'
+  ...
+# Subtest: a changed workspace during asynchronous cleanup rejects the previous successful response
+ok 9 - a changed workspace during asynchronous cleanup rejects the previous successful response
+  ---
+  duration_ms: 106.784041
+  type: 'test'
+  ...
+# Subtest: forged response correlations fail while the known child and actor still close
+ok 10 - forged response correlations fail while the known child and actor still close
+  ---
+  duration_ms: 335.293667
+  type: 'test'
+  ...
+# Subtest: oversized output closes bounded pipes and retains a failed-stop handle for retry
+ok 11 - oversized output closes bounded pipes and retains a failed-stop handle for retry
+  ---
+  duration_ms: 99.641417
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker is never signalled through any saved numeric identifier
+ok 12 - an already-closed fixed worker is never signalled through any saved numeric identifier
+  ---
+  duration_ms: 123.981334
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1454.024708

@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: a pinned worker admits one unchanged running actor and leaves all workspace data present
+ok 1 - a pinned worker admits one unchanged running actor and leaves all workspace data present
+  ---
+  duration_ms: 196.618708
+  type: 'test'
+  ...
+# Subtest: stale expected pins and replaced actor-file identities are refused without data removal
+ok 2 - stale expected pins and replaced actor-file identities are refused without data removal
+  ---
+  duration_ms: 211.4305
+  type: 'test'
+  ...
+# Subtest: wrong recorded actor PID and wrong claimant parent are refused without probing numeric metadata
+ok 3 - wrong recorded actor PID and wrong claimant parent are refused without probing numeric metadata
+  ---
+  duration_ms: 232.427291
+  type: 'test'
+  ...
+# Subtest: wrong actor identifiers and nonmatching claim nonces are refused
+ok 4 - wrong actor identifiers and nonmatching claim nonces are refused
+  ---
+  duration_ms: 311.563833
+  type: 'test'
+  ...
+# Subtest: missing, extra, oversized, noncanonical, and trailing framed requests are refused
+ok 5 - missing, extra, oversized, noncanonical, and trailing framed requests are refused
+  ---
+  duration_ms: 695.227792
+  type: 'test'
+  ...
+# Subtest: early EOF and no-GO startup terminate within their fixed bounds
+ok 6 - early EOF and no-GO startup terminate within their fixed bounds
+  ---
+  duration_ms: 2273.743166
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8960.712417
