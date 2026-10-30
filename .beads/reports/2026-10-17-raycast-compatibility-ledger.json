@@ -13695,6 +13695,22 @@
       },
       "scope": "Scoped changed-source semantic refresh and exact anchor validation; historical root/package evidence only.",
       "fullAcceptance": false
+    },
+    "menuCanonicalIoProbe": {
+      "executionCheckpoint": "660cff2f6b5891826a966d21fdbf14a4299f9061",
+      "productSourceCheckpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+      "path": ".beads/reports/2026-10-30-raycast-menu-canonical-io-probe.json",
+      "sha256": "1e25fb9f8a1592d1123dee248b8f32d705531ff6573feef5b50507718839be1b",
+      "scope": "Instrumented two-button, three-installation near-capacity plain-Node diagnostic; no additional product code change.",
+      "finalSpanMs": 26.02874999999949,
+      "wrappedHashUpdateMs": 11.695656000007148,
+      "filesystemBreakdownComplete": false,
+      "observedActorsStopped": 1,
+      "fixtureRemoved": true,
+      "inputsUnchanged": true,
+      "productCodeChanged": false,
+      "fullPerformanceAccepted": false,
+      "remainingIssue": "tockteam-qwzg.8.13.8.1.9"
     }
   },
   "requirements": [
