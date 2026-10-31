@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: failed batch registration revokes an acquired callback when rollback removal fails before deleting it
+ok 1 - failed batch registration revokes an acquired callback when rollback removal fails before deleting it
+  ---
+  duration_ms: 0.71075
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.357958

@@ -1,0 +1,95 @@
+{
+  "origin": "Parent-observed Codex exec_command and write_stdin return metadata",
+  "baselineHead": "87ac6e15fe9b0a0fce7232ec36621db6d5fc900f",
+  "sourceHead": "dc1133acd778262b7b20acbce3fe7632a114991e",
+  "red": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap --test-name-pattern='failed batch registration revokes an acquired callback when rollback removal fails before deleting it' tests/launcher-ipc-cleanup.test.ts",
+    "toolReturn": {
+      "chunk_id": "83a6e8",
+      "wall_time_seconds": 0.000006375,
+      "exit_code": 1,
+      "output": ""
+    },
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "intendedFailure": "A callback left behind by failed rollback did not reject entry; assert.throws reported Missing expected exception."
+  },
+  "green": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap --test-name-pattern='failed batch registration revokes an acquired callback when rollback removal fails before deleting it' tests/launcher-ipc-cleanup.test.ts",
+    "toolReturn": {
+      "chunk_id": "17508b",
+      "wall_time_seconds": 0.000005417,
+      "exit_code": 0,
+      "output": ""
+    },
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "phase": "Initial synchronous fence; before preserving directly declared async handler shape."
+  },
+  "final": {
+    "command": "set -o noclobber\n.stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap tests/launcher-ipc-cleanup.test.ts tests/launcher-window-ipc.test.ts tests/launcher-ipc.test.ts tests/user-raycast-ipc.test.ts tests/launcher-command-shortcut-ipc.test.ts tests/launcher-ipc-owned-frame.test.ts tests/launcher-ipc-owned-frame-lifecycle.test.ts > /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-ipc-revocation-final.tap 2>&1",
+    "result": {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "6482a5",
+        "wall_time_seconds": 0.107012333,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "typecheck": {
+    "initial": {
+      "command": "set -o noclobber\n.stage/node-runtime/bin/node node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/tsc.js --noEmit > /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-ipc-revocation-typecheck.log 2>&1",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "2870de",
+          "wall_time_seconds": 1.002613042,
+          "session_id": 99137,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    },
+    "terminal": {
+      "chunk_id": "cb17aa",
+      "wall_time_seconds": 0.385420917,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "whitespace": {
+    "command": "git diff --check",
+    "result": {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "102b4b",
+        "wall_time_seconds": 0.000005958,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "testConcurrency": 4,
+  "finalTests": 32,
+  "finalPass": 32,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "frozenRows": 75,
+  "sourceRows": 71,
+  "tools": 4,
+  "asyncWrapperRefinement": "Static inspection before the final gate found direct async-declared callback return shape needed preservation; types.isAsyncFunction chooses an async wrapper for those trusted declarations. No old assertion was changed.",
+  "broaderActorCensus": false,
+  "dependenciesSealed": false,
+  "productBuild": false,
+  "nativeAcceptance": false,
+  "visualAcceptance": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: a queued search cannot replace a pending shortcut, including requests arriving after supersession
+ok 1 - a queued search cannot replace a pending shortcut, including requests arriving after supersession
+  ---
+  duration_ms: 1.586292
+  type: 'test'
+  ...
+# Subtest: only a guarded launcher can refresh or dismiss its exact shortcut request; no opening authority is exposed
+ok 2 - only a guarded launcher can refresh or dismiss its exact shortcut request; no opening authority is exposed
+  ---
+  duration_ms: 1.724958
+  type: 'test'
+  ...
+# Subtest: shortcut refresh rechecks window ownership, lifetime and review response after asynchronous work
+ok 3 - shortcut refresh rechecks window ownership, lifetime and review response after asynchronous work
+  ---
+  duration_ms: 0.6025
+  type: 'test'
+  ...
+# Subtest: failed batch registration revokes an acquired callback when rollback removal fails before deleting it
+ok 4 - failed batch registration revokes an acquired callback when rollback removal fails before deleting it
+  ---
+  duration_ms: 1.086041
+  type: 'test'
+  ...
+# Subtest: retired callbacks stay revoked after successful or failed removal without affecting another batch
+ok 5 - retired callbacks stay revoked after successful or failed removal without affecting another batch
+  ---
+  duration_ms: 0.188167
+  type: 'test'
+  ...
+# Subtest: a registration that throws after retaining a callback cannot leave it callable
+ok 6 - a registration that throws after retaining a callback cannot leave it callable
+  ---
+  duration_ms: 0.096042
+  type: 'test'
+  ...
+# Subtest: declared async handlers retain Promise replies and reject retired entry before side effects
+ok 7 - declared async handlers retain Promise replies and reject retired entry before side effects
+  ---
+  duration_ms: 0.187209
+  type: 'test'
+  ...
+# Subtest: a batch attempts every owned removal while preserving each failure and leaving another batch alone
+ok 8 - a batch attempts every owned removal while preserving each failure and leaving another batch alone
+  ---
+  duration_ms: 0.219542
+  type: 'test'
+  ...
+# Subtest: failed registration rolls back every acquired handler and preserves the original and cleanup causes
+ok 9 - failed registration rolls back every acquired handler and preserves the original and cleanup causes
+  ---
+  duration_ms: 0.126167
+  type: 'test'
+  ...
+# Subtest: superseding one owner fences only its pending search and permits a fresh search
+ok 10 - superseding one owner fences only its pending search and permits a fresh search
+  ---
+  duration_ms: 3.484
+  type: 'test'
+  ...
+# Subtest: supersede rejects invalid owners and remains a Host-only operation
+ok 11 - supersede rejects invalid owners and remains a Host-only operation
+  ---
+  duration_ms: 0.687
+  type: 'test'
+  ...
+# Subtest: disposal fences pending search and every captured callback before side effects
+ok 12 - disposal fences pending search and every captured callback before side effects
+  ---
+  duration_ms: 1.552209
+  type: 'test'
+  ...
+# Subtest: handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+ok 13 - handler removal errors propagate but captured callbacks stay closed and disposal is idempotent
+  ---
+  duration_ms: 0.296541
+  type: 'test'
+  ...
+# Subtest: a Host-owned command frame cannot be replaced by an earlier pending search
+ok 14 - a Host-owned command frame cannot be replaced by an earlier pending search
+  ---
+  duration_ms: 1.362708
+  type: 'test'
+  ...
+# Subtest: disposed search callbacks cannot publish another frame or reopen the Host fence
+ok 15 - disposed search callbacks cannot publish another frame or reopen the Host fence
+  ---
+  duration_ms: 0.345541
+  type: 'test'
+  ...
+# Subtest: image observation receives only a successfully published owner frame and cannot break its actions
+ok 16 - image observation receives only a successfully published owner frame and cannot break its actions
+  ---
+  duration_ms: 1.657459
+  type: 'test'
+  ...
+# Subtest: launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+ok 17 - launcher search IPC guards, publishes opaque actions, rejects stale requests, and disposes
+  ---
+  duration_ms: 0.665375
+  type: 'test'
+  ...
+# Subtest: workflow invocation fences a pending search while preserving cancellation
+ok 18 - workflow invocation fences a pending search while preserving cancellation
+  ---
+  duration_ms: 0.350667
+  type: 'test'
+  ...
+# Subtest: launcher IPC rechecks ownership after search and maps expiry without exposing internals
+ok 19 - launcher IPC rechecks ownership after search and maps expiry without exposing internals
+  ---
+  duration_ms: 0.193125
+  type: 'test'
+  ...
+# Subtest: overlay operations hide downstream path errors
+ok 20 - overlay operations hide downstream path errors
+  ---
+  duration_ms: 0.331083
+  type: 'test'
+  ...
+# Subtest: launcher extension settings destination is finite and never executes a command
+ok 21 - launcher extension settings destination is finite and never executes a command
+  ---
+  duration_ms: 1.843333
+  type: 'test'
+  ...
+# Subtest: launcher IPC registration owns only dismiss and disposes idempotently
+ok 22 - launcher IPC registration owns only dismiss and disposes idempotently
+  ---
+  duration_ms: 0.255083
+  type: 'test'
+  ...
+# Subtest: launcher theme and settings operations remain owner-bound and strict
+ok 23 - launcher theme and settings operations remain owner-bound and strict
+  ---
+  duration_ms: 0.177208
+  type: 'test'
+  ...
+# Subtest: workbench settings handlers guard before parsing and keep native effects argument-free
+ok 24 - workbench settings handlers guard before parsing and keep native effects argument-free
+  ---
+  duration_ms: 0.608083
+  type: 'test'
+  ...
+# Subtest: workbench settings handlers replace path-bearing operation errors with a fixed renderer-safe failure
+ok 25 - workbench settings handlers replace path-bearing operation errors with a fixed renderer-safe failure
+  ---
+  duration_ms: 0.305792
+  type: 'test'
+  ...
+# Subtest: workbench launcher handlers deliver readiness, locale, and finite theme facts
+ok 26 - workbench launcher handlers deliver readiness, locale, and finite theme facts
+  ---
+  duration_ms: 0.17525
+  type: 'test'
+  ...
+# Subtest: stale workbench frames cannot mark the current generation ready or sync theme
+ok 27 - stale workbench frames cannot mark the current generation ready or sync theme
+  ---
+  duration_ms: 0.159625
+  type: 'test'
+  ...
+# Subtest: workbench launcher handlers guard before side effects and reject arguments
+ok 28 - workbench launcher handlers guard before side effects and reject arguments
+  ---
+  duration_ms: 0.143708
+  type: 'test'
+  ...
+# Subtest: a Raycast command name may use camelCase without changing the extension ID rule
+ok 29 - a Raycast command name may use camelCase without changing the extension ID rule
+  ---
+  duration_ms: 0.547208
+  type: 'test'
+  ...
+# Subtest: menu-bar identity crosses only the same finite source, candidate and status checks
+ok 30 - menu-bar identity crosses only the same finite source, candidate and status checks
+  ---
+  duration_ms: 0.403667
+  type: 'test'
+  ...
+# Subtest: only the owning launcher may choose, approve and open a user extension
+ok 31 - only the owning launcher may choose, approve and open a user extension
+  ---
+  duration_ms: 1.391583
+  type: 'test'
+  ...
+# Subtest: only the owning launcher can fetch a selected source and build its reviewed digest
+ok 32 - only the owning launcher can fetch a selected source and build its reviewed digest
+  ---
+  duration_ms: 0.546917
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 210.185167

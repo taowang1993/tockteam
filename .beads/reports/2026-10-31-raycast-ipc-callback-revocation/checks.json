@@ -1,0 +1,897 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "dc1133acd778262b7b20acbce3fe7632a114991e",
+  "artifacts": [
+    {
+      "path": "after.json",
+      "bytes": 26420,
+      "sha256": "84aa9d194c206f09a1281fc6f4c3ebc9cf1139dddcb13d5b4876e2ba1ba6f9f7"
+    },
+    {
+      "path": "before-async-source.ts",
+      "bytes": 12072,
+      "sha256": "fb52c6c817d1c20e7f164ff3cf5770f31ec19beb5f45ea01a96a763e53662d9e"
+    },
+    {
+      "path": "before-async-test.ts",
+      "bytes": 5492,
+      "sha256": "8ef2ae25a3d2065621c083447b6ec8c81be51d48f7ce3946804c7a9c9976ef55"
+    },
+    {
+      "path": "before.json",
+      "bytes": 26420,
+      "sha256": "84aa9d194c206f09a1281fc6f4c3ebc9cf1139dddcb13d5b4876e2ba1ba6f9f7"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 3649,
+      "sha256": "5ecaed657f68aa4452fa7b99c4a4cd80cee6c6a56b0bba468877ebb2c8430675"
+    },
+    {
+      "path": "fence.mjs",
+      "bytes": 3570,
+      "sha256": "0a118d1738d3c7f399d5775f059af64ff0bbd0ae016367efd78880e5f7c50c32"
+    },
+    {
+      "path": "final.tap",
+      "bytes": 7744,
+      "sha256": "0e45d39cdf786045ac9d73bb434f7f94b1c34103e576d49d8a61d570929d39eb"
+    },
+    {
+      "path": "green.tap",
+      "bytes": 390,
+      "sha256": "ea44780d7167ad3a61bb7f85f52962754018245595536037bbf7e36b05d092b3"
+    },
+    {
+      "path": "initial-static-review.md",
+      "bytes": 8704,
+      "sha256": "3aa9b52f4a07be342a71121be15797526fbc8f3e61ff047fa9e877235873622e"
+    },
+    {
+      "path": "preflight.md",
+      "bytes": 3362,
+      "sha256": "d201209e63adf9f638aeb7004baf928556ff4723d8f82ad4713060fc93924ee3"
+    },
+    {
+      "path": "red-source.ts",
+      "bytes": 11828,
+      "sha256": "ca85cdc838666c41a0633cd2284134c80cb3f870f96eee774f524f40630d273e"
+    },
+    {
+      "path": "red-test.ts",
+      "bytes": 3452,
+      "sha256": "14fb9154a667ae5f52dac9fd7ee9938c3d7efc2ae2cd7c05915d255942271960"
+    },
+    {
+      "path": "red.tap",
+      "bytes": 993,
+      "sha256": "524b0f4c3d79a3d30c569a763399e3f389aa01bc2a3207b3193850427ef4b466"
+    },
+    {
+      "path": "report.md",
+      "bytes": 3924,
+      "sha256": "5aae8931f18f8b75b01054e0759a7da968bf590f4e8982f92d006396cbe7d8db"
+    },
+    {
+      "path": "review-v2.md",
+      "bytes": 2798,
+      "sha256": "78dffd717c217b5ed7d267df7e1c3c1199b70298fca26f6479d3bce099ae99fa"
+    },
+    {
+      "path": "review.md",
+      "bytes": 2767,
+      "sha256": "762ed23053e02c159c3b3a2fab2f7c1e630efefcfd87d86aaffad0cdfddf25a4"
+    },
+    {
+      "path": "typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verify-launcher-ipc-revocation-archive.mjs",
+      "bytes": 7071,
+      "sha256": "7d769ca07017d045a48a9cfaaf60891c8d5b9f3d298443bd08cdb84681eb5f13"
+    }
+  ],
+  "sources": [
+    {
+      "path": "plugins/sidebar/src/client/tocktutor-route.ts",
+      "sha256": "5d6843c35b6ad78a989ff79956ce3fc38cb806995f308ea70d78f9456a9c69c6",
+      "bytes": 5138,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176495772",
+      "uid": "501",
+      "mtimeNs": "1791438732039327591",
+      "ctimeNs": "1791438732039327591"
+    },
+    {
+      "path": "plugins/skins/src/skin-ids.ts",
+      "sha256": "78728216bda182e075c43c11729d1893c8cf920aa37fe190c1cd568a451de08e",
+      "bytes": 335,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1959603",
+      "uid": "501",
+      "mtimeNs": "1790677125885905813",
+      "ctimeNs": "1790677125885905813"
+    },
+    {
+      "path": "plugins/skins/src/skins.ts",
+      "sha256": "db9ced9112ff1688bac68f3d0f1e40cf0f6152787118aaf4f5ff8a70af49b4be",
+      "bytes": 14867,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1959604",
+      "uid": "501",
+      "mtimeNs": "1790677176854403613",
+      "ctimeNs": "1790677176854403613"
+    },
+    {
+      "path": "src/launcher-actions.ts",
+      "sha256": "f6eb80a45f97e4263a7af2934fe8cceb1de0b5e991838b4089eda9d30bf1d833",
+      "bytes": 20449,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496083",
+      "uid": "501",
+      "mtimeNs": "1793378066603252545",
+      "ctimeNs": "1793378066603252545"
+    },
+    {
+      "path": "src/launcher-command-aliases.ts",
+      "sha256": "2d8e4e079c97651078760871389315b4e0bc61ad7cab3e05b9ab9ffd382de7e8",
+      "bytes": 2556,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "518869526",
+      "uid": "501",
+      "mtimeNs": "1793350085507272645",
+      "ctimeNs": "1793350085507272645"
+    },
+    {
+      "path": "src/launcher-command-fallbacks.ts",
+      "sha256": "7cf304f3debb7d6f6be3029982cbe7ccbf9ce4b8ae852b9dd966f45e36254913",
+      "bytes": 2049,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "458870657",
+      "uid": "501",
+      "mtimeNs": "1792367091291095531",
+      "ctimeNs": "1792367091291095531"
+    },
+    {
+      "path": "src/launcher-command-settings-retirement.ts",
+      "sha256": "d2ec07cd3627afe0c37a8a358c5b1644fe740fad8307a9af035579b9fae38f20",
+      "bytes": 7446,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "518964585",
+      "uid": "501",
+      "mtimeNs": "1793374586602720137",
+      "ctimeNs": "1793374586602720137"
+    },
+    {
+      "path": "src/launcher-command-shortcut-contract.ts",
+      "sha256": "3d897fb67b84d672507bc33fb2f24516e9d07696d77010c1317d139c7260912f",
+      "bytes": 5853,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519158882",
+      "uid": "501",
+      "mtimeNs": "1793377761049321629",
+      "ctimeNs": "1793377761049321629"
+    },
+    {
+      "path": "src/launcher-command-shortcut-ipc.ts",
+      "sha256": "57b1f0c4b8820dfb1abda18b0e9a2ca89616bfaf8c3c1e0f60d6216886281999",
+      "bytes": 2605,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519167920",
+      "uid": "501",
+      "mtimeNs": "1793379731753732766",
+      "ctimeNs": "1793379731753732766"
+    },
+    {
+      "path": "src/launcher-command-shortcuts.ts",
+      "sha256": "470c17404408d95bd9b881d92a1e182d4c9f14965026240a769ca66f8bcac02f",
+      "bytes": 5980,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519143836",
+      "uid": "501",
+      "mtimeNs": "1793374687854977326",
+      "ctimeNs": "1793374687854977326"
+    },
+    {
+      "path": "src/launcher-command-visibility-store.ts",
+      "sha256": "f6724d96be28c2f417278f569143700d5bd0da242672a8378d98f8145db9630c",
+      "bytes": 4762,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "518943112",
+      "uid": "501",
+      "mtimeNs": "1793357000508816680",
+      "ctimeNs": "1793357000508816680"
+    },
+    {
+      "path": "src/launcher-contract.ts",
+      "sha256": "787d55e6e5b4bc7c86fa3f4d2aea9deaf03045f3516424b544a15598309e6b16",
+      "bytes": 26848,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496085",
+      "uid": "501",
+      "mtimeNs": "1793377135933402564",
+      "ctimeNs": "1793377135933402564"
+    },
+    {
+      "path": "src/launcher-custom-browser-contract.ts",
+      "sha256": "0523ac826742608037c7a43f91f719ffcb8d370822a88e8ed02a95c228ea159b",
+      "bytes": 1081,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960592",
+      "uid": "501",
+      "mtimeNs": "1788196337966185519",
+      "ctimeNs": "1788196337966185519"
+    },
+    {
+      "path": "src/launcher-extension-appearances.ts",
+      "sha256": "a3788243f5afdbadb0fc0583afbd9e529d8b0caf177d2277bf060608f09f7dc6",
+      "bytes": 3909,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519050908",
+      "uid": "501",
+      "mtimeNs": "1793360759725236714",
+      "ctimeNs": "1793360759725236714"
+    },
+    {
+      "path": "src/launcher-extension-settings.ts",
+      "sha256": "f98b8de66651a0c8d0c6cae24ea9889c48af22747808fe1e0a4c60732770b8f7",
+      "bytes": 5671,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "234882337",
+      "uid": "501",
+      "mtimeNs": "1790514771344463706",
+      "ctimeNs": "1790514771344463706"
+    },
+    {
+      "path": "src/launcher-image-url.ts",
+      "sha256": "a011d3d1c3db80c1586e6a4f98ee82ba8d20843c92dd67d73f25ae04332d7934",
+      "bytes": 235,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960605",
+      "uid": "501",
+      "mtimeNs": "1788196337967067280",
+      "ctimeNs": "1788196337967067280"
+    },
+    {
+      "path": "src/launcher-installed-command-visibility.ts",
+      "sha256": "a75203787ed46f2851ce3c4a37062001c6a5a61e5f4fd0496f240d64ded57f53",
+      "bytes": 93,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519007798",
+      "uid": "501",
+      "mtimeNs": "1793357809484766806",
+      "ctimeNs": "1793357809484766806"
+    },
+    {
+      "path": "src/launcher-ipc.ts",
+      "sha256": "079f5d552eb8e0ff55e3ef69db72eeb572b72588bffe5fe44fef1d7fd130b4a7",
+      "bytes": 9669,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496096",
+      "uid": "501",
+      "mtimeNs": "1793379622976296754",
+      "ctimeNs": "1793379622976296754"
+    },
+    {
+      "path": "src/launcher-local-extension-config.ts",
+      "sha256": "4c0f1f470e49a92e2bafc0d6042465602035b97a91beaafbd701c8f3032d21cf",
+      "bytes": 1738,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960609",
+      "uid": "501",
+      "mtimeNs": "1788196337967291741",
+      "ctimeNs": "1788196337967291741"
+    },
+    {
+      "path": "src/launcher-local-extension-contract.ts",
+      "sha256": "3f76f240097fd191cb41c54c8d27bb15e012ed5ea222f9dcbeacc7d49503bb28",
+      "bytes": 8764,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960610",
+      "uid": "501",
+      "mtimeNs": "1788196337967354908",
+      "ctimeNs": "1788196337967354908"
+    },
+    {
+      "path": "src/launcher-navigation.ts",
+      "sha256": "0bfa1a24c90a9b6d6b2d19b9b14423213b75a734a84b77d087d865827ab396c4",
+      "bytes": 2392,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960614",
+      "uid": "501",
+      "mtimeNs": "1788196337967623953",
+      "ctimeNs": "1788196337967623953"
+    },
+    {
+      "path": "src/launcher-network-url-policy.ts",
+      "sha256": "549c04391cb0027295980d00b4b2f5926cab3bbdd47c94983b0400580b4d6ab0",
+      "bytes": 7151,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960620",
+      "uid": "501",
+      "mtimeNs": "1788196337968070209",
+      "ctimeNs": "1788196337968070209"
+    },
+    {
+      "path": "src/launcher-preload-bridge.ts",
+      "sha256": "e1c15fe1e3a99a8badc3756a2d5bc1938bf2e78e95d2be1f27184a90b40a2bb1",
+      "bytes": 49083,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "234882344",
+      "uid": "501",
+      "mtimeNs": "1793437748173234469",
+      "ctimeNs": "1793437748173234469"
+    },
+    {
+      "path": "src/launcher-result-images-contract.ts",
+      "sha256": "06b96734ca5e7099b7e458a3f8ba7f0039ba25107e9ee897cb79b94285151520",
+      "bytes": 4485,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519128921",
+      "uid": "501",
+      "mtimeNs": "1793370836850487828",
+      "ctimeNs": "1793370836850487828"
+    },
+    {
+      "path": "src/launcher-setting-catalog.ts",
+      "sha256": "71890278aad7dd97f8056f912600cffc79688e9e6fa8ea4d0d766ce1daed84d2",
+      "bytes": 44680,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960630",
+      "uid": "501",
+      "mtimeNs": "1788627178427097650",
+      "ctimeNs": "1788627178427097650"
+    },
+    {
+      "path": "src/launcher-setting-keys.ts",
+      "sha256": "8a29d391efc6f07c37afe4fc67c6882d0d0b92d3f113809096c503dc5f2f6143",
+      "bytes": 2847,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960631",
+      "uid": "501",
+      "mtimeNs": "1793374562974023203",
+      "ctimeNs": "1793374562974023203"
+    },
+    {
+      "path": "src/launcher-settings-contract.ts",
+      "sha256": "6c2024c4a171b95f9d49fb446571ea6087104d614afbd0469f25cf56d19382bc",
+      "bytes": 25504,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960632",
+      "uid": "501",
+      "mtimeNs": "1793374562974420184",
+      "ctimeNs": "1793374562974420184"
+    },
+    {
+      "path": "src/launcher-terminal-config.ts",
+      "sha256": "4152c71ce44aa02af9ca3b245ccbccfee3464360d77a45c82f69077b48647ef6",
+      "bytes": 2163,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960644",
+      "uid": "501",
+      "mtimeNs": "1788196337969514810",
+      "ctimeNs": "1788196337969514810"
+    },
+    {
+      "path": "src/launcher-theme.ts",
+      "sha256": "2354ac38b8a4238ddf26042444ef12cfb84e32302efabe812f0ea9921c77166a",
+      "bytes": 4771,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960648",
+      "uid": "501",
+      "mtimeNs": "1790648731871881281",
+      "ctimeNs": "1790648731871881281"
+    },
+    {
+      "path": "src/launcher-window-contract.ts",
+      "sha256": "b3d477d5a00f3362f175ecb0445058263e0d86527332f20f39cb439eb11a9615",
+      "bytes": 4207,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960649",
+      "uid": "501",
+      "mtimeNs": "1788196337969821064",
+      "ctimeNs": "1788196337969821064"
+    },
+    {
+      "path": "src/launcher-window-ipc.ts",
+      "sha256": "2ecc91b79dfad5f3ea3de1f8af48f9e03fd02b13e0542b9c9e537bb0a97b0fb0",
+      "bytes": 12222,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "234882352",
+      "uid": "501",
+      "mtimeNs": "1793457570665693356",
+      "ctimeNs": "1793457570665693356"
+    },
+    {
+      "path": "src/launcher-workflow-contract.ts",
+      "sha256": "ccc48847c170c03d5d85b634dafad4e28578bdaf0caed6a20a668467ec8e9bce",
+      "bytes": 9181,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "1960655",
+      "uid": "501",
+      "mtimeNs": "1788196337970179402",
+      "ctimeNs": "1788196337970179402"
+    },
+    {
+      "path": "src/trusted-raycast-can-i-use-errors.ts",
+      "sha256": "85b6d6b55e8bd40a92ceda12e703d4a947faf931b398d68732cdbf188278c530",
+      "bytes": 1203,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496135",
+      "uid": "501",
+      "mtimeNs": "1789243414215532752",
+      "ctimeNs": "1789243414215532752"
+    },
+    {
+      "path": "src/trusted-raycast-can-i-use-preferences.ts",
+      "sha256": "e0dc108d3b518dbb102d66f6260ca00982d53c0a31882cf6571329522467036b",
+      "bytes": 2892,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496138",
+      "uid": "501",
+      "mtimeNs": "1789243414215691172",
+      "ctimeNs": "1789243414215691172"
+    },
+    {
+      "path": "src/trusted-raycast-can-i-use-query.ts",
+      "sha256": "b86621aeda146c7e11caa6970ef39e076afb2cb3be012458c6cee75f1b2335f1",
+      "bytes": 5719,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496139",
+      "uid": "501",
+      "mtimeNs": "1789243414215743673",
+      "ctimeNs": "1789243414215743673"
+    },
+    {
+      "path": "src/trusted-raycast-can-i-use-workspace.ts",
+      "sha256": "7808bbeb030500ff800db88c0a55150f14cb21f8bcc8b46c527d50afda4fad81",
+      "bytes": 3273,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496144",
+      "uid": "501",
+      "mtimeNs": "1789243414216053345",
+      "ctimeNs": "1789243414216053345"
+    },
+    {
+      "path": "src/trusted-raycast-contract.ts",
+      "sha256": "6606e3634a2698c888e0cc8552aab28095e8295a807b3de3a2999d862d6ddb3d",
+      "bytes": 27260,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496151",
+      "uid": "501",
+      "mtimeNs": "1790393425932804414",
+      "ctimeNs": "1790393425932804414"
+    },
+    {
+      "path": "src/trusted-raycast-descriptors.ts",
+      "sha256": "0cfd4354fa0bc95dc97321f3021bd11ba50f3dd304842879e23a0915d8868f0e",
+      "bytes": 2648,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496152",
+      "uid": "501",
+      "mtimeNs": "1789243414216529479",
+      "ctimeNs": "1789243414216529479"
+    },
+    {
+      "path": "src/trusted-raycast-settings-catalog.ts",
+      "sha256": "12e076c72d0667ab0f8aebe559b2f061deedc2ac46649e98f48027d51f84ae14",
+      "bytes": 14326,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "234882362",
+      "uid": "501",
+      "mtimeNs": "1790157451176170567",
+      "ctimeNs": "1790157451176170567"
+    },
+    {
+      "path": "src/trusted-raycast-settings-contract.ts",
+      "sha256": "e83de47d1c806fbf492d66941b106c92976b4cafcb46fcc5cee23b6d903ae51f",
+      "bytes": 5722,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "234882363",
+      "uid": "501",
+      "mtimeNs": "1790157451176238859",
+      "ctimeNs": "1790157451176238859"
+    },
+    {
+      "path": "src/user-raycast-build-storage-contract.ts",
+      "sha256": "022fc32ab4f5d6bbeeb9f7b8cab83c7af5b7ec7ad74c108b162cd84a43c29c28",
+      "bytes": 8995,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "520231417",
+      "uid": "501",
+      "mtimeNs": "1793437846177678369",
+      "ctimeNs": "1793437846177678369"
+    },
+    {
+      "path": "src/user-raycast-command-alias-contract.ts",
+      "sha256": "fbc0401f816f4ad6f9de2814bb34f8a03be56b1ff2d598328d5d6a4d39bb36bf",
+      "bytes": 3587,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "518870932",
+      "uid": "501",
+      "mtimeNs": "1793350406599435681",
+      "ctimeNs": "1793350406599435681"
+    },
+    {
+      "path": "src/user-raycast-command-shortcut-contract.ts",
+      "sha256": "328324376efb2b8249e8bc592718eacedfd83dcb2a3c0d8c9265a4a2461085be",
+      "bytes": 5417,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519267196",
+      "uid": "501",
+      "mtimeNs": "1793382083250142241",
+      "ctimeNs": "1793382083250142241"
+    },
+    {
+      "path": "src/user-raycast-command-shortcut-recording-contract.ts",
+      "sha256": "850355ed4a45be70db694db131ac05993dcde690cb9ccedfa44ae75b57678ea9",
+      "bytes": 6909,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519358949",
+      "uid": "501",
+      "mtimeNs": "1793385509503209800",
+      "ctimeNs": "1793385509503209800"
+    },
+    {
+      "path": "src/user-raycast-command-visibility-contract.ts",
+      "sha256": "995f3880576972af88c34619d020b3138a9fdfc4572104db765c86926c656024",
+      "bytes": 3623,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "518942882",
+      "uid": "501",
+      "mtimeNs": "1793354766244018048",
+      "ctimeNs": "1793354766244018048"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "sha256": "8e2f4a81b9ff88342557d7d95c0d5f6b834c4f8f07e27ff0b17042093105cdca",
+      "bytes": 47430,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "281738624",
+      "uid": "501",
+      "mtimeNs": "1793382113078452522",
+      "ctimeNs": "1793382113078452522"
+    },
+    {
+      "path": "src/user-raycast-date.ts",
+      "sha256": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae",
+      "bytes": 1797,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "474852831",
+      "uid": "501",
+      "mtimeNs": "1792403040917412651",
+      "ctimeNs": "1792403040917412651"
+    },
+    {
+      "path": "src/user-raycast-extension-appearance-contract.ts",
+      "sha256": "66d759b772df9042876ec644a9ce63eaa535ce0f9d40707d1c487c8eab6ef326",
+      "bytes": 2081,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519050909",
+      "uid": "501",
+      "mtimeNs": "1793360759727901649",
+      "ctimeNs": "1793360759727901649"
+    },
+    {
+      "path": "src/user-raycast-extension-visibility-contract.ts",
+      "sha256": "883c9e813a1f65bcd8aca3158ddbbb19a714bde59537742637790f3509e29867",
+      "bytes": 3207,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "518995385",
+      "uid": "501",
+      "mtimeNs": "1793356850109677708",
+      "ctimeNs": "1793356850109677708"
+    },
+    {
+      "path": "src/user-raycast-file-icon-contract.ts",
+      "sha256": "41f4379562da5258b0a61c6292094b033ccee38fb6605c9fbf5b33aafcb79927",
+      "bytes": 483,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "477385655",
+      "uid": "501",
+      "mtimeNs": "1792419675998074720",
+      "ctimeNs": "1792419675998074720"
+    },
+    {
+      "path": "src/user-raycast-files.ts",
+      "sha256": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546",
+      "bytes": 2646,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "379766658",
+      "uid": "501",
+      "mtimeNs": "1792231033698344950",
+      "ctimeNs": "1792231033698344950"
+    },
+    {
+      "path": "src/user-raycast-hud-contract.ts",
+      "sha256": "f57656d380b4669f1a84a3f663bb3344d572dc2bd52715e1261e6dcaecd0c019",
+      "bytes": 3394,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "413650930",
+      "uid": "501",
+      "mtimeNs": "1792327556892567545",
+      "ctimeNs": "1792327556892567545"
+    },
+    {
+      "path": "src/user-raycast-ipc.ts",
+      "sha256": "c20e1293fc05cead51d7ab9e954839c351ad48b8b66c62271e4670b8694d027d",
+      "bytes": 39812,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "281741748",
+      "uid": "501",
+      "mtimeNs": "1793437748172749914",
+      "ctimeNs": "1793437748172749914"
+    },
+    {
+      "path": "src/user-raycast-launcher-visibility-contract.ts",
+      "sha256": "a17b4458afcea1b57939d4c1f441a7bcb878eb9d9c2f92ba4421ba158f59f544",
+      "bytes": 1455,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519007799",
+      "uid": "501",
+      "mtimeNs": "1793357809484930100",
+      "ctimeNs": "1793357809484930100"
+    },
+    {
+      "path": "src/user-raycast-preference-contract.ts",
+      "sha256": "fc51d422b173f5f9796f7104a104c784b76964b43d389f392fa2beeaa195c86c",
+      "bytes": 11714,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "449398919",
+      "uid": "501",
+      "mtimeNs": "1792361580450189158",
+      "ctimeNs": "1792361580450189158"
+    },
+    {
+      "path": "src/user-raycast-preferences.ts",
+      "sha256": "b13cb17e0e9fb624b5b868bdff00d97435e1c845ff44fae1a0996acb383ff1cf",
+      "bytes": 7281,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "448355242",
+      "uid": "501",
+      "mtimeNs": "1793233033934107398",
+      "ctimeNs": "1793233033934107398"
+    },
+    {
+      "path": "src/user-raycast-saved-text-actions-contract.ts",
+      "sha256": "b6c85a02dc04c72c8f35d05154e961c69a648f3be38d1b5e566516633ede2718",
+      "bytes": 4030,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519031860",
+      "uid": "501",
+      "mtimeNs": "1793360032484950118",
+      "ctimeNs": "1793360032484950118"
+    },
+    {
+      "path": "src/user-raycast-shortcut.ts",
+      "sha256": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6",
+      "bytes": 2688,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "388963870",
+      "uid": "501",
+      "mtimeNs": "1792298811073331832",
+      "ctimeNs": "1792298811073331832"
+    },
+    {
+      "path": "src/user-raycast-source-limits.ts",
+      "sha256": "33c338751640c23a985bd392a2d0e4ad3df34a2983d148e7ea15a513450c21a1",
+      "bytes": 214,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "479013970",
+      "uid": "501",
+      "mtimeNs": "1792437670225515204",
+      "ctimeNs": "1792437670225515204"
+    },
+    {
+      "path": "src/user-raycast-source-url.ts",
+      "sha256": "fb13144f613362fd3f3eb7a22d7d1035feef4a16dbbd3b8f943b5fef3bd9a572",
+      "bytes": 542,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "478987764",
+      "uid": "501",
+      "mtimeNs": "1792436725530796586",
+      "ctimeNs": "1792436725530796586"
+    },
+    {
+      "path": "src/user-raycast-symbol-picker-contract.ts",
+      "sha256": "8042600ed30cbd8875f64439e3db95d40be4873ef32f620ad8cfc3d836d5a6ac",
+      "bytes": 6823,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519132762",
+      "uid": "501",
+      "mtimeNs": "1793371165703715725",
+      "ctimeNs": "1793371165703715725"
+    },
+    {
+      "path": "src/user-raycast-system-icon-contract.ts",
+      "sha256": "66be0de3d4d38c627c5ca87ead2e73aa292b50838aee0929921219b5c71fd0dc",
+      "bytes": 1016,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "502239358",
+      "uid": "501",
+      "mtimeNs": "1793234314721218673",
+      "ctimeNs": "1793234314721218673"
+    },
+    {
+      "path": "src/user-raycast-toast-contract.ts",
+      "sha256": "4304327fbd0082f299d1b933f9d97dd679714ac8da5a60a77f808251e259eff4",
+      "bytes": 3072,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "403797413",
+      "uid": "501",
+      "mtimeNs": "1792324698726777307",
+      "ctimeNs": "1792324698726777307"
+    },
+    {
+      "path": "src/user-raycast-window-contract.ts",
+      "sha256": "e4fb16bb9a0310e1bac9c3a28411a8e544b6b162e685fbebda4c2c2342d5911b",
+      "bytes": 1407,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "454867305",
+      "uid": "501",
+      "mtimeNs": "1792363528795189691",
+      "ctimeNs": "1792363528795189691"
+    },
+    {
+      "path": "tests/launcher-command-shortcut-ipc.test.ts",
+      "sha256": "3a9e4a44339ce715da5d5e193920c113089a2ff70c54148aac59d3597f57be9f",
+      "bytes": 6489,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519167184",
+      "uid": "501",
+      "mtimeNs": "1793379894886836598",
+      "ctimeNs": "1793379894886836598"
+    },
+    {
+      "path": "tests/launcher-ipc-cleanup.test.ts",
+      "sha256": "e4d0843079fe4152654c1959f28035f3aa3e34b100b3b76008d0098a184ba886",
+      "bytes": 6375,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519367217",
+      "uid": "501",
+      "mtimeNs": "1793457570665898481",
+      "ctimeNs": "1793457570665898481"
+    },
+    {
+      "path": "tests/launcher-ipc-owned-frame-lifecycle.test.ts",
+      "sha256": "20b204497396e591fac345d46cd4385a518ee016181e717270addee17aff4c16",
+      "bytes": 8159,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519153933",
+      "uid": "501",
+      "mtimeNs": "1793386539887629107",
+      "ctimeNs": "1793386539887629107"
+    },
+    {
+      "path": "tests/launcher-ipc-owned-frame.test.ts",
+      "sha256": "b355ec5807c16ecbc3bf0949afece40efc0a9843b3feeec7c6de429462abcae9",
+      "bytes": 3439,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "519153612",
+      "uid": "501",
+      "mtimeNs": "1793375831460249739",
+      "ctimeNs": "1793375831460249739"
+    },
+    {
+      "path": "tests/launcher-ipc.test.ts",
+      "sha256": "c102b65d750073e516db056de1103be124f2184010f976c9230b3a50dc9552fe",
+      "bytes": 10383,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "176496193",
+      "uid": "501",
+      "mtimeNs": "1793370491311922492",
+      "ctimeNs": "1793370491311922492"
+    },
+    {
+      "path": "tests/launcher-window-ipc.test.ts",
+      "sha256": "8ac56b4508cf596415b2981933a345c37d09b0d6d4f08068836d8439d6e78245",
+      "bytes": 11930,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "234882374",
+      "uid": "501",
+      "mtimeNs": "1790157451177953287",
+      "ctimeNs": "1790157451177953287"
+    },
+    {
+      "path": "tests/user-raycast-ipc.test.ts",
+      "sha256": "e14005dda75e7a6d8c5e04b01f532b9198eff422b9c6c9c7a7f817c3236567bd",
+      "bytes": 5932,
+      "mode": "33188",
+      "dev": "16777234",
+      "ino": "281733236",
+      "uid": "501",
+      "mtimeNs": "1790685261753837527",
+      "ctimeNs": "1790685261753837527"
+    }
+  ],
+  "requirementEnvelope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "approvedLauncherControls": true,
+    "fullGoalComplete": false
+  },
+  "state": {
+    "approvedLauncherControls": true,
+    "fullAcceptance": false,
+    "semanticAcceptance": false,
+    "executionReadiness": false,
+    "productBuild": false,
+    "nativeAcceptance": false,
+    "visualAcceptance": false,
+    "dependenciesSealed": false,
+    "fullGoalComplete": false
+  }
+}
