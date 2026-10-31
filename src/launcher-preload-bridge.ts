@@ -39,6 +39,11 @@ import { USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, snapshotUserRaycastSavedText
 import { USER_RAYCAST_EXTENSION_APPEARANCE_IPC, snapshotUserRaycastExtensionAppearanceUpdate, type UserRaycastExtensionAppearanceUpdate } from './user-raycast-extension-appearance-contract.ts'
 import { snapshotLauncherExtensionAppearance, type LauncherExtensionAppearance } from './launcher-extension-appearances.ts'
 import { USER_RAYCAST_SYMBOL_PICKER_IPC, snapshotUserRaycastSymbolCatalogRequest, snapshotUserRaycastSymbolCatalogPage, snapshotUserRaycastSymbolPreview, type UserRaycastSymbolCatalogRequest, type UserRaycastSymbolCatalogPage, type UserRaycastSymbolPreview } from './user-raycast-symbol-picker-contract.ts'
+import { USER_RAYCAST_BUILD_STORAGE_IPC, snapshotUserRaycastBuildStorageListRequest, snapshotUserRaycastBuildStorageMeasureRequest, snapshotUserRaycastBuildStorageRemovalRequest,
+  snapshotUserRaycastBuildStoragePage, snapshotUserRaycastBuildStorageMeasurements, snapshotUserRaycastBuildStorageRemoval,
+  type UserRaycastBuildStorageListRequest, type UserRaycastBuildStorageMeasureRequest, type UserRaycastBuildStorageRemovalRequest } from './user-raycast-build-storage-contract.ts'
+import type { UserRaycastBuildStoragePage, UserRaycastBuildStorageRemoval } from './user-raycast-build-storage-controller.ts'
+import type { UserRaycastBuildStorageMeasurement } from './user-raycast-build-storage-protocol.ts'
 import { LAUNCHER_COMMAND_SHORTCUT_IPC, snapshotLauncherCommandShortcutRequest, snapshotLauncherCommandShortcutViewEvent, type LauncherCommandShortcutOpenFrame, type LauncherCommandShortcutRequest, type LauncherCommandShortcutViewEvent } from './launcher-command-shortcut-contract.ts'
 import { USER_RAYCAST_COMMAND_SHORTCUT_IPC, snapshotUserRaycastCommandShortcutUpdate, type UserRaycastCommandShortcutUpdate } from './user-raycast-command-shortcut-contract.ts'
 import { USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC, snapshotUserRaycastCommandShortcutRecordingAck, snapshotUserRaycastCommandShortcutRecordingEnd, snapshotUserRaycastCommandShortcutRecordingLease, snapshotUserRaycastCommandShortcutRecordingStart, snapshotUserRaycastCommandShortcutRecordingView, type UserRaycastCommandShortcutRecordingAck, type UserRaycastCommandShortcutRecordingEnd, type UserRaycastCommandShortcutRecordingLease, type UserRaycastCommandShortcutRecordingStart, type UserRaycastCommandShortcutRecordingView } from './user-raycast-command-shortcut-recording-contract.ts'
@@ -78,6 +83,9 @@ export type LauncherPreloadBridge = Readonly<{
   userRaycastExtensionAppearanceUpdate: (request: UserRaycastExtensionAppearanceUpdate) => Promise<UserRaycastStatus>
   userRaycastSymbolCatalog: (request: UserRaycastSymbolCatalogRequest) => Promise<UserRaycastSymbolCatalogPage>
   userRaycastSymbolPreview: (appearance: LauncherExtensionAppearance) => Promise<UserRaycastSymbolPreview>
+  userRaycastBuildStorageList: (request: UserRaycastBuildStorageListRequest) => Promise<UserRaycastBuildStoragePage>
+  userRaycastBuildStorageMeasure: (request: UserRaycastBuildStorageMeasureRequest) => Promise<readonly UserRaycastBuildStorageMeasurement[]>
+  userRaycastBuildStorageRemove: (request: UserRaycastBuildStorageRemovalRequest) => Promise<UserRaycastBuildStorageRemoval>
   commandShortcutRefresh: (request: LauncherCommandShortcutRequest) => Promise<LauncherCommandShortcutOpenFrame>
   commandShortcutDismiss: (request: LauncherCommandShortcutRequest) => Promise<void>
   onCommandShortcutView: (listener: (event: LauncherCommandShortcutViewEvent) => void) => () => void
@@ -386,6 +394,39 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
         const result = await ipcRenderer.invoke(USER_RAYCAST_COMMAND_SHORTCUT_RECORDING_IPC.ack, request)
         if (result !== undefined) throw Error()
       } catch { throw Error('Command shortcut recording acknowledgement could not be confirmed. Reload the extension details and try again.') }
+    },
+    userRaycastBuildStorageList: async (...args: unknown[]): Promise<UserRaycastBuildStoragePage> => {
+      assertArity('userRaycastBuildStorageList', args, 1)
+      const request = snapshotUserRaycastBuildStorageListRequest(args[0])
+      if (!request) throw Error('Invalid build storage request')
+      let raw: unknown
+      try { raw = await ipcRenderer.invoke(USER_RAYCAST_BUILD_STORAGE_IPC.list, request) }
+      catch { throw Error('Build storage could not be read. Try again.') }
+      const page = snapshotUserRaycastBuildStoragePage(raw, request)
+      if (!page) throw Error('Invalid build storage confirmation')
+      return page
+    },
+    userRaycastBuildStorageMeasure: async (...args: unknown[]): Promise<readonly UserRaycastBuildStorageMeasurement[]> => {
+      assertArity('userRaycastBuildStorageMeasure', args, 1)
+      const request = snapshotUserRaycastBuildStorageMeasureRequest(args[0])
+      if (!request) throw Error('Invalid build storage request')
+      let raw: unknown
+      try { raw = await ipcRenderer.invoke(USER_RAYCAST_BUILD_STORAGE_IPC.measure, request) }
+      catch { throw Error('Build storage could not be measured. Try again.') }
+      const measurements = snapshotUserRaycastBuildStorageMeasurements(raw, request)
+      if (!measurements) throw Error('Invalid build storage confirmation')
+      return measurements
+    },
+    userRaycastBuildStorageRemove: async (...args: unknown[]): Promise<UserRaycastBuildStorageRemoval> => {
+      assertArity('userRaycastBuildStorageRemove', args, 1)
+      const request = snapshotUserRaycastBuildStorageRemovalRequest(args[0])
+      if (!request) throw Error('Invalid build storage request')
+      let raw: unknown
+      try { raw = await ipcRenderer.invoke(USER_RAYCAST_BUILD_STORAGE_IPC.remove, request) }
+      catch { throw Error('Build storage removal could not be confirmed. Reload its details and try again.') }
+      const removal = snapshotUserRaycastBuildStorageRemoval(raw, request)
+      if (!removal) throw Error('Invalid build storage confirmation')
+      return removal
     },
     userRaycastSymbolCatalog: async (value: UserRaycastSymbolCatalogRequest, ...extra: unknown[]): Promise<UserRaycastSymbolCatalogPage> => {
       const request = snapshotUserRaycastSymbolCatalogRequest(value)

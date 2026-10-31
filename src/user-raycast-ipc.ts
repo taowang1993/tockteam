@@ -20,6 +20,11 @@ import { USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC, snapshotUserRaycastSavedText
 import { USER_RAYCAST_EXTENSION_APPEARANCE_IPC, snapshotUserRaycastExtensionAppearanceUpdate, type UserRaycastExtensionAppearanceUpdate } from './user-raycast-extension-appearance-contract.ts'
 import { snapshotLauncherExtensionAppearance, type LauncherExtensionAppearance } from './launcher-extension-appearances.ts'
 import { USER_RAYCAST_SYMBOL_PICKER_IPC, snapshotUserRaycastSymbolCatalogRequest, snapshotUserRaycastSymbolCatalogPage, snapshotUserRaycastSymbolPreview, type UserRaycastSymbolCatalogRequest, type UserRaycastSymbolCatalogPage, type UserRaycastSymbolPreview } from './user-raycast-symbol-picker-contract.ts'
+import { USER_RAYCAST_BUILD_STORAGE_IPC, snapshotUserRaycastBuildStorageListRequest, snapshotUserRaycastBuildStorageMeasureRequest, snapshotUserRaycastBuildStorageRemovalRequest,
+  snapshotUserRaycastBuildStoragePage, snapshotUserRaycastBuildStorageMeasurements, snapshotUserRaycastBuildStorageRemoval,
+  type UserRaycastBuildStorageListRequest, type UserRaycastBuildStorageMeasureRequest, type UserRaycastBuildStorageRemovalRequest } from './user-raycast-build-storage-contract.ts'
+import type { UserRaycastBuildStoragePage, UserRaycastBuildStorageRemoval } from './user-raycast-build-storage-controller.ts'
+import type { UserRaycastBuildStorageMeasurement } from './user-raycast-build-storage-protocol.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
   guard: LauncherIpcGuard
@@ -47,6 +52,10 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   extensionAppearanceUpdate?: (owner: UserRaycastOwner, request: UserRaycastExtensionAppearanceUpdate, isCurrent: () => boolean) => Promise<UserRaycastStatus>
   symbolCatalog?: (owner: UserRaycastOwner, request: UserRaycastSymbolCatalogRequest, isCurrent: () => boolean) => Promise<UserRaycastSymbolCatalogPage>
   symbolPreview?: (owner: UserRaycastOwner, appearance: LauncherExtensionAppearance, isCurrent: () => boolean) => Promise<UserRaycastSymbolPreview>
+  buildStorageList?: (owner: UserRaycastOwner, request: UserRaycastBuildStorageListRequest, isCurrent: () => boolean) => Promise<UserRaycastBuildStoragePage>
+  buildStorageMeasure?: (owner: UserRaycastOwner, request: UserRaycastBuildStorageMeasureRequest, isCurrent: () => boolean) => Promise<readonly UserRaycastBuildStorageMeasurement[]>
+  buildStorageRemove?: (owner: UserRaycastOwner, request: UserRaycastBuildStorageRemovalRequest, isCurrent: () => boolean) => Promise<UserRaycastBuildStorageRemoval>
+  buildStorageDisposed?: () => void
   reportCommandSettingsError?: (error: LauncherCommandSettingsRecoveryError) => void
   preferencesGet?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => UserRaycastPreferenceView
   preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
@@ -82,6 +91,45 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     try { return args.preferencesTarget?.(owner, request) === true } catch { return false }
   }
   const dispose = registerLauncherOwnedIpcHandlers(args.ipcMain, [
+    [USER_RAYCAST_BUILD_STORAGE_IPC.list, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastBuildStorageListRequest(raw)
+      assertOwner(event, owner)
+      if (extra.length || !request || !args.buildStorageList) throw Error('Invalid build storage request')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let result: unknown
+      try { result = await args.buildStorageList(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('Build storage could not be read. Try again.') }
+      assertOwner(event, owner)
+      const page = snapshotUserRaycastBuildStoragePage(result, request)
+      if (!page) throw Error('Invalid build storage confirmation')
+      return page
+    }],
+    [USER_RAYCAST_BUILD_STORAGE_IPC.measure, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastBuildStorageMeasureRequest(raw)
+      assertOwner(event, owner)
+      if (extra.length || !request || !args.buildStorageMeasure) throw Error('Invalid build storage request')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let result: unknown
+      try { result = await args.buildStorageMeasure(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('Build storage could not be measured. Try again.') }
+      assertOwner(event, owner)
+      const measurements = snapshotUserRaycastBuildStorageMeasurements(result, request)
+      if (!measurements) throw Error('Invalid build storage confirmation')
+      return measurements
+    }],
+    [USER_RAYCAST_BUILD_STORAGE_IPC.remove, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastBuildStorageRemovalRequest(raw)
+      assertOwner(event, owner)
+      if (extra.length || !request || !args.buildStorageRemove) throw Error('Invalid build storage request')
+      const isCurrent = () => { try { assertOwner(event, owner); return true } catch { return false } }
+      let result: unknown
+      try { result = await args.buildStorageRemove(owner, request, isCurrent) }
+      catch { assertOwner(event, owner); throw Error('Build storage removal could not be confirmed. Reload its details and try again.') }
+      assertOwner(event, owner)
+      const removal = snapshotUserRaycastBuildStorageRemoval(result, request)
+      if (!removal) throw Error('Invalid build storage confirmation')
+      return removal
+    }],
     [USER_RAYCAST_SYMBOL_PICKER_IPC.catalog, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastSymbolCatalogRequest(raw)
       if (extra.length || !request || !args.symbolCatalog) throw Error('Invalid symbol catalog request')
@@ -400,6 +448,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     if (disposed) return
     disposed = true
     const errors: unknown[] = []
+    try { args.buildStorageDisposed?.() } catch (error) { errors.push(error) }
     try { args.commandShortcutRecordingDisposed?.() } catch (error) { errors.push(error) }
     try { dispose() } catch (error) { errors.push(error) }
     if (errors.length === 1) throw errors[0]
