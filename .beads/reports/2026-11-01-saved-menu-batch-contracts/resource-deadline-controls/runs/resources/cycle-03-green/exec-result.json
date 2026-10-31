@@ -1,0 +1,7 @@
+{
+  "chunk_id": "f5d12d",
+  "wall_time_seconds": 0.0000055,
+  "exit_code": 0,
+  "original_token_count": 57,
+  "output": "{\"scope\":\"Isolated rejected-Promise control only\",\"checksPassed\":true,\"unhandledRejections\":0,\"rejectionRetained\":true,\"resourceReads\":1,\"actualHostResourcesRead\":false,\"actorCustodyEstablished\":false,\"fullGoalComplete\":false}\n"
+}

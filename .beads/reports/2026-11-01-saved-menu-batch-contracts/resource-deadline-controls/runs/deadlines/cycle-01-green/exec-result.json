@@ -1,0 +1,7 @@
+{
+  "chunk_id": "57b66b",
+  "wall_time_seconds": 0.000005334,
+  "exit_code": 0,
+  "original_token_count": 112,
+  "output": "TAP version 13\n# Subtest: a backwards clock refuses work permanently instead of extending the deadline\nok 1 - a backwards clock refuses work permanently instead of extending the deadline\n  ---\n  duration_ms: 0.544834\n  type: 'test'\n  ...\n# {\"event\":\"deadline-control-only\",\"actualClockOrJobRun\":false,\"clockReads\":2,\"cleanupAuthority\":false}\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.768791\n"
+}

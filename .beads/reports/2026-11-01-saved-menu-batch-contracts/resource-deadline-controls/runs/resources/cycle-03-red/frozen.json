@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "Isolated CLI reproduces unobserved rejected native Promise using its own temporary rejection listener; no Node test harness, actual host resources, actors or native code",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 4092,
+      "sha256": "3d7972d8a5d6e104ae74cedbd97be60fe884dd8b7070228d642f24f15aa92e78"
+    },
+    {
+      "name": "saved-menu-resource-rejection-check.mjs",
+      "bytes": 1498,
+      "sha256": "31435e589e18a16d09b98649785fcb710a959b1c92f4302b30b03cbaea17bf39"
+    }
+  ]
+}

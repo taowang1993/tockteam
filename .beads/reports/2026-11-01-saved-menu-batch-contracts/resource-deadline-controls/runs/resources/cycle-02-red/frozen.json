@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "Scalar progress interoperability for an invalid numeric resource port; no real resource reading or writes by tested modules",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 3773,
+      "sha256": "aa43cc0e16e1e12cd4927f2b756e82f5fe757ccf8ccd23f58ca756b8e43cd904"
+    },
+    {
+      "name": "saved-menu-snapshot-resource-evidence.test.mjs",
+      "bytes": 1278,
+      "sha256": "5ae3cec1dc01ec99f3f379f8468f5b6a589288acf98767dd05ed459311862cf1"
+    }
+  ]
+}

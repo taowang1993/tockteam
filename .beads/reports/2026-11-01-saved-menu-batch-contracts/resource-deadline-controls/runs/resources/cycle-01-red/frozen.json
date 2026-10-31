@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "New resource refusal latch over fake numeric resource readings; no actual host resource, OS, fixture, or driver operation",
+  "baseline": "Fixed resource floors implemented; refusal does not yet latch",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 3627,
+      "sha256": "271bef133346938b9a9deac35ee213bd38a546a11abcab0b47c77581b1e08c9a"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.test.mjs",
+      "bytes": 1461,
+      "sha256": "a5b22b372f4dfbb7dbabaf99711ceb6ec8b9baefecfd97d8aa07d01427a8c7a0"
+    }
+  ]
+}

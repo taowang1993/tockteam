@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Shared native-Promise observer contains wrong clock-constructor output and retains rejection; isolated CLI only",
+  "promiseSupport": "Ordinary current-realm native Promise only; altered Promise shapes remain unsupported without getter access",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostClockOrJobRun": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+    },
+    {
+      "name": "saved-menu-clock-rejection-check.mjs",
+      "bytes": 1412,
+      "sha256": "96ca890c8612d6c02bc92b694614703fda353414ab4e93659e54ae21af75a9fe"
+    }
+  ]
+}

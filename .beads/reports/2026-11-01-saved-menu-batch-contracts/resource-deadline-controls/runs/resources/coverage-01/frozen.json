@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "stage": "coverage",
+  "scope": "Pure fake-resource policy and scalar evidence interoperability; not host resource availability, deadline, driver or actor proof",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 4092,
+      "sha256": "3d7972d8a5d6e104ae74cedbd97be60fe884dd8b7070228d642f24f15aa92e78"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.test.mjs",
+      "bytes": 1461,
+      "sha256": "a5b22b372f4dfbb7dbabaf99711ceb6ec8b9baefecfd97d8aa07d01427a8c7a0"
+    },
+    {
+      "name": "saved-menu-snapshot-resource-evidence.test.mjs",
+      "bytes": 1278,
+      "sha256": "5ae3cec1dc01ec99f3f379f8468f5b6a589288acf98767dd05ed459311862cf1"
+    },
+    {
+      "name": "saved-menu-snapshot-resources-boundaries.test.mjs",
+      "bytes": 7417,
+      "sha256": "ce6f2a03c7cad908bf9f502af4560fd2be1c3d1d9d4a8abbec301cf20ff0ccdb"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "stage": "coverage",
+  "scope": "Shared synchronous-port Promise failure containment, fake resources and fake-clock work admission only",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "actualHostClockOrJobRun": false,
+  "reusedClockCli": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-deadlines-cycle-02-green.noindex",
+    "actualChunkId": "b7c3b8",
+    "exitCode": 0,
+    "sameExactSources": [
+      {
+        "name": "saved-menu-snapshot-port-promises.mjs",
+        "bytes": 1444,
+        "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+      },
+      {
+        "name": "saved-menu-snapshot-deadlines.mjs",
+        "bytes": 3392,
+        "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+      },
+      {
+        "name": "saved-menu-clock-rejection-check.mjs",
+        "bytes": 1412,
+        "sha256": "96ca890c8612d6c02bc92b694614703fda353414ab4e93659e54ae21af75a9fe"
+      }
+    ]
+  },
+  "files": [
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+    },
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.test.mjs",
+      "bytes": 1461,
+      "sha256": "a5b22b372f4dfbb7dbabaf99711ceb6ec8b9baefecfd97d8aa07d01427a8c7a0"
+    },
+    {
+      "name": "saved-menu-snapshot-resource-evidence.test.mjs",
+      "bytes": 1278,
+      "sha256": "5ae3cec1dc01ec99f3f379f8468f5b6a589288acf98767dd05ed459311862cf1"
+    },
+    {
+      "name": "saved-menu-snapshot-resources-boundaries.test.mjs",
+      "bytes": 7417,
+      "sha256": "ce6f2a03c7cad908bf9f502af4560fd2be1c3d1d9d4a8abbec301cf20ff0ccdb"
+    },
+    {
+      "name": "saved-menu-snapshot-resource-promises.test.mjs",
+      "bytes": 3997,
+      "sha256": "2524c74cfe763b2f7a7b3f765aeec082c0850ef7a4157743f6bc09b59cc36339"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.test.mjs",
+      "bytes": 1064,
+      "sha256": "e21a5a6a479e0f07c89af45be7e53f499e67a37dbf4cdbd33957cdeeb81598c2"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines-boundaries.test.mjs",
+      "bytes": 5905,
+      "sha256": "98d2be9a817563790e5b81ddb17f3450b5ce83dff489e84a34fcd895eab998ed"
+    },
+    {
+      "name": "saved-menu-snapshot-deadline-promises.test.mjs",
+      "bytes": 2496,
+      "sha256": "960400f6d764117ede73997d1327006ad46128bb4b054cf8158e8e949bbaca7f"
+    },
+    {
+      "name": "saved-menu-resource-rejection-check.mjs",
+      "bytes": 1498,
+      "sha256": "31435e589e18a16d09b98649785fcb710a959b1c92f4302b30b03cbaea17bf39"
+    },
+    {
+      "name": "saved-menu-clock-rejection-check.mjs",
+      "bytes": 1412,
+      "sha256": "96ca890c8612d6c02bc92b694614703fda353414ab4e93659e54ae21af75a9fe"
+    }
+  ]
+}

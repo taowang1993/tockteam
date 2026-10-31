@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Isolated native Promise rejection is observed and retained while synchronous resource refusal still latches; no actual resources or driver",
+  "promiseSupport": "Verified ordinary current-realm Promise; altered constructors/species are unsupported and rejected without getter access",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 5569,
+      "sha256": "0cd9075d8668f39921c70ba3938636e2c26aa0631fa43be884b1452273a6f2e1"
+    },
+    {
+      "name": "saved-menu-resource-rejection-check.mjs",
+      "bytes": 1498,
+      "sha256": "31435e589e18a16d09b98649785fcb710a959b1c92f4302b30b03cbaea17bf39"
+    }
+  ]
+}

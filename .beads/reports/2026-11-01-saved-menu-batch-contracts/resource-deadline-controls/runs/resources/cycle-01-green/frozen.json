@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Resource refusal latches and retains the original failed reading; fake numeric resource ports only",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 3773,
+      "sha256": "aa43cc0e16e1e12cd4927f2b756e82f5fe757ccf8ccd23f58ca756b8e43cd904"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.test.mjs",
+      "bytes": 1461,
+      "sha256": "a5b22b372f4dfbb7dbabaf99711ceb6ec8b9baefecfd97d8aa07d01427a8c7a0"
+    }
+  ]
+}

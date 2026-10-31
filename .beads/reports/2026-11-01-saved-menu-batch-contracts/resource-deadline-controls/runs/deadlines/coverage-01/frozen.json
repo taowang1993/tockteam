@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "stage": "coverage",
+  "scope": "Fake clock work-admission policy only; cleanup remains outside this guard; no actual job or actor proof",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "actualHostClockOrJobRun": false,
+  "privatePreparationBudgets": {
+    "setupMilliseconds": 2700000,
+    "overallMilliseconds": 3600000
+  },
+  "files": [
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "bytes": 2574,
+      "sha256": "e715be1687c40117f0f5e6ad41058ce0ef91291db61214b8d9e6fddcebc04663"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.test.mjs",
+      "bytes": 1064,
+      "sha256": "e21a5a6a479e0f07c89af45be7e53f499e67a37dbf4cdbd33957cdeeb81598c2"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines-boundaries.test.mjs",
+      "bytes": 5905,
+      "sha256": "98d2be9a817563790e5b81ddb17f3450b5ce83dff489e84a34fcd895eab998ed"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "b7c3b8",
+  "wall_time_seconds": 0.000005333,
+  "exit_code": 0,
+  "original_token_count": 58,
+  "output": "{\"scope\":\"Isolated clock Promise protocol control only\",\"checksPassed\":true,\"unhandledRejections\":0,\"rejectionRetained\":true,\"clockReads\":1,\"actualHostClockOrJobRun\":false,\"actorCustodyEstablished\":false,\"fullGoalComplete\":false}\n"
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "Isolated CLI clock-constructor Promise rejection control; no actual clock, resource, actor or job run",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostClockOrJobRun": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "bytes": 2574,
+      "sha256": "e715be1687c40117f0f5e6ad41058ce0ef91291db61214b8d9e6fddcebc04663"
+    },
+    {
+      "name": "saved-menu-clock-rejection-check.mjs",
+      "bytes": 1412,
+      "sha256": "96ca890c8612d6c02bc92b694614703fda353414ab4e93659e54ae21af75a9fe"
+    }
+  ]
+}

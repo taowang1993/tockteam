@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Invalid finite numeric resource magnitudes are retained as diagnostic text; original numeric floor evaluation unchanged",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 4092,
+      "sha256": "3d7972d8a5d6e104ae74cedbd97be60fe884dd8b7070228d642f24f15aa92e78"
+    },
+    {
+      "name": "saved-menu-snapshot-resource-evidence.test.mjs",
+      "bytes": 1278,
+      "sha256": "5ae3cec1dc01ec99f3f379f8468f5b6a589288acf98767dd05ed459311862cf1"
+    }
+  ]
+}

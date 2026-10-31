@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Backwards fake clock latches refusal; work admission only, cleanup must run outside guard",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostClockOrJobRun": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "bytes": 2574,
+      "sha256": "e715be1687c40117f0f5e6ad41058ce0ef91291db61214b8d9e6fddcebc04663"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.test.mjs",
+      "bytes": 1064,
+      "sha256": "e21a5a6a479e0f07c89af45be7e53f499e67a37dbf4cdbd33957cdeeb81598c2"
+    }
+  ]
+}

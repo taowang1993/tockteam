@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "Fake-clock work admission only; backwards-clock refusal missing in bounded deadline baseline",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostClockOrJobRun": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "bytes": 2464,
+      "sha256": "44e8846476c3c66dbdb1c77d6a548f8825fc16f4c59ba64aa175284aa427d56c"
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.test.mjs",
+      "bytes": 1064,
+      "sha256": "e21a5a6a479e0f07c89af45be7e53f499e67a37dbf4cdbd33957cdeeb81598c2"
+    }
+  ]
+}
