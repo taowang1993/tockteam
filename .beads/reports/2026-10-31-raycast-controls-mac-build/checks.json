@@ -1,0 +1,24 @@
+{
+  "command": ".stage/node-runtime/bin/node .beads/reports/2026-10-31-raycast-controls-mac-build/verify-controls-build-archive.mjs /Users/taowang/projects/tockteam",
+  "cwd": "/Users/taowang/projects/tockteam",
+  "verifierSha256": "e82ea5d9a0809a2e4fdeb0b7f995249d3ed3ca2825ccbc9ac5b05c566d05632d",
+  "parent": {
+    "exit": 0,
+    "artifactsAtCheck": 28,
+    "log": "archive-parent-final.log"
+  },
+  "independent": {
+    "exit": 0,
+    "artifactsAtCheck": 28,
+    "log": "archive-independent-final.log",
+    "allThreeReviewReferencesApplied": true
+  },
+  "initialParent": {
+    "exit": 0,
+    "artifactsAtCheck": 28,
+    "verifierSha256": "c145ef4f0af7271e377bb4750a5953772a41c95e8df2c7a9777d668a0d850c44",
+    "log": "archive-parent-initial.log",
+    "scope": "Initial saved verifier; final later adds exact-five static pin correlation."
+  },
+  "finalPublicationCheck": "Run after adding these records; no app/native/PID or current-stage check."
+}

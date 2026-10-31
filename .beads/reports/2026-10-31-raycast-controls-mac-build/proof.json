@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "head": "39545c7a5fa0a2851e38d406a67412a398f9b65d",
+  "createdAt": "2026-10-31T10:25:43.902Z",
+  "scope": "Completed supervised CPU product build plus static artifacts; no app/native execution, installed or full compatibility acceptance.",
+  "counts": {
+    "inputs": 3097,
+    "distEntries": 225,
+    "stageEntries": 292383
+  },
+  "inventories": {
+    "before": {
+      "bytes": 82921658,
+      "sha256": "828a284cd2ee323812a4422b518e4f57b9a6dd284dd2ce12c1e1d52a20ae905e"
+    },
+    "after": {
+      "bytes": 82921839,
+      "sha256": "805026e6b70267a251a9ee29e931fa9d2cf81130756c31ce90187058ce591017"
+    }
+  },
+  "baseline": {
+    "path": ".beads/reports/2026-10-30-raycast-command-nicknames-mac-build/inventories.json.gz",
+    "sha256": "fb98d25130adc5708cf953fabf4e16788a6e190297317330656347ac8595b970",
+    "rawAfterSha256": "a467edeaf1b32cc5d097eac786df948e42c8949ef1f5da15df79de425341d601"
+  },
+  "artifacts": [
+    {
+      "path": "after-launched.json",
+      "bytes": 673,
+      "sha256": "d3bc4e94c0e3fba211f2982d06a723e8222fd97df26b8d1cfd3e346ad4060fed"
+    },
+    {
+      "path": "after-result.json",
+      "bytes": 1794,
+      "sha256": "b951ddcaad3a5c5bbac942015c5e30a055b3b8c4232c28eaf8b86af3f7fcc4fe"
+    },
+    {
+      "path": "after.log",
+      "bytes": 109,
+      "sha256": "28b6cc3e9f8f545840095b318fc8dd8ac1e5b73a9ad213a31021e18a9df9acf0"
+    },
+    {
+      "path": "archive-independent-final.log",
+      "bytes": 322,
+      "sha256": "c0d60aa9be0fb8811c1e2ed7207db8ccdee65d7fd5454f6173f3baf1655f52b3"
+    },
+    {
+      "path": "archive-parent-final.log",
+      "bytes": 322,
+      "sha256": "c0d60aa9be0fb8811c1e2ed7207db8ccdee65d7fd5454f6173f3baf1655f52b3"
+    },
+    {
+      "path": "archive-parent-initial.log",
+      "bytes": 322,
+      "sha256": "c0d60aa9be0fb8811c1e2ed7207db8ccdee65d7fd5454f6173f3baf1655f52b3"
+    },
+    {
+      "path": "before-bundled.json.gz",
+      "bytes": 347769,
+      "sha256": "dd52ebaaa30c1dc16805d291382422fd0135b4f1a31be04c22ca9aa4b784724d"
+    },
+    {
+      "path": "before-launched.json",
+      "bytes": 676,
+      "sha256": "156b613f7fe407645373873b1a04b0c3a1d911a187ff17d49fc4d9ad15a7527e"
+    },
+    {
+      "path": "before-result.json",
+      "bytes": 1798,
+      "sha256": "f7388b16b3ead2390d68d9753588a72e8a7945de1d63517c83528dc4ec41cddc"
+    },
+    {
+      "path": "before.log",
+      "bytes": 100,
+      "sha256": "453f77b5434fc4381a4a9615547756e557871e7383212c293a8a8e52e7c814b4"
+    },
+    {
+      "path": "build-admission.json",
+      "bytes": 230,
+      "sha256": "854a0d3cebf12d595a8f771b71763a4cfd39f98ab5b3a120b9b17aa5f79b99d8"
+    },
+    {
+      "path": "build-launched.json",
+      "bytes": 673,
+      "sha256": "f9d1c88a2b369726ff9ed8ecbad9a1609063895167aa8c4b5937b6cf6c486e94"
+    },
+    {
+      "path": "build-result.json",
+      "bytes": 17123,
+      "sha256": "ad85dd63321d6c4ffc5ada40434e0035eff0ae996fe98121e7046aef99a427d0"
+    },
+    {
+      "path": "build.json",
+      "bytes": 556765,
+      "sha256": "26ed975082418625a062aad87ed3edfe9efc6bebff702c5672b4942eb8e117da"
+    },
+    {
+      "path": "build.log",
+      "bytes": 3372,
+      "sha256": "4ff2f434d322a4e069282566fac44e612f6ca02fa2aa35822a3b7560425f6daf"
+    },
+    {
+      "path": "bundled-child-comparison.json",
+      "bytes": 1823,
+      "sha256": "d51dcf2382a8b89dd3513d53d0a7c6a35f6320c674402a0f995f9db4149f6c72"
+    },
+    {
+      "path": "can-i-use-child.diff",
+      "bytes": 2567,
+      "sha256": "7412e22ac5e5aa2b5cd4da88ed7aaf01414172f98d9d80eb06e742e7f4bf2906"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 951,
+      "sha256": "e722443bad53cd2abd3e03968a5845a5e3c5ca1a70b62de195c3207b7906d18b"
+    },
+    {
+      "path": "controls-build-bundled-inventory.mjs",
+      "bytes": 1549,
+      "sha256": "3231a4daaa0e9fd8526f5259ed232499304dcac6240c13f821ee1019393f2f57"
+    },
+    {
+      "path": "controls-build-driver.mjs",
+      "bytes": 12908,
+      "sha256": "0f2bb1742f0c94e989a8253ec61bddcc8942f080edcf2309d15cb2fc8e147cfb"
+    },
+    {
+      "path": "controls-build-static-admission.mjs",
+      "bytes": 5380,
+      "sha256": "0635b5f58a72a9670c066de5833004e559c2f3734583916a5d88acc5e42a9038"
+    },
+    {
+      "path": "controls-build-summary.json",
+      "bytes": 14602,
+      "sha256": "da49e40cb4ce567b92f61b4d22ff66fec18003a24a034aa6b1a05f757f59aa8b"
+    },
+    {
+      "path": "controls-build-supervisor.mjs",
+      "bytes": 19129,
+      "sha256": "77c6eb9d98b63bca8c2170a6dd5d280f5c05706e4d516df8087aedd43593fb04"
+    },
+    {
+      "path": "google-translate-child.diff",
+      "bytes": 4684,
+      "sha256": "dc0bfaf4a6b37e4516f60fee3f4eefbc17c1faf90f2d0793cb4f4002d1701ce3"
+    },
+    {
+      "path": "inventories.json.gz",
+      "bytes": 321649,
+      "sha256": "992fb4005098f7355bd28a728d959eb9ccac11b67788f5a2360cd081335c2a7f"
+    },
+    {
+      "path": "kaomoji-search-child.diff",
+      "bytes": 4680,
+      "sha256": "f872dac67d02720d2780e8b4db2cae17784d7bb2c8c4dfc5c5690a974a06fa55"
+    },
+    {
+      "path": "owner.json",
+      "bytes": 1586,
+      "sha256": "5305dbb81c65497ed3676af3fc0b6627f18d3c6d223406a781342fe38e77eb6e"
+    },
+    {
+      "path": "review.json",
+      "bytes": 1941,
+      "sha256": "c5b2a4249027224a476b2a6c6d51f543e11ab07da0b2853115c2d74caeddc1f5"
+    },
+    {
+      "path": "static-admission.json",
+      "bytes": 7632,
+      "sha256": "fd04048a0e7495547f5ff612853dfa51da72d11bae4c47ed54dafb4c81021361"
+    },
+    {
+      "path": "static-admission.log",
+      "bytes": 76,
+      "sha256": "085fc77b7140bac59a6a81e0e8075c830ca88fd704d16e1ca57468155efa91e5"
+    },
+    {
+      "path": "static-capture.log",
+      "bytes": 78,
+      "sha256": "5549de2009e5f534e086ebedc7967cff35bf0ecb150bdcc722602c72f73b15f7"
+    },
+    {
+      "path": "verify-controls-build-archive.mjs",
+      "bytes": 23678,
+      "sha256": "e82ea5d9a0809a2e4fdeb0b7f995249d3ed3ca2825ccbc9ac5b05c566d05632d"
+    }
+  ],
+  "report": {
+    "path": "report.md",
+    "bytes": 5479,
+    "sha256": "f5fb4bb89474492f8b16602f580a9469d2d38a6d80023ada992609ceaffc4c1c"
+  },
+  "toolingReportCommit": "39545c7a5fa0a2851e38d406a67412a398f9b65d",
+  "productBuildExecuted": true,
+  "nativeAddonRebuilt": true,
+  "nativeAddonExecuted": false,
+  "appExecuted": false,
+  "extensionCommandsExecuted": false,
+  "requirementAuditComplete": false,
+  "goalComplete": false
+}

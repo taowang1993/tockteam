@@ -1,0 +1,56 @@
+{
+  "phase": "after",
+  "startedAt": "2026-10-31T10:11:36.775Z",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "driver": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs",
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-s0lQBF",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-s0lQBF",
+    "dev": 16777234,
+    "ino": 520327693,
+    "uid": 501,
+    "head": "39545c7a5fa0a2851e38d406a67412a398f9b65d"
+  },
+  "homePreserved": true,
+  "preflightCensusPassed": true,
+  "tmp": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-s0lQBF/after-tmp.noindex-18837-1793441496814",
+  "tmpIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-s0lQBF/after-tmp.noindex-18837-1793441496814",
+    "dev": 16777234,
+    "ino": 520329579,
+    "uid": 501
+  },
+  "rootPid": 18863,
+  "childTerminal": {
+    "code": 0,
+    "signal": null
+  },
+  "childClosed": true,
+  "observed": [
+    {
+      "pid": 18863,
+      "parent": 18837,
+      "group": 18863,
+      "birth": "Sat Oct 31 18:11:36 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs after"
+    }
+  ],
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "unownedGroupMatches": [],
+  "finalCensusPassed": true,
+  "processCleanupPassed": true,
+  "tmpCleanup": {
+    "removed": true
+  },
+  "cleanupPassed": true,
+  "cleanupFinishedAt": "2026-10-31T10:12:07.692Z",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "checkPassed": true,
+  "terminalInspectionPassed": true,
+  "failures": [],
+  "endedAt": "2026-10-31T10:12:07.770Z"
+}

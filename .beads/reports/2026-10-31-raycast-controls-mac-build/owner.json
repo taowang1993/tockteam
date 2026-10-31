@@ -1,0 +1,35 @@
+{
+  "dev": 16777234,
+  "ino": 520327693,
+  "uid": 501,
+  "head": "39545c7a5fa0a2851e38d406a67412a398f9b65d",
+  "createdAt": "2026-10-31T10:09:00.930Z",
+  "scope": "CPU product build and static admission only",
+  "staticAdmissionSha256": "0635b5f58a72a9670c066de5833004e559c2f3734583916a5d88acc5e42a9038",
+  "staticInventorySha256": "3231a4daaa0e9fd8526f5259ed232499304dcac6240c13f821ee1019393f2f57",
+  "tools": [
+    {
+      "name": "controls-build-driver.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs",
+      "sha256": "0f2bb1742f0c94e989a8253ec61bddcc8942f080edcf2309d15cb2fc8e147cfb"
+    },
+    {
+      "name": "controls-build-supervisor.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.mjs",
+      "sha256": "77c6eb9d98b63bca8c2170a6dd5d280f5c05706e4d516df8087aedd43593fb04"
+    },
+    {
+      "name": "controls-build-static-admission.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-static-admission.mjs",
+      "sha256": "0635b5f58a72a9670c066de5833004e559c2f3734583916a5d88acc5e42a9038"
+    },
+    {
+      "name": "controls-build-bundled-inventory.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.mjs",
+      "sha256": "3231a4daaa0e9fd8526f5259ed232499304dcac6240c13f821ee1019393f2f57"
+    }
+  ],
+  "baselineSha256": "920d8a1ea11b45c951bfed35c311da3e4e1445952eff70ed0b5aaf4f9053e168",
+  "toolingReviewCommit": "39545c7a5fa0a2851e38d406a67412a398f9b65d",
+  "homePreserved": true
+}

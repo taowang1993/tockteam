@@ -1,0 +1,17 @@
+{
+  "phase": "after",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "driver": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs",
+  "pid": 18863,
+  "group": 18863,
+  "birth": "Sat Oct 31 18:11:36 2026",
+  "startedAt": "2026-10-31T10:11:36.775Z",
+  "tmp": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-s0lQBF/after-tmp.noindex-18837-1793441496814",
+  "tmpIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-s0lQBF/after-tmp.noindex-18837-1793441496814",
+    "dev": 16777234,
+    "ino": 520329579,
+    "uid": 501
+  },
+  "homePreserved": true
+}

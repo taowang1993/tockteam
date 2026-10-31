@@ -1,0 +1,54 @@
+{
+  "scope": "Saved CPU build receipts, static artifacts and archival integrity only",
+  "allThreeReferencesApplied": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "toolingFindings": {
+    "confirmed": 3,
+    "fixed": 3,
+    "remaining": 0,
+    "report": "../2026-10-31-raycast-controls-build-tooling.md"
+  },
+  "confirmedFindings": [
+    {
+      "priority": 2,
+      "title": "Exact baseline was only receipt-attested in initial archive verifier",
+      "path": "verify-controls-build-archive.mjs",
+      "status": "fixed",
+      "verification": "Checksum-pinned nickname after snapshot reconstructed and compared to current before dist/stage/Node."
+    },
+    {
+      "priority": 2,
+      "title": "Static correlation initially covered only child bytes",
+      "path": "verify-controls-build-archive.mjs",
+      "status": "fixed",
+      "verification": "Final e82 verifier checks exactly five unique before/after pins per extension against their full output inventories."
+    },
+    {
+      "priority": 3,
+      "title": "Unused UI tables remain in three child bundles",
+      "paths": [
+        "dist/trusted-raycast/child.mjs",
+        "dist/trusted-raycast-kaomoji/child.mjs",
+        "dist/trusted-raycast-can-i-use/child.mjs"
+      ],
+      "impact": "Added Maps/Sets/arrays and 2441/2441/1906 bytes; no runtime latency effect measured.",
+      "status": "open, non-blocking",
+      "beads": "tockteam-qwzg.10.5.12.3"
+    }
+  ],
+  "unverified": [
+    "No app window, extension command or native addon was run.",
+    "Native addon was rebuilt, not loaded or behavior-validated.",
+    "GUI/native/screenshot/installed/provider/release/human acceptance and735.324ms pause remain open.",
+    "Dependency trees are not sealed; no reproducibility claim."
+  ],
+  "confirmedFindingCounts": {
+    "total": 3,
+    "fixed": 2,
+    "openNonBlocking": 1
+  },
+  "remainingEvidenceMismatches": 0
+}
