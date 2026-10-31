@@ -1,0 +1,298 @@
+{
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "executionHead": "58487e51e68ecf62b6018b7b33633049b0b52874",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-rSN2Al",
+  "inputCount": 3111,
+  "distEntries": 225,
+  "distFiles": 207,
+  "stageEntries": 292383,
+  "inputsUnchanged": true,
+  "stageUnchanged": true,
+  "nodeUnchanged": true,
+  "changed": [
+    {
+      "path": "dist/launcher.css",
+      "before": {
+        "path": "dist/launcher.css",
+        "bytes": 1566320,
+        "sha256": "9f7bf5c176a4d6683a0c0effa3a5dca1458d8dafd91e3de0c925bdcb239f8cce",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/launcher.css",
+        "bytes": 1567383,
+        "sha256": "b4ff024a37df175f74ac71dc52bb8159b31587c97fbc7a732460e873bde42b5b",
+        "mode": 33188
+      }
+    },
+    {
+      "path": "dist/main.js",
+      "before": {
+        "path": "dist/main.js",
+        "bytes": 4448235,
+        "sha256": "b46875e5c55c857d5f7e4f16eda0fa8acdb1f5a2099c957fadcc292eb37a7061",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/main.js",
+        "bytes": 4448658,
+        "sha256": "e36984b2191a9d88263e17a44e631523cf7694def7bf669aa2768f7126d43a4b",
+        "mode": 33188
+      }
+    },
+    {
+      "path": "dist/main.js.map",
+      "before": {
+        "path": "dist/main.js.map",
+        "bytes": 9189226,
+        "sha256": "abe58fc65f3506543933e73c67891bf4891f6c33c3819964c1c62db6af257165",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/main.js.map",
+        "bytes": 9189906,
+        "sha256": "a9f25f104cf80ff14d106074d4d1c08c39d6d60e59733a898c627aeb9d52bf6f",
+        "mode": 33188
+      }
+    },
+    {
+      "path": "dist/plugins/skins/client.js",
+      "before": {
+        "path": "dist/plugins/skins/client.js",
+        "bytes": 1954396,
+        "sha256": "b71f7ca1b41ae6934af82d793305eb75bdb2dd013a14e21611a932e0be59abec",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/plugins/skins/client.js",
+        "bytes": 1954522,
+        "sha256": "e654b8c278cbca2273c791ec4eac2bf58658adaa44c4691b1b00fb85764a894e",
+        "mode": 33188
+      }
+    },
+    {
+      "path": "dist/plugins/trusted-raycast/runtime.js",
+      "before": {
+        "path": "dist/plugins/trusted-raycast/runtime.js",
+        "bytes": 132899,
+        "sha256": "64c411ba34bfa0cc0bca638c4b2056a300c6c490c07e1e86d19466ba21ccab1c",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/plugins/trusted-raycast/runtime.js",
+        "bytes": 132913,
+        "sha256": "1af2767994f983046db3e6c9fd3ff0f0c64081f7ef3f06ca9cb37adcfc65308d",
+        "mode": 33188
+      }
+    },
+    {
+      "path": "dist/plugins/trusted-raycast/runtime.js.map",
+      "before": {
+        "path": "dist/plugins/trusted-raycast/runtime.js.map",
+        "bytes": 267683,
+        "sha256": "1bb27ee3aecb629f834f36e331a3138a8df7f250a0b4e35a124155d747b7991b",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/plugins/trusted-raycast/runtime.js.map",
+        "bytes": 267702,
+        "sha256": "e6a49a9218a0b2d4f4b3713783afcf3cd1a649f8bfd1e9b008051ebb2376b0cd",
+        "mode": 33188
+      }
+    },
+    {
+      "path": "dist/splash.html",
+      "before": {
+        "path": "dist/splash.html",
+        "bytes": 1542490,
+        "sha256": "0a369d3f56daf6b3b2985d9c8b8c18e59edb24b0c2edf2b6d543ee9f9fd29dbe",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/splash.html",
+        "bytes": 1542616,
+        "sha256": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d",
+        "mode": 33188
+      }
+    }
+  ],
+  "removed": [],
+  "phases": [
+    {
+      "phase": "before",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "observed": [
+        {
+          "pid": 6258,
+          "parent": 6232,
+          "group": 6258,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:51:08 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs before"
+        }
+      ],
+      "cleanupPassed": true,
+      "temporaryRootRemoved": true,
+      "homePreserved": true,
+      "securityAgentObserved": false
+    },
+    {
+      "phase": "build",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "observed": [
+        {
+          "pid": 7554,
+          "parent": 7528,
+          "group": 7554,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:08 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs build"
+        },
+        {
+          "pid": 8718,
+          "parent": 7554,
+          "group": 7554,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:37 2026",
+          "command": "/usr/bin/tar xf - -C /Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-rSN2Al/build-tmp.noindex-7528-1793461928191/tockteam-raycast-build-work-7554"
+        },
+        {
+          "pid": 8720,
+          "parent": 7554,
+          "group": 7554,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:37 2026",
+          "command": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild --service=0.25.12 --ping"
+        },
+        {
+          "pid": 8750,
+          "parent": 7554,
+          "group": 8750,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:38 2026",
+          "command": "/Library/Developer/CommandLineTools/usr/bin/clang -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -O2 -fobjc-arc -Wall -Wextra -framework Foundation -framework AppKit -framework ApplicationServices -framework CoreServices /Users/taowang/projects/tockteam/src/user-raycast-applications.m -o /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-plwkE0/applications-helper"
+        },
+        {
+          "pid": 8772,
+          "parent": 8750,
+          "group": 8750,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:38 2026",
+          "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple arm64-apple-macosx12.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -dumpdir /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-plwkE0/applications-helper- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name user-raycast-applications.m -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fno-sized-deallocation -target-sdk-version=27.0 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/taowang/projects/tockteam -target-linker-version 1166.2 -fcoverage-compilation-dir=/Users/taowang/projects/tockteam -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wall -Wextra -Wno-elaborated-enum-base -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fobjc-runtime=macosx-12.0.0 -fobjc-arc -fobjc-exceptions -fexceptions -fmax-type-align=16 -fcommon -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-plwkE0/user-raycast-applications-450eb6/user-raycast-applications-arm64.o -x objective-c /Users/taowang/projects/tockteam/src/user-raycast-applications.m"
+        },
+        {
+          "pid": 8801,
+          "parent": 8750,
+          "group": 8750,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:39 2026",
+          "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple x86_64-apple-macosx12.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -dumpdir /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-plwkE0/applications-helper- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name user-raycast-applications.m -mrelocation-model pic -pic-level 2 -mframe-pointer=all -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=2 -fno-sized-deallocation -target-sdk-version=27.0 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu penryn -tune-cpu generic -debugger-tuning=lldb -fdebug-compilation-dir=/Users/taowang/projects/tockteam -target-linker-version 1166.2 -fcoverage-compilation-dir=/Users/taowang/projects/tockteam -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wall -Wextra -Wno-elaborated-enum-base -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fobjc-runtime=macosx-12.0.0 -fobjc-arc -fobjc-exceptions -fexceptions -fmax-type-align=16 -fcommon -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o /Users/taowang/projects/tockteam/dist/user-raycast/.applications-build-plwkE0/user-raycast-applications-17bfc2/user-raycast-applications-x86_64.o -x objective-c /Users/taowang/projects/tockteam/src/user-raycast-applications.m"
+        },
+        {
+          "pid": 8830,
+          "parent": 7554,
+          "group": 7554,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:39 2026",
+          "command": "/Library/Developer/CommandLineTools/usr/bin/clang++ -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -std=c++17 -O2 -fobjc-arc -Wall -Wextra -Werror -bundle -undefined dynamic_lookup -I /Users/taowang/projects/tockteam/.stage/node-runtime/include/node -framework Foundation -framework AppKit -framework CoreGraphics -framework CoreText /Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm -o /Users/taowang/projects/tockteam/dist/user-raycast/.menu-build-VecjdT/menu-native.node"
+        },
+        {
+          "pid": 8831,
+          "parent": 8830,
+          "group": 7554,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:39 2026",
+          "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple arm64-apple-macosx12.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -dumpdir /Users/taowang/projects/tockteam/dist/user-raycast/.menu-build-VecjdT/menu-native.node- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name user-raycast-menu-native.mm -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fno-sized-deallocation -target-sdk-version=27.0 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/taowang/projects/tockteam -target-linker-version 1166.2 -fcoverage-compilation-dir=/Users/taowang/projects/tockteam -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I /Users/taowang/projects/tockteam/.stage/node-runtime/include/node -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wall -Wextra -Werror -Wno-elaborated-enum-base -std=c++17 -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fobjc-runtime=macosx-12.0.0 -fobjc-arc -fobjc-arc-cxxlib=libc++ -fobjc-arc-exceptions -fobjc-exceptions -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o /Users/taowang/projects/tockteam/dist/user-raycast/.menu-build-VecjdT/user-raycast-menu-native-7695d0/user-raycast-menu-native-arm64.o -x objective-c++ /Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm"
+        },
+        {
+          "pid": 8942,
+          "parent": 8830,
+          "group": 7554,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:42 2026",
+          "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple x86_64-apple-macosx12.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -dumpdir /Users/taowang/projects/tockteam/dist/user-raycast/.menu-build-VecjdT/menu-native.node- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name user-raycast-menu-native.mm -mrelocation-model pic -pic-level 2 -mframe-pointer=all -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=2 -fno-sized-deallocation -target-sdk-version=27.0 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu penryn -tune-cpu generic -debugger-tuning=lldb -fdebug-compilation-dir=/Users/taowang/projects/tockteam -target-linker-version 1166.2 -fcoverage-compilation-dir=/Users/taowang/projects/tockteam -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I /Users/taowang/projects/tockteam/.stage/node-runtime/include/node -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wall -Wextra -Werror -Wno-elaborated-enum-base -std=c++17 -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fobjc-runtime=macosx-12.0.0 -fobjc-arc -fobjc-arc-cxxlib=libc++ -fobjc-arc-exceptions -fobjc-exceptions -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o /Users/taowang/projects/tockteam/dist/user-raycast/.menu-build-VecjdT/user-raycast-menu-native-bf0f9d/user-raycast-menu-native-x86_64.o -x objective-c++ /Users/taowang/projects/tockteam/src/user-raycast-menu-native.mm"
+        },
+        {
+          "pid": 9055,
+          "parent": 7554,
+          "group": 9055,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:45 2026",
+          "command": "/Library/Developer/CommandLineTools/usr/bin/clang++ -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -std=c++17 -O2 -fobjc-arc -Wall -Wextra -Werror -bundle -undefined dynamic_lookup -I /Users/taowang/projects/tockteam/.stage/node-runtime/include/node -framework Foundation -framework AppKit -framework ImageIO -framework CoreGraphics -framework ApplicationServices -framework CoreServices /Users/taowang/projects/tockteam/src/user-raycast-clipboard-native.mm -o /Users/taowang/projects/tockteam/dist/user-raycast/.clipboard-build-GilAAD/clipboard-native.node"
+        },
+        {
+          "pid": 9056,
+          "parent": 9055,
+          "group": 9055,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:45 2026",
+          "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple arm64-apple-macosx12.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -dumpdir /Users/taowang/projects/tockteam/dist/user-raycast/.clipboard-build-GilAAD/clipboard-native.node- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name user-raycast-clipboard-native.mm -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fno-sized-deallocation -target-sdk-version=27.0 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/taowang/projects/tockteam -target-linker-version 1166.2 -fcoverage-compilation-dir=/Users/taowang/projects/tockteam -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I /Users/taowang/projects/tockteam/.stage/node-runtime/include/node -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wall -Wextra -Werror -Wno-elaborated-enum-base -std=c++17 -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fobjc-runtime=macosx-12.0.0 -fobjc-arc -fobjc-arc-cxxlib=libc++ -fobjc-arc-exceptions -fobjc-exceptions -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o /Users/taowang/projects/tockteam/dist/user-raycast/.clipboard-build-GilAAD/user-raycast-clipboard-native-82eb43/user-raycast-clipboard-native-arm64.o -x objective-c++ /Users/taowang/projects/tockteam/src/user-raycast-clipboard-native.mm"
+        },
+        {
+          "pid": 9080,
+          "parent": 9055,
+          "group": 9055,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:45 2026",
+          "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple x86_64-apple-macosx12.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -dumpdir /Users/taowang/projects/tockteam/dist/user-raycast/.clipboard-build-GilAAD/clipboard-native.node- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name user-raycast-clipboard-native.mm -mrelocation-model pic -pic-level 2 -mframe-pointer=all -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=2 -fno-sized-deallocation -target-sdk-version=27.0 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu penryn -tune-cpu generic -debugger-tuning=lldb -fdebug-compilation-dir=/Users/taowang/projects/tockteam -target-linker-version 1166.2 -fcoverage-compilation-dir=/Users/taowang/projects/tockteam -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I /Users/taowang/projects/tockteam/.stage/node-runtime/include/node -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wall -Wextra -Werror -Wno-elaborated-enum-base -std=c++17 -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fobjc-runtime=macosx-12.0.0 -fobjc-arc -fobjc-arc-cxxlib=libc++ -fobjc-arc-exceptions -fobjc-exceptions -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o /Users/taowang/projects/tockteam/dist/user-raycast/.clipboard-build-GilAAD/user-raycast-clipboard-native-aebdde/user-raycast-clipboard-native-x86_64.o -x objective-c++ /Users/taowang/projects/tockteam/src/user-raycast-clipboard-native.mm"
+        },
+        {
+          "pid": 9131,
+          "parent": 7554,
+          "group": 7554,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:47 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/typescript/bin/tsc --ignoreConfig --target ES2024 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck --types node --declaration --emitDeclarationOnly --outDir /Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-rSN2Al/build-tmp.noindex-7528-1793461928191/tockteam-host-declarations-QrfAiH /Users/taowang/projects/tockteam/src/host-contract.ts"
+        },
+        {
+          "pid": 9174,
+          "parent": 7554,
+          "group": 7554,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:52:47 2026",
+          "command": "git status --porcelain --untracked-files=all"
+        }
+      ],
+      "cleanupPassed": true,
+      "temporaryRootRemoved": true,
+      "homePreserved": true,
+      "securityAgentObserved": false
+    },
+    {
+      "phase": "after",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "observed": [
+        {
+          "pid": 10456,
+          "parent": 10430,
+          "group": 10456,
+          "uid": 501,
+          "birth": "Sat Oct 31 23:53:40 2026",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs after"
+        }
+      ],
+      "cleanupPassed": true,
+      "temporaryRootRemoved": true,
+      "homePreserved": true,
+      "securityAgentObserved": false
+    }
+  ],
+  "observedActorRows": 16,
+  "productCpuBuildPassed": true,
+  "packageBuilt": false,
+  "appLaunched": false,
+  "nativeAcceptance": false,
+  "visualAcceptance": false,
+  "installedAcceptance": false,
+  "fullGoalComplete": false,
+  "dependenciesSealed": false
+}

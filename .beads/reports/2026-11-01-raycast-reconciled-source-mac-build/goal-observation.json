@@ -1,0 +1,13 @@
+{
+  "goal": {
+    "threadId": "01a19135-7656-7d71-b582-14d009f81694",
+    "objective": "Read `/Users/taowang/research/handoff.md` and continue the work.",
+    "status": "active",
+    "tokensUsed": 11102346,
+    "timeUsedSeconds": 24849,
+    "createdAt": 1793437600,
+    "updatedAt": 1793462450
+  },
+  "remainingTokens": null,
+  "completionBudgetReport": null
+}

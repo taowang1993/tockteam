@@ -1,0 +1,18 @@
+{
+  "phase": "before",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "driver": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs",
+  "pid": 6258,
+  "group": 6258,
+  "uid": 501,
+  "birth": "Sat Oct 31 23:51:08 2026",
+  "startedAt": "2026-10-31T15:51:08.793Z",
+  "tmp": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-rSN2Al/before-tmp.noindex-6232-1793461868832",
+  "tmpIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-rSN2Al/before-tmp.noindex-6232-1793461868832",
+    "dev": 16777234,
+    "ino": 520582743,
+    "uid": 501
+  },
+  "homePreserved": true
+}

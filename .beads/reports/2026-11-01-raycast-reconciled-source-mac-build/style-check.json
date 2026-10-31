@@ -1,0 +1,40 @@
+{
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "executionHead": "58487e51e68ecf62b6018b7b33633049b0b52874",
+  "stylesheet": {
+    "path": "dist/launcher.css",
+    "bytes": 1567383,
+    "sha256": "b4ff024a37df175f74ac71dc52bb8159b31587c97fbc7a732460e873bde42b5b",
+    "editorUtilityChecks": 6,
+    "hiddenRules": [
+      "#launcher-root[hidden]:not([hidden=until-found i]),#launcher-root [hidden]:not([hidden=until-found i]){display:none!important}"
+    ]
+  },
+  "nativeFiles": [
+    {
+      "path": "dist/user-raycast/applications-helper",
+      "bytes": 147328,
+      "sha256": "e6fa8b66e08742a527a41bd9401ccb87f50360a2189c15589aca68309a972db2",
+      "mode": 33261
+    },
+    {
+      "path": "dist/user-raycast/clipboard-native.node",
+      "bytes": 184952,
+      "sha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+      "mode": 33261
+    },
+    {
+      "path": "dist/user-raycast/menu-native.node",
+      "bytes": 1226032,
+      "sha256": "3ab7a401f39d4a58dc9958fe57b5df3fec7ef81102f579a0cd72e84223e1a759",
+      "mode": 33261
+    }
+  ],
+  "allNativeFilesUnchanged": true,
+  "checksSource": "actual product dist stylesheet and before/after inventories",
+  "artifactCodeExecuted": false,
+  "browserOrAppLaunched": false,
+  "visualAcceptance": false,
+  "nativeAcceptance": false,
+  "fullGoalComplete": false
+}

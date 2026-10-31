@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "head": "58487e51e68ecf62b6018b7b33633049b0b52874",
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "counts": {
+    "inputs": 3111,
+    "distEntries": 225,
+    "distFiles": 207,
+    "stageEntries": 292383,
+    "observedActors": 16
+  },
+  "snapshots": {
+    "before": {
+      "bytes": 82924335,
+      "sha256": "16529023662420ef3aa8b658f943671467c2343592b8fd965ab7558f0f1922fd"
+    },
+    "build": {
+      "bytes": 559113,
+      "sha256": "b2dd4ccae730210ab6a833e56eb04066b62289501847068e2c2befdf58d9297d"
+    },
+    "after": {
+      "bytes": 82924187,
+      "sha256": "31ff7d3dc38a4b2bd98d58fae2ce882e77bcbd1afcbe5ce618698dae6c8d6035"
+    }
+  },
+  "baseline": {
+    "head": "f71f447db6f397723c7f97917be4acb942a5b53f",
+    "bytes": 82923790,
+    "sha256": "8cb289127213ca9e331669218e016e6faa18a5d85ddb2789dd3abf2ff7fd8943",
+    "inputs": 3109,
+    "distEntries": 225,
+    "stageEntries": 292383,
+    "archiveBytes": 10745103,
+    "archiveSha256": "487b2523864c62a3a2ce535285ea3a4047b665f92600bf5349b3bb593fcee8df"
+  },
+  "changedPaths": [
+    "dist/launcher.css",
+    "dist/main.js",
+    "dist/main.js.map",
+    "dist/plugins/skins/client.js",
+    "dist/plugins/trusted-raycast/runtime.js",
+    "dist/plugins/trusted-raycast/runtime.js.map",
+    "dist/splash.html"
+  ],
+  "addedPaths": [],
+  "removedPaths": [],
+  "tools": [
+    {
+      "inputPath": "external:/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs",
+      "archivePath": "tools/current-compatibility-build-v2-driver.mjs",
+      "bytes": 14186,
+      "sha256": "1752a596c057350b8ef426f29844d2cd289c523109b53c4cdc285f97f831286c"
+    },
+    {
+      "inputPath": "external:/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-supervisor.mjs",
+      "archivePath": "tools/current-compatibility-build-v2-supervisor.mjs",
+      "bytes": 21261,
+      "sha256": "dc8d292ffb47ff7876075839513647d7635342e24bba15112a92174fb02e88dc"
+    },
+    {
+      "inputPath": "external:/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs",
+      "archivePath": "tools/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+    }
+  ],
+  "ledgerInput": {
+    "path": ".beads/reports/2026-10-31-raycast-compatibility-reconciliation/compatibility-ledger.json",
+    "bytes": 848153,
+    "sha256": "62864549aa53b00208638caed39d4ab05f18599fc437b9b352ebf9735e9c21cb"
+  },
+  "phases": [
+    {
+      "phase": "before",
+      "code": 0,
+      "signal": null,
+      "childClosed": true,
+      "cleanupPassed": true,
+      "temporaryRootRemoved": true,
+      "homePreserved": true,
+      "securityAgentObserved": false,
+      "observedRows": 1,
+      "failures": 0,
+      "remainingOwned": 0,
+      "unresolvedOwnership": 0,
+      "unownedMarkerMatches": 0,
+      "unownedGroupMatches": 0
+    },
+    {
+      "phase": "build",
+      "code": 0,
+      "signal": null,
+      "childClosed": true,
+      "cleanupPassed": true,
+      "temporaryRootRemoved": true,
+      "homePreserved": true,
+      "securityAgentObserved": false,
+      "observedRows": 14,
+      "failures": 0,
+      "remainingOwned": 0,
+      "unresolvedOwnership": 0,
+      "unownedMarkerMatches": 0,
+      "unownedGroupMatches": 0
+    },
+    {
+      "phase": "after",
+      "code": 0,
+      "signal": null,
+      "childClosed": true,
+      "cleanupPassed": true,
+      "temporaryRootRemoved": true,
+      "homePreserved": true,
+      "securityAgentObserved": false,
+      "observedRows": 1,
+      "failures": 0,
+      "remainingOwned": 0,
+      "unresolvedOwnership": 0,
+      "unownedMarkerMatches": 0,
+      "unownedGroupMatches": 0
+    }
+  ],
+  "static": {
+    "nativeFiles": 3,
+    "staticBundles": 3,
+    "staticBundlePins": 15,
+    "nativeFilesUnchanged": true,
+    "staticBundlesUnchanged": true,
+    "extensionCodeExecuted": false
+  },
+  "nativeFiles": [
+    {
+      "path": "dist/user-raycast/applications-helper",
+      "bytes": 147328,
+      "sha256": "e6fa8b66e08742a527a41bd9401ccb87f50360a2189c15589aca68309a972db2"
+    },
+    {
+      "path": "dist/user-raycast/clipboard-native.node",
+      "bytes": 184952,
+      "sha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8"
+    },
+    {
+      "path": "dist/user-raycast/menu-native.node",
+      "bytes": 1226032,
+      "sha256": "3ab7a401f39d4a58dc9958fe57b5df3fec7ef81102f579a0cd72e84223e1a759"
+    }
+  ],
+  "stylesheet": {
+    "path": "dist/launcher.css",
+    "bytes": 1567383,
+    "sha256": "b4ff024a37df175f74ac71dc52bb8159b31587c97fbc7a732460e873bde42b5b"
+  },
+  "ledger": {
+    "verificationValuesBefore": 273,
+    "verificationValuesAfter": 274,
+    "sourcePins": 1057,
+    "requirementGroups": 37,
+    "requirementClauses": 131,
+    "explicitExceptions": 3,
+    "invariants": 6
+  },
+  "report": {
+    "path": ".beads/reports/2026-11-01-raycast-reconciled-source-mac-build.md",
+    "bytes": 4971,
+    "sha256": "fc8045b7b7cf9e68aa73aeed9f6cd82cc432539729cc6f2ab570e70bcb2915de"
+  },
+  "flags": {
+    "productCpuBuildPassed": true,
+    "packageBuilt": false,
+    "appLaunched": false,
+    "nativeAcceptance": false,
+    "visualAcceptance": false,
+    "installedAcceptance": false,
+    "fullAcceptance": false,
+    "fullGoalComplete": false,
+    "dependenciesSealed": false,
+    "requirementAuditComplete": false,
+    "sourceIndexComplete": false,
+    "currentRootSelectionMembershipEstablished": false,
+    "extensionCodeExecuted": false,
+    "securityAgentObserved": false
+  }
+}

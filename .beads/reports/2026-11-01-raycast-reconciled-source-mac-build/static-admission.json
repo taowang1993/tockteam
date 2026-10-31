@@ -1,0 +1,140 @@
+{
+  "head": "58487e51e68ecf62b6018b7b33633049b0b52874",
+  "priorStaticAdmissionHead": "39545c7a5fa0a2851e38d406a67412a398f9b65d",
+  "scope": "Post-build public static admission; all fifteen fixed file pins match prior admitted output and exact before/after inventories. No extension or application code executed.",
+  "admitted": [
+    {
+      "extensionId": "google-translate",
+      "identity": {
+        "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "childSha256": "f515452946fca6e779c3e162a05cd260ca00e3bc1ce94a9026509e6eeaac673c",
+        "command": "translate",
+        "extensionId": "google-translate",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "e225a09f0e87c1ad5d915eba0b8f2ed4200f05deec6c546c3f7e1c7df1576df9"
+      },
+      "pins": [
+        {
+          "path": "dist/trusted-raycast/artifact.tar",
+          "bytes": 9031680,
+          "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+        },
+        {
+          "path": "dist/trusted-raycast/build.json",
+          "bytes": 516,
+          "sha256": "3c080b40c62905714d1a8b8e8c7f839ddccf7fe50cd2754e9b51f27d521b0cfc"
+        },
+        {
+          "path": "dist/trusted-raycast/child.mjs",
+          "bytes": 425603,
+          "sha256": "f515452946fca6e779c3e162a05cd260ca00e3bc1ce94a9026509e6eeaac673c"
+        },
+        {
+          "path": "dist/trusted-raycast/google-translate.png",
+          "bytes": 51950,
+          "sha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346"
+        },
+        {
+          "path": "dist/trusted-raycast/resolution.mjs",
+          "bytes": 662,
+          "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+        }
+      ],
+      "unchangedSincePriorBuild": true,
+      "staticAdmissionPassed": true,
+      "extensionCodeExecuted": false
+    },
+    {
+      "extensionId": "kaomoji-search",
+      "identity": {
+        "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "childSha256": "c44caf65d0fa34bc0e4dde0d1227605caa3c0f0116bf608affea027e677eb220",
+        "command": "index",
+        "extensionId": "kaomoji-search",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "53e3d1dbd17762cbe6f0203c97ae6201878f775b98171c710d4c809281764c24"
+      },
+      "pins": [
+        {
+          "path": "dist/trusted-raycast-kaomoji/artifact.tar",
+          "bytes": 5118976,
+          "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f"
+        },
+        {
+          "path": "dist/trusted-raycast-kaomoji/build.json",
+          "bytes": 510,
+          "sha256": "cefe498d7246dbe5f961060ee3be306bb54ae8d9557559bae71dc85bb6c6a8bf"
+        },
+        {
+          "path": "dist/trusted-raycast-kaomoji/child.mjs",
+          "bytes": 339801,
+          "sha256": "c44caf65d0fa34bc0e4dde0d1227605caa3c0f0116bf608affea027e677eb220"
+        },
+        {
+          "path": "dist/trusted-raycast-kaomoji/kaomoji-search.png",
+          "bytes": 11912,
+          "sha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88"
+        },
+        {
+          "path": "dist/trusted-raycast-kaomoji/resolution.mjs",
+          "bytes": 662,
+          "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+        }
+      ],
+      "unchangedSincePriorBuild": true,
+      "staticAdmissionPassed": true,
+      "extensionCodeExecuted": false
+    },
+    {
+      "extensionId": "can-i-use",
+      "identity": {
+        "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "childSha256": "644d9030a535cd8964dad676b0c489bf52a4d858725119515d8e78223b61477c",
+        "command": "index",
+        "extensionId": "can-i-use",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "2f7e9531a217749a44b27044aff07f2205ac5ce30db3f2f0217c323134854c90"
+      },
+      "pins": [
+        {
+          "path": "dist/trusted-raycast-can-i-use/artifact.tar",
+          "bytes": 5954048,
+          "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858"
+        },
+        {
+          "path": "dist/trusted-raycast-can-i-use/build.json",
+          "bytes": 505,
+          "sha256": "00c892f528547ad16608b14cbaa7acba6230f09fc1509d03a6b95fcfa63b272b"
+        },
+        {
+          "path": "dist/trusted-raycast-can-i-use/can-i-use.png",
+          "bytes": 280686,
+          "sha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d"
+        },
+        {
+          "path": "dist/trusted-raycast-can-i-use/child.mjs",
+          "bytes": 267237,
+          "sha256": "644d9030a535cd8964dad676b0c489bf52a4d858725119515d8e78223b61477c"
+        },
+        {
+          "path": "dist/trusted-raycast-can-i-use/resolution.mjs",
+          "bytes": 662,
+          "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47"
+        }
+      ],
+      "unchangedSincePriorBuild": true,
+      "staticAdmissionPassed": true,
+      "extensionCodeExecuted": false
+    }
+  ],
+  "allPassed": true
+}
