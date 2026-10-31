@@ -1,0 +1,37 @@
+{
+  "head": "1c610855f43d234eff50c4ef32011c36a4eb02e9",
+  "files": [
+    {
+      "file": "tests/desktop-package-notices.test.ts",
+      "head": "1c610855f43d234eff50c4ef32011c36a4eb02e9",
+      "copy": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-desktop-package-notices.test.ts.head-1c610855.original",
+      "bytes": 6068,
+      "lines": 84,
+      "sha256": "bda6b6f043443dcebf6019d292b2d562d4d57d0bf0113011442d7cc91087f8b4"
+    },
+    {
+      "file": "tests/trusted-raycast-artifact-admission.test.ts",
+      "head": "1c610855f43d234eff50c4ef32011c36a4eb02e9",
+      "copy": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-trusted-raycast-artifact-admission.test.ts.head-1c610855.original",
+      "bytes": 5478,
+      "lines": 93,
+      "sha256": "95afdd31f8c466c910f8f4c8f369eaadb488c7b34a3f1db7f401a71f9d89bdea"
+    },
+    {
+      "file": "tests/trusted-raycast-can-i-use-source.test.ts",
+      "head": "1c610855f43d234eff50c4ef32011c36a4eb02e9",
+      "copy": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-trusted-raycast-can-i-use-source.test.ts.head-1c610855.original",
+      "bytes": 14042,
+      "lines": 183,
+      "sha256": "e8df5c7c7cfbf43d1a07a071ba9195ab2c2ecd89c686893fb34b71a871fefe3b"
+    },
+    {
+      "file": "tests/trusted-raycast-tracer-failure.test.ts",
+      "head": "1c610855f43d234eff50c4ef32011c36a4eb02e9",
+      "copy": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-trusted-raycast-tracer-failure.test.ts.head-1c610855.original",
+      "bytes": 6202,
+      "lines": 109,
+      "sha256": "d18f5a46ac816510887420924094e9b76e8fac47924600b2fc6004b61d666e93"
+    }
+  ]
+}

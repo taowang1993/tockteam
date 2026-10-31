@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "sourceHead": "d52aa76d2db393bd0d3fa75f13a85a6fb2169802",
+  "scope": "Independent complete-file Git-blob replay; no tests/native execution. Existing retired probe in svg-style remains untouched/excluded.",
+  "files": [
+    {
+      "file": "tests/user-raycast-svg-image-native.test.ts",
+      "sha256": "c4a12e1654180c1a48cc03ffc96aca5c0c40d96d95c74f21a66c7ab59ff4bc38",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-layout-native.test.ts",
+      "sha256": "10c8dc796a2dc5abcbdd36cb7dc263791f734fd012f16233792a8736b5049fb3",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-mask-native.test.ts",
+      "sha256": "5f464faf8b4f1280b00cc73569b0be66da04fef7c3f1b711551d94837c672845",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-model-native.test.ts",
+      "sha256": "1eeef7949d086d7801bbfad6d508b5f9229d693fce36b069694adaead8844236",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-outline-bounds-native.test.ts",
+      "sha256": "1058bf70714aa12dc3349cd5c29973764b3488e15dfd691f04e669faade52961",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-paint-native.test.ts",
+      "sha256": "2230daa6e1bd2efa9cb01090db8e14b557f1b711bc283370c8c1bb1f35f55f4c",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-primitives-native.test.ts",
+      "sha256": "760e830bdf9171954f3c846bc948cbc0ccf02ef2ee87a9e848405e0bdb3a79fe",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-cap-native.test.ts",
+      "sha256": "3578d45c14efa78b35a18436585b1cdc61647ef10f77fd62fa1e6e7e83639dd0",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-clip-native.test.ts",
+      "sha256": "fa16ea0107a3f2c0fdbb8f4dba60e55333a1e55a96dd51f0c1c7fd85e870d7c7",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "sha256": "912f3a9bc3a1285ac45d1a10378e0c16aaf5a57e68ac16a8e9801e19ca9021d9",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-emit-native.test.ts",
+      "sha256": "f8c34abac0c472e96f64de82d298d2375794422dda3d4201575373088e78958c",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+      "sha256": "f343dc09a6c921211908214118846d4c520f4dd8717039d71e1ef2cff4a3e2d0",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-join-native.test.ts",
+      "sha256": "60d8acb56cc29c40ddff7669d78c891561faa80a4c780ab6eae6d78596a9d645",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-stream-native.test.ts",
+      "sha256": "981287f8fb5285ad83e217c5ad3d2662978bc2fec441d5e2b3daf25e0bf32c6c",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-union-native.test.ts",
+      "sha256": "31cd05423a0cd303ba2db666ed780a8afc2e252c353a62a849f7594c5834497d",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-style-native.test.ts",
+      "sha256": "061d98909e24a19d128f959e0f208abd9865d45906815f4a3fb8f3e41d8d2e54",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-text-content-native.test.ts",
+      "sha256": "e4af92a4fc59710ffd6c8fe2fc42551a0dee2009f21e931f51409143c69d0c0e",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-text-index-native.test.ts",
+      "sha256": "7ef38e70d545d15d9bd993c6887fe8e94ee388f7aa0b0083febe933e6cfdcc60",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-text-outline-native.test.ts",
+      "sha256": "15d30bbae25470a98bcbe0d3239429a59a1729fd7bef3380947dc813bf85b533",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-text-position-native.test.ts",
+      "sha256": "22d7c8625b2f43a1015d2fe677059b81ed8c9fd3dbc837f95566d058f7545b01",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-text-render-native.test.ts",
+      "sha256": "256fe7a8f1724dac3939f6425136c945f476c605728ce664375efbcce1cd0f3b",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-text-space-native.test.ts",
+      "sha256": "ec56b90d44cf648e337ee2b1cebb5740f1090b1a3d793856206965d8816a1119",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-walk-native.test.ts",
+      "sha256": "9b74ea809980c7ae0670f010208c0c0e1365aa3964e36e96d490413837867470",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-work-native.test.ts",
+      "sha256": "89121f1113575a75315444c9854ab7497a2fa5079bc798fe401e34299d6b02ad",
+      "pass": true
+    }
+  ],
+  "passed": 24
+}

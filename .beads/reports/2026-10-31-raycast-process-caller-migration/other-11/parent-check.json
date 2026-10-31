@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "passed": 11,
+  "scope": "Independent AST import bindings plus every non-import byte; only removed-import line whitespace normalized. Raw probes preserved/not executed.",
+  "files": [
+    {
+      "file": "tests/fixtures/user-raycast-node-network.ts",
+      "sha256": "16950518ece3cb68d2f2822cfcdab6635cfa90630030e6390bc629ad75f7f8d6",
+      "agentSha256": "0b6b8e7ddab03cb23a414aa4715bceba3dc1ff03c16c7e787703fa8889e6fa4f",
+      "parentFormatting": "removed empty line left by deleted import",
+      "pass": true
+    },
+    {
+      "file": "tests/trusted-raycast-first-use.test.ts",
+      "sha256": "78c857d3cd3b18a9fba0f27c61ed1538e0dfdeeeeabfd757785eabe6cc308a6d",
+      "agentSha256": "8fedfbba350be019abb90f5e090a9bc7cbeee56d3c007879eb610cd1062c9738",
+      "parentFormatting": "removed empty line left by deleted import",
+      "pass": true
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "sha256": "b10270a32aa7993bd9ad3edb0d95bfc902d475a4c322c164fea618b5e61890ec",
+      "agentSha256": "b9618c5248bbe9837aca9827ecc6f07ef95d4b3591293ef5eb1805423271821f",
+      "parentFormatting": "removed empty line left by deleted import",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "sha256": "2b6f1c1f57f2bbfbea61ee4d06253f050e0144b4a553ccef1d491cd12daeb4cf",
+      "agentSha256": "cde909ae0f2fbab55f9460263dc361692f907cdd51515f5ade11eb8e2ebd6058",
+      "parentFormatting": "removed empty line left by deleted import",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "sha256": "44a6dcc449a84d21dde52bfd6b27de9af2abea682bf10741cd46e8f32b8f15ce",
+      "agentSha256": "f689a1ce233ecd5a256155e6923f8c903bb178e81dec77e5c004477d9d0f28cf",
+      "parentFormatting": "removed empty line left by deleted import",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "sha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0",
+      "agentSha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0",
+      "parentFormatting": "none",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-finder-selection-native.test.ts",
+      "sha256": "89d84f250f93fe7623c5f48821bad165e2ae6ccebff97b7d51dd369f3e68683b",
+      "agentSha256": "89d84f250f93fe7623c5f48821bad165e2ae6ccebff97b7d51dd369f3e68683b",
+      "parentFormatting": "none",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-menu-artwork-native.test.ts",
+      "sha256": "040bffde16cec16104e8b784069a88341241637aa607a08459d1acd47c5d6d38",
+      "agentSha256": "040bffde16cec16104e8b784069a88341241637aa607a08459d1acd47c5d6d38",
+      "parentFormatting": "none",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-menu-raster-native.test.ts",
+      "sha256": "bfa18063eb1598e05c4d2844106273a76a3b38d4ac0f5d4452e49c1dcde9e4f9",
+      "agentSha256": "bfa18063eb1598e05c4d2844106273a76a3b38d4ac0f5d4452e49c1dcde9e4f9",
+      "parentFormatting": "none",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "sha256": "721f9362d7498ba5935638a9024fa597f90aae20360d33fb99fcf8eb7cd38168",
+      "agentSha256": "721f9362d7498ba5935638a9024fa597f90aae20360d33fb99fcf8eb7cd38168",
+      "parentFormatting": "none",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-paste-native.test.ts",
+      "sha256": "5730d160ece47522ed0f86887d0a2b81911e93829ed3e352cbe85171e13c85b2",
+      "agentSha256": "5730d160ece47522ed0f86887d0a2b81911e93829ed3e352cbe85171e13c85b2",
+      "parentFormatting": "none",
+      "pass": true
+    }
+  ]
+}

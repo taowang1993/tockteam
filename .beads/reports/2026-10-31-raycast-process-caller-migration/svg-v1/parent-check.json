@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "sourceHead": "3deba22504b55dd32c9c28cec2c9db90e5c4aef7",
+  "baseline": "835816e4a0cb2d6600237d81f467b7ffd55e3a81",
+  "scope": "Independent complete-file replay from Git blobs; exact Node import and sole shared-helper comment/import replacement, no execution.",
+  "files": [
+    {
+      "file": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "sha256": "d8e12be877cb3f5304c294e5f6584b01a231fc5bde2217ed9baf36d387578011",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-arcs-native.test.ts",
+      "sha256": "cd4ab23a9c928f8c1bf49dd4b8c31c629fb98f3c27f031004061c00f674e48b6",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-bounds-native.test.ts",
+      "sha256": "24775701f67e7c426a5c5e5a71addadd225407849e5519c109005263c23bca3d",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-clip-native.test.ts",
+      "sha256": "48e4e186fefbacef82212901e56bd057b2a525b718931c96de7f73500cc56b21",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-container-native.test.ts",
+      "sha256": "6acb883ae3c0490df8978bca7bd8c0bcb54370a610f7b320881b0895de4ac288",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "sha256": "5cb6079fcb37b619a3ef392f1df1982c75328c8306e2b149a4e62331961b0895",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-axis-native.test.ts",
+      "sha256": "d6dca9294316026412a1de4404bc2d24269a380d3c253bc4d5e0eefcb5e3c7d4",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-canonical-native.test.ts",
+      "sha256": "ece70898c3b27fc12291401bb4f12ad391c1ff52e860a90da08d7ff7fec8b303",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-catalog-native.test.ts",
+      "sha256": "9703d88167d2e011fb02bb873003303605d1d60a81f2ec20bb95c0b93f570df7",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-container-native.test.ts",
+      "sha256": "1a97b78ce7a1d44f3ada439a82eb736c9cbea778dc227b217a11c5b2fba485dd",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-face-native.test.ts",
+      "sha256": "fec6e10309d7933870e9e3375ff86eaef7238f33b421b11470a6921f8213f559",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-family-native.test.ts",
+      "sha256": "6f24a946cdfa237bb665964d72a942cb9da1346058a10a44f110203afb7b0401",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-match-native.test.ts",
+      "sha256": "1c4205f10c5ce854212684b74a1972b37365cf4c309aa69900f4fe348ae6e7ed",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-name-native.test.ts",
+      "sha256": "777eef11ed8d24c3fde321bf861ac002cccf8c475fbfef4c6949f512bd5faca8",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-native.test.ts",
+      "sha256": "4f1ae8bab4e525ba99b60c6c40adb66218d69ffd7aeac377d46295293757af00",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-provider-native.test.ts",
+      "sha256": "af34cb1c6eb28e7f198f551a6749cd76d3f552c70bbb4bc6493fdc7ad849f637",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-style-native.test.ts",
+      "sha256": "956c69cc3532a68bcd54cafa66061f9c65f9c8d5731092cc4ab39f3212c3517e",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-font-table-native.test.ts",
+      "sha256": "512554e58bd38f69916f5bb829abd2431cca7e23a927343bd46dfe3c4f37d57c",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-geometry-native.test.ts",
+      "sha256": "fe23d95743a4e5cb3a923ca11fdb91fa0ef4d9a96146353cc7e681755131185b",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-svg-gradient-native.test.ts",
+      "sha256": "6ab65ea6487ecc6532aed54abdfa4174e3f6f49dc704a23ef1b8da6fdea4869c",
+      "pass": true
+    }
+  ],
+  "passed": 20
+}

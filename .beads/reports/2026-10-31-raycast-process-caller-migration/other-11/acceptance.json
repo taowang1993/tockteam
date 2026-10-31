@@ -1,0 +1,475 @@
+{
+  "version": 1,
+  "preEditHead": "3afb46a833e9a2f14bef8b18eec84ad351460f7d",
+  "files": [
+    {
+      "file": "tests/fixtures/user-raycast-node-network.ts",
+      "oldSha256": "32fd3d1b30c494861785895fb2eefdc029762c12e12cca1dc073c64be759f200",
+      "newSha256": "0b6b8e7ddab03cb23a414aa4715bceba3dc1ff03c16c7e787703fa8889e6fa4f",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 11,
+      "newImports": 10
+    },
+    {
+      "file": "tests/trusted-raycast-first-use.test.ts",
+      "oldSha256": "871e1c1f7213da78fd059c1e8b2ea2fe3d01dc9979d3265ca009594deeda267a",
+      "newSha256": "8fedfbba350be019abb90f5e090a9bc7cbeee56d3c007879eb610cd1062c9738",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 17,
+      "newImports": 16
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "oldSha256": "4686d1994d78b7f08678778bac2800e8f29fd2b96e404afe78ac7dc4b4ce0924",
+      "newSha256": "b9618c5248bbe9837aca9827ecc6f07ef95d4b3591293ef5eb1805423271821f",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 6,
+      "newImports": 5
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "oldSha256": "e90bb651bf4c7e65ac9f30e682e75aec512723f0f8b16101fa27ce474e5c9768",
+      "newSha256": "cde909ae0f2fbab55f9460263dc361692f907cdd51515f5ade11eb8e2ebd6058",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 8,
+      "newImports": 7
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "oldSha256": "1c952a900c3017fe9183e62d4747615307b4b804f7f2be0264f1197b26803669",
+      "newSha256": "f689a1ce233ecd5a256155e6923f8c903bb178e81dec77e5c004477d9d0f28cf",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "oldSha256": "391cc13d2e90fea22b188933455f3fc279e5ff1a542b5748d401e4a135e8eeef",
+      "newSha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 17,
+      "newImports": 17
+    },
+    {
+      "file": "tests/user-raycast-finder-selection-native.test.ts",
+      "oldSha256": "6b13b2436efcfdaf701463a6659c1770bc4549876dac9a760a5139fdda828f0c",
+      "newSha256": "89d84f250f93fe7623c5f48821bad165e2ae6ccebff97b7d51dd369f3e68683b",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-menu-artwork-native.test.ts",
+      "oldSha256": "6fda1f77a7ad0477c82504294a7bf6b450f44bfc1f2141d4e80d4b5192c9f386",
+      "newSha256": "040bffde16cec16104e8b784069a88341241637aa607a08459d1acd47c5d6d38",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 14,
+      "newImports": 14
+    },
+    {
+      "file": "tests/user-raycast-menu-raster-native.test.ts",
+      "oldSha256": "5e00df99ad1a47ffb466966cff27c485f36fa28d41f73dc0a60e93b5d9874eda",
+      "newSha256": "bfa18063eb1598e05c4d2844106273a76a3b38d4ac0f5d4452e49c1dcde9e4f9",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 11,
+      "newImports": 11
+    },
+    {
+      "file": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "oldSha256": "034d33dc91954f6df2decdbee297eab29d72aace92c5f02fccec68f96aa95fe5",
+      "newSha256": "721f9362d7498ba5935638a9024fa597f90aae20360d33fb99fcf8eb7cd38168",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-paste-native.test.ts",
+      "oldSha256": "bcb90cacf7068e931643a411438cdbdb916097542c436acf5307e2851c42cedd",
+      "newSha256": "5730d160ece47522ed0f86887d0a2b81911e93829ed3e352cbe85171e13c85b2",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    }
+  ],
+  "deferredProcessKillCalls": [
+    {
+      "file": "tests/fixtures/user-raycast-node-network.ts",
+      "line": 21,
+      "kind": "raw-zero-signal-probe-or-poll",
+      "args": [
+        "-pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/fixtures/user-raycast-node-network.ts",
+      "line": 22,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/trusted-raycast-first-use.test.ts",
+      "line": 205,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-child.pid!",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "line": 25,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "descendant",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "line": 27,
+      "kind": "raw-negative-group-signal",
+      "args": [
+        "-child.pid!",
+        "'SIGKILL'"
+      ],
+      "signalZero": false,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 31,
+      "kind": "raw-negative-group-signal",
+      "args": [
+        "-child.pid!",
+        "'SIGTERM'"
+      ],
+      "signalZero": false,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 54,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 55,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 66,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 67,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 79,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 80,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "line": 53,
+      "kind": "raw-negative-group-signal",
+      "args": [
+        "-child.pid!",
+        "'SIGKILL'"
+      ],
+      "signalZero": false,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "line": 53,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-child.pid!",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "line": 86,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-child.pid!",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "line": 132,
+      "kind": "raw-negative-group-signal",
+      "args": [
+        "-child.pid!",
+        "'SIGKILL'"
+      ],
+      "signalZero": false,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "line": 139,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-child.pid!",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 30,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 620,
+      "kind": "raw-negative-group-signal",
+      "args": [
+        "-child.pid!",
+        "'SIGKILL'"
+      ],
+      "signalZero": false,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 621,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-child.pid!",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 641,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-child.pid!",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 726,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-pid",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 765,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "pid!",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 887,
+      "kind": "raw-negative-group-signal",
+      "args": [
+        "-child.pid!",
+        "'SIGSTOP'"
+      ],
+      "signalZero": false,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 887,
+      "kind": "raw-negative-group-signal",
+      "args": [
+        "-child.pid!",
+        "'SIGKILL'"
+      ],
+      "signalZero": false,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 923,
+      "kind": "raw-retired-process-group-assertion",
+      "args": [
+        "-child.pid!",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": true,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-finder-selection-native.test.ts",
+      "line": 43,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "target",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-menu-raster-native.test.ts",
+      "line": 242,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "target",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "line": 179,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "target",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    },
+    {
+      "file": "tests/user-raycast-paste-native.test.ts",
+      "line": 38,
+      "kind": "raw-retired-process-assertion",
+      "args": [
+        "target",
+        "0"
+      ],
+      "signalZero": true,
+      "negativeTarget": false,
+      "disposition": "DEFERRED; preserved unchanged and NOT RUN"
+    }
+  ],
+  "summary": {
+    "files": 11,
+    "importReplayPass": 11,
+    "nonImportByteIdentityPass": 11,
+    "deferredProbeFiles": 10,
+    "deferredProbeCalls": 30,
+    "probesExecuted": 0
+  }
+}

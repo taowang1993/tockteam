@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "8e5b935ed0e1869bcdc3956d267d733a9679422b",
+  "archiveExcludedByArtifactBasename": true,
+  "artifacts": [
+    {
+      "path": "unknown-birth/product-process-unknown-birth-red.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-unknown-birth-red.log",
+      "bytes": 2396,
+      "sha256": "5b2d5bd81e321045cbccb00532c88447aa80ce432390db2417e3c6cb2ed31b43"
+    },
+    {
+      "path": "unknown-birth/product-process-unknown-birth-green.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-unknown-birth-green.log",
+      "bytes": 1706,
+      "sha256": "f68ef0a056a9cf0409e8ade3eaaef02b1ae216ec71c6dd7b267ea60e3d760435"
+    },
+    {
+      "path": "first-four-imports/product-process-import-originals.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-originals.json",
+      "bytes": 1715,
+      "sha256": "3fbc822268be55f34bc9562603922235c209651b239fe790a7441de1bcd5310a"
+    },
+    {
+      "path": "first-four-imports/product-process-import-migration-acceptance.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-migration-acceptance.json",
+      "bytes": 1854,
+      "sha256": "646fd313b8a5750a227e42b11c4b0fadffb75e07cdaf6468781ebf78c26eaffc"
+    },
+    {
+      "path": "first-four-imports/product-process-import-desktop-package-notices.test.ts.head-1c610855.original",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-desktop-package-notices.test.ts.head-1c610855.original",
+      "bytes": 6068,
+      "sha256": "bda6b6f043443dcebf6019d292b2d562d4d57d0bf0113011442d7cc91087f8b4"
+    },
+    {
+      "path": "first-four-imports/product-process-import-trusted-raycast-artifact-admission.test.ts.head-1c610855.original",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-trusted-raycast-artifact-admission.test.ts.head-1c610855.original",
+      "bytes": 5478,
+      "sha256": "95afdd31f8c466c910f8f4c8f369eaadb488c7b34a3f1db7f401a71f9d89bdea"
+    },
+    {
+      "path": "first-four-imports/product-process-import-trusted-raycast-can-i-use-source.test.ts.head-1c610855.original",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-trusted-raycast-can-i-use-source.test.ts.head-1c610855.original",
+      "bytes": 14042,
+      "sha256": "e8df5c7c7cfbf43d1a07a071ba9195ab2c2ecd89c686893fb34b71a871fefe3b"
+    },
+    {
+      "path": "first-four-imports/product-process-import-trusted-raycast-tracer-failure.test.ts.head-1c610855.original",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-import-trusted-raycast-tracer-failure.test.ts.head-1c610855.original",
+      "bytes": 6202,
+      "sha256": "d18f5a46ac816510887420924094e9b76e8fac47924600b2fc6004b61d666e93"
+    },
+    {
+      "path": "application-helper/product-user-raycast-application-helper-original.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-user-raycast-application-helper-original.json",
+      "bytes": 366,
+      "sha256": "e1907e2ca8ce0169a167c239b16864127c507be91eb1a98a31c2b42c4250a305"
+    },
+    {
+      "path": "application-helper/product-user-raycast-application-helper-run-pins.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-user-raycast-application-helper-run-pins.json",
+      "bytes": 3835,
+      "sha256": "26f7759b4dca1b926f69aad6d8a00dacb90c5a31a7d54bbc5fe3b3a1a584685f"
+    },
+    {
+      "path": "application-helper/product-user-raycast-application-helper.test.ts.head-04064d9a.original",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-user-raycast-application-helper.test.ts.head-04064d9a.original",
+      "bytes": 10755,
+      "sha256": "198ddc78bf5beb36b26d104c6b3ea3d07314fb44a7ddc6fa8391f9dfdec575de"
+    },
+    {
+      "path": "application-helper/product-user-raycast-application-helper-test-192538.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-user-raycast-application-helper-test-192538.log",
+      "bytes": 819,
+      "sha256": "e4732abc090104d81f0ce958f6982b7478ac34c860c0edc485cf8fd07d2272e1"
+    },
+    {
+      "path": "application-helper/product-user-raycast-application-helper-test-final-192602.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-user-raycast-application-helper-test-final-192602.log",
+      "bytes": 822,
+      "sha256": "6356d119bdfbae30949522e324b6c15d6b23c9541471a684a8db244b8c1467a5"
+    },
+    {
+      "path": "tracer-custody/product-process-tracer-custody-green.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-tracer-custody-green.log",
+      "bytes": 725,
+      "sha256": "7012b7741665fc9876f256e8ec555714927e296fa5b5b8d747e3c227c3f47aba"
+    },
+    {
+      "path": "migration-logs/product-process-migration-firstparty-gate.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-migration-firstparty-gate.log",
+      "bytes": 598,
+      "sha256": "b8cedbedc4b43fba9ac9240ec751380c62977109f3e1e17d882a1e65c0859d1d"
+    },
+    {
+      "path": "migration-logs/product-process-migration-typecheck-red.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-migration-typecheck-red.log",
+      "bytes": 1636,
+      "sha256": "2a4a5abe8fcb4f459ee2afb17706420df98cfb3bdb3b209fd5739d72e2d67048"
+    },
+    {
+      "path": "migration-logs/product-process-migration-typecheck-green.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-migration-typecheck-green.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "caller-fixture/product-process-caller-fixture-final.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-caller-fixture-final.log",
+      "bytes": 1438,
+      "sha256": "5728450edc49f4ea10091f4378a8136e30b73cc51f45a05aaba84a8b381fce90"
+    },
+    {
+      "path": "caller-fixture/product-process-caller-final-noemit.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-caller-final-noemit.log",
+      "bytes": 297,
+      "sha256": "0feebba41d6f5ce555a8c87e537ca3e24f7027d844ddfaf0d9603edf18c0f7e0"
+    },
+    {
+      "path": "descendants/snapshot-v1.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-descendants-v1.ts",
+      "bytes": 6164,
+      "sha256": "1eaf01c4e758d1737b696f987101360ea5effc91582c23dafd5375cd745cb100"
+    },
+    {
+      "path": "descendants/snapshot-v2.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-descendants-v2.ts",
+      "bytes": 9210,
+      "sha256": "4ee42fcec37c961d58ad959bac3931ddc8cbf1803ee1b9fc3fb24b379d0aad1b"
+    },
+    {
+      "path": "descendants/run.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-descendants-run-20261031.log",
+      "bytes": 590,
+      "sha256": "1f62e12b895e972ce282e4aa47b9048163eba821fa95fb48ab8ff5e02a42cb7b"
+    },
+    {
+      "path": "descendants/noemit.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-descendant-fixture-noemit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "svg-v1/acceptance.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1-acceptance.json",
+      "bytes": 7460,
+      "sha256": "1601a2df0d111c4668e05d4b355922ca4e4652daf4214d5a96e3038392b4a9cb"
+    },
+    {
+      "path": "svg-v1/parent-check.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1-parent-check.json",
+      "bytes": 3946,
+      "sha256": "9edcf94a38796d85b7866f766460be865900db02f7e49381c7c6c9741b591a1e"
+    },
+    {
+      "path": "svg-v1/noemit.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-imports-v1-noemit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "bytes": 41596,
+      "sha256": "49b4570629a34179f877372002c50149b3cbca3ad2019b100f9d3be02639e863"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-arcs-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-arcs-native.test.ts",
+      "bytes": 40796,
+      "sha256": "a9f38c224b4f8e64d0110ce809afe458e47c61bfb1ce6d0133c6725332674d74"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-bounds-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-bounds-native.test.ts",
+      "bytes": 14308,
+      "sha256": "78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-clip-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-clip-native.test.ts",
+      "bytes": 21638,
+      "sha256": "c59bbe9b9a4bd27db5ec0a19b30d78f813de632918ec39a93100839f36a4f848"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-container-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-container-native.test.ts",
+      "bytes": 18187,
+      "sha256": "9a7a17b336022c4cfe59dddcc17224cd4d6b60380aabb4ed58feb25be38c77ba"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-curved-outline-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-curved-outline-native.test.ts",
+      "bytes": 31409,
+      "sha256": "111c11322f50eebe2dd26ba75c6a7e33cfded77a00b9f40c6492917c11e1da9a"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-axis-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-axis-native.test.ts",
+      "bytes": 17161,
+      "sha256": "6e95e1a05f57cd0a7987e058abc24d8bb10a200410db6b8757a46b554e9fc27f"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-canonical-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-canonical-native.test.ts",
+      "bytes": 27422,
+      "sha256": "08fffeb63a832341baf9e67b79393113e98bc84f1673a7ba6838522e88ed7e56"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-catalog-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-catalog-native.test.ts",
+      "bytes": 19774,
+      "sha256": "af72fec0f71aab7ba57a12379e36dc9c1ceec67c32d68f967b6b966aed6ca747"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-container-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-container-native.test.ts",
+      "bytes": 20097,
+      "sha256": "301c93d627c17aceec183f3e83327a742ee4040cdca196355daeb6448cf4d95a"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-face-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-face-native.test.ts",
+      "bytes": 12771,
+      "sha256": "8f4cd7942514ec6ccc2f9bb8bbbeed9b134660a6dcbb8b76b4dc79f7dd16757d"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-family-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-family-native.test.ts",
+      "bytes": 12260,
+      "sha256": "7f584f427ff76d0634ba923e5550d7f2d659e2602f71fa2ae798057139779cde"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-match-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-match-native.test.ts",
+      "bytes": 16807,
+      "sha256": "19ce5d39d1b57cefdf1e7fec62727c369850f2a57a80ca6ca9cebabe24cf9dbe"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-name-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-name-native.test.ts",
+      "bytes": 24022,
+      "sha256": "67e0325bfaa26ece4987a79fdd6802bd50f24b8585c982f3e7bf951e3d133ade"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-native.test.ts",
+      "bytes": 24083,
+      "sha256": "06caa64914b16c3c8414edb949ed9238cd31e5b511e63f8cb1bc70a11bc6a970"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-provider-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-provider-native.test.ts",
+      "bytes": 34855,
+      "sha256": "70ca5ef8f94af19656d7e07b815244bd296ca66e8870fcae1ffa0c5f84365c06"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-style-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-style-native.test.ts",
+      "bytes": 20436,
+      "sha256": "4cc5201f235ba6fa07978607c73a64a8aeaa8b57a952b616c7f22757a96088d5"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-font-table-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-font-table-native.test.ts",
+      "bytes": 16830,
+      "sha256": "07f998c3554d081b2fa6d3c56b37fb8bc4d178171f2e6db6c504d9b48a33e9b9"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-geometry-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-geometry-native.test.ts",
+      "bytes": 8401,
+      "sha256": "9e8a566088ed1cfc065dc9e4e2f0334e99f83ab61c7f32565bf34203a0b5854a"
+    },
+    {
+      "path": "svg-v1/originals/tests/user-raycast-svg-gradient-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v1/tests/user-raycast-svg-gradient-native.test.ts",
+      "bytes": 19306,
+      "sha256": "4f70bef4df88b9b1b870b9754ad5adc1382316a8423a19b9acb989d9b92867b2"
+    },
+    {
+      "path": "svg-v2/acceptance.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2-acceptance.json",
+      "bytes": 9426,
+      "sha256": "1152e4a1cc5192d1b5d93df0b301d984c4c53ce8fa4240691ebd4e7b807c9d40"
+    },
+    {
+      "path": "svg-v2/parent-check.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2-parent-check.json",
+      "bytes": 4615,
+      "sha256": "7154a8eb6f0cc19771f4e5c7abdc396f394592d70678391e5e03fa9a04ea7a62"
+    },
+    {
+      "path": "svg-v2/noemit.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-imports-v2-noemit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-image-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-image-native.test.ts",
+      "bytes": 18923,
+      "sha256": "809febb6f3e9c2537c993c1f76bcbc7bb3407ad7534b00225d4a6d4fb366be48"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-layout-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-layout-native.test.ts",
+      "bytes": 13442,
+      "sha256": "77458a614ba5ceee2239184dcab2e7355d91391fca76b31a67594b562c44512d"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-mask-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-mask-native.test.ts",
+      "bytes": 15963,
+      "sha256": "564ffe8adc54db471dfe8bac2e9542c9c4cc12c32850944fc9f0997520f400cc"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-model-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-model-native.test.ts",
+      "bytes": 15900,
+      "sha256": "72b345d62f6040399b1883f1f7dd57125362587bc53d9746bc2edcee8c364508"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-outline-bounds-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-outline-bounds-native.test.ts",
+      "bytes": 20331,
+      "sha256": "f66bd0f1e70c944970809807343fc8dc3252074be3ddee96b212d1c348834f85"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-paint-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-paint-native.test.ts",
+      "bytes": 13061,
+      "sha256": "d75508bf68b456100af0494fe4358a393202640d6d0217992e17ec4ce6d5da5b"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-primitives-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-primitives-native.test.ts",
+      "bytes": 19717,
+      "sha256": "c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-stroke-cap-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-stroke-cap-native.test.ts",
+      "bytes": 26425,
+      "sha256": "adcce60f8b04b4154c6627409bdb1b488375bb3681f8580ede4fb6b172283968"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-stroke-clip-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-stroke-clip-native.test.ts",
+      "bytes": 36455,
+      "sha256": "ca19cb791c660e02303b9d520100c32a432df100b9acc05cd046d57eb17e6ab1"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "bytes": 28088,
+      "sha256": "284b8bec84b8672a8a62754f388971ba16b177fdf325906f3a5197830188716e"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-stroke-emit-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-stroke-emit-native.test.ts",
+      "bytes": 33688,
+      "sha256": "9f6fe6373d450676dabaafec248a31a9a59796a40808d2ec91acc6eb8fad26eb"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+      "bytes": 17656,
+      "sha256": "aa0ad34fa1d8dcc2dc25b92407d22ba08d080a553302263e35b8bf5098d42adc"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-stroke-join-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-stroke-join-native.test.ts",
+      "bytes": 18915,
+      "sha256": "048ed387c210b3e63a1f591109d410aaedda859cced724f6e9075d5f6ef31313"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-stroke-stream-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-stroke-stream-native.test.ts",
+      "bytes": 41401,
+      "sha256": "500f5d9c039eef34eeaea9fa4a62d754c4b37ec9e54a3ba94d66f61a7c488329"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-stroke-union-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-stroke-union-native.test.ts",
+      "bytes": 19234,
+      "sha256": "27969960b2bb2c476f2b6c3d69b275f1488404831795ad342f23fa82dfb50308"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-style-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-style-native.test.ts",
+      "bytes": 11846,
+      "sha256": "eab1b16f6a5404294dc87007244f4cd96af0805d30dbd49d8492291028ec6fb6"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-text-content-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-text-content-native.test.ts",
+      "bytes": 18649,
+      "sha256": "f7cda4f7ce390cd8791197eb8d4dd52e020e4191953756a4b9b656b621ad3471"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-text-index-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-text-index-native.test.ts",
+      "bytes": 18488,
+      "sha256": "1ea06bc1a744cce0ebdb7f3f2395d8a7e39b5c3d256032b1c5762d1421e7fc7b"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-text-outline-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-text-outline-native.test.ts",
+      "bytes": 26273,
+      "sha256": "d8cb1a4f9d7f4dc52412bf7870144fd2a21d8101305fd562f6b4907ded0b7f9c"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-text-position-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-text-position-native.test.ts",
+      "bytes": 23619,
+      "sha256": "b3c3a79736de373a8bfa293c53681f61c5c53d040fca476286ea519f4e930ee2"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-text-render-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-text-render-native.test.ts",
+      "bytes": 22898,
+      "sha256": "96099edbbd664f5060728dbf15204daaaf2d6f0a17c8d4d4c959e75126528e5f"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-text-space-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-text-space-native.test.ts",
+      "bytes": 19267,
+      "sha256": "4fdf934015f1784ceade72b7f3d91105a78e8f5d535c847fae6e6a92958c7eaa"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-walk-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-walk-native.test.ts",
+      "bytes": 94156,
+      "sha256": "b58a8cd84526a77509a488f147762661a647093fbfe154ee935d5b5c9a05f6f4"
+    },
+    {
+      "path": "svg-v2/originals/tests/user-raycast-svg-work-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-svg-native-spawn-migration-v2/tests/user-raycast-svg-work-native.test.ts",
+      "bytes": 14913,
+      "sha256": "a243a555438b6b3d476c96a685b582b99085449a4d3264b61f819847addc51fe"
+    },
+    {
+      "path": "other-11/acceptance.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1-acceptance.json",
+      "bytes": 13912,
+      "sha256": "ae3ce3e035b7b3fd21731d61c8357c6649b72f7d31502da977524423815d1827"
+    },
+    {
+      "path": "other-11/parent-check.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1-parent-check.json",
+      "bytes": 3705,
+      "sha256": "b63df3bd0a648ca0f8be65aec0b58dece00b1674a72ea45d7345a275e21cb96e"
+    },
+    {
+      "path": "other-11/noemit.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1-noemit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "other-11/originals/tests/fixtures/user-raycast-node-network.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/fixtures/user-raycast-node-network.ts",
+      "bytes": 8065,
+      "sha256": "32fd3d1b30c494861785895fb2eefdc029762c12e12cca1dc073c64be759f200"
+    },
+    {
+      "path": "other-11/originals/tests/trusted-raycast-first-use.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/trusted-raycast-first-use.test.ts",
+      "bytes": 14103,
+      "sha256": "871e1c1f7213da78fd059c1e8b2ea2fe3d01dc9979d3265ca009594deeda267a"
+    },
+    {
+      "path": "other-11/originals/tests/trusted-raycast-lifecycle-faults.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/trusted-raycast-lifecycle-faults.test.ts",
+      "bytes": 5684,
+      "sha256": "4686d1994d78b7f08678778bac2800e8f29fd2b96e404afe78ac7dc4b4ce0924"
+    },
+    {
+      "path": "other-11/originals/tests/user-raycast-applications-build.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/user-raycast-applications-build.test.ts",
+      "bytes": 5004,
+      "sha256": "e90bb651bf4c7e65ac9f30e682e75aec512723f0f8b16101fa27ce474e5c9768"
+    },
+    {
+      "path": "other-11/originals/tests/user-raycast-cache-publication.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/user-raycast-cache-publication.test.ts",
+      "bytes": 15043,
+      "sha256": "1c952a900c3017fe9183e62d4747615307b4b804f7f2be0264f1197b26803669"
+    },
+    {
+      "path": "other-11/originals/tests/user-raycast-durable-cache.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/user-raycast-durable-cache.test.ts",
+      "bytes": 69624,
+      "sha256": "391cc13d2e90fea22b188933455f3fc279e5ff1a542b5748d401e4a135e8eeef"
+    },
+    {
+      "path": "other-11/originals/tests/user-raycast-finder-selection-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/user-raycast-finder-selection-native.test.ts",
+      "bytes": 5301,
+      "sha256": "6b13b2436efcfdaf701463a6659c1770bc4549876dac9a760a5139fdda828f0c"
+    },
+    {
+      "path": "other-11/originals/tests/user-raycast-menu-artwork-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/user-raycast-menu-artwork-native.test.ts",
+      "bytes": 13904,
+      "sha256": "6fda1f77a7ad0477c82504294a7bf6b450f44bfc1f2141d4e80d4b5192c9f386"
+    },
+    {
+      "path": "other-11/originals/tests/user-raycast-menu-raster-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/user-raycast-menu-raster-native.test.ts",
+      "bytes": 28862,
+      "sha256": "5e00df99ad1a47ffb466966cff27c485f36fa28d41f73dc0a60e93b5d9874eda"
+    },
+    {
+      "path": "other-11/originals/tests/user-raycast-menu-reconcile-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/user-raycast-menu-reconcile-native.test.ts",
+      "bytes": 14830,
+      "sha256": "034d33dc91954f6df2decdbee297eab29d72aace92c5f02fccec68f96aa95fe5"
+    },
+    {
+      "path": "other-11/originals/tests/user-raycast-paste-native.test.ts",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-other-process-imports-v1/tests/user-raycast-paste-native.test.ts",
+      "bytes": 5382,
+      "sha256": "bcb90cacf7068e931643a411438cdbdb916097542c436acf5307e2851c42cedd"
+    },
+    {
+      "path": "historical-v5/tockteam-process-cleanup-caller-inventory-v5-final-20261031.json",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-process-cleanup-caller-inventory-v5-final-20261031.json",
+      "bytes": 534293,
+      "sha256": "bac72b7a9ef117653018f50040f40d2e5e124ad59874f246df29da256b8cc63b"
+    },
+    {
+      "path": "historical-v5/tockteam-process-cleanup-review-notes-final-20261031.md",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-process-cleanup-review-notes-final-20261031.md",
+      "bytes": 6138,
+      "sha256": "2852486370d0c2e29e3f863a1f74c7b4a968a580e53db6c184ab7564df762960"
+    },
+    {
+      "path": "historical/product-process-fixture-parent-final.log",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-fixture-parent-final.log",
+      "bytes": 5996,
+      "sha256": "b5aed0ca5f54cae2da85a6354c7a274002f896a0918c786ffc2a0b4a58540e0b"
+    }
+  ],
+  "currentTouchedFiles": {
+    "commits": [
+      "835816e4",
+      "3deba225",
+      "d52aa76d",
+      "3afb46a8",
+      "8e5b935e"
+    ],
+    "basis": "8e5b935ed0e1869bcdc3956d267d733a9679422b",
+    "files": [
+      {
+        "path": "scripts/trusted-raycast-process.mjs",
+        "bytes": 11528,
+        "sha256": "5120b49a5184d213d50b58d2a52e6b4fea8c04d0effba38caca2148a265cad1f"
+      },
+      {
+        "path": "tests/desktop-package-notices.test.ts",
+        "bytes": 5993,
+        "sha256": "5b4957d14f26e9c7cb44b7ff284dd7a437b14f0a841b5f6fdf59a0635541d010"
+      },
+      {
+        "path": "tests/fixtures/trusted-raycast-tracer-custody.ts",
+        "bytes": 878,
+        "sha256": "6e41a2e1ac0f4c253719f5e1475779d6078ff0ea8d94616ca24aacf22e2d253f"
+      },
+      {
+        "path": "tests/fixtures/user-raycast-node-network.ts",
+        "bytes": 7963,
+        "sha256": "16950518ece3cb68d2f2822cfcdab6635cfa90630030e6390bc629ad75f7f8d6"
+      },
+      {
+        "path": "tests/fixtures/user-raycast-process-ownership.mjs",
+        "bytes": 20908,
+        "sha256": "79fefd7c7d9123ec06827f686e4c416152e32ac9fbe3cc8ee0459d9b93c5e4df"
+      },
+      {
+        "path": "tests/trusted-raycast-artifact-admission.test.ts",
+        "bytes": 5434,
+        "sha256": "044812e75076730d190f6063c2b47688b8d28d305a6cac040ba4844a6cd43872"
+      },
+      {
+        "path": "tests/trusted-raycast-can-i-use-source.test.ts",
+        "bytes": 13998,
+        "sha256": "06c187acda9cfe2662ad26bdf964fcbcc1d8dc97938eedc5738dc58bf4ee9adb"
+      },
+      {
+        "path": "tests/trusted-raycast-first-use.test.ts",
+        "bytes": 13984,
+        "sha256": "78c857d3cd3b18a9fba0f27c61ed1538e0dfdeeeeabfd757785eabe6cc308a6d"
+      },
+      {
+        "path": "tests/trusted-raycast-lifecycle-faults.test.ts",
+        "bytes": 5606,
+        "sha256": "b10270a32aa7993bd9ad3edb0d95bfc902d475a4c322c164fea618b5e61890ec"
+      },
+      {
+        "path": "tests/trusted-raycast-tracer-custody.test.ts",
+        "bytes": 3090,
+        "sha256": "a5e202dcd84faad5f6ad8f837466b22276dd8a9500b5512cdee1195682c45d52"
+      },
+      {
+        "path": "tests/trusted-raycast-tracer-failure.test.ts",
+        "bytes": 5899,
+        "sha256": "5c38aec50dca50d19031af3927bed87680b9e76bfd76a0c27e6f14f6ba0a91c6"
+      },
+      {
+        "path": "tests/user-raycast-application-helper.test.ts",
+        "bytes": 13839,
+        "sha256": "9c76693a6797c5766a5d130299b8f64722f9820593f67025d023e45585d54612"
+      },
+      {
+        "path": "tests/user-raycast-applications-build.test.ts",
+        "bytes": 4879,
+        "sha256": "2b6f1c1f57f2bbfbea61ee4d06253f050e0144b4a553ccef1d491cd12daeb4cf"
+      },
+      {
+        "path": "tests/user-raycast-cache-publication.test.ts",
+        "bytes": 14939,
+        "sha256": "44a6dcc449a84d21dde52bfd6b27de9af2abea682bf10741cd46e8f32b8f15ce"
+      },
+      {
+        "path": "tests/user-raycast-durable-cache.test.ts",
+        "bytes": 69556,
+        "sha256": "91af42089386c4e200dd201240aa50fdd30b28a4701b4f93fcfb5acd705e55b0"
+      },
+      {
+        "path": "tests/user-raycast-finder-selection-native.test.ts",
+        "bytes": 5231,
+        "sha256": "89d84f250f93fe7623c5f48821bad165e2ae6ccebff97b7d51dd369f3e68683b"
+      },
+      {
+        "path": "tests/user-raycast-menu-artwork-native.test.ts",
+        "bytes": 13827,
+        "sha256": "040bffde16cec16104e8b784069a88341241637aa607a08459d1acd47c5d6d38"
+      },
+      {
+        "path": "tests/user-raycast-menu-raster-native.test.ts",
+        "bytes": 28792,
+        "sha256": "bfa18063eb1598e05c4d2844106273a76a3b38d4ac0f5d4452e49c1dcde9e4f9"
+      },
+      {
+        "path": "tests/user-raycast-menu-reconcile-native.test.ts",
+        "bytes": 14760,
+        "sha256": "721f9362d7498ba5935638a9024fa597f90aae20360d33fb99fcf8eb7cd38168"
+      },
+      {
+        "path": "tests/user-raycast-paste-native.test.ts",
+        "bytes": 5312,
+        "sha256": "5730d160ece47522ed0f86887d0a2b81911e93829ed3e352cbe85171e13c85b2"
+      },
+      {
+        "path": "tests/user-raycast-process-descendants.test.ts",
+        "bytes": 10210,
+        "sha256": "983301bc2764dbca45e7ee0c32879c13cad5d2eed5847c8a1c400fb233f0b375"
+      },
+      {
+        "path": "tests/user-raycast-process-ownership.test.ts",
+        "bytes": 1310,
+        "sha256": "de3354babe3bd7df44ac8da4ebbfbe1a8278990edcd3eda8bef2eda7ad4bb0d7"
+      },
+      {
+        "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+        "bytes": 41514,
+        "sha256": "d8e12be877cb3f5304c294e5f6584b01a231fc5bde2217ed9baf36d387578011"
+      },
+      {
+        "path": "tests/user-raycast-svg-arcs-native.test.ts",
+        "bytes": 40714,
+        "sha256": "cd4ab23a9c928f8c1bf49dd4b8c31c629fb98f3c27f031004061c00f674e48b6"
+      },
+      {
+        "path": "tests/user-raycast-svg-bounds-native.test.ts",
+        "bytes": 14226,
+        "sha256": "24775701f67e7c426a5c5e5a71addadd225407849e5519c109005263c23bca3d"
+      },
+      {
+        "path": "tests/user-raycast-svg-clip-native.test.ts",
+        "bytes": 21562,
+        "sha256": "48e4e186fefbacef82212901e56bd057b2a525b718931c96de7f73500cc56b21"
+      },
+      {
+        "path": "tests/user-raycast-svg-container-native.test.ts",
+        "bytes": 18105,
+        "sha256": "6acb883ae3c0490df8978bca7bd8c0bcb54370a610f7b320881b0895de4ac288"
+      },
+      {
+        "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+        "bytes": 31327,
+        "sha256": "5cb6079fcb37b619a3ef392f1df1982c75328c8306e2b149a4e62331961b0895"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-axis-native.test.ts",
+        "bytes": 17095,
+        "sha256": "d6dca9294316026412a1de4404bc2d24269a380d3c253bc4d5e0eefcb5e3c7d4"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-canonical-native.test.ts",
+        "bytes": 27356,
+        "sha256": "ece70898c3b27fc12291401bb4f12ad391c1ff52e860a90da08d7ff7fec8b303"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-catalog-native.test.ts",
+        "bytes": 19708,
+        "sha256": "9703d88167d2e011fb02bb873003303605d1d60a81f2ec20bb95c0b93f570df7"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-container-native.test.ts",
+        "bytes": 20031,
+        "sha256": "1a97b78ce7a1d44f3ada439a82eb736c9cbea778dc227b217a11c5b2fba485dd"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-face-native.test.ts",
+        "bytes": 12705,
+        "sha256": "fec6e10309d7933870e9e3375ff86eaef7238f33b421b11470a6921f8213f559"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-family-native.test.ts",
+        "bytes": 12194,
+        "sha256": "6f24a946cdfa237bb665964d72a942cb9da1346058a10a44f110203afb7b0401"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-match-native.test.ts",
+        "bytes": 16741,
+        "sha256": "1c4205f10c5ce854212684b74a1972b37365cf4c309aa69900f4fe348ae6e7ed"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-name-native.test.ts",
+        "bytes": 23956,
+        "sha256": "777eef11ed8d24c3fde321bf861ac002cccf8c475fbfef4c6949f512bd5faca8"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-native.test.ts",
+        "bytes": 24017,
+        "sha256": "4f1ae8bab4e525ba99b60c6c40adb66218d69ffd7aeac377d46295293757af00"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-provider-native.test.ts",
+        "bytes": 34789,
+        "sha256": "af34cb1c6eb28e7f198f551a6749cd76d3f552c70bbb4bc6493fdc7ad849f637"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-style-native.test.ts",
+        "bytes": 20370,
+        "sha256": "956c69cc3532a68bcd54cafa66061f9c65f9c8d5731092cc4ab39f3212c3517e"
+      },
+      {
+        "path": "tests/user-raycast-svg-font-table-native.test.ts",
+        "bytes": 16764,
+        "sha256": "512554e58bd38f69916f5bb829abd2431cca7e23a927343bd46dfe3c4f37d57c"
+      },
+      {
+        "path": "tests/user-raycast-svg-geometry-native.test.ts",
+        "bytes": 8319,
+        "sha256": "fe23d95743a4e5cb3a923ca11fdb91fa0ef4d9a96146353cc7e681755131185b"
+      },
+      {
+        "path": "tests/user-raycast-svg-gradient-native.test.ts",
+        "bytes": 19224,
+        "sha256": "6ab65ea6487ecc6532aed54abdfa4174e3f6f49dc704a23ef1b8da6fdea4869c"
+      },
+      {
+        "path": "tests/user-raycast-svg-image-native.test.ts",
+        "bytes": 18847,
+        "sha256": "c4a12e1654180c1a48cc03ffc96aca5c0c40d96d95c74f21a66c7ab59ff4bc38"
+      },
+      {
+        "path": "tests/user-raycast-svg-layout-native.test.ts",
+        "bytes": 13360,
+        "sha256": "10c8dc796a2dc5abcbdd36cb7dc263791f734fd012f16233792a8736b5049fb3"
+      },
+      {
+        "path": "tests/user-raycast-svg-mask-native.test.ts",
+        "bytes": 15897,
+        "sha256": "5f464faf8b4f1280b00cc73569b0be66da04fef7c3f1b711551d94837c672845"
+      },
+      {
+        "path": "tests/user-raycast-svg-model-native.test.ts",
+        "bytes": 15829,
+        "sha256": "1eeef7949d086d7801bbfad6d508b5f9229d693fce36b069694adaead8844236"
+      },
+      {
+        "path": "tests/user-raycast-svg-outline-bounds-native.test.ts",
+        "bytes": 20249,
+        "sha256": "1058bf70714aa12dc3349cd5c29973764b3488e15dfd691f04e669faade52961"
+      },
+      {
+        "path": "tests/user-raycast-svg-paint-native.test.ts",
+        "bytes": 12984,
+        "sha256": "2230daa6e1bd2efa9cb01090db8e14b557f1b711bc283370c8c1bb1f35f55f4c"
+      },
+      {
+        "path": "tests/user-raycast-svg-primitives-native.test.ts",
+        "bytes": 19635,
+        "sha256": "760e830bdf9171954f3c846bc948cbc0ccf02ef2ee87a9e848405e0bdb3a79fe"
+      },
+      {
+        "path": "tests/user-raycast-svg-stroke-cap-native.test.ts",
+        "bytes": 26343,
+        "sha256": "3578d45c14efa78b35a18436585b1cdc61647ef10f77fd62fa1e6e7e83639dd0"
+      },
+      {
+        "path": "tests/user-raycast-svg-stroke-clip-native.test.ts",
+        "bytes": 36373,
+        "sha256": "fa16ea0107a3f2c0fdbb8f4dba60e55333a1e55a96dd51f0c1c7fd85e870d7c7"
+      },
+      {
+        "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+        "bytes": 28006,
+        "sha256": "912f3a9bc3a1285ac45d1a10378e0c16aaf5a57e68ac16a8e9801e19ca9021d9"
+      },
+      {
+        "path": "tests/user-raycast-svg-stroke-emit-native.test.ts",
+        "bytes": 33606,
+        "sha256": "f8c34abac0c472e96f64de82d298d2375794422dda3d4201575373088e78958c"
+      },
+      {
+        "path": "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+        "bytes": 17574,
+        "sha256": "f343dc09a6c921211908214118846d4c520f4dd8717039d71e1ef2cff4a3e2d0"
+      },
+      {
+        "path": "tests/user-raycast-svg-stroke-join-native.test.ts",
+        "bytes": 18833,
+        "sha256": "60d8acb56cc29c40ddff7669d78c891561faa80a4c780ab6eae6d78596a9d645"
+      },
+      {
+        "path": "tests/user-raycast-svg-stroke-stream-native.test.ts",
+        "bytes": 41319,
+        "sha256": "981287f8fb5285ad83e217c5ad3d2662978bc2fec441d5e2b3daf25e0bf32c6c"
+      },
+      {
+        "path": "tests/user-raycast-svg-stroke-union-native.test.ts",
+        "bytes": 19152,
+        "sha256": "31cd05423a0cd303ba2db666ed780a8afc2e252c353a62a849f7594c5834497d"
+      },
+      {
+        "path": "tests/user-raycast-svg-style-native.test.ts",
+        "bytes": 11769,
+        "sha256": "061d98909e24a19d128f959e0f208abd9865d45906815f4a3fb8f3e41d8d2e54"
+      },
+      {
+        "path": "tests/user-raycast-svg-text-content-native.test.ts",
+        "bytes": 18567,
+        "sha256": "e4af92a4fc59710ffd6c8fe2fc42551a0dee2009f21e931f51409143c69d0c0e"
+      },
+      {
+        "path": "tests/user-raycast-svg-text-index-native.test.ts",
+        "bytes": 18422,
+        "sha256": "7ef38e70d545d15d9bd993c6887fe8e94ee388f7aa0b0083febe933e6cfdcc60"
+      },
+      {
+        "path": "tests/user-raycast-svg-text-outline-native.test.ts",
+        "bytes": 26207,
+        "sha256": "15d30bbae25470a98bcbe0d3239429a59a1729fd7bef3380947dc813bf85b533"
+      },
+      {
+        "path": "tests/user-raycast-svg-text-position-native.test.ts",
+        "bytes": 23537,
+        "sha256": "22d7c8625b2f43a1015d2fe677059b81ed8c9fd3dbc837f95566d058f7545b01"
+      },
+      {
+        "path": "tests/user-raycast-svg-text-render-native.test.ts",
+        "bytes": 22824,
+        "sha256": "256fe7a8f1724dac3939f6425136c945f476c605728ce664375efbcce1cd0f3b"
+      },
+      {
+        "path": "tests/user-raycast-svg-text-space-native.test.ts",
+        "bytes": 19201,
+        "sha256": "ec56b90d44cf648e337ee2b1cebb5740f1090b1a3d793856206965d8816a1119"
+      },
+      {
+        "path": "tests/user-raycast-svg-walk-native.test.ts",
+        "bytes": 94074,
+        "sha256": "9b74ea809980c7ae0670f010208c0c0e1365aa3964e36e96d490413837867470"
+      },
+      {
+        "path": "tests/user-raycast-svg-work-native.test.ts",
+        "bytes": 14831,
+        "sha256": "89121f1113575a75315444c9854ab7497a2fa5079bc798fe401e34299d6b02ad"
+      }
+    ]
+  },
+  "summary": {
+    "stagedArtifacts": 90,
+    "exactCopyVerified": 90,
+    "touchedFiles": 66,
+    "stagedArtifactBytes": 1883476
+  },
+  "historicalRunCounts": [
+    {
+      "artifact": "historical/product-process-fixture-parent-final.log",
+      "outerCases": 9,
+      "coreOwnershipNestedCases": 11,
+      "integrationNestedCases": 6,
+      "status": "historical; separate from expanded unknown-birth core13 red/green evidence"
+    }
+  ]
+}

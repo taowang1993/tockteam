@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "preEditHead": "d52aa76d2db393bd0d3fa75f13a85a6fb2169802",
+  "files": [
+    {
+      "file": "tests/user-raycast-svg-image-native.test.ts",
+      "oldSha256": "809febb6f3e9c2537c993c1f76bcbc7bb3407ad7534b00225d4a6d4fb366be48",
+      "newSha256": "c4a12e1654180c1a48cc03ffc96aca5c0c40d96d95c74f21a66c7ab59ff4bc38",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 12,
+      "newImports": 12
+    },
+    {
+      "file": "tests/user-raycast-svg-layout-native.test.ts",
+      "oldSha256": "77458a614ba5ceee2239184dcab2e7355d91391fca76b31a67594b562c44512d",
+      "newSha256": "10c8dc796a2dc5abcbdd36cb7dc263791f734fd012f16233792a8736b5049fb3",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-mask-native.test.ts",
+      "oldSha256": "564ffe8adc54db471dfe8bac2e9542c9c4cc12c32850944fc9f0997520f400cc",
+      "newSha256": "5f464faf8b4f1280b00cc73569b0be66da04fef7c3f1b711551d94837c672845",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-model-native.test.ts",
+      "oldSha256": "72b345d62f6040399b1883f1f7dd57125362587bc53d9746bc2edcee8c364508",
+      "newSha256": "1eeef7949d086d7801bbfad6d508b5f9229d693fce36b069694adaead8844236",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 12,
+      "newImports": 12
+    },
+    {
+      "file": "tests/user-raycast-svg-outline-bounds-native.test.ts",
+      "oldSha256": "f66bd0f1e70c944970809807343fc8dc3252074be3ddee96b212d1c348834f85",
+      "newSha256": "1058bf70714aa12dc3349cd5c29973764b3488e15dfd691f04e669faade52961",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-paint-native.test.ts",
+      "oldSha256": "d75508bf68b456100af0494fe4358a393202640d6d0217992e17ec4ce6d5da5b",
+      "newSha256": "2230daa6e1bd2efa9cb01090db8e14b557f1b711bc283370c8c1bb1f35f55f4c",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-primitives-native.test.ts",
+      "oldSha256": "c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7",
+      "newSha256": "760e830bdf9171954f3c846bc948cbc0ccf02ef2ee87a9e848405e0bdb3a79fe",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-cap-native.test.ts",
+      "oldSha256": "adcce60f8b04b4154c6627409bdb1b488375bb3681f8580ede4fb6b172283968",
+      "newSha256": "3578d45c14efa78b35a18436585b1cdc61647ef10f77fd62fa1e6e7e83639dd0",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-clip-native.test.ts",
+      "oldSha256": "ca19cb791c660e02303b9d520100c32a432df100b9acc05cd046d57eb17e6ab1",
+      "newSha256": "fa16ea0107a3f2c0fdbb8f4dba60e55333a1e55a96dd51f0c1c7fd85e870d7c7",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "oldSha256": "284b8bec84b8672a8a62754f388971ba16b177fdf325906f3a5197830188716e",
+      "newSha256": "912f3a9bc3a1285ac45d1a10378e0c16aaf5a57e68ac16a8e9801e19ca9021d9",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-emit-native.test.ts",
+      "oldSha256": "9f6fe6373d450676dabaafec248a31a9a59796a40808d2ec91acc6eb8fad26eb",
+      "newSha256": "f8c34abac0c472e96f64de82d298d2375794422dda3d4201575373088e78958c",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+      "oldSha256": "aa0ad34fa1d8dcc2dc25b92407d22ba08d080a553302263e35b8bf5098d42adc",
+      "newSha256": "f343dc09a6c921211908214118846d4c520f4dd8717039d71e1ef2cff4a3e2d0",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-join-native.test.ts",
+      "oldSha256": "048ed387c210b3e63a1f591109d410aaedda859cced724f6e9075d5f6ef31313",
+      "newSha256": "60d8acb56cc29c40ddff7669d78c891561faa80a4c780ab6eae6d78596a9d645",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-stream-native.test.ts",
+      "oldSha256": "500f5d9c039eef34eeaea9fa4a62d754c4b37ec9e54a3ba94d66f61a7c488329",
+      "newSha256": "981287f8fb5285ad83e217c5ad3d2662978bc2fec441d5e2b3daf25e0bf32c6c",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-union-native.test.ts",
+      "oldSha256": "27969960b2bb2c476f2b6c3d69b275f1488404831795ad342f23fa82dfb50308",
+      "newSha256": "31cd05423a0cd303ba2db666ed780a8afc2e252c353a62a849f7594c5834497d",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-style-native.test.ts",
+      "oldSha256": "eab1b16f6a5404294dc87007244f4cd96af0805d30dbd49d8492291028ec6fb6",
+      "newSha256": "061d98909e24a19d128f959e0f208abd9865d45906815f4a3fb8f3e41d8d2e54",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-text-content-native.test.ts",
+      "oldSha256": "f7cda4f7ce390cd8791197eb8d4dd52e020e4191953756a4b9b656b621ad3471",
+      "newSha256": "e4af92a4fc59710ffd6c8fe2fc42551a0dee2009f21e931f51409143c69d0c0e",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-text-index-native.test.ts",
+      "oldSha256": "1ea06bc1a744cce0ebdb7f3f2395d8a7e39b5c3d256032b1c5762d1421e7fc7b",
+      "newSha256": "7ef38e70d545d15d9bd993c6887fe8e94ee388f7aa0b0083febe933e6cfdcc60",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-text-outline-native.test.ts",
+      "oldSha256": "d8cb1a4f9d7f4dc52412bf7870144fd2a21d8101305fd562f6b4907ded0b7f9c",
+      "newSha256": "15d30bbae25470a98bcbe0d3239429a59a1729fd7bef3380947dc813bf85b533",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-text-position-native.test.ts",
+      "oldSha256": "b3c3a79736de373a8bfa293c53681f61c5c53d040fca476286ea519f4e930ee2",
+      "newSha256": "22d7c8625b2f43a1015d2fe677059b81ed8c9fd3dbc837f95566d058f7545b01",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-text-render-native.test.ts",
+      "oldSha256": "96099edbbd664f5060728dbf15204daaaf2d6f0a17c8d4d4c959e75126528e5f",
+      "newSha256": "256fe7a8f1724dac3939f6425136c945f476c605728ce664375efbcce1cd0f3b",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 11,
+      "newImports": 11
+    },
+    {
+      "file": "tests/user-raycast-svg-text-space-native.test.ts",
+      "oldSha256": "4fdf934015f1784ceade72b7f3d91105a78e8f5d535c847fae6e6a92958c7eaa",
+      "newSha256": "ec56b90d44cf648e337ee2b1cebb5740f1090b1a3d793856206965d8816a1119",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-walk-native.test.ts",
+      "oldSha256": "b58a8cd84526a77509a488f147762661a647093fbfe154ee935d5b5c9a05f6f4",
+      "newSha256": "9b74ea809980c7ae0670f010208c0c0e1365aa3964e36e96d490413837867470",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 14,
+      "newImports": 14
+    },
+    {
+      "file": "tests/user-raycast-svg-work-native.test.ts",
+      "oldSha256": "a243a555438b6b3d476c96a685b582b99085449a4d3264b61f819847addc51fe",
+      "newSha256": "89121f1113575a75315444c9854ab7497a2fa5079bc798fe401e34299d6b02ad",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    }
+  ],
+  "explicitStaticOnlyException": {
+    "file": "tests/user-raycast-svg-style-native.test.ts",
+    "inventoryProcessKillCalls": [
+      {
+        "line": 106,
+        "kind": "raw-retired-process-assertion",
+        "assertion": "assert.throws",
+        "checksESRCH": true
+      }
+    ],
+    "untouchedByImportOnlyReplay": true,
+    "executed": false,
+    "remainingWork": "Review/migrate the retired-PID assertion in a separately authorized task."
+  },
+  "summary": {
+    "files": 24,
+    "importReplayPass": 24,
+    "nonImportByteIdentityPass": 24,
+    "processKillAssertionMigrationDeferred": 1
+  }
+}

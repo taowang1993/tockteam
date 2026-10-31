@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "head": "835816e4a0cb2d6600237d81f467b7ffd55e3a81",
+  "files": [
+    {
+      "file": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "oldSha256": "49b4570629a34179f877372002c50149b3cbca3ad2019b100f9d3be02639e863",
+      "newSha256": "d8e12be877cb3f5304c294e5f6584b01a231fc5bde2217ed9baf36d387578011",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 11,
+      "newImports": 11
+    },
+    {
+      "file": "tests/user-raycast-svg-arcs-native.test.ts",
+      "oldSha256": "a9f38c224b4f8e64d0110ce809afe458e47c61bfb1ce6d0133c6725332674d74",
+      "newSha256": "cd4ab23a9c928f8c1bf49dd4b8c31c629fb98f3c27f031004061c00f674e48b6",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-bounds-native.test.ts",
+      "oldSha256": "78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17",
+      "newSha256": "24775701f67e7c426a5c5e5a71addadd225407849e5519c109005263c23bca3d",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-clip-native.test.ts",
+      "oldSha256": "c59bbe9b9a4bd27db5ec0a19b30d78f813de632918ec39a93100839f36a4f848",
+      "newSha256": "48e4e186fefbacef82212901e56bd057b2a525b718931c96de7f73500cc56b21",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-container-native.test.ts",
+      "oldSha256": "9a7a17b336022c4cfe59dddcc17224cd4d6b60380aabb4ed58feb25be38c77ba",
+      "newSha256": "6acb883ae3c0490df8978bca7bd8c0bcb54370a610f7b320881b0895de4ac288",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 11,
+      "newImports": 11
+    },
+    {
+      "file": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "oldSha256": "111c11322f50eebe2dd26ba75c6a7e33cfded77a00b9f40c6492917c11e1da9a",
+      "newSha256": "5cb6079fcb37b619a3ef392f1df1982c75328c8306e2b149a4e62331961b0895",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-font-axis-native.test.ts",
+      "oldSha256": "6e95e1a05f57cd0a7987e058abc24d8bb10a200410db6b8757a46b554e9fc27f",
+      "newSha256": "d6dca9294316026412a1de4404bc2d24269a380d3c253bc4d5e0eefcb5e3c7d4",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-font-canonical-native.test.ts",
+      "oldSha256": "08fffeb63a832341baf9e67b79393113e98bc84f1673a7ba6838522e88ed7e56",
+      "newSha256": "ece70898c3b27fc12291401bb4f12ad391c1ff52e860a90da08d7ff7fec8b303",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-font-catalog-native.test.ts",
+      "oldSha256": "af72fec0f71aab7ba57a12379e36dc9c1ceec67c32d68f967b6b966aed6ca747",
+      "newSha256": "9703d88167d2e011fb02bb873003303605d1d60a81f2ec20bb95c0b93f570df7",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-font-container-native.test.ts",
+      "oldSha256": "301c93d627c17aceec183f3e83327a742ee4040cdca196355daeb6448cf4d95a",
+      "newSha256": "1a97b78ce7a1d44f3ada439a82eb736c9cbea778dc227b217a11c5b2fba485dd",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-font-face-native.test.ts",
+      "oldSha256": "8f4cd7942514ec6ccc2f9bb8bbbeed9b134660a6dcbb8b76b4dc79f7dd16757d",
+      "newSha256": "fec6e10309d7933870e9e3375ff86eaef7238f33b421b11470a6921f8213f559",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-font-family-native.test.ts",
+      "oldSha256": "7f584f427ff76d0634ba923e5550d7f2d659e2602f71fa2ae798057139779cde",
+      "newSha256": "6f24a946cdfa237bb665964d72a942cb9da1346058a10a44f110203afb7b0401",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-font-match-native.test.ts",
+      "oldSha256": "19ce5d39d1b57cefdf1e7fec62727c369850f2a57a80ca6ca9cebabe24cf9dbe",
+      "newSha256": "1c4205f10c5ce854212684b74a1972b37365cf4c309aa69900f4fe348ae6e7ed",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-font-name-native.test.ts",
+      "oldSha256": "67e0325bfaa26ece4987a79fdd6802bd50f24b8585c982f3e7bf951e3d133ade",
+      "newSha256": "777eef11ed8d24c3fde321bf861ac002cccf8c475fbfef4c6949f512bd5faca8",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-font-native.test.ts",
+      "oldSha256": "06caa64914b16c3c8414edb949ed9238cd31e5b511e63f8cb1bc70a11bc6a970",
+      "newSha256": "4f1ae8bab4e525ba99b60c6c40adb66218d69ffd7aeac377d46295293757af00",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-font-provider-native.test.ts",
+      "oldSha256": "70ca5ef8f94af19656d7e07b815244bd296ca66e8870fcae1ffa0c5f84365c06",
+      "newSha256": "af34cb1c6eb28e7f198f551a6749cd76d3f552c70bbb4bc6493fdc7ad849f637",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-font-style-native.test.ts",
+      "oldSha256": "4cc5201f235ba6fa07978607c73a64a8aeaa8b57a952b616c7f22757a96088d5",
+      "newSha256": "956c69cc3532a68bcd54cafa66061f9c65f9c8d5731092cc4ab39f3212c3517e",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-font-table-native.test.ts",
+      "oldSha256": "07f998c3554d081b2fa6d3c56b37fb8bc4d178171f2e6db6c504d9b48a33e9b9",
+      "newSha256": "512554e58bd38f69916f5bb829abd2431cca7e23a927343bd46dfe3c4f37d57c",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 9,
+      "newImports": 9
+    },
+    {
+      "file": "tests/user-raycast-svg-geometry-native.test.ts",
+      "oldSha256": "9e8a566088ed1cfc065dc9e4e2f0334e99f83ab61c7f32565bf34203a0b5854a",
+      "newSha256": "fe23d95743a4e5cb3a923ca11fdb91fa0ef4d9a96146353cc7e681755131185b",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    },
+    {
+      "file": "tests/user-raycast-svg-gradient-native.test.ts",
+      "oldSha256": "4f70bef4df88b9b1b870b9754ad5adc1382316a8423a19b9acb989d9b92867b2",
+      "newSha256": "6ab65ea6487ecc6532aed54abdfa4174e3f6f49dc704a23ef1b8da6fdea4869c",
+      "importReplay": true,
+      "nonImportByteIdentity": true,
+      "oldImports": 10,
+      "newImports": 10
+    }
+  ],
+  "summary": {
+    "files": 20,
+    "importReplayPass": 20,
+    "nonImportByteIdentityPass": 20
+  }
+}

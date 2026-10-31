@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "head": "1c610855f43d234eff50c4ef32011c36a4eb02e9",
+  "checker": "exact text replacement replay from immutable HEAD copies; complete resulting file byte comparison",
+  "testExecution": "not run",
+  "files": [
+    {
+      "file": "tests/desktop-package-notices.test.ts",
+      "originalSha256": "bda6b6f043443dcebf6019d292b2d562d4d57d0bf0113011442d7cc91087f8b4",
+      "updatedSha256": "b423a450b9d059f17d74c5e2de10e79b47cfb8a79bb761854b098abc9bae65cc",
+      "originalBytes": 6068,
+      "updatedBytes": 5993,
+      "changedSurface": "top-level imports only",
+      "passed": true
+    },
+    {
+      "file": "tests/trusted-raycast-artifact-admission.test.ts",
+      "originalSha256": "95afdd31f8c466c910f8f4c8f369eaadb488c7b34a3f1db7f401a71f9d89bdea",
+      "updatedSha256": "044812e75076730d190f6063c2b47688b8d28d305a6cac040ba4844a6cd43872",
+      "originalBytes": 5478,
+      "updatedBytes": 5434,
+      "changedSurface": "top-level imports only",
+      "passed": true
+    },
+    {
+      "file": "tests/trusted-raycast-can-i-use-source.test.ts",
+      "originalSha256": "e8df5c7c7cfbf43d1a07a071ba9195ab2c2ecd89c686893fb34b71a871fefe3b",
+      "updatedSha256": "06c187acda9cfe2662ad26bdf964fcbcc1d8dc97938eedc5738dc58bf4ee9adb",
+      "originalBytes": 14042,
+      "updatedBytes": 13998,
+      "changedSurface": "top-level imports only",
+      "passed": true
+    },
+    {
+      "file": "tests/trusted-raycast-tracer-failure.test.ts",
+      "originalSha256": "d18f5a46ac816510887420924094e9b76e8fac47924600b2fc6004b61d666e93",
+      "updatedSha256": "8be766a552390337cf4b74fce22b6ddcdb7f3fe867ab1811c757241aea41588c",
+      "originalBytes": 6202,
+      "updatedBytes": 6106,
+      "changedSurface": "top-level imports only",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "files": 4,
+    "passed": 4,
+    "failed": 0
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "head": "04064d9aa021b2a3789ddbb5ff5e2ee3a2ab42f8",
+  "selector": "tests/user-raycast-application-helper.test.ts",
+  "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=4 /Users/taowang/projects/tockteam/tests/user-raycast-application-helper.test.ts",
+  "result": {
+    "tests": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "original": {
+    "head": "04064d9aa021b2a3789ddbb5ff5e2ee3a2ab42f8",
+    "file": "tests/user-raycast-application-helper.test.ts",
+    "copy": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-user-raycast-application-helper.test.ts.head-04064d9a.original",
+    "bytes": 10755,
+    "lines": 200,
+    "sha256": "198ddc78bf5beb36b26d104c6b3ea3d07314fb44a7ddc6fa8391f9dfdec575de"
+  },
+  "sourcePins": [
+    {
+      "file": "tests/user-raycast-application-helper.test.ts",
+      "preRunSha256": "70f3f0109e7d821b107027238a2b8f7f9f9184321e5fecbdc2cdcd30bdb70cb6",
+      "postRunSha256": "70f3f0109e7d821b107027238a2b8f7f9f9184321e5fecbdc2cdcd30bdb70cb6",
+      "unchanged": true
+    },
+    {
+      "file": "src/user-raycast-application-helper.ts",
+      "preRunSha256": "47a696be425bea2078fb234e51892d132b63190aad36c231379fff72cf8faf50",
+      "postRunSha256": "47a696be425bea2078fb234e51892d132b63190aad36c231379fff72cf8faf50",
+      "unchanged": true
+    },
+    {
+      "file": "src/user-raycast-applications.ts",
+      "preRunSha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c",
+      "postRunSha256": "471ad73b03f31e08f6c64effa579d9d31c3f321c44f518e4ee8da81e511f3d2c",
+      "unchanged": true
+    },
+    {
+      "file": "src/user-raycast-selected-text.ts",
+      "preRunSha256": "fb6c4fcb9883adf019e5437b7da008db9f69dd144ff0464047871ad10eb1c28c",
+      "postRunSha256": "fb6c4fcb9883adf019e5437b7da008db9f69dd144ff0464047871ad10eb1c28c",
+      "unchanged": true
+    },
+    {
+      "file": "src/user-raycast-process.ts",
+      "preRunSha256": "ce37d09ba054292a85ed0bf11e8af74236bc6b539aeca43eefdc39caed7d856e",
+      "postRunSha256": "ce37d09ba054292a85ed0bf11e8af74236bc6b539aeca43eefdc39caed7d856e",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/trusted-raycast-process.mjs",
+      "preRunSha256": "6119b28aa9f717002b2807117d79afaa9e70e2c7c23e43e3ca540f6bc81e5514",
+      "postRunSha256": "6119b28aa9f717002b2807117d79afaa9e70e2c7c23e43e3ca540f6bc81e5514",
+      "unchanged": true
+    },
+    {
+      "file": ".stage/node-runtime/bin/node",
+      "preRunSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "postRunSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "unchanged": true
+    }
+  ],
+  "rawAttempts": [
+    {
+      "file": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-user-raycast-application-helper-test-192538.log",
+      "sha256": "e4732abc090104d81f0ce958f6982b7478ac34c860c0edc485cf8fd07d2272e1",
+      "bytes": 819,
+      "chmod": "0444"
+    },
+    {
+      "file": "/Users/taowang/Documents/Codex/2026-10-31/read/work/product-user-raycast-application-helper-test-final-192602.log",
+      "sha256": "6356d119bdfbae30949522e324b6c15d6b23c9541471a684a8db244b8c1467a5",
+      "bytes": 822,
+      "chmod": "0444"
+    }
+  ],
+  "sideEffectBoundary": {
+    "spawn": "childProcess.spawn replaced before helper query; syncBuiltinESMExports called",
+    "processCensus": "childProcess.execFile replaced before helper query; exact /bin/ps metadata argv/options asserted; fake ChildProcess emits close",
+    "numericSignals": "process.kill replaced with unconditional throwing recorder; no numeric calls observed",
+    "teardown": "fake helper owners closed, remaining actors are fake children closed, original spawn/execFile/kill restored in finally",
+    "executedApplicationOrExternalProcess": false
+  }
+}

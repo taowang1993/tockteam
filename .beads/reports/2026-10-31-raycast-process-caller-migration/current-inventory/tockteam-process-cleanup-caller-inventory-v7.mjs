@@ -1,0 +1,47 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import crypto from 'node:crypto'
+import ts from '/Users/taowang/projects/tockteam/node_modules/typescript/lib/typescript.js'
+const repo='/Users/taowang/projects/tockteam', roots=['tests','src','scripts'], exts=new Set(['.ts','.tsx','.mts','.cts','.js','.jsx','.mjs','.cjs']), mods=new Set(['node:child_process','child_process'])
+const paths=[]
+function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory()){if(!['node_modules','.beads','upstream'].includes(e.name))walk(p)}else if(e.isFile()&&exts.has(path.extname(p)))paths.push(p)}}
+for(const r of roots)walk(path.join(repo,r))
+const txt=n=>n?.getText()??'', lit=n=>ts.isStringLiteralLike(n)||ts.isNoSubstitutionTemplateLiteral(n)?n.text:undefined
+const line=(sf,n)=>sf.getLineAndCharacterOfPosition(n.getStart(sf)).line+1
+function functionName(n){for(let p=n.parent;p;p=p.parent)if(ts.isFunctionDeclaration(p)||ts.isFunctionExpression(p)||ts.isArrowFunction(p)||ts.isMethodDeclaration(p)||ts.isGetAccessor(p)||ts.isSetAccessor(p)||ts.isConstructorDeclaration(p))return p.name?txt(p.name):'<anonymous>';return '<module>'}
+const nodeProcessKill=e=>ts.isPropertyAccessExpression(e)&&e.name.text==='kill'&&(txt(e.expression)==='process'||txt(e.expression)==='globalThis.process')
+function parse(file){const source=fs.readFileSync(file,'utf8'), kind=/\.tsx$/.test(file)?ts.ScriptKind.TSX:/\.(mjs|mts|js|cjs|jsx)$/.test(file)?ts.ScriptKind.JS:ts.ScriptKind.TS, sf=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true,kind), child=new Map(), helper=new Map(), ns=new Set()
+ for(const s of sf.statements)if(ts.isImportDeclaration(s)&&!s.importClause?.isTypeOnly){const mod=lit(s.moduleSpecifier), c=s.importClause;if(!c)continue;if(mods.has(mod)){if(c.name){ns.add(c.name.text);child.set(c.name.text,'*namespace*')}const b=c.namedBindings;if(b&&ts.isNamespaceImport(b)){ns.add(b.name.text);child.set(b.name.text,'*namespace*')}if(b&&ts.isNamedImports(b))for(const x of b.elements)if(!x.isTypeOnly)child.set(x.name.text,x.propertyName?.text??x.name.text)}if(mod?.includes('trusted-raycast-process')||mod?.includes('user-raycast-process')){const b=c.namedBindings;if(b&&ts.isNamedImports(b))for(const x of b.elements)if(!x.isTypeOnly)helper.set(x.name.text,x.propertyName?.text??x.name.text)}}
+ function aliasWalk(n){if(ts.isVariableDeclaration(n)&&n.initializer){const init=n.initializer;if(ts.isCallExpression(init)&&ts.isIdentifier(init.expression)&&init.expression.text==='require'&&mods.has(lit(init.arguments[0]))){if(ts.isIdentifier(n.name)){ns.add(n.name.text);child.set(n.name.text,'*namespace*')}else if(ts.isObjectBindingPattern(n.name))for(const x of n.name.elements){const imported=x.propertyName?(ts.isIdentifier(x.propertyName)?x.propertyName.text:lit(x.propertyName)):x.name.text;if(ts.isIdentifier(x.name)&&imported)child.set(x.name.text,imported)}}else if(ts.isIdentifier(n.name)&&ts.isPropertyAccessExpression(init)&&ts.isCallExpression(init.expression)&&ts.isIdentifier(init.expression.expression)&&init.expression.expression.text==='require'&&mods.has(lit(init.expression.arguments[0]))){child.set(n.name.text,init.name.text)}else if(ts.isObjectBindingPattern(n.name)&&ts.isIdentifier(init)&&ns.has(init.text)){for(const x of n.name.elements){const imported=x.propertyName?(ts.isIdentifier(x.propertyName)?x.propertyName.text:lit(x.propertyName)):x.name.text;if(ts.isIdentifier(x.name)&&imported)child.set(x.name.text,imported)}}else if(ts.isIdentifier(n.name)&&ts.isIdentifier(init)){if(child.has(init.text))child.set(n.name.text,child.get(init.text));if(helper.has(init.text))helper.set(n.name.text,helper.get(init.text))}}ts.forEachChild(n,aliasWalk)}aliasWalk(sf)
+ const childCalls=[], sharedCalls=[], processKills=[], memberKills=[], localLifecycleCalls=[], assignments=[], dynamicOwnerCalls=[]
+ const namesOf=e=>{if(ts.isIdentifier(e)){const v=e.text;return {local:v,resolved:helper.get(v)??child.get(v)??v,origin:helper.has(v)?'shared-helper':child.has(v)?(child.get(v)==='*namespace*'?'namespace':'child-process'): 'local'}}if(ts.isPropertyAccessExpression(e)){const local=txt(e),base=ts.isIdentifier(e.expression)?e.expression.text:undefined;if(base&&ns.has(base))return {local,resolved:e.name.text,origin:'namespace'};if(nodeProcessKill(e))return {local,resolved:'process.kill',origin:'process'};return {local,resolved:e.name.text,origin:'member'}}return {local:txt(e),resolved:txt(e),origin:'dynamic'}}
+ function visit(n){if(ts.isCallExpression(n)){const c=namesOf(n.expression),args=n.arguments.map(txt),row={line:line(sf,n),caller:functionName(n),callee:c.local,resolved:c.resolved,origin:c.origin,args:args.map(x=>x.length>180?x.slice(0,177)+'...':x)}
+ if(['spawn','fork','exec','execFile','spawnSync','execSync','execFileSync'].includes(c.resolved)&&['child-process','namespace'].includes(c.origin))childCalls.push(row)
+ if(['spawnOwnedChild','trackOwnedChild','stopOwnedChild','createOwnedChildCleanupGate'].includes(c.resolved)&&c.origin==='shared-helper')sharedCalls.push(row)
+ if(c.resolved==='process.kill'&&c.origin==='process'){const a=n.arguments[0],signal=args[1];let assertion='none',assertionText='';for(let p=n.parent;p&&p!==sf;p=p.parent){if(ts.isCallExpression(p)&&ts.isPropertyAccessExpression(p.expression)&&['throws','doesNotThrow'].includes(p.expression.name.text)){assertion=p.expression.name.text==='throws'?'assert.throws':'assert.doesNotThrow';assertionText=txt(p);break}if(ts.isFunctionDeclaration(p)||ts.isMethodDeclaration(p))break}processKills.push({...row,signalZero:signal==='0'||signal==='0n',negativeTarget:!!a&&ts.isPrefixUnaryExpression(a)&&a.operator===ts.SyntaxKind.MinusToken,assertionKind:assertion,assertsESRCH:/ESRCH/.test(typeof assertionText==='string'?assertionText:txt(n))})}
+ if(ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text==='kill'&&c.origin==='member')memberKills.push({...row,receiver:txt(n.expression.expression)})
+ if(['stopOwnedChild','stopChildProcess','stopChild','stopOwned','runOwned','retireOwned','killOwned','stopGroup'].includes(c.resolved)&&c.origin==='local')localLifecycleCalls.push(row)
+ }
+ if(ts.isBinaryExpression(n)&&n.operatorToken.kind===ts.SyntaxKind.EqualsToken&&ts.isPropertyAccessExpression(n.left)&&['kill','spawn','execFile'].includes(n.left.name.text)){const target=txt(n.left.expression);if(target==='process'||ns.has(target)||child.get(target)==='*namespace*')assignments.push({line:line(sf,n),target:txt(n.left),value:txt(n.right).slice(0,120),function:functionName(n)})}
+ if(ts.isCallExpression(n)&&ts.isPropertyAccessExpression(n.expression)&&['launch','spawn','stop','kill'].includes(n.expression.name.text)){const owner=txt(n.expression.expression);if(owner==='options'||owner==='this'||owner==='owner'||owner.endsWith('Options'))dynamicOwnerCalls.push({line:line(sf,n),function:functionName(n),callee:txt(n.expression),args:n.arguments.map(txt).slice(0,2)})}
+ ts.forEachChild(n,visit)}visit(sf)
+ const asyncCalls=childCalls.filter(x=>['spawn','fork','exec','execFile'].includes(x.resolved)), syncCalls=childCalls.filter(x=>['spawnSync','execSync','execFileSync'].includes(x.resolved))
+ const rel=path.relative(repo,file), row={file:rel,sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')}
+ if(asyncCalls.length)row.asyncChildCreation=asyncCalls
+ if(syncCalls.length)row.syncProcessInvocation=syncCalls
+ if(sharedCalls.length)row.sharedProcessHelperCalls=sharedCalls
+ if(processKills.length)row.processKillCalls=processKills
+ if(memberKills.length)row.handleKillCalls=memberKills
+ if(localLifecycleCalls.length)row.localLifecycleCalls=localLifecycleCalls
+ if(assignments.length)row.processApiOverrides=assignments
+ if(dynamicOwnerCalls.length)row.ownerMethodCalls=dynamicOwnerCalls
+ if(Object.keys(row).length>2)return row
+}
+const records=paths.map(parse).filter(Boolean)
+const sum=k=>records.reduce((n,r)=>n+(r[k]?.length??0),0)
+const output={schemaVersion:3,date:'2026-10-31',repository:repo,sourceRoots:roots,filesParsed:paths.length,filesWithRelevantCalls:records.length,
+ counts:{asyncChildCreation:sum('asyncChildCreation'),syncProcessInvocation:sum('syncProcessInvocation'),sharedProcessHelperCalls:sum('sharedProcessHelperCalls'),directProcessKillCalls:sum('processKillCalls'),signalZeroProbes:records.reduce((n,r)=>n+(r.processKillCalls??[]).filter(x=>x.signalZero).length,0),negativeTargetSignalsOrProbes:records.reduce((n,r)=>n+(r.processKillCalls??[]).filter(x=>x.negativeTarget).length,0),handleKillCalls:sum('handleKillCalls'),processApiOverrides:sum('processApiOverrides')},
+ method:'TypeScript compiler AST over all code files under tests/src/scripts; excludes .beads, upstream and node_modules. Includes named/default/namespace/require child_process aliases, asynchronous and synchronous child creation, shared helper calls, direct process.kill (with zero/negative/assert context), object.kill handles, process API override assignments, and common injected owner methods. Static file reads only; no test/build/OS/PID command.',files:records}
+const dest='/Users/taowang/Documents/Codex/2026-10-31/read/work/tockteam-process-cleanup-caller-inventory-v7-20261031.json'
+fs.writeFileSync(dest,JSON.stringify(output,null,2)+'\n',{flag:'wx',mode:0o600})
+console.log(JSON.stringify({dest,filesParsed:paths.length,filesWithRelevantCalls:records.length,counts:output.counts},null,2))
