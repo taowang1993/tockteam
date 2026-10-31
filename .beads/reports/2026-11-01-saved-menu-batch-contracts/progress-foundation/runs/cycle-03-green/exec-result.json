@@ -1,0 +1,7 @@
+{
+  "chunk_id": "a3e631",
+  "wall_time_seconds": 0.000006333,
+  "exit_code": 0,
+  "original_token_count": 122,
+  "output": "TAP version 13\n# Subtest: a checkpoint retains the operation error and a later descriptor-close error\nok 1 - a checkpoint retains the operation error and a later descriptor-close error\n  ---\n  duration_ms: 7.470416\n  type: 'test'\n  ...\n# {\"event\":\"checkpoint-errors-retained\",\"errors\":2,\"descriptorActuallyClosed\":true}\n# {\"event\":\"checkpoint-error-harness-cleanup\",\"removed\":true}\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 41.363084\n"
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact frozen progress evidence whitespace",
+  "fullCheck": {
+    "command": "git diff --cached --check",
+    "actualChunkId": "0b6ebf",
+    "exitCode": 2,
+    "diagnostic": "new blank line at EOF",
+    "paths": [
+      ".beads/reports/2026-11-01-saved-menu-batch-contracts/progress-foundation/runs/coverage-01/saved-menu-snapshot-progress-encoding-boundaries.test.mjs",
+      ".beads/reports/2026-11-01-saved-menu-batch-contracts/progress-foundation/runs/coverage-02/saved-menu-snapshot-progress-encoding-boundaries.test.mjs",
+      ".beads/reports/2026-11-01-saved-menu-batch-contracts/progress-foundation/runs/encoding-coverage-01/saved-menu-snapshot-progress-encoding-boundaries.test.mjs"
+    ]
+  },
+  "preservedReason": "These three exact frozen and executed test copies retain their original final blank line. Their bytes and hashes are unchanged.",
+  "excludedCheck": {
+    "command": "git diff --cached --check -- . ':(exclude).beads/reports/2026-11-01-saved-menu-batch-contracts/progress-foundation/runs/coverage-01/saved-menu-snapshot-progress-encoding-boundaries.test.mjs' ':(exclude).beads/reports/2026-11-01-saved-menu-batch-contracts/progress-foundation/runs/coverage-02/saved-menu-snapshot-progress-encoding-boundaries.test.mjs' ':(exclude).beads/reports/2026-11-01-saved-menu-batch-contracts/progress-foundation/runs/encoding-coverage-01/saved-menu-snapshot-progress-encoding-boundaries.test.mjs'",
+    "result": {
+      "chunk_id": "56f832",
+      "wall_time_seconds": 0.000005791,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "evidenceChanged": false,
+  "productSourceChanged": false,
+  "fullGoalComplete": false
+}

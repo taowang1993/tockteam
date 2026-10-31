@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "Pure checkpoint metadata encoding only; no filesystem writes by the tested module",
+  "baseline": "Private direct JSON serialization pattern; new scalar-only guard is not implemented",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 287,
+      "sha256": "c099be481e7d73601b6a3eeef8410bf85de5d7e3855454b0c41fd75b39643927"
+    },
+    {
+      "name": "saved-menu-snapshot-progress.test.mjs",
+      "bytes": 531,
+      "sha256": "901d38615234a4ef288255fc736c8ce410a8afbf9e7a9789fb01f4fb59139d1a"
+    }
+  ]
+}

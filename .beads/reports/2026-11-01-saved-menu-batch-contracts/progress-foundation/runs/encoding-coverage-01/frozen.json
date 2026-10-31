@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "stage": "coverage",
+  "scope": "Existing implemented scalar encoder boundaries only; no writes by tested module",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-progress.test.mjs",
+      "bytes": 531,
+      "sha256": "901d38615234a4ef288255fc736c8ce410a8afbf9e7a9789fb01f4fb59139d1a"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-encoding-boundaries.test.mjs",
+      "bytes": 7114,
+      "sha256": "df13ee34ff9aeb2ab83280adcfa7b16a92fe681eeebd93fdb4efe72e6ebb86e4"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "stage": "coverage",
+  "scope": "Scalar metadata and exclusive bounded checkpoint writer only; no experiment driver or actor custody",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 3912,
+      "sha256": "ea1d4b3f6301a11b3e21cbae5425a7e072ca9eb84fe84e78b09668851d8a3a12"
+    },
+    {
+      "name": "saved-menu-snapshot-progress.test.mjs",
+      "bytes": 531,
+      "sha256": "901d38615234a4ef288255fc736c8ce410a8afbf9e7a9789fb01f4fb59139d1a"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-encoding-boundaries.test.mjs",
+      "bytes": 7114,
+      "sha256": "df13ee34ff9aeb2ab83280adcfa7b16a92fe681eeebd93fdb4efe72e6ebb86e4"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.test.mjs",
+      "bytes": 5178,
+      "sha256": "64ce2347ca7785cf590d976703ca1e8e433c711799ab5ff5f0d3773f738f5d85"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer-errors.test.mjs",
+      "bytes": 4718,
+      "sha256": "a478584fb953b13e589e4a0212f2819c7568fa95cb87cb9c6f77d2e80f4e9ce3"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer-boundaries.test.mjs",
+      "bytes": 6370,
+      "sha256": "d29edbc9b1c26423033426b3d9bbebe4919e7104f48401e435633461ff54b7fe"
+    }
+  ]
+}

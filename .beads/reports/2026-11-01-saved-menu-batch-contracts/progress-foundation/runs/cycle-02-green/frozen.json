@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Failed checkpoint writer permanently refuses later IO; same exact tiny fault test",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 3647,
+      "sha256": "a25798343e033287e4e103837c78024324543af8c470d4fa9cdb08793e2cd44b"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.test.mjs",
+      "bytes": 5178,
+      "sha256": "64ce2347ca7785cf590d976703ca1e8e433c711799ab5ff5f0d3773f738f5d85"
+    }
+  ]
+}

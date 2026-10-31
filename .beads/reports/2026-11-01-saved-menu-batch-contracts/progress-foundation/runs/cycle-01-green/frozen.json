@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Pure checkpoint metadata encoding only; no filesystem writes by the tested module",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-progress.test.mjs",
+      "bytes": 531,
+      "sha256": "901d38615234a4ef288255fc736c8ce410a8afbf9e7a9789fb01f4fb59139d1a"
+    }
+  ]
+}

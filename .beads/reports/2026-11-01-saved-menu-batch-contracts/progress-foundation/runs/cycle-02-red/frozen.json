@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "New failed-writer latch missing in private exclusive checkpoint baseline; tiny receipt-controlled fsync fault",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 3421,
+      "sha256": "f0f6b764ff46f58ec31789d81cda6e5456267df80459fbe01f8db61d40b88b7d"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.test.mjs",
+      "bytes": 5178,
+      "sha256": "64ce2347ca7785cf590d976703ca1e8e433c711799ab5ff5f0d3773f738f5d85"
+    }
+  ]
+}

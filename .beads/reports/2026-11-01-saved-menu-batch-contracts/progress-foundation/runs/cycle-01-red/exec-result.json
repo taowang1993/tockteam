@@ -1,0 +1,7 @@
+{
+  "chunk_id": "e630c7",
+  "wall_time_seconds": 0.00000575,
+  "exit_code": 1,
+  "original_token_count": 284,
+  "output": "✖ checkpoint encoding refuses binary arguments instead of serializing their contents (0.486583ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 33.524542\n\n✖ failing tests:\n\ntest at work/saved-menu-progress-cycle-01-red.noindex/saved-menu-snapshot-progress.test.mjs:5:1\n✖ checkpoint encoding refuses binary arguments instead of serializing their contents (0.486583ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception (TypeError).\n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-progress-cycle-01-red.noindex/saved-menu-snapshot-progress.test.mjs:12:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: { name: 'TypeError', message: /scalar metadata/u },\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+}

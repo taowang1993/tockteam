@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "New checkpoint operation and descriptor-close error retention; actual close occurs before injected close error",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 3647,
+      "sha256": "a25798343e033287e4e103837c78024324543af8c470d4fa9cdb08793e2cd44b"
+    },
+    {
+      "name": "saved-menu-snapshot-progress-writer-errors.test.mjs",
+      "bytes": 4718,
+      "sha256": "a478584fb953b13e589e4a0212f2819c7568fa95cb87cb9c6f77d2e80f4e9ce3"
+    }
+  ]
+}

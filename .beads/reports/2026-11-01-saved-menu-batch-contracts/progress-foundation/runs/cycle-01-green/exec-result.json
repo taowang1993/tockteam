@@ -1,0 +1,7 @@
+{
+  "chunk_id": "1e55af",
+  "wall_time_seconds": 0.000005334,
+  "exit_code": 0,
+  "original_token_count": 54,
+  "output": "✔ checkpoint encoding refuses binary arguments instead of serializing their contents (0.550708ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 33.461416\n"
+}
