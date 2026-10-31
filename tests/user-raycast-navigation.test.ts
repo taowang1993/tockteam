@@ -7,23 +7,26 @@ import { test, type TestContext } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 async function navigationFixture(t: TestContext, source: string, extensionName = 'navigation-fixture') {
+  const processes = observeSpawnedChildren(t), retirements = new Map<number, CapturedChildRetirement>()
   const root = mkdtempSync(join(tmpdir(), 'tockteam-navigation-')), runtime = join(root, 'host'), folder = join(root, 'source')
   const owner = { webContentsId: 17 }, install = new UserRaycastInstall(join(root, 'installed'))
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), nativeEffects: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => { rememberChild(); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: async (_owner, text) => { nativeEffects.push(text); throw Error('Native effects prohibited') },
   })
-  t.after(async () => { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
+  const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
+  t.after(async () => { await manager.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: extensionName, title: 'Offline Navigation', commands: [{ name: 'browse', mode: 'view' }] }))
   writeFileSync(join(folder, 'browse.js'), `const React = require('react'); const { List, Action, ActionPanel, useNavigation, popToRoot, clearSearchBar } = require('@raycast/api'); global.fetch = () => { throw Error('Network prohibited') };\n${source}`)
   const chosen = install.prepare(folder, 'browse'); install.approve(chosen.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+  const opening = manager.start(owner); rememberChild(); await opening
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const wait = async (check: () => boolean): Promise<void> => {
     const deadline = performance.now() + 3000

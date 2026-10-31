@@ -19,7 +19,7 @@ async function fixture(t: TestContext, source: string) {
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     onMessage: (_owner, message) => { rememberChild(); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: (_owner, text) => { effects.push(text); throw Error('Clipboard prohibited') }, openWebURL: (_owner, url) => { effects.push(url); throw Error('Browser prohibited') } })
-  const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); if (!retirements.has(pid)) retirements.set(pid, processes.capture(pid)) } }
+  const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
   t.after(async () => { try { await manager.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } t.diagnostic(`Stopped submenu fixture groups: ${[...groups].join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'action-submenu-fixture', title: 'Offline Action Submenu', commands: [{ name: 'show', mode: 'view' }] }))

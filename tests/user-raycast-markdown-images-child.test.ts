@@ -9,6 +9,7 @@ import { stop } from 'esbuild'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
@@ -22,12 +23,13 @@ const waitFor = async (check: () => boolean, label: string): Promise<void> => {
 after(() => stop())
 
 async function fixture(t: TestContext, source: string, options: { mockFetch?: boolean; largeSvg?: string } = {}) {
+  const processes = observeSpawnedChildren(t), retirements = new Map<number, CapturedChildRetirement>()
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-markdown-images-child-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed')), owner = { webContentsId: 83 }
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
   let manager: UserRaycastManager | undefined
   t.after(async () => {
-    try { await manager?.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped Markdown-image child groups: ${[...groups].join(', ')}`) }
+    try { await manager?.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } t.diagnostic(`Stopped Markdown-image child groups: ${[...groups].join(', ')}`) }
     finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Markdown-image child root: ${root}`) }
   })
   await buildUserRaycast(runtime); mkdirSync(join(folder, 'assets'), { recursive: true })
@@ -43,11 +45,12 @@ async function fixture(t: TestContext, source: string, options: { mockFetch?: bo
     chmodSync(launcher, 0o755); nodePath = launcher
   }
   manager = new UserRaycastManager({ install, runtime, nodePath, artifact,
-    onMessage: (_owner, message) => { const pid = manager?.childPid; if (pid) groups.add(pid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message) })
+    onMessage: (_owner, message) => { rememberChild(); messages.push(message) }, onError: (_owner, error) => errors.push(error.message) })
+  const rememberChild = () => { const pid = manager?.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
   const commandSource = `global.fetch=()=>{throw Error('Network prohibited')};const React=require('react');const{Detail,List,Action,ActionPanel}=require('@raycast/api');\n${source}`
   new Script(commandSource, { filename: 'markdown-image.js' }); writeFileSync(join(folder, 'show.js'), commandSource)
   const chosen = install.prepare(folder, 'show'); install.approve(chosen.digest); install.enable()
-  const startup = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await startup
+  const startup = manager.start(owner); rememberChild(); await startup
   assert.deepEqual(errors, [])
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const images = (frame = latest()): Node[] => nodes(frame.root as Node).filter(node => node.type === 'raycast-detail-markdown-image')

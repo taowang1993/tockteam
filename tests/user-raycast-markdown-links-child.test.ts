@@ -9,6 +9,7 @@ import { stop } from 'esbuild'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage, type UserRaycastOwner } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
@@ -20,13 +21,15 @@ const waitFor = async (check: () => boolean, label: string): Promise<void> => {
 after(() => stop())
 
 async function fixture(t: TestContext, source: string, openWebURL?: (owner: UserRaycastOwner, url: string) => Promise<void> | void) {
+  const processes = observeSpawnedChildren(t), retirements = new Map<number, CapturedChildRetirement>()
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-markdown-links-child-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed')), owner = { webContentsId: 51 }
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
-    ...(openWebURL ? { openWebURL } : {}), onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message) })
+    ...(openWebURL ? { openWebURL } : {}), onMessage: (_owner, message) => { rememberChild(); messages.push(message) }, onError: (_owner, error) => errors.push(error.message) })
+  const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
   t.after(async () => {
-    try { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped Markdown-link fixture process groups: ${[...groups].join(', ')}`) }
+    try { await manager.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } t.diagnostic(`Stopped Markdown-link fixture process groups: ${[...groups].join(', ')}`) }
     finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Markdown-link fixture root: ${root}`) }
   })
   await buildUserRaycast(runtime); mkdirSync(folder)
@@ -35,7 +38,7 @@ async function fixture(t: TestContext, source: string, openWebURL?: (owner: User
   new Script(commandSource, { filename: 'markdown-links.js' })
   writeFileSync(join(folder, 'show.js'), commandSource)
   const chosen = install.prepare(folder, 'show'); install.approve(chosen.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+  const opening = manager.start(owner); rememberChild(); await opening
   assert.deepEqual(errors, [])
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const links = (frame = latest()): Node[] => nodes(frame.root as Node).filter(node => node.type === 'raycast-detail-markdown-link')

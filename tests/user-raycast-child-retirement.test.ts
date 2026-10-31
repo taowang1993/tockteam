@@ -74,6 +74,7 @@ test('spawn retirement receipts require the exact observed child, actual close a
     const firstOptions = { detached: true, stdio: 'ignore' as const }
     const first = spawnOwnedChild('/fixture/root-only', ['one'], firstOptions)
     const firstReceipt = observer.capture(first.pid)
+    assert.strictEqual(observer.capture(first.pid), firstReceipt, 'Repeated matching reuses the immutable proof')
     assert.ok(Object.isFrozen(firstReceipt))
     assert.deepEqual(Object.keys(firstReceipt).sort(), ['assertRetired', 'pid'])
     assert.throws(() => observer.capture(undefined), /valid child PID/u)
@@ -89,10 +90,13 @@ test('spawn retirement receipts require the exact observed child, actual close a
     closedButUnstopped.close()
     assert.throws(() => observer.capture(third.pid).assertRetired({ group: false }), /lacks the requested retirement proof/u)
 
+    const fourth = spawnOwnedChild('/fixture-duplicate-a', ['a'], firstOptions)
+    const fourthReceipt = observer.capture(fourth.pid)
     duplicateA.close()
-    duplicateB.close()
-    spawnOwnedChild('/fixture-duplicate-a', ['a'], firstOptions)
+    await stopOwnedChild(fourth, 0, false)
+    fourthReceipt.assertRetired({ group: false })
     spawnOwnedChild('/fixture-duplicate-b', ['b'], firstOptions)
+    duplicateB.close()
     assert.throws(() => observer.capture(504), /Multiple observed children/u)
 
     rootOnly.close()

@@ -20,7 +20,7 @@ async function fixture(t: TestContext, source: string) {
     onMessage: (_owner, message) => { rememberChild(); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: async () => { effects.push('copy'); throw Error('Native effects prohibited') }, openWebURL: async () => { effects.push('browser'); throw Error('Native effects prohibited') },
   })
-  const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); if (!retirements.has(pid)) retirements.set(pid, processes.capture(pid)) } }
+  const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
   t.after(async () => { await manager.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } assert.deepEqual(effects, []); t.diagnostic(`Stopped owned process groups: ${[...groups].join(', ')}`); rmSync(root, { recursive: true, force: true }) })
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'push-fixture', title: 'Offline Push', commands: [{ name: 'push', mode: 'view' }] }))

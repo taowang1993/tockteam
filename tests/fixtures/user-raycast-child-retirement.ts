@@ -11,7 +11,7 @@ export type CapturedChildRetirement = Readonly<{
 type Observer = Readonly<{
   capture(pid: unknown): CapturedChildRetirement
 }>
-type ChildRecord = { closed: boolean }
+type ChildRecord = { closed: boolean; receipt?: CapturedChildRetirement }
 
 const observers = new WeakMap<TestContext, Observer>()
 let activeContext: TestContext | undefined
@@ -66,7 +66,9 @@ export function observeSpawnedChildren(t: TestContext): Observer {
       const child = matches[0]!
       const record = records.get(child)
       if (!record) throw new Error('The observed child record is unavailable')
-      return Object.freeze({
+      // Validate the current PID mapping before reusing an earlier object's proof.
+      if (record.receipt) return record.receipt
+      const receipt: CapturedChildRetirement = Object.freeze({
         pid,
         assertRetired(options: Readonly<{ group?: boolean }> = { group: true }): void {
           const group = options.group ?? true
@@ -74,6 +76,8 @@ export function observeSpawnedChildren(t: TestContext): Observer {
           if (!hasOwnedChildRetired(child, { group })) throw new Error('The exact observed child lacks the requested retirement proof')
         },
       })
+      record.receipt = receipt
+      return receipt
     },
   })
   observers.set(t, observer)

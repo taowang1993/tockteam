@@ -9,6 +9,7 @@ import { Script } from 'node:vm'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
@@ -26,12 +27,14 @@ async function fixture(t: any, code: string) {
   writeFileSync(join(source, 'sections.js'), code)
   const install = new UserRaycastInstall(join(root, 'home')), candidate = install.prepare(source)
   install.approve(candidate.digest); install.enable()
+  const processes = observeSpawnedChildren(t), retirements = new Map<number, CapturedChildRetirement>()
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document, groups = new Set<number>(), owner = { webContentsId: 45 }, errors: string[] = [], requests: any[] = []
   let listener: any
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onError: (_owner, error) => errors.push(error.message), copyText: async () => { throw Error('Native effects prohibited') }, onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); listener?.(message) } })
-  const bridge = { userRaycastState: async () => ({ enabled: true, installed: true, digest: candidate.digest }), userRaycastOpen: () => manager.start(owner), userRaycastClose: () => manager.close(), userRaycastEvent: (event: any) => { requests.push(event); return manager.send(owner, event) }, onUserRaycastView: (callback: any) => { listener = callback; return () => { listener = undefined } } }
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onError: (_owner, error) => errors.push(error.message), copyText: async () => { throw Error('Native effects prohibited') }, onMessage: (_owner, message) => { rememberChild(); listener?.(message) } })
+  const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
+  const bridge = { userRaycastState: async () => ({ enabled: true, installed: true, digest: candidate.digest }), userRaycastOpen: () => { const opening = manager.start(owner); rememberChild(); return opening }, userRaycastClose: () => manager.close(), userRaycastEvent: (event: any) => { requests.push(event); return manager.send(owner, event) }, onUserRaycastView: (callback: any) => { listener = callback; return () => { listener = undefined } } }
   const view = createUserRaycastView(document, bridge as any, () => {}); document.body.append(view.element)
-  t.after(async () => { await manager.close(); view.dispose(); dom.window.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), (e: any) => e.code === 'ESRCH'); rmSync(root, { recursive: true, force: true }); console.log('Stopped presentation public groups: ' + [...groups].join(',')) })
+  t.after(async () => { await manager.close(); view.dispose(); dom.window.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } rmSync(root, { recursive: true, force: true }); console.log('Stopped presentation public groups: ' + [...groups].join(',')) })
   await wait(() => Boolean(document.querySelector('[data-user-raycast-action="open"]')))
   const open = () => document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click()
   const action = (title: string) => { const control = Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find(button => button.textContent === title); assert.ok(control); control.click() }

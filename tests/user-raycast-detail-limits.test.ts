@@ -8,6 +8,7 @@ import { stop } from 'esbuild'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const node = (type: string, props = {}, children: Array<Node | string> = []): Node => ({ type, props, children })
@@ -16,15 +17,17 @@ const metadata = (children: Node[]) => node('raycast-detail-metadata', {}, child
 const detail = (children: Node[] = [], props = {}) => node('raycast-detail', { markdown: 'Body', ...props }, children)
 after(() => stop())
 async function open(t: TestContext, tree: Node, publicExpression?: string) {
+  const processes = observeSpawnedChildren(t), retirements = new Map<number, CapturedChildRetirement>()
   const root = mkdtempSync(join(tmpdir(), 'tockteam-detail-limits-')), runtime = join(root, 'host'), source = join(root, 'source')
   const install = new UserRaycastInstall(join(root, 'installed')), groups = new Set<number>()
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: () => {}, copyText: () => { throw Error('Native effects prohibited') } })
-  t.after(async () => { try { await manager.close(); assert.equal(groups.size, 1, 'The fixture child must be recorded'); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Observed stopped fixture groups: ${[...groups].join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: () => rememberChild(), copyText: () => { throw Error('Native effects prohibited') } })
+  const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
+  t.after(async () => { try { await manager.close(); assert.equal(groups.size, 1, 'The fixture child must be recorded'); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } t.diagnostic(`Observed stopped fixture groups: ${[...groups].join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
   await buildUserRaycast(runtime); mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'detail-limits', title: 'Offline Detail Limits', commands: [{ name: 'show', mode: 'view' }] }))
   writeFileSync(join(source, 'show.js'), `const React = require('react'); const { Detail } = require('@raycast/api'); global.fetch = () => { throw Error('Network prohibited') }; const host = n => typeof n === 'string' ? n : React.createElement(n.type, n.props, ...n.children.map(host)); exports.default = () => ${publicExpression ?? `host(${JSON.stringify(tree)})`};`)
   const candidate = install.prepare(source, 'show'); install.approve(candidate.digest); install.enable()
-  const opening = manager.start({ webContentsId: 17 }); if (manager.childPid) groups.add(manager.childPid); await opening
+  const opening = manager.start({ webContentsId: 17 }); rememberChild(); await opening
   return manager
 }
 
