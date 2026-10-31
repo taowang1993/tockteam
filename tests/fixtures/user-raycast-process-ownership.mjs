@@ -109,6 +109,14 @@ async function makeHarness(scenario = {}) {
       if (scenario.foreignGroup) rows.push({ pid: 43000, ppid: 40000, pgid: groupPid, uid: 501, lstart: 'Fri Oct 31 19:00:00 2026', sess: 'd4e5f6' })
       if (scenario.reuseRootPid) rows.push({ pid: groupPid, ppid: 40000, pgid: groupPid, uid: 502, lstart: 'Fri Oct 31 19:00:00 2026', sess: 'd4e5f6' })
       if (scenario.groupChangedAfterRootKill) { const row = rows.find(row => row.pid === 42001); if (row) { row.pgid = 43000; row.sess = 'd4e5f6' } }
+      if (scenario.memberBirthUnavailable || scenario.memberKnownReuseOutsideGroup) {
+        const row = rows.find(row => row.pid === 42001)
+        if (row) {
+          row.pgid = 43000; row.sess = 'd4e5f6'
+          row.lstart = scenario.memberBirthUnavailable ? '-' : 'Fri Oct 31 19:01:00 2026'
+          if (scenario.memberKnownReuseOutsideGroup) { row.uid = 502; row.ppid = 41000 }
+        }
+      }
       if (scenario.reuseDescendantAfterRootKill) {
         const descendantIndex = rows.findIndex(row => row.pid === 42001)
         if (descendantIndex >= 0) rows.splice(descendantIndex, 1)
@@ -129,7 +137,7 @@ async function makeHarness(scenario = {}) {
     child = new FakeChild()
     if (scenario.spawnFailure) { queueMicrotask(() => { child.emit('error', Error('Tool was not found')); child.finish(-2) }); return child }
     rows.push({ pid: groupPid, ppid: 41000, pgid: groupPid, uid: 501, lstart: 'Fri Oct 31 18:00:00 2026', sess: 'a1b2c3' })
-    if (scenario.descendant || scenario.reuseDescendantAfterRootKill || scenario.groupChangedAfterRootKill) rows.push({ pid: 42001, ppid: groupPid, pgid: groupPid, uid: 501, lstart: 'Fri Oct 31 18:01:00 2026', sess: 'a1b2c3' })
+    if (scenario.descendant || scenario.reuseDescendantAfterRootKill || scenario.groupChangedAfterRootKill || scenario.memberBirthUnavailable || scenario.memberKnownReuseOutsideGroup) rows.push({ pid: 42001, ppid: groupPid, pgid: groupPid, uid: 501, lstart: 'Fri Oct 31 18:01:00 2026', sess: 'a1b2c3' })
     if (scenario.complete !== false) queueMicrotask(() => child.finish(0, null))
     return child
   }
@@ -356,4 +364,28 @@ test('a census deadline retains its actual query slot until close and fences rep
     assert.equal(h.events.includes('lease.release'), false)
     assert.equal(h.numericCalls.length, 0)
   }
+})
+
+test('a captured PID with unavailable birth outside its original group remains uncertain custody', async () => {
+  const h = await makeHarness({ memberBirthUnavailable: true, complete: false })
+  const owner = h.api.createUserRaycastBuildToolOwner({ lease: makeLease(h.events), launch: h.launch })
+  const running = owner.run(request())
+  await assert.rejects(owner.close())
+  await assert.rejects(running)
+  assert.ok(h.rows.some(row => row.pid === 42001 && row.lstart === '-'))
+  assert.equal(h.numericCalls.length, 0, 'Unavailable identity cannot authorize a signal')
+  assert.equal(h.events.includes('writer.stopped'), false)
+  assert.equal(h.events.includes('lease.release'), false)
+})
+
+test('a captured PID reused with a known different birth outside its original group is never adopted', async () => {
+  const h = await makeHarness({ memberKnownReuseOutsideGroup: true, complete: false })
+  const owner = h.api.createUserRaycastBuildToolOwner({ lease: makeLease(h.events), launch: h.launch })
+  const running = owner.run(request())
+  await owner.close()
+  await assert.rejects(running)
+  assert.ok(h.rows.some(row => row.pid === 42001 && row.uid === 502))
+  assert.equal(h.numericCalls.length, 0, 'A different lifetime cannot inherit signal authority')
+  assert.ok(h.events.includes('writer.stopped'))
+  assert.ok(h.events.includes('lease.release'))
 })

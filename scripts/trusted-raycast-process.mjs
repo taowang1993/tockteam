@@ -180,7 +180,10 @@ export function stopOwnedChild(child, graceMs = 500, group = false) {
     if (!await waitClosed(owned, 2000)) errors.push(Error('Trusted command did not close'))
     if (registeredGroup) {
       const final = await observe()
-      if (final && ([...owned.members.values()].some(saved => final.get(saved.pid)?.birth === saved.birth)
+      if (final && ([...owned.members.values()].some(saved => {
+        const current = final.get(saved.pid)
+        return current !== undefined && (!current.birth || current.birth === saved.birth)
+      })
         || [...final.values()].some(row => row.pgid === child.pid))) errors.push(Error('Trusted command descendants did not stop or their ownership is unknown'))
     }
     if (errors.length) throw new AggregateError(errors, 'Trusted command cleanup did not finish')
