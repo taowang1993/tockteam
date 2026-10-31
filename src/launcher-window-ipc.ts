@@ -1,4 +1,5 @@
 import type { IpcMain } from 'electron'
+import { types } from 'node:util'
 import { isLauncherExtensionId, type LauncherExtensionId } from './launcher-extension-settings.ts'
 import type { TrustedRaycastSettings } from './trusted-raycast-settings.ts'
 import { TRUSTED_SETTINGS_CHANNELS, parseTrustedSettingsId, parseTrustedSettingsUpdate, parseTrustedSettingsResult, parseTrustedSettingsSnapshot } from './trusted-raycast-settings-contract.ts'
@@ -49,14 +50,20 @@ function registerOwnedHandler(
 ): () => void {
   const handlers = ownedHandlers.get(ipcMain) ?? new Map<string, LauncherIpcHandler>()
   if (handlers.has(channel)) throw new Error(`Launcher IPC channel is already registered: ${channel}`)
-  ipcMain.handle(channel, handler)
-  handlers.set(channel, handler)
-  ownedHandlers.set(ipcMain, handlers)
   let disposed = false
+  const invoke: LauncherIpcHandler = (...args) => {
+    if (disposed) throw new Error('Launcher IPC handler is closed and unavailable')
+    return handler(...args)
+  }
+  const ownedHandler: LauncherIpcHandler = types.isAsyncFunction(handler) ? async (...args) => invoke(...args) : invoke
+  try { ipcMain.handle(channel, ownedHandler) }
+  catch (error) { disposed = true; throw error }
+  handlers.set(channel, ownedHandler)
+  ownedHandlers.set(ipcMain, handlers)
   return () => {
     if (disposed) return
     disposed = true
-    if (handlers.get(channel) !== handler) return
+    if (handlers.get(channel) !== ownedHandler) return
     handlers.delete(channel)
     ipcMain.removeHandler(channel)
   }
