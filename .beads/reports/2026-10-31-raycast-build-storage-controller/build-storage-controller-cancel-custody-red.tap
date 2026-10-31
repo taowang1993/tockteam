@@ -1,0 +1,128 @@
+TAP version 13
+# Subtest: failed unmoved cancellation never retries past a newly appeared holding path
+    # Subtest: preserved followed by remove
+    not ok 1 - preserved followed by remove
+      ---
+      duration_ms: 106.812792
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:117'
+      failureType: 'testCodeFailure'
+      error: 'Missing expected rejection.'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      operator: 'rejects'
+      stack: |-
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:61:29)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: preserved followed by close
+    not ok 2 - preserved followed by close
+      ---
+      duration_ms: 95.349041
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:117'
+      failureType: 'testCodeFailure'
+      error: "ENOENT: no such file or directory, open '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-storage-controller-lifecycle-oENEaP/registry/recovery-claim-ffa7589b90b57f451149aa128a9e02d2.json'"
+      code: 'ENOENT'
+      stack: |-
+        Object.openSync (node:fs:622:18)
+        readFileSync (node:fs:488:35)
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:63:22)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: release followed by remove
+    not ok 3 - release followed by remove
+      ---
+      duration_ms: 104.788958
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:117'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /unavailable|busy|ownership|cleanup|Fixture/u. Input:
+        
+        'AggregateError: Build removal and claim retirement failed'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+      error: 'Build removal and claim retirement failed'
+      stack: |-
+        file:///Users/taowang/projects/tockteam/src/user-raycast-build-storage-controller.ts:137:65
+        async file:///Users/taowang/projects/tockteam/src/user-raycast-build-storage-controller.ts:78:33
+        async waitForActual (node:assert:646:5)
+        async strict.rejects (node:assert:769:25)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:55:7)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      operator: 'rejects'
+      stack: |-
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:55:7)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: release followed by close
+    not ok 4 - release followed by close
+      ---
+      duration_ms: 120.014959
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:117'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /unavailable|busy|ownership|cleanup|Fixture/u. Input:
+        
+        'AggregateError: Build removal and claim retirement failed'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+      error: 'Build removal and claim retirement failed'
+      stack: |-
+        file:///Users/taowang/projects/tockteam/src/user-raycast-build-storage-controller.ts:137:65
+        async file:///Users/taowang/projects/tockteam/src/user-raycast-build-storage-controller.ts:78:33
+        async waitForActual (node:assert:646:5)
+        async strict.rejects (node:assert:769:25)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:55:7)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      operator: 'rejects'
+      stack: |-
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:55:7)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    1..4
+not ok 1 - failed unmoved cancellation never retries past a newly appeared holding path
+  ---
+  duration_ms: 427.679459
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:32:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 492.721917

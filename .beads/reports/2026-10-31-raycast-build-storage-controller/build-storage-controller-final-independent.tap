@@ -1,0 +1,426 @@
+TAP version 13
+# Subtest: a re-entering callback cannot borrow another operation coordination capability
+ok 1 - a re-entering callback cannot borrow another operation coordination capability
+  ---
+  duration_ms: 125.692625
+  type: 'test'
+  ...
+# Subtest: the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+ok 2 - the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+  ---
+  duration_ms: 323.062792
+  type: 'test'
+  ...
+# Subtest: close owns preparation before its first await and leaves an unstarted claim cancellable
+ok 3 - close owns preparation before its first await and leaves an unstarted claim cancellable
+  ---
+  duration_ms: 159.989125
+  type: 'test'
+  ...
+# Subtest: a synchronous launch failure acknowledges no child without sending GO
+ok 4 - a synchronous launch failure acknowledges no child without sending GO
+  ---
+  duration_ms: 176.801833
+  type: 'test'
+  ...
+# Subtest: an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+ok 5 - an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+  ---
+  duration_ms: 180.843583
+  type: 'test'
+  ...
+# Subtest: workspace changes after launch cannot bypass stopping the retained child
+ok 6 - workspace changes after launch cannot bypass stopping the retained child
+  ---
+  duration_ms: 146.3265
+  type: 'test'
+  ...
+# Subtest: missing pipes after a returned handle still stop it without falsely acknowledging no child
+ok 7 - missing pipes after a returned handle still stop it without falsely acknowledging no child
+  ---
+  duration_ms: 162.697959
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for retries and keep the actor running until closure succeeds
+ok 8 - failed stops retain the exact child for retries and keep the actor running until closure succeeds
+  ---
+  duration_ms: 257.188792
+  type: 'test'
+  ...
+# Subtest: close waits for the actual stop, closes pipes promptly and rejects concurrent work
+ok 9 - close waits for the actual stop, closes pipes promptly and rejects concurrent work
+  ---
+  duration_ms: 251.544125
+  type: 'test'
+  ...
+# Subtest: a changed workspace during asynchronous cleanup rejects the previous successful response
+ok 10 - a changed workspace during asynchronous cleanup rejects the previous successful response
+  ---
+  duration_ms: 219.927042
+  type: 'test'
+  ...
+# Subtest: forged response correlations fail while the known child and actor still close
+ok 11 - forged response correlations fail while the known child and actor still close
+  ---
+  duration_ms: 711.67625
+  type: 'test'
+  ...
+# Subtest: oversized output closes bounded pipes and retains a failed-stop handle for retry
+ok 12 - oversized output closes bounded pipes and retains a failed-stop handle for retry
+  ---
+  duration_ms: 208.680542
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker is never signalled through any saved numeric identifier
+ok 13 - an already-closed fixed worker is never signalled through any saved numeric identifier
+  ---
+  duration_ms: 249.025541
+  type: 'test'
+  ...
+# Subtest: a stop callback cannot acknowledge a running actor without the actual close event
+ok 14 - a stop callback cannot acknowledge a running actor without the actual close event
+  ---
+  duration_ms: 2206.452458
+  type: 'test'
+  ...
+# Subtest: the Host deadline retires an actual unresponsive first-party child before rejecting
+ok 15 - the Host deadline retires an actual unresponsive first-party child before rejecting
+  ---
+  duration_ms: 2078.047042
+  type: 'test'
+  ...
+# Subtest: retained children keep an error listener alive through failed-stop retries
+ok 16 - retained children keep an error listener alive through failed-stop retries
+  ---
+  duration_ms: 112.948666
+  type: 'test'
+  ...
+# Subtest: the actual packaged worker and owner complete the fresh admission and terminal journal flow
+ok 17 - the actual packaged worker and owner complete the fresh admission and terminal journal flow
+  ---
+  duration_ms: 177.0415
+  type: 'test'
+  ...
+# Subtest: retirement requires an active stopped actor, source absence, and the original fixed holding path
+ok 18 - retirement requires an active stopped actor, source absence, and the original fixed holding path
+  ---
+  duration_ms: 971.729167
+  type: 'test'
+  ...
+# Subtest: reappeared source paths, dangling links, and holding canaries refuse retirement without mutation
+ok 19 - reappeared source paths, dangling links, and holding canaries refuse retirement without mutation
+  ---
+  duration_ms: 558.567584
+  type: 'test'
+  ...
+# Subtest: identical-byte entry, claim, and actor replacements cannot be adopted by retirement
+ok 20 - identical-byte entry, claim, and actor replacements cannot be adopted by retirement
+  ---
+  duration_ms: 1154.2555
+  type: 'test'
+  ...
+# Subtest: an unexpected original entry member blocks retirement and remains intact
+ok 21 - an unexpected original entry member blocks retirement and remains intact
+  ---
+  duration_ms: 201.992417
+  type: 'test'
+  ...
+# Subtest: partial entry retirement fences ordinary cancel until the same claim can retry
+ok 22 - partial entry retirement fences ordinary cancel until the same claim can retry
+  ---
+  duration_ms: 292.586542
+  type: 'test'
+  ...
+# Subtest: completed retirement removes only its exact metadata and repeated calls do not remove a replacement
+ok 23 - completed retirement removes only its exact metadata and repeated calls do not remove a replacement
+  ---
+  duration_ms: 257.959167
+  type: 'test'
+  ...
+# Subtest: a failed entry sync after successful unlink resumes from the retained remaining set
+ok 24 - a failed entry sync after successful unlink resumes from the retained remaining set
+  ---
+  duration_ms: 341.359958
+  type: 'test'
+  ...
+# Subtest: successful entry rmdir is retained before its failed parent sync and can retry without a new entry
+ok 25 - successful entry rmdir is retained before its failed parent sync and can retry without a new entry
+  ---
+  duration_ms: 330.332208
+  type: 'test'
+  ...
+# Subtest: a recreated entry after failed parent sync is preserved and keeps the original claim fence
+ok 26 - a recreated entry after failed parent sync is preserved and keeps the original claim fence
+  ---
+  duration_ms: 297.918292
+  type: 'test'
+  ...
+# Subtest: an unlink that succeeds and then throws remains ambiguous and cannot adopt missing metadata
+ok 27 - an unlink that succeeds and then throws remains ambiguous and cannot adopt missing metadata
+  ---
+  duration_ms: 244.901584
+  type: 'test'
+  ...
+# Subtest: an entry rmdir that succeeds then throws never grants actor or claim retirement on retry
+ok 28 - an entry rmdir that succeeds then throws never grants actor or claim retirement on retry
+  ---
+  duration_ms: 286.721833
+  type: 'test'
+  ...
+# Subtest: a holding folder reappearing during entry retirement stops subsequent metadata deletion
+ok 29 - a holding folder reappearing during entry retirement stops subsequent metadata deletion
+  ---
+  duration_ms: 264.191083
+  type: 'test'
+  ...
+# Subtest: a holding folder reappearing during actor retirement keeps the remaining actor files and claim
+ok 30 - a holding folder reappearing during actor retirement keeps the remaining actor files and claim
+  ---
+  duration_ms: 303.045333
+  type: 'test'
+  ...
+# Subtest: a terminal claim-unlink sync retry never removes a newer claim at the same path
+ok 31 - a terminal claim-unlink sync retry never removes a newer claim at the same path
+  ---
+  duration_ms: 324.5215
+  type: 'test'
+  ...
+# Subtest: confirmed fixed-worker removal retires only its original entry, actor and claim metadata
+ok 32 - confirmed fixed-worker removal retires only its original entry, actor and claim metadata
+  ---
+  duration_ms: 644.922917
+  type: 'test'
+  ...
+# Subtest: build activity blocks removal before claim or owner creation
+ok 33 - build activity blocks removal before claim or owner creation
+  ---
+  duration_ms: 88.262917
+  type: 'test'
+  ...
+# Subtest: present or unknown owner probes preserve the record without creating a recovery owner
+ok 34 - present or unknown owner probes preserve the record without creating a recovery owner
+  ---
+  duration_ms: 131.251583
+  type: 'test'
+  ...
+# Subtest: a changed record while the local presence probe is pending is rechecked before claim
+ok 35 - a changed record while the local presence probe is pending is rechecked before claim
+  ---
+  duration_ms: 52.418042
+  type: 'test'
+  ...
+# Subtest: the operation reservation is synchronous and measure snapshots IDs until owner close completes
+ok 36 - the operation reservation is synchronous and measure snapshots IDs until owner close completes
+  ---
+  duration_ms: 83.713542
+  type: 'test'
+  ...
+# Subtest: malformed measure selectors reject without constructing a worker owner or running getters
+ok 37 - malformed measure selectors reject without constructing a worker owner or running getters
+  ---
+  duration_ms: 73.066792
+  type: 'test'
+  ...
+# Subtest: close aborts a pending presence classification without creating a recovery worker
+ok 38 - close aborts a pending presence classification without creating a recovery worker
+  ---
+  duration_ms: 54.670833
+  type: 'test'
+  ...
+# Subtest: confirmed removal retires its metadata and waits for owner disposal before publishing
+ok 39 - confirmed removal retires its metadata and waits for owner disposal before publishing
+  ---
+  duration_ms: 270.042208
+  type: 'test'
+  ...
+# Subtest: failed owner close retains global busy state until controller close retries it
+ok 40 - failed owner close retains global busy state until controller close retries it
+  ---
+  duration_ms: 255.111584
+  type: 'test'
+  ...
+# Subtest: a preserved removal cancels its claim and retains original workspace metadata
+ok 41 - a preserved removal cancels its claim and retains original workspace metadata
+  ---
+  duration_ms: 237.748666
+  type: 'test'
+  ...
+# Subtest: stale caller after confirmed removal rejects projection but still retires the exact metadata
+ok 42 - stale caller after confirmed removal rejects projection but still retires the exact metadata
+  ---
+  duration_ms: 257.614459
+  type: 'test'
+  ...
+# Subtest: an existing retained claim blocks this ID without creating another recovery owner
+ok 43 - an existing retained claim blocks this ID without creating another recovery owner
+  ---
+  duration_ms: 132.214083
+  type: 'test'
+  ...
+# Subtest: failed unmoved cancellation never retries past a newly appeared holding path
+    # Subtest: preserved followed by remove
+    ok 1 - preserved followed by remove
+      ---
+      duration_ms: 227.176291
+      type: 'test'
+      ...
+    # Subtest: preserved followed by close
+    ok 2 - preserved followed by close
+      ---
+      duration_ms: 227.53675
+      type: 'test'
+      ...
+    # Subtest: release followed by remove
+    ok 3 - release followed by remove
+      ---
+      duration_ms: 214.653208
+      type: 'test'
+      ...
+    # Subtest: release followed by close
+    ok 4 - release followed by close
+      ---
+      duration_ms: 208.992666
+      type: 'test'
+      ...
+    1..4
+ok 44 - failed unmoved cancellation never retries past a newly appeared holding path
+  ---
+  duration_ms: 879.142084
+  type: 'test'
+  ...
+# Subtest: confirmed removed metadata can retry a failed sync through its original claim without a second worker
+ok 45 - confirmed removed metadata can retry a failed sync through its original claim without a second worker
+  ---
+  duration_ms: 207.036875
+  type: 'test'
+  ...
+# Subtest: an unknown moved result keeps its claim and refuses another removal while inventory stays readable
+ok 46 - an unknown moved result keeps its claim and refuses another removal while inventory stays readable
+  ---
+  duration_ms: 138.477875
+  type: 'test'
+  ...
+# Subtest: a recovery owner factory failure releases its unstarted claim before a later explicit retry
+ok 47 - a recovery owner factory failure releases its unstarted claim before a later explicit retry
+  ---
+  duration_ms: 151.675625
+  type: 'test'
+  ...
+# Subtest: build and caller changes during pre-claim classification prevent claim creation
+    # Subtest: build
+    ok 1 - build
+      ---
+      duration_ms: 13.99925
+      type: 'test'
+      ...
+    # Subtest: caller
+    ok 2 - caller
+      ---
+      duration_ms: 16.376333
+      type: 'test'
+      ...
+    1..2
+ok 48 - build and caller changes during pre-claim classification prevent claim creation
+  ---
+  duration_ms: 30.600125
+  type: 'test'
+  ...
+# Subtest: shutdown coalesces owner disposal while draining a canceled measurement
+ok 49 - shutdown coalesces owner disposal while draining a canceled measurement
+  ---
+  duration_ms: 22.518
+  type: 'test'
+  ...
+# Subtest: inventory pagination stays at thirty-two opaque rows and never projects host evidence
+ok 50 - inventory pagination stays at thirty-two opaque rows and never projects host evidence
+  ---
+  duration_ms: 704.028542
+  type: 'test'
+  ...
+# Subtest: the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+ok 51 - the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+  ---
+  duration_ms: 621.552583
+  type: 'test'
+  ...
+# Subtest: the real fixed worker counts a private recorded tree and its actual group is stopped
+ok 52 - the real fixed worker counts a private recorded tree and its actual group is stopped
+  ---
+  duration_ms: 89.158167
+  type: 'test'
+  ...
+# Subtest: close owns preparation before the first await and rejects further work without spawning
+ok 53 - close owns preparation before the first await and rejects further work without spawning
+  ---
+  duration_ms: 48.629125
+  type: 'test'
+  ...
+# Subtest: invalid and unknown IDs never spawn and uncertain records stay unavailable
+ok 54 - invalid and unknown IDs never spawn and uncertain records stay unavailable
+  ---
+  duration_ms: 41.409
+  type: 'test'
+  ...
+# Subtest: cancel waits for the actual child stop even after its folder marker changes
+ok 55 - cancel waits for the actual child stop even after its folder marker changes
+  ---
+  duration_ms: 35.605042
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for close retries and block another scan
+ok 56 - failed stops retain the exact child for close retries and block another scan
+  ---
+  duration_ms: 33.506166
+  type: 'test'
+  ...
+# Subtest: oversized output closes both read pipes while a failed stop remains retained
+ok 57 - oversized output closes both read pipes while a failed stop remains retained
+  ---
+  duration_ms: 28.540959
+  type: 'test'
+  ...
+# Subtest: forged responses are rejected and still stop the owned handle
+ok 58 - forged responses are rejected and still stop the owned handle
+  ---
+  duration_ms: 36.323792
+  type: 'test'
+  ...
+# Subtest: ownership changed during cleanup cannot publish a successful measurement
+ok 59 - ownership changed during cleanup cannot publish a successful measurement
+  ---
+  duration_ms: 22.421416
+  type: 'test'
+  ...
+# Subtest: target count is captured and bounded before inspecting proxy-backed input arrays
+ok 60 - target count is captured and bounded before inspecting proxy-backed input arrays
+  ---
+  duration_ms: 25.077166
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker never receives signals through its former numeric group
+ok 61 - an already-closed fixed worker never receives signals through its former numeric group
+  ---
+  duration_ms: 34.0325
+  type: 'test'
+  ...
+# Subtest: the Host deadline stops an owned unresponsive first-party worker before returning
+ok 62 - the Host deadline stops an owned unresponsive first-party worker before returning
+  ---
+  duration_ms: 2043.020667
+  type: 'test'
+  ...
+# Subtest: retained storage children keep an error listener alive through failed-stop retries
+ok 63 - retained storage children keep an error listener alive through failed-stop retries
+  ---
+  duration_ms: 20.0175
+  type: 'test'
+  ...
+1..63
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7705.2475

@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: failed unmoved cancellation never retries past a newly appeared holding path
+    # Subtest: preserved followed by remove
+    not ok 1 - preserved followed by remove
+      ---
+      duration_ms: 106.940666
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:117'
+      failureType: 'testCodeFailure'
+      error: 'Missing expected rejection.'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      operator: 'rejects'
+      stack: |-
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:61:29)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: preserved followed by close
+    not ok 2 - preserved followed by close
+      ---
+      duration_ms: 126.466167
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:117'
+      failureType: 'testCodeFailure'
+      error: "ENOENT: no such file or directory, open '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-storage-controller-lifecycle-5WOZ7Z/registry/recovery-claim-34184959a277a666e854497a1cd75865.json'"
+      code: 'ENOENT'
+      stack: |-
+        Object.openSync (node:fs:622:18)
+        readFileSync (node:fs:488:35)
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:63:22)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: release followed by remove
+    not ok 3 - release followed by remove
+      ---
+      duration_ms: 197.2205
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:117'
+      failureType: 'testCodeFailure'
+      error: "ENOENT: no such file or directory, open '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-storage-controller-lifecycle-gYigip/registry/recovery-claim-75f52b183dad3a78a8d150b93464c0a3.json'"
+      code: 'ENOENT'
+      stack: |-
+        Object.openSync (node:fs:622:18)
+        readFileSync (node:fs:488:35)
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:63:22)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: release followed by close
+    not ok 4 - release followed by close
+      ---
+      duration_ms: 111.755875
+      type: 'test'
+      location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:117'
+      failureType: 'testCodeFailure'
+      error: "ENOENT: no such file or directory, open '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-storage-controller-lifecycle-qHrCWI/registry/recovery-claim-4f4f978a3be5606eb9b3d6a68b636fcb.json'"
+      code: 'ENOENT'
+      stack: |-
+        Object.openSync (node:fs:622:18)
+        readFileSync (node:fs:488:35)
+        TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:63:22)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:33:109)
+        async Test.run (node:internal/test_runner/test:1404:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    1..4
+not ok 1 - failed unmoved cancellation never retries past a newly appeared holding path
+  ---
+  duration_ms: 543.034959
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-storage-controller-lifecycle.test.ts:32:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 604.480417

@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: build activity blocks removal before claim or owner creation
+ok 1 - build activity blocks removal before claim or owner creation
+  ---
+  duration_ms: 44.553292
+  type: 'test'
+  ...
+# Subtest: present or unknown owner probes preserve the record without creating a recovery owner
+ok 2 - present or unknown owner probes preserve the record without creating a recovery owner
+  ---
+  duration_ms: 63.228042
+  type: 'test'
+  ...
+# Subtest: a changed record while the local presence probe is pending is rechecked before claim
+ok 3 - a changed record while the local presence probe is pending is rechecked before claim
+  ---
+  duration_ms: 15.99
+  type: 'test'
+  ...
+# Subtest: the operation reservation is synchronous and measure snapshots IDs until owner close completes
+ok 4 - the operation reservation is synchronous and measure snapshots IDs until owner close completes
+  ---
+  duration_ms: 34.0085
+  type: 'test'
+  ...
+# Subtest: malformed measure selectors reject without constructing a worker owner or running getters
+ok 5 - malformed measure selectors reject without constructing a worker owner or running getters
+  ---
+  duration_ms: 36.608208
+  type: 'test'
+  ...
+# Subtest: close aborts a pending presence classification without creating a recovery worker
+ok 6 - close aborts a pending presence classification without creating a recovery worker
+  ---
+  duration_ms: 25.915833
+  type: 'test'
+  ...
+# Subtest: confirmed removal retires its metadata and waits for owner disposal before publishing
+ok 7 - confirmed removal retires its metadata and waits for owner disposal before publishing
+  ---
+  duration_ms: 156.352458
+  type: 'test'
+  ...
+# Subtest: failed owner close retains global busy state until controller close retries it
+ok 8 - failed owner close retains global busy state until controller close retries it
+  ---
+  duration_ms: 143.369333
+  type: 'test'
+  ...
+# Subtest: a preserved removal cancels its claim and retains original workspace metadata
+ok 9 - a preserved removal cancels its claim and retains original workspace metadata
+  ---
+  duration_ms: 109.975125
+  type: 'test'
+  ...
+# Subtest: stale caller after confirmed removal rejects projection but still retires the exact metadata
+ok 10 - stale caller after confirmed removal rejects projection but still retires the exact metadata
+  ---
+  duration_ms: 118.165584
+  type: 'test'
+  ...
+# Subtest: an existing retained claim blocks this ID without creating another recovery owner
+ok 11 - an existing retained claim blocks this ID without creating another recovery owner
+  ---
+  duration_ms: 56.0285
+  type: 'test'
+  ...
+# Subtest: the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+ok 12 - the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+  ---
+  duration_ms: 541.722833
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 875.589833

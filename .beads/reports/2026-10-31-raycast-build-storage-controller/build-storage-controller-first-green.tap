@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+ok 1 - the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+  ---
+  duration_ms: 446.125041
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 521.176917

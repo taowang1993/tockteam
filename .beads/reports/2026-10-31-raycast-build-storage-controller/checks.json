@@ -1,0 +1,167 @@
+{
+  "productionCheckpoint": "51a3ef8188ecbfc145a933db7d82ebc5fc6d56f9",
+  "executionCheckpoint": "55ebe5a4d2f6eff0e1f0e2aa0ef4761bef39bae5",
+  "confirmedFindings": 1,
+  "remainingConfirmedFindings": 0,
+  "parent": {
+    "head": "55ebe5a4d2f6eff0e1f0e2aa0ef4761bef39bae5",
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-storage-controller.test.ts tests/user-raycast-build-storage-controller-boundaries.test.ts tests/user-raycast-build-storage-controller-lifecycle.test.ts tests/user-raycast-build-retirement.test.ts tests/user-raycast-build-retirement-boundaries.test.ts tests/user-raycast-build-retirement-failures.test.ts tests/user-raycast-build-removal.test.ts tests/user-raycast-build-removal-guards.test.ts tests/user-raycast-build-removal-phases.test.ts tests/user-raycast-build-removal-protocol.test.ts tests/user-raycast-build-removal-owner-boundaries.test.ts tests/user-raycast-build-removal-readiness.test.ts tests/user-raycast-build-removal-failures.test.ts tests/user-raycast-build-removal-preflight.test.ts tests/user-raycast-build-removal-custody.test.ts tests/user-raycast-build-recovery-moved.test.ts tests/user-raycast-build-recovery-moved-boundaries.test.ts tests/user-raycast-build-recovery-owner.test.ts tests/user-raycast-build-recovery-worker.test.ts tests/user-raycast-build-recovery-protocol.test.ts tests/user-raycast-build-recovery-admission.test.ts tests/user-raycast-build-recovery-actor.test.ts tests/user-raycast-build-recovery-actor-failures.test.ts tests/user-raycast-build-recovery-coordination.test.ts tests/user-raycast-build-recovery-claims.test.ts tests/user-raycast-build-recovery-claim-failures.test.ts tests/user-raycast-build-recovery-inspection.test.ts tests/user-raycast-build-presence.test.ts tests/user-raycast-build-inspection.test.ts tests/user-raycast-build-storage-packaging.test.ts tests/user-raycast-build-storage-protocol.test.ts tests/user-raycast-build-storage-walk.test.ts tests/user-raycast-build-storage-owner.test.ts tests/user-raycast-build-storage-worker.test.ts tests/user-raycast-build-inventory.test.ts tests/user-raycast-build-inventory-boundaries.test.ts tests/user-raycast-build-recovery.test.ts tests/user-raycast-build-workspaces.test.ts tests/user-raycast-build-workspace-ownership.test.ts tests/user-raycast-build-activity.test.ts tests/user-raycast-build-activity-boundaries.test.ts tests/user-raycast-build-activity-write-failure.test.ts tests/user-raycast-build.test.ts tests/user-raycast-build-tool-owner.test.ts tests/user-raycast-build-tool-owner-boundaries.test.ts tests/user-raycast-build-tool-owner-regressions.test.ts tests/user-raycast-build-tool-process.test.ts tests/user-raycast-source-build.test.ts tests/user-raycast-build-main.test.ts tests/user-raycast-build-main-boundaries.test.ts tests/user-raycast-build-main-source.test.ts",
+    "selectors": 51,
+    "exitCode": 0,
+    "signal": null,
+    "source": "src/user-raycast-build-storage-controller.ts",
+    "sha256": "8cb81ef1755e13939b6cb0913b8b7adeb4f25ba201c437baae6444c37691063e",
+    "tests": 293,
+    "pass": 293,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "raw": "build-storage-controller-final-parent.tap"
+  },
+  "independent": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-storage-controller.test.ts tests/user-raycast-build-storage-controller-boundaries.test.ts tests/user-raycast-build-storage-controller-lifecycle.test.ts tests/user-raycast-build-retirement.test.ts tests/user-raycast-build-retirement-boundaries.test.ts tests/user-raycast-build-retirement-failures.test.ts tests/user-raycast-build-storage-owner.test.ts tests/user-raycast-build-recovery-owner.test.ts tests/user-raycast-build-recovery-coordination.test.ts",
+    "selectors": 9,
+    "tests": 69,
+    "pass": 69,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "allThreeReviewReferences": true,
+    "raw": "build-storage-controller-final-independent.tap"
+  },
+  "typecheck": {
+    "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+    "exitCode": 0,
+    "raw": "build-storage-controller-lifecycle-types.txt"
+  },
+  "protectedPins": [
+    {
+      "path": "src/main.ts",
+      "bytes": 309845,
+      "sha256": "93c88f081f62a0efadf03853b8543df6ea94e77135363f8ce80760fe39f5edff"
+    },
+    {
+      "path": ".stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+      "bytes": 792583,
+      "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70"
+    },
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 61012,
+      "sha256": "df60f5e860bc0104fa174f53c9b57e68d00a3ad865ccf2f20566fb580962b214"
+    }
+  ],
+  "pins": [
+    {
+      "path": "src/user-raycast-build-storage-controller.ts",
+      "bytes": 11094,
+      "sha256": "8cb81ef1755e13939b6cb0913b8b7adeb4f25ba201c437baae6444c37691063e",
+      "snapshot": "pins/src__user-raycast-build-storage-controller.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-controller.test.ts",
+      "bytes": 4407,
+      "sha256": "010593d7bbd833871db71cd2c4c0ea27bb6557557a6811bc1e4ca6f356df7f55",
+      "snapshot": "pins/tests__user-raycast-build-storage-controller.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-controller-boundaries.test.ts",
+      "bytes": 12104,
+      "sha256": "34acc93914cdf82dcdfc2fca12103a2ff26e337bfeaa75b47b8f6774fe14e1c8",
+      "snapshot": "pins/tests__user-raycast-build-storage-controller-boundaries.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-controller-lifecycle.test.ts",
+      "bytes": 11911,
+      "sha256": "3795377c97167fee11f07345110577842da3e39c3828f7d935b7356f0cbcd6aa",
+      "snapshot": "pins/tests__user-raycast-build-storage-controller-lifecycle.test.ts"
+    }
+  ],
+  "rawFiles": [
+    {
+      "name": "build-storage-controller-public-red.tap",
+      "bytes": 1718,
+      "sha256": "2887f11573e62ecc29f28f834191e7cae750d232b45eeb1e63a6db4482d56406"
+    },
+    {
+      "name": "build-storage-controller-first-green.tap",
+      "bytes": 404,
+      "sha256": "d701a52e799c6af20143069cd4a96c395f13409398b7c6025f3721fe7116dcd3"
+    },
+    {
+      "name": "build-storage-controller-first-types.txt",
+      "bytes": 744,
+      "sha256": "32e48b88f68950d25ca227ab9397e39f1cf57bb2a0ffac492e0c5af7dc66411b"
+    },
+    {
+      "name": "build-storage-controller-boundaries-parent-first.tap",
+      "bytes": 3010,
+      "sha256": "cea323a3c7b5324e812753e05056450873b97559319e834c5ce0fd6fb8b6f6fa"
+    },
+    {
+      "name": "build-storage-controller-second-types.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-storage-controller-cancel-custody-red.tap",
+      "bytes": 6755,
+      "sha256": "57ebf8e8935f764d3372113db43fae2c6dd2c7e24c42d40f8a2d1ae34f053a38"
+    },
+    {
+      "name": "build-storage-controller-cancel-custody-corrected-red.tap",
+      "bytes": 4976,
+      "sha256": "189b38f46e37917e75af75c7dc82894a924f8425310cb7725b21a7f9d5a7848f"
+    },
+    {
+      "name": "build-storage-controller-cancel-custody-green.tap",
+      "bytes": 3853,
+      "sha256": "995d02bf1e1533bd52b545acf86fd6bcdeac1a3f569bf9ce139902d52055531f"
+    },
+    {
+      "name": "build-storage-controller-cancel-custody-types.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-storage-controller-lifecycle-parent-first.tap",
+      "bytes": 5564,
+      "sha256": "c4be8eddba2a0cc415fabf6803ae1a1648c17b41b1e44f7589c1eb7a832cc73d"
+    },
+    {
+      "name": "build-storage-controller-lifecycle-types.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-storage-controller-final-parent.tap",
+      "bytes": 69653,
+      "sha256": "21e2a49b879d35d2930d134bcd2b9f53211c7ec132fdc0e8d364f0848f7b27b1"
+    },
+    {
+      "name": "build-storage-controller-final-parent-command.json",
+      "bytes": 2887,
+      "sha256": "f5a74f6a65ac7fd23fda41793f74794ab3f68593bc273a903c3c2e8f5c8fcf37"
+    },
+    {
+      "name": "build-storage-controller-final-independent.tap",
+      "bytes": 16169,
+      "sha256": "b25e96ac627936f95901f9c0d97f901a66b09bb96ab15ff6377de91781c49fef"
+    }
+  ],
+  "scope": {
+    "privateFirstPartyFixturesOnly": true,
+    "savedPidOSProbes": false,
+    "actualUserRootsTouched": false,
+    "nativeOrGUI": false,
+    "mainIpcUiIntegrated": false,
+    "fullBuildFenceIntegrated": false,
+    "fullGoalComplete": false
+  }
+}

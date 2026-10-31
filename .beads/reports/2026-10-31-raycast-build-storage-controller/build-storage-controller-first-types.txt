@@ -1,0 +1,5 @@
+tests/user-raycast-build-storage-controller-boundaries.test.ts(56,16): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+tests/user-raycast-build-storage-controller-boundaries.test.ts(145,16): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+tests/user-raycast-build-storage-controller-boundaries.test.ts(194,16): error TS2304: Cannot find name 'existsSync'.
+tests/user-raycast-build-storage-controller-boundaries.test.ts(195,16): error TS2304: Cannot find name 'existsSync'.
+tests/user-raycast-build-storage-controller-boundaries.test.ts(196,16): error TS2304: Cannot find name 'existsSync'.

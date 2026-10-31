@@ -1,0 +1,162 @@
+TAP version 13
+# Subtest: build activity blocks removal before claim or owner creation
+ok 1 - build activity blocks removal before claim or owner creation
+  ---
+  duration_ms: 81.301208
+  type: 'test'
+  ...
+# Subtest: present or unknown owner probes preserve the record without creating a recovery owner
+ok 2 - present or unknown owner probes preserve the record without creating a recovery owner
+  ---
+  duration_ms: 55.081375
+  type: 'test'
+  ...
+# Subtest: a changed record while the local presence probe is pending is rechecked before claim
+ok 3 - a changed record while the local presence probe is pending is rechecked before claim
+  ---
+  duration_ms: 23.168625
+  type: 'test'
+  ...
+# Subtest: the operation reservation is synchronous and measure snapshots IDs until owner close completes
+ok 4 - the operation reservation is synchronous and measure snapshots IDs until owner close completes
+  ---
+  duration_ms: 46.587375
+  type: 'test'
+  ...
+# Subtest: malformed measure selectors reject without constructing a worker owner or running getters
+ok 5 - malformed measure selectors reject without constructing a worker owner or running getters
+  ---
+  duration_ms: 54.450125
+  type: 'test'
+  ...
+# Subtest: close aborts a pending presence classification without creating a recovery worker
+ok 6 - close aborts a pending presence classification without creating a recovery worker
+  ---
+  duration_ms: 37.609875
+  type: 'test'
+  ...
+# Subtest: confirmed removal retires its metadata and waits for owner disposal before publishing
+ok 7 - confirmed removal retires its metadata and waits for owner disposal before publishing
+  ---
+  duration_ms: 187.029084
+  type: 'test'
+  ...
+# Subtest: failed owner close retains global busy state until controller close retries it
+ok 8 - failed owner close retains global busy state until controller close retries it
+  ---
+  duration_ms: 185.637667
+  type: 'test'
+  ...
+# Subtest: a preserved removal cancels its claim and retains original workspace metadata
+ok 9 - a preserved removal cancels its claim and retains original workspace metadata
+  ---
+  duration_ms: 142.866208
+  type: 'test'
+  ...
+# Subtest: stale caller after confirmed removal rejects projection but still retires the exact metadata
+ok 10 - stale caller after confirmed removal rejects projection but still retires the exact metadata
+  ---
+  duration_ms: 168.189291
+  type: 'test'
+  ...
+# Subtest: an existing retained claim blocks this ID without creating another recovery owner
+ok 11 - an existing retained claim blocks this ID without creating another recovery owner
+  ---
+  duration_ms: 88.071292
+  type: 'test'
+  ...
+# Subtest: failed unmoved cancellation never retries past a newly appeared holding path
+    # Subtest: preserved followed by remove
+    ok 1 - preserved followed by remove
+      ---
+      duration_ms: 229.509625
+      type: 'test'
+      ...
+    # Subtest: preserved followed by close
+    ok 2 - preserved followed by close
+      ---
+      duration_ms: 199.4005
+      type: 'test'
+      ...
+    # Subtest: release followed by remove
+    ok 3 - release followed by remove
+      ---
+      duration_ms: 179.008875
+      type: 'test'
+      ...
+    # Subtest: release followed by close
+    ok 4 - release followed by close
+      ---
+      duration_ms: 169.355375
+      type: 'test'
+      ...
+    1..4
+ok 12 - failed unmoved cancellation never retries past a newly appeared holding path
+  ---
+  duration_ms: 778.213167
+  type: 'test'
+  ...
+# Subtest: confirmed removed metadata can retry a failed sync through its original claim without a second worker
+ok 13 - confirmed removed metadata can retry a failed sync through its original claim without a second worker
+  ---
+  duration_ms: 174.029792
+  type: 'test'
+  ...
+# Subtest: an unknown moved result keeps its claim and refuses another removal while inventory stays readable
+ok 14 - an unknown moved result keeps its claim and refuses another removal while inventory stays readable
+  ---
+  duration_ms: 135.169875
+  type: 'test'
+  ...
+# Subtest: a recovery owner factory failure releases its unstarted claim before a later explicit retry
+ok 15 - a recovery owner factory failure releases its unstarted claim before a later explicit retry
+  ---
+  duration_ms: 138.663209
+  type: 'test'
+  ...
+# Subtest: build and caller changes during pre-claim classification prevent claim creation
+    # Subtest: build
+    ok 1 - build
+      ---
+      duration_ms: 15.195958
+      type: 'test'
+      ...
+    # Subtest: caller
+    ok 2 - caller
+      ---
+      duration_ms: 14.50575
+      type: 'test'
+      ...
+    1..2
+ok 16 - build and caller changes during pre-claim classification prevent claim creation
+  ---
+  duration_ms: 29.965375
+  type: 'test'
+  ...
+# Subtest: shutdown coalesces owner disposal while draining a canceled measurement
+ok 17 - shutdown coalesces owner disposal while draining a canceled measurement
+  ---
+  duration_ms: 23.287416
+  type: 'test'
+  ...
+# Subtest: inventory pagination stays at thirty-two opaque rows and never projects host evidence
+ok 18 - inventory pagination stays at thirty-two opaque rows and never projects host evidence
+  ---
+  duration_ms: 721.8825
+  type: 'test'
+  ...
+# Subtest: the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+ok 19 - the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+  ---
+  duration_ms: 640.087542
+  type: 'test'
+  ...
+1..19
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2071.295917
