@@ -1,0 +1,143 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the pre-existing style test changed
++ actual - expected
+... Skipped lines
+
+  "import assert from 'node:assert/strict'\n" +
+    "import { readFileSync } from 'node:fs'\n" +
+    "import { join } from 'node:path'\n" +
+    "import { fileURLToPath } from 'node:url'\n" +
+    "import test from 'node:test'\n" +
+...
+    '  for (const editor of editors) assert.ok(scanned.has(join(root, editor)), `${editor} contributes its actual styles to the launcher`)\n' +
++   '})\n' +
++   '\n'
+-   '})\n'
+
+    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/archive-launcher-hidden-panels.mjs:117:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: "import assert from 'node:assert/strict'\n" +
+    "import { readFileSync } from 'node:fs'\n" +
+    "import { join } from 'node:path'\n" +
+    "import { fileURLToPath } from 'node:url'\n" +
+    "import test from 'node:test'\n" +
+    "import ts from 'typescript'\n" +
+    "import { buildTailwindCss } from '../scripts/tailwind.mjs'\n" +
+    '\n' +
+    "const root = fileURLToPath(new URL('../', import.meta.url))\n" +
+    '\n' +
+    'function launcherSources() {\n' +
+    "  const source = ts.createSourceFile('build.mjs', readFileSync(join(root, 'scripts/build.mjs'), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)\n" +
+    '  const declaration = source.statements.filter(ts.isVariableStatement).flatMap(statement => [...statement.declarationList.declarations])\n' +
+    "    .find(declaration => ts.isIdentifier(declaration.name) && declaration.name.text === 'launcherTailwindCss')\n" +
+    '  assert.ok(declaration?.initializer && ts.isAwaitExpression(declaration.initializer) && ts.isCallExpression(declaration.initializer.expression))\n' +
+    '  const call = declaration.initializer.expression\n' +
+    "  assert.equal(call.expression.getText(source), 'buildTailwindCss')\n" +
+    "  assert.equal(call.arguments[0]?.getText(source), 'root')\n" +
+    '  const array = call.arguments[1]\n' +
+    '  assert.ok(array && ts.isArrayLiteralExpression(array))\n' +
+    '  return array.elements.map(element => {\n' +
+    '    assert.ok(ts.isObjectLiteralExpression(element))\n' +
+    '    const properties = new Map(element.properties.map(property => {\n' +
+    '      assert.ok(ts.isPropertyAssignment(property) && ts.isIdentifier(property.name))\n' +
+    '      return [property.name.text, property.initializer] as const\n' +
+    '    }))\n' +
+    "    assert.deepEqual([...properties.keys()].sort(), ['base', 'negated', 'pattern'])\n" +
+    "    assert.equal(properties.get('base')?.getText(source), 'root')\n" +
+    "    assert.equal(properties.get('negated')?.kind, ts.SyntaxKind.FalseKeyword)\n" +
+    "    const pattern = properties.get('pattern')\n" +
+    '    assert.ok(pattern && ts.isStringLiteral(pattern))\n' +
+    '    return { base: root, negated: false, pattern: pattern.text }\n' +
+    '  })\n' +
+    '}\n' +
+    '\n' +
+    'function assertIconStyles(css: string) {\n' +
+    "  const grid = css.match(/\\.grid-cols-4\\{([^}]*)\\}/u)?.[1] ?? ''\n" +
+    "  assert.match(grid, /grid-template-columns:repeat\\(4,minmax\\(0,1fr\\)\\)/u, 'Symbol Choices retains its four-column grid')\n" +
+    "  assert.match(css, /\\.min-h-20\\{[^}]*min-height:/u, 'preview space is reserved before an image loads')\n" +
+    "  assert.match(css, /\\.size-20\\{[^}]*width:[^}]*height:/u, 'icon previews have explicit width and height')\n" +
+    "  assert.match(css, /\\.min-h-9\\{[^}]*min-height:/u, 'symbol choices retain their minimum button height')\n" +
+    "  assert.match(css, /\\.aria-pressed\\\\:ring-2\\[aria-pressed=true\\]\\{[^}]*--tw-ring-shadow:/u, 'the selected color has a visible ring')\n" +
+    "  assert.match(css, /\\.aria-pressed\\\\:ring-ring\\[aria-pressed=true\\]\\{[^}]*--tw-ring-color:/u, 'the selected ring uses the theme color')\n" +
+    '}\n' +
+    '\n' +
+    "test('launcher control editors retain their compiled layout and selected-color styles', async () => {\n" +
+    "  const editors = ['src/launcher-user-raycast-extension-appearance.ts', 'src/launcher-user-raycast-command-shortcuts.ts', 'src/launcher-user-raycast-build-storage.ts']\n" +
+    "  // The direct scan establishes the expected CSS before checking the real build's source list.\n" +
+    '  assertIconStyles(await buildTailwindCss(root, editors.map(pattern => ({ base: root, negated: false, pattern }))))\n' +
+    '  const scanned = new Set<string>()\n' +
+    '  const css = await buildTailwindCss(root, launcherSources(), event => {\n' +
+    "    if (event.kind === 'scanner') for (const file of event.files) scanned.add(file)\n" +
+    '  })\n' +
+    '  assertIconStyles(css)\n' +
+    '  for (const editor of editors) assert.ok(scanned.has(join(root, editor)), `${editor} contributes its actual styles to the launcher`)\n' +
+    '})\n' +
+    '\n',
+  expected: "import assert from 'node:assert/strict'\n" +
+    "import { readFileSync } from 'node:fs'\n" +
+    "import { join } from 'node:path'\n" +
+    "import { fileURLToPath } from 'node:url'\n" +
+    "import test from 'node:test'\n" +
+    "import ts from 'typescript'\n" +
+    "import { buildTailwindCss } from '../scripts/tailwind.mjs'\n" +
+    '\n' +
+    "const root = fileURLToPath(new URL('../', import.meta.url))\n" +
+    '\n' +
+    'function launcherSources() {\n' +
+    "  const source = ts.createSourceFile('build.mjs', readFileSync(join(root, 'scripts/build.mjs'), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)\n" +
+    '  const declaration = source.statements.filter(ts.isVariableStatement).flatMap(statement => [...statement.declarationList.declarations])\n' +
+    "    .find(declaration => ts.isIdentifier(declaration.name) && declaration.name.text === 'launcherTailwindCss')\n" +
+    '  assert.ok(declaration?.initializer && ts.isAwaitExpression(declaration.initializer) && ts.isCallExpression(declaration.initializer.expression))\n' +
+    '  const call = declaration.initializer.expression\n' +
+    "  assert.equal(call.expression.getText(source), 'buildTailwindCss')\n" +
+    "  assert.equal(call.arguments[0]?.getText(source), 'root')\n" +
+    '  const array = call.arguments[1]\n' +
+    '  assert.ok(array && ts.isArrayLiteralExpression(array))\n' +
+    '  return array.elements.map(element => {\n' +
+    '    assert.ok(ts.isObjectLiteralExpression(element))\n' +
+    '    const properties = new Map(element.properties.map(property => {\n' +
+    '      assert.ok(ts.isPropertyAssignment(property) && ts.isIdentifier(property.name))\n' +
+    '      return [property.name.text, property.initializer] as const\n' +
+    '    }))\n' +
+    "    assert.deepEqual([...properties.keys()].sort(), ['base', 'negated', 'pattern'])\n" +
+    "    assert.equal(properties.get('base')?.getText(source), 'root')\n" +
+    "    assert.equal(properties.get('negated')?.kind, ts.SyntaxKind.FalseKeyword)\n" +
+    "    const pattern = properties.get('pattern')\n" +
+    '    assert.ok(pattern && ts.isStringLiteral(pattern))\n' +
+    '    return { base: root, negated: false, pattern: pattern.text }\n' +
+    '  })\n' +
+    '}\n' +
+    '\n' +
+    'function assertIconStyles(css: string) {\n' +
+    "  const grid = css.match(/\\.grid-cols-4\\{([^}]*)\\}/u)?.[1] ?? ''\n" +
+    "  assert.match(grid, /grid-template-columns:repeat\\(4,minmax\\(0,1fr\\)\\)/u, 'Symbol Choices retains its four-column grid')\n" +
+    "  assert.match(css, /\\.min-h-20\\{[^}]*min-height:/u, 'preview space is reserved before an image loads')\n" +
+    "  assert.match(css, /\\.size-20\\{[^}]*width:[^}]*height:/u, 'icon previews have explicit width and height')\n" +
+    "  assert.match(css, /\\.min-h-9\\{[^}]*min-height:/u, 'symbol choices retain their minimum button height')\n" +
+    "  assert.match(css, /\\.aria-pressed\\\\:ring-2\\[aria-pressed=true\\]\\{[^}]*--tw-ring-shadow:/u, 'the selected color has a visible ring')\n" +
+    "  assert.match(css, /\\.aria-pressed\\\\:ring-ring\\[aria-pressed=true\\]\\{[^}]*--tw-ring-color:/u, 'the selected ring uses the theme color')\n" +
+    '}\n' +
+    '\n' +
+    "test('launcher control editors retain their compiled layout and selected-color styles', async () => {\n" +
+    "  const editors = ['src/launcher-user-raycast-extension-appearance.ts', 'src/launcher-user-raycast-command-shortcuts.ts', 'src/launcher-user-raycast-build-storage.ts']\n" +
+    "  // The direct scan establishes the expected CSS before checking the real build's source list.\n" +
+    '  assertIconStyles(await buildTailwindCss(root, editors.map(pattern => ({ base: root, negated: false, pattern }))))\n' +
+    '  const scanned = new Set<string>()\n' +
+    '  const css = await buildTailwindCss(root, launcherSources(), event => {\n' +
+    "    if (event.kind === 'scanner') for (const file of event.files) scanned.add(file)\n" +
+    '  })\n' +
+    '  assertIconStyles(css)\n' +
+    '  for (const editor of editors) assert.ok(scanned.has(join(root, editor)), `${editor} contributes its actual styles to the launcher`)\n' +
+    '})\n',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0

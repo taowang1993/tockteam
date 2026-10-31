@@ -1,0 +1,1666 @@
+{
+  "version": 1,
+  "purpose": "exact Dc1133-to-e78 saved source overlay and explicitly scoped cumulative inventory; no full-repository or semantic acceptance claim",
+  "checkpoint": "46463044b552bffca25803f39b0f391f91db3a82",
+  "overlayCheckpoint": "dc1133acd778262b7b20acbce3fe7632a114991e",
+  "currentHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "checkoutHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "scopePaths": [
+    "src",
+    "scripts",
+    "tests",
+    ".agents/references/tocklauncher.md",
+    "plugins/skins/src/client/tailwind.css"
+  ],
+  "scopeDescription": "src/, scripts/, tests/, .agents/references/tocklauncher.md, plus the exact plugins/skins/src/client/tailwind.css path only",
+  "priorInventory": {
+    "path": "work/compatibility-overlays-dc1133-v2/manifest.json",
+    "sha256": "a2b7c37bdcb7ca767741d3c34798470fe71bbaae5b026b82d38735a405c1bcb5",
+    "paths": 386,
+    "counts": {
+      "totalChangedPaths": 386,
+      "added": 247,
+      "modified": 139,
+      "deleted": 0
+    }
+  },
+  "priorSourceInventory": {
+    "path": "work/compatibility-all-changes-15809826/manifest.json",
+    "sha256": "3c38add0e92572ff1f8646462088857e085657d9d57c5e6f1984a4f87cfc59fa",
+    "paths": 385
+  },
+  "overlayCounts": {
+    "paths": 2,
+    "added": 0,
+    "modified": 2,
+    "deleted": 0
+  },
+  "combinedCounts": {
+    "totalChangedPaths": 387,
+    "added": 247,
+    "modified": 140,
+    "deleted": 0
+  },
+  "semanticSourceScriptCssCounts": {
+    "paths": 100,
+    "added": 61,
+    "modified": 39,
+    "deleted": 0
+  },
+  "overlayPins": [
+    {
+      "status": "M",
+      "path": "plugins/skins/src/client/tailwind.css",
+      "oldBytes": 53277,
+      "oldSha256": "6ccde226620e24390b600423c8f222e0e24cb456a0a0c70d5161bf8b12aad4d6",
+      "currentBytes": 53483,
+      "currentSha256": "0cd3a1314c20da874996c5974a5d887005bf5c0aa18f4c0653fee1582dd8abed",
+      "checkoutBytes": 53483,
+      "checkoutSha256": "0cd3a1314c20da874996c5974a5d887005bf5c0aa18f4c0653fee1582dd8abed",
+      "checkoutMatchesTarget": true,
+      "diffBytes": 759,
+      "diffSha256": "dd0f07830ba4b3522857b7e863b7c3a0ca97987392dca379a6eb33a1e00b9516"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-control-styles.test.ts",
+      "oldBytes": 3555,
+      "oldSha256": "960c348a66f74473065b0b94821e533726cb54d03de895348c05d3db9ef242ea",
+      "currentBytes": 7632,
+      "currentSha256": "3f51a282002a2236005a1659faafb11c9203b3c298f3556e9d3c13213272bcbb",
+      "checkoutBytes": 7632,
+      "checkoutSha256": "3f51a282002a2236005a1659faafb11c9203b3c298f3556e9d3c13213272bcbb",
+      "checkoutMatchesTarget": true,
+      "diffBytes": 4968,
+      "diffSha256": "b6354447c828dedaba01715b56845661f8ce2020a892e3f176645609f3495e8b"
+    }
+  ],
+  "combinedInventory": [
+    {
+      "status": "M",
+      "path": ".agents/references/tocklauncher.md"
+    },
+    {
+      "status": "M",
+      "path": "plugins/skins/src/client/tailwind.css"
+    },
+    {
+      "status": "M",
+      "path": "scripts/build.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/raycast-packaged-desktop-proof.mjs"
+    },
+    {
+      "status": "A",
+      "path": "scripts/tocktutor-main-display-proof.d.mts"
+    },
+    {
+      "status": "M",
+      "path": "scripts/tocktutor-main-display-proof.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/trusted-raycast-process.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/user-raycast-applications-build.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/user-raycast-build.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/user-raycast-clipboard-build.mjs"
+    },
+    {
+      "status": "A",
+      "path": "scripts/user-raycast-owned-temporary.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/user-raycast-root-search-proof.mjs"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-actions.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-alias-store.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-aliases.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-fallback-store.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-command-inputs.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-settings-retirement.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-shortcut-contract.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-shortcut-intents.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-shortcut-ipc.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-shortcut-recording.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-shortcut-registrations.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-shortcut-store.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-shortcuts.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-command-visibility-store.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-contract.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-core-search.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-extension-appearance-store.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-extension-appearances.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-extension-icon-assets.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-extension-icons.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-i18n.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-installed-command-visibility-store.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-installed-command-visibility.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-ipc.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-mac-symbol-catalog.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-mac-symbol-renderer.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-preload-bridge.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-result-images-contract.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-result-images.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-setting-keys.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-settings-contract.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-settings-defaults.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-settings.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-symbol-catalog.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-symbol-native.h"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-user-raycast-build-storage.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-user-raycast-command-aliases.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-user-raycast-command-shortcuts.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-user-raycast-command-visibility.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-user-raycast-extension-appearance.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-user-raycast-extension-visibility.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-user-raycast-launcher-visibility.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-user-raycast-saved-text-actions.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/launcher-user-raycast-shortcut-recorder.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-window-controller.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher-window-ipc.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/launcher.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/main.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/trusted-raycast-clipboard-proof.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/trusted-raycast-manager.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-application-helper.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-recovery-owner.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-recovery-protocol.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-recovery-worker.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-recovery.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-removal.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-storage-contract.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-storage-controller.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-storage-owner.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-storage-protocol.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-storage-walk.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-storage-worker.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-tools.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-build-workspaces.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-catalog.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-clipboard-preparer.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-command-alias-contract.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-command-shortcut-contract.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-command-shortcut-key.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-command-shortcut-recording-contract.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-command-shortcut-state.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-command-visibility-contract.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-contract.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-extension-appearance-contract.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-extension-visibility-contract.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-git-source.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-install-selection.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-install.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-ipc.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-launcher-artwork.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-launcher-search.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-launcher-visibility-contract.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-manager.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-menu-native.mm"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-process.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-renderer.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-saved-text-actions-contract.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/user-raycast-source-build.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/user-raycast-symbol-picker-contract.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/desktop-package-notices.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/fixtures/trusted-raycast-tracer-custody.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/fixtures/user-raycast-build-main.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/fixtures/user-raycast-child-retirement.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/fixtures/user-raycast-media-queries.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/fixtures/user-raycast-node-network.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/fixtures/user-raycast-process-integration.mjs"
+    },
+    {
+      "status": "A",
+      "path": "tests/fixtures/user-raycast-process-ownership.mjs"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-alias-persistence.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-alias-search.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-alias-store.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-aliases.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-fallback-store.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-command-inputs.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-removal-display.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-settings-retirement.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-intent-lifecycle.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-intents.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-main.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-persistence.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-preload.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-recording-main.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-recording-roundtrip.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-recording.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-registration-failures.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-registrations.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-roundtrip.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-settings-lifecycle.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcut-store.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-shortcuts.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-visibility-store.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-command-visibility.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-control-styles.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-core-search.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-extension-appearance-retirement.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-extension-appearance-settings.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-extension-appearance-store.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-extension-appearances.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-extension-icon-assets.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-extension-icons-core.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-extension-icons.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-fallback-persistence.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-favorite-order-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-favorite-order.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-icon-catalog-service.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-installed-command-visibility-settings.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-installed-command-visibility-store.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-installed-command-visibility.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-integration.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-ipc-cleanup.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-ipc-owned-frame-lifecycle.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-ipc-owned-frame.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-mac-artwork-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-mac-symbol-catalog.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-mac-symbol-renderer.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-preload-bridge.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-renderer-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-result-images-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-result-images-preload.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-result-images-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-result-images.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-settings-contract.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-settings-i18n.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-shortcut-pause.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-symbol-catalog.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-user-raycast-command-alias-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-user-raycast-command-shortcuts.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-user-raycast-command-visibility-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-user-raycast-extension-appearance.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-user-raycast-extension-visibility-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-user-raycast-launcher-visibility-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-user-raycast-saved-text-actions-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-user-raycast-shortcut-recording-lifecycle.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/launcher-user-raycast-shortcut-recording.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-window-controller.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/trusted-raycast-artifact-admission.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/trusted-raycast-can-i-use-source.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/trusted-raycast-first-use.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/trusted-raycast-lifecycle-faults.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/trusted-raycast-tracer-custody.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/trusted-raycast-tracer-failure.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-action-push.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-action-shortcuts.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-action-style.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-action-submenu.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-adjacent-settings-drafts.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-application-helper.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-applications-build.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-activity-boundaries.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-activity-write-failure.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-activity.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-inspection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-inventory-boundaries.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-inventory.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-main-boundaries.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-main-source.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-main.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-presence.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-actor-failures.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-actor.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-admission.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-claim-failures.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-claims.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-coordination.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-inspection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-moved-boundaries.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-moved.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-owner.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-protocol.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery-worker.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-recovery.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-removal-custody.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-removal-failures.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-removal-guards.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-removal-owner-boundaries.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-removal-phases.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-removal-preflight.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-removal-protocol.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-removal-readiness.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-removal.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-retirement-boundaries.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-retirement-failures.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-retirement.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-shutdown.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-controller-boundaries.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-controller-lifecycle.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-controller.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-main.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-owner.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-packaging.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-preload.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-protocol.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-view.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-walk.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-widget.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-wiring.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-storage-worker.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-tool-owner-boundaries.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-tool-owner-regressions.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-tool-owner.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-tool-process.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-workspace-ownership.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-build-workspaces.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-cache-publication.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-child-retirement.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-collection-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-alias-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-alias-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-alias-preload.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-alias-roundtrip.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-alias-selection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-alias-view.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-command-metadata-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-settings-diagnostics.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-edit-roundtrip.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-inputs.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-key.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-main.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-preload.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-recording-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-recording-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-recording-preload.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-recording-selection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-recording-transport.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-recording-wiring.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-selection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-state.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-shortcut-targets.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-visibility-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-visibility-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-visibility-roundtrip.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-command-visibility-selection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-control-display.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-detail-api.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-detail-limits.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-detail-link.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-durable-cache.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-appearance-active-view.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-appearance-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-appearance-editor-roundtrip.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-appearance-preload.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-appearance-roundtrip.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-appearance-selection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-icons-main.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-visibility-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-visibility-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-visibility-selection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-extension-visibility-view.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-fallback-main.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-finder-selection-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-form-files-renderer.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-form-presentation.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-grid-content.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-installation-main.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-launcher-artwork.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-launcher-icons.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-launcher-visibility-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-launcher-visibility-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-launcher-visibility-selection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-launcher-visibility-view.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-list-images.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-markdown-images-child.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-markdown-links-child.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-markdown-tables-child.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-media-queries.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-menu-artwork-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-menu-raster-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-menu-reconcile-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-navigation.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-owned-temporary.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-paste-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-preferences-editor-owner.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-preferences-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-process-descendants.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-process-ownership.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-refresh-settings-renderer.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-root-command-owner.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-root-refresh-actions-main.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-root-refresh-now-main.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-root-search-main.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-saved-text-actions-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-saved-text-actions-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-saved-text-actions-selection.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-saved-text-actions-view.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-shortcut-availability.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-shortcut-recording-renderer.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-arcs-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-bounds-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-clip-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-container-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-curved-outline-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-axis-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-canonical-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-catalog-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-container-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-face-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-family-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-match-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-name-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-provider-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-style-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-font-table-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-geometry-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-gradient-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-image-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-layout-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-mask-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-model-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-outline-bounds-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-paint-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-primitives-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-stroke-cap-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-stroke-clip-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-stroke-emit-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-stroke-endpoint-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-stroke-join-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-stroke-stream-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-stroke-union-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-style-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-text-content-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-text-index-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-text-outline-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-text-position-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-text-render-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-text-space-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-walk-native.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-svg-work-native.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-symbol-picker-contract.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-symbol-picker-ipc.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/user-raycast-symbol-picker-main.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/user-raycast-window-proof.test.ts"
+    }
+  ],
+  "checkoutReread": {
+    "initial": [
+      {
+        "path": "plugins/skins/src/client/tailwind.css",
+        "bytes": 53483,
+        "sha256": "0cd3a1314c20da874996c5974a5d887005bf5c0aa18f4c0653fee1582dd8abed"
+      },
+      {
+        "path": "tests/launcher-control-styles.test.ts",
+        "bytes": 7632,
+        "sha256": "3f51a282002a2236005a1659faafb11c9203b3c298f3556e9d3c13213272bcbb"
+      }
+    ],
+    "final": [
+      {
+        "path": "plugins/skins/src/client/tailwind.css",
+        "bytes": 53483,
+        "sha256": "0cd3a1314c20da874996c5974a5d887005bf5c0aa18f4c0653fee1582dd8abed"
+      },
+      {
+        "path": "tests/launcher-control-styles.test.ts",
+        "bytes": 7632,
+        "sha256": "3f51a282002a2236005a1659faafb11c9203b3c298f3556e9d3c13213272bcbb"
+      }
+    ],
+    "stable": true
+  },
+  "verification": {
+    "prior386MatchesBaselineToDcGit": true,
+    "combined387MatchesBaselineToE78ScopedGit": true,
+    "overlayPathsExactlySpecified": true,
+    "overlayGitBlobsAndDiffsPinned": 2,
+    "overlayCurrentCheckoutReread": 2,
+    "fullRepositoryInventory": false,
+    "semanticAcceptance": false,
+    "coverage": false,
+    "executionReadiness": false
+  }
+}

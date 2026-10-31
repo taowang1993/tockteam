@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-10-31 14:53:48 UTC",
+  "source": "Parent get_goal return",
+  "changedByThisRun": false,
+  "result": {
+    "goal": {
+      "threadId": "01a19135-7656-7d71-b582-14d009f81694",
+      "objective": "Read `/Users/taowang/research/handoff.md` and continue the work.",
+      "status": "active",
+      "tokensUsed": 9037469,
+      "timeUsedSeconds": 20827,
+      "createdAt": 1793437600,
+      "updatedAt": 1793458428
+    },
+    "remainingTokens": null,
+    "completionBudgetReport": null
+  }
+}

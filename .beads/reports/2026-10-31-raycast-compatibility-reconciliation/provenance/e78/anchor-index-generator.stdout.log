@@ -1,0 +1,42 @@
+{
+  "generatorSha256": "b5444bef762da1917051aaa8f5733d297adb6883efb8a2392cfe986779ed4da4",
+  "derivative": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-current-anchor-index-e78fb59d.json",
+    "bytes": 1247400,
+    "sha256": "eb43e0f6e9a9c78ecdfd6dd28811c019ac4718d7875709b5d75961f53f4435df"
+  },
+  "verification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-current-anchor-index-e78fb59d-verification.json",
+    "bytes": 95003,
+    "sha256": "bb51f93d5d8c424fe2184a978e491ad7b58a0f49cbe371ba1733b8317253a61f"
+  },
+  "counts": {
+    "indexedPaths": 216,
+    "checkedAgainstGitE78": 216,
+    "checkedAgainstCheckoutE78": 216,
+    "anchorPinsMatchingE78": 216,
+    "pinDifferences": 0,
+    "changedOverlayPathsInIndex": 0,
+    "evidenceEntries": 510,
+    "records": 131,
+    "assertions": 809
+  },
+  "changedPathMembership": {
+    "plugins/skins/src/client/tailwind.css": false,
+    "tests/launcher-control-styles.test.ts": false
+  },
+  "exactChangedTopLevelKeys": [
+    "sourceHead",
+    "sourceHeadVerification",
+    "sourceHeadVerificationHistory"
+  ],
+  "flags": {
+    "anchorLocationsComplete": true,
+    "semanticReconciliationComplete": false,
+    "sourceIndexComplete": false,
+    "requirementAuditComplete": false,
+    "fullAcceptance": false,
+    "goalComplete": false,
+    "currentRootSelectionMembershipEstablished": false
+  }
+}

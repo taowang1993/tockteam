@@ -1,0 +1,24 @@
+# Exact Recovery Evidence
+
+Source checkpoint: `ec660e6c40e11aa802c35f3ccc76f7e31799c0a0`.
+
+`store.inspectRecovery(id)` now returns a frozen Host-only base inspection, decoded activity, an activity digest and `assertCurrent`. It retains the exact private journal buffers and reopens complete namespace/base/paired-marker and journal bytes on every currentness check. Equality uses full filename/buffer maps, not decoded status or the digest. The digest length-frames sorted names and bytes for reader correlation only. A reordered canonical event that projects to the same activity still retires an old snapshot. Malformed/unknown activity refuses a snapshot without repair or registry creation; valid pending/running/released records remain snapshotable for separate conservative classification.
+
+The original base `inspect` body was extracted into a private helper without changing its behavior. This API is read-only evidence across asynchronous presence checks, not a cleanup claim, process capability or removal lease. The integration test lets the advisory classifier finish ready from an older snapshot while a private tool intent is added during the awaited callback; the retained snapshot then rejects. Callers still need fresh validation at any eventual mutation boundary.
+
+Confirmed findings: **2 test defects**, fixed; **0 Source findings**. Parent and independent reviews applied all three simplification, security/hardening and performance references.
+
+1. **P3 — Fresh closure identity was mistaken for snapshot value equality.** The first `tests/user-raycast-build-recovery-inspection.test.ts` draft compared entire inspection objects, including newly created `assertCurrent` functions. Parent review corrected the test before GREEN to compare only data and invoke each fresh closure independently. No Source caching or reused authority object was introduced to satisfy the fixture.
+2. **P3 — The absent-registry test did not test noncreation.** The same draft checked that its enclosing fixture directories still existed. It now explicitly requires the registry itself to remain absent. Source continues to refuse missing state without creating it.
+
+The original five-case RED is preserved. Its first two tests directly failed on the missing public method; the last three also encountered missing-method TypeErrors through ownership-error assertions and are not separate guard REDs. One interim GREEN attempt recreated a deleted journal receipt with default permissions; the existing reader correctly refused it. The fixture now explicitly restores mode `0600`. A later Parent TypeScript check rejected an async test callback inferred as `Promise<string>`; an explicit `Promise<'absent'>` return annotation fixed that test typing with no runtime change. Both failed receipts remain unchanged.
+
+Final Parent verification passed **95/95 across 17 exact selectors**, with no failures/skips/cancellations, and no-emit TypeScript and whitespace checks passed. Independent four-selector verification passed **21/21** before the type-only annotation; the separate final acknowledgement records that narrow follow-up. No actual OS presence probe was used. The real first-party reader checks in the combined selection operate only on new private fixtures and stop their owned workers.
+
+```sh
+.stage/node-runtime/bin/node --test --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-recovery-inspection.test.ts tests/user-raycast-build-presence.test.ts tests/user-raycast-build-inspection.test.ts tests/user-raycast-build-storage-packaging.test.ts tests/user-raycast-build-storage-protocol.test.ts tests/user-raycast-build-storage-walk.test.ts tests/user-raycast-build-storage-owner.test.ts tests/user-raycast-build-storage-worker.test.ts tests/user-raycast-build-inventory.test.ts tests/user-raycast-build-inventory-boundaries.test.ts tests/user-raycast-build-recovery.test.ts tests/user-raycast-build-workspaces.test.ts tests/user-raycast-build-workspace-ownership.test.ts tests/user-raycast-build-activity.test.ts tests/user-raycast-build-activity-boundaries.test.ts tests/user-raycast-build-activity-write-failure.test.ts tests/user-raycast-build.test.ts
+.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false
+git diff --check
+```
+
+This completes only the finite `.10.5.8.2` read-only evidence step. No cleanup claim/quarantine/deletion algorithm, Main/IPC/UI connection, actual user-root scan/removal, native/addon/app/GUI/provider/account/clipboard/Keychain or installed-app action is introduced. The full 37 groups / 131 clauses / 3 exclusions plus approved extras, 735.324 ms restoration pause and final acceptance gates remain incomplete. The adjacent design audit lists constraints for a separate future cleanup claim; it does not approve or verify destructive code. Raw receipts and Source pins are in the adjacent `2026-10-31-raycast-build-recovery-inspection` directory.

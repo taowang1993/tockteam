@@ -1,0 +1,65 @@
+{
+  "status": "assembled-for-parent-review",
+  "outputDir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-reconciliation-dc1133",
+  "counts": {
+    "currentSourcePins": 1057,
+    "ledgerVerificationEntriesPreserved": 271,
+    "requirements": 37,
+    "clauses": 131,
+    "historicalEvidence": 510,
+    "currentEvidence": 510,
+    "assertionLocations": 809,
+    "sourceScriptPaths": 99,
+    "modified": 38,
+    "added": 61,
+    "familyCounts": {
+      "process": 2,
+      "ownedTemporary": 1,
+      "aliases": 4,
+      "savedText": 3,
+      "retirement": 1,
+      "shortcuts": 13,
+      "visibility": 9,
+      "icons": 14,
+      "storage": 14
+    },
+    "reportPins": 58
+  },
+  "outputs": [
+    {
+      "path": "current-source-pins.json",
+      "bytes": 423026,
+      "sha256": "9c08e2cbc40a137dfccb4252b98749c195693dbb5beae3a7d73bcd748fdf231f"
+    },
+    {
+      "path": "compatibility-ledger.json",
+      "bytes": 847518,
+      "sha256": "f4ad53f7e2e07f9596b799fd2d0cd6a2d587d525bbec938aa34fd9d9e268d019"
+    },
+    {
+      "path": "member-evidence.json",
+      "bytes": 2113165,
+      "sha256": "8088daaa0fe9412fcfbef910b750781b67f1bdd0f055e96ba2c012be950850f5"
+    },
+    {
+      "path": "semantic-path-map.json",
+      "bytes": 101346,
+      "sha256": "b3355123b200989c4d019315e15b76cfca71ff00dbf926cf4a8691f9b5c5e66d"
+    },
+    {
+      "path": "assembly-manifest.json",
+      "bytes": 17258,
+      "sha256": "8fb09c1dd6ee4cc5a4cf1ff6132602f8ba4698579598520ad222ad67f4bab2c6"
+    }
+  ],
+  "flags": {
+    "semanticAcceptance": false,
+    "fullAcceptance": false,
+    "executionReadiness": false,
+    "currentBuild": false,
+    "sourceIndexComplete": false,
+    "requirementAuditComplete": false,
+    "goalComplete": false,
+    "currentRootSelectionMembershipEstablished": false
+  }
+}

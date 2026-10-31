@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "dc1133acd778262b7b20acbce3fe7632a114991e",
+  "evidenceHead": "7de4978b14d4ae6063224973a86471bff5fb29a9",
+  "purpose": "Data assembly for parent review; no semantic or full acceptance.",
+  "counts": {
+    "currentSourcePins": 1057,
+    "ledgerVerificationEntriesPreserved": 271,
+    "requirements": 37,
+    "clauses": 131,
+    "historicalEvidence": 510,
+    "currentEvidence": 510,
+    "assertionLocations": 809,
+    "sourceScriptPaths": 99,
+    "modified": 38,
+    "added": 61,
+    "familyCounts": {
+      "process": 2,
+      "ownedTemporary": 1,
+      "aliases": 4,
+      "savedText": 3,
+      "retirement": 1,
+      "shortcuts": 13,
+      "visibility": 9,
+      "icons": 14,
+      "storage": 14
+    },
+    "reportPins": 58
+  },
+  "inputs": [
+    {
+      "name": "oldLedger",
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+      "bytes": 792583,
+      "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70"
+    },
+    {
+      "name": "oldMember",
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-progress/member-evidence.json",
+      "bytes": 673347,
+      "sha256": "eacfac9f20ebee0b72fc8cf237b227290e1a687954a5fde9808a024c4a35d2fa"
+    },
+    {
+      "name": "oldUnion",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-current-source-deltas-63b1/manifest.json",
+      "bytes": 1113680,
+      "sha256": "45dd72f5229c1d2f20303ebd278285df84fbb5fc956ca380cba9d620218dfbdc"
+    },
+    {
+      "name": "completeDelta",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-all-changes-15809826/manifest.json",
+      "bytes": 441495,
+      "sha256": "3c38add0e92572ff1f8646462088857e085657d9d57c5e6f1984a4f87cfc59fa"
+    },
+    {
+      "name": "overlay",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-overlays-dc1133-v2/manifest.json",
+      "bytes": 40790,
+      "sha256": "a2b7c37bdcb7ca767741d3c34798470fe71bbaae5b026b82d38735a405c1bcb5"
+    },
+    {
+      "name": "anchor",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-current-anchor-index-dc1133.json",
+      "bytes": 1246954,
+      "sha256": "6af5353d6aecfb3ae9fc425fa4abfa9a40f7d3c92de674adae82aeff17592931"
+    },
+    {
+      "name": "parentNote",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md",
+      "bytes": 10738,
+      "sha256": "65658aabbc2b5662b778812b046da3307316666e1a65cf66f678e152ba4d7d49"
+    },
+    {
+      "name": "goalObservation",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-goal-observation-dc1133.json",
+      "bytes": 510,
+      "sha256": "93296d82f23098df56bed8c8159bab02c3e7035de4fc47b336482148162e4b7c"
+    },
+    {
+      "name": "processReview",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-process-semantics-63b1-review.md",
+      "bytes": 10026,
+      "sha256": "68aaa3e9695f0b15f1761750a0e6acd67dfb52627c211dfc4f343ee347cc03d4"
+    },
+    {
+      "name": "hostReview",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md",
+      "bytes": 12090,
+      "sha256": "898798dff4ce71adf0f88614da8c5cddcd44c9e2f323ef4e104dafbd4e8a6b32"
+    },
+    {
+      "name": "additionalReview",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-additional-source-semantics-30ca19ef-review.md",
+      "bytes": 8704,
+      "sha256": "3aa9b52f4a07be342a71121be15797526fbc8f3e61ff047fa9e877235873622e"
+    },
+    {
+      "name": "testReview",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-test-semantics-15809826-review.md",
+      "bytes": 11281,
+      "sha256": "65e27859519a973a92e86c5162d4e46d461f8b9b0ada808f4a4e7f42f26dae05"
+    },
+    {
+      "name": "assertionDeltas",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-assertion-deltas-15809826.json",
+      "bytes": 2770952,
+      "sha256": "56691c43a839facb363d564bcfff575a624ab7dbb92e81d81889b61224c797f9"
+    },
+    {
+      "name": "testPreservation",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-test-preservation-63b1.json",
+      "bytes": 435986,
+      "sha256": "dea62133d30026e40b688540ca4d03bbfd4779c38aec5361927bfb012733e512"
+    },
+    {
+      "name": "evidenceCandidates",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-source-evidence-candidates-15809826.json",
+      "bytes": 509185,
+      "sha256": "28cf19c319242b833c99172d98f3a1ebb1b68cae302dec3e6337bc06de949d88"
+    }
+  ],
+  "reports": [
+    {
+      "path": ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+      "bytes": 6931,
+      "sha256": "2e9c549357c2f1da7b3eed695f29cf269ba8eb2fb0523d5bd7af4606273128cd"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-command-display-retirement.md",
+      "bytes": 7082,
+      "sha256": "e0c45da67ca90056b868b2251f6772878c0a3981e32257f372eb045346570712"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+      "bytes": 5727,
+      "sha256": "ad215f4851dd79fe54411f58c3eea684805808791b2218db6bf6ecd958f6e766"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+      "bytes": 3859,
+      "sha256": "56d10b66da7c761f671c8b4866407862ecd6c3392434c5658dd56bbd26b4b1a2"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+      "bytes": 3953,
+      "sha256": "b3ddc72035667467205d1d72167ec09876fc3e0ae73e0667b228d012ea7a9d0f"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+      "bytes": 8301,
+      "sha256": "86209c58b1c83fd04e48eb0591fbb91a482e2477e63f007947aba9e1e612e46f"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+      "bytes": 7200,
+      "sha256": "48a4ba9dee30f7bb0bbe4916e5ac12b197bd430e10a7acdbe3fed29ed85a72f7"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+      "bytes": 7164,
+      "sha256": "e0fed8e0b28ff09bc90e1d75aecaf7bd29f73666821af53d2d0fb0df8677c743"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-command-visibility.md",
+      "bytes": 7180,
+      "sha256": "1204c5d5533d1e22067a29a1d85b9a65f9b68a672d0944387a5d9d14d3b70303"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+      "bytes": 6720,
+      "sha256": "5e8ba367467bccd85326c114c41be1bfebd3bf996f8f4a16c311058c66858219"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+      "bytes": 6482,
+      "sha256": "6811f9b7ff31b6f2088463ad9d3b4fe70cae03c1743ba3ce97d4a4b68eaff8b9"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+      "bytes": 9173,
+      "sha256": "d5fb1ea5795b53d6c5097356c1ff897feb8e0b3d646e81080d68e07e5ab2bd09"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+      "bytes": 5551,
+      "sha256": "1e28036ba0eb69744f3b570b79b597cf997f56a72ee16a86b5f93c459f93596c"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+      "bytes": 8668,
+      "sha256": "856e09e3b4fbf72b0a2dd6ef516e9fb8d4a9807bbdad3919fd4099be5998b257"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+      "bytes": 5704,
+      "sha256": "e381ef411021c01bae931616d2f29fb138fe52653bc7eb5d2b3e86cc4f216f3f"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+      "bytes": 6132,
+      "sha256": "3fa38d15d1291fb2bc430bc7d06386e67108feb35af6190125dc6b65a5dc2e35"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+      "bytes": 6103,
+      "sha256": "6af3f345b94263da00a7e0725424b818593d45231f8694f3e858d4dd08079cff"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-saved-text-actions.md",
+      "bytes": 7297,
+      "sha256": "e7f0c17cfb19cd32854a08d134845c6a31dd3f73a1b5ddbafd29a6ed37253192"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+      "bytes": 5526,
+      "sha256": "3720115445251a4a0caf155cd0e41c20d79e39dab317e92a0fc341dc7241f343"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+      "bytes": 3167,
+      "sha256": "f6977e08d9f4af11657919974e3bbf4295d73f74848efbd453269d37ce54c573"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+      "bytes": 7788,
+      "sha256": "edaf3d865c90d677a1e8b872808eea981dff388d40074295bf4e21be1d8c2c21"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+      "bytes": 5813,
+      "sha256": "5cf90bdc4bb7745a0cce7018cfab3c1a34689dc80217cca72c9195a69c4b0077"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-activity.md",
+      "bytes": 4373,
+      "sha256": "5642cce27a2bafa7314b16f83da7964b9923a597eda71c5a1b5c45847f0f8b94"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-inventory.md",
+      "bytes": 5390,
+      "sha256": "00cb61578ceb8cff7d8770e00404d6663de818795f435f597e93ff2852cd98f0"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-main.md",
+      "bytes": 7925,
+      "sha256": "c0b598a50a3f8b261b412b590f520fb17b88d0ce3d267cfcf3299c0a610e281e"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-presence.md",
+      "bytes": 2651,
+      "sha256": "cb65480ec234bf020a52f3b0c1e695a722c0d41fee48f3c7439ab6091ec1c867"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+      "bytes": 8497,
+      "sha256": "30cf7299bce98c07d9a418429071d12a5cbc5c58dd975c34d7a640832ce8de9e"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+      "bytes": 5384,
+      "sha256": "87a90b6f239f29b0e5f32c479e715bbbdd6dff3766db3d917c94a3ec14546463"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+      "bytes": 6750,
+      "sha256": "8a54082b0ecb324df197b81bba671a2e38a6c6182e19e923b50d8418f4862282"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+      "bytes": 4935,
+      "sha256": "8fbaf91eed7e6635a611a886e2399a83b579f5b418ea3d5ed917be72cf22abb0"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+      "bytes": 6395,
+      "sha256": "7fd2b7eb396d8670f4f32dc8653a1b6d5e8a32594838c3ae2d504b74145d972f"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+      "bytes": 7278,
+      "sha256": "1a80c5ca07f69d569146ef7f4de99a7125b83390a86d1eb4ab26e5d69fac763a"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+      "bytes": 2099,
+      "sha256": "bc50826f0838ad2155f8a9ae458d427d7040016fb26def951c12a1e66635112e"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+      "bytes": 2635,
+      "sha256": "a82f2478af7215cac06ea2fb5110975d0f2c67b1467116d05656cb309a051f52"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-removal.md",
+      "bytes": 9992,
+      "sha256": "e19f9280bef99f6a8aba03023ce6036e00e1be3091bcba33378a09cc406edbda"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+      "bytes": 9092,
+      "sha256": "cb302ea5e2d1258cfd8845c464af6c28fa4cc5a59c1c9b1cd6d81cebdac2f6d2"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+      "bytes": 6193,
+      "sha256": "1c27802ab3104f365f5a03e93ef83599d4b1cccd312ac9531dbf8ac7bd6a84be"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+      "bytes": 5783,
+      "sha256": "348c5be8561bb5503f82e0fefb39ad9976a9264cafa7db0b346b6cedda7f99dc"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+      "bytes": 9580,
+      "sha256": "f78b64908f4e304131f61a692451158f6aee53d1fa7bab04477e8b95fdb5504b"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+      "bytes": 5443,
+      "sha256": "9efe323bc220d9e073a0f89f4fe155b534ae379155bd7f0d50f3d5dd12b94df6"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+      "bytes": 3160,
+      "sha256": "8372e061fb0fa3dd4ae7d7332cea5b3563cd06f66fa8d1a7b3fa67f0aaa9f132"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+      "bytes": 6044,
+      "sha256": "0b0df1f1f4247f4c506128f9cdeb7f08723368f14752a9b2c0e1bcdff5ceb71e"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+      "bytes": 7536,
+      "sha256": "d459a435b9348612e4741d411305f371f1591bc3329646834d9f0d5a906467ff"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+      "bytes": 9433,
+      "sha256": "5ffee3c3969eb8081bd7343ad1fd9c84840e952c787d0fd237e3d299839acf28"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+      "bytes": 2778,
+      "sha256": "7379337ddc9ae557962bccf6fc6b354f40af46162cc81b90ec18682f3797dce4"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+      "bytes": 7809,
+      "sha256": "8d1bac7f690ab2133e256d458fa8bd1f54cb7695da499c1a16586c43a709ddf4"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-controls-mac-build/report.md",
+      "bytes": 5479,
+      "sha256": "f5fb4bb89474492f8b16602f580a9469d2d38a6d80023ada992609ceaffc4c1c"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-ipc-callback-revocation/report.md",
+      "bytes": 3924,
+      "sha256": "5aae8931f18f8b75b01054e0759a7da968bf590f4e8982f92d006396cbe7d8db"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-launcher-control-styles/report.md",
+      "bytes": 3441,
+      "sha256": "0b725d6e1c5fcfa76508e5068782b51eafaf55d748282f1a374e25f919ae1acb"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+      "bytes": 3077,
+      "sha256": "14032d012cd08059432936e36a8e7b5e08d98c26d42c42695228a1d16612e6de"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+      "bytes": 6739,
+      "sha256": "83a8691a3883ff539cec0f4ee30b27acce2b2cbe9f9652bb5f798c2c273e41e7"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-process-ownership.md",
+      "bytes": 10118,
+      "sha256": "bebf89603f668e079886439ff3621f8d92585062be2c1f4629be49df0b69d962"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-registration-census/report.md",
+      "bytes": 2857,
+      "sha256": "e8c4660dfdfd505bfe97af3530cc01ce4204a7cb88c0e5e90e7b0486ea7220e4"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-retirement-receipts.md",
+      "bytes": 5047,
+      "sha256": "7034536081574fe6c0300e4a5f8d2252f258d45dea8b8961f64dc13a3aaa2f7e"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+      "bytes": 3529,
+      "sha256": "77a69770062dcd1ca639b579c7e8ceb1d26bf48f1cedbcac054ddc1f9d5a2855"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+      "bytes": 6763,
+      "sha256": "4494b1e0932a4c5628d46fd679ccdae89d5e35d463ae446cf4833e3730071f18"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+      "bytes": 7879,
+      "sha256": "279116e46c298650e3d8b6b71668ca5ff337d3caa07422dbd2711cb3fc98323c"
+    },
+    {
+      "path": ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md",
+      "bytes": 8008,
+      "sha256": "f87ed91c28d2ab59393b07bdb02a7485f7f52e0406e7ef33c3d22ae937126ba3"
+    }
+  ],
+  "generator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/assemble-compatibility-reconciliation-dc1133.mjs",
+    "bytes": 29580,
+    "sha256": "171e01b620a5cf8ead1b0260d849d9cf51e0b7e02729aed76e9aec483c726359",
+    "command": "staged Node; saved data/Git blob verification only"
+  },
+  "outputs": [
+    {
+      "path": "current-source-pins.json",
+      "bytes": 423026,
+      "sha256": "9c08e2cbc40a137dfccb4252b98749c195693dbb5beae3a7d73bcd748fdf231f"
+    },
+    {
+      "path": "compatibility-ledger.json",
+      "bytes": 847518,
+      "sha256": "f4ad53f7e2e07f9596b799fd2d0cd6a2d587d525bbec938aa34fd9d9e268d019"
+    },
+    {
+      "path": "member-evidence.json",
+      "bytes": 2113165,
+      "sha256": "8088daaa0fe9412fcfbef910b750781b67f1bdd0f055e96ba2c012be950850f5"
+    },
+    {
+      "path": "semantic-path-map.json",
+      "bytes": 101346,
+      "sha256": "b3355123b200989c4d019315e15b76cfca71ff00dbf926cf4a8691f9b5c5e66d"
+    }
+  ],
+  "flags": {
+    "semanticAcceptance": false,
+    "fullAcceptance": false,
+    "executionReadiness": false,
+    "currentBuild": false,
+    "sourceIndexComplete": false,
+    "requirementAuditComplete": false,
+    "goalComplete": false,
+    "currentRootSelectionMembershipEstablished": false
+  }
+}

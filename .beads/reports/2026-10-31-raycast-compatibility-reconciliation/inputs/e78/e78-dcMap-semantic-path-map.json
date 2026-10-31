@@ -1,0 +1,1900 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "dc1133acd778262b7b20acbce3fe7632a114991e",
+  "purpose": "Finite source-path reconciliation map; records provenance/review references only, not coverage or acceptance.",
+  "expectedSourceScriptPaths": 99,
+  "modified": 38,
+  "added": 61,
+  "familyCounts": {
+    "process": 2,
+    "ownedTemporary": 1,
+    "aliases": 4,
+    "savedText": 3,
+    "retirement": 1,
+    "shortcuts": 13,
+    "visibility": 9,
+    "icons": 14,
+    "storage": 14
+  },
+  "paths": [
+    {
+      "path": "scripts/build.mjs",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "scripts/raycast-packaged-desktop-proof.mjs",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "scripts/tocktutor-main-display-proof.d.mts",
+      "change": "added",
+      "family": "process",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "scripts/tocktutor-main-display-proof.mjs",
+      "change": "modified",
+      "review": "additional-source",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-additional-source-semantics-30ca19ef-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-ipc-callback-revocation/report.md",
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-controls-mac-build/report.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "change": "modified",
+      "review": "process",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-process-semantics-63b1-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "scripts/user-raycast-applications-build.mjs",
+      "change": "modified",
+      "review": "process",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-process-semantics-63b1-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "scripts/user-raycast-clipboard-build.mjs",
+      "change": "modified",
+      "review": "process",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-process-semantics-63b1-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "scripts/user-raycast-owned-temporary.mjs",
+      "change": "added",
+      "family": "ownedTemporary",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "scripts/user-raycast-root-search-proof.mjs",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-actions.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-alias-store.ts",
+      "change": "added",
+      "family": "aliases",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-aliases.ts",
+      "change": "added",
+      "family": "aliases",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-fallback-store.ts",
+      "change": "added",
+      "family": "savedText",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-saved-text-actions.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-inputs.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-settings-retirement.ts",
+      "change": "added",
+      "family": "retirement",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-display-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-shortcut-contract.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-shortcut-intents.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-shortcut-ipc.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-shortcut-recording.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-shortcut-registrations.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-shortcut-store.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-shortcuts.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-command-visibility-store.ts",
+      "change": "added",
+      "family": "visibility",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-contract.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-core-search.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-extension-appearance-store.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-extension-appearances.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-extension-icon-assets.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-extension-icons.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-i18n.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-installed-command-visibility-store.ts",
+      "change": "added",
+      "family": "visibility",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-installed-command-visibility.ts",
+      "change": "added",
+      "family": "visibility",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-ipc.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-mac-symbol-catalog.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-mac-symbol-renderer.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-preload-bridge.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-result-images-contract.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-result-images.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-setting-keys.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-settings-contract.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-settings-defaults.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-settings.tsx",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-symbol-catalog.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-symbol-native.h",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-user-raycast-build-storage.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-user-raycast-command-aliases.ts",
+      "change": "added",
+      "family": "aliases",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-user-raycast-command-shortcuts.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-user-raycast-command-visibility.ts",
+      "change": "added",
+      "family": "visibility",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-user-raycast-extension-appearance.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-user-raycast-extension-visibility.ts",
+      "change": "added",
+      "family": "visibility",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-user-raycast-launcher-visibility.ts",
+      "change": "added",
+      "family": "visibility",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-user-raycast-saved-text-actions.ts",
+      "change": "added",
+      "family": "savedText",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-saved-text-actions.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-user-raycast-shortcut-recorder.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-window-controller.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher-window-ipc.ts",
+      "change": "modified",
+      "review": "additional-source",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-additional-source-semantics-30ca19ef-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-ipc-callback-revocation/report.md",
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-controls-mac-build/report.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/launcher.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/main.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/trusted-raycast-clipboard-proof.ts",
+      "change": "modified",
+      "review": "additional-source",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-additional-source-semantics-30ca19ef-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-ipc-callback-revocation/report.md",
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-controls-mac-build/report.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/trusted-raycast-manager.ts",
+      "change": "modified",
+      "review": "additional-source",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-additional-source-semantics-30ca19ef-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-ipc-callback-revocation/report.md",
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-controls-mac-build/report.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-application-helper.ts",
+      "change": "modified",
+      "review": "process",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-process-semantics-63b1-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-recovery-owner.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-recovery-protocol.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-recovery-worker.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-recovery.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-removal.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-storage-contract.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-storage-controller.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-storage-owner.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-storage-protocol.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-storage-walk.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-storage-worker.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-tools.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "change": "added",
+      "family": "storage",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-desktop-requests.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-tool-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-lease-pin.md",
+        ".beads/reports/2026-10-31-raycast-build-workspace-owner.md",
+        ".beads/reports/2026-10-31-raycast-build-activity.md",
+        ".beads/reports/2026-10-31-raycast-build-inventory.md",
+        ".beads/reports/2026-10-31-raycast-build-main.md",
+        ".beads/reports/2026-10-31-raycast-build-presence.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-actor.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-admission.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-claims.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-inspection.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-moved.md",
+        ".beads/reports/2026-10-31-raycast-build-recovery-worker.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+        ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+        ".beads/reports/2026-10-31-raycast-build-removal.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-catalog.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparer.ts",
+      "change": "modified",
+      "review": "process",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-process-semantics-63b1-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-command-alias-contract.ts",
+      "change": "added",
+      "family": "aliases",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-nicknames-foundation.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-editor.md",
+        ".beads/reports/2026-10-30-raycast-command-nicknames-removal.md",
+        ".beads/reports/2026-10-30-raycast-command-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-command-shortcut-contract.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-command-shortcut-key.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-command-shortcut-recording-contract.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-command-shortcut-state.ts",
+      "change": "added",
+      "family": "shortcuts",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-shortcut-inputs.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcut-registrations.md",
+        ".beads/reports/2026-10-30-raycast-command-shortcuts-storage.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-editor.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-intents.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-settings-idle.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-key.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recorder-ui.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-owner.md",
+        ".beads/reports/2026-10-31-raycast-shortcut-recording-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-command-visibility-contract.ts",
+      "change": "added",
+      "family": "visibility",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-extension-appearance-contract.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-extension-visibility-contract.ts",
+      "change": "added",
+      "family": "visibility",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-git-source.ts",
+      "change": "modified",
+      "review": "process",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-process-semantics-63b1-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-install-selection.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-ipc.ts",
+      "change": "modified",
+      "review": "host-contract",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-host-semantics-15809826-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-markdown-host-retirement.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-launcher-artwork.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-launcher-search.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-launcher-visibility-contract.ts",
+      "change": "added",
+      "family": "visibility",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-command-visibility.md",
+        ".beads/reports/2026-10-30-raycast-extension-visibility.md",
+        ".beads/reports/2026-10-30-raycast-launcher-visibility.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "change": "modified",
+      "review": "process",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-process-semantics-63b1-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-menu-native.mm",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "change": "added",
+      "family": "process",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "change": "modified",
+      "review": "parent",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-build-storage-controller.md",
+        ".beads/reports/2026-10-31-raycast-build-storage-controls.md",
+        ".beads/reports/2026-10-31-raycast-command-shortcut-wiring.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-saved-text-actions-contract.ts",
+      "change": "added",
+      "family": "savedText",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-saved-text-actions.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-source-build.ts",
+      "change": "modified",
+      "review": "process",
+      "reviewRefs": [
+        "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-process-semantics-63b1-review.md"
+      ],
+      "featureReportRefs": [
+        ".beads/reports/2026-10-31-raycast-process-ownership.md",
+        ".beads/reports/2026-10-31-raycast-process-caller-migration.md",
+        ".beads/reports/2026-10-31-raycast-retirement-receipts.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    },
+    {
+      "path": "src/user-raycast-symbol-picker-contract.ts",
+      "change": "added",
+      "family": "icons",
+      "featureReportRefs": [
+        ".beads/reports/2026-10-30-raycast-extension-appearance-storage.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-assets.md",
+        ".beads/reports/2026-10-30-raycast-extension-icon-editor.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-core.md",
+        ".beads/reports/2026-10-30-raycast-extension-icons-main.md",
+        ".beads/reports/2026-10-30-raycast-launcher-artwork-inventory.md",
+        ".beads/reports/2026-10-30-raycast-symbol-catalog.md",
+        ".beads/reports/2026-10-30-raycast-symbol-locales.md",
+        ".beads/reports/2026-10-30-raycast-symbol-picker-api.md",
+        ".beads/reports/2026-10-30-raycast-symbol-renderer-source.md",
+        ".beads/reports/2026-10-30-raycast-artwork-renderer-source.md"
+      ],
+      "parentNote": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-parent-semantics-dc1133.md"
+    }
+  ],
+  "semanticAcceptance": false,
+  "fullAcceptance": false
+}

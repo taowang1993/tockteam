@@ -1,0 +1,58 @@
+{
+  "outputDir": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-overlays-e78fb59d",
+  "manifestPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-overlays-e78fb59d/manifest.json",
+  "generatorSha256": "7303a3a6500f22daa7e23527a9bdc7c9cb647a3ef9eaa9dcad17abaf9b199d66",
+  "manifestSha256": "5ff62d382146fc8f1115d78eccf73ae2cbc280e1ac3687485a1d3e97de713fae",
+  "checkoutHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "baseline": "46463044b552bffca25803f39b0f391f91db3a82",
+  "overlayCheckpoint": "dc1133acd778262b7b20acbce3fe7632a114991e",
+  "target": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "overlayCounts": {
+    "paths": 2,
+    "added": 0,
+    "modified": 2,
+    "deleted": 0
+  },
+  "combinedCounts": {
+    "totalChangedPaths": 387,
+    "added": 247,
+    "modified": 140,
+    "deleted": 0
+  },
+  "semanticSourceScriptCssCounts": {
+    "paths": 100,
+    "added": 61,
+    "modified": 39,
+    "deleted": 0
+  },
+  "overlays": [
+    {
+      "status": "M",
+      "path": "plugins/skins/src/client/tailwind.css",
+      "oldBytes": 53277,
+      "oldSha256": "6ccde226620e24390b600423c8f222e0e24cb456a0a0c70d5161bf8b12aad4d6",
+      "currentBytes": 53483,
+      "currentSha256": "0cd3a1314c20da874996c5974a5d887005bf5c0aa18f4c0653fee1582dd8abed",
+      "checkoutBytes": 53483,
+      "checkoutSha256": "0cd3a1314c20da874996c5974a5d887005bf5c0aa18f4c0653fee1582dd8abed",
+      "checkoutMatchesTarget": true,
+      "diffBytes": 759,
+      "diffSha256": "dd0f07830ba4b3522857b7e863b7c3a0ca97987392dca379a6eb33a1e00b9516"
+    },
+    {
+      "status": "M",
+      "path": "tests/launcher-control-styles.test.ts",
+      "oldBytes": 3555,
+      "oldSha256": "960c348a66f74473065b0b94821e533726cb54d03de895348c05d3db9ef242ea",
+      "currentBytes": 7632,
+      "currentSha256": "3f51a282002a2236005a1659faafb11c9203b3c298f3556e9d3c13213272bcbb",
+      "checkoutBytes": 7632,
+      "checkoutSha256": "3f51a282002a2236005a1659faafb11c9203b3c298f3556e9d3c13213272bcbb",
+      "checkoutMatchesTarget": true,
+      "diffBytes": 4968,
+      "diffSha256": "b6354447c828dedaba01715b56845661f8ce2020a892e3f176645609f3495e8b"
+    }
+  ],
+  "checkoutRereadStable": true,
+  "fullRepositoryInventory": false
+}

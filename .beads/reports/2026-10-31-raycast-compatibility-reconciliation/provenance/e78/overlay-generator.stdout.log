@@ -1,0 +1,53 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: output already exists: /Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-overlays-e78fb59d.stdout.log
++ actual - expected
+
++ Stats {
++   atimeMs: 1793459816493.5488,
++   birthtimeMs: 1793459816493.5488,
++   blksize: 4096,
++   blocks: 0,
++   ctimeMs: 1793459816493.5945,
++   dev: 16777234,
++   gid: 20,
++   ino: 520572804,
++   mode: 33188,
++   mtimeMs: 1793459816493.5488,
++   nlink: 1,
++   rdev: 0,
++   size: 0,
++   uid: 501
++ }
+- undefined
+
+    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/compatibility-overlays-e78fb59d.mjs:124:51
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: Stats {
+    dev: 16777234,
+    mode: 33188,
+    nlink: 1,
+    uid: 501,
+    gid: 20,
+    rdev: 0,
+    blksize: 4096,
+    ino: 520572804,
+    size: 0,
+    blocks: 0,
+    atimeMs: 1793459816493.5488,
+    mtimeMs: 1793459816493.5488,
+    ctimeMs: 1793459816493.5945,
+    birthtimeMs: 1793459816493.5488
+  },
+  expected: undefined,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0
