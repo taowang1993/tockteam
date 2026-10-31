@@ -1,0 +1,245 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync, spawn } from 'node:child_process'
+import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, rmdirSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, resolve } from 'node:path'
+import { performance } from 'node:perf_hooks'
+import { fileURLToPath } from 'node:url'
+import { types } from 'node:util'
+import { superviseMainDisplayCapture } from '/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs'
+import { createOwnedBuildProcessCustody } from './current-compatibility-build-process-custody.mjs'
+import { readSnapshotCustodyOwner, validateSnapshotCustodyRelease } from './saved-menu-snapshot-custody-child.mjs'
+import { runSnapshotLifecycle } from './saved-menu-snapshot-lifecycle.mjs'
+import { readSnapshotSystemResources } from './saved-menu-snapshot-system-sampler.mjs'
+import { createSnapshotResourceBoundary } from './saved-menu-snapshot-resources.mjs'
+import { createSnapshotDeadlines } from './saved-menu-snapshot-deadlines.mjs'
+import { createSnapshotProgress } from './saved-menu-snapshot-progress-writer.mjs'
+
+const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+const delay = ms => new Promise(resolveDelay => setTimeout(resolveDelay, ms))
+const processIdentity = row => JSON.stringify([row.pid, row.parent, row.group, row.uid, row.birth, row.session])
+const census = () => {
+  const output = execFileSync('/bin/ps', ['-A', '-o', 'pid=,ppid=,pgid=,uid=,lstart=,sess=,command='], {
+    encoding: 'utf8', timeout: 5000, maxBuffer: 2 * 1024 * 1024, env: { ...process.env, LC_ALL: 'C', LANG: 'C' },
+  })
+  assert.ok(Buffer.byteLength(output) <= 2 * 1024 * 1024)
+  const lines = output.split('\n').filter(line => line.trim())
+  assert.ok(lines.length <= 32768)
+  return lines.map(line => {
+    const match = line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(-|(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4})\s+((?:0x)?[0-9a-f]+)\s+(.+)$/iu)
+    assert.ok(match, 'Invalid process census row')
+    const [pid, parent, group, uid] = match.slice(1, 5).map(Number)
+    assert.ok([pid, parent, group, uid].every(Number.isSafeInteger))
+    const session = match[6].replace(/^0x/iu, '').replace(/^0+/u, '').toLowerCase()
+    return { pid, parent, group, uid, birth: match[5] === '-' ? undefined : match[5].replace(/\s+/gu, ' '), session: session || undefined, command: match[7] }
+  })
+}
+
+/** Closed small custody CLI. No comparison or large-workload phase is accepted. */
+async function main() {
+  const repository = '/Users/taowang/projects/tockteam', workBase = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+  const node = join(repository, '.stage/node-runtime/bin/node')
+  assert.equal(realpathSync(process.execPath), node)
+  assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+  assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.equal(process.arch, 'arm64'); assert.equal(process.platform, 'darwin')
+  assert.equal(process.argv.length, 3); assert.deepEqual(process.execArgv, [])
+  for (const key of ['NODE_OPTIONS', 'NODE_PATH', 'ELECTRON_RUN_AS_NODE', 'NODE_V8_COVERAGE', 'NODE_COMPILE_CACHE']) assert.equal(process.env[key], undefined)
+  assert.equal(process.env.NODE_DISABLE_COMPILE_CACHE, '1')
+  const phase = process.argv[2], root = process.env.TOCKTEAM_SNAPSHOT_CUSTODY_ROOT, ownerSha256 = process.env.TOCKTEAM_SNAPSHOT_CUSTODY_OWNER_SHA256
+  assert.ok(['success', 'failure', 'hold'].includes(phase))
+  assert.ok(typeof root === 'string' && resolve(root) === root && dirname(root) === workBase)
+  assert.match(basename(root), /^saved-menu-custody\.noindex-[A-Za-z0-9][A-Za-z0-9-]{0,63}$/u)
+  assert.match(ownerSha256, /^[0-9a-f]{64}$/u)
+  const original = readSnapshotCustodyOwner(join(root, 'owner.json')), owner = JSON.parse(original.bytes)
+  assert.equal(sha(original.bytes), ownerSha256)
+  assert.equal(owner.schemaVersion, 1); assert.equal(owner.purpose, 'snapshot-custody-control')
+  assert.equal(typeof owner.home, 'string'); assert.ok(owner.home.length > 0); assert.equal(process.env.HOME, owner.home)
+  assert.match(owner.head, /^[0-9a-f]{40}$/u)
+  const gitHead = () => execFileSync('/usr/bin/git', ['rev-parse', 'HEAD'], { cwd: repository, encoding: 'utf8' }).trim()
+  const rootPin = path => {
+    const stat = lstatSync(path)
+    assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === process.getuid() && (stat.mode & 0o777) === 0o700)
+    assert.equal(realpathSync(path), path)
+    return { path, dev: stat.dev, ino: stat.ino, uid: stat.uid, mode: stat.mode }
+  }
+  assert.deepEqual(rootPin(root), owner.root)
+  const assertOwner = () => {
+    assert.deepEqual(rootPin(root), owner.root)
+    const current = readSnapshotCustodyOwner(join(root, 'owner.json'))
+    assert.deepEqual(current.identity, original.identity); assert.ok(current.bytes.equals(original.bytes))
+    assert.equal(gitHead(), owner.head)
+  }
+  const sourceNames = ['saved-menu-snapshot-custody-supervisor.mjs', 'saved-menu-snapshot-custody-child.mjs', 'current-compatibility-build-process-custody.mjs',
+    'saved-menu-snapshot-lifecycle.mjs', 'saved-menu-snapshot-system-sampler.mjs', 'saved-menu-snapshot-resources.mjs', 'saved-menu-snapshot-deadlines.mjs',
+    'saved-menu-snapshot-port-promises.mjs', 'saved-menu-snapshot-progress.mjs', 'saved-menu-snapshot-progress-writer.mjs'].sort()
+  assert.deepEqual(owner.files.map(row => row.name).sort(), sourceNames)
+  const sourceGuard = () => {
+    assertOwner()
+    for (const row of owner.files) {
+      const path = join(root, 'frozen', row.name), stat = lstatSync(path)
+      assert.ok(stat.isFile() && !stat.isSymbolicLink() && stat.uid === process.getuid() && stat.size <= 65536)
+      const bytes = readFileSync(path)
+      assert.equal(bytes.length, row.bytes); assert.equal(sha(bytes), row.sha256)
+    }
+  }
+  sourceGuard()
+  const progress = createSnapshotProgress({ directory: root, rootIdentity: owner.root, ownerSha256 })
+  const readClock = performance.now.bind(performance), deadlines = createSnapshotDeadlines({ now: readClock })
+  let lastSample
+  const resources = createSnapshotResourceBoundary({ readResources() { lastSample = readSnapshotSystemResources(root); return lastSample.values } })
+  const custody = createOwnedBuildProcessCustody({ ownerPid: process.pid, uid: process.getuid() })
+  const temporary = join(root, `${phase}-tmp.noindex`), driver = join(root, 'frozen', 'saved-menu-snapshot-custody-child.mjs')
+  const workBudgetMs = phase === 'hold' ? 2500 : 15000, started = readClock()
+  const faults = [], securityRows = [], beforeSecurity = new Set(census().filter(row => /\/SecurityAgent(?:\s|$)/u.test(row.command)).map(processIdentity))
+  const note = (stage, error) => {
+    if (faults.length >= 64) return
+    faults.push({ stage, error: String(error?.stack ?? error).slice(0, 8192) })
+  }
+  let child, terminal, closePromise, rootIdentity, temporaryIdentity, cleanupPromise, readyPromise, readyValidated = false, released = false
+  let closed = false, spawnError, watchdogFired = false, interrupted = false, lifecyclePromise, lifecycleResult, lifecycleFailure, monitorFailure
+  let actorStopConfirmed = false, finalState, finalInspectionPassed = false, logFd
+  const live = () => !!child && !closed && child.exitCode === null && child.signalCode === null
+  const observe = rows => custody.observe(rows, { rootLive: live(), rootPid: child?.pid })
+  const inspect = () => {
+    const rows = census(), state = observe(rows)
+    const fresh = rows.filter(row => /\/SecurityAgent(?:\s|$)/u.test(row.command) && !beforeSecurity.has(processIdentity(row)))
+    if (fresh.length) {
+      if (!securityRows.length) securityRows.push(...fresh.map(row => ({ pid: row.pid, birth: row.birth, command: row.command.slice(0, 4096) })))
+      throw new Error('A new SecurityAgent appeared')
+    }
+    if (state.unresolved.length || state.unknownGroup.length) throw new Error('Snapshot actor ownership is uncertain')
+    assertOwner()
+    if (interrupted) throw new Error('Snapshot custody control interrupted')
+    if (!actorStopConfirmed && readClock() - started >= workBudgetMs) { watchdogFired = true; throw new Error('Snapshot custody work deadline exceeded') }
+    return state
+  }
+  async function stopActors() {
+    cleanupPromise ??= (async () => {
+      if (!child) { actorStopConfirmed = true; finalState = observe(census()); return true }
+      for (let attempt = 0; attempt < 3 && !closed; attempt++) {
+        const signal = attempt < 2 ? 'SIGTERM' : 'SIGKILL'
+        let state
+        try { state = observe(census()) } catch (error) { note('stop-census', error) }
+        for (const row of state?.eligible ?? []) {
+          if (!live()) break
+          try { process.kill(row.pid, signal) } catch (error) { if (error.code !== 'ESRCH') note('stop-descendant', error) }
+        }
+        if (live()) try { child.kill(signal) } catch (error) { if (error.code !== 'ESRCH') note('stop-root', error) }
+        await delay(100)
+      }
+      let timer
+      try { await Promise.race([closePromise, new Promise((_resolve, reject) => { timer = setTimeout(() => reject(new Error('Actual child close was not observed')), 12000) })]) }
+      finally { clearTimeout(timer) }
+      for (let poll = 0; poll < 20; poll++) {
+        finalState = observe(census())
+        if (closed && !finalState.remaining.length && !finalState.unresolved.length && !finalState.unknownGroup.length) { actorStopConfirmed = true; return true }
+        await delay(100)
+      }
+      throw new Error('Snapshot actors remain or their custody is uncertain')
+    })()
+    return cleanupPromise
+  }
+  const removeTemporary = () => {
+    if (!temporaryIdentity) return true
+    assert.ok(actorStopConfirmed)
+    assertOwner(); assert.deepEqual(rootPin(temporary), temporaryIdentity)
+    assert.equal(readdirSync(temporary).length, 0, 'Unknown temporary contents must be preserved')
+    assert.deepEqual(rootPin(temporary), temporaryIdentity)
+    rmdirSync(temporary)
+    assert.equal(existsSync(temporary), false)
+    assertOwner()
+    return true
+  }
+  const handlers = ['SIGINT', 'SIGTERM'].map(signal => {
+    const handler = () => { interrupted = true; if (live()) try { child.kill('SIGTERM') } catch (error) { note('interrupt-stop', error) } }
+    process.once(signal, handler); return [signal, handler]
+  })
+  try {
+    await superviseMainDisplayCapture({
+      inspect, intervalMs: 200, stop: stopActors,
+      cleanup: async () => { await stopActors(); if (lifecyclePromise) await lifecyclePromise.catch(() => {}) },
+      capture: () => {
+        lifecyclePromise = runSnapshotLifecycle({
+          admit() {
+            const clock = deadlines.check('before-child')
+            progress.write('admission-clock', clock)
+            try { const record = resources.check('before-child'); progress.write('admission-resources', record) }
+            catch (error) { if (error.record) progress.write('refused-resources', error.record); throw error }
+            return true
+          },
+          async work() {
+            sourceGuard()
+            mkdirSync(temporary, { mode: 0o700 }); temporaryIdentity = rootPin(temporary)
+            logFd = openSync(join(root, `${phase}-child.log`), 'wx', 0o600)
+            const env = { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', HOME: owner.home, TMPDIR: temporary, TMP: temporary, TEMP: temporary,
+              LANG: 'C', LC_ALL: 'C', NODE_DISABLE_COMPILE_CACHE: '1', TOCKTEAM_SNAPSHOT_CUSTODY_ROOT: root, TOCKTEAM_SNAPSHOT_CUSTODY_OWNER_SHA256: ownerSha256 }
+            child = spawn(node, [driver, phase], { cwd: repository, env, detached: true, shell: false, stdio: ['ignore', logFd, logFd, 'ipc'] })
+            let resolveClose, resolveReady, rejectReady
+            closePromise = new Promise(resolveTerminal => { resolveClose = resolveTerminal })
+            readyPromise = new Promise((resolvePacket, rejectPacket) => { resolveReady = resolvePacket; rejectReady = rejectPacket })
+            readyPromise.catch(() => {})
+            child.once('error', error => { spawnError = error; rejectReady(error) })
+            child.once('close', (code, signal) => { closed = true; terminal = { code, signal }; resolveClose(terminal); if (!readyValidated) rejectReady(new Error('Child closed before a validated ready packet')) })
+            child.on('message', message => {
+              try {
+                assert.ok(released && !readyValidated && message && typeof message === 'object' && !types.isProxy(message))
+                const descriptors = Object.getOwnPropertyDescriptors(message), copy = {}
+                for (const key of Reflect.ownKeys(descriptors)) { assert.ok(typeof key === 'string' && Object.hasOwn(descriptors[key], 'value')); copy[key] = descriptors[key].value }
+                assert.equal(copy.type, 'ready')
+                validateSnapshotCustodyRelease({ ...copy, type: 'captured' }, { phase, childPid: child.pid, parentPid: process.pid, ownerSha256,
+                  rootDev: String(owner.root.dev), rootIno: String(owner.root.ino), rootUid: String(owner.root.uid) })
+                readyValidated = true; resolveReady(copy)
+              } catch (error) { rejectReady(error) }
+            })
+            const fd = logFd; logFd = undefined; closeSync(fd)
+            for (let attempt = 0; attempt < 80 && !rootIdentity && !closed; attempt++) {
+              const row = census().find(candidate => candidate.pid === child.pid && candidate.parent === process.pid && candidate.group === child.pid && candidate.uid === process.getuid() && candidate.birth && candidate.session)
+              if (row && live()) { custody.pinRoot(row); rootIdentity = row }
+              else await delay(50)
+            }
+            assert.ok(rootIdentity && live(), 'Require a newly captured live child identity')
+            sourceGuard(); released = true
+            await new Promise((resolveRelease, rejectRelease) => child.send({ type: 'captured', phase, childPid: child.pid, parentPid: process.pid, ownerSha256,
+              rootDev: String(owner.root.dev), rootIno: String(owner.root.ino), rootUid: String(owner.root.uid) }, error => error ? rejectRelease(error) : resolveRelease()))
+            await readyPromise
+            const result = await closePromise
+            if (result.code !== 0 || result.signal || spawnError) throw new Error('Snapshot custody child did not exit successfully', { cause: spawnError })
+            deadlines.check('after-child')
+            return { terminal: result }
+          },
+          stopActors, removeFixture: removeTemporary,
+          checkpoint(stage, metadata) { progress.write(stage, metadata); return true },
+        })
+        lifecyclePromise.then(value => { lifecycleResult = value }, error => { lifecycleFailure = error })
+        return lifecyclePromise
+      },
+    })
+  } catch (error) { monitorFailure = error; note('supervision', error) }
+  finally {
+    try { await stopActors() } catch (error) { note('terminal-stop', error) }
+    if (lifecyclePromise) await lifecyclePromise.catch(error => { lifecycleFailure ??= error })
+    if (logFd !== undefined) { const fd = logFd; logFd = undefined; try { closeSync(fd) } catch (error) { note('terminal-log-close', error) } }
+    try { inspect(); sourceGuard(); finalInspectionPassed = true } catch (error) { note('terminal-inspection', error) }
+    for (const [signal, handler] of handlers) process.removeListener(signal, handler)
+  }
+  const outcome = lifecycleResult?.outcome ?? lifecycleFailure?.outcome ?? null
+  const complete = outcome?.success === true && actorStopConfirmed && finalInspectionPassed && !monitorFailure && faults.length === 0 && securityRows.length === 0
+  const report = { schemaVersion: 1, phase, root, ownerSha256, head: owner.head, workBudgetMs, watchdogFired, released, readyValidated,
+    rootIdentity, childTerminal: terminal, observed: custody.observed(), finalState, actorStopConfirmed, temporary,
+    temporaryAbsent: temporaryIdentity ? !existsSync(temporary) : true, lifecycleOutcome: outcome,
+    lifecycleFailure: lifecycleFailure ? String(lifecycleFailure.stack).slice(0, 8192) : null,
+    resourceSnapshots: resources.snapshots(), lastSample, deadline: deadlines.lastObservation(), faults, securityRows,
+    finalInspectionPassed, complete, actualChildLaunched: !!child, nativeAddonLoaded: false, largeFixtureCreated: false,
+    performanceMeasured: false, launchApproved: false, requirementAuditComplete: false, fullGoalComplete: false }
+  const bytes = Buffer.from(JSON.stringify(report, null, 2) + '\n')
+  assert.ok(bytes.length <= 512 * 1024)
+  try { assertOwner(); writeFileSync(join(root, `${phase}-result.json`), bytes, { flag: 'wx', mode: 0o600 }); assertOwner() }
+  catch (error) { note('result-save', error); process.exitCode = 1 }
+  process.stdout.write(JSON.stringify({ phase, complete, actorStopConfirmed, temporaryAbsent: report.temporaryAbsent, finalInspectionPassed, faults: faults.length, result: join(root, `${phase}-result.json`) }) + '\n')
+  if (!complete || faults.length) process.exitCode = 1
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try { await main() }
+  catch (error) { process.stderr.write(String(error?.stack ?? error).slice(0, 8192) + '\n'); process.exitCode = 1 }
+}

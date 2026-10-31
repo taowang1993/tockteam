@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Exact primary test as RED, PURE metadata identity validation only; child entrypoint not yet implemented. Fake PIDs never queried/signaled.",
+  "actualChildLaunched": false,
+  "osProcessQuery": false,
+  "osSignal": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-custody-child.mjs",
+      "bytes": 2207,
+      "sha256": "e576069e7b8063865a4a980987e245c8b60b8a766009ddd0536f0c77641bc545"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+    }
+  ]
+}

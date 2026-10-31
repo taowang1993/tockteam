@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "New PURE metadata custody-release scaffold, no child entrypoint. Fake PID values are compared only, never queried/signaled.",
+  "actualChildLaunched": false,
+  "osProcessQuery": false,
+  "osSignal": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-custody-child.mjs",
+      "bytes": 169,
+      "sha256": "4cb7db1fdd268d6876fe28439e3e3024d3458cc644217ee4ba25346a72599bf1"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+    }
+  ]
+}

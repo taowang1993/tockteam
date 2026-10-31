@@ -1,0 +1,7 @@
+{
+  "chunk_id": "3a90e5",
+  "wall_time_seconds": 0.000008333,
+  "exit_code": 0,
+  "original_token_count": 279,
+  "output": "TAP version 13\n# Subtest: a temporary root created before its failed identity capture is preserved and never claimed absent\nok 1 - a temporary root created before its failed identity capture is preserved and never claimed absent\n  ---\n  duration_ms: 15.592375\n  type: 'test'\n  ...\n# {\"event\":\"parent-adapter-control\",\"scenario\":\"temporary-pin\",\"actualChildLaunched\":false,\"fakeCensusCalls\":5,\"spawns\":0,\"signals\":0}\n# {\"event\":\"parent-adapter-harness-cleanup\",\"removed\":true,\"knownFiles\":12,\"actualChildLaunched\":false}\n# Subtest: a failed refusal checkpoint retains the original resource error and diagnostic write error\nok 2 - a failed refusal checkpoint retains the original resource error and diagnostic write error\n  ---\n  duration_ms: 9.241333\n  type: 'test'\n  ...\n# {\"event\":\"parent-adapter-control\",\"scenario\":\"refusal-write\",\"actualChildLaunched\":false,\"fakeCensusCalls\":5,\"spawns\":0,\"signals\":0}\n# {\"event\":\"parent-adapter-harness-cleanup\",\"removed\":true,\"knownFiles\":12,\"actualChildLaunched\":false}\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 62.011875\n"
+}

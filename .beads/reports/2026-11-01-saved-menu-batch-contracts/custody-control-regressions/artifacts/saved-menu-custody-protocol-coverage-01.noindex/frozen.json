@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "stage": "COVERAGE",
+  "scope": "PURE custody-release metadata validator tests. The guarded CLI child is imported but NOT launched or invoked. Root strengthened paired-invalid scalar fixtures before first execution so mismatch checking alone cannot satisfy the schema tests. Fake PID values never queried/signaled; actual parent supervisor absent.",
+  "actualChildLaunched": false,
+  "osProcessQuery": false,
+  "osSignal": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "launchApproved": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-custody-child.mjs",
+      "bytes": 7964,
+      "sha256": "86d59d9c2c813d95cd4019561be9f02bb1334fe59bf89b0192e4c2873f98097f"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+    },
+    {
+      "name": "saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+      "bytes": 7833,
+      "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0"
+    }
+  ]
+}

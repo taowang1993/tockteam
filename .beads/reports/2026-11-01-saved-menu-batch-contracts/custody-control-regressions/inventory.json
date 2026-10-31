@@ -1,0 +1,931 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only evidence inventory for saved-menu custody controls; frozen artifacts and three released work inputs only.",
+  "roots": [
+    {
+      "root": "saved-menu-custody-protocol-cycle-01-red.noindex",
+      "fileCount": 4,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 169,
+          "sha256": "4cb7db1fdd268d6876fe28439e3e3024d3458cc644217ee4ba25346a72599bf1"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+          "bytes": 1071,
+          "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+        }
+      ],
+      "scope": "New PURE metadata custody-release scaffold, no child entrypoint. Fake PID values are compared only, never queried/signaled.",
+      "flags": {
+        "actualChildLaunched": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-protocol-cycle-01-green.noindex",
+      "fileCount": 4,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 2207,
+          "sha256": "e576069e7b8063865a4a980987e245c8b60b8a766009ddd0536f0c77641bc545"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+          "bytes": 1071,
+          "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+        }
+      ],
+      "scope": "Exact primary test as RED, PURE metadata identity validation only; child entrypoint not yet implemented. Fake PIDs never queried/signaled.",
+      "flags": {
+        "actualChildLaunched": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-protocol-coverage-01.noindex",
+      "fileCount": 5,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 7964,
+          "sha256": "86d59d9c2c813d95cd4019561be9f02bb1334fe59bf89b0192e4c2873f98097f"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+          "bytes": 1071,
+          "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+          "bytes": 7833,
+          "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0"
+        }
+      ],
+      "scope": "PURE custody-release metadata validator tests. The guarded CLI child is imported but NOT launched or invoked. Root strengthened paired-invalid scalar fixtures before first execution so mismatch checking alone cannot satisfy the schema tests. Fake PID values never queried/signaled; actual parent supervisor absent.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-01-red.noindex",
+      "fileCount": 13,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 17450,
+          "sha256": "dadad22239524d7e928344ffe4bcc2a120d8529c0b9433bdab3590e4e4ecd544"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 10642,
+          "sha256": "83a391e056abb4f303cecc3d5691437146715c5f148a88f3b268d47a6192a639"
+        }
+      ],
+      "scope": "Exact parent body with source-pinned controlled binding injection. Real small creator-receipted metadata/filesystem; fake resource/clock/census/spawn/signal/progress ports. Child CLI NEVER invoked. Fake PID values NEVER passed to OS queries/signals. Tests cover unreceipted TMP preservation and original resource+diagnostic error retention.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-01-red-02.noindex",
+      "fileCount": 14,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 17450,
+          "sha256": "dadad22239524d7e928344ffe4bcc2a120d8529c0b9433bdab3590e4e4ecd544"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 11464,
+          "sha256": "d93e659022f0535fc623069f604d528702fee799ee52d8ac28a6d036d253f455"
+        }
+      ],
+      "scope": "Same two behavior assertions against unchanged Dadad parent. Prior6ffd21 failedHARNESS module-URL linking beforeSUT and is NOTbehavioralRED. Testnowinjects byte-exact canonical pure supervision helper, normalizesfileURLs, derivesonlyfixedsource configuration; no GUIgraph loaded. All process/PS/spawn/signal/resource/clock/progress ports fake; real tiny creator-receiptedFS only.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-01-green.noindex",
+      "fileCount": 14,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 17914,
+          "sha256": "d4c64b368f1e530ce429750f637a9160b2ec583a66940daabdf7285dbf67ffa6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 11464,
+          "sha256": "d93e659022f0535fc623069f604d528702fee799ee52d8ac28a6d036d253f455"
+        }
+      ],
+      "scope": "Exact d93e test bytes as genuine RED16d04e. Only parent TMP presence/unknown-identity refusal and ordered resource+evidence error retention changed. Other independent draft findings remainOPEN; no child/preparer/actual launch.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-02-red.noindex",
+      "fileCount": 16,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 17914,
+          "sha256": "d4c64b368f1e530ce429750f637a9160b2ec583a66940daabdf7285dbf67ffa6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 14799,
+          "sha256": "2f7a3aa7ca2b7c5aa26be299230df6f2e32754b573579272c488861e737c59c8"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        }
+      ],
+      "scope": "Expanded controlled parent boundaries; fixed fake process/census/spawn/signal/resource/clock/progress ports. Real small creator-receipted filesystem only. The production CLI is not invoked. No actual child launch or OS process query.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    }
+  ],
+  "executions": [
+    {
+      "root": "saved-menu-custody-protocol-cycle-01-red.noindex",
+      "chunkId": "196fae",
+      "exitCode": 1,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    {
+      "root": "saved-menu-custody-protocol-cycle-01-green.noindex",
+      "chunkId": "55900e",
+      "exitCode": 0,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    {
+      "root": "saved-menu-custody-protocol-coverage-01.noindex",
+      "chunkId": "960cc0",
+      "exitCode": 0,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-01-red.noindex",
+      "chunkId": "6ffd21",
+      "exitCode": 1,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "classification": "Harness-linking failure; not a behavioral RED."
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-01-red-02.noindex",
+      "chunkId": "16d04e",
+      "exitCode": 1,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "classification": "Behavioral RED; saved TAP summary is 0 passed, 2 failed."
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-01-green.noindex",
+      "chunkId": "3a90e5",
+      "exitCode": 0,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "classification": "GREEN following the saved 0/2 behavioral RED; saved TAP summary is 2 passed, 0 failed."
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-02-red.noindex",
+      "chunkId": "4e3546",
+      "exitCode": 1,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 9,
+        "pass": 2,
+        "fail": 7,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "classification": "Latest saved fake-control run; not real custody."
+    }
+  ],
+  "files": [
+    {
+      "path": "saved-menu-custody-child-review.md",
+      "bytes": 4279,
+      "sha256": "366959e2fc8544e831f2429aba080c4cf6409dfd3d4bc99e600521bd2bf83671",
+      "kind": "review"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/exec-result.json",
+      "bytes": 1319,
+      "sha256": "b450864a4010f704f98a6b8a80bb3a679fee5e622a9fede4ddfaec3f6a7c1b29",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/frozen.json",
+      "bytes": 2564,
+      "sha256": "4e276d6e7a149f9adf7a83f4067ef0d6e6e33c5c38961934d6de21fb9c6fe235",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 11464,
+      "sha256": "d93e659022f0535fc623069f604d528702fee799ee52d8ac28a6d036d253f455",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 17914,
+      "sha256": "d4c64b368f1e530ce429750f637a9160b2ec583a66940daabdf7285dbf67ffa6",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-green.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/exec-result.json",
+      "bytes": 2848,
+      "sha256": "f8f524e778e463a1918b069f0d884859cde5e37469ca62f7586b53dd6d4e74d8",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/frozen.json",
+      "bytes": 2715,
+      "sha256": "2e638eedb91a71db09b2e50661b75eb0354ae37995d964f6c1cb960b6307c4f6",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 11464,
+      "sha256": "d93e659022f0535fc623069f604d528702fee799ee52d8ac28a6d036d253f455",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 17450,
+      "sha256": "dadad22239524d7e928344ffe4bcc2a120d8529c0b9433bdab3590e4e4ecd544",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red-02.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/exec-result.json",
+      "bytes": 23031,
+      "sha256": "cc31c43f37886c01c6b0d5cfeac8bef2ba1759a5640f334473fd59ca62ab72dd",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/frozen.json",
+      "bytes": 2506,
+      "sha256": "cd233fdcbbd954314f8b157daba2c640d2c67e0b42e672e520ad08fcd803ee20",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 10642,
+      "sha256": "83a391e056abb4f303cecc3d5691437146715c5f148a88f3b268d47a6192a639",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 17450,
+      "sha256": "dadad22239524d7e928344ffe4bcc2a120d8529c0b9433bdab3590e4e4ecd544",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-01-red.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/exec-result.json",
+      "bytes": 10374,
+      "sha256": "3e11373b465ec2c74ccd462100bb2378722a3e14083a7c0d8627fe73e7cfe040",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/frozen.json",
+      "bytes": 2930,
+      "sha256": "597a13bfabd9f90585a284961ec81f137cb7efbeb59e0a69ecbcfc5ff954032e",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 14799,
+      "sha256": "2f7a3aa7ca2b7c5aa26be299230df6f2e32754b573579272c488861e737c59c8",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 17914,
+      "sha256": "d4c64b368f1e530ce429750f637a9160b2ec583a66940daabdf7285dbf67ffa6",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-02-red.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-draft-review.md",
+      "bytes": 7500,
+      "sha256": "d67d8ef90112c6b126ed544dc055bd77e36f69cfa5025ba48ec89d8b0509c3d8",
+      "kind": "review"
+    },
+    {
+      "path": "saved-menu-custody-protocol-coverage-01.noindex/exec-result.json",
+      "bytes": 2046,
+      "sha256": "17574cb7bdb7dde6f4af1406725a9c252b65c1bf43d5b0d2ad0325b86f69f135",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-protocol-coverage-01.noindex/frozen.json",
+      "bytes": 1142,
+      "sha256": "adc4b0b6a1a99bd0e4f36cfe7b057620b83ad1f9930d512416f1e62e5ddf7359",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-protocol-coverage-01.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 7964,
+      "sha256": "86d59d9c2c813d95cd4019561be9f02bb1334fe59bf89b0192e4c2873f98097f",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-protocol-coverage-01.noindex/saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+      "bytes": 7833,
+      "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-protocol-coverage-01.noindex/saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-protocol-cycle-01-green.noindex/exec-result.json",
+      "bytes": 477,
+      "sha256": "597046a486c767bb54a0c4036bae7a87f1c300a5de8a082b2e33d0d78991f107",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-protocol-cycle-01-green.noindex/frozen.json",
+      "bytes": 709,
+      "sha256": "abeca819c7c74a62cfdf39c8b4bfc9f2855fd60cad453bf4f37aa8de4fc16f38",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-protocol-cycle-01-green.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 2207,
+      "sha256": "e576069e7b8063865a4a980987e245c8b60b8a766009ddd0536f0c77641bc545",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-protocol-cycle-01-green.noindex/saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-protocol-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1131,
+      "sha256": "c1865bc1a3d1e1a19bc6a9dbcfce7acea382cca53e270b2e7337de9a7101f4c4",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-protocol-cycle-01-red.noindex/frozen.json",
+      "bytes": 691,
+      "sha256": "cbc3afcaef2bd223e7287de39e123c71cef3e55f2e072e83e1de0de55668cfe8",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-protocol-cycle-01-red.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 169,
+      "sha256": "4cb7db1fdd268d6876fe28439e3e3024d3458cc644217ee4ba25346a72599bf1",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-protocol-cycle-01-red.noindex/saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-snapshot-supervision-source.json",
+      "bytes": 779,
+      "sha256": "ad75e8996af1d4989825e9b105d119c46bc34c39731de1c396f96082beafe383",
+      "kind": "source-data"
+    }
+  ],
+  "counts": {
+    "roots": 7,
+    "files": 73,
+    "bytes": 359391
+  },
+  "interpretation": {
+    "parentCycle01Red": "Harness-linking failure, not a behavioral RED.",
+    "parentCycle01Red02AndGreen": "Genuine saved 0/2 RED followed by 2/2 GREEN.",
+    "parentCycle02Red": "Actual receipt 4e3546, exit 1, 2 passed and 7 failed of 9; all OS and child interactions are fake metadata, not real custody.",
+    "actualSmallFilesystemEvidence": "Present only as documented by frozen manifests; no child/OS/native/large-run/benchmark/driver/launch or full-goal claim."
+  }
+}

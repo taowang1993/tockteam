@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "sourceRepositoryHead": "5c9e77aaaced9c97b7ec4c66536068f54e3c78ba",
+  "sourcePath": "scripts/tocktutor-main-display-proof.mjs",
+  "sourceBytes": 15122,
+  "sourceSha256": "863f1c837308d64dd454dcb4135549f69299d38d9f307534eff832e9de1576c5",
+  "selection": {
+    "startMarker": "export async function superviseMainDisplayCapture(",
+    "endMarker": "\nconst portForRun =",
+    "start": 1946,
+    "end": 3537,
+    "bytes": 1591,
+    "sha256": "c73b9c399c815bfddc0338f8ce6ed9d9f5d97bf13a77e65d99254b242f641e84"
+  },
+  "module": {
+    "name": "saved-menu-snapshot-supervision.mjs",
+    "bytes": 1592,
+    "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+  },
+  "functionBodyUnchanged": true,
+  "originalScriptOrGuiInvoked": false
+}
