@@ -1,0 +1,19 @@
+{
+  "command": "/usr/bin/env -u NODE_OPTIONS -u NODE_PATH -u ELECTRON_RUN_AS_NODE NODE_DISABLE_COMPILE_CACHE=1 TOCKTEAM_PARALLEL_HASH_ROOT=/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-supervisor.mjs measure",
+  "chunks": [
+    {
+      "chunk_id": "e450ad",
+      "wall_time_seconds": 1.002178708,
+      "session_id": 49607,
+      "original_token_count": 73,
+      "output": "{\"phase\":\"started\",\"run\":\"measure\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4\",\"pid\":11103,\"tmp\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/measure-tmp.noindex-11089-1793471658028\"}\n"
+    },
+    {
+      "chunk_id": "6701b0",
+      "wall_time_seconds": 0.000006959,
+      "exit_code": 1,
+      "original_token_count": 224,
+      "output": "{\"phase\":\"terminal\",\"run\":\"measure\",\"terminal\":{\"code\":1,\"signal\":null},\"failure\":\"Error: Driver phase measure exited unsuccessfully\\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-supervisor.mjs:308:35\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\",\"failures\":[{\"stage\":\"phase\",\"error\":\"Error: Driver phase measure exited unsuccessfully\\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-supervisor.mjs:308:35\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\"}],\"processCleanupPassed\":true,\"tmpCleanup\":{\"removed\":true},\"cleanupPassed\":true,\"result\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/measure-result.json\"}\n"
+    }
+  ]
+}

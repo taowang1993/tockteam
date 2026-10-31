@@ -1,0 +1,15 @@
+{
+  "decisionSha256": "e2d72d1fe83741c7d8dbbdbec9daf18be92045f389431d3c880ad211a2ee3460",
+  "resources": {
+    "stage": "before-owner-creation",
+    "capturedAt": "2026-10-31T18:33:57.705Z",
+    "issues": [],
+    "passed": true,
+    "availableMemory": 24552374272,
+    "constrainedMemory": 0,
+    "freeMemory": 965705728,
+    "totalMemory": 68719476736,
+    "rss": 399540224,
+    "constrainedMemoryState": "unknown-zero"
+  }
+}

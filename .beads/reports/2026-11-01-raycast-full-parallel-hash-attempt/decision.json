@@ -1,0 +1,59 @@
+{
+  "issue": "tockteam-qwzg.8.13.8.1.9.1",
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "executionHead": "01a3564e3194475c54ac5abb683c8837db602184",
+  "scope": "First actual64-job resident CPU hashing measurement under a separately reviewed available-memory policy; original declined and128MiB results remain unchanged",
+  "reuse": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1",
+    "locator": "parallel-hash-root-v3.json",
+    "ownerSha256": "a8ac44ae7fa88d2802efaa59b3cee7af6e5c088cb94547e33dbe6134c79bfb4b",
+    "executionHead": "1e1f09c0f03dfdc767d04c72de2f0be842736d42",
+    "moduleSha256": "394f999d3b7c0c3873712cfd60fa0288d326d517e5e7f0fc61f49f402635b599",
+    "nativeSourceSha256": "63c98f6e78caaa290209dcd63dfc6fbdb695b602e10bd29aea271d56e5afa5ad",
+    "boundaryChecksPassed": 89
+  },
+  "measurement": {
+    "jobs": 64,
+    "batches": 8,
+    "batchJobs": 8,
+    "samples": 3,
+    "methods": ["node-openssl", "native-1", "native-4"],
+    "maxCorpusSpanBytes": 1140850688,
+    "maxCorpusFileBytes": 1073741824,
+    "resources": {
+      "minimumAvailableBytes": 4294967296,
+      "minimumUnusedFreeBytes": 536870912,
+      "minimumTotalBytes": 8589934592,
+      "maximumRssBytes": 2147483648,
+      "minimumNonzeroConstraintBytes": 4294967296,
+      "zeroConstraintMeaning": "No known process limit; not a memory reservation",
+      "liveChecks": "Fresh before owner creation, before allocation, after allocation, after parity and before/after every method; abort and retain partial data on any failure"
+    },
+    "materialGainThreshold": {
+      "nativeFourMedianAtMostFractionOfNode": 0.6,
+      "everyNativeFourSampleFasterThanNode": true,
+      "maximumNativeFourBatchMs": 50
+    }
+  },
+  "checkpointPolicy": {
+    "maximumFiles": 100,
+    "maximumBytesPerFile": 524288,
+    "completedBatchesPersistedSynchronously": true,
+    "callTimingsExcludeCheckpointWrites": true,
+    "failureScope": "Catchable failures return partial results; completed batches are checkpointed before another batch. Abrupt process exit may lose the current unfinished batch or leave an incomplete final checkpoint file; preserve all earlier completed checkpoint files and never promote an abrupt exit to a complete measurement."
+  },
+  "review": {
+    "path": "parallel-hash-available-memory-pre-review.md",
+    "sha256": "515ecaacdcd4493e0f2cd3350b33586588e78632ebb314051f9b98ec07a085db",
+    "decision": "Conditional GO for new first64-job CPU measurement only; implementation and fresh preflight still required"
+  },
+  "primarySources": [
+    "https://nodejs.org/download/release/v24.20.0/docs/api/process.html#processavailablememory",
+    "https://github.com/nodejs/node/blob/v24.20.0/src/node_process_methods.cc#L235-L238",
+    "https://github.com/nodejs/node/blob/v24.20.0/deps/uv/src/unix/darwin.c#L92-L129"
+  ],
+  "productIntegration": false,
+  "restorationMeasured": false,
+  "existingSaved64MaximumMs": 735.324,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,177 @@
+{
+  "roots": [
+    {
+      "id": "attempt3",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1",
+      "ownerSha256": "a8ac44ae7fa88d2802efaa59b3cee7af6e5c088cb94547e33dbe6134c79bfb4b",
+      "topEntries": [
+        "compile-command.json",
+        "compile-driver.json",
+        "compile-launched.json",
+        "compile-result.json",
+        "compile.log",
+        "compiled.json",
+        "frozen",
+        "measure-driver.json",
+        "measure-launched.json",
+        "measure-result.json",
+        "measure.log",
+        "owner.json",
+        "parallel-hash.node",
+        "small-checks.json",
+        "small-driver.json",
+        "small-launched.json",
+        "small-result.json",
+        "small.log"
+      ]
+    },
+    {
+      "id": "full",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4",
+      "ownerSha256": "abc6de82f73bda756bb03045bcc6e073e398f6e864e952c5c1c91508301bab8f",
+      "topEntries": [
+        "frozen",
+        "measure-checkpoint-000.json",
+        "measure-checkpoint-001.json",
+        "measure-checkpoint-002.json",
+        "measure-checkpoint-003.json",
+        "measure-checkpoint-004.json",
+        "measure-driver.json",
+        "measure-launched.json",
+        "measure-result.json",
+        "measure.log",
+        "measurement.json",
+        "owner.json",
+        "parallel-hash.node"
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "name": "preparation/parallel-hash-full-decision.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-decision.json"
+    },
+    {
+      "name": "preparation/parallel-hash-full-create-owner.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-create-owner.mjs"
+    },
+    {
+      "name": "preparation/parallel-hash-full-driver.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-driver.mjs"
+    },
+    {
+      "name": "preparation/parallel-hash-full-measure.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-measure.mjs"
+    },
+    {
+      "name": "preparation/parallel-hash-full-control-checks.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-control-checks.mjs"
+    },
+    {
+      "name": "preparation/parallel-hash-full-control-checks-result.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-control-checks-result.json"
+    },
+    {
+      "name": "preparation/parallel-hash-workload.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-workload.mjs"
+    },
+    {
+      "name": "preparation/parallel-hash-supervisor.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-supervisor.mjs"
+    },
+    {
+      "name": "preparation/parallel-hash-inputs.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-inputs.mjs"
+    },
+    {
+      "name": "preparation/current-compatibility-build-process-custody.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs"
+    },
+    {
+      "name": "preparation/parallel-hash.cc",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash.cc"
+    },
+    {
+      "name": "preparation/parallel-hash-native-prelaunch-review-v2.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-native-prelaunch-review-v2.md"
+    },
+    {
+      "name": "preparation/parallel-hash-driver-prelaunch-review-v2.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-driver-prelaunch-review-v2.md"
+    },
+    {
+      "name": "preparation/parallel-hash-available-memory-pre-review.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-available-memory-pre-review.md"
+    },
+    {
+      "name": "preparation/parallel-hash-full-measure-pre-review.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-measure-pre-review.md"
+    },
+    {
+      "name": "preparation/parallel-hash-full-launch-pre-review.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-launch-pre-review.md"
+    },
+    {
+      "name": "preparation/parallel-hash-root-decision.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-root-decision.json"
+    },
+    {
+      "name": "preparation/saved-menu-parallel-hash-preprototype-review.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-parallel-hash-preprototype-review.md"
+    },
+    {
+      "name": "preparation/parallel-hash-full-preflight.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-preflight.json"
+    },
+    {
+      "name": "preparation/parallel-hash-root-v3.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-root-v3.json"
+    },
+    {
+      "name": "preparation/parallel-hash-full-root.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-root.json"
+    },
+    {
+      "name": "preparation/parallel-hash-full-create-owner-result.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-create-owner-result.json"
+    },
+    {
+      "name": "preparation/parallel-hash-full-measure-exec-result.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-measure-exec-result.json"
+    },
+    {
+      "name": "preparation/parallel-hash-full-analyze-saved.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-analyze-saved.mjs"
+    },
+    {
+      "name": "preparation/parallel-hash-full-summary.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-summary.json"
+    },
+    {
+      "name": "preparation/parallel-hash-full-analysis-exec-result.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-analysis-exec-result.json"
+    },
+    {
+      "name": "preparation/parallel-hash-full-post-review.md",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-post-review.md"
+    },
+    {
+      "name": "preparation/parallel-hash-memory-availability-inspection.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-memory-availability-inspection.json"
+    },
+    {
+      "name": "preparation/parallel-hash-memory-constraint-inspection.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-memory-constraint-inspection.json"
+    },
+    {
+      "name": "preparation/parallel-hash-pack-evidence.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-pack-evidence.mjs"
+    },
+    {
+      "name": "preparation/parallel-hash-full-pack-config.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-pack-config.json"
+    }
+  ],
+  "outputGzip": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-evidence.json.gz",
+  "outputReceipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-evidence-receipt.json"
+}

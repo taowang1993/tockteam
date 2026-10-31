@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "resource-guard-declined-after-reference-parity",
+  "scope": "Saved filesystem/JSON analysis only; no process queries, native replay, or benchmark replay",
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4",
+  "rootOwnerSha256": "abc6de82f73bda756bb03045bcc6e073e398f6e864e952c5c1c91508301bab8f",
+  "old89Receipt": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1",
+    "checks": 89,
+    "passed": 89,
+    "failed": 0
+  },
+  "checkpointFiles": 5,
+  "oneGiBWorkingSetMeasured": false,
+  "referenceParityHashes": 64,
+  "timedSamples": 0,
+  "preparedFileCount": 8192,
+  "preparedFileBytes": 1069661386,
+  "preparedSpanBytes": 1069854570,
+  "afterParityFreeMemory": 85245952,
+  "requiredFreeMemory": 536870912,
+  "framingDistribution": {
+    "ordinary": 32,
+    "executable": 32
+  },
+  "resourceGuardStage": "after-parity",
+  "resourceGuardMessage": "after-parity: free memory below 512 MiB",
+  "materialGainEvaluated": false,
+  "materialGain": null,
+  "nativeModuleSha256": "394f999d3b7c0c3873712cfd60fa0288d326d517e5e7f0fc61f49f402635b599",
+  "boundaryChecks": 89,
+  "sourcePins": 1057,
+  "distEntries": 225,
+  "nodeHeaderEntries": 3428,
+  "cppHeaderEntries": 1774,
+  "measurementSha256": "74c8eed5f83f72abe69c231a68fc7c65a31fb0af2e863b7a7920f4a7e6d37985",
+  "measureDriverSha256": "098e5c53439f286ba021d596d6693dd3b58443d25de70a64e66841412d96ce81",
+  "measureSupervisorSha256": "bff83797370bc525ea8043b5c9c798db9d9503401537b0e202c4b7a490d157d2",
+  "productIntegration": false,
+  "fullGoalComplete": false,
+  "existingSaved64MaximumMs": 735.324,
+  "checkedAt": "2026-10-31T18:36:48.810Z"
+}

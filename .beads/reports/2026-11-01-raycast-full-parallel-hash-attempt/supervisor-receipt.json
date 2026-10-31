@@ -1,0 +1,64 @@
+{
+  "phase": "measure",
+  "startedAt": "2026-10-31T18:34:17.976Z",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "driver": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-driver.mjs",
+  "work": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4",
+  "owner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4",
+    "dev": 16777234,
+    "ino": 521216379,
+    "uid": 501,
+    "head": "01a3564e3194475c54ac5abb683c8837db602184"
+  },
+  "homePreserved": true,
+  "preflightCensusPassed": true,
+  "tmp": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/measure-tmp.noindex-11089-1793471658028",
+  "tmpIdentity": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/measure-tmp.noindex-11089-1793471658028",
+    "dev": 16777234,
+    "ino": 521216463,
+    "uid": 501
+  },
+  "rootPid": 11103,
+  "observed": [
+    {
+      "pid": 11103,
+      "parent": 11089,
+      "group": 11103,
+      "uid": 501,
+      "birth": "Sun Nov 1 02:34:18 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-driver.mjs measure"
+    }
+  ],
+  "unresolvedOwnership": [],
+  "childTerminal": {
+    "code": 1,
+    "signal": null
+  },
+  "childClosed": true,
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "unownedGroupMatches": [],
+  "finalCensusPassed": true,
+  "processCleanupPassed": true,
+  "tmpCleanup": {
+    "removed": true
+  },
+  "cleanupPassed": true,
+  "cleanupFinishedAt": "2026-10-31T18:34:20.298Z",
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "checkPassed": false,
+  "failure": "Error: Driver phase measure exited unsuccessfully\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-supervisor.mjs:308:35\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "terminalInspectionPassed": true,
+  "failures": [
+    {
+      "stage": "phase",
+      "error": "Error: Driver phase measure exited unsuccessfully\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-supervisor.mjs:308:35\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    }
+  ],
+  "endedAt": "2026-10-31T18:34:20.403Z"
+}

@@ -1,0 +1,618 @@
+{
+  "scope": "One private Node process, 64 distinct synthetic near1GiB resident working set, identical preframed SHA256 streams; no file/read/restore/UI or product speedup claim",
+  "preparationExcludedFromTiming": "Fixture allocation, locale-en sorting, executable mode/domain/header encoding and64 actual digestFiles plus64 Node reference parity checks; inputs are memory-resident and warmed",
+  "checkpointTimingScope": "Synchronous checkpoint writes are excluded from callMs and batch elapsedMs; method wallMs includes between-batch checkpoint writes",
+  "checksPassed": false,
+  "complete": false,
+  "materialGain": false,
+  "oneGiBWorkingSetMeasured": false,
+  "productIntegration": false,
+  "existingSaved64MaximumMs": 735.324,
+  "fullGoalComplete": false,
+  "resourceCaps": {
+    "minimumAvailableBytes": 4294967296,
+    "minimumUnusedFreeBytes": 536870912,
+    "minimumTotalBytes": 8589934592,
+    "minimumNonzeroConstraintBytes": 4294967296,
+    "maximumRssBytes": 2147483648,
+    "maxCorpusFileBytes": 1073741824,
+    "maxCorpusSpanBytes": 1140850688
+  },
+  "resourceSnapshots": [
+    {
+      "stage": "before-allocation",
+      "capturedAt": "2026-10-31T18:34:18.981Z",
+      "availableMemory": 24844746752,
+      "constrainedMemory": 0,
+      "constrainedMemoryState": "unknown-zero",
+      "freeMemory": 1335672832,
+      "totalMemory": 68719476736,
+      "memoryUsage": {
+        "rss": 451608576,
+        "heapTotal": 33996800,
+        "heapUsed": 17886168,
+        "external": 15386708,
+        "arrayBuffers": 5488363
+      },
+      "issues": []
+    },
+    {
+      "stage": "after-fixture",
+      "capturedAt": "2026-10-31T18:34:19.081Z",
+      "availableMemory": 24844746752,
+      "constrainedMemory": 0,
+      "constrainedMemoryState": "unknown-zero",
+      "freeMemory": 1335672832,
+      "totalMemory": 68719476736,
+      "memoryUsage": {
+        "rss": 1523548160,
+        "heapTotal": 46727168,
+        "heapUsed": 11525712,
+        "external": 1082461870,
+        "arrayBuffers": 1072567131
+      },
+      "issues": []
+    },
+    {
+      "stage": "after-parity",
+      "capturedAt": "2026-10-31T18:34:19.811Z",
+      "availableMemory": 24634556416,
+      "constrainedMemory": 0,
+      "constrainedMemoryState": "unknown-zero",
+      "freeMemory": 85245952,
+      "totalMemory": 68719476736,
+      "memoryUsage": {
+        "rss": 1523679232,
+        "heapTotal": 46727168,
+        "heapUsed": 19046856,
+        "external": 1092647070,
+        "arrayBuffers": 1082752331
+      },
+      "issues": []
+    }
+  ],
+  "samples": [],
+  "errors": [
+    {
+      "stage": "after-parity",
+      "name": "AssertionError",
+      "message": "after-parity: free memory below 512 MiB",
+      "stack": "AssertionError [ERR_ASSERTION]: after-parity: free memory below 512 MiB\n    at snapshotResources (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-full-measure.mjs:91:10)\n    at runMeasurement (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-full-measure.mjs:196:7)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-driver.mjs:85:23"
+    },
+    {
+      "stage": "measurement",
+      "name": "AssertionError",
+      "message": "after-parity: free memory below 512 MiB",
+      "stack": "AssertionError [ERR_ASSERTION]: after-parity: free memory below 512 MiB\n    at snapshotResources (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-full-measure.mjs:91:10)\n    at runMeasurement (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-full-measure.mjs:196:7)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-driver.mjs:85:23"
+    }
+  ],
+  "expected": [
+    "e886f7b322bb03d41786348bf85d7cf8d50f0305b6ee6f6228e331ea2d284ae0",
+    "a536507bb528af5371000b1d5bf71d3c46235daf2288c6d7b98b051757cca966",
+    "78d3a3cd83b427f2c38b995f2fab99e40d6d072d96452ebf5956e1b4829d3ee0",
+    "dee7da696d310408a68d54441e53b772dfaf4135cea5c4fd2501333253f48ede",
+    "dea64ee2e2af34f91647f0700891d81170b8a71326fecbac184d9f5a86acf279",
+    "abe3b3c73a298214a9dfbc0d369bdd2b9efbf4488d89c3bd9427bf47c977043e",
+    "cac6848b86371e8ab4023f0d271a312b67b022294e201b5135d88309e36280b2",
+    "22786d5680a31a9247f7b6aa53e5eb7d2e5d198b0325cf9eec099243c7b9e2e6",
+    "ca6ed53d1c69bb246e7460f1f2202d9a18192c348d533ef2fd9a2c252b8da1df",
+    "29afd2e8a5604fca454b096a2b804f5b222a857ea0c83f4a5e2220ff67f89643",
+    "bce48423fee7e4502ecc70aafba2cd1557ece335e752abbc2bb0c85aa2d1d53c",
+    "4fb08517418e17178f7392d756688391c74009680a306dc273cba02d6bd030ec",
+    "aa572598c17fd083ca66105121fe0a11e3a7027278b38b073e62b974b89f25da",
+    "d0d5710136d4e6b3cafbc856f0c3b20cd2ad25cf25b949ffa0b12ceb9d68253f",
+    "7fa06dce29dd0e2aec4fd5571c9f02425202fb2d26a62f4fe9a1de7d6d466301",
+    "4093407c5c196a6b473e0ea16a4a8af345f8b102c668f9cc49f932dc4dd46e80",
+    "cd1db2ca445abc351faf2ef29dd873f8a1d041e412181003c0e4ced310e7c921",
+    "960c2a9dfa025ba97299d610160e9d3151b7666699fc57b74d531a85234fcccb",
+    "3eeb0699cbd859aff2c02a6a9ba7100a953bdc221322df76aa926b9f37ed737d",
+    "3f5e1b658e92965bf22faa31eb1d48fdc521fefcb912c6bf91d38d8d54d98793",
+    "d89e21e5a8ebfa7d48b979a686026022978a94ad65260f0b344e1ce0aeca3b92",
+    "aed341195e92f7d6a275ba1fedf5a158820bbf0a81038fee039bd78fb9734e0e",
+    "3776d2feb6422e24937a9f032a7865bffe51d2b468f26cc3046799a4b5d98717",
+    "4563bfd119ca84815a827910bdb7e208934cb19bfec85fcb2b9ea384ed3b3d38",
+    "70ae06ffd9c13d19ea8b616a576e8b62f0482e05f0cc09842460342fe9a946c1",
+    "262421da58d24ebf8c9ab1cda57e552045b31984050be93fe36aeb1df5be6d90",
+    "fe5f0579f1ebdde68ca228a13c708a077b86d7714c0fd19555cb4e2fd6843f41",
+    "fef906993bdd230b146075a5ca714a55360e8ea2ccc6f5f924d2fe2a839c39b3",
+    "873592e8dc0b0f9abbab7832479efaca6363db6ab441d41491f426b48c474e86",
+    "ef6a3195ad5fc49042400ab2a6ba385cce50bf1962752ab9d91944563930fdac",
+    "fd96c30cc0213e96cb7799235b2574db360df927a444c7d07e12dc2b53bdf6af",
+    "9980a071f9ecc85228e55ec96c5a9e0457980823bbcc183370bb5a3073bbc792",
+    "09a687bfeb4687bdc08af7ebfd76f7d74234e3955282b6aac2576d69baad6e28",
+    "e781539c03f530277f2b29108ed8b9a547d71159ab31f713085938ef1edf9451",
+    "ebea19b82f9242589455bee9c9ede721c5493d51aee4e6adff22695d931cc491",
+    "5edbfaaa518a4707a7b44370df953d739ac08d85266e00f1c9ba3c877b810b3a",
+    "c0124f482e80d45f1943fc7766c299fa3a5cbba1084e02befa4657390cfe0869",
+    "7f0d04cbd486aad6e144bd2f9017ae4a6a9e9669838457f6e2a5c00e8ec36fc2",
+    "9ce84993441552c7d508c857fc036a5b99f5b341ade8396fe785b867564892ec",
+    "228add6e1fdb790a156c497358fcbcb9a5f8eb619c650f1cb0a8b7ab3bf01faa",
+    "4e33d78593afe46c9b3b8348cfed682f5889d7d13b3602c4f6d157f597add8a5",
+    "3073770afcdf944c8420c3da5a0899e324eb98b7e4ab7764c0090564c79170dd",
+    "480e7c580801e2cc598b9d091ae85658a88afd8cab73bd4fd42c71cfb156b03e",
+    "f4ba089a4dcfd00b867b6988af24ce45f9ac6d04ec8f2a52ce0c754eda72605f",
+    "1bcff75d41a7aa553844de473d925fda9eb34375dd33d13fbe57ba9fe6f50d3d",
+    "126e96cec74d6815b713afa87a0f5e7b00bac2b9f631c41ecfce14c96c92b26f",
+    "06c2b762772abae47ad8e64e600cc2b0ac131c5cdfdbebdb4c44d042377517f9",
+    "5f951eff28f6499cddc84dced0f8c8d6aad462c3a51ca15643681e14bcbb770c",
+    "70a61e44d208f49daae460ee320ac78cd4b6da04a87ac157c1432921a1c327b3",
+    "f15bc179596a63e3d628ee1eadd8e5b0335238d7f5c6063e82020c0e409bb00d",
+    "59542802dd529d05c491c3851b6eb5859554b52043cbdc8cc8eb332fb40c5faa",
+    "1f6825cdfbcff7eaf77c313a162098cc6ee1a1879bdb829a3b3627ddd67cd5f1",
+    "7106a191694cc4095b7d3e057209c25ceaa540fe629aa82b9c37ba6a99ca998e",
+    "6e0d66748e30b81a72935c8e0f5db8d784d6818b0ab9d43c4d1cff0611ed676d",
+    "1c2611146a553a1e57fb8fe750829ecee436328c46d32060a1cef441c9c5e0a9",
+    "6b2564ff34f24637bf76a69bd66d1c3e6a5c71d2d89e3379dbacd57533a033a5",
+    "442bfde68b79a5001e821b6f640ac4ffcd53e774e1bde50882c98b1ba684ed0e",
+    "eb4ab0a1ecb0d6fd72d6e5544963849006569dba8670a0f9f1ab4a575e4c8b40",
+    "4cf27866f05d703a8b6542946ddcabb11906798c23074066bd73ef1b9681f0fa",
+    "dd1a092748a735514a2c8b945e5a61b7ba952d4933c62d314c75e872f17b782c",
+    "9d88788b8167a7066dce482a4e7db9c0d8b9637fac4063c17ce5ad66d0e4b6ba",
+    "3a5144ff2fc5360504cfd73ebce19c55d0e715c2adc1283e26c3c76a89fe9f8a",
+    "02e11c64eafb5b53c743b73649ad1b55be99dfa2766f05830a6fd5e9674d3d61",
+    "9bd829934bd7440fbd9a386230aabcf68b1bb07654c98409742f75f2105cb1d3"
+  ],
+  "framingDistribution": {
+    "ordinary": 32,
+    "executable": 32
+  },
+  "summary": {
+    "jobCount": 64,
+    "fileCountPerJob": 128,
+    "totalFileCount": 8192,
+    "aggregateFileBytes": 1069661386,
+    "aggregateSpanBytes": 1069854570,
+    "perJob": [
+      {
+        "index": 0,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716292,
+        "spanCount": 256
+      },
+      {
+        "index": 1,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716449,
+        "spanCount": 385
+      },
+      {
+        "index": 2,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716292,
+        "spanCount": 256
+      },
+      {
+        "index": 3,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716449,
+        "spanCount": 385
+      },
+      {
+        "index": 4,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716292,
+        "spanCount": 256
+      },
+      {
+        "index": 5,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716449,
+        "spanCount": 385
+      },
+      {
+        "index": 6,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716292,
+        "spanCount": 256
+      },
+      {
+        "index": 7,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716449,
+        "spanCount": 385
+      },
+      {
+        "index": 8,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716292,
+        "spanCount": 256
+      },
+      {
+        "index": 9,
+        "fileCount": 128,
+        "fileBytes": 16713352,
+        "spanBytes": 16716449,
+        "spanCount": 385
+      },
+      {
+        "index": 10,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 11,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 12,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 13,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 14,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 15,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 16,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 17,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 18,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 19,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 20,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 21,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 22,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 23,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 24,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 25,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 26,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 27,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 28,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 29,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 30,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 31,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 32,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 33,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 34,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 35,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 36,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 37,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 38,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 39,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 40,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 41,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 42,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 43,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 44,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 45,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 46,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 47,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 48,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 49,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 50,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 51,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 52,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 53,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 54,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 55,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 56,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 57,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 58,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 59,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 60,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 61,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      },
+      {
+        "index": 62,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716419,
+        "spanCount": 256
+      },
+      {
+        "index": 63,
+        "fileCount": 128,
+        "fileBytes": 16713479,
+        "spanBytes": 16716576,
+        "spanCount": 385
+      }
+    ],
+    "framingScope": "digestFiles ordered bytes including executable domain, per-file markers, UTF-8 path framing, and original file bytes"
+  },
+  "reusedBoundaryChecks": 89
+}

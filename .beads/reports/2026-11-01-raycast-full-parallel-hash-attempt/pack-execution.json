@@ -1,0 +1,11 @@
+{
+  "scope": "Actual saved-FS evidence packaging only; no workload/addon/process execution",
+  "command": "/usr/bin/env -u NODE_OPTIONS -u NODE_PATH -u ELECTRON_RUN_AS_NODE NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-pack-evidence.mjs /Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-pack-config.json",
+  "result": {
+    "chunk_id": "7d9b76",
+    "wall_time_seconds": 0.050570833,
+    "exit_code": 0,
+    "original_token_count": 104,
+    "output": "{\"outputGzip\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-evidence.json.gz\",\"outputReceipt\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-evidence-receipt.json\",\"fileCount\":92,\"rawBytes\":7745577,\"gzipBytes\":1249204,\"gzipSha256\":\"0d89e2b5ffd6b690b28d45357ec279c11a6101ff7bff7b9af342e3d1c939f088\",\"scope\":\"Saved evidence only; no process/native/app execution\"}\n"
+  }
+}

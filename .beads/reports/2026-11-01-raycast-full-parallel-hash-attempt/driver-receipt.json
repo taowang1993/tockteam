@@ -1,0 +1,48 @@
+{
+  "phase": "measure",
+  "startedAt": "2026-10-31T18:34:18.056Z",
+  "ownerSha256": "abc6de82f73bda756bb03045bcc6e073e398f6e864e952c5c1c91508301bab8f",
+  "inputsBefore": true,
+  "inputsAfter": true,
+  "checksPassed": false,
+  "reusedBoundaryChecks": 89,
+  "reusedFrom": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1",
+  "oneGiBMeasurementComplete": false,
+  "measurementSaved": true,
+  "checkpointsWritten": 5,
+  "experimentalCpuNativeAddonLoadAttempted": true,
+  "experimentalCpuNativeAddonLoaded": true,
+  "productNativeAddonLoaded": false,
+  "productMutation": false,
+  "productIntegration": false,
+  "guiOrAppRun": false,
+  "fullGoalComplete": false,
+  "lastCheckpoint": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/measure-checkpoint-004.json",
+    "stage": "terminal",
+    "sequence": 4,
+    "bytes": 20114
+  },
+  "measurement": {
+    "complete": false,
+    "checksPassed": false,
+    "materialGain": false,
+    "errors": [
+      {
+        "stage": "after-parity",
+        "name": "AssertionError",
+        "message": "after-parity: free memory below 512 MiB",
+        "stack": "AssertionError [ERR_ASSERTION]: after-parity: free memory below 512 MiB\n    at snapshotResources (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-full-measure.mjs:91:10)\n    at runMeasurement (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-full-measure.mjs:196:7)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-driver.mjs:85:23"
+      },
+      {
+        "stage": "measurement",
+        "name": "AssertionError",
+        "message": "after-parity: free memory below 512 MiB",
+        "stack": "AssertionError [ERR_ASSERTION]: after-parity: free memory below 512 MiB\n    at snapshotResources (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-full-measure.mjs:91:10)\n    at runMeasurement (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-full-measure.mjs:196:7)\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-driver.mjs:85:23"
+      }
+    ]
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/frozen/parallel-hash-driver.mjs:92:10",
+  "endedAt": "2026-10-31T18:34:20.181Z",
+  "homePreserved": true
+}

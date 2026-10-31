@@ -1,0 +1,11 @@
+{
+  "scope": "Actual fresh full-size owner creation and live pre-owner resource check; no corpus allocation or addon load in creator",
+  "command": "/usr/bin/env -u NODE_OPTIONS -u NODE_PATH -u ELECTRON_RUN_AS_NODE NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-full-create-owner.mjs",
+  "result": {
+    "chunk_id": "3c539c",
+    "wall_time_seconds": 0.453797,
+    "exit_code": 0,
+    "original_token_count": 165,
+    "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4\",\"ownerPin\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-sgXyu4/owner.json\",\"mode\":33152,\"dev\":16777234,\"ino\":521216401,\"uid\":501,\"mtimeMs\":1793471637714.498,\"ctimeMs\":1793471637714.498,\"bytes\":2546300,\"sha256\":\"abc6de82f73bda756bb03045bcc6e073e398f6e864e952c5c1c91508301bab8f\"},\"reusedFrom\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1\",\"moduleSha256\":\"394f999d3b7c0c3873712cfd60fa0288d326d517e5e7f0fc61f49f402635b599\",\"createdAt\":\"2026-10-31T18:33:57.710Z\"}\n"
+  }
+}
