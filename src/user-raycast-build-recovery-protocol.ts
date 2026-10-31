@@ -9,7 +9,8 @@ export type UserRaycastBuildRecoveryResponse = Readonly<{ version: 1; nonce: str
 export type UserRaycastBuildRemovalLimits = Readonly<{ depth: number; entries: number; directories: number; bytes: number; pathBytes: number }>
 export const USER_RAYCAST_BUILD_REMOVAL_LIMITS: UserRaycastBuildRemovalLimits = Object.freeze({ depth: 64, entries: 100_000, directories: 10_000, bytes: 1_099_511_627_776, pathBytes: 4_096 })
 export type UserRaycastBuildRemovalRequest = Readonly<Omit<UserRaycastBuildRecoveryRequest, 'version'> & { version: 2; operation: 'remove'; limits: UserRaycastBuildRemovalLimits }>
-export type UserRaycastBuildRemovalResponse = Readonly<{ version: 2; nonce: string; id: string; actorId: string; pid: number; state: 'removed' }>
+export type UserRaycastBuildRemovalResponse = Readonly<{ version: 2; nonce: string; id: string; actorId: string; pid: number }
+  & ({ state: 'removed' } | { state: 'preserved'; reason: 'limited' })>
 const invalid = () => Error('Invalid build recovery worker message')
 const id = (value: unknown): value is string => typeof value === 'string' && value.length === 32 && /^[a-f0-9]{32}$/u.test(value)
 const digest = (value: unknown): value is string => typeof value === 'string' && value.length === 64 && /^[a-f0-9]{64}$/u.test(value)
@@ -78,10 +79,12 @@ export function snapshotUserRaycastBuildRemovalRequest(value: unknown): UserRayc
   return Object.freeze({ ...base, version: 2, operation: 'remove', limits: snapshotUserRaycastBuildRemovalLimits(row.limits) })
 }
 export function snapshotUserRaycastBuildRemovalResponse(value: unknown, request: UserRaycastBuildRemovalRequest, pid: number): UserRaycastBuildRemovalResponse {
-  const row = record(value, ['version', 'nonce', 'id', 'actorId', 'pid', 'state'])
+  const state = Object.getOwnPropertyDescriptor(value ?? {}, 'state')?.value as unknown
+  const row = record(value, ['version', 'nonce', 'id', 'actorId', 'pid', 'state', ...(state === 'preserved' ? ['reason'] : [])])
   if (!integer(pid, 2_147_483_647) || row.version !== 2 || row.nonce !== request.nonce || row.id !== request.pin.id || row.actorId !== request.actorId
-    || row.pid !== pid || row.state !== 'removed') throw invalid()
-  return Object.freeze({ version: 2, nonce: row.nonce as string, id: row.id as string, actorId: row.actorId as string, pid, state: 'removed' })
+    || row.pid !== pid || row.state !== 'removed' && (row.state !== 'preserved' || row.reason !== 'limited')) throw invalid()
+  const base = { version: 2 as const, nonce: row.nonce as string, id: row.id as string, actorId: row.actorId as string, pid }
+  return row.state === 'preserved' ? Object.freeze({ ...base, state: 'preserved', reason: 'limited' }) : Object.freeze({ ...base, state: 'removed' })
 }
 export function encodeUserRaycastBuildRecoveryFrame(value: unknown): Buffer {
   const bytes = Buffer.from(JSON.stringify(value))

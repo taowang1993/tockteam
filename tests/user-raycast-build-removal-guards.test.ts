@@ -121,3 +121,21 @@ test('a canceled claim cannot assert removal or allocate new evidence', t => {
   assert.equal(existsSync(f.actorDirectory), false)
   assert.deepEqual(readFileSync(namespacePath), before)
 })
+
+test('a creator can confirm a stopped operation preserved the original tree without a holding directory', t => {
+  const f = fixture(t), marker = join(f.lease.workspace, '.tockteam-build-workspace.json'), before = readFileSync(marker)
+  f.claim.assertUnmoved()
+  assert.deepEqual(readFileSync(marker), before); assert.equal(existsSync(f.claimPath), true)
+  mkdirSync(f.quarantinePath!, { mode: 0o700 }); writeFileSync(join(f.quarantinePath!, 'canary'), 'preserve')
+  assert.throws(() => f.claim.assertUnmoved(), /ownership changed or is unavailable/u)
+  assert.equal(readFileSync(join(f.quarantinePath!, 'canary'), 'utf8'), 'preserve')
+})
+
+test('preservation confirmation requires the original marker file identity and stopped actor', t => {
+  const pending = fixture(t, 'pending')
+  assert.throws(() => pending.claim.assertUnmoved(), /ownership changed or is unavailable/u)
+  const f = fixture(t), marker = join(f.lease.workspace, '.tockteam-build-workspace.json'), before = readFileSync(marker)
+  renameSync(marker, join(f.root, 'displaced-marker')); writeFileSync(marker, before, { mode: 0o600 })
+  assert.throws(() => f.claim.assertUnmoved(), /ownership changed or is unavailable/u)
+  assert.deepEqual(readFileSync(marker), before)
+})

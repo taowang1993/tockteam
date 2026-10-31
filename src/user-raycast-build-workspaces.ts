@@ -26,7 +26,7 @@ export type UserRaycastBuildInspection = Readonly<{ info: UserRaycastBuildWorksp
 export type UserRaycastBuildRecoveryInspection = Readonly<UserRaycastBuildInspection & { activity: UserRaycastBuildActivity; activityDigest: string }>
 /** Exclusive metadata coordination only; no worker, process or build-folder removal authority. */
 export type UserRaycastBuildRecoveryActorWriter = Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void }>
-export type UserRaycastBuildRecoveryClaim = Readonly<{ id: string; nonce: string; assertCurrent: () => void; assertRemoved: () => void
+export type UserRaycastBuildRecoveryClaim = Readonly<{ id: string; nonce: string; assertCurrent: () => void; assertRemoved: () => void; assertUnmoved: () => void
   beginActor: () => UserRaycastBuildRecoveryActorWriter; cancel: () => void }>
 export type UserRaycastBuildFileIdentity = Readonly<{ dev: string; ino: string; birth: string; uid: string; mode: string; nlink: string; size: string; modified: string; changed: string }>
 export type UserRaycastBuildRecoveryActor = Readonly<{ phase: 'none' }> | Readonly<{ phase: 'pending' | 'not-started'; id: string }>
@@ -622,19 +622,30 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
       const { evidence, location } = recoveryPlacement(original, placement)
       type Phase = 'original' | RootPhase | 'marker-ready'
       let phase: Phase = 'original'
+      // Retain only assertion closures and expected bytes. Every call still rereads current custody and contents.
+      const inspections = new Map<RootPhase, UserRaycastBuildRecoveryAdmission>()
+      const inspectAt = (selected: RootPhase) => {
+        let inspected = inspections.get(selected)
+        if (!inspected) {
+          inspected = relocatedAdmission(original, Object.freeze({ ...location, phase: selected }), evidence)
+          inspections.set(selected, inspected)
+        }
+        inspected.assertCurrent()
+        return inspected
+      }
       const assertOriginal = () => {
         if (phase !== 'original') throw failure()
         original.assertCurrent(); directory(location.parent, true, location.proof); members(location.parent, [])
         original.assertCurrent(); directory(location.parent, true, location.proof); members(location.parent, [])
       }
-      const moved = () => relocatedAdmission(original, location, evidence)
+      const moved = () => inspectAt('moved')
       const markerReady = () => {
         const inspected = moved(), root = inspected.info.workspace, path = join(root, MARKER)
         directory(root, true, original.pin.base.root); members(root, [MARKER]); exactFile(path, evidence.marker)
         inspected.assertCurrent(); directory(root, true, original.pin.base.root); members(root, [MARKER]); exactFile(path, evidence.marker)
         return Object.freeze({ path, proof: fileIdentity(evidence.marker.proof) })
       }
-      const check = (selected: RootPhase) => { relocatedAdmission(original, Object.freeze({ ...location, phase: selected }), evidence) }
+      const check = (selected: RootPhase) => { inspectAt(selected) }
       const advance = <T>(from: Phase, to: Phase, verify: () => T): T => {
         if (phase !== from && phase !== to) throw failure()
         const result = verify(); phase = to; return result
@@ -665,6 +676,7 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
           if (!Number.isSafeInteger(createdAt) || createdAt < 0) throw failure()
           // Retain original entry evidence while the source still exists. Terminal checks must not adopt a later entry.
           const entryEvidence = captureEntryEvidence(id), originalRecord = entryEvidence.record
+          const markerPath = join(snapshot.info.workspace, MARKER), originalMarker = readPinned(markerPath)
           const entryCurrent = () => assertEntryEvidence(id, entryEvidence)
           snapshot.assertCurrent(); entryCurrent()
           const actorDirectory = actorPath(id)
@@ -704,7 +716,7 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
           }
           const fullCurrent = () => {
             if (state !== 'active') throw failure()
-            snapshot.assertCurrent(); metadataCurrent(); snapshot.assertCurrent()
+            snapshot.assertCurrent(); exactFile(markerPath, originalMarker); metadataCurrent(); exactFile(markerPath, originalMarker); snapshot.assertCurrent()
           }
           const appendActor = (name: string, value: unknown, coordination: Coordination) => {
             checkCoordination(id, coordination); metadataCurrent()
@@ -718,6 +730,12 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
           })
           const claim: UserRaycastBuildRecoveryClaim = Object.freeze({ id, nonce,
             assertCurrent: () => guarded(fullCurrent),
+            assertUnmoved: () => guarded(() => {
+              if (state !== 'active' || actor?.phase !== 'stopped') throw failure()
+              const holding = join(originalRecord.temporaryRoot, `tockteam-raycast-quarantine-v1-${id}-${actor.id}`)
+              fullCurrent(); entryCurrent(); absent(holding)
+              fullCurrent(); entryCurrent(); absent(holding)
+            }),
             // The owner calls this only after a fixed-worker success reply and exact-child closure/stopped acknowledgement.
             assertRemoved: () => guarded(() => {
               if (state !== 'active' || actor?.phase !== 'stopped') throw failure()

@@ -116,3 +116,17 @@ test('v2 remove requests and confirmations use the existing bounded frame codec'
   assert.throws(() => api.decodeUserRaycastBuildRecoveryFrame(frame('{"x": 1}')))
   assert.throws(() => api.encodeUserRaycastBuildRecoveryFrame({ payload: 'x'.repeat(70_000) }), invalid)
 })
+
+test('a correlated limited outcome preserves data and has an exact separate response schema', () => {
+  const req = recoveryProtocol.snapshotUserRaycastBuildRemovalRequest(removalRequest())
+  const input = { version: 2, nonce: req.nonce, id: req.pin.id, actorId: req.actorId, pid: 321, state: 'preserved', reason: 'limited' }
+  const result = recoveryProtocol.snapshotUserRaycastBuildRemovalResponse(input, req, 321)
+  assert.deepEqual(result, input); assert.equal(Object.isFrozen(result), true)
+  for (const patch of [{ reason: 'unknown' }, { reason: undefined }, { version: 1 }, { pid: 322 }, { extra: true }, { state: 'removed' }])
+    assert.throws(() => recoveryProtocol.snapshotUserRaycastBuildRemovalResponse({ ...input, ...patch }, req, 321), invalid)
+  const { reason: _reason, ...missing } = input
+  assert.throws(() => recoveryProtocol.snapshotUserRaycastBuildRemovalResponse(missing, req, 321), invalid)
+  let reads = 0
+  const getter = Object.defineProperty({ ...input }, 'reason', { enumerable: true, get() { reads++; return 'limited' } })
+  assert.throws(() => recoveryProtocol.snapshotUserRaycastBuildRemovalResponse(getter, req, 321), invalid); assert.equal(reads, 0)
+})
