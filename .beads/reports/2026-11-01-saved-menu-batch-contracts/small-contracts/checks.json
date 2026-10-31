@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "issue": "tockteam-qwzg.8.13.8.1.9.2",
+  "originalProductSourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "pack": {
+    "path": "evidence.json.gz",
+    "gzipBytes": 867590,
+    "gzipSha256": "fa70c69d82e2ef399e93a1f9eaa3de298056ab6246cb9e8b184c523977f5deb7",
+    "rawBytes": 3355133,
+    "rawSha256": "1f55dfffc8782d251dd4e356ec3690e017bc3764df3eb83d19f0fe6cfac0726b",
+    "fileCount": 126,
+    "rawLimitBytes": 8388608
+  },
+  "artifacts": [
+    {
+      "path": "evidence.json.gz",
+      "bytes": 867590,
+      "sha256": "fa70c69d82e2ef399e93a1f9eaa3de298056ab6246cb9e8b184c523977f5deb7"
+    },
+    {
+      "path": "evidence-index.json",
+      "bytes": 26947,
+      "sha256": "dbbd7746ab99716c32043aa41047a65c8bb22c99557e5b2a38f2912c8630f512"
+    },
+    {
+      "path": "archive.mjs",
+      "bytes": 14935,
+      "sha256": "97a4c993bc5584951418f3f1f2a42ecf2479cf3650fddfc9f24668b8d2ad410b"
+    },
+    {
+      "path": "verify-small-contracts.mjs",
+      "bytes": 29846,
+      "sha256": "a910d9781f5586eb476b53ca4b02a7452356cbd167ecdae77d83485b87a701c6"
+    },
+    {
+      "path": "report.md",
+      "bytes": 7084,
+      "sha256": "1627d681a1f9dcc4e2d21ee6aeeac6648c5f8663a34b9cd487a80e71189a6d64"
+    }
+  ],
+  "sourcePins": [
+    {
+      "key": "repo/src/user-raycast-install.ts",
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010"
+    },
+    {
+      "key": "repo/src/user-raycast-catalog.ts",
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4"
+    },
+    {
+      "key": "repo/src/user-raycast-desktop-menus.ts",
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69"
+    },
+    {
+      "key": "repo/src/trusted-raycast-artifact-admission.ts",
+      "sha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5"
+    },
+    {
+      "key": "repo/src/user-raycast-file-modes.ts",
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af"
+    },
+    {
+      "key": "repo/scripts/user-raycast-roster-saved-state.mjs",
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    },
+    {
+      "key": "repo/tests/fixtures/user-raycast-file-icon.ts",
+      "sha256": "ba9a85c1cfd9d65ef8713106f4fd3f63db00e840856b885ca17943256c384a46"
+    }
+  ],
+  "final": {
+    "tests": 41,
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "nativeAddonLoaded": false,
+    "measuredSamples": 0,
+    "performanceGainEvaluated": false,
+    "productSourceChanged": false,
+    "fullGoalComplete": false,
+    "largeLaunchAllowed": false,
+    "openSmallReviewFindings": 0
+  },
+  "inheritedLedger": {
+    "key": "repo/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json",
+    "sha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+    "verificationCount": 277
+  }
+}

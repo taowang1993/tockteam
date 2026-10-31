@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "key": "repo/.beads/plans/2026-11-01-bounded-saved-menu-snapshot-batches.md",
+      "bytes": 16872,
+      "sha256": "feb816dd536c7d141a2f656961de8769363ca9f77a338e0afcde35f60ad21e65"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json",
+      "bytes": 880735,
+      "sha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/checkpoint.json",
+      "bytes": 6078,
+      "sha256": "e905a28e86936d4523da153ebb50469372c8e25541f3fcc835070e0feb49b846"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/exec-result.json",
+      "bytes": 629,
+      "sha256": "2fd63d6b0c9aa56c0437fed358e323094b96a631ddb4092162a2295cfade96a8"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/frozen.json",
+      "bytes": 7960,
+      "sha256": "1af01258aae89457b1d56f707d753e84f2ad460f8c5930dceb6f92baa5fe3439"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/originals/user-raycast-catalog.ts",
+      "bytes": 22445,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/originals/user-raycast-desktop-menus.ts",
+      "bytes": 7430,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/originals/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 23482,
+      "sha256": "aee1f6e7b960401bacb0fb60e4f1288260fece445f69ea31c8a42381f9a09ea3"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 7842,
+      "sha256": "d1a0ae737c87ccb03aeef12731e3480c80ab9e1ac446126883323f09a9ca176b"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/reviewed-src/user-raycast-install.ts",
+      "bytes": 66569,
+      "sha256": "1aed86acbc58f84dd79c59f5d4b4bd72fc0b6ab6037232ffaa4e3e24aae94565"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/saved-menu-batch-variant.mjs",
+      "bytes": 12237,
+      "sha256": "9836149560edd3c897973c6e46561c1cd22fafdb538d56e966c3a2e840b405e8"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-red/exec-result.json",
+      "bytes": 1350,
+      "sha256": "e8261b6ed2cbfdee66c878173020f6a11cced41fb7193e77e50d16e2a47cdc82"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-red/frozen.json",
+      "bytes": 1041,
+      "sha256": "4ecfb51fb1a79a3dfe19b6f06ad3a671325ce6f3a0488e1385e7b1d934d7e6a9"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-red/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-red/saved-menu-batch-variant.mjs",
+      "bytes": 4161,
+      "sha256": "255e019f0d17bd25904d25da2ef4790eb068c3004f77297c217fafe6646f1179"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/exec-result.json",
+      "bytes": 997,
+      "sha256": "561be99f9bacd06ae195dddd623cb5a41bbe3fb248f490940b78d55f1ac636db"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/frozen.json",
+      "bytes": 8047,
+      "sha256": "f2fa3d0ddbf447b74a9606575bf180b59c9429c2aa0b38a2616594cb008d0ab6"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 24038,
+      "sha256": "873268ec3b2892d6955f1e1dd454aff6144b4cb4b53f42d1d4f7c5eff094ca6a"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 7915,
+      "sha256": "427a342de968b2e422abcde1c976112a7020eff0c059356d9e6361493fbcfc4d"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/reviewed-src/user-raycast-install.ts",
+      "bytes": 67199,
+      "sha256": "1471311f1d555dff0bafa8399c38cfc70b60a018636d2f3ce62f6b84904bfcc7"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/saved-menu-batch-variant.mjs",
+      "bytes": 13623,
+      "sha256": "acd6cec6c0455fe0e90bf915bdd32ac7fab201796356333b4c36db9bed98b492"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-red/exec-result.json",
+      "bytes": 3979,
+      "sha256": "1c07d333ba574371b6a1f59c3211ebc49541ac2436c662cb86e5cd7d049dc0c4"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-red/frozen.json",
+      "bytes": 552,
+      "sha256": "0e3b28ccc553e0a618348473231c7488add3b9c191c381c67ed61610279e6a2d"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-red/saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-red/saved-menu-batch-variant.mjs",
+      "bytes": 12237,
+      "sha256": "9836149560edd3c897973c6e46561c1cd22fafdb538d56e966c3a2e840b405e8"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/whitespace-check.json",
+      "bytes": 1355,
+      "sha256": "ad7f1830c28f1e4c471f7a2db11429a84816492e3f923b602c117edee124e866"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-preprototype/decision.json",
+      "bytes": 1379,
+      "sha256": "57f69f404ca978bcc5d8c89fc41261da62ff0949326f7b0dd71de7c727d1186a"
+    },
+    {
+      "key": "repo/.beads/reports/2026-11-01-saved-menu-batch-preprototype/review.md",
+      "bytes": 11648,
+      "sha256": "dea5ba8485ebe7ca7d4aae27289b84d918a6ea7e86ce135916b80c7f01cb324e"
+    },
+    {
+      "key": "repo/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    },
+    {
+      "key": "repo/src/trusted-raycast-artifact-admission.ts",
+      "bytes": 9626,
+      "sha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5"
+    },
+    {
+      "key": "repo/src/user-raycast-catalog.ts",
+      "bytes": 22445,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4"
+    },
+    {
+      "key": "repo/src/user-raycast-desktop-menus.ts",
+      "bytes": 7430,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69"
+    },
+    {
+      "key": "repo/src/user-raycast-file-modes.ts",
+      "bytes": 4034,
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af"
+    },
+    {
+      "key": "repo/src/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010"
+    },
+    {
+      "key": "repo/tests/fixtures/user-raycast-file-icon.ts",
+      "bytes": 260,
+      "sha256": "ba9a85c1cfd9d65ef8713106f4fd3f63db00e840856b885ca17943256c384a46"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/exec-result.json",
+      "bytes": 1558,
+      "sha256": "065d0a8d3750eaa7bf1a6384e0a73da05c0ae56cecb1bd810a4b11fb01ef6c4e"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/frozen.json",
+      "bytes": 8598,
+      "sha256": "517472a47965c429a1641dcd27ba20e7ed888a445fbaa3ba188ee738ca734a71"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/parallel-hash-workload.mjs",
+      "bytes": 3958,
+      "sha256": "b06debac90da0e57de715722d8040cabecee8858274720533d40d479350ec000"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 24038,
+      "sha256": "873268ec3b2892d6955f1e1dd454aff6144b4cb4b53f42d1d4f7c5eff094ca6a"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 7915,
+      "sha256": "427a342de968b2e422abcde1c976112a7020eff0c059356d9e6361493fbcfc4d"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/reviewed-src/user-raycast-install.ts",
+      "bytes": 67289,
+      "sha256": "5d336bb0815e01c0b6cb66d4b6370b84503bf425feaac995ac185f107f58e20c"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/saved-menu-batch-framing.test.mjs",
+      "bytes": 4931,
+      "sha256": "f5e2684bfe13813717f4cecb3d1fbe2e818acd614b359db6fd0b90d6219fde0e"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/saved-menu-batch-results.test.mjs",
+      "bytes": 5045,
+      "sha256": "dcb1ee14eb3c52a82c1ed22611a8700369498be267963a875a04bc6eb9967763"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-green.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 13857,
+      "sha256": "d6361fa4e5b26ad1c2a48abb09e20796d5eabc504f51b3bab9b99e81544ca7c7"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-red.noindex/exec-result.json",
+      "bytes": 1597,
+      "sha256": "2779ff99401f5a86104ed4747a58dff9b291fa4b7fc25cb1920f0496c004f4c5"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-red.noindex/frozen.json",
+      "bytes": 474,
+      "sha256": "72d30b400f0fb2f4b9e4958f80af06d7aea434dd529a4716103a8e6e707bc384"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-red.noindex/saved-menu-batch-results.test.mjs",
+      "bytes": 5045,
+      "sha256": "dcb1ee14eb3c52a82c1ed22611a8700369498be267963a875a04bc6eb9967763"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-03-red.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 13623,
+      "sha256": "acd6cec6c0455fe0e90bf915bdd32ac7fab201796356333b4c36db9bed98b492"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-green.noindex/exec-result.json",
+      "bytes": 603,
+      "sha256": "5de632696354a17fb731c212c29235174aa1d467e744fddc6fe71763479dc8da"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-green.noindex/frozen.json",
+      "bytes": 7964,
+      "sha256": "ca9e7124252637bc4c12e24a5758fde1f1c717aef74c08192dd064bf7d152c96"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-green.noindex/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 24038,
+      "sha256": "873268ec3b2892d6955f1e1dd454aff6144b4cb4b53f42d1d4f7c5eff094ca6a"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-green.noindex/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 8335,
+      "sha256": "8897422fa372f18abb6a086f3b5415db9ce8c66ffbf2e1862c2c814e3607be33"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-green.noindex/reviewed-src/user-raycast-install.ts",
+      "bytes": 67962,
+      "sha256": "f9bdd8ddca2cea09ebbeb242e8d8c3950c7109e78d9f933122693454e80b796b"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-green.noindex/saved-menu-batch-results.test.mjs",
+      "bytes": 11163,
+      "sha256": "62a7ad7f017751c3af87b86a1ea1a5f1a53c8ff1fae10d8ddfd89462dd80bd89"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-green.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-red.noindex/exec-result.json",
+      "bytes": 1628,
+      "sha256": "ece61a0f7609e85afdebf918a00b9705f50fdde79555a7effa043324ede4bd57"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-red.noindex/frozen.json",
+      "bytes": 535,
+      "sha256": "98786f4fbc17bb72faa5692ce5f90dd5fe650570ea16a787273421b45066bc4a"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-red.noindex/saved-menu-batch-results.test.mjs",
+      "bytes": 11163,
+      "sha256": "62a7ad7f017751c3af87b86a1ea1a5f1a53c8ff1fae10d8ddfd89462dd80bd89"
+    },
+    {
+      "key": "work/saved-menu-batch-cycle-04-red.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 14465,
+      "sha256": "7d90d0e7c4400dba4f2f7cf7e9f16e7ab8f096010ec59953d22cdcfc6fedf9f8"
+    },
+    {
+      "key": "work/saved-menu-batch-evidence-inventory.json",
+      "bytes": 31334,
+      "sha256": "1f02160c327bc3e4ff23385d02caf373d8d0e673c8c375e3e578e25a35b65ffc"
+    },
+    {
+      "key": "work/saved-menu-batch-live-fixture-probe.json",
+      "bytes": 254,
+      "sha256": "0d8a6244fa1dc3a6df8d1e92da3eb9f09e6ec86bedd0a9a1f13f0205cc3f22c4"
+    },
+    {
+      "key": "work/saved-menu-batch-small-contract-review-addendum.md",
+      "bytes": 4038,
+      "sha256": "2b5e364c87a8ea9f76fcce31245dac3890f441b66649e744b493dbe27a9b5574"
+    },
+    {
+      "key": "work/saved-menu-batch-small-contract-review.md",
+      "bytes": 4793,
+      "sha256": "338ce55f44095bbb089b78a59a3321c44ef0b3908fabee78127d419268578445"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/exec-result.json",
+      "bytes": 144,
+      "sha256": "30418643efb921cdaa7edf1c7cdd926c08ee9cfdca4c505577e1a963a187e2a7"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/exec-terminal.json",
+      "bytes": 4728,
+      "sha256": "4de5ca31f289ffa1257bff48c366692a0fa85bc1d463777e8eba4f1353d90a50"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/frozen.json",
+      "bytes": 8605,
+      "sha256": "711d1d01e21ce6a15c7a3c50ace2349587215baece8b673f13e6dab508c9595b"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/parallel-hash-workload.mjs",
+      "bytes": 3958,
+      "sha256": "b06debac90da0e57de715722d8040cabecee8858274720533d40d479350ec000"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 24038,
+      "sha256": "873268ec3b2892d6955f1e1dd454aff6144b4cb4b53f42d1d4f7c5eff094ca6a"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 8335,
+      "sha256": "8897422fa372f18abb6a086f3b5415db9ce8c66ffbf2e1862c2c814e3607be33"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/reviewed-src/user-raycast-install.ts",
+      "bytes": 67289,
+      "sha256": "5d336bb0815e01c0b6cb66d4b6370b84503bf425feaac995ac185f107f58e20c"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/saved-menu-batch-framing.test.mjs",
+      "bytes": 4931,
+      "sha256": "f5e2684bfe13813717f4cecb3d1fbe2e818acd614b359db6fd0b90d6219fde0e"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/saved-menu-batch-results.test.mjs",
+      "bytes": 10458,
+      "sha256": "56f685c4a4a75d8df7ca30621aef00a4e8e8ef4a3253786b8169a0b1b0cad543"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 14465,
+      "sha256": "7d90d0e7c4400dba4f2f7cf7e9f16e7ab8f096010ec59953d22cdcfc6fedf9f8"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/typecheck-start.json",
+      "bytes": 130,
+      "sha256": "9de57568046f8d57fb2b957464b42ef7f74405b8fd357bb7256f55ef0a66d4d0"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-01.noindex/typecheck-terminal.json",
+      "bytes": 125,
+      "sha256": "dfde315188ca76e3179e9b4f1c8ea8938c35218aaf112e4c6efec8e1335cb33e"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/exec-start.json",
+      "bytes": 147,
+      "sha256": "fa68f6d3b3ca48e47c2ff7e888fc2dd41edbeaa9653cb426293411518f7af467"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/exec-terminal.json",
+      "bytes": 8751,
+      "sha256": "d47aeed3966b800ba69ecebfb5e9df9255bbd459393134dc36e993a787d75dba"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/frozen.json",
+      "bytes": 8770,
+      "sha256": "7f5166b0c6d68200c873fd0220f0d32e9c9c0a9169752a853be7ecdee9504cca"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/parallel-hash-workload.mjs",
+      "bytes": 3958,
+      "sha256": "b06debac90da0e57de715722d8040cabecee8858274720533d40d479350ec000"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 24038,
+      "sha256": "873268ec3b2892d6955f1e1dd454aff6144b4cb4b53f42d1d4f7c5eff094ca6a"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 8335,
+      "sha256": "8897422fa372f18abb6a086f3b5415db9ce8c66ffbf2e1862c2c814e3607be33"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/reviewed-src/user-raycast-install.ts",
+      "bytes": 67962,
+      "sha256": "f9bdd8ddca2cea09ebbeb242e8d8c3950c7109e78d9f933122693454e80b796b"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/saved-menu-batch-framing.test.mjs",
+      "bytes": 4931,
+      "sha256": "f5e2684bfe13813717f4cecb3d1fbe2e818acd614b359db6fd0b90d6219fde0e"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/saved-menu-batch-results.test.mjs",
+      "bytes": 17882,
+      "sha256": "07399ab23f85cf99551b71182f32b38f1c8f1e405dd98a2f28d899acd813f6da"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/typecheck-start.json",
+      "bytes": 131,
+      "sha256": "b37eab3a512ec2d34b6f5acd8e9ba0d7e32d62c5d2939aa2ebfae123bf07015d"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/typecheck-terminal.json",
+      "bytes": 126,
+      "sha256": "fbfd28fb79804a043b7e5040dc195fdd73cb5da7b265d0dcd7874d0101ddac65"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-02.noindex/typecheck.json",
+      "bytes": 369,
+      "sha256": "31adf365795d69ab69f46e0d4a76ff6f79d21749fef4ff89b5f406fdd51bbfa6"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/exec-start.json",
+      "bytes": 147,
+      "sha256": "cc9fada54878b03513a070262d9bd33c1bf53a9292f6c9fc8db1d7bebddc93a2"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/exec-terminal.json",
+      "bytes": 10690,
+      "sha256": "6b8e319c9a8ddfd65d048685b57af75a03ac4450f8e84ff50f531b92841ba4d7"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/frozen.json",
+      "bytes": 9081,
+      "sha256": "7f6bfdde6eb52fba6395e5864053496ca93cff707f3cb0a94167f6ece8cb9324"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/parallel-hash-workload.mjs",
+      "bytes": 3958,
+      "sha256": "b06debac90da0e57de715722d8040cabecee8858274720533d40d479350ec000"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 24038,
+      "sha256": "873268ec3b2892d6955f1e1dd454aff6144b4cb4b53f42d1d4f7c5eff094ca6a"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 8335,
+      "sha256": "8897422fa372f18abb6a086f3b5415db9ce8c66ffbf2e1862c2c814e3607be33"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/reviewed-src/user-raycast-install.ts",
+      "bytes": 67962,
+      "sha256": "f9bdd8ddca2cea09ebbeb242e8d8c3950c7109e78d9f933122693454e80b796b"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/saved-menu-batch-framing.test.mjs",
+      "bytes": 4931,
+      "sha256": "f5e2684bfe13813717f4cecb3d1fbe2e818acd614b359db6fd0b90d6219fde0e"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/saved-menu-batch-results.test.mjs",
+      "bytes": 20096,
+      "sha256": "d52873408e629f13fc5b9c49b335bc27c1cd66ffc6d35fcb58806c56d61d7f59"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-03.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/exec-start.json",
+      "bytes": 146,
+      "sha256": "50a28adc048d157313035fab56ca249cbb0c534239e047791895cfdf4667cccd"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/exec-terminal.json",
+      "bytes": 9660,
+      "sha256": "46a991547f66243bd425ac75ae55aaf4e9f080682c608d405d0d460c741b9f0e"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/frozen.json",
+      "bytes": 9084,
+      "sha256": "f38b5cc28291590a7df0c16fd603c0ed75a3cc0437e6f2325d90b05b2691b254"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/parallel-hash-workload.mjs",
+      "bytes": 3958,
+      "sha256": "b06debac90da0e57de715722d8040cabecee8858274720533d40d479350ec000"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 24038,
+      "sha256": "873268ec3b2892d6955f1e1dd454aff6144b4cb4b53f42d1d4f7c5eff094ca6a"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 8335,
+      "sha256": "8897422fa372f18abb6a086f3b5415db9ce8c66ffbf2e1862c2c814e3607be33"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/reviewed-src/user-raycast-install.ts",
+      "bytes": 67962,
+      "sha256": "f9bdd8ddca2cea09ebbeb242e8d8c3950c7109e78d9f933122693454e80b796b"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/saved-menu-batch-framing.test.mjs",
+      "bytes": 4931,
+      "sha256": "f5e2684bfe13813717f4cecb3d1fbe2e818acd614b359db6fd0b90d6219fde0e"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/saved-menu-batch-results.test.mjs",
+      "bytes": 20113,
+      "sha256": "06931b00a87bab26312fc304a6eff57f134598030a3df7bdaa6d0097cb73c1fd"
+    },
+    {
+      "key": "work/saved-menu-batch-small-coverage-04.noindex/saved-menu-batch-variant.mjs",
+      "bytes": 15138,
+      "sha256": "9ee5ad8cab9def9b1f119e43182a24b3dccf50ce8374e40e90ce5f566f66131f"
+    },
+    {
+      "key": "work/saved-menu-batch-typecheck-01-end.json",
+      "bytes": 2921,
+      "sha256": "0ec03afac9c26c7445fbfbba89d9634648cbe2209a8d848c5b2ad2aabf4b7e2d"
+    },
+    {
+      "key": "work/saved-menu-batch-typecheck-01-start.json",
+      "bytes": 130,
+      "sha256": "2704efb002b9e550ddd9c4781309d9af4a8ed133c4ad9332286c48ec4f0f638b"
+    },
+    {
+      "key": "work/saved-menu-batch-typecheck-01.json",
+      "bytes": 477,
+      "sha256": "55a30dd8035db8b7f16177c38792f0c00130058cded5ae117d4e0a914c106327"
+    },
+    {
+      "key": "work/saved-menu-batch-typecheck-02.json",
+      "bytes": 478,
+      "sha256": "67eb35ccd6f337b307acaa42f6a4ffc33e4aa34cdf90234ef54e65ccdd09f038"
+    }
+  ],
+  "totals": {
+    "files": 126,
+    "bytes": 2498169
+  }
+}
