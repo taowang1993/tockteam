@@ -21,8 +21,8 @@ export function createUserRaycastBuildMainFixture(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-build-main-')), temporary = join(root, 'temporary')
   mkdirSync(temporary); mkdirSync(join(root, 'launcher'))
   const frame = { url: 'file:///private-fixture/launcher.html' }
-  const contents = Object.assign(new EventEmitter(), { id: 41, mainFrame: frame, getURL: () => frame.url, isDestroyed: () => false })
-  const window = Object.assign(new EventEmitter(), { webContents: contents, isDestroyed: () => false })
+  const contents = Object.assign(new EventEmitter(), { id: 41, mainFrame: frame, session: {}, getURL: () => frame.url, isDestroyed: (): boolean => false })
+  const window = Object.assign(new EventEmitter(), { webContents: contents, isDestroyed: (): boolean => false })
   const digest = 'a'.repeat(64), revision = 'b'.repeat(40), candidate = { digest, command: 'run', extensionId: 'main-fixture', title: 'Private Main Fixture',
     source: `https://github.com/raycast/extensions/tree/${revision}/extensions/main-fixture`, revision, tree: 'c'.repeat(40), license: 'MIT', files: 3, bytes: 1, mode: 'no-view' }
   const entered = deferred<void>(), imported = deferred<void>()
@@ -35,7 +35,7 @@ export function createUserRaycastBuildMainFixture(t: TestContext) {
     userRaycastSelection: { busy: false }, userRaycast: { busy: false },
     userRaycastRegistry: { inspect: () => candidate, sourceDirectory: () => join(root, 'source') },
     userRaycastCatalog: { prepare: async () => { imports++; entered.resolve(); await imported.promise } },
-    userRaycastBuildAbort: undefined, userRaycastBuildDone: undefined, userRaycastBuildOwners: new Set(), userRaycastBuildWorkspaces: undefined,
+    userRaycastBuildAbort: undefined, userRaycastBuildDone: undefined, userRaycastBuildOwners: new Set(), userRaycastBuildWorkspaces: undefined, userRaycastBuildStorage: undefined,
     syncCommandShortcuts: () => {}, dialog: { showMessageBox: async () => ({ response: 0 }) },
     runtimePaths: () => ({ nodeBinary: process.execPath }), userRaycastState: async () => ({ digest: '', hasPrevious: false, installed: false, enabled: false, sourceCandidate: candidate }),
     createUserRaycastBuildWorkspaceStore: (options: Parameters<typeof createUserRaycastBuildWorkspaceStore>[0]) => {

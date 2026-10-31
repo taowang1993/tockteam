@@ -29,6 +29,10 @@ import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource, createUserRaycastBuildToolOwner } from './user-raycast-source-build.ts'
 import type { UserRaycastBuildToolOwner } from './user-raycast-build-tools.ts'
 import { createUserRaycastBuildWorkspaceStore } from './user-raycast-build-workspaces.ts'
+import { createUserRaycastBuildStorageController, type UserRaycastBuildStorageContext } from './user-raycast-build-storage-controller.ts'
+import { createUserRaycastBuildStorageOwner } from './user-raycast-build-storage-owner.ts'
+import { createUserRaycastBuildRecoveryOwner } from './user-raycast-build-recovery-owner.ts'
+import { createUserRaycastBuildPresenceProbe } from './user-raycast-build-recovery.ts'
 import { UserRaycastManager, type UserRaycastCommandLaunchOrigin, type UserRaycastOwner } from './user-raycast-manager.ts'
 import { createUserRaycastOAuthRegistrations } from './user-raycast-oauth-host.ts'
 import { isUserRaycastPkceAuthorizationUrl } from './user-raycast-oauth.ts'
@@ -669,6 +673,8 @@ let userRaycastFetchDone: Promise<void> | undefined
 let userRaycastBuildAbort: AbortController | undefined
 let userRaycastBuildDone: Promise<void> | undefined
 let userRaycastBuildWorkspaces: ReturnType<typeof createUserRaycastBuildWorkspaceStore> | undefined
+let userRaycastBuildStorage: ReturnType<typeof createUserRaycastBuildStorageController> | undefined
+const userRaycastBuildStorageAborts = new Set<AbortController>()
 const userRaycastBuildOwners = new Set<UserRaycastBuildToolOwner>()
 let trustedRaycastTrust: TrustedRaycastTrustStore | undefined
 let trustedRaycastKaomojiTrust: TrustedRaycastTrustStore | undefined
@@ -3403,6 +3409,7 @@ function initializeLauncher(): void {
   launcherCoreFlush = async () => {
     launcherResultImages?.close()
     const iconCleanup = userRaycastIconAssets?.close() ?? Promise.resolve()
+    const storageCleanup = userRaycastBuildStorage?.close() ?? Promise.resolve()
     const buildCleanup = (async () => {
       await userRaycastBuildDone
       const results = await Promise.allSettled([...userRaycastBuildOwners].map(async owner => {
@@ -3449,7 +3456,7 @@ function initializeLauncher(): void {
       await localClose
       await coreSearch.close()
     })()
-    const cleanup = await Promise.allSettled([existingCleanup, buildCleanup, iconCleanup, commandShortcutIntents?.close(), commandShortcutRecording?.close(), commandShortcutRegistrations?.close()])
+    const cleanup = await Promise.allSettled([existingCleanup, buildCleanup, storageCleanup, iconCleanup, commandShortcutIntents?.close(), commandShortcutRecording?.close(), commandShortcutRegistrations?.close()])
     const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
     if (errors.length === 1) throw errors[0]
     if (errors.length) throw new AggregateError(errors, 'Launcher cleanup could not be confirmed')
@@ -3565,8 +3572,62 @@ function initializeLauncher(): void {
     const presented = presentCommandShortcuts(status)
     return sourceCandidate ? { ...presented, sourceCandidate } : presented
   }
+  const getUserRaycastBuildStorageController = () => {
+    if (userRaycastBuildStorage) return userRaycastBuildStorage
+    const registryRoot = join(app.getPath('userData'), 'launcher', 'user-raycast-build-workspaces'), temporaryRoot = tmpdir()
+    const store = userRaycastBuildWorkspaces ??= createUserRaycastBuildWorkspaceStore({ registryRoot, temporaryRoot, ownerPid: process.pid })
+    const probe = createUserRaycastBuildPresenceProbe()
+    return userRaycastBuildStorage = createUserRaycastBuildStorageController({
+      store, probe,
+      buildBusy: () => quitting || userRaycastSourceBusy || userRaycastBuildDone !== undefined || userRaycastBuildOwners.size > 0,
+      createMeasurementOwner: () => createUserRaycastBuildStorageOwner({ store, registryRoot, temporaryRoot,
+        nodePath: runtimePaths().nodeBinary, workerPath: join(trustedCandidateRoot, 'user-raycast', 'build-storage-worker.mjs') }),
+      createRecoveryOwner: () => createUserRaycastBuildRecoveryOwner({ store, registryRoot, temporaryRoot, probe,
+        nodePath: runtimePaths().nodeBinary, workerPath: join(trustedCandidateRoot, 'user-raycast', 'build-recovery-worker.mjs') }),
+    })
+  }
+  const runUserRaycastBuildStorageRequest = async <T>(owner: UserRaycastOwner, isCurrent: () => boolean,
+    work: (controller: ReturnType<typeof createUserRaycastBuildStorageController>, context: UserRaycastBuildStorageContext) => Promise<T>): Promise<T> => {
+    const webContentsId = owner.webContentsId
+    const window = BrowserWindow.getAllWindows().find(candidate => !candidate.isDestroyed() && !candidate.webContents.isDestroyed()
+      && candidate.webContents.id === webContentsId && launcherWindowRegistry.roleOf(candidate as unknown as LauncherRegistryWindow) === 'launcher')
+    if (!window) throw Error('Build storage window is unavailable')
+    const contents = window.webContents, frame = contents.mainFrame, url = contents.getURL(), generation = launcherOwnerGeneration
+    const abort = new AbortController(), remove: Array<() => void> = []
+    const cancel = () => abort.abort()
+    const navigating = (details: { isMainFrame: boolean; isSameDocument: boolean }) => { if (details.isMainFrame && !details.isSameDocument) cancel() }
+    const current = () => {
+      try {
+        return !abort.signal.aborted && !quitting && isCurrent() && generation === launcherOwnerGeneration
+          && !window.isDestroyed() && !contents.isDestroyed() && window.webContents === contents && contents.mainFrame === frame
+          && !!frame && contents.getURL() === url && frame.url === url && contents.session === launcherSession
+          && urlPolicy.isAllowed('launcher', url) && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+      } catch { return false }
+    }
+    try {
+      if (!current()) throw Error('Build storage document changed')
+      userRaycastBuildStorageAborts.add(abort)
+      window.once('closed', cancel); remove.push(() => window.removeListener('closed', cancel))
+      contents.once('destroyed', cancel); remove.push(() => contents.removeListener('destroyed', cancel))
+      contents.once('render-process-gone', cancel); remove.push(() => contents.removeListener('render-process-gone', cancel))
+      contents.on('did-start-navigation', navigating); remove.push(() => contents.removeListener('did-start-navigation', navigating))
+      if (!current()) throw Error('Build storage document changed')
+      // Controller admission reserves the full operation synchronously, before its first await.
+      const result = await work(getUserRaycastBuildStorageController(), { isCurrent: current, signal: abort.signal })
+      if (!current()) throw Error('Build storage document changed')
+      return result
+    } finally {
+      cancel()
+      userRaycastBuildStorageAborts.delete(abort)
+      for (const release of remove.reverse()) release()
+    }
+  }
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
+    buildStorageList: (owner, request, isCurrent) => runUserRaycastBuildStorageRequest(owner, isCurrent, (controller, context) => controller.list(context, request.after)),
+    buildStorageMeasure: (owner, request, isCurrent) => runUserRaycastBuildStorageRequest(owner, isCurrent, (controller, context) => controller.measure(context, request.ids)),
+    buildStorageRemove: (owner, request, isCurrent) => runUserRaycastBuildStorageRequest(owner, isCurrent, (controller, context) => controller.remove(context, request.id)),
+    buildStorageDisposed: () => { for (const abort of userRaycastBuildStorageAborts) abort.abort() },
     commandShortcutRecordingBegin: async (owner, request, isCurrent) => {
       if (!commandShortcutRecording) throw Error('Shortcut recording is unavailable')
       const context = captureCommandShortcutRecordingOwner(owner, isCurrent)
@@ -3692,7 +3753,7 @@ function initializeLauncher(): void {
       finally { userRaycastFetchAbort = undefined; userRaycastFetchDone = undefined; userRaycastSourceBusy = false; syncCommandShortcuts() }
     },
     sourceBuild: async (owner, digest, isCurrent) => {
-      if (!userRaycastRegistry || !userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || userRaycastBuildOwners.size || quitting) throw new Error('Public extensions are unavailable or busy')
+      if (!userRaycastRegistry || !userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || userRaycastBuildDone || userRaycastBuildOwners.size || userRaycastBuildStorage?.busy || quitting) throw new Error('Public extensions are unavailable or busy')
       const registry = userRaycastRegistry, catalog = userRaycastCatalog, candidate = registry.inspect()
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!candidate || candidate.digest !== digest || !window || window.isDestroyed()) throw new Error('Review the public source again')

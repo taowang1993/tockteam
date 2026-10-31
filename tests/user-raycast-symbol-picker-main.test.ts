@@ -50,6 +50,7 @@ test('actual Main symbol callbacks paginate without native rendering and bind pr
     createLauncherMacSymbolRenderer: () => { throw Error('the test must not construct native code') },
     loadLauncherSymbolCatalog: async () => mainCatalog, launcherCore: undefined,
     launcherOwnerGeneration: generation, quitting, userRaycastIconAssets: service,
+    presentCommandShortcuts: (state: unknown) => state,
     userRaycastSelection: { updateExtensionAppearance: async (request: unknown, current: () => boolean) => { updatedRequest = request; updateCurrent = current; return current() } },
   }
   const catalogCallback = expression('symbol-catalog', context) as (_owner: unknown, request: UserRaycastSymbolCatalogRequest, current: () => boolean) => Promise<unknown>

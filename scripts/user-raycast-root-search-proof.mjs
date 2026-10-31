@@ -9,6 +9,12 @@ export function rootSearchMainBindings(part = 'search') {
   const visit = node => {
     const shortcutNames = { 'shortcut-available': 'commandShortcutsAvailable', 'shortcut-sync': 'syncCommandShortcuts', 'shortcut-clear': 'clearCommandShortcutAvailability', 'shortcut-owner': 'prepareCommandShortcutOwner', 'shortcut-failure': 'notifyCommandShortcutFailure', 'shortcut-status-projection': 'presentCommandShortcuts', 'shortcut-management-state': 'userRaycastState', 'recording-owner': 'captureCommandShortcutRecordingOwner' }
     if (shortcutNames[part] && ts.isVariableDeclaration(node) && node.name.getText(source) === shortcutNames[part]) found.push(node.initializer.getText(source))
+    const storageNames = { 'build-storage-controller': 'getUserRaycastBuildStorageController', 'build-storage-request': 'runUserRaycastBuildStorageRequest' }
+    if (storageNames[part] && ts.isVariableDeclaration(node) && node.name.getText(source) === storageNames[part]) found.push(node.initializer.getText(source))
+    const storageCallbacks = { 'build-storage-list': 'buildStorageList', 'build-storage-measure': 'buildStorageMeasure', 'build-storage-remove': 'buildStorageRemove', 'build-storage-disposed': 'buildStorageDisposed' }
+    if (storageCallbacks[part] && ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') {
+      for (const property of node.arguments[0].properties) if (ts.isPropertyAssignment(property) && property.name.getText(source) === storageCallbacks[part]) found.push(property.initializer.getText(source))
+    }
     const shortcutFactories = { 'shortcut-registrations': 'createLauncherCommandShortcutRegistrations', 'shortcut-intents': 'createLauncherCommandShortcutIntents', 'shortcut-ipc': 'registerLauncherCommandShortcutIpc', 'recording-factory': 'createLauncherCommandShortcutRecording' }
     if (shortcutFactories[part] && ts.isCallExpression(node) && node.expression.getText(source) === shortcutFactories[part]) found.push(node.getText(source))
     if (['shortcut-command-info', 'shortcut-search-permission'].includes(part) && ts.isCallExpression(node) && node.expression.getText(source) === 'registerLauncherIpcHandlers') {
