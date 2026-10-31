@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { execFileSync, spawn } from 'node:child_process'
-// @ts-expect-error First-party process-group cleanup.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { execFileSync } from 'node:child_process'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { mkdtempSync, rmSync, truncateSync, writeFileSync } from 'node:fs'
 import test from 'node:test'
 import { tmpdir } from 'node:os'

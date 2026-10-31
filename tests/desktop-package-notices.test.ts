@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
-// @ts-expect-error Existing bounded process-group cleanup helper is JavaScript-only.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 type Result = { code: number | null; signal: NodeJS.Signals | null; stdout: Buffer; stderr: Buffer }
 

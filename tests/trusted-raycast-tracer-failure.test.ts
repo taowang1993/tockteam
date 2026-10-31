@@ -1,15 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseTrustedRaycastResult } from '../src/trusted-raycast-tracer-contract.ts'
 // @ts-expect-error First-party installed proof helpers.
 import { runCanIUseInstalledSmoke, runBundledTrustedRaycastInstalledSmoke, runTrustedRaycastInstalledRestartSmoke } from '../scripts/trusted-raycast-can-i-use-installed-proof.mjs'
-// @ts-expect-error Existing first-party process-group cleanup helper.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
+import { assertTrustedRaycastTracerWorkspaceRetired } from './fixtures/trusted-raycast-tracer-custody.ts'
 
 const input = 'TockTeam compatibility tracer: hello world'
 
@@ -68,11 +67,7 @@ syncBuiltinESMExports();
     clearTimeout(timer)
     // The tracer normally closes its detached child in finally. Also cover timeouts.
     await stopOwnedChild(child, 250, true)
-    try {
-      const child = JSON.parse(readFileSync(metadata, 'utf8')) as { pid: number; workspace: string }
-      await stopOwnedChild({ pid: child.pid, exitCode: 0, signalCode: null }, 250, true)
-      rmSync(child.workspace, { recursive: true, force: true })
-    } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error }
+    assertTrustedRaycastTracerWorkspaceRetired(metadata)
     rmSync(work, { recursive: true, force: true })
   }
 }

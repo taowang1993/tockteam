@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { spawn, execFileSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { isBuiltin } from 'node:module'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -12,8 +12,7 @@ import { build, stop } from 'esbuild'
 import { trustedRaycastCanIUseAliases } from '../scripts/trusted-raycast-can-i-use-aliases.mjs'
 // @ts-expect-error First-party JavaScript build helper.
 import { trustedRaycastTarPath } from '../scripts/trusted-raycast-build.mjs'
-// @ts-expect-error First-party process-group cleanup.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { admitTrustedRaycastArtifact, readTrustedRaycastFile } from '../src/trusted-raycast-artifact-admission.ts'
 import { trustedRaycastDescriptors } from '../src/trusted-raycast-descriptors.ts'
 import { inspectTrustedRaycastProjection } from '../src/trusted-raycast-contract.ts'
