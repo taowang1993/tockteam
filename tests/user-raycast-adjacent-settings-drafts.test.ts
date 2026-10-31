@@ -21,7 +21,7 @@ const formRoot = (password = 'initial-password') => ({ type: 'root', props: { se
 ] }] })
 
 type Mutation = Readonly<{ name: string; apply(ui: Awaited<ReturnType<typeof setup>>): Promise<void> }>
-async function setup(aliasEnabledAfterSave = true) {
+async function setup(aliasEnabledAfterSave = true, storageGate?: Promise<void>) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   let current = initialStatus(), listener: ((message: UserRaycastMessage) => void) | undefined
   let opens = 0, closes = 0
@@ -45,6 +45,16 @@ async function setup(aliasEnabledAfterSave = true) {
     },
     userRaycastSavedTextActionRemove: async (request: any) => {
       requests.push({ method: 'saved-text-action-remove', request }); current = { ...current, savedTextActions: [] }; return current
+    },
+    userRaycastBuildStorageList: async (request: unknown) => {
+      requests.push({ method: 'storage-list', request }); await storageGate
+      return { state: 'available', entries: [{ id: 'c'.repeat(32), state: 'known', title: 'Fixture Build', command: 'run', createdAt: 1, activity: 'released' }], unknownEntries: 0, truncated: false }
+    },
+    userRaycastBuildStorageMeasure: async (request: unknown) => {
+      requests.push({ method: 'storage-measure', request }); return [{ id: 'c'.repeat(32), state: 'measured', bytes: 1, files: 1, directories: 1 }]
+    },
+    userRaycastBuildStorageRemove: async (request: unknown) => {
+      requests.push({ method: 'storage-remove', request }); return { id: 'c'.repeat(32), state: 'removed' }
     },
     onUserRaycastView: (callback: (message: UserRaycastMessage) => void) => { listener = callback; return () => { listener = undefined } },
   } as unknown as LauncherPreloadBridge
@@ -92,6 +102,18 @@ const cases: readonly Mutation[] = [
     assert.deepEqual(ui.current.savedTextActions, [])
     assert.match(ui.document.querySelector('[aria-label="Saved Text Actions"]')?.textContent ?? '', /No text actions have been saved/)
   } },
+  ...(['check', 'measure', 'remove'] as const).map(kind => ({ name: `build storage ${kind}`, apply: async (ui: Awaited<ReturnType<typeof setup>>) => {
+    const storage = ui.document.querySelector('[aria-label="Build Storage"]')!
+    storage.querySelector<HTMLButtonElement>('[data-build-storage-action="check"]')!.click(); await flush()
+    if (kind !== 'check') { storage.querySelector<HTMLButtonElement>('[data-build-storage-action="measure"]')!.click(); await flush() }
+    if (kind === 'remove') {
+      storage.querySelector<HTMLButtonElement>('[data-build-storage-action="remove"]')!.click()
+      storage.querySelector<HTMLButtonElement>('[data-build-storage-action="confirm"]')!.click(); await flush()
+    }
+    assert.deepEqual(ui.requests, [{ method: 'storage-list', request: {} },
+      ...(kind !== 'check' ? [{ method: 'storage-measure', request: { ids: ['c'.repeat(32)] } }] : []),
+      ...(kind === 'remove' ? [{ method: 'storage-remove', request: { id: 'c'.repeat(32) } }] : [])])
+  } })),
 ]
 
 for (const mutation of cases) test(`same-installation ${mutation.name} save preserves the active SDK Form and later patches`, async () => {
@@ -133,4 +155,29 @@ test('an actual enablement change still retires the active Form', async () => {
     assert.equal(ui.opens, 1)
     assert.equal(ui.closes, 0)
   } finally { ui.close() }
+})
+
+test('a held storage request blocks adjacent controls without replacing the live Form or its drafts', async () => {
+  const gate = Promise.withResolvers<void>(), ui = await setup(true, gate.promise)
+  try {
+    const form = ui.document.querySelector<HTMLElement>('[aria-label="Extension Form"]')!, password = ui.document.querySelector<HTMLInputElement>('[aria-label="Password"]')!
+    password.value = 'retained-password'; password.dispatchEvent(new ui.dom.window.Event('input', { bubbles: true }))
+    const storage = ui.document.querySelector<HTMLElement>('[aria-label="Build Storage"]')!
+    storage.querySelector<HTMLButtonElement>('[data-build-storage-action="check"]')!.click(); await flush()
+    assert.equal(storage.getAttribute('aria-busy'), 'true')
+    assert.equal(ui.document.querySelector<HTMLInputElement>('[aria-label="Nickname for Run"]')!.disabled, true)
+    assert.equal(ui.prelaunchPassword.matches(':disabled'), true)
+    const ancestors: HTMLElement[] = []
+    for (let node: HTMLElement | null = form; node; node = node.parentElement) ancestors.push(node)
+    assert.ok(ancestors.some(node => node.inert), 'SDK content must not accept user interaction during storage work')
+    assert.equal(ui.document.querySelector('[aria-label="Extension Form"]'), form)
+    ui.patch(1); await flush()
+    assert.equal(ui.document.querySelector('[aria-label="Extension Form"]'), form)
+    assert.equal(password.value, 'retained-password')
+    gate.resolve(); await flush(); await flush()
+    assert.equal(storage.getAttribute('aria-busy'), 'false')
+    assert.equal(ui.prelaunchPassword.matches(':disabled'), false)
+    assert.equal(ui.document.querySelector('[aria-label="Extension Form"]'), form)
+    assert.equal(password.value, 'retained-password')
+  } finally { gate.resolve(); ui.close() }
 })

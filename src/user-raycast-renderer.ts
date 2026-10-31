@@ -11,6 +11,7 @@ import { createUserRaycastCommandVisibility } from './launcher-user-raycast-comm
 import { createUserRaycastExtensionVisibility } from './launcher-user-raycast-extension-visibility.ts'
 import { createUserRaycastLauncherVisibility } from './launcher-user-raycast-launcher-visibility.ts'
 import { createUserRaycastSavedTextActions } from './launcher-user-raycast-saved-text-actions.ts'
+import { createUserRaycastBuildStorage } from './launcher-user-raycast-build-storage.ts'
 import { createUserRaycastPreferencesEditor } from './launcher-user-raycast-preferences.ts'
 import { createUserRaycastAllDayControl, createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
 import { isUserRaycastFileNames } from './user-raycast-files.ts'
@@ -160,13 +161,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
   close.addEventListener('click', () => goBack())
   const argumentInputs = createUserRaycastArguments(document, () => controls.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')?.click())
-  let preferencesBusy = false, recordingBusy = false
+  let preferencesBusy = false, recordingBusy = false, storageBusy = false
   let preferenceRequest: UserRaycastPreferenceRequest | undefined
   const preferenceControl = document.createElement('button')
   preferenceControl.type = 'button'; preferenceControl.textContent = 'Edit Preferences'; preferenceControl.dataset.userRaycastAction = 'preferences'
   preferenceControl.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
   preferenceControl.addEventListener('click', () => {
-    if (!disposed && !busy && !recordingBusy && !preferencesBusy && preferenceRequest && preferenceControl.isConnected) void preferences.open(preferenceRequest)
+    if (!disposed && !busy && !recordingBusy && !storageBusy && !preferencesBusy && preferenceRequest && preferenceControl.isConnected) void preferences.open(preferenceRequest)
   })
   const preferences = createUserRaycastPreferencesEditor(document, bridge, {
     busy: (value, operation) => { preferencesBusy = value && operation !== 'load'; if (!disposed) paint() },
@@ -174,7 +175,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     saved: () => { if (!disposed) { running = active = undefined; acceptViews = false; retireView(); argumentInputs.clearPasswords() } },
   })
   const installations = createUserRaycastInstallations(document, request => {
-    if (busy || recordingBusy || preferencesBusy || disposed) return
+    if (busy || recordingBusy || storageBusy || preferencesBusy || disposed) return
     void execute(async () => {
       selecting = true
       try {
@@ -196,7 +197,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     })
   })
   const reloadDetails = () => {
-    if (disposed || busy || recordingBusy || preferencesBusy || preferences.opened) return
+    if (disposed || busy || recordingBusy || storageBusy || preferencesBusy || preferences.opened) return
     void execute(async () => {
       const operation = operationRevision
       let next: UserRaycastStatus
@@ -218,6 +219,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!disposed && operation === operationRevision) applyInstallationMetadata(next)
     }, { rethrow: true })
   }, reloadDetails)
+  const buildStorage = createUserRaycastBuildStorage(document, {
+    list: request => bridge.userRaycastBuildStorageList(request),
+    measure: request => bridge.userRaycastBuildStorageMeasure(request),
+    remove: request => bridge.userRaycastBuildStorageRemove(request),
+  }, value => { storageBusy = value; if (!disposed) paint() })
   const launcherVisibility = createUserRaycastLauncherVisibility(document, async request => {
     if (disposed || busy || preferencesBusy || preferences.opened) throw Error('The visibility editor is unavailable')
     await execute(async () => {
@@ -248,7 +254,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     onRecordingChange: value => { recordingBusy = value; if (!disposed) paint() },
   })
   const assertAppearanceEditor = (): void => {
-    if (disposed || busy || preferencesBusy || preferences.opened) throw Error('The icon editor is unavailable')
+    if (disposed || busy || storageBusy || preferencesBusy || preferences.opened) throw Error('The icon editor is unavailable')
   }
   const extensionAppearance = createUserRaycastExtensionAppearance(document, {
     catalog: async request => { assertAppearanceEditor(); return bridge.userRaycastSymbolCatalog(request) },
@@ -319,7 +325,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }, reloadDetails)
   if (options.presentation === 'feedback') element.append(feedback)
   else if (options.presentation === 'command') element.append(close, title, commandSubtitle, preferences.element, feedback, rendered)
-  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, launcherVisibility.element, savedTextActions.element, commandVisibility.element, commandAliases.element, commandShortcuts.element, appearanceRegion, refreshSettings.element, preferences.element, feedback, rendered)
+  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, buildStorage.element, launcherVisibility.element, savedTextActions.element, commandVisibility.element, commandAliases.element, commandShortcuts.element, appearanceRegion, refreshSettings.element, preferences.element, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false, selecting = false, acceptViews = true
   let operationRevision = 0
@@ -361,8 +367,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const result = document.createElement('button')
     result.type = 'button'; result.textContent = text; result.dataset.userRaycastAction = action
     result.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
-    result.disabled = disabled || busy || recordingBusy || preferencesBusy
-    result.addEventListener('click', () => { if (busy || recordingBusy || preferencesBusy || disposed || !result.isConnected) return; void execute(run) })
+    result.disabled = disabled || busy || recordingBusy || storageBusy || preferencesBusy
+    result.addEventListener('click', () => { if (busy || recordingBusy || storageBusy || preferencesBusy || disposed || !result.isConnected) return; void execute(run) })
     return result
   }
   const actionShortcuts = new WeakMap<HTMLButtonElement, ActionShortcut>()
@@ -406,7 +412,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   })
   element.append(toasts.element)
   const execute = async (action: () => Promise<unknown> | void, execution: Readonly<{ rethrow?: boolean }> = {}): Promise<void> => {
-    if (recordingBusy) { if (execution.rethrow) throw Error('Finish recording the shortcut first.'); return }
+    if (recordingBusy || storageBusy) { if (execution.rethrow) throw Error(recordingBusy ? 'Finish recording the shortcut first.' : 'Wait for build storage to finish.'); return }
     const argumentFocus = argumentInputs.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const installationFocus = installations.element.contains(document.activeElement)
     const refreshFocus = refreshSettings.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
@@ -416,6 +422,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const visibilityFocus = commandVisibility.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const launcherVisibilityFocus = launcherVisibility.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const savedTextActionsFocus = savedTextActions.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
+    const storageFocus = buildStorage.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const feedbackAtStart = feedbackRevision, operation = ++operationRevision
     busy = true; paint()
     try { await action(); if (!disposed && operation === operationRevision && feedbackRevision === feedbackAtStart && (!state.enabled || runtimeMode() !== 'menu-bar') && !(runtimeMode() === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error], [data-item-icon-error], [data-action-icon-error]')) setFeedback('') }
@@ -427,6 +434,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         busy = false; paint()
         if (document.activeElement === document.body) {
           if (argumentFocus?.isConnected) argumentFocus.focus()
+          else if (storageFocus?.isConnected && !storageFocus.matches(':disabled') && !storageFocus.closest('[hidden]')) storageFocus.focus()
+          else if (storageFocus) buildStorage.focus()
           else if (launcherVisibilityFocus?.isConnected) launcherVisibilityFocus.focus()
           else if (savedTextActionsFocus?.isConnected) savedTextActionsFocus.focus()
           else if (savedTextActionsFocus) savedTextActions.focus()
@@ -448,18 +457,19 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     commandSubtitle.textContent = launch?.subtitle ?? ''
   }
   const paint = (): void => {
-    const interactionBusy = busy || recordingBusy
+    const interactionBusy = busy || recordingBusy || storageBusy
     title.textContent = running?.launch.title ?? 'Raycast-Compatible Extensions'
     installations.update(state, interactionBusy || preferencesBusy)
     preferences.setBlocked(interactionBusy)
     rendered.hidden = preferences.opened
-    rendered.inert = recordingBusy; toasts.element.inert = recordingBusy
+    rendered.inert = recordingBusy || storageBusy; toasts.element.inert = recordingBusy || storageBusy
     extensionInput.disabled = commandInput.disabled = interactionBusy || preferencesBusy
     actionsMenu?.setBlocked(interactionBusy || preferencesBusy || preferences.opened || actionPending || !active)
     if (preferences.opened) actionsMenu?.close(false)
-    toasts.setBlocked(recordingBusy || !active || preferences.opened)
+    toasts.setBlocked(recordingBusy || storageBusy || !active || preferences.opened)
     paintSubtitle()
     if (options.presentation) return
+    buildStorage.update({ blocked: busy || recordingBusy || preferencesBusy || preferences.opened, visible: !preferences.opened })
     launcherVisibility.update(state, interactionBusy || preferencesBusy || preferences.opened)
     if (preferences.opened) launcherVisibility.element.hidden = true
     savedTextActions.update(state, interactionBusy || preferencesBusy || preferences.opened)
@@ -470,7 +480,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (preferences.opened) commandVisibility.element.hidden = true
     commandAliases.update(state, interactionBusy || preferencesBusy || preferences.opened)
     if (preferences.opened) commandAliases.element.hidden = true
-    commandShortcuts.update(state, busy || preferencesBusy || preferences.opened)
+    commandShortcuts.update(state, busy || storageBusy || preferencesBusy || preferences.opened)
     if (preferences.opened) commandShortcuts.element.hidden = true
     appearanceRegion.hidden = preferences.opened
     extensionAppearance.update(state, interactionBusy || preferencesBusy || preferences.opened)
@@ -875,9 +885,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const setActionPending = (pending: boolean): void => {
     actionPending = pending
-    actionsMenu?.setBlocked(pending || busy || preferencesBusy || preferences.opened || !active)
+    actionsMenu?.setBlocked(pending || busy || storageBusy || preferencesBusy || preferences.opened || !active)
     if (pending) actionsMenu?.close(false)
-    toasts.setBlocked(!active || preferences.opened)
+    toasts.setBlocked(storageBusy || !active || preferences.opened)
     close.disabled = Boolean(navigationEventId && pending)
     const search = rendered.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')
     if (search) search.disabled = pending
@@ -891,7 +901,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   let closeDatePicker: (() => void) | undefined
   const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {
-    if (recordingBusy) return
+    if (recordingBusy || storageBusy) return
     if (submitForm !== undefined) for (const field of fields.values()) if (field.formId === submitForm && field.dateControl && !field.dateControl.commit()) {
       field.dateError = dateError(field); paintFieldError(field); field.dateControl.control.focus(); throw new Error(field.dateError ?? 'Choose a date suggestion.')
     }
@@ -903,7 +913,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (field.dateError) { (field.accessory?.control ?? field.input).focus(); throw new Error(field.dateError) }
     }
     if (fieldFailures.size) throw fieldFailures.values().next().value
-    if (recordingBusy) return
+    if (recordingBusy || storageBusy) return
     if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')
     if (isCurrent && !isCurrent()) throw new Error('Detail action is no longer visible')
     if (actionPending) return
@@ -998,7 +1008,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
     }
     actionsMenu!.update(scopes, JSON.stringify([active?.sessionId, navigationKey, selectedItem]))
-    actionsMenu!.setBlocked(busy || preferencesBusy || preferences.opened || actionPending || !active)
+    actionsMenu!.setBlocked(busy || storageBusy || preferencesBusy || preferences.opened || actionPending || !active)
   }
   const reorder = (parent: HTMLElement, desired: HTMLElement[]): void => {
     // Remove retired siblings first so a text-only patch never moves a focused control.
@@ -1278,7 +1288,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!isUserRaycastViewMessage(message)) return
       let disposition: 'applied' | 'discarded' = 'discarded'
       if (!disposed && !selecting && acceptViews && active && message.extensionId === active.extensionId && message.sessionId === active.sessionId && message.revision === active.revision) {
-        try { disposition = toasts.update(message as UserRaycastMessage & { toastId: string; toastRevision: number }); toasts.setBlocked(!active || preferences.opened) }
+        try { disposition = toasts.update(message as UserRaycastMessage & { toastId: string; toastRevision: number }); toasts.setBlocked(storageBusy || !active || preferences.opened) }
         catch { setFeedback('Could not display the extension notification.', 'alert') }
       }
       void bridge.userRaycastEvent({ sessionId: message.sessionId, revision: message.revision, eventId: 'toast-presentation', kind: 'toastApplied', toastId: message.toastId, toastRevision: message.toastRevision!, toastOperation: message.toastOperation!, disposition }).catch(() => {
@@ -1771,7 +1781,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     } else goBack()
   }
   const shortcutKeydown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || recordingBusy || !active) return
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || recordingBusy || storageBusy || !active) return
     const target = event.target as HTMLElement | null
     if (preferences.opened || target?.closest('[data-user-raycast-arguments]')) return
     const windows = /^win/i.test(document.defaultView?.navigator.platform ?? ''), primary = windows ? event.ctrlKey && !event.metaKey : event.metaKey && !event.ctrlKey
@@ -1804,5 +1814,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); commandShortcuts.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; buildStorage.dispose(); savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); commandShortcuts.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }
