@@ -1,0 +1,13 @@
+{
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-WcwAH4",
+  "ownerPath": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-WcwAH4/owner.json",
+  "owner": {
+    "dev": 16777234,
+    "ino": 520404743,
+    "uid": 501,
+    "gid": 20,
+    "head": "f71f447db6f397723c7f97917be4acb942a5b53f"
+  },
+  "createdAt": "2026-10-31T13:05:17.087Z",
+  "purpose": "Fresh supervised CPU build only; no app, native loading, install or retired-ID probes"
+}

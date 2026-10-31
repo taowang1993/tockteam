@@ -1,0 +1,2 @@
+{"phase":"started","run":"build","root":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-WcwAH4","pid":52627,"tmp":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-WcwAH4/build-tmp.noindex-52601-1793451990483"}
+{"phase":"terminal","run":"build","terminal":{"code":0,"signal":null},"failure":"","failures":[],"processCleanupPassed":true,"tmpCleanup":{"removed":true},"cleanupPassed":true,"result":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-WcwAH4/build-result.json"}

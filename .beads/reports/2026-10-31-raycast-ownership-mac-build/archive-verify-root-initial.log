@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "artifacts": 30,
+  "inputPins": 3109,
+  "distEntries": 225,
+  "stageEntries": 292383,
+  "changedOutputs": [
+    "dist/main.js",
+    "dist/main.js.map",
+    "dist/plugins/trusted-raycast/runtime.js",
+    "dist/plugins/trusted-raycast/runtime.js.map"
+  ],
+  "observedActors": 17,
+  "staticBundles": 3,
+  "fixedBundlePins": 15,
+  "readsSavedEvidenceOnly": true
+}

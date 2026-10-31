@@ -1,0 +1,156 @@
+
+  dist/plugins/trusted-raycast/contract.js      23.1kb
+  dist/plugins/trusted-raycast/contract.js.map  43.7kb
+
+⚡ Done in 14ms
+
+  dist/web/index.js      2.1kb
+  dist/web/index.js.map  6.3kb
+
+⚡ Done in 14ms
+
+  dist/web/client.js      4.6kb
+  dist/web/client.js.map  8.6kb
+
+⚡ Done in 15ms
+
+  dist/host.js       6.3kb
+  dist/host.js.map  30.0kb
+
+⚡ Done in 15ms
+
+  dist/plugins/trusted-raycast/index.js       3.0kb
+  dist/plugins/trusted-raycast/index.js.map  12.1kb
+
+⚡ Done in 16ms
+
+  dist/client-api.js      1.7kb
+  dist/client-api.js.map  6.2kb
+
+⚡ Done in 18ms
+
+  dist/plugins/skins/index.js      27.0kb
+  dist/plugins/skins/index.js.map  52.3kb
+
+⚡ Done in 17ms
+
+  dist/web.js      27.2kb
+  dist/web.js.map  59.8kb
+
+⚡ Done in 19ms
+
+  dist/user-raycast-alert-preload.cjs      18.4kb
+  dist/user-raycast-alert-preload.cjs.map  46.7kb
+
+⚡ Done in 19ms
+
+  dist/plugins/tui/index.js      1.3kb
+  dist/plugins/tui/index.js.map  4.5kb
+
+⚡ Done in 19ms
+
+  dist/plugin.js       65.9kb
+  dist/plugin.js.map  172.3kb
+
+⚡ Done in 20ms
+
+  dist/tockteam.js      38.7kb
+  dist/tockteam.js.map  82.2kb
+
+⚡ Done in 21ms
+
+  dist/plugins/save-as-image/index.js      113b 
+  dist/plugins/save-as-image/index.js.map  331b 
+
+⚡ Done in 3ms
+
+  dist/plugins/pinned-summary/index.js      114b 
+  dist/plugins/pinned-summary/index.js.map  308b 
+
+⚡ Done in 3ms
+
+  dist/plugins/plugin-marketplace/index.js      300b 
+  dist/plugins/plugin-marketplace/index.js.map  811b 
+
+⚡ Done in 4ms
+
+  dist/plugins/panel-controls/index.js      114b 
+  dist/plugins/panel-controls/index.js.map  308b 
+
+⚡ Done in 4ms
+
+  dist/plugins/trusted-raycast/runtime.js      129.8kb
+  dist/plugins/trusted-raycast/runtime.js.map  261.4kb
+
+⚡ Done in 30ms
+
+  dist/plugins/sidebar/index.js      16.4kb
+  dist/plugins/sidebar/index.js.map  36.8kb
+
+⚡ Done in 13ms
+
+  dist/preload.cjs      165.1kb
+  dist/preload.cjs.map  402.1kb
+
+⚡ Done in 37ms
+
+  dist/launcher-preload.cjs      242.3kb
+  dist/launcher-preload.cjs.map  498.2kb
+
+⚡ Done in 39ms
+
+  dist/plugins/better-sidebar-runtime/index.js      147.5kb
+  dist/plugins/better-sidebar-runtime/index.js.map  386.8kb
+
+⚡ Done in 28ms
+
+  dist/plugins/pinned-summary/client.js      33.0kb
+  dist/plugins/pinned-summary/client.js.map  57.5kb
+
+⚡ Done in 419ms
+
+  dist/launcher.js      1.1mb ⚠️
+  dist/launcher.js.map  2.1mb
+
+⚡ Done in 454ms
+
+  dist/plugins/trusted-raycast/renderer.js       67.0kb
+  dist/plugins/trusted-raycast/renderer.js.map  135.8kb
+
+⚡ Done in 517ms
+
+  dist/plugins/save-as-image/client.js      190.5kb
+  dist/plugins/save-as-image/client.js.map  391.5kb
+
+⚡ Done in 502ms
+
+  dist/plugins/panel-controls/client.js      683.9kb
+  dist/plugins/panel-controls/client.js.map    2.1mb
+
+⚡ Done in 518ms
+
+  dist/plugins/plugin-marketplace/client.js      261.2kb
+  dist/plugins/plugin-marketplace/client.js.map  510.8kb
+
+⚡ Done in 528ms
+
+  dist/plugins/sidebar/client.js      449.8kb
+  dist/plugins/sidebar/client.js.map  854.7kb
+
+⚡ Done in 530ms
+
+  dist/plugins/skins/client.js        1.9mb ⚠️
+  dist/plugins/skins/client.js.map  411.4kb
+
+⚡ Done in 601ms
+
+  dist/main.js      4.2mb ⚠️
+  dist/main.js.map  8.8mb
+
+⚡ Done in 645ms
+
+  dist/client.js      653.9kb
+  dist/client.js.map    1.2mb
+
+⚡ Done in 649ms
+{"phase":"build","inputCount":3109,"distEntries":225,"sourceInputsUnchanged":true,"stageUnchanged":true}

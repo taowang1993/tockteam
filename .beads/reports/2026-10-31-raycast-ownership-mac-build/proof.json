@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "head": "f71f447db6f397723c7f97917be4acb942a5b53f",
+  "counts": {
+    "inputs": 3109,
+    "distEntries": 225,
+    "distFiles": 207,
+    "stageEntries": 292383,
+    "observedActors": 17
+  },
+  "artifacts": [
+    {
+      "path": "after-launched.json",
+      "bytes": 688,
+      "sha256": "a8bf8bbfb58f2202d0f24733480f31e211a9042d9bec550f4592827ab4e0b63b"
+    },
+    {
+      "path": "after-result.json",
+      "bytes": 1843,
+      "sha256": "863d535958f497090c7a94d4e5661fd02ccfd9b9246149b2d88d17bde2013215"
+    },
+    {
+      "path": "after-supervisor.log",
+      "bytes": 541,
+      "sha256": "856fcc4584fd35be21090c65973fc5590325103161818e74c30c5fc47f81aabc"
+    },
+    {
+      "path": "after.log",
+      "bytes": 109,
+      "sha256": "faf371b2d13c51ee7603bb1d91dd88c46fff5ada78a0bc3b00fe925e7b94fe16"
+    },
+    {
+      "path": "archive-independent-review.md",
+      "bytes": 3298,
+      "sha256": "9376f7f0a11ba994d3de0b44a4be1c95e7dad41d16b0c0c32f2c6b0d3450e3f1"
+    },
+    {
+      "path": "archive-verify-independent.stdout.log",
+      "bytes": 382,
+      "sha256": "849e9907381591a89fd5cd412e360f252bdd4113585ff98e22ca4a6e839c6c5a"
+    },
+    {
+      "path": "archive-verify-root-initial.log",
+      "bytes": 382,
+      "sha256": "849e9907381591a89fd5cd412e360f252bdd4113585ff98e22ca4a6e839c6c5a"
+    },
+    {
+      "path": "assemble-archive.mjs",
+      "bytes": 4206,
+      "sha256": "b534f053db5429a71305428a3a969be30bdff6046f11b49acafa33ff1390cc98"
+    },
+    {
+      "path": "assembly.log",
+      "bytes": 207,
+      "sha256": "669548181f4695593d8a2d53434239ee55b62968a1cdb5a8efbc24e9b8135df4"
+    },
+    {
+      "path": "baseline-reconstruction-receipt.json",
+      "bytes": 1685,
+      "sha256": "f255a1794e07b73cb05daba63e90c1e022feee4cd4b507cf25d23662150192eb"
+    },
+    {
+      "path": "before-launched.json",
+      "bytes": 691,
+      "sha256": "ab5221d7f43191fc152d98ce76f585df190fb2384e13f29087907e9025ca046c"
+    },
+    {
+      "path": "before-result.json",
+      "bytes": 1847,
+      "sha256": "f3f561026bf2000e8637ac1e4b8ba7d5bde13fde815353bb1cf779e7dbe1f5ef"
+    },
+    {
+      "path": "before-supervisor.log",
+      "bytes": 545,
+      "sha256": "a3d54d7726fd9743ea846e44f910ac886d5ce1499289c0f20603abed5890422f"
+    },
+    {
+      "path": "before.log",
+      "bytes": 100,
+      "sha256": "55723e08e44bd8490b15a523d956577e10a44d46aebe98f0cf0a06384caba7e8"
+    },
+    {
+      "path": "build-admission.json",
+      "bytes": 230,
+      "sha256": "835c442a372e6835a98c1e3c8aa2c3044dc1514b6ec05fbc52a733122a4e8a53"
+    },
+    {
+      "path": "build-launched.json",
+      "bytes": 688,
+      "sha256": "e4a0743fd6a8e8a979b17615c6093ce3d1b1acadf0266575f1e87a231dfaca1d"
+    },
+    {
+      "path": "build-result.json",
+      "bytes": 27550,
+      "sha256": "d11a5898921d2f64c59042da285dccf55b5628101170fbda90acd776f2f4e376"
+    },
+    {
+      "path": "build-supervisor.log",
+      "bytes": 541,
+      "sha256": "d4ea155d01f8442f2fd5e439fd1ba23e2f7933f3e51c23947ddfcdd97daa07e0"
+    },
+    {
+      "path": "build.json",
+      "bytes": 558716,
+      "sha256": "95393001116ce719d6866db2619480a4ef38371ae1051a142b015319d9c79d60"
+    },
+    {
+      "path": "build.log",
+      "bytes": 3377,
+      "sha256": "a596e66844f42805ca4a8a9466ff1c4cc443e4bafb891abd86c844d65282268f"
+    },
+    {
+      "path": "inventories.json.gz",
+      "bytes": 323034,
+      "sha256": "2facf87c293fb2f6c1ef5193366a413d0f6295ef813459bc93c9d2f083af8e1a"
+    },
+    {
+      "path": "output-delta.json",
+      "bytes": 2131,
+      "sha256": "56201b49f83c0f22d431f1def0f72d314caecdcb6e6570354c3ac3d7e244fd2e"
+    },
+    {
+      "path": "owner-receipt.json",
+      "bytes": 493,
+      "sha256": "27405a93133fbf381c684c695d67671a359e428fdf35be0cd2f53091f574f3ca"
+    },
+    {
+      "path": "owner.json",
+      "bytes": 123,
+      "sha256": "047bf35763f6e0054d3caefd0bab2dfdac94d9116ab1f08c1868e9413940035e"
+    },
+    {
+      "path": "pack-inventories-receipt.json",
+      "bytes": 1618,
+      "sha256": "06a4126520b0810e00f84d80cdb44b39ac585a3e7282853d9a815a61e0592807"
+    },
+    {
+      "path": "pack-inventories.mjs",
+      "bytes": 6758,
+      "sha256": "1d65672dfe47b27914cc15dff5ee6b4996be5bc7500cd3055088e18bc00b943d"
+    },
+    {
+      "path": "pack-inventories.stdout.log",
+      "bytes": 1324,
+      "sha256": "59ea7908d8198f085d6384b4dd7ee944f37c3791f4bbb568d9949686b09993d4"
+    },
+    {
+      "path": "postbuild-review.md",
+      "bytes": 5216,
+      "sha256": "17f90e2216e3d6e3a04b32f86606957911540fd42471bfc92a68c3285ab4bbfe"
+    },
+    {
+      "path": "reconstruct-baseline.mjs",
+      "bytes": 5532,
+      "sha256": "f7106175855c2373fb87036c65c88a4ab2955b1829ed0dfa9eb0a9cbe4aabe4b"
+    },
+    {
+      "path": "reconstruct-baseline.stdout.log",
+      "bytes": 1325,
+      "sha256": "6970bdd92b605ee57d7bd4cdc5c9fc63f4e8a8512ec9d532f4bb0a87f2b083cc"
+    },
+    {
+      "path": "report.md",
+      "bytes": 4643,
+      "sha256": "44e079a611ea3a64e2c5796ffb9e40366d9bb9cf37a21b7f36ce0f07c053aa08"
+    },
+    {
+      "path": "static-admission.json",
+      "bytes": 5735,
+      "sha256": "b9dc2997307d07dc43fddaa132f1a8c86b132875f66c2147e4d5b93f69438bd6"
+    },
+    {
+      "path": "static-admission.log",
+      "bytes": 99,
+      "sha256": "244de781d07979197b59739c141c214c280a19eefe33ed379f830846c8ee2e55"
+    },
+    {
+      "path": "static-admission.mjs",
+      "bytes": 5268,
+      "sha256": "48bcdbf2c250be4d014629e0bed2660a2fa387772ce37127aece82a9cc0afdd4"
+    },
+    {
+      "path": "verify-ownership-postbuild-archive.mjs",
+      "bytes": 9834,
+      "sha256": "56892abc53734bf1b78b359d34000985cd5f1477e700c844241f5ef1c3fe527e"
+    }
+  ],
+  "inventories": {
+    "before": {
+      "bytes": 82923926,
+      "sha256": "b2dab108d189d82f7d7cbf027fb4a99df79c34b3b0caf0f10e40df0c0d804244"
+    },
+    "after": {
+      "bytes": 82923790,
+      "sha256": "8cb289127213ca9e331669218e016e6faa18a5d85ddb2789dd3abf2ff7fd8943"
+    }
+  },
+  "tools": [
+    {
+      "archivePath": ".beads/reports/2026-10-31-raycast-ownership-build-tooling/ownership-build-driver.mjs",
+      "inputLabel": "external:/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-driver.mjs",
+      "sha256": "151cc215a5ec60d280d5c299eab6532b861f4ad8fcd3fccf24777e3740d5c780"
+    },
+    {
+      "archivePath": ".beads/reports/2026-10-31-raycast-ownership-build-tooling/ownership-build-supervisor.mjs",
+      "inputLabel": "external:/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor.mjs",
+      "sha256": "1877e33ae9d7836322bbc81412cc5541b607303b00e19185551439a179e26dd4"
+    },
+    {
+      "archivePath": ".beads/reports/2026-10-31-raycast-ownership-build-tooling/ownership-build-process-custody.mjs",
+      "inputLabel": "external:/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-process-custody.mjs",
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+    }
+  ],
+  "requirementEnvelope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "approvedLauncherControls": true,
+    "requirementAuditComplete": false,
+    "fullGoalComplete": false
+  }
+}

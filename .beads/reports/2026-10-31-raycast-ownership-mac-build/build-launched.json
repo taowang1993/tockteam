@@ -1,0 +1,18 @@
+{
+  "phase": "build",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "driver": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-driver.mjs",
+  "pid": 52627,
+  "group": 52627,
+  "uid": 501,
+  "birth": "Sat Oct 31 21:06:30 2026",
+  "startedAt": "2026-10-31T13:06:30.443Z",
+  "tmp": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-WcwAH4/build-tmp.noindex-52601-1793451990483",
+  "tmpIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-WcwAH4/build-tmp.noindex-52601-1793451990483",
+    "dev": 16777234,
+    "ino": 520404930,
+    "uid": 501
+  },
+  "homePreserved": true
+}

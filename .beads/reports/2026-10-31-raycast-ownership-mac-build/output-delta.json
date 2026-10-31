@@ -1,0 +1,73 @@
+{
+  "head": "f71f447db6f397723c7f97917be4acb942a5b53f",
+  "inputs": 3109,
+  "distEntries": 225,
+  "files": 207,
+  "changed": [
+    {
+      "path": "dist/main.js",
+      "before": {
+        "path": "dist/main.js",
+        "bytes": 4434301,
+        "sha256": "a9957e8c962d15e00ecb199cbb272eee6c1b253a75108a27e950c011947612b0",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/main.js",
+        "bytes": 4448235,
+        "sha256": "b46875e5c55c857d5f7e4f16eda0fa8acdb1f5a2099c957fadcc292eb37a7061",
+        "mode": 33188
+      }
+    },
+    {
+      "path": "dist/main.js.map",
+      "before": {
+        "path": "dist/main.js.map",
+        "bytes": 9163501,
+        "sha256": "d9bd8b78edfb3d97411d26b33d8e6884bf0e13d022d0a409ed298fe61694e589",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/main.js.map",
+        "bytes": 9189226,
+        "sha256": "abe58fc65f3506543933e73c67891bf4891f6c33c3819964c1c62db6af257165",
+        "mode": 33188
+      }
+    },
+    {
+      "path": "dist/plugins/trusted-raycast/runtime.js",
+      "before": {
+        "path": "dist/plugins/trusted-raycast/runtime.js",
+        "bytes": 123722,
+        "sha256": "7a6aef508cca38c9b24efd3e977456d0d28db679c82a19ea02c4ec73de533538",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/plugins/trusted-raycast/runtime.js",
+        "bytes": 132899,
+        "sha256": "64c411ba34bfa0cc0bca638c4b2056a300c6c490c07e1e86d19466ba21ccab1c",
+        "mode": 33188
+      }
+    },
+    {
+      "path": "dist/plugins/trusted-raycast/runtime.js.map",
+      "before": {
+        "path": "dist/plugins/trusted-raycast/runtime.js.map",
+        "bytes": 248863,
+        "sha256": "fb6a0588ca17e2b555eb398f5d6f88c82ff720fc6568601417de76e72deb2325",
+        "mode": 33188
+      },
+      "after": {
+        "path": "dist/plugins/trusted-raycast/runtime.js.map",
+        "bytes": 267683,
+        "sha256": "1bb27ee3aecb629f834f36e331a3138a8df7f250a0b4e35a124155d747b7991b",
+        "mode": 33188
+      }
+    }
+  ],
+  "added": [],
+  "removed": [],
+  "stageEntries": 292383,
+  "stageUnchanged": true,
+  "nodeUnchanged": true
+}
