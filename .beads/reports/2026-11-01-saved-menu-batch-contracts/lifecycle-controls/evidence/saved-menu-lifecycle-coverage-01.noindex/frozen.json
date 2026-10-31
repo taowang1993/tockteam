@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "stage": "COVERAGE",
+  "scope": "Fake first-party lifecycle callbacks only. Root fixed released boundary draft manifest location and extended failure/validation checks BEFORE first execution. No actual actor/filesystem custody or timeout claim.",
+  "actualHostResourcesRead": false,
+  "actualChildLaunched": false,
+  "largeFixtureCreated": false,
+  "nativeAddonLoaded": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+    },
+    {
+      "name": "saved-menu-snapshot-lifecycle.test.mjs",
+      "bytes": 2247,
+      "sha256": "1bee20ab461f327a609966f0fd0381a32717c3c8d2b447ee2e3a3e33138289ca"
+    },
+    {
+      "name": "saved-menu-snapshot-lifecycle-boundaries.test.mjs",
+      "bytes": 16307,
+      "sha256": "73e2989fad32ae4a87c803af7a06835d56ac9dfa8334fe5e5be2c91f211bb408"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "af4ad8",
+  "wall_time_seconds": 0.000005666,
+  "exit_code": 0,
+  "original_token_count": 88,
+  "output": "TAP version 13\n# Subtest: an admission refusal prevents work while actor and fixture cleanup still complete\nok 1 - an admission refusal prevents work while actor and fixture cleanup still complete\n  ---\n  duration_ms: 1.623042\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 37.302625\n"
+}

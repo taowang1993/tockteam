@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only saved-menu lifecycle history inventory. Lifecycle checks used synthetic resource/clock values and fake actor acknowledgements; interop history contains only small filesystem evidence. No actual child custody, native addon, large fixture, timing, driver, launch, or full-goal claim.",
+  "roots": [
+    {
+      "root": "saved-menu-lifecycle-cycle-01-red.noindex",
+      "expectedFileCount": 4,
+      "sourceFiles": [
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 169,
+          "sha256": "f5d94dd65e98872364ad59c69fc7c2e3db8ec230e14b088d4154f331cb4e670c"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.test.mjs",
+          "bytes": 2247,
+          "sha256": "1bee20ab461f327a609966f0fd0381a32717c3c8d2b447ee2e3a3e33138289ca"
+        }
+      ],
+      "scope": "Honest new lifecycle API scaffold; one fake admission-refusal control, no actual resource/clock/filesystem/actor operations in the SUT.",
+      "flags": {
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-lifecycle-cycle-01-green.noindex",
+      "expectedFileCount": 4,
+      "sourceFiles": [
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.test.mjs",
+          "bytes": 2247,
+          "sha256": "1bee20ab461f327a609966f0fd0381a32717c3c8d2b447ee2e3a3e33138289ca"
+        }
+      ],
+      "scope": "Exact primary test as cycle01 RED. Lifecycle admission refusal prevents work and still orders confirmed actor/fixture cleanup, metadata checkpoints and retained failure.",
+      "flags": {
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-lifecycle-coverage-01.noindex",
+      "expectedFileCount": 5,
+      "sourceFiles": [
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.test.mjs",
+          "bytes": 2247,
+          "sha256": "1bee20ab461f327a609966f0fd0381a32717c3c8d2b447ee2e3a3e33138289ca"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle-boundaries.test.mjs",
+          "bytes": 16307,
+          "sha256": "73e2989fad32ae4a87c803af7a06835d56ac9dfa8334fe5e5be2c91f211bb408"
+        }
+      ],
+      "scope": "Fake first-party lifecycle callbacks only. Root fixed released boundary draft manifest location and extended failure/validation checks BEFORE first execution. No actual actor/filesystem custody or timeout claim.",
+      "flags": {
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-lifecycle-interop-01.noindex",
+      "expectedFileCount": 9,
+      "sourceFiles": [
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle-interop.test.mjs",
+          "bytes": 11695,
+          "sha256": "800b4aa06f2482e7688e8b710ecb32302c55e6f90e6f7df0fbc27b9aef40678c"
+        }
+      ],
+      "scope": "Six small real private checkpoint/fixture controls with the existing resource/deadline implementations and synthetic readings/clocks. Actor acknowledgements are fake, no OS child/PID operations. Separate harness receipts cover only creator-known complete writes before faults; unreceipted setup is preserved/reported. Static ctimeNs draft issue fixed BEFORE first execution, draft4f817 preserved separately; no runtimeRED claim.",
+      "flags": {
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    }
+  ],
+  "executions": [
+    {
+      "root": "saved-menu-lifecycle-cycle-01-red.noindex",
+      "chunkId": "93307f",
+      "exitCode": 1,
+      "sessionId": null,
+      "tap": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    {
+      "root": "saved-menu-lifecycle-cycle-01-green.noindex",
+      "chunkId": "af4ad8",
+      "exitCode": 0,
+      "sessionId": null,
+      "tap": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    {
+      "root": "saved-menu-lifecycle-coverage-01.noindex",
+      "chunkId": "7493ce",
+      "exitCode": 0,
+      "sessionId": null,
+      "tap": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    {
+      "root": "saved-menu-lifecycle-interop-01.noindex",
+      "chunkId": "43ae18",
+      "exitCode": 0,
+      "sessionId": null,
+      "tap": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    }
+  ],
+  "interopCleanupDiagnostics": {
+    "eventCount": 6,
+    "rootRemovalCount": 12,
+    "allRootRemovalsTrue": true,
+    "knownFilesTotal": 28,
+    "dataKnownFiles": 4,
+    "progressKnownFiles": 24,
+    "actualActorCustody": false
+  },
+  "files": [
+    {
+      "path": "saved-menu-lifecycle-composition-precheck-review.md",
+      "bytes": 5000,
+      "sha256": "4e4306c66819010b92f854ec4f5689dd24a1eba17aa3ed9d6ad0a49bbf7645b8",
+      "kind": "review"
+    },
+    {
+      "path": "saved-menu-lifecycle-coverage-01.noindex/exec-result.json",
+      "bytes": 2718,
+      "sha256": "f3aa2219bcdf2c6d1f1a70320569628ce1cf71647cfe2880103dfe546cabffe5",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-lifecycle-coverage-01.noindex/frozen.json",
+      "bytes": 947,
+      "sha256": "f16c6ef4677ef54cc60e193db9255f1398ea53dc058fd8ce7de852dfaf6317a1",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-lifecycle-coverage-01.noindex/saved-menu-snapshot-lifecycle-boundaries.test.mjs",
+      "bytes": 16307,
+      "sha256": "73e2989fad32ae4a87c803af7a06835d56ac9dfa8334fe5e5be2c91f211bb408",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-lifecycle-coverage-01.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-lifecycle-coverage-01.noindex/saved-menu-snapshot-lifecycle.test.mjs",
+      "bytes": 2247,
+      "sha256": "1bee20ab461f327a609966f0fd0381a32717c3c8d2b447ee2e3a3e33138289ca",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-lifecycle-cycle-01-green.noindex/exec-result.json",
+      "bytes": 494,
+      "sha256": "91d64ab707fdf5501fae5ff0a8fabcdbf66ef3a862b25543d3366512bd8e1736",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-lifecycle-cycle-01-green.noindex/frozen.json",
+      "bytes": 717,
+      "sha256": "3e5f37c71d5ce62cb316a5681726604ee995c1331d5ad517a609b36e38632834",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-lifecycle-cycle-01-green.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-lifecycle-cycle-01-green.noindex/saved-menu-snapshot-lifecycle.test.mjs",
+      "bytes": 2247,
+      "sha256": "1bee20ab461f327a609966f0fd0381a32717c3c8d2b447ee2e3a3e33138289ca",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-lifecycle-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1159,
+      "sha256": "ccb32c81296f7be013576cd6d38b6dcc700cd63c563365d707050e4dcbd57449",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-lifecycle-cycle-01-red.noindex/frozen.json",
+      "bytes": 680,
+      "sha256": "0b00f9500ae7e67673ce2a68e6d2d9c3dcb3f1409f96504cf93c606ed2de6f25",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-lifecycle-cycle-01-red.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 169,
+      "sha256": "f5d94dd65e98872364ad59c69fc7c2e3db8ec230e14b088d4154f331cb4e670c",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-lifecycle-cycle-01-red.noindex/saved-menu-snapshot-lifecycle.test.mjs",
+      "bytes": 2247,
+      "sha256": "1bee20ab461f327a609966f0fd0381a32717c3c8d2b447ee2e3a3e33138289ca",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-01.noindex/exec-result.json",
+      "bytes": 3099,
+      "sha256": "c7f3532a4d4a3840463b110a4dab6f72c6f2bed25d243c35119b1831fc1b4dfa",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-01.noindex/frozen.json",
+      "bytes": 2111,
+      "sha256": "95bfbaf58b17190f96364b78c5fea6a60fdc1a8800647b975785631c5fcb05c4",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-lifecycle-interop.test.mjs",
+      "bytes": 11695,
+      "sha256": "800b4aa06f2482e7688e8b710ecb32302c55e6f90e6f7df0fbc27b9aef40678c",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-lifecycle-interop-draft-01.mjs",
+      "bytes": 11653,
+      "sha256": "4f817f8c2999302a0cd557e3283b2a4bf343f7b2a402210d712bdd195d42b941",
+      "kind": "draft-source"
+    },
+    {
+      "path": "saved-menu-snapshot-lifecycle-review.md",
+      "bytes": 3132,
+      "sha256": "46ff9f1f847b03aa5c947d92554b0dca3360b07b52edcbab2482341501f02398",
+      "kind": "review"
+    }
+  ],
+  "counts": {
+    "roots": 4,
+    "files": 25,
+    "sourceBytes": 94261,
+    "terminalExecutions": 4,
+    "historyMismatches": 0
+  },
+  "expectedHistoryMismatches": [],
+  "evidenceBoundary": {
+    "syntheticResourceAndClockReadings": true,
+    "fakeActorAcknowledgements": true,
+    "actualSmallFilesystemEvidence": true,
+    "actualHostResourcesRead": false,
+    "actualChildCustody": false,
+    "nativeAddonLoaded": false,
+    "largeFixtureCreated": false,
+    "timingComparison": false,
+    "driverOrLaunchClaim": false
+  },
+  "taskLabelClarification": "The initial mechanical draft misread task shorthand that concatenated a six-character tool chunk ID and its exit code. Root verified the exact authoritative pairs: 93307f / 1, af4ad8 / 0, 7493ce / 0, 43ae18 / 0. No saved receipt, execution field, file row, pin or TAP total changed. The raw draft remains preserved separately; no evidence acceptance was relaxed."
+}

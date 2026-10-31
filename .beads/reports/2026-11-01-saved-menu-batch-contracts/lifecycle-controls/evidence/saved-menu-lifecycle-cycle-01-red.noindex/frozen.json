@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "Honest new lifecycle API scaffold; one fake admission-refusal control, no actual resource/clock/filesystem/actor operations in the SUT.",
+  "actualHostResourcesRead": false,
+  "actualChildLaunched": false,
+  "largeFixtureCreated": false,
+  "nativeAddonLoaded": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 169,
+      "sha256": "f5d94dd65e98872364ad59c69fc7c2e3db8ec230e14b088d4154f331cb4e670c"
+    },
+    {
+      "name": "saved-menu-snapshot-lifecycle.test.mjs",
+      "bytes": 2247,
+      "sha256": "1bee20ab461f327a609966f0fd0381a32717c3c8d2b447ee2e3a3e33138289ca"
+    }
+  ]
+}

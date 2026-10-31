@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Exact primary test as cycle01 RED. Lifecycle admission refusal prevents work and still orders confirmed actor/fixture cleanup, metadata checkpoints and retained failure.",
+  "actualHostResourcesRead": false,
+  "actualChildLaunched": false,
+  "largeFixtureCreated": false,
+  "nativeAddonLoaded": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+    },
+    {
+      "name": "saved-menu-snapshot-lifecycle.test.mjs",
+      "bytes": 2247,
+      "sha256": "1bee20ab461f327a609966f0fd0381a32717c3c8d2b447ee2e3a3e33138289ca"
+    }
+  ]
+}

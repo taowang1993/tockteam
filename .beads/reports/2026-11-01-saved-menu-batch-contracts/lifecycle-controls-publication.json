@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "headBeforeCommit": "4e0d429c6a544a3f17f2eec2d44c063c06783066",
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "reportBase": ".beads/reports/2026-11-01-saved-menu-batch-contracts/lifecycle-controls",
+  "reportSha256": "19984f6992e37b8522b630d1a91ff06d82875e0b393fba1943820a14e797612e",
+  "checksSha256": "79cd23df626f5050b9d7a6c29a2c636d4994cf0c3b88a4b28f01a24c0d301e65",
+  "sumsSha256": "b2ed0d9be9a97bbff74508be08d317874a2f773b58715e28cc158a26b64e97e6",
+  "archiveFiles": 31,
+  "artifacts": 29,
+  "artifactBytes": 129014,
+  "checksumRows": 30,
+  "raw": {
+    "archive": {
+      "originalPath": "saved-menu-lifecycle-archive-exec-result.json",
+      "bytes": 673,
+      "sha256": "394deeeb72b549b2a7557f2a9de7e8e1380eb0dd5471e3d27225a003ac2373bf",
+      "actualToolResult": {
+        "chunk_id": "b0176c",
+        "wall_time_seconds": 0.002027334,
+        "exit_code": 0,
+        "original_token_count": 126,
+        "output": "{\n  \"destination\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-saved-menu-batch-contracts/lifecycle-controls\",\n  \"artifactCount\": 29,\n  \"archiveFiles\": 31,\n  \"artifactBytes\": 129014,\n  \"checksSha256\": \"79cd23df626f5050b9d7a6c29a2c636d4994cf0c3b88a4b28f01a24c0d301e65\",\n  \"sumsSha256\": \"b2ed0d9be9a97bbff74508be08d317874a2f773b58715e28cc158a26b64e97e6\",\n  \"standalonePassed\": 10,\n  \"compositionPassed\": 6,\n  \"rootsRemoved\": 12,\n  \"actualActorCustody\": false,\n  \"fullGoalComplete\": false\n}\n"
+      }
+    },
+    "checksums": {
+      "originalPath": "saved-menu-lifecycle-checksums-exec-result.json",
+      "bytes": 2288,
+      "sha256": "dd13792036afc1caa9c442b91fdc63f372c57d06ff2d404db3dc6fa44dd8a57e",
+      "actualToolResult": {
+        "chunk_id": "2b7e2f",
+        "wall_time_seconds": 0.000005667,
+        "exit_code": 0,
+        "original_token_count": 533,
+        "output": "archive-tool.mjs: OK\nchecks.json: OK\nevidence/saved-menu-lifecycle-coverage-01.noindex/exec-result.json: OK\nevidence/saved-menu-lifecycle-coverage-01.noindex/frozen.json: OK\nevidence/saved-menu-lifecycle-coverage-01.noindex/saved-menu-snapshot-lifecycle-boundaries.test.mjs: OK\nevidence/saved-menu-lifecycle-coverage-01.noindex/saved-menu-snapshot-lifecycle.mjs: OK\nevidence/saved-menu-lifecycle-coverage-01.noindex/saved-menu-snapshot-lifecycle.test.mjs: OK\nevidence/saved-menu-lifecycle-cycle-01-green.noindex/exec-result.json: OK\nevidence/saved-menu-lifecycle-cycle-01-green.noindex/frozen.json: OK\nevidence/saved-menu-lifecycle-cycle-01-green.noindex/saved-menu-snapshot-lifecycle.mjs: OK\nevidence/saved-menu-lifecycle-cycle-01-green.noindex/saved-menu-snapshot-lifecycle.test.mjs: OK\nevidence/saved-menu-lifecycle-cycle-01-red.noindex/exec-result.json: OK\nevidence/saved-menu-lifecycle-cycle-01-red.noindex/frozen.json: OK\nevidence/saved-menu-lifecycle-cycle-01-red.noindex/saved-menu-snapshot-lifecycle.mjs: OK\nevidence/saved-menu-lifecycle-cycle-01-red.noindex/saved-menu-snapshot-lifecycle.test.mjs: OK\nevidence/saved-menu-lifecycle-interop-01.noindex/exec-result.json: OK\nevidence/saved-menu-lifecycle-interop-01.noindex/frozen.json: OK\nevidence/saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-deadlines.mjs: OK\nevidence/saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-lifecycle-interop.test.mjs: OK\nevidence/saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-lifecycle.mjs: OK\nevidence/saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-port-promises.mjs: OK\nevidence/saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-progress-writer.mjs: OK\nevidence/saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-progress.mjs: OK\nevidence/saved-menu-lifecycle-interop-01.noindex/saved-menu-snapshot-resources.mjs: OK\nevidence/saved-menu-lifecycle-interop-draft-01.mjs: OK\ninventory.json: OK\nreport.md: OK\nreviews/saved-menu-lifecycle-composition-precheck-review.md: OK\nreviews/saved-menu-lifecycle-final-review.md: OK\nreviews/saved-menu-snapshot-lifecycle-review.md: OK\n"
+      }
+    },
+    "ownedStage": {
+      "originalPath": "saved-menu-lifecycle-stage-exec-result.json",
+      "bytes": 186,
+      "sha256": "b99eca3a065b04c3a26ea509d68575ddb25b08522649311946e7252dc89c4eef",
+      "actualToolResult": {
+        "chunk_id": "1d51b7",
+        "wall_time_seconds": 0.386512708,
+        "exit_code": 0,
+        "original_token_count": 14,
+        "output": "{\"ownedFiles\":31,\"allWorkingAndIndexBytesMatch\":true}\n"
+      }
+    },
+    "fullWhitespace": {
+      "originalPath": "saved-menu-lifecycle-whitespace-exec-result.json",
+      "bytes": 126,
+      "sha256": "3189f984f4976f7de2c6debb70984ad9f2ba0ff4b3e56520b3fea8c9c1dcd978",
+      "actualToolResult": {
+        "chunk_id": "03b318",
+        "wall_time_seconds": 0.000005625,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "finalPublicationReview": {
+    "sha256": "e7f145e09aa3f114480444deda424f0234fa0b48a6d3d731ea2ae3202f547324",
+    "text": "# Saved Menu Lifecycle Controls Publication Review\n\n## Result\n\n**Publication review: pass, with 0 current findings.** The published archive accurately describes this finite lifecycle-control checkpoint. It supports metadata/evidence publication only; it does not close the broader performance or product acceptance work.\n\nAll three review references were applied: code simplification, security and hardening, and performance optimization.\n\n## Published Evidence\n\nThe report is `/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-saved-menu-batch-contracts/lifecycle-controls/report.md`, SHA-256 `19984f6992e37b8522b630d1a91ff06d82875e0b393fba1943820a14e797612e`. `checks.json` is SHA-256 `79cd23df626f5050b9d7a6c29a2c636d4994cf0c3b88a4b28f01a24c0d301e65`; `SHA256SUMS` is SHA-256 `b2ed0d9be9a97bbff74508be08d317874a2f773b58715e28cc158a26b64e97e6`.\n\nThe saved archive receipt records exit 0 (`b0176c`), 29 artifacts totaling 129,014 bytes, and 31 archive files including the checks and checksum manifest. The saved checksum receipt records exit 0 (`2b7e2f`) with all 30 listed artifact/check rows `OK`. I reviewed these saved receipts and the archived report, inventory, checks, checksum list, archive tool, and copied source/test/review inputs; I did not rerun the archive or checksum command.\n\nThe report and checks agree on the exact four history pairs: `93307f/1`, `af4ad8/0`, `7493ce/0`, and `43ae18/0`. The archive tool validates those exact pairs and each TAP count; it does not use prefix or fuzzy matching. The inventory records why the earlier shorthand-label draft was corrected and explicitly states that no source row, receipt, execution result, or acceptance threshold changed. The preserved draft remains evidence, separate from the corrected inventory.\n\n## Claim and Boundary Check\n\nThe report accurately distinguishes the 10 injected-port lifecycle tests from the later 6 private-filesystem composition tests, run in separate commands. It does not present them as one 16-test run. The six composition receipts support 12 test-root removals and 28 known files (4 data, 24 progress/owner/sentinel); all six diagnostics report `actualActorCustody:false`. The actor-uncertainty fixture is removed by separate harness cleanup after the lifecycle preserves it.\n\nThe archived precheck and final review are the released notes (`4e4306c6…` and `e59f4314…`), and the initial lifecycle review is the corrected `46ff9f1f…` version. The report accurately identifies one historical test-harness P2, fixed before execution, and zero current findings. The `ctimeNs` issue was not a runtime RED or a product/module defect.\n\nThe report preserves the relevant limits: resource and clock readings are synthetic; no actual child custody, process query, driver, native add-on, large fixture, benchmark, or launch was tested; the 735.324 ms product pause remains unresolved; and the larger requirement audit remains incomplete. Its ledger reference pins the unchanged 277 verification entries and 1,057 source pins. The report does not claim end-to-end performance improvement or full-goal completion.\n\n## Finding Count\n\n- Current actionable findings: **0**.\n- Historical fixed test-harness finding: **1**, separately numbered as **[P2, fixed before execution]** in the report; not a current product finding.\n\nNo material discrepancy was found in the published claims, evidence copies, or saved archive/checksum receipts. No rerun or source change was needed for this publication review.\n",
+    "allThreeReferencesApplied": true,
+    "currentFindings": 0
+  },
+  "historicalTestHarnessFindings": 1,
+  "fixedBeforeExecution": 1,
+  "currentConfirmedFindings": 0,
+  "standaloneControlsPassed": 10,
+  "compositionControlsPassed": 6,
+  "separateCommands": true,
+  "testRootsRemoved": 12,
+  "knownFixtureFiles": 28,
+  "ledgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "ledgerVerificationEntries": 277,
+  "ledgerSourcePins": 1057,
+  "driverPreparationAuthorized": true,
+  "actualHostResourcesRead": false,
+  "actualChildCustodyVerified": false,
+  "actualDriverVerified": false,
+  "largeFixtureCreated": false,
+  "nativeAddonLoaded": false,
+  "performanceMeasured": false,
+  "launchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}
