@@ -36,7 +36,7 @@ class FakeAbortSignal {
 
 async function makeHarness(scenario = {}) {
   const events = [], numericCalls = [], spawnCalls = [], timers = new Map(), moduleCache = new Map()
-  let nextTimer = 1, child
+  let nextTimer = 1, child, releaseFirstSnapshot
   const groupPid = 42000
   const rows = []
   const processFake = {
@@ -91,7 +91,9 @@ async function makeHarness(scenario = {}) {
     }
     const text = snapshotText()
     events.push(rows.length ? 'ps.snapshot:rows' : 'ps.snapshot:empty')
-    queueMicrotask(() => { done(null, text, ''); query.exitCode = 0; query.emit('close', 0, null) })
+    const publish = () => { done(null, text, ''); query.exitCode = 0; query.emit('close', 0, null) }
+    if (scenario.holdFirstSnapshot && !releaseFirstSnapshot) releaseFirstSnapshot = publish
+    else queueMicrotask(publish)
     return query
   }
   class FakeChild extends EventEmitter {
@@ -187,7 +189,8 @@ async function makeHarness(scenario = {}) {
   const entry = new SourceTextModule(ownerSource, { context, identifier: ownerPath })
   await entry.link(load)
   await entry.evaluate()
-  return { api: entry.namespace, helper: helperModule.namespace, events, numericCalls, spawnCalls, timers, rows, groupPid, child: () => child, launch: spawn }
+  return { api: entry.namespace, helper: helperModule.namespace, events, numericCalls, spawnCalls, timers, rows, groupPid, child: () => child, launch: spawn,
+    releaseFirstSnapshot: () => { assert.equal(typeof releaseFirstSnapshot, 'function'); releaseFirstSnapshot() } }
 }
 
 const request = () => ({ stage: 'build', file: '/fake/tool', args: [], cwd: '/fake/work', env: {}, timeout: 5000 })
@@ -214,6 +217,49 @@ test('a completed owned tool in an empty group succeeds without numeric process 
   assert.equal(h.numericCalls.length, 0, 'A completed build child must not receive numeric PID, PGID, or group-0 calls')
   assert.ok(h.events.includes('writer.stopped'))
   assert.ok(h.events.includes('lease.release'))
+})
+
+test('a newly registered child cannot adopt descendants from a pre-registration census', async () => {
+  const h = await makeHarness({ complete: false, holdFirstSnapshot: true })
+  const otherPid = 40000, escapedPid = 42001
+  h.rows.push(
+    { pid: otherPid, ppid: 1, pgid: otherPid, uid: 501, lstart: 'Fri Oct 31 16:00:00 2026', sess: 'c3' },
+    { pid: h.groupPid, ppid: 1, pgid: h.groupPid, uid: 501, lstart: 'Fri Oct 31 17:00:00 2026', sess: 'a1' },
+    { pid: escapedPid, ppid: h.groupPid, pgid: escapedPid, uid: 501, lstart: 'Fri Oct 31 17:01:00 2026', sess: 'b2' },
+  )
+  const other = Object.assign(new EventEmitter(), { pid: otherPid, exitCode: null, signalCode: null,
+    kill() { h.rows.splice(h.rows.findIndex(row => row.pid === otherPid), 1); this.exitCode = 0; this.emit('close', 0, null); return true },
+  })
+  h.helper.trackOwnedChild(other, { detached: true })
+  const firstStop = h.helper.stopOwnedChild(other, 0, true)
+
+  // The old root exits while its setsid child survives. A new root then reuses the PID.
+  h.rows.splice(h.rows.findIndex(row => row.pid === h.groupPid), 1)
+  h.rows.find(row => row.pid === escapedPid).ppid = 1
+  const current = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  const currentStop = h.helper.stopOwnedChild(current, 0, true)
+  h.releaseFirstSnapshot()
+  await Promise.all([firstStop, currentStop])
+
+  assert.deepEqual(h.numericCalls, [], 'A surviving child of the prior root must never inherit signal authority')
+  assert.ok(h.rows.some(row => row.pid === escapedPid), 'The earlier root’s escaped child remains untouched')
+  assert.equal(h.helper.hasOwnedChildRetired(current, { group: true }), true)
+  assert.equal(h.helper.hasOwnedChildRetired(other, { group: true }), true)
+})
+
+test('repeated registration preserves the pending cleanup and original launch mode', async () => {
+  const h = await makeHarness({ complete: false, holdFirstSnapshot: true })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  const stopping = h.helper.stopOwnedChild(child, 0, true)
+  assert.equal(h.helper.trackOwnedChild(child, { detached: true }), child)
+  assert.throws(() => h.helper.trackOwnedChild(child, { detached: false }), /launch mode does not match/)
+  h.releaseFirstSnapshot()
+  await stopping
+
+  const beforeStop = h.events.slice(0, h.events.indexOf('child.kill:42000:SIGTERM'))
+  assert.equal(beforeStop.filter(event => event.startsWith('execFile:')).length, 1, 'Tracking the same child cannot invalidate its current census')
+  assert.deepEqual(h.numericCalls, [])
+  assert.equal(h.helper.hasOwnedChildRetired(child, { group: true }), true)
 })
 
 test('a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced', async () => {

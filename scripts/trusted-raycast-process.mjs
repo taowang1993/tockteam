@@ -14,6 +14,7 @@ export function trackOwnedChild(child, { detached = false } = {}) {
   const state = { detached, closed: false, errorObserved: false, closedPromise: new Promise(resolve => { close = resolve }),
     root: undefined, members: new Map(), stopping: undefined, stoppingGroup: false, stopped: false, groupStopped: false }
   children.set(child, state)
+  mutation++
   const error = () => { state.errorObserved = true }
   child.on('error', error)
   child.once('close', () => { state.closed = true; mutation++; child.off('error', error); close() })
