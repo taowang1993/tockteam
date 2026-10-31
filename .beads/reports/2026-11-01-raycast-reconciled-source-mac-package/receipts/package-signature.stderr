@@ -1,0 +1,23 @@
+Executable=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop
+Identifier=ai.deepseek.tockteam-desktop
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=309 flags=0x2(adhoc) hashes=3+3 location=embedded
+VersionPlatform=1
+VersionMin=786432
+VersionSDK=1704448
+Hash type=sha256 size=32
+CandidateCDHash sha256=ec6e9d66f5c1a040afc57b00cc81bd7d54cd8027
+CandidateCDHashFull sha256=ec6e9d66f5c1a040afc57b00cc81bd7d54cd8027c0ef0b718a003aa4b7cdfb0f
+Hash choices=sha256
+CMSDigest=ec6e9d66f5c1a040afc57b00cc81bd7d54cd8027c0ef0b718a003aa4b7cdfb0f
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=16384
+Executable Segment flags=0x1
+Page size=16384
+CDHash=ec6e9d66f5c1a040afc57b00cc81bd7d54cd8027
+Signature=adhoc
+Info.plist entries=37
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=251731
+Internal requirements count=0 size=12

@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-archive-assemble.mjs",
+    "sha256": "f22f93231bcd7e85e3442d5838a63181215f5adbf26ac7744506f336a215c3e3"
+  },
+  "output": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-archive-assemble-v2.mjs",
+    "sha256": "01ecfe8915ccdaabdf99c0c74be909b18f6934a99d55053a05aca8f3eed24e85"
+  },
+  "edits": [
+    [
+      "const checks = {\n  schemaVersion: 1,",
+      "const checks = {\n  schemaVersion: 1,\n  report: destinationRelative,"
+    ],
+    [
+      "checked.push({ ...row, path: relative, absolute, bytes })",
+      "checked.push({ ...row, path: relative, absolute, contents: bytes })"
+    ]
+  ],
+  "reason": "Keep manifest byte counts numeric rather than shadowing them with read Buffers; expose the fixed report identifier for portable verification. Both issues were found statically before assembly.",
+  "assemblerExecuted": false
+}

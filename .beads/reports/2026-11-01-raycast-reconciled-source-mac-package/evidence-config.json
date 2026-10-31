@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "workRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work",
+  "ownerRoot": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm",
+  "expected": {
+    "currentHead": "9e209e0971916f970148d7c0bfbdc202f67d6f29",
+    "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+    "executionHead": "58487e51e68ecf62b6018b7b33633049b0b52874",
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "inputs": 3123,
+    "dist": 225,
+    "distFiles": 207,
+    "stage": 292383,
+    "electron": 586
+  },
+  "fields": {
+    "inputs": "/inputs",
+    "dist": "/dist",
+    "stage": "/stage",
+    "node": "/node",
+    "electron": "/electron"
+  },
+  "snapshots": {
+    "before": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/before.json",
+      "bytes": 83040692,
+      "sha256": "14a3930ea9e2084fd381f55278611af4026727bb0e01922aebf7fe39df4b7cda"
+    },
+    "after": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after.json",
+      "bytes": 83040985,
+      "sha256": "3b7a8fc2c1eb8f97a391fc9b3aefc6fdb59bc6da2eb98e48d4a38e75f9c63ab5"
+    }
+  },
+  "sharedStage": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/build-after.json.gz",
+    "bytes": 11089386,
+    "sha256": "ea1397241c0077001ee7ae13f5385006161d2c73b627242d063067e4aa3297e4"
+  },
+  "stagedNode": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "packageJson": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/app-input/package.json",
+    "bytes": 7828,
+    "sha256": "114b86c642b3055954702f006946e748a0d86cc8bbf428ca2f4a1359131a9d30"
+  },
+  "packageEvidence": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package.json",
+    "bytes": 572309,
+    "sha256": "20e458d73d80e42adc1621711c68817f260b505be375af73e9a810a6e2b46e9e"
+  },
+  "packageFields": {
+    "inputs": "/inputs",
+    "node": "/node"
+  },
+  "packageTrueFields": [
+    "/admissionPassed",
+    "/electronInputUnchanged",
+    "/sharedDistUnchanged",
+    "/sharedStageUnchanged"
+  ],
+  "packageFalseFields": [
+    "/launched",
+    "/installed"
+  ],
+  "phases": {
+    "before": {
+      "launched": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/before-launched.json",
+        "bytes": 715,
+        "sha256": "44ab40919e698857c4a52cdfd1e521870ece977f019c231faa8deeb5ff6d1b97"
+      },
+      "result": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/before-result.json",
+        "bytes": 1896,
+        "sha256": "ad34c19cbf39c30252092290433ed98bf9e05639390bf4d248f511839213d398"
+      },
+      "actorRows": "/observed"
+    },
+    "package": {
+      "launched": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-launched.json",
+        "bytes": 718,
+        "sha256": "fbff5eed276c42602b1aad2c3070451272dbfea53ea23c546657f10576c93baf"
+      },
+      "result": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-result.json",
+        "bytes": 4300,
+        "sha256": "48f40fc70801c1ff9c96ef5b46a05e3b463531b5e1c07f08826b196ff013b4a7"
+      },
+      "actorRows": "/observed"
+    },
+    "after": {
+      "launched": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after-launched.json",
+        "bytes": 712,
+        "sha256": "14a6f92ac74c535ad0c07cc65eb010657689e8ac4b1a02a5c6f6d3e82142013e"
+      },
+      "result": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after-result.json",
+        "bytes": 1892,
+        "sha256": "4701e3f53f29bfd32bfd19427dfef856b37a46ef63f7c77efef35a49a296c2a8"
+      },
+      "actorRows": "/observed"
+    }
+  },
+  "resultPolicy": {
+    "trueFields": [
+      "/checkPassed",
+      "/childClosed",
+      "/processCleanupPassed",
+      "/cleanupPassed",
+      "/terminalInspectionPassed",
+      "/homePreserved",
+      "/finalCensusPassed",
+      "/preflightCensusPassed"
+    ],
+    "emptyArrayFields": [
+      "/remainingOwned",
+      "/unresolvedOwnership",
+      "/unownedMarkerMatches",
+      "/unownedGroupMatches",
+      "/failures"
+    ],
+    "absentSecurityFields": [
+      "/securityAgent",
+      "/securityAgentReceipt"
+    ]
+  },
+  "files": {
+    "owner.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/owner.json",
+      "bytes": 1825,
+      "sha256": "1691ea31856d53fa5684b9c4625bcd611dee74946da87b4e7b9b735652eee650"
+    },
+    "before-launched.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/before-launched.json",
+      "bytes": 715,
+      "sha256": "44ab40919e698857c4a52cdfd1e521870ece977f019c231faa8deeb5ff6d1b97"
+    },
+    "before-result.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/before-result.json",
+      "bytes": 1896,
+      "sha256": "ad34c19cbf39c30252092290433ed98bf9e05639390bf4d248f511839213d398"
+    },
+    "before.log": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/before.log",
+      "bytes": 118,
+      "sha256": "d562f779bf56951f35f2530870b81ec095e7cad39b6fbf489e6448c93590a7e1"
+    },
+    "package-launched.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-launched.json",
+      "bytes": 718,
+      "sha256": "fbff5eed276c42602b1aad2c3070451272dbfea53ea23c546657f10576c93baf"
+    },
+    "package-result.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-result.json",
+      "bytes": 4300,
+      "sha256": "48f40fc70801c1ff9c96ef5b46a05e3b463531b5e1c07f08826b196ff013b4a7"
+    },
+    "package.log": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package.log",
+      "bytes": 366,
+      "sha256": "c279f493a472ce5c4440943a2a4e4505200b6fe0b052350b17cfb6845796a8f7"
+    },
+    "after-launched.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after-launched.json",
+      "bytes": 712,
+      "sha256": "14a6f92ac74c535ad0c07cc65eb010657689e8ac4b1a02a5c6f6d3e82142013e"
+    },
+    "after-result.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after-result.json",
+      "bytes": 1892,
+      "sha256": "4701e3f53f29bfd32bfd19427dfef856b37a46ef63f7c77efef35a49a296c2a8"
+    },
+    "after.log": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after.log",
+      "bytes": 124,
+      "sha256": "d23b4d7e7c808e36e1699c6a0564c2106a4a2e3b115f0d6973f0d95c9b1d0c00"
+    },
+    "package-admission.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-admission.json",
+      "bytes": 312,
+      "sha256": "3ac52d43d4ecc4776da71a6eef36742bfae23701efef881dea2315428276ac48"
+    },
+    "package-creator-command.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-creator-command.json",
+      "bytes": 644,
+      "sha256": "16978f44522ed338ad7f83a46379e3bca25a2fc959e11d26f1a2a3696ded515a"
+    },
+    "package-creator.stdout": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-creator.stdout",
+      "bytes": 3398,
+      "sha256": "2800fa44b545b3ad7d1abd7cf3f3e8ae791a1377ff588190c93a4f5ba351b5fd"
+    },
+    "package-creator.stderr": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-creator.stderr",
+      "bytes": 151,
+      "sha256": "41f44c24e9e83f0310d6664277070c9cd86565bcfe3f71182435957635777ed4"
+    },
+    "package-signature-command.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-signature-command.json",
+      "bytes": 675,
+      "sha256": "53ee8b62b764f5dd50f8b2910d2022dcc2e92713a0026fcdd60811b4b70c8a5b"
+    },
+    "package-signature.stdout": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-signature.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "package-signature.stderr": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-signature.stderr",
+      "bytes": 969,
+      "sha256": "81d48801005d323ea5e0f429d168e868664fd358dfc472f5037d2628e28cad8d"
+    },
+    "package.npmrc": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package.npmrc",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "package-global.npmrc": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-global.npmrc",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "creator-inputs.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/inputs.json",
+      "bytes": 6037,
+      "sha256": "97ce541f5909dd43999d3a45df63a1f640b3cdd8f88d6deea127fb2b87eeba12"
+    },
+    "creator-result.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/result.json",
+      "bytes": 2144,
+      "sha256": "837182e733e71d2ce7dc13f952f97356e654da5dd9bebca6adaa700245abcae3"
+    },
+    "creator-runtime-links.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/runtime-links.json",
+      "bytes": 70,
+      "sha256": "6c7943dc4fa2ea8e88c6f0653ddc9321c9c38247e3b74fbec2f694f0e82c9aee"
+    },
+    "creator-app-input-package.json": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/app-input/package.json",
+      "bytes": 7828,
+      "sha256": "114b86c642b3055954702f006946e748a0d86cc8bbf428ca2f4a1359131a9d30"
+    },
+    "preflight.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-pre-owner-check.json",
+      "bytes": 9337,
+      "sha256": "8113d87213284f6dd3a8061ea04820d8cf5747e54be139bc748d08323ee30d67"
+    },
+    "root-locator.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-root.json",
+      "bytes": 1217,
+      "sha256": "e3327aca6049c8589ef42d9284a0dd58f538855a00e24a20621a739682a1a976"
+    },
+    "summary.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-post-summary.json",
+      "bytes": 10308,
+      "sha256": "cdcaef020be11b8ad9c4f8bd570091b90e37a124e47862cb8733d9998504740f"
+    },
+    "goal-observation.json": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-goal-observation.json",
+      "bytes": 361,
+      "sha256": "1e411394a90ea87b8491cf5c5317c339f9a7125f8927855a8b9c1c0609d1b5bf"
+    }
+  },
+  "outputs": {
+    "archive": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence.json.gz",
+    "receipt": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-receipt.json",
+    "stdout": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence.stdout.log"
+  }
+}

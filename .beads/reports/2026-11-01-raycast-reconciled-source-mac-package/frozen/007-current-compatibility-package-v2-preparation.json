@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "sourceDriver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-driver.mjs",
+    "bytes": 28446,
+    "sha256": "8aab601d838d1fbaa40ef4bda01725bc2ed5ac15f3dc198ec5cdb2604026eeb2"
+  },
+  "sourceSupervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-supervisor.mjs",
+    "bytes": 21341,
+    "sha256": "a199ea9080e8a7e82f5d3e6f62cfbc45593ae3dce46f30be709990038393f465"
+  },
+  "driver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v2-driver.mjs",
+    "bytes": 29466,
+    "sha256": "04c05e1c4f8391792efb166f834295e3f58bc6be326795eb3d6bacddac37f298"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v2-supervisor.mjs",
+    "bytes": 21344,
+    "sha256": "20a07c06d74fc6bf5f5ebfaf40f0b7245007106316af26d844f18813059d2651"
+  },
+  "replacements": [
+    {
+      "from": "current-compatibility-package-driver.mjs'",
+      "to": "current-compatibility-package-v2-driver.mjs'"
+    },
+    {
+      "from": "current-compatibility-package-supervisor.mjs'",
+      "to": "current-compatibility-package-v2-supervisor.mjs'"
+    },
+    {
+      "from": "const phase = process.argv[2]",
+      "to": "function checkPreflight(currentElectron) {\n  const preflightPath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-pre-owner-check.json'\n  assert.deepEqual(pinFile(preflightPath), owner.preflight, 'Fresh owner must bind the exact pre-owner receipt')\n  const preflight = read(preflightPath)\n  assert.equal(preflight.head, owner.head)\n  assert.equal(preflight.baselineRawSha256, '31ff7d3dc38a4b2bd98d58fae2ce882e77bcbd1afcbe5ce618698dae6c8d6035')\n  assert.ok(Array.isArray(preflight.proofPins) && preflight.proofPins.length >= 10)\n  for (const pinned of preflight.proofPins) assert.deepEqual(pinFile(pinned.path), pinned, 'A pre-owner proof/tool pin changed')\n  assert.equal(currentElectron.length, preflight.electron.entries)\n  assert.equal(sha256(JSON.stringify(currentElectron)), preflight.electron.treeSha256, 'Local Electron input changed after pre-owner admission')\n}\n\nconst phase = process.argv[2]"
+    },
+    {
+      "from": "const sourceSet = { inputs: currentInputs, dist: currentDist, stage: currentStage, node: currentNode, electron: currentElectron }",
+      "to": "checkPreflight(currentElectron)\nconst sourceSet = { inputs: currentInputs, dist: currentDist, stage: currentStage, node: currentNode, electron: currentElectron }"
+    },
+    {
+      "from": "    assert.deepEqual(tree('node_modules/electron/dist'), before.electron)",
+      "to": "    const finalElectron = tree('node_modules/electron/dist')\n    assert.deepEqual(finalElectron, before.electron)\n    checkPreflight(finalElectron)"
+    }
+  ],
+  "supervisorChange": "One driver path only; lifecycle/census/custody/cleanup bytes preserved",
+  "phaseStarted": false,
+  "ownerCreated": false,
+  "packageExecuted": false
+}

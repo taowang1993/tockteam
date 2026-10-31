@@ -1,0 +1,15 @@
+✔ Reads the actual package JSON lines with "\n" (0.848584ms)
+✔ Reads the actual package JSON lines with "\r\n" (0.273209ms)
+✔ Retains both ready rows so duplicate publication is refused by the caller (0.28825ms)
+✔ Accepts the exact creator-owned package basename (0.232167ms)
+✔ Refuses a different package basename "raycast-private-mac-packageXnoindex-Ab12Cd" (0.23175ms)
+✔ Refuses a different package basename "raycast-private-mac-package\\.noindex-Ab12Cd" (0.187625ms)
+✔ Refuses a different package basename "../raycast-private-mac-package.noindex-Ab12Cd" (0.209125ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.229583

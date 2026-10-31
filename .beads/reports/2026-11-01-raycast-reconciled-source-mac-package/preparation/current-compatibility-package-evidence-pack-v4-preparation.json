@@ -1,0 +1,15 @@
+{
+  "version": 4,
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-pack-v3.mjs",
+    "sha256": "041f2dbf25cf489389bc1c3cda82dd08f64c96c0831a97d9b589877809ba04ed"
+  },
+  "output": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-pack-v4.mjs",
+    "sha256": "572651a0fd18027966fa232747f515429b61d22318895ddbe898de0625fff37d"
+  },
+  "from": "currentHead: config.expected.currentHead, sourceHead: config.expected.sourceHead, executionHead: config.expected.executionHead,",
+  "to": "currentHead: config.expected.currentHead, sourceHead: config.expected.sourceHead, executionHead: config.expected.currentHead, sourceBuildHead: config.expected.executionHead,",
+  "reason": "Expose package execution and CPU source-build heads under distinct provenance fields; retain all original phase bytes.",
+  "packerExecuted": false
+}

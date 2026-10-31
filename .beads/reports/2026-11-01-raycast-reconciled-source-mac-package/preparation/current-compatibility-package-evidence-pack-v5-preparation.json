@@ -1,0 +1,17 @@
+{
+  "version": 5,
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-pack-v4.mjs",
+    "sha256": "572651a0fd18027966fa232747f515429b61d22318895ddbe898de0625fff37d"
+  },
+  "output": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-pack-v5.mjs",
+    "sha256": "c5f9c436a3a21d2d17d20877231ac9ececb9305cbb0c180c8a28577575144c72"
+  },
+  "from": "snapshotValues.after.value.packageReceipt?.sha256, packageEvidencePin.sha256",
+  "to": "snapshotValues.after.value.packageReceipt?.sha256, packageEvidencePin.pin.sha256",
+  "reason": "readPin returns {bytes,pin}; the first actual v4 pack attempt stopped at this wrapper-property mismatch before any outputs were created.",
+  "originalFailureLog": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-invocation.log",
+  "rawPhaseBytesChanged": false,
+  "outputsAbsentBeforeCorrection": true
+}

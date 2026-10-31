@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "scope": "independent saved-preparation equality only",
+  "inputs": {
+    "preparation": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-preparation.json",
+      "bytes": 8503,
+      "sha256": "9f7378a9d8258c069c1af283816c71d9a70263023efc90bd4f77378052fb8c07"
+    },
+    "source:driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v2-driver.mjs",
+      "bytes": 29466,
+      "sha256": "04c05e1c4f8391792efb166f834295e3f58bc6be326795eb3d6bacddac37f298"
+    },
+    "source:supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v2-supervisor.mjs",
+      "bytes": 21344,
+      "sha256": "20a07c06d74fc6bf5f5ebfaf40f0b7245007106316af26d844f18813059d2651"
+    },
+    "source:preowner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-pre-owner-check.mjs",
+      "bytes": 7374,
+      "sha256": "2137752638dbcbdff5a324537b548573cebb2890ba38dc72f165b2dc1d49f26a"
+    },
+    "output:driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs",
+      "bytes": 31294,
+      "sha256": "6cf2fd09e4767996f5c75d67e8f62dd1087d1302ec314e4212fc2f7d0b031044"
+    },
+    "output:supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-supervisor.mjs",
+      "bytes": 21603,
+      "sha256": "9f1ed90837d3d7e4419839f339c03b637e3c4ad0192d3151e1237f07477d69dd"
+    },
+    "output:preowner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-pre-owner-check.mjs",
+      "bytes": 7812,
+      "sha256": "6d4d0e3b5238fcfac1cbbb0cd75efb8bbcb3e3f7f444007d9d434803aeee0ace"
+    },
+    "v1Driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-driver.mjs",
+      "bytes": 28446,
+      "sha256": "8aab601d838d1fbaa40ef4bda01725bc2ed5ac15f3dc198ec5cdb2604026eeb2"
+    },
+    "parsingTest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-parsing.test.mjs",
+      "bytes": 2367,
+      "sha256": "b78cc0552471838a94bb7e22b857a57d4906d9fe80589dbf8e36f5891dcc464a"
+    },
+    "projection": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-projection.mjs",
+      "bytes": 4307,
+      "sha256": "9dc29117f37fd475f8aa93b9bb1fbec85e5e9a5abea72e4933c58468f2b44ac9"
+    },
+    "historicalProjection": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/reconcile-menu-snapshot-package-20261030.mjs",
+      "bytes": 19545,
+      "sha256": "82a2c998bd16a70d563a8c1ac5b37c73af3aa7d32dd78f4e7bd0a828f3201e3f"
+    }
+  },
+  "outputs": {
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs",
+      "bytes": 31294,
+      "sha256": "6cf2fd09e4767996f5c75d67e8f62dd1087d1302ec314e4212fc2f7d0b031044",
+      "reconstructedByteEqual": true,
+      "edits": [
+        "driver path current-compatibility-package-v2-driver.mjs",
+        "driver path current-compatibility-package-v2-supervisor.mjs",
+        "driver path current-compatibility-package-pre-owner-check.json",
+        "driver entry",
+        "private package environment function",
+        "creator environment and private empty config",
+        "post-creator configuration pin check",
+        "configuration evidence",
+        "after phase configuration check"
+      ]
+    },
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-supervisor.mjs",
+      "bytes": 21603,
+      "sha256": "9f1ed90837d3d7e4419839f339c03b637e3c4ad0192d3151e1237f07477d69dd",
+      "reconstructedByteEqual": true,
+      "edits": [
+        "supervisor driver",
+        "supervisor entry",
+        "supervisor child environment"
+      ]
+    },
+    "preowner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-pre-owner-check.mjs",
+      "bytes": 7812,
+      "sha256": "6d4d0e3b5238fcfac1cbbb0cd75efb8bbcb3e3f7f444007d9d434803aeee0ace",
+      "reconstructedByteEqual": true,
+      "edits": [
+        "preowner output",
+        "preowner driver",
+        "preowner supervisor",
+        "preowner driver pin",
+        "preowner entry",
+        "environment proof pins"
+      ]
+    }
+  },
+  "editReplay": {
+    "total": 18,
+    "checks": [
+      {
+        "target": "driver",
+        "label": "driver path current-compatibility-package-v2-driver.mjs",
+        "matches": 1
+      },
+      {
+        "target": "driver",
+        "label": "driver path current-compatibility-package-v2-supervisor.mjs",
+        "matches": 1
+      },
+      {
+        "target": "driver",
+        "label": "driver path current-compatibility-package-pre-owner-check.json",
+        "matches": 1
+      },
+      {
+        "target": "driver",
+        "label": "driver entry",
+        "matches": 1
+      },
+      {
+        "target": "driver",
+        "label": "private package environment function",
+        "matches": 1
+      },
+      {
+        "target": "driver",
+        "label": "creator environment and private empty config",
+        "matches": 1
+      },
+      {
+        "target": "driver",
+        "label": "post-creator configuration pin check",
+        "matches": 1
+      },
+      {
+        "target": "driver",
+        "label": "configuration evidence",
+        "matches": 1
+      },
+      {
+        "target": "driver",
+        "label": "after phase configuration check",
+        "matches": 1
+      },
+      {
+        "target": "supervisor",
+        "label": "supervisor driver",
+        "matches": 1
+      },
+      {
+        "target": "supervisor",
+        "label": "supervisor entry",
+        "matches": 1
+      },
+      {
+        "target": "supervisor",
+        "label": "supervisor child environment",
+        "matches": 1
+      },
+      {
+        "target": "preowner",
+        "label": "preowner output",
+        "matches": 1
+      },
+      {
+        "target": "preowner",
+        "label": "preowner driver",
+        "matches": 1
+      },
+      {
+        "target": "preowner",
+        "label": "preowner supervisor",
+        "matches": 1
+      },
+      {
+        "target": "preowner",
+        "label": "preowner driver pin",
+        "matches": 1
+      },
+      {
+        "target": "preowner",
+        "label": "preowner entry",
+        "matches": 1
+      },
+      {
+        "target": "preowner",
+        "label": "environment proof pins",
+        "matches": 1
+      }
+    ]
+  },
+  "astComparison": {
+    "parser": "TypeScript AST, no module execution",
+    "parsingHarnessChecks": 7,
+    "eventsInitializer": {
+      "v1": "raw.text.split(/\\r?\\n/u).flatMap(line => { try { const value = JSON.parse(line); return value && typeof value === 'object' ? [value] : [] } catch { return [] } })",
+      "v3": "raw.text.split(/\\r?\\n/u).flatMap(line => { try { const value = JSON.parse(line); return value && typeof value === 'object' ? [value] : [] } catch { return [] } })",
+      "equal": true
+    },
+    "packageBasenameRegex": {
+      "v1": "/^raycast-private-mac-package\\.noindex-[A-Za-z0-9]+$/u",
+      "v3": "/^raycast-private-mac-package\\.noindex-[A-Za-z0-9]+$/u",
+      "equal": true
+    }
+  },
+  "projectionFunctionBodies": {
+    "checked": 4,
+    "checks": [
+      {
+        "name": "compare",
+        "bodyBytes": 1197,
+        "bodySha256": "5736eff74dca771bb7b25eaaadca90e881422ac63ce6dc592694f367367bd3ac"
+      },
+      {
+        "name": "matcher",
+        "bodyBytes": 787,
+        "bodySha256": "ce726ffed37789df62cafe1a51c403152c50142593068ce2203171e152204f78"
+      },
+      {
+        "name": "project",
+        "bodyBytes": 518,
+        "bodySha256": "06e969947487d6a7ada2ce30945508862ea1efc2c232bd510432b0d842893b05"
+      },
+      {
+        "name": "selfTest",
+        "bodyBytes": 1445,
+        "bodySha256": "7bd9523759c53d03375c3fe0a333efbc3515cb2c53a1e4c4b1c89cece99781e5"
+      }
+    ]
+  },
+  "limits": {
+    "productModulesImportedOrExecuted": false,
+    "testsRun": false,
+    "packageOrPreownerInvoked": false,
+    "processOrOsQueries": false,
+    "gitMutations": false,
+    "architectureOrSecurityApproval": false,
+    "packageOrApplicationExecutionProven": false,
+    "fullAcceptance": false
+  }
+}

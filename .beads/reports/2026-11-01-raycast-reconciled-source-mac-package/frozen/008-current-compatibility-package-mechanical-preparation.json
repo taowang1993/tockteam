@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "scope": "mechanical preparation only; no product execution, phase run, owner creation, process census, package build, app, or native work",
+  "sourcePins": {
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-supervisor.mjs",
+      "bytes": 21261,
+      "sha256": "dc8d292ffb47ff7876075839513647d7635342e24bba15112a92174fb02e88dc"
+    },
+    "projection": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/reconcile-menu-snapshot-package-20261030.mjs",
+      "bytes": 19545,
+      "sha256": "82a2c998bd16a70d563a8c1ac5b37c73af3aa7d32dd78f4e7bd0a828f3201e3f"
+    },
+    "unchangedProcessCustodyHelper": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+    }
+  },
+  "outputs": {
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-supervisor.mjs",
+      "bytes": 21341,
+      "sha256": "a199ea9080e8a7e82f5d3e6f62cfbc45593ae3dce46f30be709990038393f465"
+    },
+    "projection": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-projection.mjs",
+      "bytes": 4307,
+      "sha256": "9dc29117f37fd475f8aa93b9bb1fbec85e5e9a5abea72e4933c58468f2b44ac9"
+    }
+  },
+  "supervisorReplacementManifest": [
+    {
+      "name": "owner environment",
+      "from": "process.env.TOCKTEAM_CONTROLS_BUILD_ROOT",
+      "to": "process.env.TOCKTEAM_RECONCILED_PACKAGE_ROOT",
+      "occurrenceCount": 1
+    },
+    {
+      "name": "driver path",
+      "from": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs",
+      "to": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-driver.mjs",
+      "occurrenceCount": 1
+    },
+    {
+      "name": "owner root basename pattern",
+      "from": "^raycast-controls-build\\.noindex-[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+      "to": "^raycast-reconciled-package\\.noindex-[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+      "occurrenceCount": 1
+    },
+    {
+      "name": "phase set",
+      "from": "assert.ok(['before', 'build', 'after'].includes(phase), 'Expected before, build, or after phase')",
+      "to": "assert.ok(['before', 'package', 'after'].includes(phase), 'Expected before, package, or after phase')",
+      "occurrenceCount": 1
+    },
+    {
+      "name": "phase deadline",
+      "from": "const deadline = Date.now() + 10 * 60 * 1000",
+      "to": "const deadline = Date.now() + (phase === 'package' ? 20 : 10) * 60 * 1000",
+      "occurrenceCount": 1
+    },
+    {
+      "name": "deadline message",
+      "from": "'Ten-minute phase deadline exceeded'",
+      "to": "'Phase deadline exceeded'",
+      "occurrenceCount": 1
+    },
+    {
+      "name": "child environment policy",
+      "from": "  }\n  assert.equal(env.HOME, originalHome, 'HOME must remain unchanged')",
+      "to": "  }\n  env.USE_HARD_LINKS = 'false'\n  delete env.VITEST\n  assert.equal(env.HOME, originalHome, 'HOME must remain unchanged')",
+      "occurrenceCount": 1
+    }
+  ],
+  "supervisorBytesEqualExactReconstruction": true,
+  "unmodifiedSupervisorLifecycleAndCustodyBodies": true,
+  "packagePhaseTimeoutMinutes": 20,
+  "otherPhaseTimeoutMinutes": 10,
+  "childEnvironment": {
+    "USE_HARD_LINKS": "false",
+    "VITEST": "deleted",
+    "HOME": "preserved"
+  },
+  "projectionSpans": [
+    {
+      "name": "compare",
+      "sourceLineRange": [
+        35,
+        51
+      ],
+      "sourceSpanSha256": "10839b9283dacb36ad17596c0a298b3e2d65d29b6d3acbbcd31b1ed8a3e864b4",
+      "targetExportedSpanSha256": "20086008c7997ce0e4f9db60bf5d33204656e66c5be16b0c85e4378b9c101a30",
+      "functionBodyExactExceptExportKeyword": true
+    },
+    {
+      "name": "matcher",
+      "sourceLineRange": [
+        52,
+        64
+      ],
+      "sourceSpanSha256": "044c9dfdd6345f6ba6ea2f9756c4d9aad0a639f3065ae823f872b251690ecafa",
+      "targetExportedSpanSha256": "f5c479f164dc3a7412b1222d924d85d534d57405cef5c76c03f4561901f48a7e",
+      "functionBodyExactExceptExportKeyword": true
+    },
+    {
+      "name": "project",
+      "sourceLineRange": [
+        65,
+        72
+      ],
+      "sourceSpanSha256": "fd8e408a7d3a4451774d9e8c9d8a13b4f6114c366d5b5c50c50d344c74179bd9",
+      "targetExportedSpanSha256": "d5a7a767cd45653c1dc7893f7ff1d75253159f35a2ded2f619ca510f43c9d182",
+      "functionBodyExactExceptExportKeyword": true
+    },
+    {
+      "name": "selfTest",
+      "sourceLineRange": [
+        73,
+        93
+      ],
+      "sourceSpanSha256": "c1b8b6badcf3be0006318f0bfcbd0321b22bc5e314a492cf168d808f3e13da47",
+      "targetExportedSpanSha256": "cd966b5acba4e68c70954fe095db61f519ead90e548faf2ea57dc3eb05539a34",
+      "functionBodyExactExceptExportKeyword": true
+    }
+  ],
+  "projectionSelfTest": {
+    "checks": 11,
+    "filesystemMutated": false,
+    "notExecuted": true
+  },
+  "projectionContainsNoFilesystemOrProcessEffects": true,
+  "attemptNote": "The first span-range assertion omitted compare closing line 51 after the two output files had been created. It did not modify either file. This final preparation independently reconstructed and byte-compared both outputs; the initial in-memory assertion output was not saved as a separate raw log.",
+  "execution": {
+    "syntaxCheckedOnlyAfterCreation": false,
+    "supervisorInvoked": false,
+    "projectionImportedOrExecuted": false,
+    "buildOrPackageNotRun": true,
+    "processProbe": false,
+    "ownerCreated": false
+  }
+}

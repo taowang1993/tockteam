@@ -1,0 +1,2 @@
+{"phase":"started","run":"after","root":"/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm","pid":65721,"tmp":"/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after-tmp.noindex-65695-1793465152337"}
+{"phase":"terminal","run":"after","terminal":{"code":0,"signal":null},"failure":"","failures":[],"processCleanupPassed":true,"tmpCleanup":{"removed":true},"cleanupPassed":true,"result":"/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after-result.json"}

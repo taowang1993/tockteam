@@ -1,0 +1,134 @@
+{
+  "version": 3,
+  "sources": {
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v2-driver.mjs",
+      "bytes": 29466,
+      "sha256": "04c05e1c4f8391792efb166f834295e3f58bc6be326795eb3d6bacddac37f298"
+    },
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v2-supervisor.mjs",
+      "bytes": 21344,
+      "sha256": "20a07c06d74fc6bf5f5ebfaf40f0b7245007106316af26d844f18813059d2651"
+    },
+    "preowner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-pre-owner-check.mjs",
+      "bytes": 7374,
+      "sha256": "2137752638dbcbdff5a324537b548573cebb2890ba38dc72f165b2dc1d49f26a"
+    }
+  },
+  "driver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs",
+    "bytes": 31294,
+    "sha256": "6cf2fd09e4767996f5c75d67e8f62dd1087d1302ec314e4212fc2f7d0b031044"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-supervisor.mjs",
+    "bytes": 21603,
+    "sha256": "9f1ed90837d3d7e4419839f339c03b637e3c4ad0192d3151e1237f07477d69dd"
+  },
+  "preowner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-pre-owner-check.mjs",
+    "bytes": 7812,
+    "sha256": "6d4d0e3b5238fcfac1cbbb0cd75efb8bbcb3e3f7f444007d9d434803aeee0ace"
+  },
+  "edits": [
+    {
+      "label": "driver path current-compatibility-package-v2-driver.mjs",
+      "from": "current-compatibility-package-v2-driver.mjs",
+      "to": "current-compatibility-package-v3-driver.mjs"
+    },
+    {
+      "label": "driver path current-compatibility-package-v2-supervisor.mjs",
+      "from": "current-compatibility-package-v2-supervisor.mjs",
+      "to": "current-compatibility-package-v3-supervisor.mjs"
+    },
+    {
+      "label": "driver path current-compatibility-package-pre-owner-check.json",
+      "from": "current-compatibility-package-pre-owner-check.json",
+      "to": "current-compatibility-package-v3-pre-owner-check.json"
+    },
+    {
+      "label": "driver entry",
+      "from": "process.chdir(repo)",
+      "to": "process.chdir(repo)\nfor (const key of ['NODE_OPTIONS', 'NODE_PATH', 'ELECTRON_RUN_AS_NODE']) assert.equal(process.env[key], undefined, 'Start proof tools with a cleared Node environment')"
+    },
+    {
+      "label": "supervisor driver",
+      "from": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v2-driver.mjs",
+      "to": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs"
+    },
+    {
+      "label": "supervisor entry",
+      "from": "process.chdir(repo)",
+      "to": "process.chdir(repo)\nfor (const key of ['NODE_OPTIONS', 'NODE_PATH', 'ELECTRON_RUN_AS_NODE']) assert.equal(process.env[key], undefined, 'Start proof tools with a cleared Node environment')"
+    },
+    {
+      "label": "supervisor child environment",
+      "from": "  delete env.VITEST",
+      "to": "  delete env.VITEST\n  for (const key of ['NODE_OPTIONS', 'NODE_PATH', 'ELECTRON_RUN_AS_NODE']) delete env[key]"
+    },
+    {
+      "label": "private package environment function",
+      "from": "function checkPreflight(currentElectron) {",
+      "to": "function createPackageEnvironment(base, privateRoot) {\n  const env = { ...base }\n  for (const key of Object.keys(env)) if (/^(?:(?:WIN_)?CSC_|APPLE_|NPM_|PNPM_)/iu.test(key) || /^(?:NODE_AUTH_TOKEN|YARN_NPM_AUTH_TOKEN|YARN_NPM_AUTH_IDENT)$/iu.test(key)) delete env[key]\n  for (const key of ['NODE_OPTIONS', 'NODE_PATH', 'ELECTRON_RUN_AS_NODE', 'VITEST']) delete env[key]\n  Object.assign(env, {\n    USE_HARD_LINKS: 'false', DSH_DESKTOP_SIGN_IDENTITY: '-', CSC_IDENTITY_AUTO_DISCOVERY: 'false',\n    PNPM_CONFIG_IGNORE_SCRIPTS: 'true', PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS: 'false',\n    PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: 'false', pnpm_config_verify_deps_before_run: 'false',\n    PNPM_CONFIG_IGNORE_PNPMFILE: 'true', PNPM_CONFIG_UPDATE_NOTIFIER: 'false',\n    NPM_CONFIG_REGISTRY: 'https://registry.npmjs.org/', PNPM_CONFIG_REGISTRY: 'https://registry.npmjs.org/',\n    NPM_CONFIG_USERCONFIG: join(privateRoot, 'package.npmrc'), NPM_CONFIG_GLOBALCONFIG: join(privateRoot, 'package-global.npmrc'),\n    PNPM_CONFIG_USERCONFIG: join(privateRoot, 'package.npmrc'), PNPM_CONFIG_GLOBALCONFIG: join(privateRoot, 'package-global.npmrc'),\n    NPM_CONFIG_CACHE: join(privateRoot, 'package-npm-cache'), PNPM_CONFIG_STORE_DIR: join(privateRoot, 'package-pnpm-store'),\n  })\n  return env\n}\n\nfunction checkPreflight(currentElectron) {"
+    },
+    {
+      "label": "creator environment and private empty config",
+      "from": "    const env = { ...process.env, USE_HARD_LINKS: 'false', DSH_DESKTOP_SIGN_IDENTITY: '-' }\n    for (const key of Object.keys(env)) if (/^(?:WIN_)?CSC_/u.test(key) || /^APPLE_(?:ID|APP_SPECIFIC_PASSWORD|TEAM_ID|API_KEY|API_KEY_ID|API_ISSUER)$/u.test(key)) delete env[key]\n    delete env.VITEST; env.CSC_IDENTITY_AUTO_DISCOVERY = 'false'\n",
+      "to": "    const packageConfigPaths = [join(work, 'package.npmrc'), join(work, 'package-global.npmrc')]\n    for (const path of packageConfigPaths) fs.writeFileSync(path, '', { flag: 'wx', mode: 0o600 })\n    const packageConfigPins = packageConfigPaths.map(path => pinFile(path))\n    const env = createPackageEnvironment(process.env, work)\n"
+    },
+    {
+      "label": "post-creator configuration pin check",
+      "from": "    const proof = reconcilePackage(packageRoot, result, before)",
+      "to": "    const proof = reconcilePackage(packageRoot, result, before)\n    for (const pinned of packageConfigPins) assert.deepEqual(pinFile(pinned.path), pinned)"
+    },
+    {
+      "label": "configuration evidence",
+      "from": "node: currentNode, creatorRaw: { stdout: raw.stdout, stderr: raw.stderr }, ...proof",
+      "to": "node: currentNode, creatorRaw: { stdout: raw.stdout, stderr: raw.stderr },\n      packageConfiguration: { registry: env.NPM_CONFIG_REGISTRY, configFiles: packageConfigPins, privateCacheAndStore: true, ambientRegistryAuthAndNodePreloadsRemoved: true }, ...proof"
+    },
+    {
+      "label": "after phase configuration check",
+      "from": "    assert.deepEqual(fingerprintMacBundle(packaged.privateApp), packaged.bundle)",
+      "to": "    assert.deepEqual(fingerprintMacBundle(packaged.privateApp), packaged.bundle)\n    for (const pinned of packaged.packageConfiguration.configFiles) assert.deepEqual(pinFile(pinned.path), pinned)"
+    },
+    {
+      "label": "preowner output",
+      "from": "current-compatibility-package-pre-owner-check.json",
+      "to": "current-compatibility-package-v3-pre-owner-check.json"
+    },
+    {
+      "label": "preowner driver",
+      "from": "current-compatibility-package-v2-driver.mjs",
+      "to": "current-compatibility-package-v3-driver.mjs"
+    },
+    {
+      "label": "preowner supervisor",
+      "from": "current-compatibility-package-v2-supervisor.mjs",
+      "to": "current-compatibility-package-v3-supervisor.mjs"
+    },
+    {
+      "label": "preowner driver pin",
+      "from": "04c05e1c4f8391792efb166f834295e3f58bc6be326795eb3d6bacddac37f298",
+      "to": "6cf2fd09e4767996f5c75d67e8f62dd1087d1302ec314e4212fc2f7d0b031044"
+    },
+    {
+      "label": "preowner entry",
+      "from": "assert.equal(process.cwd(), repo)",
+      "to": "assert.equal(process.cwd(), repo)\nfor (const key of ['NODE_OPTIONS', 'NODE_PATH', 'ELECTRON_RUN_AS_NODE']) assert.equal(process.env[key], undefined, 'Start proof tools with a cleared Node environment')"
+    },
+    {
+      "label": "environment proof pins",
+      "from": "  join(work, 'current-compatibility-package-projection-root-check.json'), archivePath,",
+      "to": "  join(work, 'current-compatibility-package-projection-root-check.json'),\n  join(work, 'current-compatibility-package-environment.test.mjs'), join(work, 'current-compatibility-package-environment-red.tap'),\n  join(work, 'current-compatibility-package-environment-green.tap'), join(work, 'current-compatibility-package-v3-preparation.json'), archivePath,"
+    }
+  ],
+  "prelaunchFindingsAddressed": [
+    "Clear Node preloads and Electron mode overrides before all proof actors",
+    "Remove inherited registry/auth/config and use public registry plus private empty configuration/cache/store"
+  ],
+  "ownerCreated": false,
+  "phaseStarted": false,
+  "packageExecuted": false
+}

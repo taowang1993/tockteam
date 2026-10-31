@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "executionHead": "9e209e0971916f970148d7c0bfbdc202f67d6f29",
+  "sourceBuildHead": "58487e51e68ecf62b6018b7b33633049b0b52874",
+  "scope": "Finite private static-package evidence only",
+  "actualPhaseExits": [
+    0,
+    0,
+    0
+  ],
+  "capturedActorRows": [
+    1,
+    9,
+    1
+  ],
+  "allHandlesTerminal": true,
+  "assembly": {
+    "exitCode": 0,
+    "terminalChunk": "079fb5",
+    "reportBase": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-reconciled-source-mac-package",
+    "artifacts": 94,
+    "sources": 1057,
+    "references": 23,
+    "outputFiles": 95,
+    "checksBytes": 222024,
+    "checksSha256": "fc4f0f094c70662e3ebf0d99e78215bc7244b5c135fc1ee397cc695a7e84fe34"
+  },
+  "savedOnlyRootVerification": {
+    "exitCode": 0,
+    "terminalChunk": "ba7079",
+    "result": {
+      "passed": true,
+      "report": ".beads/reports/2026-11-01-raycast-reconciled-source-mac-package",
+      "artifacts": 94,
+      "sourcePins": 1057,
+      "references": 23,
+      "inputs": 3123,
+      "distEntries": 225,
+      "stageEntries": 292383,
+      "electronEntries": 586,
+      "observedActorRows": 11,
+      "shippedFiles": 149,
+      "physicallyUnpackedFiles": 72,
+      "assets": 66,
+      "priorVerificationRecords": 274,
+      "verificationRecords": 275,
+      "noBuildOrProcessQueries": true,
+      "appLaunched": false,
+      "installed": false
+    }
+  },
+  "checksSha256": "fc4f0f094c70662e3ebf0d99e78215bc7244b5c135fc1ee397cc695a7e84fe34",
+  "verifierSha256": "a83e32036dea6f5145bc0efbf02a54be04ce4c553e2c9a96d2c7a593df931529",
+  "ledgerSha256": "a76e49e5aa948ff35d67377b7a4a5d058a19ddca5f65f9dba3e240c5d2eff569",
+  "history": {
+    "path": ".beads/reports/2026-11-01-raycast-reconciled-source-mac-package-publication-history.json.gz",
+    "bytes": 107684,
+    "sha256": "41d27d9c6c2a92f555a599f2ed63a6ff5dbb6056ce9dfe05ab9206aacf95e4d5"
+  },
+  "independentPostReview": {
+    "sha256": "d159f2bd6c308f1b07169da14a5729855b3bc5077c364ef0c12c4a6c535b4562",
+    "confirmedFindings": 0,
+    "allThreeReferences": true
+  },
+  "preparationHistory": {
+    "firstActualPackerAttemptExitCode": 1,
+    "failedBeforeOutputs": true,
+    "failureRaw": "preparation/current-compatibility-package-evidence-invocation.log",
+    "correctedPackerExitCode": 0,
+    "rawPhaseBytesChanged": false,
+    "knownRawLogLimitation": "See preparation-notes.json; the earliest mechanical span assertion output was unavailable and was not reconstructed."
+  },
+  "flags": {
+    "privatePackageBuilt": true,
+    "staticPackageAdmissionPassed": true,
+    "appLaunched": false,
+    "installedAcceptance": false,
+    "nativeAcceptance": false,
+    "visualAcceptance": false,
+    "providerAcceptance": false,
+    "humanAcceptance": false,
+    "fullAcceptance": false,
+    "fullGoalComplete": false,
+    "sourceIndexComplete": false,
+    "requirementAuditComplete": false
+  },
+  "whitespace": {
+    "fullStagedCheckExitCode": 2,
+    "terminalChunk": "dc49ec",
+    "copiedOriginalFile": "frozen/022-ElectronFramework.js",
+    "line": 82,
+    "rawBytesPreserved": true,
+    "selectiveCheckExcludingOnlyThatImmutableCopyExitCode": 0,
+    "originalOutput": {
+      "bytes": 197,
+      "sha256": "4e8fcde8f439bf05dcf0379b85f9f367ca579a4e1ddeb620bc765a3e3f0d664d",
+      "base64": "LmJlYWRzL3JlcG9ydHMvMjAyNi0xMS0wMS1yYXljYXN0LXJlY29uY2lsZWQtc291cmNlLW1hYy1wYWNrYWdlL2Zyb3plbi8wMjItRWxlY3Ryb25GcmFtZXdvcmsuanM6ODI6IHRyYWlsaW5nIHdoaXRlc3BhY2UuCisgICAgICAgICAgICBjb25zdCBpc1dhbnRlZExvY2FsZSA9IHdhbnRlZExhbmd1YWdlcy5zb21lKHdhbnRlZExhbmd1YWdlID0+IAo="
+    }
+  }
+}

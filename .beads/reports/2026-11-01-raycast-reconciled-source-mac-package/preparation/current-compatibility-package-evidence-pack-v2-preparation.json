@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "scope": "saved-schema corrections to the v1 evidence packer; no packer execution",
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-pack.mjs",
+    "bytes": 19978,
+    "sha256": "a275ffee8b78ef7d269c5a560a7a4280657a5156871d5c03fa9ab5c63a595d74"
+  },
+  "output": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-pack-v2.mjs",
+    "bytes": 21625,
+    "sha256": "9080193fe68b349f885c643ef76a1335cf61c1d31feffb85eaf5bd3c48d42ae7"
+  },
+  "changes": [
+    {
+      "label": "snapshot head fields",
+      "detail": "Require snapshot.head == expected.currentHead and snapshot.sourceBuildHead == expected.executionHead for before and after."
+    },
+    {
+      "label": "outer package status",
+      "detail": "Require outer package evidence false fields named launched and installed; require its head and sourceBuildHead pins."
+    },
+    {
+      "label": "package admission receipt",
+      "detail": "Validate head, nonempty admittedAt, and exact before.path/bytes/sha256 against the before snapshot pin; require a positive safe integer mode."
+    },
+    {
+      "label": "phase launch identity",
+      "detail": "Require each phase launch record phase, positive pid, group == pid, nonempty node path, and nonempty birth; require result.rootPid == launched.pid and captured actor rows for that PID all carry the same birth."
+    },
+    {
+      "label": "phase results",
+      "detail": "Require terminal and childTerminal both {code:0,signal:null}, homePreserved true, configured eight true flags/five empty arrays/security fields absent, and tmpCleanup.removed true."
+    },
+    {
+      "label": "after phase package receipt",
+      "detail": "Require after snapshot launched:false, installed:false, packageBundleUnchanged:true, and packageReceipt.sha256 equal to the pinned outer package evidence bytes."
+    },
+    {
+      "label": "package JSON evidence roles",
+      "detail": "packageJson is the pinned inner app-input/package.json raw bytes; packageEvidence is the pinned outer package metadata JSON and is retained raw/base64."
+    },
+    {
+      "label": "raw receipt names",
+      "detail": "Use actual package-creator.stdout/.stderr and package-signature.stdout/.stderr names from config; bytes are base64-encoded unchanged. No synthetic aliases or rewritten receipt contents."
+    },
+    {
+      "label": "extra pinned evidence",
+      "detail": "Config may explicitly include additional pinned source/proof files in files; all are read, archived, round-trip checked, and reread before outputs."
+    },
+    {
+      "label": "expected build pins",
+      "detail": "Require source e78fb59dd37f3c8fab007af59a57cff6dcfd633f, execution 58487e51e68ecf62b6018b7b33633049b0b52874, staged Node SHA 9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a, counts 3123/225/207/292383/586, and shared-stage archive SHA ea1397241c0077001ee7ae13f5385006161d2c73b627242d063067e4aa3297e4. currentHead is a required full 40-hex config pin."
+    }
+  ],
+  "checks": {
+    "syntaxCommand": ".stage/node-runtime/bin/node --check /Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-pack-v2.mjs",
+    "syntaxExit": 0,
+    "packerExecuted": false,
+    "phaseFilesRead": false,
+    "packageOrAppInspected": false,
+    "processOrOsQueries": false,
+    "repoWrites": false
+  }
+}

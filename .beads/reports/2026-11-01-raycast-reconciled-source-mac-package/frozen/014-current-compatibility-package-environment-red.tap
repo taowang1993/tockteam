@@ -1,0 +1,32 @@
+node:fs:484
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs'
+    at readFileSync (node:fs:484:20)
+    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-environment.test.mjs:9:14
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs'
+}
+
+Node.js v24.20.0
+✖ work/current-compatibility-package-environment.test.mjs (97.153209ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.206833
+
+✖ failing tests:
+
+test at work/current-compatibility-package-environment.test.mjs:1:1
+✖ work/current-compatibility-package-environment.test.mjs (97.153209ms)
+  'test failed'

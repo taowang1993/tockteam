@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "preparedAt": "2026-10-31T16:19:00.673Z",
+  "sourceHead": "58487e51e68ecf62b6018b7b33633049b0b52874",
+  "baseline": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-baseline.json.gz",
+    "bytes": 10745271,
+    "sha256": "3863324968c0adf7105e59742b19c5a4e96e9499f52050e7d9406239a514acb7",
+    "rawBytes": 82924187,
+    "rawSha256": "31ff7d3dc38a4b2bd98d58fae2ce882e77bcbd1afcbe5ce618698dae6c8d6035"
+  },
+  "originalDriver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs",
+    "sha256": "1752a596c057350b8ef426f29844d2cd289c523109b53c4cdc285f97f831286c"
+  },
+  "sourcePack": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-postbuild-pack.json.gz",
+    "sha256": "39e272859fe353e7ad45c7b405785bdb8d53ecb806ea359765fc4f2dc8053242"
+  },
+  "sharedStage": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/build-after.json.gz",
+    "sha256": "ea1397241c0077001ee7ae13f5385006161d2c73b627242d063067e4aa3297e4"
+  },
+  "driver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-driver.mjs",
+    "bytes": 28446,
+    "sha256": "8aab601d838d1fbaa40ef4bda01725bc2ed5ac15f3dc198ec5cdb2604026eeb2"
+  },
+  "replacements": [
+    {
+      "from": "import { execFileSync } from 'node:child_process'",
+      "to": "import { execFileSync, spawnSync } from 'node:child_process'"
+    },
+    {
+      "from": "import { basename, dirname, join, relative, resolve } from 'node:path'",
+      "to": "import { basename, dirname, join, posix, relative, resolve } from 'node:path'"
+    },
+    {
+      "from": "const work = process.env.TOCKTEAM_CONTROLS_BUILD_ROOT",
+      "to": "const work = process.env.TOCKTEAM_RECONCILED_PACKAGE_ROOT"
+    },
+    {
+      "from": "current-compatibility-build-v2-driver.mjs'",
+      "to": "current-compatibility-package-driver.mjs'"
+    },
+    {
+      "from": "current-compatibility-build-v2-supervisor.mjs'",
+      "to": "current-compatibility-package-supervisor.mjs'"
+    },
+    {
+      "from": "const archivePath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-baseline.json.gz'",
+      "to": "const archivePath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-baseline.json.gz'"
+    },
+    {
+      "from": "const archiveSha256 = '487b2523864c62a3a2ce535285ea3a4047b665f92600bf5349b3bb593fcee8df'",
+      "to": "const archiveSha256 = '3863324968c0adf7105e59742b19c5a4e96e9499f52050e7d9406239a514acb7'"
+    },
+    {
+      "from": ".beads/reports/2026-10-31-raycast-compatibility-reconciliation/compatibility-ledger.json",
+      "to": ".beads/reports/2026-11-01-raycast-reconciled-source-mac-build/compatibility-ledger.json"
+    },
+    {
+      "from": "TOCKTEAM_CONTROLS_BUILD_ROOT is required",
+      "to": "TOCKTEAM_RECONCILED_PACKAGE_ROOT is required"
+    },
+    {
+      "from": "/^raycast-controls-build\\.noindex-",
+      "to": "/^raycast-reconciled-package\\.noindex-"
+    },
+    {
+      "from": "const ledgerBytes = readFileSync(ledgerPath)",
+      "to": "assert.equal(ledgerPin.sha256, '71b70cc0bcfebc71fb6b33a070dc00a96b62e00f6d68a96bca8522530e6f0482', 'Require the published current CPU ledger')\n  const ledgerBytes = readFileSync(ledgerPath)"
+    },
+    {
+      "from": "input.push(pinFile(driverPath, `external:${driverPath}`), pinFile(supervisorPath, `external:${supervisorPath}`), pinFile(custodyPath, `external:${custodyPath}`))",
+      "to": "input.push(...[driverPath, supervisorPath, custodyPath, projectionPath, archivePath, ...policyPaths].map(path => pinFile(path, `external:${path}`)))"
+    }
+  ],
+  "copiedReconciliation": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/reconcile-menu-snapshot-package-20261030.mjs",
+    "sha256": "82a2c998bd16a70d563a8c1ac5b37c73af3aa7d32dd78f4e7bd0a828f3201e3f",
+    "start": 8853,
+    "end": 15822,
+    "spanSha256": "405293fff7f050ce1eeeceb59d3285cc653ce420a9289138ca8e518a7f3b7fb1"
+  },
+  "ownerCreated": false,
+  "filesystemInventoried": false,
+  "processQueried": false,
+  "packageExecuted": false,
+  "appLaunched": false
+}

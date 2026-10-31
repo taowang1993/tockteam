@@ -1,0 +1,122 @@
+{
+  "phase": "package",
+  "startedAt": "2026-10-31T16:34:48.964Z",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "driver": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs",
+  "work": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm",
+  "owner": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm",
+    "dev": 16777234,
+    "ino": 520593187,
+    "uid": 501,
+    "head": "9e209e0971916f970148d7c0bfbdc202f67d6f29"
+  },
+  "homePreserved": true,
+  "preflightCensusPassed": true,
+  "tmp": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-tmp.noindex-45717-1793464489002",
+  "tmpIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-tmp.noindex-45717-1793464489002",
+    "dev": 16777234,
+    "ino": 520593446,
+    "uid": 501
+  },
+  "rootPid": 45743,
+  "observed": [
+    {
+      "pid": 45743,
+      "parent": 45717,
+      "group": 45743,
+      "uid": 501,
+      "birth": "Sun Nov 1 00:34:49 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs package"
+    },
+    {
+      "pid": 46904,
+      "parent": 45743,
+      "group": 45743,
+      "uid": 501,
+      "birth": "Sun Nov 1 00:35:18 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/raycast-private-mac-package.mjs"
+    },
+    {
+      "pid": 46920,
+      "parent": 46904,
+      "group": 45743,
+      "uid": 501,
+      "birth": "Sun Nov 1 00:35:18 2026",
+      "command": "git status --porcelain"
+    },
+    {
+      "pid": 46923,
+      "parent": 46920,
+      "group": 45743,
+      "uid": 501,
+      "birth": "Sun Nov 1 00:35:18 2026",
+      "command": "/opt/homebrew/opt/git/libexec/git-core/git status --porcelain=2"
+    },
+    {
+      "pid": 49855,
+      "parent": 46904,
+      "group": 45743,
+      "uid": 501,
+      "birth": "Sun Nov 1 00:36:35 2026",
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/pnpm/bin/pnpm.cjs --filter . deploy --prod --legacy /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/app-input"
+    },
+    {
+      "pid": 51908,
+      "parent": 46904,
+      "group": 45743,
+      "uid": 501,
+      "birth": "Sun Nov 1 00:37:29 2026",
+      "command": "/usr/bin/codesign --force --deep --sign - --timestamp=none /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app"
+    },
+    {
+      "pid": 53880,
+      "parent": 46904,
+      "group": 45743,
+      "uid": 501,
+      "birth": "Sun Nov 1 00:38:23 2026",
+      "command": "/usr/bin/codesign --verify --deep --strict /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app"
+    },
+    {
+      "pid": 60256,
+      "parent": 45743,
+      "group": 45743,
+      "uid": 501,
+      "birth": "Sun Nov 1 00:41:12 2026",
+      "command": "/usr/bin/codesign --verify --deep --strict /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app"
+    },
+    {
+      "pid": 63268,
+      "parent": 45743,
+      "group": 45743,
+      "uid": 501,
+      "birth": "Sun Nov 1 00:42:32 2026",
+      "command": "/usr/bin/codesign --display --verbose=4 /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app"
+    }
+  ],
+  "unresolvedOwnership": [],
+  "childTerminal": {
+    "code": 0,
+    "signal": null
+  },
+  "childClosed": true,
+  "remainingOwned": [],
+  "unownedMarkerMatches": [],
+  "unownedGroupMatches": [],
+  "finalCensusPassed": true,
+  "processCleanupPassed": true,
+  "tmpCleanup": {
+    "removed": true
+  },
+  "cleanupPassed": true,
+  "cleanupFinishedAt": "2026-10-31T16:43:31.318Z",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "checkPassed": true,
+  "terminalInspectionPassed": true,
+  "failures": [],
+  "endedAt": "2026-10-31T16:43:31.393Z"
+}

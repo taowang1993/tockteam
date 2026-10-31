@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "executionHead": "9e209e0971916f970148d7c0bfbdc202f67d6f29",
+  "sourceBuildHead": "58487e51e68ecf62b6018b7b33633049b0b52874",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm",
+  "packageWork": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app",
+  "counts": {
+    "inputs": 3123,
+    "distEntries": 225,
+    "distFiles": 207,
+    "stageEntries": 292383,
+    "electronEntries": 586,
+    "capturedActorRows": 11
+  },
+  "phases": [
+    {
+      "phase": "before",
+      "startedAt": "2026-10-31T16:33:34.120Z",
+      "endedAt": "2026-10-31T16:34:03.924Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "cleanupPassed": true,
+      "terminalInspectionPassed": true,
+      "temporaryRootRemoved": true,
+      "homePreserved": true,
+      "securityAgentObserved": false,
+      "capturedActorRows": 1,
+      "result": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/before-result.json",
+        "bytes": 1896,
+        "sha256": "ad34c19cbf39c30252092290433ed98bf9e05639390bf4d248f511839213d398"
+      },
+      "observedCommands": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs before"
+      ]
+    },
+    {
+      "phase": "package",
+      "startedAt": "2026-10-31T16:34:48.964Z",
+      "endedAt": "2026-10-31T16:43:31.393Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "cleanupPassed": true,
+      "terminalInspectionPassed": true,
+      "temporaryRootRemoved": true,
+      "homePreserved": true,
+      "securityAgentObserved": false,
+      "capturedActorRows": 9,
+      "result": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-result.json",
+        "bytes": 4300,
+        "sha256": "48f40fc70801c1ff9c96ef5b46a05e3b463531b5e1c07f08826b196ff013b4a7"
+      },
+      "observedCommands": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs package",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/scripts/raycast-private-mac-package.mjs",
+        "git status --porcelain",
+        "/opt/homebrew/opt/git/libexec/git-core/git status --porcelain=2",
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/projects/tockteam/node_modules/pnpm/bin/pnpm.cjs --filter . deploy --prod --legacy /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/app-input",
+        "/usr/bin/codesign --force --deep --sign - --timestamp=none /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app",
+        "/usr/bin/codesign --verify --deep --strict /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app",
+        "/usr/bin/codesign --verify --deep --strict /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app",
+        "/usr/bin/codesign --display --verbose=4 /Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app"
+      ]
+    },
+    {
+      "phase": "after",
+      "startedAt": "2026-10-31T16:45:52.295Z",
+      "endedAt": "2026-10-31T16:46:50.333Z",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "cleanupPassed": true,
+      "terminalInspectionPassed": true,
+      "temporaryRootRemoved": true,
+      "homePreserved": true,
+      "securityAgentObserved": false,
+      "capturedActorRows": 1,
+      "result": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after-result.json",
+        "bytes": 1892,
+        "sha256": "4701e3f53f29bfd32bfd19427dfef856b37a46ef63f7c77efef35a49a296c2a8"
+      },
+      "observedCommands": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs after"
+      ]
+    }
+  ],
+  "snapshots": {
+    "before": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/before.json",
+      "bytes": 83040692,
+      "sha256": "14a3930ea9e2084fd381f55278611af4026727bb0e01922aebf7fe39df4b7cda"
+    },
+    "package": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package.json",
+      "bytes": 572309,
+      "sha256": "20e458d73d80e42adc1621711c68817f260b505be375af73e9a810a6e2b46e9e"
+    },
+    "after": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after.json",
+      "bytes": 83040985,
+      "sha256": "3b7a8fc2c1eb8f97a391fc9b3aefc6fdb59bc6da2eb98e48d4a38e75f9c63ab5"
+    }
+  },
+  "inputsUnchanged": true,
+  "distUnchanged": true,
+  "stageUnchanged": true,
+  "nodeUnchanged": true,
+  "electronUnchanged": true,
+  "packageBundleUnchanged": true,
+  "node": {
+    "path": ".stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "mode": 33261
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "e66a87c74f09b6683fad76fbff943dab6662732cfe870e503fbd7c52c16f3a95",
+    "files": 233157,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3101896483
+  },
+  "appInput": {
+    "label": "declared npm projection",
+    "entries": 163,
+    "files": 156,
+    "bytes": 47100313,
+    "treeSha256": "7862865f3a21648990458abf16e9e20f4381a445cd546b861537d30a5c5b5972"
+  },
+  "completeDeploySource": {
+    "label": "complete deploy-source dist",
+    "entries": 225,
+    "files": 207,
+    "bytes": 66642672,
+    "treeSha256": "7e9cc8d77b862aaac1f15ea36c63cd27164e96e359bc92f518ed4c3b34eeec0a"
+  },
+  "privateStage": {
+    "label": "private copied stage",
+    "entries": 292383,
+    "files": 232813,
+    "bytes": 2626559813,
+    "treeSha256": "1329f918fa7fd2b5db0a7666c883dd512723283b06853d424a5ff27bad586eb0"
+  },
+  "shippedFiles": 149,
+  "physicalUnpackedFiles": 72,
+  "extraResourceProofRows": 7,
+  "resourceExclusion": {
+    "source": {
+      "path": ".stage/node-runtime/lib/node_modules/pnpm/dist/node_modules/undici/lib/llhttp/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 33188
+    },
+    "policyFiles": [
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/platformPackager.js",
+        "bytes": 36232,
+        "sha256": "70cfafee4176a4931ee839159f2b6f9c3a15a20e32c520a7c43cbe17e57697bd"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/fileMatcher.js",
+        "bytes": 13010,
+        "sha256": "fb3f2039238d502a84eb1a465c77e14115d79c64d0069a30dc6cd65409e28c10"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/builder-util@26.15.3_supports-color@7.2.0/node_modules/builder-util/out/fs.js",
+        "bytes": 11743,
+        "sha256": "69c433388691bb4dde009f5d50f9650aeaa600ce4d8340c971ac3de98d6afa51"
+      }
+    ],
+    "reason": "The pinned copy policy omits this exact zero-byte .gitkeep marker; all other runtime entries compare strictly."
+  },
+  "assets": 66,
+  "assetsVerified": true,
+  "noticesVerified": true,
+  "signature": {
+    "stdout": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-signature.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 33152
+    },
+    "stderr": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-signature.stderr",
+      "bytes": 969,
+      "sha256": "81d48801005d323ea5e0f429d168e868664fd358dfc472f5037d2628e28cad8d",
+      "mode": 33152
+    },
+    "adHoc": true
+  },
+  "packageConfiguration": {
+    "registry": "https://registry.npmjs.org/",
+    "configFiles": [
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package.npmrc",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 33152
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-global.npmrc",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 33152
+      }
+    ],
+    "privateCacheAndStore": true,
+    "ambientRegistryAuthAndNodePreloadsRemoved": true
+  },
+  "privatePackageBuilt": true,
+  "staticPackageAdmissionPassed": true,
+  "appLaunched": false,
+  "installed": false,
+  "addonLoaded": false,
+  "visualAcceptance": false,
+  "nativeAcceptance": false,
+  "providerAcceptance": false,
+  "wholeRootAcceptance": false,
+  "sourceIndexComplete": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false,
+  "dependenciesSealed": false,
+  "qualifications": [
+    "Captured actor rows describe observed ownership, not exhaustive global-process proof.",
+    "The creator preserves HOME; its nested Node package-manager subprocess uses the existing helper private HOME. No Electron process was launched.",
+    "Public npm reads and trusted build tools ran; no extension bundle or product native addon was loaded.",
+    "The exact zero-byte .gitkeep marker omission follows the pinned builder copy policy; all other runtime rows compare strictly."
+  ]
+}

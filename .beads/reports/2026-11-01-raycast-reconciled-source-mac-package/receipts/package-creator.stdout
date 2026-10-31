@@ -1,0 +1,27 @@
+{"phase":"copying-private-runtime","work":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq"}
+{"phase":"preparing-private-package-input","work":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq"}
+[WARN] Shared workspace lockfile detected but configuration forces legacy deploy implementation.
+Packages are cloned from the content-addressable store to the virtual store.
+  Content-addressable store is at: /Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/package-pnpm-store/v11
+  Virtual store is at:             ../app-input/node_modules/.pnpm
+? Verifying lockfile against supply-chain policies (1204 entries)...
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 41, reused 0, downloaded 9, added 0
+Progress: resolved 73, reused 0, downloaded 51, added 0
+[WARN] 1 deprecated subdependencies found: lodash.isequal@4.5.0
+.                                        |  +85 +++++++++
+Progress: resolved 85, reused 0, downloaded 84, added 46
+Progress: resolved 85, reused 0, downloaded 85, added 85, done
+✓ Lockfile passes supply-chain policies (1204 entries in 12.2s)
+{"phase":"packaging-and-ad-hoc-signing","work":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq"}
+  • electron-builder  version=26.15.3 os=25.6.0
+  • Specified application directory equals to project dir — superfluous or wrong configuration  appDirectory=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/app-input
+  • detected workspace root for project using packageManager field  pm=pnpm config=pnpm@11.21.0 resolved=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/app-input projectDir=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/app-input
+  • skipped dependencies rebuild  reason=npmRebuild is set to false
+  • packaging       platform=darwin arch=arm64 electron=42.3.0 appOutDir=.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64
+  • using custom unpacked Electron distribution  electronDist=node_modules/electron/dist
+  • copying unpacked Electron  source=/Users/taowang/projects/tockteam/node_modules/electron/dist/Electron.app destination=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/Electron.app
+  • searching for node modules  pm=pnpm searchDir=/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/app-input
+  • duplicate dependency references  dependencies=["micromark-util-decode-numeric-character-reference@2.0.2","micromark-util-normalize-identifier@2.0.1","micromark-factory-space@2.0.1","micromark-util-character@2.1.1","micromark-util-chunked@2.0.1","micromark-util-resolve-all@2.0.1","micromark-util-subtokenize@2.1.0","micromark-util-classify-character@2.0.1"]
+  • skipped macOS code signing  reason=identity explicitly is set to null
+{"phase":"package-ready","work":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq","result":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/result.json","executable":"/Users/taowang/projects/tockteam/.cache/raycast-private-mac-package.noindex-mT8qnq/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"}

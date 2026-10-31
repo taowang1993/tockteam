@@ -1,0 +1,14 @@
+✔ Preserves HOME and leaves the caller environment unchanged (0.450042ms)
+✔ Removes Node preload and Electron mode overrides (0.076709ms)
+✔ Removes ambient registry, package-manager home and auth overrides (0.068416ms)
+✔ Uses the public registry and disables package scripts and version management (0.052375ms)
+✔ Uses fixed private configuration, cache and store paths (0.056292ms)
+✔ Forces ad-hoc signing and prevents ambient hard-link mode (0.049791ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.070875

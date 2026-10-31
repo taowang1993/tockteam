@@ -1,0 +1,209 @@
+{
+  "purpose": "Read-only current CPU baseline and package-tool comparison before creating a fresh owner",
+  "head": "9e209e0971916f970148d7c0bfbdc202f67d6f29",
+  "sourceBuildHead": "58487e51e68ecf62b6018b7b33633049b0b52874",
+  "baselineRawSha256": "31ff7d3dc38a4b2bd98d58fae2ce882e77bcbd1afcbe5ce618698dae6c8d6035",
+  "distEntries": 225,
+  "stageEntries": 292383,
+  "node": {
+    "path": ".stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "mode": 33261
+  },
+  "currentLedger": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-reconciled-source-mac-build/compatibility-ledger.json",
+    "bytes": 856993,
+    "sha256": "71b70cc0bcfebc71fb6b33a070dc00a96b62e00f6d68a96bca8522530e6f0482",
+    "mode": 33188
+  },
+  "declaredSourcePinsChecked": 1057,
+  "proofPins": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs",
+      "bytes": 31294,
+      "sha256": "6cf2fd09e4767996f5c75d67e8f62dd1087d1302ec314e4212fc2f7d0b031044",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-supervisor.mjs",
+      "bytes": 21603,
+      "sha256": "9f1ed90837d3d7e4419839f339c03b637e3c4ad0192d3151e1237f07477d69dd",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-projection.mjs",
+      "bytes": 4307,
+      "sha256": "9dc29117f37fd475f8aa93b9bb1fbec85e5e9a5abea72e4933c58468f2b44ac9",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-pre-owner-check.mjs",
+      "bytes": 7812,
+      "sha256": "6d4d0e3b5238fcfac1cbbb0cd75efb8bbcb3e3f7f444007d9d434803aeee0ace",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-prelaunch-review.md",
+      "bytes": 9452,
+      "sha256": "1580804047e720daf150ea906d96604582eb4603d054c9416440b0acc623ef7d",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-driver-preparation.json",
+      "bytes": 4297,
+      "sha256": "a9f34ba6578c75c158fe1a8d368099a2954ee149bc043929ac94383ad05d8e08",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v2-preparation.json",
+      "bytes": 3062,
+      "sha256": "1a023a926f406927c5a3ca355356b12d2036e1748cad3e214395d931fd10a94c",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-mechanical-preparation.json",
+      "bytes": 5679,
+      "sha256": "f5408008dd18a5ea0e5aa07c25a147fb4fab384a52e007dcb568150b7dfffd5f",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-path-inventory.md",
+      "bytes": 11997,
+      "sha256": "fed8765426d6e12095356c01920a646a9dfa94e6cc0b85c2773f0b5f5a5cc3aa",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-parsing.test.mjs",
+      "bytes": 2367,
+      "sha256": "b78cc0552471838a94bb7e22b857a57d4906d9fe80589dbf8e36f5891dcc464a",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-parsing-red.tap",
+      "bytes": 700,
+      "sha256": "80aaf8fc373e92d1dd68d8bc6a06de98380abf0048ebe534b8cd64aebbe9d335",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-projection-root-check.json",
+      "bytes": 40,
+      "sha256": "87c4e6e73b5286775ef9aa67ccd8c286de8b399e86624e67e58780090999c80e",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-environment.test.mjs",
+      "bytes": 3602,
+      "sha256": "06ad1679cf16ecbf5ecad1ad224989f8590d48bac951a12cc99e3efc9880cb1d",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-environment-red.tap",
+      "bytes": 1156,
+      "sha256": "984b2e8f8cdab6bda25aa0a92bcc9ad9a0c16bcbbc192c3f888cd76f34bd0b4c",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-environment-green.tap",
+      "bytes": 582,
+      "sha256": "0f3b1f6ddab960d46f3ff35e8d4c55e816be88afc126e1f1df07162b507a4a28",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-preparation.json",
+      "bytes": 8503,
+      "sha256": "9f7378a9d8258c069c1af283816c71d9a70263023efc90bd4f77378052fb8c07",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-baseline.json.gz",
+      "bytes": 10745271,
+      "sha256": "3863324968c0adf7105e59742b19c5a4e96e9499f52050e7d9406239a514acb7",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-reconciled-source-mac-build/compatibility-ledger.json",
+      "bytes": 856993,
+      "sha256": "71b70cc0bcfebc71fb6b33a070dc00a96b62e00f6d68a96bca8522530e6f0482",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/platformPackager.js",
+      "bytes": 36232,
+      "sha256": "70cfafee4176a4931ee839159f2b6f9c3a15a20e32c520a7c43cbe17e57697bd",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/fileMatcher.js",
+      "bytes": 13010,
+      "sha256": "fb3f2039238d502a84eb1a465c77e14115d79c64d0069a30dc6cd65409e28c10",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/builder-util@26.15.3_supports-color@7.2.0/node_modules/builder-util/out/fs.js",
+      "bytes": 11743,
+      "sha256": "69c433388691bb4dde009f5d50f9650aeaa600ce4d8340c971ac3de98d6afa51",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/electron/ElectronFramework.js",
+      "bytes": 12986,
+      "sha256": "4c3c4657a77736c3c81f074d70ead251d2e99d4fab1f81ad23c3d96bb1daefa0",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder/out/index.js",
+      "bytes": 3372,
+      "sha256": "88bdbc15527e0345b44c9a92a6e2ae53f18ba182f383ef0b26a51befdda5e18e",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/index.js",
+      "bytes": 6503,
+      "sha256": "4e0e1049e5018fae804b082318cd4546d600b0b6a09f191537f6bb0f9ad774be",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/builder-util@26.15.3_supports-color@7.2.0/node_modules/builder-util/out/util.js",
+      "bytes": 24093,
+      "sha256": "83ef1efb33f18337c52d70f5413182da064e7b2e5a3fe3f3a5dbb9b0e4018e76",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/package.json",
+      "bytes": 2349,
+      "sha256": "d0ffe394c8507f627cca00d09c690467efd8138e78474330631c3b200aa2c56f",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/pnpm@11.21.0/node_modules/pnpm/bin/pnpm.cjs",
+      "bytes": 105,
+      "sha256": "67b035e322203961795e8e34ca63a08c37a4386eda94107fb3d28f3246d882ad",
+      "mode": 33188
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/package.json",
+      "bytes": 725,
+      "sha256": "75391e54038ce5fd1006aa602057d09cc8fcef670b81e406c8e98cd3bea35bee",
+      "mode": 33188
+    }
+  ],
+  "electron": {
+    "entries": 586,
+    "treeSha256": "b1e1533f0aa81b35fa8e445076b484c2264349ec0213babc1aed44c2b609f334"
+  },
+  "distBaselineMatched": true,
+  "completeStageBaselineMatched": true,
+  "inventoryFunctionsByteIdenticalToReviewedDriver": true,
+  "ownerCreated": false,
+  "processCensus": false,
+  "productBuild": false,
+  "packageExecuted": false,
+  "appLaunched": false
+}

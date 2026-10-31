@@ -1,0 +1,18 @@
+{
+  "phase": "after",
+  "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "driver": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs",
+  "pid": 65721,
+  "group": 65721,
+  "uid": 501,
+  "birth": "Sun Nov 1 00:45:52 2026",
+  "startedAt": "2026-10-31T16:45:52.295Z",
+  "tmp": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after-tmp.noindex-65695-1793465152337",
+  "tmpIdentity": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-reconciled-package.noindex-NoAhNm/after-tmp.noindex-65695-1793465152337",
+    "dev": 16777234,
+    "ino": 521191638,
+    "uid": 501
+  },
+  "homePreserved": true
+}

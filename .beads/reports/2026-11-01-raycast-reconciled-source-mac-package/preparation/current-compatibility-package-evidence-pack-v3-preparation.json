@@ -1,0 +1,25 @@
+{
+  "version": 3,
+  "source": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-pack-v2.mjs",
+    "sha256": "9080193fe68b349f885c643ef76a1335cf61c1d31feffb85eaf5bd3c48d42ae7"
+  },
+  "output": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-evidence-pack-v3.mjs",
+    "bytes": 21708,
+    "sha256": "041f2dbf25cf489389bc1c3cda82dd08f64c96c0831a97d9b589877809ba04ed"
+  },
+  "edits": [
+    [
+      "assert.equal(launched.node, atPath(atPath(snapshotValues.before.value, config.fields.node, 'before Node'), '/path', 'Node path'))",
+      "assert.equal(launched.node, config.stagedNode.path)"
+    ],
+    [
+      "  assert.equal(result.rootPid, launched.pid, `${phase} result root PID`)",
+      "  assert.equal(result.rootPid, launched.pid, `${phase} result root PID`)\n  assert.equal(launched.homePreserved, true, `${phase} launch HOME state`)\n  assert.equal(result.owner.head, config.expected.currentHead, `${phase} owner HEAD`)"
+    ]
+  ],
+  "reason": "The launch receipt names the absolute executable path; the snapshot Node label is repository-relative. Validate against the exact absolute staged-Node pin instead, and explicitly check launch HOME/owner HEAD.",
+  "packerExecuted": false,
+  "rawPhaseBytesChanged": false
+}

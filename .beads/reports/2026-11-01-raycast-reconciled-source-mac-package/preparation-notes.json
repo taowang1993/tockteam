@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "actualPhases": {
+    "before": 0,
+    "package": 0,
+    "after": 0,
+    "reruns": 0
+  },
+  "staticDraftCorrections": "Unused packer drafts had receipt-shape assumptions corrected before execution; the copier draft had numeric byte metadata and report identifier corrected before execution. Original drafts are retained.",
+  "packerFailure": {
+    "version": 4,
+    "exitCode": 1,
+    "rawLog": "current-compatibility-package-evidence-invocation.log",
+    "outputsCreated": false,
+    "correction": "Use readPin(...).pin.sha256, not readPin(...).sha256.",
+    "finalVersion": 5,
+    "finalExitCode": 0
+  },
+  "fixtures": {
+    "environmentInitial": "Missing-v3-file fixture failure, not product RED; final6pass.",
+    "parser": "All7 passed; misleading parsing-red.tap filename retained."
+  },
+  "knownRawLogLimitation": "One initial mechanical span-assertion tool output was not retained as a standalone file. The child could not recover the exact original tool output from its remaining context; it was not reconstructed. The two resulting files were independently byte-compared before acceptance. All actual phase receipts and the later packer failure are preserved exactly.",
+  "remainingActualAcceptance": {
+    "app": false,
+    "native": false,
+    "visual": false,
+    "installed": false,
+    "provider": false,
+    "human": false,
+    "fullGoal": false
+  }
+}

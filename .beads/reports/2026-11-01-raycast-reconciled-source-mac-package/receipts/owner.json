@@ -1,0 +1,47 @@
+{
+  "head": "9e209e0971916f970148d7c0bfbdc202f67d6f29",
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "sourceBuildHead": "58487e51e68ecf62b6018b7b33633049b0b52874",
+  "createdAt": "2026-10-31T16:33:25.109Z",
+  "dev": 16777234,
+  "ino": 520593187,
+  "uid": 501,
+  "preflight": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-pre-owner-check.json",
+    "bytes": 9337,
+    "sha256": "8113d87213284f6dd3a8061ea04820d8cf5747e54be139bc748d08323ee30d67",
+    "mode": 33152
+  },
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-create-owner.mjs",
+    "bytes": 4932,
+    "sha256": "dcc84a294f122ae24994bd05058054124f87e262311dffb11b05fd3c06f8f93d",
+    "mode": 33188
+  },
+  "tools": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-driver.mjs",
+      "bytes": 31294,
+      "sha256": "6cf2fd09e4767996f5c75d67e8f62dd1087d1302ec314e4212fc2f7d0b031044",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-v3-supervisor.mjs",
+      "bytes": 21603,
+      "sha256": "9f1ed90837d3d7e4419839f339c03b637e3c4ad0192d3151e1237f07477d69dd",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "mode": 33152
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-package-projection.mjs",
+      "bytes": 4307,
+      "sha256": "9dc29117f37fd475f8aa93b9bb1fbec85e5e9a5abea72e4933c58468f2b44ac9",
+      "mode": 33152
+    }
+  ]
+}
