@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "purpose": "CPU-build preparation artifacts only; no driver, supervisor, owner-root, process-census, or build phase was run",
+  "parentTask": ".10.5.12.5",
+  "repository": "/Users/taowang/projects/tockteam",
+  "baseline": {
+    "sourceHead": "f71f447db6f397723c7f97917be4acb942a5b53f",
+    "inventoriesArchive": {
+      "path": ".beads/reports/2026-10-31-raycast-ownership-mac-build/inventories.json.gz",
+      "bytes": 323034,
+      "sha256": "2facf87c293fb2f6c1ef5193366a413d0f6295ef813459bc93c9d2f083af8e1a"
+    },
+    "sharedStageArchive": {
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/build-after.json.gz",
+      "bytes": 11089386,
+      "sha256": "ea1397241c0077001ee7ae13f5385006161d2c73b627242d063067e4aa3297e4"
+    },
+    "proof": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-31-raycast-ownership-mac-build/proof.json",
+      "bytes": 7135,
+      "sha256": "e98d0a416ba25ea232a46978d9494b87a702822722cf9a4d3cd69e49ad29f098",
+      "counts": {
+        "inputs": 3109,
+        "distEntries": 225,
+        "distFiles": 207,
+        "stageEntries": 292383,
+        "observedActors": 17
+      }
+    },
+    "stagedNode": {
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    "reconstructedSnapshot": {
+      "head": "f71f447db6f397723c7f97917be4acb942a5b53f",
+      "bytes": 82923790,
+      "sha256": "8cb289127213ca9e331669218e016e6faa18a5d85ddb2789dd3abf2ff7fd8943",
+      "counts": {
+        "inputs": 3109,
+        "dist": 225,
+        "stage": 292383
+      }
+    },
+    "outputArchive": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-baseline.json.gz",
+      "bytes": 10745103,
+      "sha256": "487b2523864c62a3a2ce535285ea3a4047b665f92600bf5349b3bb593fcee8df"
+    },
+    "proofCounts": {
+      "inputs": 3109,
+      "distEntries": 225,
+      "distFiles": 207,
+      "stageEntries": 292383,
+      "observedActors": 17
+    }
+  },
+  "oldPins": {
+    "sourceScripts": {
+      "reconstruction": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-reconstruct-baseline.mjs",
+        "bytes": 5532,
+        "sha256": "f7106175855c2373fb87036c65c88a4ab2955b1829ed0dfa9eb0a9cbe4aabe4b"
+      },
+      "driver": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-driver.mjs",
+        "bytes": 13070,
+        "sha256": "151cc215a5ec60d280d5c299eab6532b861f4ad8fcd3fccf24777e3740d5c780"
+      },
+      "supervisor": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor.mjs",
+        "bytes": 21234,
+        "sha256": "1877e33ae9d7836322bbc81412cc5541b607303b00e19185551439a179e26dd4"
+      },
+      "custody": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-process-custody.mjs",
+        "bytes": 3905,
+        "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+      }
+    },
+    "priorDriverBindings": {
+      "baselineArchiveSha256": "c9c77ca4ea81b59d5878be4aa3056d722c2afc7c125c7966df9e51493da0b970",
+      "baselineSourceHead": "39545c7a5fa0a2851e38d406a67412a398f9b65d",
+      "ledgerPath": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json"
+    },
+    "priorReconstructionPins": {
+      "inventorySha256": "992fb4005098f7355bd28a728d959eb9ccac11b67788f5a2360cd081335c2a7f",
+      "sourceHead": "39545c7a5fa0a2851e38d406a67412a398f9b65d",
+      "rawBytes": 82921839,
+      "rawSha256": "805026e6b70267a251a9ee29e931fa9d2cf81130756c31ce90187058ce591017",
+      "counts": {
+        "inputs": 3097,
+        "dist": 225,
+        "stage": 292383
+      }
+    }
+  },
+  "newPins": {
+    "reconstruction": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-reconstruct-baseline.mjs",
+        "bytes": 5532,
+        "sha256": "f7106175855c2373fb87036c65c88a4ab2955b1829ed0dfa9eb0a9cbe4aabe4b"
+      },
+      "prepared": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-reconstruct-baseline.mjs",
+        "bytes": 5603,
+        "sha256": "8b80d4a9d7542e3a4d73fa7a382998aca77ed336a5ed32390526ec3594b2da18"
+      },
+      "prescribedReplacementCount": 9,
+      "exactReplacementList": [
+        {
+          "from": "const reportPath = '.beads/reports/2026-10-31-raycast-controls-mac-build'",
+          "to": "const reportPath = '.beads/reports/2026-10-31-raycast-ownership-mac-build'"
+        },
+        {
+          "from": "const outputPath = resolve(work, 'ownership-build-baseline.json.gz')",
+          "to": "const outputPath = resolve(work, 'current-compatibility-build-baseline.json.gz')"
+        },
+        {
+          "from": "const receiptPath = resolve(work, 'ownership-build-baseline-reconstruction-receipt.json')",
+          "to": "const receiptPath = resolve(work, 'current-compatibility-build-baseline-reconstruction-receipt.json')"
+        },
+        {
+          "from": "inventory: '992fb4005098f7355bd28a728d959eb9ccac11b67788f5a2360cd081335c2a7f'",
+          "to": "inventory: '2facf87c293fb2f6c1ef5193366a413d0f6295ef813459bc93c9d2f083af8e1a'"
+        },
+        {
+          "from": "head: '39545c7a5fa0a2851e38d406a67412a398f9b65d'",
+          "to": "head: 'f71f447db6f397723c7f97917be4acb942a5b53f'"
+        },
+        {
+          "from": "counts: Object.freeze({ inputs: 3097, dist: 225, stage: 292383 }),",
+          "to": "counts: Object.freeze({ inputs: 3109, dist: 225, stage: 292383 }),\n  proofCounts: Object.freeze({ inputs: 3109, distEntries: 225, distFiles: 207, stageEntries: 292383, observedActors: 17 }),"
+        },
+        {
+          "from": "afterBytes: 82921839,",
+          "to": "afterBytes: 82923790,"
+        },
+        {
+          "from": "afterSha256: '805026e6b70267a251a9ee29e931fa9d2cf81130756c31ce90187058ce591017',",
+          "to": "afterSha256: '8cb289127213ca9e331669218e016e6faa18a5d85ddb2789dd3abf2ff7fd8943',"
+        },
+        {
+          "from": "assert.deepEqual(proof.counts, { inputs: pins.counts.inputs, distEntries: pins.counts.dist, stageEntries: pins.counts.stage })",
+          "to": "assert.deepEqual(proof.counts, pins.proofCounts)"
+        }
+      ],
+      "exactForwardReconstruction": true,
+      "exactReverseRoundTrip": true
+    },
+    "driver": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-driver.mjs",
+        "bytes": 13070,
+        "sha256": "151cc215a5ec60d280d5c299eab6532b861f4ad8fcd3fccf24777e3740d5c780"
+      },
+      "prepared": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-driver.mjs",
+        "bytes": 13123,
+        "sha256": "c219e9acabce82d3a7afba5131ede350e84bc6d7af2b47052d9ecef6a20efc02"
+      },
+      "prescribedReplacementCount": 7,
+      "exactReplacementList": [
+        {
+          "from": "const driverPath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-driver.mjs'",
+          "to": "const driverPath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-driver.mjs'"
+        },
+        {
+          "from": "const supervisorPath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor.mjs'",
+          "to": "const supervisorPath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-supervisor.mjs'"
+        },
+        {
+          "from": "const custodyPath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-process-custody.mjs'",
+          "to": "const custodyPath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs'"
+        },
+        {
+          "from": "const archivePath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-baseline.json.gz'",
+          "to": "const archivePath = '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-baseline.json.gz'"
+        },
+        {
+          "from": "const archiveSha256 = 'c9c77ca4ea81b59d5878be4aa3056d722c2afc7c125c7966df9e51493da0b970'",
+          "to": "const archiveSha256 = '487b2523864c62a3a2ce535285ea3a4047b665f92600bf5349b3bb593fcee8df'"
+        },
+        {
+          "from": "const ledgerPath = join(repo, '.beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json')",
+          "to": "const ledgerPath = join(repo, '.beads/reports/2026-10-31-raycast-compatibility-reconciliation/compatibility-ledger.json')"
+        },
+        {
+          "from": "assert.equal(baseline.head, '39545c7a5fa0a2851e38d406a67412a398f9b65d')",
+          "to": "assert.equal(baseline.head, 'f71f447db6f397723c7f97917be4acb942a5b53f')"
+        }
+      ],
+      "exactForwardReconstruction": true,
+      "exactReverseRoundTrip": true
+    },
+    "supervisor": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor.mjs",
+        "bytes": 21234,
+        "sha256": "1877e33ae9d7836322bbc81412cc5541b607303b00e19185551439a179e26dd4"
+      },
+      "prepared": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-supervisor.mjs",
+        "bytes": 21258,
+        "sha256": "5732c2a2c956516ba5e4ea4ac42239b7ef477d10c322d9b22aedcfd829bd4649"
+      },
+      "prescribedReplacementCount": 2,
+      "exactReplacementList": [
+        {
+          "from": "import { createOwnedBuildProcessCustody } from './ownership-build-process-custody.mjs'",
+          "to": "import { createOwnedBuildProcessCustody } from './current-compatibility-build-process-custody.mjs'"
+        },
+        {
+          "from": "const driver = '/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-driver.mjs'",
+          "to": "const driver = '/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-driver.mjs'"
+        }
+      ],
+      "exactForwardReconstruction": true,
+      "exactReverseRoundTrip": true
+    },
+    "custody": {
+      "original": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-process-custody.mjs",
+        "bytes": 3905,
+        "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+      },
+      "prepared": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs",
+        "bytes": 3905,
+        "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+      },
+      "byteIdentical": true
+    },
+    "baselineArchive": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-baseline.json.gz",
+      "bytes": 10745103,
+      "sha256": "487b2523864c62a3a2ce535285ea3a4047b665f92600bf5349b3bb593fcee8df"
+    },
+    "sourceHead": "f71f447db6f397723c7f97917be4acb942a5b53f",
+    "ledgerPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-31-raycast-compatibility-reconciliation/compatibility-ledger.json"
+  },
+  "exactAlgorithmEquality": {
+    "reconstructionScriptPlusListedSubstitutions": true,
+    "driverPlusListedSubstitutions": true,
+    "supervisorPlusListedSubstitutions": true,
+    "custodyByteIdentical": true,
+    "custodyWriteCollisionPreserved": true
+  },
+  "syntaxChecks": {
+    "reconstruction": "passed: staged Node --check",
+    "driver": "passed: staged Node --check",
+    "supervisor": "passed: staged Node --check",
+    "custody": "passed: staged Node --check"
+  },
+  "preparationEvent": {
+    "action": "A second exclusive custody-copy attempt returned EEXIST because the byte-identical prepared custody file already existed.",
+    "handling": "The existing file was retained, compared byte-for-byte with the pinned original, and never overwritten."
+  },
+  "actions": {
+    "savedDataReconstructionRun": true,
+    "currentSourceTreeRead": false,
+    "processCensusRun": false,
+    "ownerRootCreated": false,
+    "driverRun": false,
+    "supervisorRun": false,
+    "productBuildRun": false,
+    "repositoryFilesWritten": false
+  },
+  "acceptance": {
+    "full": false,
+    "semantic": false,
+    "coverage": false,
+    "executionReadiness": false
+  }
+}

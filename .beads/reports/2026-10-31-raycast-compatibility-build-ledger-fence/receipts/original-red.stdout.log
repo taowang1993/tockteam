@@ -1,0 +1,122 @@
+✖ sourceInputs pins the ledger bytes, SHA-256, and mode as an input row (0.972917ms)
+✖ changing only ledger JSON bytes changes the input snapshot even when pin paths stay the same (0.95725ms)
+✖ sourceInputs rejects a declared source pin whose hash does not match measured bytes (0.491459ms)
+✖ sourceInputs rejects malformed or uppercase source pin hashes (0.458542ms)
+✖ sourceInputs does not admit a symlink as a declared source pin (0.492167ms)
+✖ sourceInputs does not admit a directory as a declared source pin (0.492ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144.818458
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:195:1
+✖ sourceInputs pins the ledger bytes, SHA-256, and mode as an input row (0.972917ms)
+  AssertionError [ERR_ASSERTION]: ledger path must appear in the snapshot
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:199:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:208:1
+✖ changing only ledger JSON bytes changes the input snapshot even when pin paths stay the same (0.95725ms)
+  AssertionError [ERR_ASSERTION]: ledger byte changes must change sourceInputs snapshots
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:215:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { path: '.stage/node-runtime/bin/node', bytes: 36, sha256: 'ed4bd1ae9c142c63bbed78c086c8f845240e869c1f78b987662d32d98a4aea1c', mode: 33188 }, { path: 'external:/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs', bytes: 22, sha256: '2620dbfcb1d853b4b27135756b842580178fddc5e58a4352d1183cc9a589c591', mode: 33188 }, { path: 'external:/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs', bytes: 24, sha256: '503f03f0d81b39e5418e148de7c7da7bbb30ec000a39dfcdba51f950da85784d', mode: 33188 }, { path: 'external:/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-supervisor.mjs', bytes: 28, sha256: 'd86c1632037e944da935490d63fab59cfe784125e50422262aca868c6eb40044', mode: 33188 }, { path: 'node_modules/typescript/bin/tsc', bytes: 39, sha256: 'eb91c4f70c3060b9fff0da1fe984c757013428e940be969eddd13458cd576126', mode: 33188 }, { path: 'node_modules/typescript/lib/_tsc.js', bytes: 43, sha256: '836ffa494ab44d460f677111d3e6c78eb577e248334333cb6fa71e85f65d8f59', mode: 33188 }, { path: 'node_modules/typescript/lib/tsc.js', bytes: 42, sha256: 'b41829fd31281b12a8c16a03e5c126f0e04dd2d76a50b10914eeb0c76ca395c7', mode: 33188 }, { path: 'node_modules/typescript/lib/typescript.js', bytes: 49, sha256: '8c684037f4e2efbffe512c63db74305448ebdac409587ac955381fcff6068db9', mode: 33188 }, { path: 'node_modules/typescript/package.json', bytes: 44, sha256: '4a24d2071fd839e6ef87a06b04179dfae77969e2da54c7540edad1674351f089', mode: 33188 }, { path: 'plugins/tocktutor/build-manifest.json', bytes: 45, sha256: '3b71deb9fbcd9b9db4b071df75d6491f30284b51a94d5107f006b168179a0d77', mode: 33188 }, { path: 'src/launcher-command-aliases.ts', bytes: 39, sha256: '372535b3789a581784603815bcc06b6390cb40b8881fb15d9590f9ccf1e6c714', mode: 33188 }, { path: 'src/launcher-user-raycast-command-aliases.ts', bytes: 52, sha256: '312718c949e4447a7fe4636144fb5f4f614624f0e5830efb42c2fb15048bfc7e', mode: 33188 }, { path: 'src/pinned-input.ts', bytes: 43, sha256: '878b85d839e38ae7ca9e5d50a764498d3d0e061291f7da9345edacdfde985b91', mode: 33188 }, { path: 'src/tracked-input.ts', bytes: 30, sha256: 'b9c7d8edb74ee9f38a81e1568a8760130dbdab278eb08e94f07a4ec78a6474e9', mode: 33188 }, { path: 'src/user-raycast-command-alias-contract.ts', bytes: 50, sha256: 'e833e0ce1d622b41d724afb32719ffad5919c33ed959246eb185c4656c214c2d', mode: 33188 }, { path: 'tests/desktop-package-notices.test.ts', bytes: 45, sha256: 'a3258f7a6ccf4b03f90f7e8dbc88f4d5f59c592803ccea3a52ebbc9294b7d8df', mode: 33188 }, { path: 'tests/launcher-command-aliases.test.ts', bytes: 46, sha256: 'b1cdfefab2c49348c01dc3025f767755edfb04eb7c5b9901ec42cd4ea4c1a11e', mode: 33188 }, { path: 'tests/launcher-user-raycast-command-alias-renderer.test.ts', bytes: 66, sha256: '5209ed822f7f99ce43ecf779cd4abd17b9e680f02afe3f0e27517747c689da7e', mode: 33188 }, { path: 'tests/stage-dsh.test.ts', bytes: 31, sha256: '6cc71a547a80af213f98eec0b79ee4459d5e26ca0af71b85759cd0aa0579196d', mode: 33188 }, { path: 'tests/tracked-input.test.ts', bytes: 37, sha256: '07edbed35ae2280012d57f9e881e8e69e4e10e4d2322a6eb687458456a2b09ee', mode: 33188 }, { path: 'tests/user-raycast-command-alias-contract.test.ts', bytes: 57, sha256: '7c127f1a52620d04c086b1cd8e8750bd026d29fcaa0ca25b04b1f79d3c07d2d7', mode: 33188 } ],
+    expected: [ { path: '.stage/node-runtime/bin/node', bytes: 36, sha256: 'ed4bd1ae9c142c63bbed78c086c8f845240e869c1f78b987662d32d98a4aea1c', mode: 33188 }, { path: 'external:/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs', bytes: 22, sha256: '2620dbfcb1d853b4b27135756b842580178fddc5e58a4352d1183cc9a589c591', mode: 33188 }, { path: 'external:/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs', bytes: 24, sha256: '503f03f0d81b39e5418e148de7c7da7bbb30ec000a39dfcdba51f950da85784d', mode: 33188 }, { path: 'external:/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-supervisor.mjs', bytes: 28, sha256: 'd86c1632037e944da935490d63fab59cfe784125e50422262aca868c6eb40044', mode: 33188 }, { path: 'node_modules/typescript/bin/tsc', bytes: 39, sha256: 'eb91c4f70c3060b9fff0da1fe984c757013428e940be969eddd13458cd576126', mode: 33188 }, { path: 'node_modules/typescript/lib/_tsc.js', bytes: 43, sha256: '836ffa494ab44d460f677111d3e6c78eb577e248334333cb6fa71e85f65d8f59', mode: 33188 }, { path: 'node_modules/typescript/lib/tsc.js', bytes: 42, sha256: 'b41829fd31281b12a8c16a03e5c126f0e04dd2d76a50b10914eeb0c76ca395c7', mode: 33188 }, { path: 'node_modules/typescript/lib/typescript.js', bytes: 49, sha256: '8c684037f4e2efbffe512c63db74305448ebdac409587ac955381fcff6068db9', mode: 33188 }, { path: 'node_modules/typescript/package.json', bytes: 44, sha256: '4a24d2071fd839e6ef87a06b04179dfae77969e2da54c7540edad1674351f089', mode: 33188 }, { path: 'plugins/tocktutor/build-manifest.json', bytes: 45, sha256: '3b71deb9fbcd9b9db4b071df75d6491f30284b51a94d5107f006b168179a0d77', mode: 33188 }, { path: 'src/launcher-command-aliases.ts', bytes: 39, sha256: '372535b3789a581784603815bcc06b6390cb40b8881fb15d9590f9ccf1e6c714', mode: 33188 }, { path: 'src/launcher-user-raycast-command-aliases.ts', bytes: 52, sha256: '312718c949e4447a7fe4636144fb5f4f614624f0e5830efb42c2fb15048bfc7e', mode: 33188 }, { path: 'src/pinned-input.ts', bytes: 43, sha256: '878b85d839e38ae7ca9e5d50a764498d3d0e061291f7da9345edacdfde985b91', mode: 33188 }, { path: 'src/tracked-input.ts', bytes: 30, sha256: 'b9c7d8edb74ee9f38a81e1568a8760130dbdab278eb08e94f07a4ec78a6474e9', mode: 33188 }, { path: 'src/user-raycast-command-alias-contract.ts', bytes: 50, sha256: 'e833e0ce1d622b41d724afb32719ffad5919c33ed959246eb185c4656c214c2d', mode: 33188 }, { path: 'tests/desktop-package-notices.test.ts', bytes: 45, sha256: 'a3258f7a6ccf4b03f90f7e8dbc88f4d5f59c592803ccea3a52ebbc9294b7d8df', mode: 33188 }, { path: 'tests/launcher-command-aliases.test.ts', bytes: 46, sha256: 'b1cdfefab2c49348c01dc3025f767755edfb04eb7c5b9901ec42cd4ea4c1a11e', mode: 33188 }, { path: 'tests/launcher-user-raycast-command-alias-renderer.test.ts', bytes: 66, sha256: '5209ed822f7f99ce43ecf779cd4abd17b9e680f02afe3f0e27517747c689da7e', mode: 33188 }, { path: 'tests/stage-dsh.test.ts', bytes: 31, sha256: '6cc71a547a80af213f98eec0b79ee4459d5e26ca0af71b85759cd0aa0579196d', mode: 33188 }, { path: 'tests/tracked-input.test.ts', bytes: 37, sha256: '07edbed35ae2280012d57f9e881e8e69e4e10e4d2322a6eb687458456a2b09ee', mode: 33188 }, { path: 'tests/user-raycast-command-alias-contract.test.ts', bytes: 57, sha256: '7c127f1a52620d04c086b1cd8e8750bd026d29fcaa0ca25b04b1f79d3c07d2d7', mode: 33188 } ],
+    operator: 'notDeepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:220:1
+✖ sourceInputs rejects a declared source pin whose hash does not match measured bytes (0.491459ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:222:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Source pin SHA-256 mismatch: src\/pinned-input\.ts/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:225:1
+✖ sourceInputs rejects malformed or uppercase source pin hashes (0.458542ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:228:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Source pin SHA-256 must be lowercase 64-hex/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:232:1
+✖ sourceInputs does not admit a symlink as a declared source pin (0.492167ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:234:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Source pin must resolve to a regular file: src\/pinned-input\.ts/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:237:1
+✖ sourceInputs does not admit a directory as a declared source pin (0.492ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs:239:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Source pin must resolve to a regular file: src\/pinned-input\.ts/u,
+    operator: 'throws',
+    diff: 'simple'
+  }

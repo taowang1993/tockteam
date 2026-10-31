@@ -1,0 +1,44 @@
+{
+  "kind": "Root static prepared-tool equality and saved baseline check only",
+  "results": [
+    {
+      "name": "reconstruction",
+      "replacements": 9,
+      "sha256": "8b80d4a9d7542e3a4d73fa7a382998aca77ed336a5ed32390526ec3594b2da18",
+      "exactForward": true,
+      "exactReverse": true
+    },
+    {
+      "name": "driver",
+      "replacements": 7,
+      "sha256": "c219e9acabce82d3a7afba5131ede350e84bc6d7af2b47052d9ecef6a20efc02",
+      "exactForward": true,
+      "exactReverse": true
+    },
+    {
+      "name": "supervisor",
+      "replacements": 2,
+      "sha256": "5732c2a2c956516ba5e4ea4ac42239b7ef477d10c322d9b22aedcfd829bd4649",
+      "exactForward": true,
+      "exactReverse": true
+    }
+  ],
+  "custodyByteIdentical": true,
+  "baselineRaw": {
+    "bytes": 82923790,
+    "sha256": "8cb289127213ca9e331669218e016e6faa18a5d85ddb2789dd3abf2ff7fd8943",
+    "head": "f71f447db6f397723c7f97917be4acb942a5b53f",
+    "inputs": 3109,
+    "dist": 225,
+    "stage": 292383
+  },
+  "precedingRootCheck": {
+    "chunkId": "75460e",
+    "exitCode": 1,
+    "classification": "Root inspection typo newArtifacts versus actual preparation JSON key newPins; no output, source or process mutation occurred"
+  },
+  "currentDistOrStageScanned": false,
+  "ownerCreated": false,
+  "processCensus": false,
+  "buildExecuted": false
+}

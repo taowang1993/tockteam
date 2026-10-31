@@ -1,0 +1,16 @@
+✔ sourceInputs pins the ledger bytes, SHA-256, and mode as an input row (8.152834ms)
+✔ changing only ledger JSON bytes changes the input snapshot even when pin paths stay the same (1.110708ms)
+✔ sourceInputs rejects a declared source pin whose hash does not match measured bytes (0.960083ms)
+✔ sourceInputs rejects malformed or uppercase source pin hashes (0.761541ms)
+✔ sourceInputs does not admit a symlink as a declared source pin (0.525084ms)
+✔ sourceInputs does not admit a directory as a declared source pin (0.447875ms)
+✔ sourceInputs requires the ledger itself to be a regular nonsymlink file (0.6285ms)
+✔ sourceInputs detects ledger changes between pin, parse, and input measurement (0.743542ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.44075

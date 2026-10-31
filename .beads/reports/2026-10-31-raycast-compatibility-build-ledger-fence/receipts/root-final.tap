@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: sourceInputs pins the ledger bytes, SHA-256, and mode as an input row
+ok 1 - sourceInputs pins the ledger bytes, SHA-256, and mode as an input row
+  ---
+  duration_ms: 8.411833
+  type: 'test'
+  ...
+# Subtest: changing only ledger JSON bytes changes the input snapshot even when pin paths stay the same
+ok 2 - changing only ledger JSON bytes changes the input snapshot even when pin paths stay the same
+  ---
+  duration_ms: 1.217041
+  type: 'test'
+  ...
+# Subtest: sourceInputs rejects a declared source pin whose hash does not match measured bytes
+ok 3 - sourceInputs rejects a declared source pin whose hash does not match measured bytes
+  ---
+  duration_ms: 1.003667
+  type: 'test'
+  ...
+# Subtest: sourceInputs rejects malformed or uppercase source pin hashes
+ok 4 - sourceInputs rejects malformed or uppercase source pin hashes
+  ---
+  duration_ms: 0.728083
+  type: 'test'
+  ...
+# Subtest: sourceInputs does not admit a symlink as a declared source pin
+ok 5 - sourceInputs does not admit a symlink as a declared source pin
+  ---
+  duration_ms: 0.479
+  type: 'test'
+  ...
+# Subtest: sourceInputs does not admit a directory as a declared source pin
+ok 6 - sourceInputs does not admit a directory as a declared source pin
+  ---
+  duration_ms: 0.425
+  type: 'test'
+  ...
+# Subtest: sourceInputs requires the ledger itself to be a regular nonsymlink file
+ok 7 - sourceInputs requires the ledger itself to be a regular nonsymlink file
+  ---
+  duration_ms: 0.702417
+  type: 'test'
+  ...
+# Subtest: sourceInputs detects ledger changes between pin, parse, and input measurement
+ok 8 - sourceInputs detects ledger changes between pin, parse, and input measurement
+  ---
+  duration_ms: 0.763
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152.510708

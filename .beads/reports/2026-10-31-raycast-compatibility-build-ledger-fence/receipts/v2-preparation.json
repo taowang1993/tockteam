@@ -1,0 +1,219 @@
+{
+  "title": "Compatibility Build Ledger Fence V2 Preparation",
+  "purpose": "Prepare v2 build driver and supervisor copies with a narrow sourceInputs ledger fence for independent parent and strong-model review. This is not authorization to execute either helper.",
+  "status": "prepared_for_parent_and_strong_review_only",
+  "executionReadiness": false,
+  "repositoryEffects": {
+    "repositoryWrites": false,
+    "gitMutations": false,
+    "buildExecuted": false,
+    "driverExecuted": false,
+    "supervisorExecuted": false,
+    "ownerRootCreated": false,
+    "processIdentityQueriesOrSignals": false,
+    "productNativeBrowserOrBuildExecution": false
+  },
+  "runtime": {
+    "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "typescriptVersion": "6.0.3",
+    "astParseDiagnostics": {
+      "oldDriver": 0,
+      "v2Driver": 0,
+      "v2Supervisor": 0
+    }
+  },
+  "inputPins": {
+    "originalCurrentDriver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-driver.mjs",
+      "bytes": 13123,
+      "sha256": "c219e9acabce82d3a7afba5131ede350e84bc6d7af2b47052d9ecef6a20efc02"
+    },
+    "originalCurrentSupervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-supervisor.mjs",
+      "bytes": 21258,
+      "sha256": "5732c2a2c956516ba5e4ea4ac42239b7ef477d10c322d9b22aedcfd829bd4649"
+    },
+    "custodyUnchanged": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+    },
+    "archivePathAndPinPreservedInDriver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-baseline.json.gz",
+      "sha256": "487b2523864c62a3a2ce535285ea3a4047b665f92600bf5349b3bb593fcee8df"
+    },
+    "ledgerPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-31-raycast-compatibility-reconciliation/compatibility-ledger.json"
+  },
+  "newHelpers": {
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs",
+      "bytes": 14186,
+      "sha256": "1752a596c057350b8ef426f29844d2cd289c523109b53c4cdc285f97f831286c"
+    },
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-supervisor.mjs",
+      "bytes": 21261,
+      "sha256": "dc8d292ffb47ff7876075839513647d7635342e24bba15112a92174fb02e88dc"
+    }
+  },
+  "exactPathSubstitutions": [
+    {
+      "file": "driver",
+      "from": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-driver.mjs",
+      "to": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs",
+      "occurrences": 1
+    },
+    {
+      "file": "driver",
+      "from": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-supervisor.mjs",
+      "to": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-supervisor.mjs",
+      "occurrences": 1
+    },
+    {
+      "file": "supervisor",
+      "from": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-driver.mjs",
+      "to": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs",
+      "occurrences": 1
+    },
+    {
+      "file": "custody import",
+      "from": "./current-compatibility-build-process-custody.mjs",
+      "to": "./current-compatibility-build-process-custody.mjs",
+      "occurrences": 1,
+      "changed": false
+    }
+  ],
+  "functionalPatch": {
+    "location": "sourceInputs() only",
+    "unpatchedV2DriverSha256": "089117450bd981c573635d52136fc0b9a9a9256dc087f154dc9f6241e9432d17",
+    "patchedV2DriverSha256": "1752a596c057350b8ef426f29844d2cd289c523109b53c4cdc285f97f831286c",
+    "unpatchedSourceInputsSha256": "b4b3c7db9556845b8cd7e04d98b3203759be039f18c30a07cf085bbb969ff025",
+    "patchedSourceInputsSha256": "8050e7ef629068dbb234dc75255edc7c0f852c9f9d47f3483a80e9224a7bf212",
+    "changes": [
+      "Require every declared source pin SHA-256 to be lowercase 64-hex.",
+      "Require each declared source pin to resolve to a regular file and its measured SHA-256 to equal the declared pin.",
+      "Compute the repository-relative compatibility ledger path and add that exact path to the source input path set.",
+      "Call the existing strict pinFile on the ledger before parsing, retaining exact bytes parsed and comparing their SHA-256 to the initial pin.",
+      "After ordinary input collection, require a regular-file ledger row and compare its measured SHA-256 to the initial ledger pin."
+    ],
+    "otherDriverContentPreserved": true,
+    "supervisorOnlyPathSubstitution": true,
+    "custodyBytesUnchanged": true
+  },
+  "redGreenEvidence": {
+    "originalRedWasCapturedBeforeAnyFunctionalPatch": true,
+    "redDriverSha256": "089117450bd981c573635d52136fc0b9a9a9256dc087f154dc9f6241e9432d17",
+    "redSourceInputsSha256": "b4b3c7db9556845b8cd7e04d98b3203759be039f18c30a07cf085bbb969ff025",
+    "redSnapshotReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence-red-snapshots.json",
+      "bytes": 9482,
+      "sha256": "8f583ed33b26b51bebdb2f1b201820a1f8be3545f814697e5d6d59e4397381ee"
+    },
+    "redStdoutLog": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence-red.stdout.log",
+      "bytes": 13191,
+      "sha256": "53623b60112ed80b00b422b33e243d5d6659d0d1cd9abd148f709f9052efe433"
+    },
+    "redResults": {
+      "tests": 6,
+      "passed": 0,
+      "failed": 6,
+      "ledgerRowPresentBefore": false,
+      "ledgerRowPresentAfterLedgerOnlyChange": false,
+      "ledgerOnlyJsonBytesChanged": true,
+      "sourcePinPathsUnchanged": true,
+      "snapshotsEqualBeforePatch": true,
+      "oldSnapshotRows": 21,
+      "changedLedgerOnlySnapshotRows": 21
+    },
+    "greenStdoutLog": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence-green.stdout.log",
+      "bytes": 835,
+      "sha256": "e9100f6234b4e728d2199bf3be2ea700a33924c2c86c94eee62bd73e43e6fd64"
+    },
+    "greenResults": {
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "addedLedgerGuards": [
+      "ledger symlink rejected before parsing",
+      "ledger directory rejected before parsing",
+      "ledger byte change between initial pin and parse detected",
+      "ledger byte change during ordinary input measurement detected"
+    ],
+    "directGreenCommandExitCode": 0,
+    "shellWrapperNote": "An initial logging wrapper ran the test successfully and captured all 8 passes, then returned shell error because zsh reserves the variable name status; a direct rerun of the same staged Node test command exited 0.",
+    "testFixtureAndScript": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs",
+      "bytes": 13245,
+      "sha256": "7d1cc0a0198d613eb33794a59d2955f21c8452a0e58acae4b2b05e9a989ac9a3"
+    }
+  },
+  "verification": {
+    "reversePathSubstitutionPlusSourceInputsReplacementMatchesV2Driver": true,
+    "exactSupervisorPathSubstitutionMatchesV2Supervisor": true,
+    "stagedNodeCheckDriverExitCode": 0,
+    "stagedNodeCheckSupervisorExitCode": 0,
+    "stagedNodeTestCommand": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=4 /Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs",
+    "testsExtractActualFunctionByTypeScriptAstAndEvaluateOnlyThatFunctionInVm": true,
+    "fakeAdapters": [
+      "frozen readFileSync",
+      "frozen lstatSync",
+      "frozen Git tracked-path list for the helper call only",
+      "frozen pinFile",
+      "frozen readlinkSync",
+      "pure path helpers",
+      "pure Buffer SHA-256"
+    ],
+    "noOsCommandsFromFakeAdapters": true,
+    "noFakeProcessOrPid": true
+  },
+  "artifactPins": {
+    "oldDriver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-driver.mjs",
+      "bytes": 13123,
+      "sha256": "c219e9acabce82d3a7afba5131ede350e84bc6d7af2b47052d9ecef6a20efc02"
+    },
+    "oldSupervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-supervisor.mjs",
+      "bytes": 21258,
+      "sha256": "5732c2a2c956516ba5e4ea4ac42239b7ef477d10c322d9b22aedcfd829bd4649"
+    },
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-driver.mjs",
+      "bytes": 14186,
+      "sha256": "1752a596c057350b8ef426f29844d2cd289c523109b53c4cdc285f97f831286c"
+    },
+    "supervisor": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-v2-supervisor.mjs",
+      "bytes": 21261,
+      "sha256": "dc8d292ffb47ff7876075839513647d7635342e24bba15112a92174fb02e88dc"
+    },
+    "custody": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence.test.mjs",
+      "bytes": 13245,
+      "sha256": "7d1cc0a0198d613eb33794a59d2955f21c8452a0e58acae4b2b05e9a989ac9a3"
+    },
+    "redLog": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence-red.stdout.log",
+      "bytes": 13191,
+      "sha256": "53623b60112ed80b00b422b33e243d5d6659d0d1cd9abd148f709f9052efe433"
+    },
+    "redSnapshots": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence-red-snapshots.json",
+      "bytes": 9482,
+      "sha256": "8f583ed33b26b51bebdb2f1b201820a1f8be3545f814697e5d6d59e4397381ee"
+    },
+    "greenLog": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-build-ledger-fence-green.stdout.log",
+      "bytes": 835,
+      "sha256": "e9100f6234b4e728d2199bf3be2ea700a33924c2c86c94eee62bd73e43e6fd64"
+    }
+  }
+}
