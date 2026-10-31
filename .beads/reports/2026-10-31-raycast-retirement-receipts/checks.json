@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "14cd331f32616bc175200d3525f98a806bb0cee3",
+  "sourceCommits": [
+    "716c6a734e2761ae0a65389f885c0777f27196ab",
+    "14cd331f32616bc175200d3525f98a806bb0cee3"
+  ],
+  "artifacts": [
+    {
+      "path": "product-process-retirement-receipt-red.log",
+      "bytes": 3433,
+      "sha256": "7a46897ef0ab8b9f73c9728fbfc937c1c78cfaeeca1d69a0a83a558e95097c65"
+    },
+    {
+      "path": "product-process-retirement-receipt-green.log",
+      "bytes": 1923,
+      "sha256": "ed71e53cb26da38e348dbee6e5ce2e3380ef625c068870efc354923dc8d08f39"
+    },
+    {
+      "path": "product-process-retirement-owner-gate.log",
+      "bytes": 8698,
+      "sha256": "fb5df3c6b0c1f9c8cdd5238b049bc7cfb9f01be117e2701376404eca128cbb67"
+    },
+    {
+      "path": "product-process-retirement-receipt-noemit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "product-child-retirement-fixture-v1.ts",
+      "bytes": 3230,
+      "sha256": "0cb83d23a28f8a49c3c9afce8b189aef79d49b3883eb6f0bfc4ae94f9ea87ab1"
+    },
+    {
+      "path": "product-child-retirement-test-v1.ts",
+      "bytes": 6098,
+      "sha256": "9ff05d068c157131fef3be52b15071a0b0f6bcbabc0a64b70ecd91452c0df8d8"
+    },
+    {
+      "path": "product-child-retirement-authoring-acceptance-v1.json",
+      "bytes": 762,
+      "sha256": "e34f776edd11886e1b8d3e1924b09d5ba0c2a26ab2c3fd728ba6a19ccfd9f555"
+    },
+    {
+      "path": "product-child-retirement-noemit-v1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "product-child-retirement-final-noemit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "product-child-retirement-pure-run-v1.log",
+      "bytes": 1511,
+      "sha256": "9e0aa3c532ed8a78438d3c65f25a1598b92812118cf0b758fd06cda9c461d2a0"
+    },
+    {
+      "path": "product-child-retirement-pure-run-v1-pins.json",
+      "bytes": 1478,
+      "sha256": "7a0470127cc4d7c8c84e1bb73d594bc4628f83a411a7dee3c46404193b9f63b2"
+    },
+    {
+      "path": "product-child-retirement-pure-run-v2.log",
+      "bytes": 541,
+      "sha256": "7cb1780e61aa40268477b7be1a3218c3b831f3536ac1a18df6f17730d6d38f4a"
+    },
+    {
+      "path": "product-child-retirement-review-final.md",
+      "bytes": 2761,
+      "sha256": "2cea6943bfb3556cb95bd84ae01c8907ca67a186e5656d12ce71e2a3a392fbd8"
+    },
+    {
+      "path": "product-retirement-manager-v1-before-pins.json",
+      "bytes": 1788,
+      "sha256": "324b27cdc8b254af0abc511a8d1886b506c21e9fbdb57cf922a07d434b9b588d"
+    },
+    {
+      "path": "product-retirement-manager-v1-after-pins.json",
+      "bytes": 1824,
+      "sha256": "e30c6c598d2a1cf213804e4c3a98ff8d727ebeeff26dcf059d3e789daf21c1d6"
+    },
+    {
+      "path": "product-retirement-manager-v1-run.log",
+      "bytes": 1927,
+      "sha256": "cf95ffad797c4d6af84c3148e9fad4e2b209d2ea0a091f81d710820be9f0bb93"
+    },
+    {
+      "path": "product-retirement-manager-migration-v1/originals.json",
+      "bytes": 429,
+      "sha256": "086b73150dc532332f2d3d68405f31a5f6454306f788cf0ce3ca57612a4be5a3"
+    },
+    {
+      "path": "product-retirement-manager-migration-v1/parent-check.json",
+      "bytes": 609,
+      "sha256": "b8ee53c7db6a6c9c6adb9327b679e037d29e9b3d82541d980bb28582df725cb1"
+    },
+    {
+      "path": "product-retirement-manager-migration-v1/user-raycast-action-push.test.ts",
+      "bytes": 9768,
+      "sha256": "4271bff176286dbaddcd931cdbaf09c6b169c5081c67a99fd9a37ea9755d769e"
+    },
+    {
+      "path": "product-retirement-manager-migration-v1/user-raycast-action-submenu.test.ts",
+      "bytes": 9577,
+      "sha256": "d2ccec14303986f62de5a231451c93cca616b1bfce3393dac668d9fcfb8ab76f"
+    }
+  ],
+  "sources": [
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "bytes": 11831,
+      "sha256": "1b1bf3722d49a7d6d8c938061ecf9e6dbee7cee0a8abcf0fba0bdafd84631981"
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-child-retirement.ts",
+      "bytes": 3230,
+      "sha256": "0cb83d23a28f8a49c3c9afce8b189aef79d49b3883eb6f0bfc4ae94f9ea87ab1"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-process-ownership.mjs",
+      "bytes": 23165,
+      "sha256": "921446f4033f4b308f8db0d32197d0dc7b2b06f93e232e418eb2ed5384335c73"
+    },
+    {
+      "path": "tests/user-raycast-action-push.test.ts",
+      "bytes": 10125,
+      "sha256": "60754b3b690a00aaa97d31dc8d0d7620f95ab174e7f30adb2dd840141796b66d"
+    },
+    {
+      "path": "tests/user-raycast-action-submenu.test.ts",
+      "bytes": 9883,
+      "sha256": "74aa31946df6326db4c62ef87e4956368b5f03d2040fda69c213f2cbbe2e4402"
+    },
+    {
+      "path": "tests/user-raycast-child-retirement.test.ts",
+      "bytes": 6146,
+      "sha256": "80cac8220b92649a0b17f0a14f50e690a541bb1dcfab17064ed7966db1abc5f7"
+    },
+    {
+      "path": "tests/user-raycast-process-ownership.test.ts",
+      "bytes": 1310,
+      "sha256": "c89028ff5cec7891ec631c84b17f76a2245fa50cbf900a9f240b4b53651a96f6"
+    }
+  ],
+  "gates": {
+    "receiptVM": {
+      "redPass": 13,
+      "redFail": 2,
+      "greenPass": 15
+    },
+    "ownershipSelection": {
+      "outerPass": 26,
+      "nestedVMPass": 21,
+      "fail": 0,
+      "skip": 0,
+      "cancelled": 0
+    },
+    "observer": {
+      "pass": 3,
+      "fail": 0,
+      "operatingSystemProcessCalls": 0
+    },
+    "firstPartyManagerSelection": {
+      "pass": 8,
+      "fail": 0,
+      "commandRootsWithRetirementProof": 22,
+      "durationMs": 5450.264125,
+      "inputPinsUnchanged": 11
+    },
+    "bodyPreservation": {
+      "testStatements": 8,
+      "embeddedTemplateLiterals": 14,
+      "byteIdentical": true
+    },
+    "typeScript": {
+      "finalExitCode": 0
+    },
+    "independentReview": {
+      "references": [
+        "simplification",
+        "security and hardening",
+        "performance"
+      ],
+      "confirmedBlockers": 0,
+      "scope": "Static review; verification separately reported by parent"
+    }
+  },
+  "setupFailure": {
+    "observerFirstRunExitCode": 1,
+    "testBodyRan": false,
+    "reason": "Node strip-only mode rejects TypeScript constructor parameter properties; corrected to explicit field assignment."
+  },
+  "stagedNode": {
+    "version": "24.20.0",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "limits": {
+    "broaderNumericProcessMigrationComplete": false,
+    "productBuildAfterCleanupSource": false,
+    "applicationNativeInstalledProviderAcceptance": false,
+    "savedMenuRestorationPauseMs": 735.324
+  },
+  "requirementEnvelope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "approvedLauncherControls": true,
+    "requirementAuditComplete": false,
+    "fullGoalComplete": false
+  }
+}

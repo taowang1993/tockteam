@@ -1,0 +1,28 @@
+{
+  "command": "env -u NODE_OPTIONS -u NODE_PATH -u NODE_COMPILE_CACHE NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node --test --test-concurrency=4 tests/user-raycast-child-retirement.test.ts",
+  "result": "failed before test body due to Node strip-only TypeScript syntax rejection",
+  "exitCode": 1,
+  "rawLog": "product-child-retirement-pure-run-v1.log",
+  "pins": {
+    "scripts/trusted-raycast-process.mjs": {
+      "before": "1b1bf3722d49a7d6d8c938061ecf9e6dbee7cee0a8abcf0fba0bdafd84631981",
+      "after": "1b1bf3722d49a7d6d8c938061ecf9e6dbee7cee0a8abcf0fba0bdafd84631981"
+    },
+    "src/user-raycast-process.ts": {
+      "before": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "after": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4"
+    },
+    "tests/fixtures/user-raycast-child-retirement.ts": {
+      "before": "0cb83d23a28f8a49c3c9afce8b189aef79d49b3883eb6f0bfc4ae94f9ea87ab1",
+      "after": "0cb83d23a28f8a49c3c9afce8b189aef79d49b3883eb6f0bfc4ae94f9ea87ab1"
+    },
+    "tests/user-raycast-child-retirement.test.ts": {
+      "before": "6584f93c106fcd77c6c420a43dd38004f7ad538e8f934739cd5617757ecbae67",
+      "after": "6584f93c106fcd77c6c420a43dd38004f7ad538e8f934739cd5617757ecbae67"
+    },
+    ".stage/node-runtime/bin/node": {
+      "before": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "after": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+(node:39742) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39742) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ a completed owned tool in an empty group succeeds without numeric process calls (4.060375ms)
+✔ a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced (2.674917ms)
+✔ canceling a live build stops its root through the retained child handle only (1.868417ms)
+✔ a current birth-matched descendant is stopped and absent before custody is released (1.909209ms)
+✔ a descendant PID and UID reused after root stop is not signaled and keeps custody fenced (1.575875ms)
+✔ snapshot, process signal, child stop, and stubborn-close failures retain custody (7.316416ms)
+✔ repeated successful close does not probe or signal a retired root (1.273417ms)
+✔ a failed registered spawn records no actor and releases its workspace after actual close (1.014167ms)
+✔ the two-argument detached spawn overload preserves ownership (1.813ms)
+✔ a captured descendant changing group and session keeps custody fenced while it survives (1.60425ms)
+✔ a census deadline retains its actual query slot until close and fences repeated cleanup (2.467625ms)
+✔ a captured PID with unavailable birth outside its original group remains uncertain custody (1.277042ms)
+✔ a captured PID reused with a known different birth outside its original group is never adopted (1.39125ms)
+✖ retirement evidence is read-only and requires exact-object close plus successful group cleanup (1.151875ms)
+✖ failed group cleanup never publishes successful retirement evidence after actual root close (0.972083ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 13
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.066208
+
+✖ failing tests:
+
+test at tests/fixtures/user-raycast-process-ownership.mjs:393:1
+✖ retirement evidence is read-only and requires exact-object close plus successful group cleanup (1.151875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/fixtures/user-raycast-process-ownership.mjs:396:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/fixtures/user-raycast-process-ownership.mjs:420:1
+✖ failed group cleanup never publishes successful retirement evidence after actual root close (0.972083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/fixtures/user-raycast-process-ownership.mjs:423:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,17 @@
+{
+  "scope": "Every top-level test statement, including fixture source strings and behavior assertions, byte-identical; numeric OS probes removed from fixture teardown only.",
+  "files": [
+    {
+      "file": "tests/user-raycast-action-push.test.ts",
+      "testsUnchanged": 4,
+      "currentSha256": "60754b3b690a00aaa97d31dc8d0d7620f95ab174e7f30adb2dd840141796b66d",
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-action-submenu.test.ts",
+      "testsUnchanged": 4,
+      "currentSha256": "74aa31946df6326db4c62ef87e4956368b5f03d2040fda69c213f2cbbe2e4402",
+      "pass": true
+    }
+  ]
+}

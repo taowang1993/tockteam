@@ -1,0 +1,55 @@
+{
+  "allBeforePinsMatch": true,
+  "inputFiles": 11,
+  "tests": 8,
+  "pass": 8,
+  "fail": 0,
+  "commandRootCount": 22,
+  "numericDiagnosticsAreHistoricalOnly": true,
+  "sourcePins": [
+    {
+      "path": "tests/user-raycast-action-push.test.ts",
+      "sha256": "60754b3b690a00aaa97d31dc8d0d7620f95ab174e7f30adb2dd840141796b66d"
+    },
+    {
+      "path": "tests/user-raycast-action-submenu.test.ts",
+      "sha256": "74aa31946df6326db4c62ef87e4956368b5f03d2040fda69c213f2cbbe2e4402"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-child-retirement.ts",
+      "sha256": "0cb83d23a28f8a49c3c9afce8b189aef79d49b3883eb6f0bfc4ae94f9ea87ab1"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "sha256": "1b1bf3722d49a7d6d8c938061ecf9e6dbee7cee0a8abcf0fba0bdafd84631981"
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "sha256": "f0ece2ac3810d8066a86c8aeb1a96aa1e8a40c1302bc7f0751575da85fbd93d1"
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "a319bc7b9656f58d718fa2c48e87063586808ef9622fa6a6ce044ea5f9c6a04c"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212"
+    },
+    {
+      "path": "plugins/trusted-raycast/vendor/google-translate.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": ".stage/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ]
+}

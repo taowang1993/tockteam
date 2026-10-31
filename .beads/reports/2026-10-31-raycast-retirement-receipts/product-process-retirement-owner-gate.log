@@ -1,0 +1,188 @@
+✔ shutdown cancels a pending outer import and awaits it before releasing other owned resources (185.38675ms)
+✔ shutdown waits for source fetch completion before retrying its retained cleanup (53.309792ms)
+✔ failed source cleanup rejects shutdown while other owned resources still close (48.610083ms)
+✔ shutdown retries retained build cleanup after 1 failed close attempts (138.227875ms)
+✔ shutdown retries retained build cleanup after 2 failed close attempts (132.713375ms)
+✔ a synchronous launch failure records not-started without attempting stop (103.693708ms)
+✔ an asynchronous pre-PID child error is stopped before the intent becomes not-started (109.573917ms)
+✔ PID bookkeeping failure never prevents cleanup of the actual launched child (0.2995ms)
+✔ failed stop retains the exact child for retry and a completed close is idempotent (129.332333ms)
+✔ close cancels and drains a live run before release, and overlapping runs are refused (130.598584ms)
+✔ bounded output, timeout and caller cancellation all stop their fake children (305.579333ms)
+✔ a durable owner rejects another workspace before recording intent or launching its tool (111.696416ms)
+✔ a failed stop retains child custody while closing output pipes instead of draining forever (168.098708ms)
+✔ an ambiguous PID acknowledgement preserves durable running state while still stopping the actual child (116.067375ms)
+✔ changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried (127.730167ms)
+✔ a failed close retains the same child for a later close retry (143.053334ms)
+✔ a build tool owner records intent before launch and completion only after its owned child stops (172.002875ms)
+✔ a pinned private temporary root can be removed once and later absence is harmless (3.029292ms)
+✔ a missing pinned root keeps its moved original preserved and cleanup fenced (0.898042ms)
+✔ successful removal never adopts a later occupant at the retired path (1.105291ms)
+✔ a replacement root preserves both the original tree and the new occupants (1.724416ms)
+✔ a canonical path change preserves the same inode reached through a retargeted parent alias (19.30975ms)
+✔ changed permissions and a symlink root cannot become removal authority (1.3445ms)
+✔ a failed ownership capture cannot later adopt a newly appearing directory (1.263541ms)
+✔ public build ownership rejects reused actors and preserves failed cleanup custody (123.716125ms)
+ℹ TAP version 13
+# (node:40009) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:40009) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# Subtest: a completed owned tool in an empty group succeeds without numeric process calls
+ok 1 - a completed owned tool in an empty group succeeds without numeric process calls
+  ---
+  duration_ms: 4.028458
+  type: 'test'
+  ...
+# Subtest: a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced
+ok 2 - a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced
+  ---
+  duration_ms: 2.68
+  type: 'test'
+  ...
+# Subtest: canceling a live build stops its root through the retained child handle only
+ok 3 - canceling a live build stops its root through the retained child handle only
+  ---
+  duration_ms: 1.837167
+  type: 'test'
+  ...
+# Subtest: a current birth-matched descendant is stopped and absent before custody is released
+ok 4 - a current birth-matched descendant is stopped and absent before custody is released
+  ---
+  duration_ms: 1.720916
+  type: 'test'
+  ...
+# Subtest: a descendant PID and UID reused after root stop is not signaled and keeps custody fenced
+ok 5 - a descendant PID and UID reused after root stop is not signaled and keeps custody fenced
+  ---
+  duration_ms: 1.592583
+  type: 'test'
+  ...
+# Subtest: snapshot, process signal, child stop, and stubborn-close failures retain custody
+ok 6 - snapshot, process signal, child stop, and stubborn-close failures retain custody
+  ---
+  duration_ms: 6.838042
+  type: 'test'
+  ...
+# Subtest: repeated successful close does not probe or signal a retired root
+ok 7 - repeated successful close does not probe or signal a retired root
+  ---
+  duration_ms: 1.193416
+  type: 'test'
+  ...
+# Subtest: a failed registered spawn records no actor and releases its workspace after actual close
+ok 8 - a failed registered spawn records no actor and releases its workspace after actual close
+  ---
+  duration_ms: 1.072625
+  type: 'test'
+  ...
+# Subtest: the two-argument detached spawn overload preserves ownership
+ok 9 - the two-argument detached spawn overload preserves ownership
+  ---
+  duration_ms: 1.692584
+  type: 'test'
+  ...
+# Subtest: a captured descendant changing group and session keeps custody fenced while it survives
+ok 10 - a captured descendant changing group and session keeps custody fenced while it survives
+  ---
+  duration_ms: 1.479917
+  type: 'test'
+  ...
+# Subtest: a census deadline retains its actual query slot until close and fences repeated cleanup
+ok 11 - a census deadline retains its actual query slot until close and fences repeated cleanup
+  ---
+  duration_ms: 2.638125
+  type: 'test'
+  ...
+# Subtest: a captured PID with unavailable birth outside its original group remains uncertain custody
+ok 12 - a captured PID with unavailable birth outside its original group remains uncertain custody
+  ---
+  duration_ms: 1.437791
+  type: 'test'
+  ...
+# Subtest: a captured PID reused with a known different birth outside its original group is never adopted
+ok 13 - a captured PID reused with a known different birth outside its original group is never adopted
+  ---
+  duration_ms: 1.206541
+  type: 'test'
+  ...
+# Subtest: retirement evidence is read-only and requires exact-object close plus successful group cleanup
+ok 14 - retirement evidence is read-only and requires exact-object close plus successful group cleanup
+  ---
+  duration_ms: 0.9855
+  type: 'test'
+  ...
+# Subtest: failed group cleanup never publishes successful retirement evidence after actual root close
+ok 15 - failed group cleanup never publishes successful retirement evidence after actual root close
+  ---
+  duration_ms: 1.062667
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94.278709
+
+✔ Git and compiler cleanup retains roots and routes helper cancellation through its owner (100.605333ms)
+ℹ TAP version 13
+# (node:40011) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:40011) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# Subtest: Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again
+ok 1 - Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again
+  ---
+  duration_ms: 5.659959
+  type: 'test'
+  ...
+# Subtest: Applications builder retains compiler temp after stop failure and retries cleanup before new work
+ok 2 - Applications builder retains compiler temp after stop failure and retries cleanup before new work
+  ---
+  duration_ms: 1.861167
+  type: 'test'
+  ...
+# Subtest: Clipboard builder retains compiler temp after stop failure and retries cleanup before new work
+ok 3 - Clipboard builder retains compiler temp after stop failure and retries cleanup before new work
+  ---
+  duration_ms: 1.580625
+  type: 'test'
+  ...
+# Subtest: a replaced ino temp root after failed retirement is preserved and fences later builds
+ok 4 - a replaced ino temp root after failed retirement is preserved and fences later builds
+  ---
+  duration_ms: 1.389541
+  type: 'test'
+  ...
+# Subtest: a replaced canonical temp root after failed retirement is preserved and fences later builds
+ok 5 - a replaced canonical temp root after failed retirement is preserved and fences later builds
+  ---
+  duration_ms: 1.410209
+  type: 'test'
+  ...
+# Subtest: application helper cancellation triggers owner retirement without passing a signal to spawn
+ok 6 - application helper cancellation triggers owner retirement without passing a signal to spawn
+  ---
+  duration_ms: 2.774667
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.039667
+
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 847.160542

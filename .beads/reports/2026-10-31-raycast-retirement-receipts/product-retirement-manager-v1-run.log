@@ -1,0 +1,38 @@
+✔ current and legacy Push actions call and await a zero-argument callback after pushing, not during render (835.678ms)
+ℹ Stopped owned process groups: 40680
+ℹ Stopped owned process groups: 40691
+✔ a rejected Push callback reports failure but retains the completed target and never replays the push (764.173458ms)
+ℹ Stopped owned process groups: 40703
+ℹ Stopped owned process groups: 40716
+✔ a failed Push at the 32-screen boundary does not invoke its success callback (359.036291ms)
+ℹ Stopped owned process groups: 40729
+✔ closing the owner during an awaited Push callback stops its pending work and rejects retired handles (348.003083ms)
+ℹ Stopped owned process groups: 40742
+✔ public static action submenus expose both names and preserve nested child order and callbacks (437.242333ms)
+ℹ Stopped submenu fixture groups: 40679
+✔ static submenu actions remain bound to their mounted screen and owning renderer (395.235583ms)
+ℹ Stopped submenu fixture groups: 40692
+✔ dynamic or interactive submenu requests fail explicitly instead of silently invoking or discarding them (2618.319708ms)
+ℹ Stopped submenu fixture groups: 40704
+ℹ Stopped submenu fixture groups: 40715
+ℹ Stopped submenu fixture groups: 40728
+ℹ Stopped submenu fixture groups: 40740
+ℹ Stopped submenu fixture groups: 40751
+ℹ Stopped submenu fixture groups: 40757
+ℹ Stopped submenu fixture groups: 40763
+ℹ Stopped submenu fixture groups: 40769
+✔ static submenu titles stay bounded and deprecated IDs do not acquire action authority (1816.712875ms)
+ℹ Stopped submenu fixture groups: 40775
+ℹ Stopped submenu fixture groups: 40781
+ℹ Stopped submenu fixture groups: 40787
+ℹ Stopped submenu fixture groups: 40793
+ℹ Stopped submenu fixture groups: 40799
+ℹ Stopped submenu fixture groups: 40805
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5450.264125

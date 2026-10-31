@@ -1,0 +1,24 @@
+{
+  "scope": [
+    "tests/fixtures/user-raycast-child-retirement.ts",
+    "tests/user-raycast-child-retirement.test.ts"
+  ],
+  "originalState": "Both target paths were confirmed absent before authoring.",
+  "files": [
+    {
+      "path": "tests/fixtures/user-raycast-child-retirement.ts",
+      "sha256": "0cb83d23a28f8a49c3c9afce8b189aef79d49b3883eb6f0bfc4ae94f9ea87ab1",
+      "snapshot": "product-child-retirement-fixture-v1.ts"
+    },
+    {
+      "path": "tests/user-raycast-child-retirement.test.ts",
+      "sha256": "9ff05d068c157131fef3be52b15071a0b0f6bcbabc0a64b70ecd91452c0df8d8",
+      "snapshot": "product-child-retirement-test-v1.ts"
+    }
+  ],
+  "verification": {
+    "gitDiffCheck": "passed",
+    "testsRun": false,
+    "typecheckRun": false
+  }
+}
