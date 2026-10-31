@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "createdAt": "2026-10-31T19:38:58.790Z",
+  "issue": "tockteam-qwzg.8.13.8.1.9.2",
+  "preprototypeDecision": "b45064f8",
+  "scope": "Private small CPU/filesystem contracts only",
+  "cycles": [
+    {
+      "id": 1,
+      "redExit": 1,
+      "redActualPublished": 9,
+      "redCleanup": true,
+      "greenExit": 0,
+      "greenActualPublished": 0,
+      "greenCleanup": true
+    },
+    {
+      "id": 2,
+      "redExit": 1,
+      "redFailure": "Later member error replaced earlier disabled result",
+      "redCleanup": true,
+      "greenExit": 0,
+      "greenTests": 2,
+      "greenPassed": 2,
+      "originalResult": false,
+      "derivedResult": false,
+      "greenCleanup": true
+    }
+  ],
+  "currentEmitterSha256": "acd6cec6c0455fe0e90bf915bdd32ac7fab201796356333b4c36db9bed98b492",
+  "captureBinding": "Creator, byte map and digest job index are confined to one synchronous lexical call and consumed once; no reusable capture token escapes. Map and frame references clear in finally.",
+  "threeProductInputsUnchanged": true,
+  "productSourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "phase2Complete": false,
+  "largeFixtureLaunchAllowed": false,
+  "nativeAddonLoaded": false,
+  "timedSamples": 0,
+  "performanceParentResolved": false,
+  "fullGoalComplete": false,
+  "remainingLaunchCondition": "P2 partial-fixture custody or fail-closed preservation at all four interrupted phases; separate launch review required",
+  "files": [
+    {
+      "path": "cycle-01-red/saved-menu-batch-variant.mjs",
+      "bytes": 4161,
+      "sha256": "255e019f0d17bd25904d25da2ef4790eb068c3004f77297c217fafe6646f1179"
+    },
+    {
+      "path": "cycle-01-red/frozen.json",
+      "bytes": 1041,
+      "sha256": "4ecfb51fb1a79a3dfe19b6f06ad3a671325ce6f3a0488e1385e7b1d934d7e6a9"
+    },
+    {
+      "path": "cycle-01-red/exec-result.json",
+      "bytes": 1350,
+      "sha256": "e8261b6ed2cbfdee66c878173020f6a11cced41fb7193e77e50d16e2a47cdc82"
+    },
+    {
+      "path": "cycle-01-red/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "path": "cycle-01-green/saved-menu-batch-variant.mjs",
+      "bytes": 12237,
+      "sha256": "9836149560edd3c897973c6e46561c1cd22fafdb538d56e966c3a2e840b405e8"
+    },
+    {
+      "path": "cycle-01-green/frozen.json",
+      "bytes": 7960,
+      "sha256": "1af01258aae89457b1d56f707d753e84f2ad460f8c5930dceb6f92baa5fe3439"
+    },
+    {
+      "path": "cycle-01-green/exec-result.json",
+      "bytes": 629,
+      "sha256": "2fd63d6b0c9aa56c0437fed358e323094b96a631ddb4092162a2295cfade96a8"
+    },
+    {
+      "path": "cycle-01-green/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "path": "cycle-01-green/originals/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010"
+    },
+    {
+      "path": "cycle-01-green/originals/user-raycast-catalog.ts",
+      "bytes": 22445,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4"
+    },
+    {
+      "path": "cycle-01-green/originals/user-raycast-desktop-menus.ts",
+      "bytes": 7430,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69"
+    },
+    {
+      "path": "cycle-01-green/reviewed-src/user-raycast-install.ts",
+      "bytes": 66569,
+      "sha256": "1aed86acbc58f84dd79c59f5d4b4bd72fc0b6ab6037232ffaa4e3e24aae94565"
+    },
+    {
+      "path": "cycle-01-green/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 23482,
+      "sha256": "aee1f6e7b960401bacb0fb60e4f1288260fece445f69ea31c8a42381f9a09ea3"
+    },
+    {
+      "path": "cycle-01-green/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 7842,
+      "sha256": "d1a0ae737c87ccb03aeef12731e3480c80ab9e1ac446126883323f09a9ca176b"
+    },
+    {
+      "path": "cycle-02-red/saved-menu-batch-variant.mjs",
+      "bytes": 12237,
+      "sha256": "9836149560edd3c897973c6e46561c1cd22fafdb538d56e966c3a2e840b405e8"
+    },
+    {
+      "path": "cycle-02-red/frozen.json",
+      "bytes": 552,
+      "sha256": "0e3b28ccc553e0a618348473231c7488add3b9c191c381c67ed61610279e6a2d"
+    },
+    {
+      "path": "cycle-02-red/exec-result.json",
+      "bytes": 3979,
+      "sha256": "1c07d333ba574371b6a1f59c3211ebc49541ac2436c662cb86e5cd7d049dc0c4"
+    },
+    {
+      "path": "cycle-02-red/saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "path": "cycle-02-green/saved-menu-batch-variant.mjs",
+      "bytes": 13623,
+      "sha256": "acd6cec6c0455fe0e90bf915bdd32ac7fab201796356333b4c36db9bed98b492"
+    },
+    {
+      "path": "cycle-02-green/frozen.json",
+      "bytes": 8047,
+      "sha256": "f2fa3d0ddbf447b74a9606575bf180b59c9429c2aa0b38a2616594cb008d0ab6"
+    },
+    {
+      "path": "cycle-02-green/exec-result.json",
+      "bytes": 997,
+      "sha256": "561be99f9bacd06ae195dddd623cb5a41bbe3fb248f490940b78d55f1ac636db"
+    },
+    {
+      "path": "cycle-02-green/saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "path": "cycle-02-green/saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "path": "cycle-02-green/reviewed-src/user-raycast-install.ts",
+      "bytes": 67199,
+      "sha256": "1471311f1d555dff0bafa8399c38cfc70b60a018636d2f3ce62f6b84904bfcc7"
+    },
+    {
+      "path": "cycle-02-green/reviewed-src/user-raycast-catalog.ts",
+      "bytes": 24038,
+      "sha256": "873268ec3b2892d6955f1e1dd454aff6144b4cb4b53f42d1d4f7c5eff094ca6a"
+    },
+    {
+      "path": "cycle-02-green/reviewed-src/user-raycast-desktop-menus.ts",
+      "bytes": 7915,
+      "sha256": "427a342de968b2e422abcde1c976112a7020eff0c059356d9e6361493fbcfc4d"
+    }
+  ]
+}

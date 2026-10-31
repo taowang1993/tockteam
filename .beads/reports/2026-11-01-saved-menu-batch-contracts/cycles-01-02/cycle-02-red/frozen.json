@@ -1,0 +1,17 @@
+{
+  "createdAt": "2026-10-31T19:37:00.799Z",
+  "purpose": "RED: earlier disabled outcome vs later member failure",
+  "files": [
+    {
+      "name": "saved-menu-batch-ordering.test.mjs",
+      "bytes": 6243,
+      "sha256": "f874cad1afe0d85ae5b79ee3ff2e3ac8be165be863248a8f4ed91596ca049a5c"
+    },
+    {
+      "name": "saved-menu-batch-variant.mjs",
+      "bytes": 12237,
+      "sha256": "9836149560edd3c897973c6e46561c1cd22fafdb538d56e966c3a2e840b405e8"
+    }
+  ],
+  "reviewedDerivedSource": "../saved-menu-batch-cycle-01-green.noindex/reviewed-src"
+}

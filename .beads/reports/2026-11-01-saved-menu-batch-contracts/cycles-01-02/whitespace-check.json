@@ -1,0 +1,22 @@
+{
+  "reason": "Preserve exact executed test bytes, SHA-256 9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299, including their blank EOF line. No frozen artifact was reformatted.",
+  "exactExcludedPaths": [
+    ".beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/saved-menu-batch-contract.test.mjs",
+    ".beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-red/saved-menu-batch-contract.test.mjs",
+    ".beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/saved-menu-batch-contract.test.mjs"
+  ],
+  "all": {
+    "chunk_id": "522b86",
+    "wall_time_seconds": 0.000008792,
+    "exit_code": 2,
+    "original_token_count": 108,
+    "output": ".beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-green/saved-menu-batch-contract.test.mjs:143: new blank line at EOF.\n.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-01-red/saved-menu-batch-contract.test.mjs:143: new blank line at EOF.\n.beads/reports/2026-11-01-saved-menu-batch-contracts/cycles-01-02/cycle-02-green/saved-menu-batch-contract.test.mjs:143: new blank line at EOF.\n"
+  },
+  "excludingOnlyExactFrozenTestCopies": {
+    "chunk_id": "8644a3",
+    "wall_time_seconds": 0.000006125,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

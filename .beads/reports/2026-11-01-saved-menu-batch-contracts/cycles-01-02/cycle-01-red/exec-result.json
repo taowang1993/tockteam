@@ -1,0 +1,7 @@
+{
+  "chunk_id": "7596e4",
+  "wall_time_seconds": 0.751292208,
+  "exit_code": 1,
+  "original_token_count": 294,
+  "output": "TAP version 13\n# Subtest: a later batch hash failure rejects before any saved menu is published\nnot ok 1 - a later batch hash failure rejects before any saved menu is published\n  ---\n  duration_ms: 814.255083\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-cycle-01-red.noindex/saved-menu-batch-contract.test.mjs:35:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    A later batch failure must not publish buttons from the first batch\n    \n    9 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 9\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-cycle-01-red.noindex/saved-menu-batch-contract.test.mjs:123:12)\n    async Test.run (node:internal/test_runner/test:1404:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n# {\"event\":\"small-fixture-cleanup\",\"removed\":true,\"bytes\":108179,\"baselineRestoredButtons\":9,\"derivedPublishedButtons\":9,\"derivedClosed\":9}\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 853.1645\n"
+}

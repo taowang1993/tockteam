@@ -1,0 +1,205 @@
+{
+  "createdAt": "2026-10-31T19:35:22.972Z",
+  "purpose": "First GREEN attempt for later batch failure publishes no buttons",
+  "nativeAddonLoaded": false,
+  "files": [
+    {
+      "name": "saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "name": "saved-menu-batch-variant.mjs",
+      "bytes": 12237,
+      "sha256": "9836149560edd3c897973c6e46561c1cd22fafdb538d56e966c3a2e840b405e8"
+    }
+  ],
+  "variant": {
+    "directory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-cycle-01-green.noindex/reviewed-src",
+    "files": [
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-cycle-01-green.noindex/reviewed-src/user-raycast-install.ts",
+        "bytes": 66569,
+        "sha256": "1aed86acbc58f84dd79c59f5d4b4bd72fc0b6ab6037232ffaa4e3e24aae94565",
+        "mode": 33152,
+        "dev": 16777234,
+        "ino": 521235747,
+        "uid": 501,
+        "originalSha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+        "relocations": [
+          {
+            "from": "./trusted-raycast-artifact-admission.ts",
+            "to": "/Users/taowang/projects/tockteam/src/trusted-raycast-artifact-admission.ts"
+          },
+          {
+            "from": "./user-raycast-file-modes.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-file-modes.ts"
+          },
+          {
+            "from": "./user-raycast-source-limits.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-source-limits.ts"
+          },
+          {
+            "from": "./user-raycast-menu.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-menu.ts"
+          },
+          {
+            "from": "./user-raycast-menu-state.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-menu-state.ts"
+          },
+          {
+            "from": "./user-raycast-refresh-policy.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-refresh-policy.ts"
+          },
+          {
+            "from": "./user-raycast-contract.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-contract.ts"
+          },
+          {
+            "from": "./user-raycast-storage.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-storage.ts"
+          },
+          {
+            "from": "./user-raycast-owned-directory.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-owned-directory.ts"
+          },
+          {
+            "from": "./user-raycast-launch.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-launch.ts"
+          },
+          {
+            "from": "./user-raycast-environment.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-environment.ts"
+          },
+          {
+            "from": "./user-raycast-alert-choices.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-alert-choices.ts"
+          },
+          {
+            "from": "./user-raycast-alert-presentation.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-alert-presentation.ts"
+          },
+          {
+            "from": "./user-raycast-preferences.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-preferences.ts"
+          },
+          {
+            "from": "./user-raycast-preference-store.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-preference-store.ts"
+          },
+          {
+            "from": "./user-raycast-oauth-credentials.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-oauth-credentials.ts"
+          },
+          {
+            "from": "./user-raycast-oauth-credential-quota.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-oauth-credential-quota.ts"
+          },
+          {
+            "from": "./user-raycast-oauth-tokens.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-oauth-tokens.ts"
+          },
+          {
+            "from": "./launcher-persistence.ts",
+            "to": "/Users/taowang/projects/tockteam/src/launcher-persistence.ts"
+          },
+          {
+            "from": "./user-raycast-no-view-refresh.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-no-view-refresh.ts"
+          },
+          {
+            "from": "./user-raycast-launcher-artwork.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-launcher-artwork.ts"
+          }
+        ]
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-cycle-01-green.noindex/reviewed-src/user-raycast-catalog.ts",
+        "bytes": 23482,
+        "sha256": "aee1f6e7b960401bacb0fb60e4f1288260fece445f69ea31c8a42381f9a09ea3",
+        "mode": 33152,
+        "dev": 16777234,
+        "ino": 521235748,
+        "uid": 501,
+        "originalSha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+        "relocations": [
+          {
+            "from": "./launcher-persistence.ts",
+            "to": "/Users/taowang/projects/tockteam/src/launcher-persistence.ts"
+          },
+          {
+            "from": "./trusted-raycast-artifact-admission.ts",
+            "to": "/Users/taowang/projects/tockteam/src/trusted-raycast-artifact-admission.ts"
+          },
+          {
+            "from": "./user-raycast-environment.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-environment.ts"
+          },
+          {
+            "from": "./user-raycast-owned-directory.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-owned-directory.ts"
+          }
+        ]
+      },
+      {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-cycle-01-green.noindex/reviewed-src/user-raycast-desktop-menus.ts",
+        "bytes": 7842,
+        "sha256": "d1a0ae737c87ccb03aeef12731e3480c80ab9e1ac446126883323f09a9ca176b",
+        "mode": 33152,
+        "dev": 16777234,
+        "ino": 521235749,
+        "uid": 501,
+        "originalSha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+        "relocations": [
+          {
+            "from": "./user-raycast-desktop-menu.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menu.ts"
+          },
+          {
+            "from": "./user-raycast-command-owner.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-command-owner.ts"
+          },
+          {
+            "from": "./user-raycast-menu-state.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-menu-state.ts"
+          },
+          {
+            "from": "./user-raycast-manager.ts",
+            "to": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts"
+          }
+        ]
+      }
+    ],
+    "originals": [
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+        "bytes": 62476,
+        "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010",
+        "mode": 33188,
+        "dev": 16777234,
+        "ino": 400078741,
+        "uid": 501
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts",
+        "bytes": 22445,
+        "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4",
+        "mode": 33188,
+        "dev": 16777234,
+        "ino": 384487730,
+        "uid": 501
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts",
+        "bytes": 7430,
+        "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+        "mode": 33188,
+        "dev": 16777234,
+        "ino": 393511786,
+        "uid": 501
+      }
+    ],
+    "mode": "batch"
+  },
+  "sourceHead": "b45064f8"
+}

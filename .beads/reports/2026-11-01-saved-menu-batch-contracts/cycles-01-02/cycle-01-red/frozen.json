@@ -1,0 +1,34 @@
+{
+  "createdAt": "2026-10-31T19:33:32.457Z",
+  "purpose": "Actual first RED for no publication after later batch hash failure",
+  "variantMode": "identity",
+  "nativeAddonLoaded": false,
+  "files": [
+    {
+      "name": "saved-menu-batch-contract.test.mjs",
+      "bytes": 7443,
+      "sha256": "9819b170bc62faa3cbd06ef8b9235250726f809423ce2806ed92d3fba4abd299"
+    },
+    {
+      "name": "saved-menu-batch-variant.mjs",
+      "bytes": 4161,
+      "sha256": "255e019f0d17bd25904d25da2ef4790eb068c3004f77297c217fafe6646f1179"
+    }
+  ],
+  "testCommand": [
+    "/usr/bin/env",
+    "-u",
+    "NODE_OPTIONS",
+    "-u",
+    "NODE_PATH",
+    "-u",
+    "ELECTRON_RUN_AS_NODE",
+    "NODE_DISABLE_COMPILE_CACHE=1",
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--test",
+    "--test-concurrency=4",
+    "--test-reporter=tap",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-batch-cycle-01-red.noindex/saved-menu-batch-contract.test.mjs"
+  ],
+  "sourceHead": "c7f7d49ab3f086cbc09a7379b5ceb39b681e8b20"
+}

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "ebb13d",
+  "wall_time_seconds": 0.833412875,
+  "exit_code": 0,
+  "original_token_count": 205,
+  "output": "TAP version 13\n# Subtest: a later batch hash failure rejects before any saved menu is published\nok 1 - a later batch hash failure rejects before any saved menu is published\n  ---\n  duration_ms: 901.593292\n  type: 'test'\n  ...\n# {\"event\":\"small-fixture-cleanup\",\"removed\":true,\"bytes\":113965,\"baselineRestoredButtons\":9,\"derivedPublishedButtons\":0,\"derivedClosed\":0}\n# Subtest: an earlier disabled saved menu keeps its result when a later member fails\nok 2 - an earlier disabled saved menu keeps its result when a later member fails\n  ---\n  duration_ms: 406.451666\n  type: 'test'\n  ...\n# {\"event\":\"ordering-fixture-cleanup\",\"removed\":true,\"bytes\":102348,\"originalResult\":false,\"derivedResult\":false,\"published\":0}\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 937.327917\n"
+}
