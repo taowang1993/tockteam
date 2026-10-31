@@ -1,0 +1,104 @@
+{
+  "source": "/Users/taowang/projects/tockteam/src/trusted-raycast-artifact-admission.ts",
+  "sourceSha": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5",
+  "scriptSha": "fc157b9cdc6c32804724e70d983f6678ba1a189594b3151654a9d77e97b1f2cb",
+  "node": "v24.20.0",
+  "fixtureBytes": 16777216,
+  "fixtureSha256": "649c6ea7435eec9d2aa93250202d7242510f536bd0b61724184f35ac89b4b03e",
+  "samples": 6,
+  "readsPerSample": 8,
+  "rows": [
+    {
+      "sample": 1,
+      "variant": "zeroed",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 16.534875
+    },
+    {
+      "sample": 1,
+      "variant": "uninitialized",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 14.12895899999998
+    },
+    {
+      "sample": 2,
+      "variant": "uninitialized",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 10.10929200000001
+    },
+    {
+      "sample": 2,
+      "variant": "zeroed",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 9.980876000000038
+    },
+    {
+      "sample": 3,
+      "variant": "zeroed",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 8.867043000000024
+    },
+    {
+      "sample": 3,
+      "variant": "uninitialized",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 7.268416000000059
+    },
+    {
+      "sample": 4,
+      "variant": "uninitialized",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 7.750417000000027
+    },
+    {
+      "sample": 4,
+      "variant": "zeroed",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 8.72145500000002
+    },
+    {
+      "sample": 5,
+      "variant": "zeroed",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 8.544875000000076
+    },
+    {
+      "sample": 5,
+      "variant": "uninitialized",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 7.599708000000021
+    },
+    {
+      "sample": 6,
+      "variant": "uninitialized",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 7.3652079999999955
+    },
+    {
+      "sample": 6,
+      "variant": "zeroed",
+      "reads": 8,
+      "bytesRead": 134217728,
+      "readerMs": 8.153498999999982
+    }
+  ],
+  "medians": {
+    "zeroed": 8.794249000000022,
+    "uninitialized": 7.675062500000024
+  },
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "errors": [],
+  "scope": "one repeatedly read16MiB private file; same public checked reader with only allocation changed in memory; not full restoration or a distinct1GiB working set"
+}
