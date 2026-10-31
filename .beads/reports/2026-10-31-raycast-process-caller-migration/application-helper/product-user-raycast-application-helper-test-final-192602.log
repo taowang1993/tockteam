@@ -1,0 +1,15 @@
+✔ the fixed helper accepts one bounded private JSON query and retires its detached child (3.618125ms)
+✔ the helper rejects malformed JSON, invalid UTF-8 and oversized output, then enforces input size before spawn (2.002667ms)
+✔ a five-second timeout retires its owned child through the process handle (1.593125ms)
+✔ an owner abort retires the helper through its process handle (0.676667ms)
+✔ eight helper queries may be pending; the ninth is refused and close is concurrent and terminal (1.123208ms)
+✔ a delayed query waits for actual close after exitCode changes and sends no stale signal (0.960833ms)
+✔ application metadata, selected target and selected text share one helper owner (1.744ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.606292

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "exactArtifacts": 90,
+  "currentGitAndWorkingTreePins": 66,
+  "symlinks": 0,
+  "unexpectedEntries": 0,
+  "draftSha256": "0120d9081c87776a675a154813fb096caf443653d84d22eb0efb78e556c19cc6"
+}

@@ -1,0 +1,14 @@
+✔ Desktop package retains root and user Raycast third-party notices (816.043125ms)
+✔ bounded artifact reads reject a FIFO without waiting for a writer (147.790458ms)
+ℹ {"pid":27701,"processGroupGone":true}
+✔ artifact admission resolves only descriptor-owned digests before reading bytes (1.814125ms)
+✔ both repository-owned archives match their immutable descriptors (10.636125ms)
+✔ build identity cannot select another descriptor, command, or artifact digest (0.5245ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 874.984625

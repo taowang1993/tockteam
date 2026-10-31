@@ -1,0 +1,8 @@
+tests/trusted-raycast-tracer-failure.test.ts(71,28): error TS2345: Argument of type '{ pid: number; exitCode: number; signalCode: null; }' is not assignable to parameter of type 'ChildProcess'.
+  Type '{ pid: number; exitCode: number; signalCode: null; }' is missing the following properties from type 'ChildProcess': stdin, stdout, stderr, stdio, and 25 more.
+tests/user-raycast-application-helper.test.ts(56,27): error TS2352: Conversion of type '(file: string, args: readonly string[], options: Record<string, unknown>, callback: (error: Error | null, stdout: string, stderr: string) => void) => EventEmitter<DefaultEventMap> & { ...; }' to type 'typeof execFile' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Property '__promisify__' is missing in type '(file: string, args: readonly string[], options: Record<string, unknown>, callback: (error: Error | null, stdout: string, stderr: string) => void) => EventEmitter<DefaultEventMap> & { ...; }' but required in type 'typeof execFile'.
+tests/user-raycast-application-helper.test.ts(80,23): error TS2379: Argument of type '{ pid: number; signal: number | NodeJS.Signals | undefined; }' is not assignable to parameter of type '{ pid: number; signal?: number | Signals; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'signal' are incompatible.
+    Type 'number | Signals | undefined' is not assignable to type 'number | Signals'.
+      Type 'undefined' is not assignable to type 'number | Signals'.

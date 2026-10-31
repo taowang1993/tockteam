@@ -1,0 +1,14 @@
+▶ group cleanup closes a retained Node root and its authenticated inherited-group TCP leaf
+  ✔ root ignores TERM=false; leaf ignores TERM=false (114.245ms)
+  ✔ root ignores TERM=false; leaf ignores TERM=true (106.184667ms)
+  ✔ root ignores TERM=true; leaf ignores TERM=false (363.510458ms)
+  ✔ root ignores TERM=true; leaf ignores TERM=true (362.257292ms)
+✔ group cleanup closes a retained Node root and its authenticated inherited-group TCP leaf (946.897041ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1001.291667

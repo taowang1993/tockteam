@@ -1,0 +1,147 @@
+✔ the fixed helper accepts one bounded private JSON query and retires its detached child (4.559833ms)
+✔ the helper rejects malformed JSON, invalid UTF-8 and oversized output, then enforces input size before spawn (3.221375ms)
+✔ a five-second timeout retires its owned child through the process handle (2.7875ms)
+✔ an owner abort retires the helper through its process handle (1.355042ms)
+✔ eight helper queries may be pending; the ninth is refused and close is concurrent and terminal (1.984083ms)
+✔ a delayed query waits for actual close after exitCode changes and sends no stale signal (2.162291ms)
+✔ application metadata, selected target and selected text share one helper owner (3.937958ms)
+✔ public build ownership rejects reused actors and preserves failed cleanup custody (151.388917ms)
+ℹ TAP version 13
+# (node:28342) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28342) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# Subtest: a completed owned tool in an empty group succeeds without numeric process calls
+ok 1 - a completed owned tool in an empty group succeeds without numeric process calls
+  ---
+  duration_ms: 4.9135
+  type: 'test'
+  ...
+# Subtest: a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced
+ok 2 - a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced
+  ---
+  duration_ms: 3.527791
+  type: 'test'
+  ...
+# Subtest: canceling a live build stops its root through the retained child handle only
+ok 3 - canceling a live build stops its root through the retained child handle only
+  ---
+  duration_ms: 2.235542
+  type: 'test'
+  ...
+# Subtest: a current birth-matched descendant is stopped and absent before custody is released
+ok 4 - a current birth-matched descendant is stopped and absent before custody is released
+  ---
+  duration_ms: 2.664
+  type: 'test'
+  ...
+# Subtest: a descendant PID and UID reused after root stop is not signaled and keeps custody fenced
+ok 5 - a descendant PID and UID reused after root stop is not signaled and keeps custody fenced
+  ---
+  duration_ms: 2.733958
+  type: 'test'
+  ...
+# Subtest: snapshot, process signal, child stop, and stubborn-close failures retain custody
+ok 6 - snapshot, process signal, child stop, and stubborn-close failures retain custody
+  ---
+  duration_ms: 8.789708
+  type: 'test'
+  ...
+# Subtest: repeated successful close does not probe or signal a retired root
+ok 7 - repeated successful close does not probe or signal a retired root
+  ---
+  duration_ms: 1.963042
+  type: 'test'
+  ...
+# Subtest: a failed registered spawn records no actor and releases its workspace after actual close
+ok 8 - a failed registered spawn records no actor and releases its workspace after actual close
+  ---
+  duration_ms: 1.839417
+  type: 'test'
+  ...
+# Subtest: the two-argument detached spawn overload preserves ownership
+ok 9 - the two-argument detached spawn overload preserves ownership
+  ---
+  duration_ms: 3.713666
+  type: 'test'
+  ...
+# Subtest: a captured descendant changing group and session keeps custody fenced while it survives
+ok 10 - a captured descendant changing group and session keeps custody fenced while it survives
+  ---
+  duration_ms: 2.280334
+  type: 'test'
+  ...
+# Subtest: a census deadline retains its actual query slot until close and fences repeated cleanup
+ok 11 - a census deadline retains its actual query slot until close and fences repeated cleanup
+  ---
+  duration_ms: 4.571542
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113.239084
+
+✔ Git and compiler cleanup retains roots and routes helper cancellation through its owner (120.631834ms)
+ℹ TAP version 13
+# (node:28344) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28344) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# Subtest: Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again
+ok 1 - Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again
+  ---
+  duration_ms: 7.416958
+  type: 'test'
+  ...
+# Subtest: Applications builder retains compiler temp after stop failure and retries cleanup before new work
+ok 2 - Applications builder retains compiler temp after stop failure and retries cleanup before new work
+  ---
+  duration_ms: 2.067417
+  type: 'test'
+  ...
+# Subtest: Clipboard builder retains compiler temp after stop failure and retries cleanup before new work
+ok 3 - Clipboard builder retains compiler temp after stop failure and retries cleanup before new work
+  ---
+  duration_ms: 2.766292
+  type: 'test'
+  ...
+# Subtest: a replaced ino temp root after failed retirement is preserved and fences later builds
+ok 4 - a replaced ino temp root after failed retirement is preserved and fences later builds
+  ---
+  duration_ms: 1.544875
+  type: 'test'
+  ...
+# Subtest: a replaced canonical temp root after failed retirement is preserved and fences later builds
+ok 5 - a replaced canonical temp root after failed retirement is preserved and fences later builds
+  ---
+  duration_ms: 1.623542
+  type: 'test'
+  ...
+# Subtest: application helper cancellation triggers owner retirement without passing a signal to spawn
+ok 6 - application helper cancellation triggers owner retirement without passing a signal to spawn
+  ---
+  duration_ms: 2.885583
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.371125
+
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 339.518083

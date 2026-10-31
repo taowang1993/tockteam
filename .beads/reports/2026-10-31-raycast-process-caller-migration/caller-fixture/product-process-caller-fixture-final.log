@@ -1,0 +1,21 @@
+✔ tracer custody requires its recorded metadata even when a workspace has disappeared (1.717833ms)
+✔ tracer custody accepts actual workspace absence without consuming PID metadata or changing the record (1.514833ms)
+✔ tracer custody rejects a surviving workspace and preserves its contents (1.252083ms)
+✔ tracer custody checks the path itself and refuses a dangling replacement symlink (1.700917ms)
+✔ tracer custody rejects foreign parents and prefixes without removing their files (1.900583ms)
+✔ tracer custody rejects malformed records without treating missing metadata as retirement (3.505084ms)
+✔ the fixed helper accepts one bounded private JSON query and retires its detached child (3.502083ms)
+✔ the helper rejects malformed JSON, invalid UTF-8 and oversized output, then enforces input size before spawn (1.983542ms)
+✔ a five-second timeout retires its owned child through the process handle (1.187291ms)
+✔ an owner abort retires the helper through its process handle (0.677208ms)
+✔ eight helper queries may be pending; the ninth is refused and close is concurrent and terminal (1.054041ms)
+✔ a delayed query waits for actual close after exitCode changes and sends no stale signal (0.906458ms)
+✔ application metadata, selected target and selected text share one helper owner (1.649666ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.584208

@@ -1,0 +1,23 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '0120d9081c87776a675a154813fb096caf443653d84d22eb0efb78e556c19cc6'
+- '3a9a01675dbc3aebb25b8d69c0dcf1cad870173d45e31bc7ec5da17bc09cc61c'
+
+    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/verify-process-caller-evidence.mjs:11:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '0120d9081c87776a675a154813fb096caf443653d84d22eb0efb78e556c19cc6',
+  expected: '3a9a01675dbc3aebb25b8d69c0dcf1cad870173d45e31bc7ec5da17bc09cc61c',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0

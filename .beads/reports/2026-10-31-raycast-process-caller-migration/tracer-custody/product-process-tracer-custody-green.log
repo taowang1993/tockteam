@@ -1,0 +1,14 @@
+✔ tracer custody requires its recorded metadata even when a workspace has disappeared (3.100292ms)
+✔ tracer custody accepts actual workspace absence without consuming PID metadata or changing the record (1.168083ms)
+✔ tracer custody rejects a surviving workspace and preserves its contents (0.893417ms)
+✔ tracer custody checks the path itself and refuses a dangling replacement symlink (1.024709ms)
+✔ tracer custody rejects foreign parents and prefixes without removing their files (1.850167ms)
+✔ tracer custody rejects malformed records without treating missing metadata as retirement (2.533209ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.950375

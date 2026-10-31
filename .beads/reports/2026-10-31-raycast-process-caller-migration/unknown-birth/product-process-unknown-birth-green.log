@@ -1,0 +1,24 @@
+(node:29698) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29698) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ a completed owned tool in an empty group succeeds without numeric process calls (3.278792ms)
+✔ a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced (2.282208ms)
+✔ canceling a live build stops its root through the retained child handle only (1.571958ms)
+✔ a current birth-matched descendant is stopped and absent before custody is released (1.609083ms)
+✔ a descendant PID and UID reused after root stop is not signaled and keeps custody fenced (1.626375ms)
+✔ snapshot, process signal, child stop, and stubborn-close failures retain custody (6.020834ms)
+✔ repeated successful close does not probe or signal a retired root (1.368167ms)
+✔ a failed registered spawn records no actor and releases its workspace after actual close (1.047375ms)
+✔ the two-argument detached spawn overload preserves ownership (1.798083ms)
+✔ a captured descendant changing group and session keeps custody fenced while it survives (1.323875ms)
+✔ a census deadline retains its actual query slot until close and fences repeated cleanup (2.627792ms)
+✔ a captured PID with unavailable birth outside its original group remains uncertain custody (1.523541ms)
+✔ a captured PID reused with a known different birth outside its original group is never adopted (1.26425ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.603916

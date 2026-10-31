@@ -1,0 +1,40 @@
+(node:29631) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29631) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ a completed owned tool in an empty group succeeds without numeric process calls (3.205667ms)
+✔ a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced (2.599542ms)
+✔ canceling a live build stops its root through the retained child handle only (1.516792ms)
+✔ a current birth-matched descendant is stopped and absent before custody is released (1.387042ms)
+✔ a descendant PID and UID reused after root stop is not signaled and keeps custody fenced (1.522209ms)
+✔ snapshot, process signal, child stop, and stubborn-close failures retain custody (6.303792ms)
+✔ repeated successful close does not probe or signal a retired root (1.33225ms)
+✔ a failed registered spawn records no actor and releases its workspace after actual close (1.02825ms)
+✔ the two-argument detached spawn overload preserves ownership (1.733958ms)
+✔ a captured descendant changing group and session keeps custody fenced while it survives (1.233583ms)
+✔ a census deadline retains its actual query slot until close and fences repeated cleanup (2.517041ms)
+✖ a captured PID with unavailable birth outside its original group remains uncertain custody (1.504958ms)
+✔ a captured PID reused with a known different birth outside its original group is never adopted (1.144083ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.45125
+
+✖ failing tests:
+
+test at tests/fixtures/user-raycast-process-ownership.mjs:369:1
+✖ a captured PID with unavailable birth outside its original group remains uncertain custody (1.504958ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/fixtures/user-raycast-process-ownership.mjs:373:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
