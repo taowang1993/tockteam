@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -8,8 +8,7 @@ import { test } from 'node:test'
 import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-// @ts-expect-error First-party cleanup owns the exact detached child and its process group.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 type Input = Readonly<{ name: string; model: unknown; index?: number; matrix?: number[]; width?: number; height?: number; em?: number; instanced?: boolean; overrideSize?: { width?: number; height?: number } }>
 type Expected = Readonly<{ matrix?: number[]; clip?: readonly [number, number, number, number, readonly number[]] | null; width?: number; height?: number; viewportNode?: boolean; instance?: boolean; empty?: boolean; target?: number; instanceSize?: [number | null, number | null] }>

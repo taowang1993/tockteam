@@ -2,7 +2,7 @@
 // The payload supplies bounded homogeneous contours; this fixture calls only the public
 // prepare() API and never constructs, draws, or samples a native graphics path.
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -10,8 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-// @ts-expect-error First-party cleanup owns the exact detached child and its process group.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #include "user-raycast-menu-svg-stroke-emit.h"

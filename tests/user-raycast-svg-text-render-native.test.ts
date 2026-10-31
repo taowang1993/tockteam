@@ -1,7 +1,7 @@
 // Opt-in first-party macOS SVG text rendering through the native Host path.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -10,8 +10,7 @@ import { test } from 'node:test'
 import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-// @ts-expect-error First-party cleanup owns the exact detached child process group.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 const nativeSource = String.raw`#import <Foundation/Foundation.h>
 #import <AppKit/AppKit.h>
