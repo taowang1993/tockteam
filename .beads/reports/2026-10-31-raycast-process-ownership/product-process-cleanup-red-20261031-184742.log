@@ -1,0 +1,919 @@
+(node:23471) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23471) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✖ a completed owned tool in an empty group succeeds without numeric process calls (2.283666ms)
+✖ a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced (4.554875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.276
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/product-process-cleanup.test.mjs:163:1
+✖ a completed owned tool in an empty group succeeds without numeric process calls (2.283666ms)
+  AssertionError [ERR_ASSERTION]: A completed build child must not receive numeric PID, PGID, or group-0 calls
+  + actual - expected
+  
+  + [
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-cleanup.test.mjs:169:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: -42000, signal: 'SIGTERM' }, { pid: -42000, signal: 'SIGKILL' }, { pid: -42000, signal: 0 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/product-process-cleanup.test.mjs:174:1
+✖ a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced (4.554875ms)
+  AssertionError [ERR_ASSERTION]: A foreign row in a reused group must never receive signals or group-0 probes
+  + actual - expected
+  
+  + [
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 0
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-cleanup.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      { pid: -42000, signal: 'SIGTERM' }, { pid: -42000, signal: 'SIGKILL' }, { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },         { pid: -42000, signal: 0 },
+      { pid: -42000, signal: 0 },
+      ... 104 more items
+    ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

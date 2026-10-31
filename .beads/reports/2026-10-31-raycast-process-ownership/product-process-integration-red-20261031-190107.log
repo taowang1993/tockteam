@@ -1,0 +1,110 @@
+(node:24935) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24935) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+✖ Git source retains its private temp root when process retirement rejects (21.731375ms)
+✖ macOS Applications build retains its private temp root when process retirement rejects (0.645834ms)
+✖ macOS Clipboard build retains its private temp root when process retirement rejects (0.51175ms)
+✖ application helper cancellation is retired by its owner rather than passed to spawn (1.955166ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.28975
+
+✖ failing tests:
+
+test at work/product-process-integration.test.mjs:124:1
+✖ Git source retains its private temp root when process retirement rejects (21.731375ms)
+  AssertionError [ERR_ASSERTION]: the temp root must remain available for safe cleanup retry
+  + actual - expected
+  
+  + [
+  +   [
+  +     '/fake/tmp/tockteam-raycast-git-FAKE1',
+  +     {
+  +       force: true,
+  +       recursive: true
+  +     }
+  +   ]
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:138:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '/fake/tmp/tockteam-raycast-git-FAKE1', [Object] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:142:1
+✖ macOS Applications build retains its private temp root when process retirement rejects (0.645834ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Injected cleanup refusal/. Input:
+  
+  'TypeError: Invalid URL'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:151:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Invalid URL
+        at new URL (node:internal/url:840:25)
+        at Module.buildUserRaycastApplications (file:///fake/src/applicationsBuild.mjs:31:21)
+        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:151:34)
+        at async Test.run (node:internal/test_runner/test:1404:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /Injected cleanup refusal/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:157:1
+✖ macOS Clipboard build retains its private temp root when process retirement rejects (0.51175ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Injected cleanup refusal/. Input:
+  
+  'TypeError: Invalid URL'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:167:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Invalid URL
+        at new URL (node:internal/url:840:25)
+        at Module.buildUserRaycastMacClipboard (file:///fake/src/clipboardBuild.mjs:13:92)
+        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:167:34)
+        at async Test.run (node:internal/test_runner/test:1404:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /Injected cleanup refusal/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:173:1
+✖ application helper cancellation is retired by its owner rather than passed to spawn (1.955166ms)
+  AssertionError [ERR_ASSERTION]: Node spawn must not receive cancellation authority
+  + actual - expected
+  
+  + FakeSignal {
+  +   aborted: true,
+  +   listeners: Set(0) {}
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:189:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { aborted: true, listeners: Set(0) {} },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

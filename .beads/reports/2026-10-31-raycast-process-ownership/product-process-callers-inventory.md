@@ -1,0 +1,327 @@
+# Shared Process Helper Caller Inventory
+
+Read-only literal scan of current source text in /Users/taowang/projects/tockteam. No source files were imported or executed. SHA-256 pins in the JSON identify the exact bytes inventoried.
+
+- Direct or facade-mediated importer files: 80
+- stopOwnedChild call lines: 101
+- Group or platform-dependent calls: 93
+- Raw negative-group or signal-zero probe lines: 56
+- Test selector candidates with raw negative group targets: 11
+
+## Group Callers
+
+- scripts/user-raycast-applications-build.mjs:49 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): scripts/user-raycast-applications-build.mjs:29 child = spawn(compiler, ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- scripts/user-raycast-clipboard-build.mjs:37 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): scripts/user-raycast-clipboard-build.mjs:20 child = spawn(compiler + '++', ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- src/trusted-raycast-clipboard-proof.ts:57 — await stopOwnedChild(child, 1000, true)
+  - Spawn candidate(s): src/trusted-raycast-clipboard-proof.ts:15 const child = spawn('/usr/bin/swift', [proofScript], { detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
+  - Registration: created through imported spawnOwnedChild alias, auto-tracked
+- src/trusted-raycast-manager.ts:167 — await stopOwnedChild(preview.child, 250, true)
+  - Spawn candidate(s): src/trusted-raycast-manager.ts:94 const child = spawn(this.options.nodePath, ['--import', join(workspace, 'resolution.mjs'), join(workspace, 'child.mjs')], {
+  - Registration: created through imported spawnOwnedChild alias, auto-tracked
+- src/trusted-raycast-manager.ts:512 — await stopOwnedChild(session.child, 250, true)
+  - Spawn candidate(s): src/trusted-raycast-manager.ts:94 const child = spawn(this.options.nodePath, ['--import', join(workspace, 'resolution.mjs'), join(workspace, 'child.mjs')], {
+  - Registration: created through imported spawnOwnedChild alias, auto-tracked
+- src/user-raycast-application-helper.ts:19 — const stopping = Promise.resolve().then(() => stopOwnedChild(entry.child, 250, true)).then(() => { children.delete(entry) }, () => {
+  - Spawn candidate(s): src/user-raycast-application-helper.ts:32 const child = spawn(helperPath, [], { shell: false, detached: true, signal, stdio: ['pipe', 'pipe', 'pipe'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- src/user-raycast-build-tools.ts:20 — const { lease, launch = spawn, stop = (child: ChildProcess) => stopOwnedChild(child, 250, true) } = options
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: explicit trackOwnedChild call found
+- src/user-raycast-clipboard-preparer.ts:47 — const stopping = Promise.resolve().then(() => options.stop ? options.stop(entry.child) : stopOwnedChild(entry.child, 250, true)).then(() => {
+  - Spawn candidate(s): src/user-raycast-clipboard-preparer.ts:64 const child = spawn(options.nodePath, ['--max-old-space-size=64', '--max-semi-space-size=4', options.workerPath], {
+  - Registration: created through imported spawnOwnedChild alias, auto-tracked
+- src/user-raycast-git-source.ts:45 — try { return await Promise.race([done, cancel]) } finally { detach(); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): src/user-raycast-git-source.ts:29 const child = spawn(gitPath, ['-c', 'credential.helper=', '-c', 'core.hooksPath=/dev/null', '-c', `protocol.file.allow=${options.allowLocalTest ? 'always' : 'never'}`, ...args], { cwd: root, env, detached: true, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- src/user-raycast-manager.ts:885 — const cleanup = await Promise.allSettled([session.oauth?.close(), stopOwnedChild(session.child, session.candidate.extensionId === 'linear' ? 2000 : 250, true), session.hud?.close(), session.alerts?.close()])
+  - Spawn candidate(s): src/user-raycast-manager.ts:273 const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
+  - Registration: created through imported spawnOwnedChild alias, auto-tracked
+- tests/desktop-package-notices.test.ts:33 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/fixtures/user-raycast-node-network.ts:98 — await stopOwnedChild(child,250,true)
+  - Spawn candidate(s): tests/fixtures/user-raycast-node-network.ts:92 const child=spawn('/usr/bin/openssl',['req','-newkey','rsa:2048','-sha256','-nodes','-batch','-x509','-days','1','-config',config,'-keyout',key,'-out',cert],{
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/trusted-raycast-artifact-admission.test.ts:44 — await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): tests/trusted-raycast-artifact-admission.test.ts:28 child = spawn(process.execPath, ['--input-type=module', '-e', `
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/trusted-raycast-can-i-use-source.test.ts:176 — await stopOwnedChild(child, 250, process.platform !== 'win32')
+  - Spawn candidate(s): tests/trusted-raycast-can-i-use-source.test.ts:83 child = spawn(process.execPath, [probe], { cwd: work, detached: true, env: { ...env, TRUSTED_RAYCAST_EXTENSION_ID: 'can-i-use', TRUSTED_RAYCAST_SESSION_ID: context.sessionId, TRUSTED_RAYCAST_GENERATION: 'root-proof-generation',
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/trusted-raycast-first-use.test.ts:203 — await stopOwnedChild(child, 30, true)
+  - Spawn candidate(s): tests/trusted-raycast-first-use.test.ts:165 const child = spawn(process.execPath, ['-e', 'process.stdin.once("data", data => { process.stdout.write(data); }); setInterval(() => {}, 1000)'], { detached: true })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/trusted-raycast-lifecycle-faults.test.ts:24 — await stopOwnedChild(child, 30, true)
+  - Spawn candidate(s): tests/trusted-raycast-lifecycle-faults.test.ts:15 const child = spawn(process.execPath, ['-e', `const {spawn}=require('node:child_process'); const child=spawn(process.execPath,['-e', 'process.on("SIGTERM",()=>{});setInterval(()=>{},1000)'],{stdio:'ignore'}); console.log(child.pid); child.unref()`], { detached: true }); tests/trusted-raycast-lifecycle-faults.test.ts:37 const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true }); tests/trusted-raycast-lifecycle-faults.test.ts:62 const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/trusted-raycast-lifecycle-faults.test.ts:53 — } finally { release(); await Promise.all([first, second]); await stopOwnedChild(child, 30, true); rmSync(workspace, { recursive: true, force: true }) }
+  - Spawn candidate(s): tests/trusted-raycast-lifecycle-faults.test.ts:15 const child = spawn(process.execPath, ['-e', `const {spawn}=require('node:child_process'); const child=spawn(process.execPath,['-e', 'process.on("SIGTERM",()=>{});setInterval(()=>{},1000)'],{stdio:'ignore'}); console.log(child.pid); child.unref()`], { detached: true }); tests/trusted-raycast-lifecycle-faults.test.ts:37 const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true }); tests/trusted-raycast-lifecycle-faults.test.ts:62 const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/trusted-raycast-lifecycle-faults.test.ts:83 — } finally { deny = false; await stopOwnedChild(child, 30, true); rmSync(workspace, { recursive: true, force: true }) }
+  - Spawn candidate(s): tests/trusted-raycast-lifecycle-faults.test.ts:15 const child = spawn(process.execPath, ['-e', `const {spawn}=require('node:child_process'); const child=spawn(process.execPath,['-e', 'process.on("SIGTERM",()=>{});setInterval(()=>{},1000)'],{stdio:'ignore'}); console.log(child.pid); child.unref()`], { detached: true }); tests/trusted-raycast-lifecycle-faults.test.ts:37 const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true }); tests/trusted-raycast-lifecycle-faults.test.ts:62 const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/trusted-raycast-tracer-failure.test.ts:70 — await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): tests/trusted-raycast-tracer-failure.test.ts:43 const child = spawn(file, owned ? ['--import', ${JSON.stringify(pathToFileURL(network).href)}, ...args] : args, options);; tests/trusted-raycast-tracer-failure.test.ts:49 const child = spawn(process.execPath, ['--import', pathToFileURL(preload).href, 'scripts/trusted-raycast-tracer.mjs'], {
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-applications-build.test.ts:38 — await stopOwnedChild(child, 100, true)
+  - Spawn candidate(s): tests/user-raycast-applications-build.test.ts:13 const child = spawn(binary, [], { detached: true, shell: false, stdio: ['pipe', 'pipe', 'pipe'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-cache-publication.test.ts:53 — process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)
+  - Spawn candidate(s): tests/user-raycast-cache-publication.test.ts:42 const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-cache-publication.test.ts:107 const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-cache-publication.test.ts:86 — } finally { stop(); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`) }
+  - Spawn candidate(s): tests/user-raycast-cache-publication.test.ts:42 const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-cache-publication.test.ts:107 const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-cache-publication.test.ts:132 — assert.equal(reached, true); process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): tests/user-raycast-cache-publication.test.ts:42 const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-cache-publication.test.ts:107 const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-cache-publication.test.ts:138 — fs.opendirSync = opendir; syncBuiltinESMExports(); stop(); await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): tests/user-raycast-cache-publication.test.ts:42 const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-cache-publication.test.ts:107 const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-clipboard-content.test.ts:55 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-clipboard-content.test.ts:247 — await stopOwnedChild(compiler, 250, true)
+  - Spawn candidate(s): tests/user-raycast-clipboard-content.test.ts:42 compiler = spawn(clang + '++', ['-mmacosx-version-min=12.0', '-isysroot', sdk, '-std=c++17', '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror',
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-clipboard-preparer-lifecycle.test.ts:87 — await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): tests/user-raycast-clipboard-preparer-lifecycle.test.ts:50 return `import { spawn } from 'node:child_process';import { writeFileSync } from 'node:fs';process.stdin.resume();process.stdin.on('end',()=>{const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{detached:false,stdio:'ignore'});writeFileSync(${JSON.stringify(pidFile)},String(child.pid));setInterval(()=>{},1000)})`
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-clipboard-preparer.test.ts:44 — const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath, onProcess: pid => roots.push(pid), stop: async child => { await stopOwnedChild(child,250,true); live=false } })
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-clipboard-preparer.test.ts:65 — const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath, timeoutMs: 50, onProcess: pid => roots.push(pid), stop: async child => { if(fail)throw Error('Fixture Stop Refusal');await stopOwnedChild(child,250,true) } })
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-clipboard-quit.test.ts:50 — await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-clipboard-write-native.test.ts:221 — clearTimeout(timer);await stopOwnedChild(child,250,true)
+  - Spawn candidate(s): tests/user-raycast-clipboard-write-native.test.ts:200 const child = spawn(process.execPath, ['--input-type=module','-e',`
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-clipboard-write-native.test.ts:257 — clearTimeout(timer); await stopOwnedChild(probe, 250, true)
+  - Spawn candidate(s): tests/user-raycast-clipboard-write-native.test.ts:226 const probe = spawn(process.execPath, ['--expose-gc', '--input-type=module', '-e', `
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-durable-cache.test.ts:620 — process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): tests/user-raycast-durable-cache.test.ts:609 const child = spawn(process.execPath, [workerPath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-durable-cache.test.ts:723 const child = spawn(process.execPath, [script], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-durable-cache.test.ts:876 const child = spawn(process.execPath, [worker, databasePath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-durable-cache.test.ts:641 — } finally { stop(); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`) }
+  - Spawn candidate(s): tests/user-raycast-durable-cache.test.ts:609 const child = spawn(process.execPath, [workerPath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-durable-cache.test.ts:723 const child = spawn(process.execPath, [script], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-durable-cache.test.ts:876 const child = spawn(process.execPath, [worker, databasePath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-durable-cache.test.ts:726 — t.after(async () => { for (const child of children) await stopOwnedChild(child, 250, true); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) })
+  - Spawn candidate(s): tests/user-raycast-durable-cache.test.ts:609 const child = spawn(process.execPath, [workerPath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-durable-cache.test.ts:723 const child = spawn(process.execPath, [script], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-durable-cache.test.ts:876 const child = spawn(process.execPath, [worker, databasePath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-durable-cache.test.ts:922 — await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): tests/user-raycast-durable-cache.test.ts:609 const child = spawn(process.execPath, [workerPath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-durable-cache.test.ts:723 const child = spawn(process.execPath, [script], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); tests/user-raycast-durable-cache.test.ts:876 const child = spawn(process.execPath, [worker, databasePath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-finder-selection-native.test.ts:37 — await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-finder-selection-native.test.ts:84 — if (runner?.pid && fixturePids.length === 0) await stopOwnedChild(runner, 250, true)
+  - Spawn candidate(s): tests/user-raycast-finder-selection-native.test.ts:71 runner = spawn(binary, [], { shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-finder-selection-native.test.ts:85 — if (compiler?.pid && compilerPids.length === 0) await stopOwnedChild(compiler, 250, true)
+  - Spawn candidate(s): tests/user-raycast-finder-selection-native.test.ts:55 compiler = spawn(clang, [
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-menu-artwork-native.test.ts:125 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-menu-raster-native.test.ts:239 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-menu-raster-native.test.ts:357 — if (reader?.pid && readerPids.length === 0) try { await stopOwnedChild(reader, 250, true) } catch (error) { cleanupErrors.push(error) }
+  - Spawn candidate(s): tests/user-raycast-menu-raster-native.test.ts:325 reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-menu-raster-native.test.ts:358 — if (compiler?.pid && compilerPids.length === 0) try { await stopOwnedChild(compiler, 250, true) } catch (error) { cleanupErrors.push(error) }
+  - Spawn candidate(s): tests/user-raycast-menu-raster-native.test.ts:277 compiler = spawn(clangxx, ['-std=c++17', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, `-I${fileURLToPath(new URL('../src/', import.meta.url))}`, compilerPath, '-o', binary], {
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-menu-reconcile-native.test.ts:176 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-menu-reconcile-native.test.ts:207 — if (fixture?.pid && fixturePids.length === 0) await stopOwnedChild(fixture, 250, true)
+  - Spawn candidate(s): tests/user-raycast-menu-reconcile-native.test.ts:198 fixture = spawn(binary, [], { shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-menu-reconcile-native.test.ts:208 — if (compiler?.pid && compilerPids.length === 0) await stopOwnedChild(compiler, 250, true)
+  - Spawn candidate(s): tests/user-raycast-menu-reconcile-native.test.ts:191 compiler = spawn(clangxx, ['-std=c++17', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk,
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-paste-native.test.ts:33 — clearTimeout(timer); await stopOwnedChild(child, 250, true)
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-paste-native.test.ts:80 — if (runner?.pid && fixturePids.length === 0) await stopOwnedChild(runner, 250, true)
+  - Spawn candidate(s): tests/user-raycast-paste-native.test.ts:66 runner = spawn(binary, [], { shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-paste-native.test.ts:81 — if (compiler?.pid && compilerPids.length === 0) await stopOwnedChild(compiler, 250, true)
+  - Spawn candidate(s): tests/user-raycast-paste-native.test.ts:50 compiler = spawn(clang, [
+  - Registration: spawn site found but not through spawnOwnedChild; lazy registration at stop call
+- tests/user-raycast-svg-arcs-coverage-native.test.ts:547 — } finally { clearTimeout(timer); await stopOwnedChild(child,250,true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-arcs-native.test.ts:420 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-bounds-native.test.ts:117 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-clip-native.test.ts:130 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-container-native.test.ts:124 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-curved-outline-native.test.ts:335 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-axis-native.test.ts:164 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-canonical-native.test.ts:215 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-catalog-native.test.ts:184 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-container-native.test.ts:224 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-face-native.test.ts:122 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-family-native.test.ts:132 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-match-native.test.ts:145 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-name-native.test.ts:238 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-native.test.ts:190 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-provider-native.test.ts:335 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-style-native.test.ts:177 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-font-table-native.test.ts:159 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-geometry-native.test.ts:75 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-gradient-native.test.ts:165 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-image-native.test.ts:83 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-layout-native.test.ts:76 — finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-mask-native.test.ts:122 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-model-native.test.ts:157 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-outline-bounds-native.test.ts:196 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-paint-native.test.ts:113 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-primitives-native.test.ts:144 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-stroke-cap-native.test.ts:251 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-stroke-clip-native.test.ts:218 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-stroke-coverage-native.test.ts:354 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-stroke-emit-native.test.ts:471 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-stroke-endpoint-native.test.ts:152 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-stroke-join-native.test.ts:190 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-stroke-stream-native.test.ts:496 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-stroke-union-native.test.ts:256 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-style-native.test.ts:79 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-text-content-native.test.ts:201 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-text-index-native.test.ts:234 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-text-outline-native.test.ts:202 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-text-position-native.test.ts:307 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-text-render-native.test.ts:139 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-text-space-native.test.ts:226 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-walk-native.test.ts:741 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+- tests/user-raycast-svg-work-native.test.ts:116 — } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+  - Spawn candidate(s): no same-file spawn assignment matched
+  - Registration: no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop
+
+## Legacy Test Selector Candidates
+
+These importer tests contain raw negative-group signal or process-group existence lines; the JSON includes all exact excerpts and line numbers. Parent should decide selector exclusions/migrations.
+
+- tests/fixtures/user-raycast-node-network.ts
+- tests/trusted-raycast-first-use.test.ts
+- tests/trusted-raycast-lifecycle-faults.test.ts
+- tests/user-raycast-applications-build.test.ts
+- tests/user-raycast-build-storage-worker.test.ts
+- tests/user-raycast-cache-publication.test.ts
+- tests/user-raycast-clipboard-preparer-lifecycle.test.ts
+- tests/user-raycast-clipboard-preparer.test.ts
+- tests/user-raycast-clipboard-quit.test.ts
+- tests/user-raycast-clipboard-write-native.test.ts
+- tests/user-raycast-durable-cache.test.ts
+
+## Raw Probe Inventory
+
+- tests/fixtures/user-raycast-node-network.ts: 21 negative-group+signal-zero; 22 signal-zero
+- tests/trusted-raycast-first-use.test.ts: 205 negative-group+signal-zero
+- tests/trusted-raycast-lifecycle-faults.test.ts: 25 signal-zero; 27 negative-group
+- tests/user-raycast-applications-build.test.ts: 31 negative-group; 54 signal-zero; 55 negative-group+signal-zero; 66 signal-zero; 67 negative-group+signal-zero; 79 signal-zero; 80 negative-group+signal-zero
+- tests/user-raycast-build-storage-worker.test.ts: 52 negative-group+signal-zero
+- tests/user-raycast-cache-publication.test.ts: 53 negative-group+signal-zero; 86 negative-group+signal-zero; 132 negative-group; 139 negative-group+signal-zero
+- tests/user-raycast-clipboard-content.test.ts: 248 signal-zero
+- tests/user-raycast-clipboard-preparer-lifecycle.test.ts: 29 negative-group+signal-zero; 60 negative-group+signal-zero; 61 signal-zero; 70 negative-group+signal-zero; 80 negative-group+signal-zero; 93 negative-group+signal-zero; 104 negative-group+signal-zero; 118 negative-group+signal-zero; 121 negative-group+signal-zero; 128 negative-group+signal-zero
+- tests/user-raycast-clipboard-preparer.test.ts: 22 negative-group+signal-zero; 27 negative-group+signal-zero; 36 negative-group+signal-zero; 45 negative-group+signal-zero; 52 negative-group+signal-zero; 66 negative-group+signal-zero; 70 negative-group+signal-zero
+- tests/user-raycast-clipboard-quit.test.ts: 56 negative-group+signal-zero; 76 negative-group+signal-zero
+- tests/user-raycast-clipboard-write-native.test.ts: 111 signal-zero; 195 negative-group+signal-zero; 222 negative-group+signal-zero; 258 signal-zero; 264 signal-zero; 265 negative-group+signal-zero
+- tests/user-raycast-durable-cache.test.ts: 30 negative-group+signal-zero; 620 negative-group; 621 negative-group+signal-zero; 641 negative-group+signal-zero; 726 negative-group+signal-zero; 765 signal-zero; 887 negative-group; 923 negative-group+signal-zero
+- tests/user-raycast-finder-selection-native.test.ts: 43 signal-zero
+- tests/user-raycast-menu-raster-native.test.ts: 242 signal-zero
+- tests/user-raycast-menu-reconcile-native.test.ts: 179 signal-zero
+- tests/user-raycast-paste-native.test.ts: 38 signal-zero
+- tests/user-raycast-svg-style-native.test.ts: 106 signal-zero

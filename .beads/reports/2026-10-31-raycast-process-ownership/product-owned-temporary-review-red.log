@@ -1,0 +1,47 @@
+✔ a pinned private temporary root can be removed once and later absence is harmless (6.169834ms)
+✖ a missing pinned root keeps its moved original preserved and cleanup fenced (1.980542ms)
+✖ successful removal never adopts a later occupant at the retired path (1.732083ms)
+✔ a replacement root preserves both the original tree and the new occupants (1.780833ms)
+✔ a canonical path change preserves the same inode reached through a retargeted parent alias (1.555ms)
+✔ changed permissions and a symlink root cannot become removal authority (0.671ms)
+✔ a failed ownership capture cannot later adopt a newly appearing directory (0.724208ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.704625
+
+✖ failing tests:
+
+test at tests/user-raycast-owned-temporary.test.ts:25:1
+✖ a missing pinned root keeps its moved original preserved and cleanup fenced (1.980542ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-owned-temporary.test.ts:28:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /ownership changed/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-owned-temporary.test.ts:32:1
+✖ successful removal never adopts a later occupant at the retired path (1.732083ms)
+  Error: Temporary root ownership changed
+      at Object.remove (file:///Users/taowang/projects/tockteam/scripts/user-raycast-owned-temporary.mjs:22:98)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-owned-temporary.test.ts:36:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

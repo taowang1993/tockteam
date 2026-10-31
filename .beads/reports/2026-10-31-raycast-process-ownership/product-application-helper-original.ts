@@ -1,0 +1,73 @@
+import { spawn, type ChildProcess } from 'node:child_process'
+import { isAbsolute } from 'node:path'
+// @ts-expect-error First-party process-group retirement is shared with the existing native builders.
+import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import type { NativeApplicationRequest } from './user-raycast-applications.ts'
+import type { UserRaycastNativeSelectionRequest } from './user-raycast-selected-text.ts'
+
+type Request = NativeApplicationRequest | UserRaycastNativeSelectionRequest
+type Owned = { child: ChildProcess; stopping?: Promise<void> }
+
+/** One Desktop owner for the fixed read-only helper; failed retirement never loses its process handle. */
+export function createUserRaycastApplicationHelper(helperPath: string): Readonly<{ query: (request: Request, signal: AbortSignal) => Promise<unknown>; close: () => Promise<void> }> {
+  if (!isAbsolute(helperPath) || helperPath.includes('\0')) throw Error('Invalid application helper path')
+  const children = new Set<Owned>(), active = new Set<Promise<unknown>>(), lifetime = new AbortController()
+  let closed = false, cleanupPending = false, closing: Promise<void> | undefined
+  const retire = (entry: Owned): Promise<void> => {
+    if (!children.has(entry)) return Promise.resolve()
+    if (entry.stopping) return entry.stopping
+    const stopping = Promise.resolve().then(() => stopOwnedChild(entry.child, 250, true)).then(() => { children.delete(entry) }, () => {
+      cleanupPending = true; throw Error('Mac read helper cleanup is still pending')
+    }).finally(() => { delete entry.stopping })
+    entry.stopping = stopping; return stopping
+  }
+  const query = (request: Request, ownerSignal: AbortSignal): Promise<unknown> => {
+    if (closed) return Promise.reject(Error('Mac read helper is closed'))
+    if (cleanupPending) return Promise.reject(Error('Mac read helper cleanup is still pending'))
+    if (children.size >= 8) return Promise.reject(Error('Mac read helper is busy'))
+    const signal = AbortSignal.any([ownerSignal, lifetime.signal]), input = JSON.stringify(request)
+    if (signal.aborted) return Promise.reject(Error('Mac read is no longer current'))
+    if (Buffer.byteLength(input) > 65536) return Promise.reject(Error('Mac read request exceeded its bound'))
+    const work = (async (): Promise<unknown> => {
+      const child = spawn(helperPath, [], { shell: false, detached: true, signal, stdio: ['pipe', 'pipe', 'pipe'] })
+      const entry: Owned = { child }; children.add(entry)
+      let timer: ReturnType<typeof setTimeout> | undefined
+      const chunks: Buffer[] = []
+      const completed = new Promise<Buffer>((resolve, reject) => {
+        let size = 0
+        const read = (chunk: Buffer, stdout: boolean): void => {
+          size += chunk.length
+          if (size > 65537) reject(Error('Mac read output exceeded its bound'))
+          else if (stdout) chunks.push(chunk)
+        }
+        child.stdout!.on('data', chunk => read(chunk, true)); child.stderr!.on('data', chunk => read(chunk, false))
+        child.once('error', () => reject(Error('Mac read helper failed')))
+        child.once('close', code => code === 0 ? resolve(Buffer.concat(chunks)) : reject(Error('Mac read helper failed')))
+      })
+      void completed.catch(() => {})
+      try {
+        child.stdin!.on('error', () => {})
+        child.stdin!.end(input)
+        const value = await Promise.race([completed, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Mac read timed out')), 5000) })])
+        if (signal.aborted) throw Error('Mac read is no longer current')
+        return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(value)) as unknown
+      } finally { clearTimeout(timer); await retire(entry) }
+    })()
+    active.add(work); void work.finally(() => active.delete(work)).catch(() => {})
+    return work
+  }
+  return {
+    query,
+    close: () => {
+      if (closing) return closing
+      closed = true; lifetime.abort()
+      closing = (async () => {
+        await Promise.allSettled([...children].map(retire))
+        if (children.size) throw Error('Mac read helper cleanup is still pending')
+        await Promise.allSettled([...active])
+        if (children.size) throw Error('Mac read helper cleanup is still pending')
+      })().finally(() => { closing = undefined })
+      return closing
+    },
+  }
+}

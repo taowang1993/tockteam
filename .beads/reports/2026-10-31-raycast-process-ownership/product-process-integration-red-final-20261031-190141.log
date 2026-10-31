@@ -1,0 +1,138 @@
+(node:25001) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25001) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+✖ Git source retains its private temp root when process retirement rejects (21.230291ms)
+✖ Git source retries retained cleanup before creating another temp root or child (1.782875ms)
+✖ macOS Applications build retains its private temp root when process retirement rejects (0.788875ms)
+✖ macOS Clipboard build retains its private temp root when process retirement rejects (0.63725ms)
+✖ application helper cancellation is retired by its owner rather than passed to spawn (1.267042ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.007208
+
+✖ failing tests:
+
+test at work/product-process-integration.test.mjs:127:1
+✖ Git source retains its private temp root when process retirement rejects (21.230291ms)
+  AssertionError [ERR_ASSERTION]: the temp root must remain available for safe cleanup retry
+  + actual - expected
+  
+  + [
+  +   [
+  +     '/fake/tmp/tockteam-raycast-git-FAKE1',
+  +     {
+  +       force: true,
+  +       recursive: true
+  +     }
+  +   ]
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:141:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '/fake/tmp/tockteam-raycast-git-FAKE1', [Object] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:145:1
+✖ Git source retries retained cleanup before creating another temp root or child (1.782875ms)
+  AssertionError [ERR_ASSERTION]: a fresh temp root must not be created while cleanup is still pending
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:161:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:165:1
+✖ macOS Applications build retains its private temp root when process retirement rejects (0.788875ms)
+  AssertionError [ERR_ASSERTION]: the compiler temp root must remain available for safe cleanup retry
+  + actual - expected
+  
+  + [
+  +   [
+  +     '/fake/output/.applications-build-FAKE1',
+  +     {
+  +       force: true,
+  +       recursive: true
+  +     }
+  +   ]
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:176:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '/fake/output/.applications-build-FAKE1', [Object] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:180:1
+✖ macOS Clipboard build retains its private temp root when process retirement rejects (0.63725ms)
+  AssertionError [ERR_ASSERTION]: the compiler temp root must remain available for safe cleanup retry
+  + actual - expected
+  
+  + [
+  +   [
+  +     '/fake/output/.clipboard-build-FAKE1',
+  +     {
+  +       force: true,
+  +       recursive: true
+  +     }
+  +   ]
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:192:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '/fake/output/.clipboard-build-FAKE1', [Object] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:196:1
+✖ application helper cancellation is retired by its owner rather than passed to spawn (1.267042ms)
+  AssertionError [ERR_ASSERTION]: Node spawn must not receive cancellation authority
+  + actual - expected
+  
+  + FakeSignal {
+  +   aborted: true,
+  +   listeners: Set(0) {}
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:212:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { aborted: true, listeners: Set(0) {} },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

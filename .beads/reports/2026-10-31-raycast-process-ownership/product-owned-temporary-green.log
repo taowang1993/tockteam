@@ -1,0 +1,13 @@
+✔ a pinned private temporary root can be removed once and later absence is harmless (1.337375ms)
+✔ a replacement root preserves both the original tree and the new occupants (2.285166ms)
+✔ a canonical path change preserves the same inode reached through a retargeted parent alias (1.5495ms)
+✔ changed permissions and a symlink root cannot become removal authority (1.398667ms)
+✔ a failed ownership capture cannot later adopt a newly appearing directory (1.500166ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.4445

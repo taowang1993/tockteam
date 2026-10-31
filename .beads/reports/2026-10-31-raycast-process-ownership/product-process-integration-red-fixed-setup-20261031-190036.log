@@ -1,0 +1,110 @@
+(node:24833) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24833) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+✖ Git source retains its private temp root when process retirement rejects (22.132ms)
+✖ macOS Applications build retains its private temp root when process retirement rejects (0.737708ms)
+✖ macOS Clipboard build retains its private temp root when process retirement rejects (0.542042ms)
+✖ application helper cancellation is retired by its owner rather than passed to spawn (1.566083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.545667
+
+✖ failing tests:
+
+test at work/product-process-integration.test.mjs:122:1
+✖ Git source retains its private temp root when process retirement rejects (22.132ms)
+  AssertionError [ERR_ASSERTION]: the temp root must remain available for safe cleanup retry
+  + actual - expected
+  
+  + [
+  +   [
+  +     '/fake/tmp/tockteam-raycast-git-FAKE1',
+  +     {
+  +       force: true,
+  +       recursive: true
+  +     }
+  +   ]
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:136:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '/fake/tmp/tockteam-raycast-git-FAKE1', [Object] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:140:1
+✖ macOS Applications build retains its private temp root when process retirement rejects (0.737708ms)
+  AssertionError [ERR_ASSERTION]: the compiler temp root must remain available for safe cleanup retry
+  + actual - expected
+  
+  + [
+  +   [
+  +     '/fake/output/.applications-build-FAKE1',
+  +     {
+  +       force: true,
+  +       recursive: true
+  +     }
+  +   ]
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:151:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '/fake/output/.applications-build-FAKE1', [Object] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:155:1
+✖ macOS Clipboard build retains its private temp root when process retirement rejects (0.542042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:166:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:171:1
+✖ application helper cancellation is retired by its owner rather than passed to spawn (1.566083ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no longer current/. Input:
+  
+  'TypeError: child.stdin.on is not a function'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:185:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: child.stdin.on is not a function
+        at applicationHelper:49:22
+        at Object.query (applicationHelper:55:7)
+        at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:180:24)
+        at async Test.run (node:internal/test_runner/test:1404:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: /no longer current/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

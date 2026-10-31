@@ -1,0 +1,86 @@
+(node:24761) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ Git source retains its private temp root when process retirement rejects (0.843708ms)
+✖ macOS Applications build retains its private temp root when process retirement rejects (1.630125ms)
+✖ macOS Clipboard build retains its private temp root when process retirement rejects (0.601542ms)
+✖ application helper cancellation is retired by its owner rather than passed to spawn (0.309584ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39.853667
+
+✖ failing tests:
+
+test at work/product-process-integration.test.mjs:121:1
+✖ Git source retains its private temp root when process retirement rejects (0.843708ms)
+  SyntaxError: Unexpected token ':'
+      at new Module (node:internal/vm/module:155:21)
+      at new SourceTextModule (node:internal/vm/module:301:5)
+      at evaluate (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:76:18)
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:123:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at work/product-process-integration.test.mjs:139:1
+✖ macOS Applications build retains its private temp root when process retirement rejects (1.630125ms)
+  AssertionError [ERR_ASSERTION]: the compiler temp root must remain available for safe cleanup retry
+  + actual - expected
+  
+  + [
+  +   [
+  +     '/fake/output/.applications-build-FAKE1',
+  +     {
+  +       force: true,
+  +       recursive: true
+  +     }
+  +   ]
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:150:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '/fake/output/.applications-build-FAKE1', [Object] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:154:1
+✖ macOS Clipboard build retains its private temp root when process retirement rejects (0.601542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:165:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration.test.mjs:170:1
+✖ application helper cancellation is retired by its owner rather than passed to spawn (0.309584ms)
+  SyntaxError: Unexpected identifier 'ChildProcess'
+      at new Module (node:internal/vm/module:155:21)
+      at new SourceTextModule (node:internal/vm/module:301:5)
+      at evaluate (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:76:18)
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration.test.mjs:172:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

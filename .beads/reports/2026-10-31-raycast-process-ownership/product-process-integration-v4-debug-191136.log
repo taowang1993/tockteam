@@ -1,0 +1,173 @@
+retry diagnostic [
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:171:28
+      at stopOwnedChild (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:188:5)
+      at retire (file:///fake/src/git-source.ts:31:29)
+      at file:///fake/src/git-source.ts:36:13
+      at retry (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:198:52)
+      at Object.run (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:203:15),
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:176:48,
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:179:48,
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:182:27
+]
+Applications retry diagnostic [
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:171:28
+      at stopOwnedChild (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:188:5)
+      at retire (file:///fake/src/applicationsBuild.mjs:30:49)
+      at file:///fake/src/applicationsBuild.mjs:33:13
+      at retry (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:198:52)
+      at Object.run (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:203:15),
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:176:48,
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:179:48,
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:182:27
+]
+Clipboard retry diagnostic [
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:171:28
+      at stopOwnedChild (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:188:5)
+      at retire (file:///fake/src/clipboardBuild.mjs:22:49)
+      at file:///fake/src/clipboardBuild.mjs:25:13
+      at retry (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:198:52)
+      at Object.run (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:203:15),
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:176:48,
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:179:48,
+  TypeError: Cannot read properties of undefined (reading 'once')
+      at pending.promise.Promise.finally.pending.settled (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:73:15)
+      at new Promise (<anonymous>)
+      at census (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:62:23)
+      at observe (file:///fake/repo/scripts/product-process-cleanup-v4.mjs:164:26)
+      at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:182:27
+]
+(node:26408) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26408) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✖ Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again (5.728125ms)
+✖ Applications builder retains compiler temp after stop failure and retries cleanup before new work (2.248417ms)
+✖ Clipboard builder retains compiler temp after stop failure and retries cleanup before new work (2.12975ms)
+✔ a replaced ino temp root after failed retirement is preserved and fences later builds (1.569875ms)
+✔ a replaced canonical temp root after failed retirement is preserved and fences later builds (2.066916ms)
+✖ application helper cancellation triggers owner retirement without passing a signal to spawn (2.774209ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.689583
+
+✖ failing tests:
+
+test at work/product-process-integration-updated.test.mjs:241:1
+✖ Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again (5.728125ms)
+  AssertionError [ERR_ASSERTION]: the retained root must be removed before a new root is allocated
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:256:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration-updated.test.mjs:267:3
+✖ Applications builder retains compiler temp after stop failure and retries cleanup before new work (2.248417ms)
+  AssertionError [ERR_ASSERTION]: the retained compiler temp must be removed before a new one is allocated
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:283:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration-updated.test.mjs:267:3
+✖ Clipboard builder retains compiler temp after stop failure and retries cleanup before new work (2.12975ms)
+  AssertionError [ERR_ASSERTION]: the retained compiler temp must be removed before a new one is allocated
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:283:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration-updated.test.mjs:307:1
+✖ application helper cancellation triggers owner retirement without passing a signal to spawn (2.774209ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no longer current/. Input:
+  
+  'Error: Mac read helper cleanup is still pending'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:320:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Mac read helper cleanup is still pending
+        at file:///fake/src/application-helper.ts:19:36
+        at async file:///fake/src/application-helper.ts:61:55,
+    expected: /no longer current/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

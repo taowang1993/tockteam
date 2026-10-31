@@ -1,0 +1,39 @@
+✔ a synchronous launch failure records not-started without attempting stop (101.217666ms)
+✔ an asynchronous pre-PID child error is stopped before the intent becomes not-started (98.174667ms)
+✔ PID bookkeeping failure never prevents cleanup of the actual launched child (0.340334ms)
+✔ failed stop retains the exact child for retry and a completed close is idempotent (107.3745ms)
+✔ close cancels and drains a live run before release, and overlapping runs are refused (116.602042ms)
+✔ bounded output, timeout and caller cancellation all stop their fake children (276.646208ms)
+✔ a durable owner rejects another workspace before recording intent or launching its tool (111.529ms)
+✖ a failed stop retains child custody while closing output pipes instead of draining forever (100.381625ms)
+✔ an ambiguous PID acknowledgement preserves durable running state while still stopping the actual child (88.308916ms)
+✔ changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried (78.43775ms)
+✔ a failed close retains the same child for a later close retry (154.501667ms)
+✔ a build tool owner records intent before launch and completion only after its owned child stops (146.390583ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 767.795458
+
+✖ failing tests:
+
+test at tests/user-raycast-build-tool-owner-regressions.test.ts:45:1
+✖ a failed stop retains child custody while closing output pipes instead of draining forever (100.381625ms)
+  AssertionError [ERR_ASSERTION]: Keep error custody while the child may still be alive
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-tool-owner-regressions.test.ts:58:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

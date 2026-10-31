@@ -1,0 +1,84 @@
+(node:26310) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26310) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✖ Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again (5.2205ms)
+✖ Applications builder retains compiler temp after stop failure and retries cleanup before new work (1.665875ms)
+✖ Clipboard builder retains compiler temp after stop failure and retries cleanup before new work (1.414875ms)
+✔ a replaced ino temp root after failed retirement is preserved and fences later builds (1.511208ms)
+✔ a replaced canonical temp root after failed retirement is preserved and fences later builds (1.549583ms)
+✖ application helper cancellation triggers owner retirement without passing a signal to spawn (0.460167ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.689
+
+✖ failing tests:
+
+test at work/product-process-integration-updated.test.mjs:241:1
+✖ Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again (5.2205ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Public Git source failed/. Input:
+  
+  'AggregateError: Trusted command cleanup did not finish'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:253:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AggregateError: Trusted command cleanup did not finish
+        at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:186:30,
+    expected: /Public Git source failed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration-updated.test.mjs:267:3
+✖ Applications builder retains compiler temp after stop failure and retries cleanup before new work (1.665875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /compiler failed/. Input:
+  
+  'AggregateError: Trusted command cleanup did not finish'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:280:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AggregateError: Trusted command cleanup did not finish
+        at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:186:30,
+    expected: /compiler failed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration-updated.test.mjs:267:3
+✖ Clipboard builder retains compiler temp after stop failure and retries cleanup before new work (1.414875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /compiler failed/. Input:
+  
+  'AggregateError: Trusted command cleanup did not finish'
+  
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:280:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AggregateError: Trusted command cleanup did not finish
+        at file:///fake/repo/scripts/product-process-cleanup-v4.mjs:186:30,
+    expected: /compiler failed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at work/product-process-integration-updated.test.mjs:307:1
+✖ application helper cancellation triggers owner retirement without passing a signal to spawn (0.460167ms)
+  Error: Blocked builtin import: node:fs
+      at loadFirstParty (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:131:13)
+      at [kLink] (node:internal/vm/module:345:28)
+      at SourceTextModule.link (node:internal/vm/module:208:22)
+      at evaluate (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:142:25)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/product-process-integration-updated.test.mjs:310:21)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

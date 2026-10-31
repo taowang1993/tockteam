@@ -1,0 +1,89 @@
+✔ public build ownership rejects reused actors and preserves failed cleanup custody in an isolated VM (124.455959ms)
+ℹ TAP version 13
+# (node:25404) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:25404) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# Subtest: a completed owned tool in an empty group succeeds without numeric process calls
+ok 1 - a completed owned tool in an empty group succeeds without numeric process calls
+  ---
+  duration_ms: 3.359083
+  type: 'test'
+  ...
+# Subtest: a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced
+ok 2 - a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced
+  ---
+  duration_ms: 2.756
+  type: 'test'
+  ...
+# Subtest: canceling a live build stops its root through the retained child handle only
+ok 3 - canceling a live build stops its root through the retained child handle only
+  ---
+  duration_ms: 1.683334
+  type: 'test'
+  ...
+# Subtest: a current birth-matched descendant is stopped and absent before custody is released
+ok 4 - a current birth-matched descendant is stopped and absent before custody is released
+  ---
+  duration_ms: 1.509666
+  type: 'test'
+  ...
+# Subtest: a descendant PID and UID reused after root stop is not signaled and keeps custody fenced
+ok 5 - a descendant PID and UID reused after root stop is not signaled and keeps custody fenced
+  ---
+  duration_ms: 1.926958
+  type: 'test'
+  ...
+# Subtest: snapshot, process signal, child stop, and stubborn-close failures retain custody
+ok 6 - snapshot, process signal, child stop, and stubborn-close failures retain custody
+  ---
+  duration_ms: 5.985709
+  type: 'test'
+  ...
+# Subtest: repeated successful close does not probe or signal a retired root
+ok 7 - repeated successful close does not probe or signal a retired root
+  ---
+  duration_ms: 1.437834
+  type: 'test'
+  ...
+# Subtest: a failed registered spawn records no actor and releases its workspace after actual close
+ok 8 - a failed registered spawn records no actor and releases its workspace after actual close
+  ---
+  duration_ms: 1.171125
+  type: 'test'
+  ...
+# Subtest: the two-argument detached spawn overload preserves ownership
+ok 9 - the two-argument detached spawn overload preserves ownership
+  ---
+  duration_ms: 2.209834
+  type: 'test'
+  ...
+# Subtest: a captured descendant changing group and session keeps custody fenced while it survives
+ok 10 - a captured descendant changing group and session keeps custody fenced while it survives
+  ---
+  duration_ms: 1.794583
+  type: 'test'
+  ...
+# Subtest: a census deadline retains its actual query slot until close and fences repeated cleanup
+ok 11 - a census deadline retains its actual query slot until close and fences repeated cleanup
+  ---
+  duration_ms: 2.418834
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.828292
+
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.413167

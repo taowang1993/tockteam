@@ -1,0 +1,61 @@
+(node:24814) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24814) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ a completed owned tool in an empty group succeeds without numeric process calls (2.329916ms)
+✔ a completed root PID or PGID reused by an unowned row is never signaled and keeps custody fenced (2.14175ms)
+✔ canceling a live build stops its root through the retained child handle only (1.690667ms)
+✔ a current birth-matched descendant is stopped and absent before custody is released (1.760792ms)
+✔ a descendant PID and UID reused after root stop is not signaled and keeps custody fenced (1.594ms)
+✔ snapshot, process signal, child stop, and stubborn-close failures retain custody (5.424209ms)
+✔ repeated successful close does not probe or signal a retired root (0.983792ms)
+✖ a failed registered spawn records no actor and releases its workspace after actual close (0.876834ms)
+✖ the two-argument detached spawn overload preserves ownership (0.584166ms)
+✖ a captured descendant changing group and session keeps custody fenced while it survives (1.371625ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 7
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.648125
+
+✖ failing tests:
+
+test at tests/fixtures/user-raycast-process-ownership.mjs:300:1
+✖ a failed registered spawn records no actor and releases its workspace after actual close (0.876834ms)
+  Error [AggregateError]: Extension build tools did not stop
+      at /Users/taowang/projects/tockteam/src/user-raycast-build-tools.ts:114:34 {
+    [errors]: [
+      AggregateError: Trusted command cleanup did not finish
+          at /Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs:161:30
+    ]
+  }
+
+test at tests/fixtures/user-raycast-process-ownership.mjs:311:1
+✖ the two-argument detached spawn overload preserves ownership (0.584166ms)
+  Error [AggregateError]: Trusted command cleanup did not finish
+      at /Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs:161:30 {
+    [errors]: [
+      Error: Detached child ownership was not registered at spawn
+          at /Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs:145:48
+          at Module.stopOwnedChild (/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs:163:5)
+          at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/fixtures/user-raycast-process-ownership.mjs:314:18)
+          at async Test.run (node:internal/test_runner/test:1404:7)
+          at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+    ]
+  }
+
+test at tests/fixtures/user-raycast-process-ownership.mjs:319:1
+✖ a captured descendant changing group and session keeps custody fenced while it survives (1.371625ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/fixtures/user-raycast-process-ownership.mjs:323:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

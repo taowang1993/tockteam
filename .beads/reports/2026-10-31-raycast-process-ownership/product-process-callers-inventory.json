@@ -1,0 +1,2927 @@
+{
+  "schemaVersion": 2,
+  "readOnly": true,
+  "generatedFrom": "read-only literal line inventory; source modules not imported or executed",
+  "repository": "/Users/taowang/projects/tockteam",
+  "sourceRows": 80,
+  "sourceInventory": [
+    {
+      "file": "scripts/user-raycast-applications-build.mjs",
+      "sha256": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20",
+      "imports": [
+        {
+          "line": 5,
+          "text": "import { stopOwnedChild } from './trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "scripts/user-raycast-clipboard-build.mjs",
+      "sha256": "5b7da06180883c50eb8cfb47ff69d6c0e48bd40e9afd383f087410640039f398",
+      "imports": [
+        {
+          "line": 6,
+          "text": "import { stopOwnedChild } from './trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "src/trusted-raycast-clipboard-proof.ts",
+      "sha256": "a6307a5f36911bfb92a9d3ab85701116e0b190c7f22536b8f42997ab65b7a4ad",
+      "imports": [
+        {
+          "line": 1,
+          "text": "import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'",
+          "kind": "local-facade"
+        }
+      ]
+    },
+    {
+      "file": "src/trusted-raycast-manager.ts",
+      "sha256": "c6a36568346e1c64eab1ed065828733fcfeae1c4794fa1b9543128f1528efe45",
+      "imports": [
+        {
+          "line": 1,
+          "text": "import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'",
+          "kind": "local-facade"
+        }
+      ]
+    },
+    {
+      "file": "src/user-raycast-application-helper.ts",
+      "sha256": "4433bb7e44c38efa265324110bf37a644f0f4136152608b30e2e10ed272ec961",
+      "imports": [
+        {
+          "line": 4,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "src/user-raycast-build-recovery-owner.ts",
+      "sha256": "be017f76ac31bafaa52c3e615ccadd48f01dda3a9b0d2772deccdfa1f389d4a3",
+      "imports": [
+        {
+          "line": 5,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "src/user-raycast-build-storage-owner.ts",
+      "sha256": "c3811368370e019b8bbcb7fd4447e90df686e3fc3b1ce8d92f46ad8a2fdb38a8",
+      "imports": [
+        {
+          "line": 6,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "src/user-raycast-build-tools.ts",
+      "sha256": "bd4f6b41b4f8b96805f64e47f7aba9542f9eebcc1f00c90bfe8fa1cc7339d8f5",
+      "imports": [
+        {
+          "line": 2,
+          "text": "import { stopOwnedChild, trackOwnedChild } from './user-raycast-process.ts'",
+          "kind": "local-facade"
+        }
+      ]
+    },
+    {
+      "file": "src/user-raycast-clipboard-preparer.ts",
+      "sha256": "e03fdf3b2472cfeb21c7e73d44cc0f6347412eeba9040cae2f40644eb3fdca5c",
+      "imports": [
+        {
+          "line": 2,
+          "text": "import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'",
+          "kind": "local-facade"
+        }
+      ]
+    },
+    {
+      "file": "src/user-raycast-git-source.ts",
+      "sha256": "3c522f559308bccc7cabdd6e5c21389012f83a612282c547a8f46a9c16090e63",
+      "imports": [
+        {
+          "line": 2,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "src/user-raycast-manager.ts",
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86",
+      "imports": [
+        {
+          "line": 1,
+          "text": "import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'",
+          "kind": "local-facade"
+        }
+      ]
+    },
+    {
+      "file": "src/user-raycast-process.ts",
+      "sha256": "530fb4ea61a67cfbe84399702e6ee1a70d9af34f70f9f683baee06186affc2ca",
+      "imports": [
+        {
+          "line": 3,
+          "text": "import { spawnOwnedChild as spawnTracked, trackOwnedChild as track, stopOwnedChild as stop } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/desktop-package-notices.test.ts",
+      "sha256": "bda6b6f043443dcebf6019d292b2d562d4d57d0bf0113011442d7cc91087f8b4",
+      "imports": [
+        {
+          "line": 9,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/fixtures/user-raycast-node-network.ts",
+      "sha256": "32fd3d1b30c494861785895fb2eefdc029762c12e12cca1dc073c64be759f200",
+      "imports": [
+        {
+          "line": 13,
+          "text": "import { stopOwnedChild } from '../../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/trusted-raycast-artifact-admission.test.ts",
+      "sha256": "95afdd31f8c466c910f8f4c8f369eaadb488c7b34a3f1db7f401a71f9d89bdea",
+      "imports": [
+        {
+          "line": 5,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/trusted-raycast-can-i-use-source.test.ts",
+      "sha256": "e8df5c7c7cfbf43d1a07a071ba9195ab2c2ecd89c686893fb34b71a871fefe3b",
+      "imports": [
+        {
+          "line": 16,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/trusted-raycast-first-use.test.ts",
+      "sha256": "871e1c1f7213da78fd059c1e8b2ea2fe3d01dc9979d3265ca009594deeda267a",
+      "imports": [
+        {
+          "line": 159,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "sha256": "4686d1994d78b7f08678778bac2800e8f29fd2b96e404afe78ac7dc4b4ce0924",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/trusted-raycast-process.test.ts",
+      "sha256": "935f0a9c97b20407897fc5c390c55136e1317c928bd83d80cd774169b88daa25",
+      "imports": [
+        {
+          "line": 5,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/trusted-raycast-tracer-failure.test.ts",
+      "sha256": "d18f5a46ac816510887420924094e9b76e8fac47924600b2fc6004b61d666e93",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "sha256": "e90bb651bf4c7e65ac9f30e682e75aec512723f0f8b16101fa27ce474e5c9768",
+      "imports": [
+        {
+          "line": 8,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-build-recovery-worker.test.ts",
+      "sha256": "b8f7b1a61d9e90eed2aa1cc402ad309261f763ca3d09ba6e5f4a5a9b3dd98810",
+      "imports": [
+        {
+          "line": 10,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-build-storage-worker.test.ts",
+      "sha256": "761fb927237a6ed8ac8f368b2685e8e009cebd5a06ceae08bd31619099536734",
+      "imports": [
+        {
+          "line": 9,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "sha256": "1c952a900c3017fe9183e62d4747615307b4b804f7f2be0264f1197b26803669",
+      "imports": [
+        {
+          "line": 10,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-clipboard-content.test.ts",
+      "sha256": "948e798f1e27d1becc49beeb7930182bbf74e7e62216d7a3144e18ddb74553c0",
+      "imports": [
+        {
+          "line": 13,
+          "text": "const { stopOwnedChild } = await import(new URL('../scripts/trusted-raycast-process.mjs', import.meta.url).href)",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "sha256": "ee993afbf10d4e28bf641e527da1b0ce81db9bfb8bb89e88b9d0e8379aab2e54",
+      "imports": [
+        {
+          "line": 8,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "sha256": "97a7560706a4b357a9d848844c92ad630cf2f6c2592c2f9761ee2a4d6e45fac7",
+      "imports": [
+        {
+          "line": 8,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-clipboard-quit.test.ts",
+      "sha256": "6eff3714e23b46d1e88f6a13835663635baa04f0de554df36e82a165cf9f3c0b",
+      "imports": [
+        {
+          "line": 49,
+          "text": "    const { stopOwnedChild } = await import('../scripts/trusted-raycast-process.mjs')",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-clipboard-write-native.test.ts",
+      "sha256": "d88f5fb7ae8263e8f02df915d4a13cb4d6406e4e5b522b786d9d4b96952496c4",
+      "imports": [
+        {
+          "line": 18,
+          "text": "const { stopOwnedChild } = await import(new URL('../scripts/trusted-raycast-process.mjs', import.meta.url).href)",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "sha256": "391cc13d2e90fea22b188933455f3fc279e5ff1a542b5748d401e4a135e8eeef",
+      "imports": [
+        {
+          "line": 7,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-finder-selection-native.test.ts",
+      "sha256": "6b13b2436efcfdaf701463a6659c1770bc4549876dac9a760a5139fdda828f0c",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-menu-artwork-native.test.ts",
+      "sha256": "6fda1f77a7ad0477c82504294a7bf6b450f44bfc1f2141d4e80d4b5192c9f386",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-menu-raster-native.test.ts",
+      "sha256": "5e00df99ad1a47ffb466966cff27c485f36fa28d41f73dc0a60e93b5d9874eda",
+      "imports": [
+        {
+          "line": 13,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "sha256": "034d33dc91954f6df2decdbee297eab29d72aace92c5f02fccec68f96aa95fe5",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-native-applications-runtime.test.ts",
+      "sha256": "921d7d71e9eee68e1a0cb0c0ec1358931785786aa1a7db80ccd0f31bc34cc3ae",
+      "imports": [
+        {
+          "line": 9,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-paste-native.test.ts",
+      "sha256": "bcb90cacf7068e931643a411438cdbdb916097542c436acf5307e2851c42cedd",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "sha256": "49b4570629a34179f877372002c50149b3cbca3ad2019b100f9d3be02639e863",
+      "imports": [
+        {
+          "line": 14,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-arcs-native.test.ts",
+      "sha256": "a9f38c224b4f8e64d0110ce809afe458e47c61bfb1ce6d0133c6725332674d74",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-bounds-native.test.ts",
+      "sha256": "78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-clip-native.test.ts",
+      "sha256": "c59bbe9b9a4bd27db5ec0a19b30d78f813de632918ec39a93100839f36a4f848",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-container-native.test.ts",
+      "sha256": "9a7a17b336022c4cfe59dddcc17224cd4d6b60380aabb4ed58feb25be38c77ba",
+      "imports": [
+        {
+          "line": 13,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "sha256": "111c11322f50eebe2dd26ba75c6a7e33cfded77a00b9f40c6492917c11e1da9a",
+      "imports": [
+        {
+          "line": 14,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-axis-native.test.ts",
+      "sha256": "6e95e1a05f57cd0a7987e058abc24d8bb10a200410db6b8757a46b554e9fc27f",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-canonical-native.test.ts",
+      "sha256": "08fffeb63a832341baf9e67b79393113e98bc84f1673a7ba6838522e88ed7e56",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-catalog-native.test.ts",
+      "sha256": "af72fec0f71aab7ba57a12379e36dc9c1ceec67c32d68f967b6b966aed6ca747",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-container-native.test.ts",
+      "sha256": "301c93d627c17aceec183f3e83327a742ee4040cdca196355daeb6448cf4d95a",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-face-native.test.ts",
+      "sha256": "8f4cd7942514ec6ccc2f9bb8bbbeed9b134660a6dcbb8b76b4dc79f7dd16757d",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-family-native.test.ts",
+      "sha256": "7f584f427ff76d0634ba923e5550d7f2d659e2602f71fa2ae798057139779cde",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-match-native.test.ts",
+      "sha256": "19ce5d39d1b57cefdf1e7fec62727c369850f2a57a80ca6ca9cebabe24cf9dbe",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-name-native.test.ts",
+      "sha256": "67e0325bfaa26ece4987a79fdd6802bd50f24b8585c982f3e7bf951e3d133ade",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-native.test.ts",
+      "sha256": "06caa64914b16c3c8414edb949ed9238cd31e5b511e63f8cb1bc70a11bc6a970",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-provider-native.test.ts",
+      "sha256": "70ca5ef8f94af19656d7e07b815244bd296ca66e8870fcae1ffa0c5f84365c06",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-style-native.test.ts",
+      "sha256": "4cc5201f235ba6fa07978607c73a64a8aeaa8b57a952b616c7f22757a96088d5",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-font-table-native.test.ts",
+      "sha256": "07f998c3554d081b2fa6d3c56b37fb8bc4d178171f2e6db6c504d9b48a33e9b9",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-geometry-native.test.ts",
+      "sha256": "9e8a566088ed1cfc065dc9e4e2f0334e99f83ab61c7f32565bf34203a0b5854a",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-gradient-native.test.ts",
+      "sha256": "4f70bef4df88b9b1b870b9754ad5adc1382316a8423a19b9acb989d9b92867b2",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-image-native.test.ts",
+      "sha256": "809febb6f3e9c2537c993c1f76bcbc7bb3407ad7534b00225d4a6d4fb366be48",
+      "imports": [
+        {
+          "line": 14,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-layout-native.test.ts",
+      "sha256": "77458a614ba5ceee2239184dcab2e7355d91391fca76b31a67594b562c44512d",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-mask-native.test.ts",
+      "sha256": "564ffe8adc54db471dfe8bac2e9542c9c4cc12c32850944fc9f0997520f400cc",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-model-native.test.ts",
+      "sha256": "72b345d62f6040399b1883f1f7dd57125362587bc53d9746bc2edcee8c364508",
+      "imports": [
+        {
+          "line": 14,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-outline-bounds-native.test.ts",
+      "sha256": "f66bd0f1e70c944970809807343fc8dc3252074be3ddee96b212d1c348834f85",
+      "imports": [
+        {
+          "line": 13,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-paint-native.test.ts",
+      "sha256": "d75508bf68b456100af0494fe4358a393202640d6d0217992e17ec4ce6d5da5b",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-primitives-native.test.ts",
+      "sha256": "c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-cap-native.test.ts",
+      "sha256": "adcce60f8b04b4154c6627409bdb1b488375bb3681f8580ede4fb6b172283968",
+      "imports": [
+        {
+          "line": 13,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-clip-native.test.ts",
+      "sha256": "ca19cb791c660e02303b9d520100c32a432df100b9acc05cd046d57eb17e6ab1",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "sha256": "284b8bec84b8672a8a62754f388971ba16b177fdf325906f3a5197830188716e",
+      "imports": [
+        {
+          "line": 14,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-emit-native.test.ts",
+      "sha256": "9f6fe6373d450676dabaafec248a31a9a59796a40808d2ec91acc6eb8fad26eb",
+      "imports": [
+        {
+          "line": 14,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+      "sha256": "aa0ad34fa1d8dcc2dc25b92407d22ba08d080a553302263e35b8bf5098d42adc",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-join-native.test.ts",
+      "sha256": "048ed387c210b3e63a1f591109d410aaedda859cced724f6e9075d5f6ef31313",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-stream-native.test.ts",
+      "sha256": "500f5d9c039eef34eeaea9fa4a62d754c4b37ec9e54a3ba94d66f61a7c488329",
+      "imports": [
+        {
+          "line": 13,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-union-native.test.ts",
+      "sha256": "27969960b2bb2c476f2b6c3d69b275f1488404831795ad342f23fa82dfb50308",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-style-native.test.ts",
+      "sha256": "eab1b16f6a5404294dc87007244f4cd96af0805d30dbd49d8492291028ec6fb6",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-text-content-native.test.ts",
+      "sha256": "f7cda4f7ce390cd8791197eb8d4dd52e020e4191953756a4b9b656b621ad3471",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-text-index-native.test.ts",
+      "sha256": "1ea06bc1a744cce0ebdb7f3f2395d8a7e39b5c3d256032b1c5762d1421e7fc7b",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-text-outline-native.test.ts",
+      "sha256": "d8cb1a4f9d7f4dc52412bf7870144fd2a21d8101305fd562f6b4907ded0b7f9c",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-text-position-native.test.ts",
+      "sha256": "b3c3a79736de373a8bfa293c53681f61c5c53d040fca476286ea519f4e930ee2",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-text-render-native.test.ts",
+      "sha256": "96099edbbd664f5060728dbf15204daaaf2d6f0a17c8d4d4c959e75126528e5f",
+      "imports": [
+        {
+          "line": 14,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-text-space-native.test.ts",
+      "sha256": "4fdf934015f1784ceade72b7f3d91105a78e8f5d535c847fae6e6a92958c7eaa",
+      "imports": [
+        {
+          "line": 11,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-walk-native.test.ts",
+      "sha256": "b58a8cd84526a77509a488f147762661a647093fbfe154ee935d5b5c9a05f6f4",
+      "imports": [
+        {
+          "line": 16,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-svg-work-native.test.ts",
+      "sha256": "a243a555438b6b3d476c96a685b582b99085449a4d3264b61f819847addc51fe",
+      "imports": [
+        {
+          "line": 12,
+          "text": "import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'",
+          "kind": "direct-helper"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "stopCallLines": 101,
+    "groupOrPlatformDependentCalls": 93,
+    "callModes": {
+      "group": 92,
+      "root-only": 4,
+      "platform-dependent group": 1,
+      "default/root-only": 4
+    },
+    "rawNegativeGroupOrSignalZeroProbeLines": 56,
+    "unsafeTestSelectorCandidates": [
+      "tests/fixtures/user-raycast-node-network.ts",
+      "tests/trusted-raycast-first-use.test.ts",
+      "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "tests/user-raycast-applications-build.test.ts",
+      "tests/user-raycast-build-storage-worker.test.ts",
+      "tests/user-raycast-cache-publication.test.ts",
+      "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "tests/user-raycast-clipboard-preparer.test.ts",
+      "tests/user-raycast-clipboard-quit.test.ts",
+      "tests/user-raycast-clipboard-write-native.test.ts",
+      "tests/user-raycast-durable-cache.test.ts"
+    ]
+  },
+  "callers": [
+    {
+      "file": "scripts/user-raycast-applications-build.mjs",
+      "call": {
+        "line": 49,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 29,
+          "text": "    child = spawn(compiler, ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "scripts/user-raycast-clipboard-build.mjs",
+      "call": {
+        "line": 37,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 20,
+          "text": "    child = spawn(compiler + '++', ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "src/trusted-raycast-clipboard-proof.ts",
+      "call": {
+        "line": 57,
+        "excerpt": "await stopOwnedChild(child, 1000, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 15,
+          "text": "  const child = spawn('/usr/bin/swift', [proofScript], { detached: true, stdio: ['pipe', 'pipe', 'pipe'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": true,
+      "trackingAssessment": "created through imported spawnOwnedChild alias, auto-tracked"
+    },
+    {
+      "file": "src/trusted-raycast-manager.ts",
+      "call": {
+        "line": 167,
+        "excerpt": "await stopOwnedChild(preview.child, 250, true)"
+      },
+      "variable": "preview.child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 94,
+          "text": "      const child = spawn(this.options.nodePath, ['--import', join(workspace, 'resolution.mjs'), join(workspace, 'child.mjs')], {"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": true,
+      "trackingAssessment": "created through imported spawnOwnedChild alias, auto-tracked"
+    },
+    {
+      "file": "src/trusted-raycast-manager.ts",
+      "call": {
+        "line": 512,
+        "excerpt": "await stopOwnedChild(session.child, 250, true)"
+      },
+      "variable": "session.child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 94,
+          "text": "      const child = spawn(this.options.nodePath, ['--import', join(workspace, 'resolution.mjs'), join(workspace, 'child.mjs')], {"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": true,
+      "trackingAssessment": "created through imported spawnOwnedChild alias, auto-tracked"
+    },
+    {
+      "file": "src/user-raycast-application-helper.ts",
+      "call": {
+        "line": 19,
+        "excerpt": "const stopping = Promise.resolve().then(() => stopOwnedChild(entry.child, 250, true)).then(() => { children.delete(entry) }, () => {"
+      },
+      "variable": "entry.child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 32,
+          "text": "      const child = spawn(helperPath, [], { shell: false, detached: true, signal, stdio: ['pipe', 'pipe', 'pipe'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "src/user-raycast-build-recovery-owner.ts",
+      "call": {
+        "line": 30,
+        "excerpt": "stop = (child: ChildProcess) => stopOwnedChild(child, 250, false) } = options"
+      },
+      "variable": "child",
+      "group": "root-only",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "src/user-raycast-build-storage-owner.ts",
+      "call": {
+        "line": 22,
+        "excerpt": "const { nodePath, workerPath, registryRoot, temporaryRoot, store, launch = spawn, stop = (child: ChildProcess) => stopOwnedChild(child, 250, false) } = options"
+      },
+      "variable": "child",
+      "group": "root-only",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "src/user-raycast-build-tools.ts",
+      "call": {
+        "line": 20,
+        "excerpt": "const { lease, launch = spawn, stop = (child: ChildProcess) => stopOwnedChild(child, 250, true) } = options"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": true,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "explicit trackOwnedChild call found"
+    },
+    {
+      "file": "src/user-raycast-clipboard-preparer.ts",
+      "call": {
+        "line": 47,
+        "excerpt": "const stopping = Promise.resolve().then(() => options.stop ? options.stop(entry.child) : stopOwnedChild(entry.child, 250, true)).then(() => {"
+      },
+      "variable": "entry.child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 64,
+          "text": "      const child = spawn(options.nodePath, ['--max-old-space-size=64', '--max-semi-space-size=4', options.workerPath], {"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": true,
+      "trackingAssessment": "created through imported spawnOwnedChild alias, auto-tracked"
+    },
+    {
+      "file": "src/user-raycast-git-source.ts",
+      "call": {
+        "line": 45,
+        "excerpt": "try { return await Promise.race([done, cancel]) } finally { detach(); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 29,
+          "text": "    const child = spawn(gitPath, ['-c', 'credential.helper=', '-c', 'core.hooksPath=/dev/null', '-c', `protocol.file.allow=${options.allowLocalTest ? 'always' : 'never'}`, ...args], { cwd: root, env, detached: true, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "src/user-raycast-manager.ts",
+      "call": {
+        "line": 885,
+        "excerpt": "const cleanup = await Promise.allSettled([session.oauth?.close(), stopOwnedChild(session.child, session.candidate.extensionId === 'linear' ? 2000 : 250, true), session.hud?.close(), session.alerts?.close()])"
+      },
+      "variable": "session.child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 273,
+          "text": "      const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": true,
+      "trackingAssessment": "created through imported spawnOwnedChild alias, auto-tracked"
+    },
+    {
+      "file": "tests/desktop-package-notices.test.ts",
+      "call": {
+        "line": 33,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/fixtures/user-raycast-node-network.ts",
+      "call": {
+        "line": 98,
+        "excerpt": "await stopOwnedChild(child,250,true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 92,
+          "text": "  const child=spawn('/usr/bin/openssl',['req','-newkey','rsa:2048','-sha256','-nodes','-batch','-x509','-days','1','-config',config,'-keyout',key,'-out',cert],{"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-artifact-admission.test.ts",
+      "call": {
+        "line": 44,
+        "excerpt": "await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 28,
+          "text": "    child = spawn(process.execPath, ['--input-type=module', '-e', `"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-can-i-use-source.test.ts",
+      "call": {
+        "line": 176,
+        "excerpt": "await stopOwnedChild(child, 250, process.platform !== 'win32')"
+      },
+      "variable": "child",
+      "group": "platform-dependent group",
+      "spawnSites": [
+        {
+          "line": 83,
+          "text": "    child = spawn(process.execPath, [probe], { cwd: work, detached: true, env: { ...env, TRUSTED_RAYCAST_EXTENSION_ID: 'can-i-use', TRUSTED_RAYCAST_SESSION_ID: context.sessionId, TRUSTED_RAYCAST_GENERATION: 'root-proof-generation',"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-first-use.test.ts",
+      "call": {
+        "line": 203,
+        "excerpt": "await stopOwnedChild(child, 30, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 165,
+          "text": "    const child = spawn(process.execPath, ['-e', 'process.stdin.once(\"data\", data => { process.stdout.write(data); }); setInterval(() => {}, 1000)'], { detached: true })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "call": {
+        "line": 24,
+        "excerpt": "await stopOwnedChild(child, 30, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 15,
+          "text": "  const child = spawn(process.execPath, ['-e', `const {spawn}=require('node:child_process'); const child=spawn(process.execPath,['-e', 'process.on(\"SIGTERM\",()=>{});setInterval(()=>{},1000)'],{stdio:'ignore'}); console.log(child.pid); child.unref()`], { detached: true })"
+        },
+        {
+          "line": 37,
+          "text": "  const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true })"
+        },
+        {
+          "line": 62,
+          "text": "  const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "call": {
+        "line": 53,
+        "excerpt": "} finally { release(); await Promise.all([first, second]); await stopOwnedChild(child, 30, true); rmSync(workspace, { recursive: true, force: true }) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 15,
+          "text": "  const child = spawn(process.execPath, ['-e', `const {spawn}=require('node:child_process'); const child=spawn(process.execPath,['-e', 'process.on(\"SIGTERM\",()=>{});setInterval(()=>{},1000)'],{stdio:'ignore'}); console.log(child.pid); child.unref()`], { detached: true })"
+        },
+        {
+          "line": 37,
+          "text": "  const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true })"
+        },
+        {
+          "line": 62,
+          "text": "  const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "call": {
+        "line": 83,
+        "excerpt": "} finally { deny = false; await stopOwnedChild(child, 30, true); rmSync(workspace, { recursive: true, force: true }) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 15,
+          "text": "  const child = spawn(process.execPath, ['-e', `const {spawn}=require('node:child_process'); const child=spawn(process.execPath,['-e', 'process.on(\"SIGTERM\",()=>{});setInterval(()=>{},1000)'],{stdio:'ignore'}); console.log(child.pid); child.unref()`], { detached: true })"
+        },
+        {
+          "line": 37,
+          "text": "  const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true })"
+        },
+        {
+          "line": 62,
+          "text": "  const child = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-process.test.ts",
+      "call": {
+        "line": 17,
+        "excerpt": "await stopOwnedChild(child, 20)"
+      },
+      "variable": "child",
+      "group": "default/root-only",
+      "spawnSites": [
+        {
+          "line": 8,
+          "text": "  const child = spawn(process.execPath, ['-e', \"process.on('SIGTERM', () => {}); setInterval(() => {}, 1000); process.stdout.write('READY\\\\n')\"])"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-process.test.ts",
+      "call": {
+        "line": 25,
+        "excerpt": "await stopOwnedChild(child, 20)"
+      },
+      "variable": "child",
+      "group": "default/root-only",
+      "spawnSites": [
+        {
+          "line": 8,
+          "text": "  const child = spawn(process.execPath, ['-e', \"process.on('SIGTERM', () => {}); setInterval(() => {}, 1000); process.stdout.write('READY\\\\n')\"])"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-tracer-failure.test.ts",
+      "call": {
+        "line": 70,
+        "excerpt": "await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 43,
+          "text": "  const child = spawn(file, owned ? ['--import', ${JSON.stringify(pathToFileURL(network).href)}, ...args] : args, options);"
+        },
+        {
+          "line": 49,
+          "text": "  const child = spawn(process.execPath, ['--import', pathToFileURL(preload).href, 'scripts/trusted-raycast-tracer.mjs'], {"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/trusted-raycast-tracer-failure.test.ts",
+      "call": {
+        "line": 73,
+        "excerpt": "await stopOwnedChild({ pid: child.pid, exitCode: 0, signalCode: null }, 250, true)"
+      },
+      "variable": null,
+      "group": "default/root-only",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "call": {
+        "line": 38,
+        "excerpt": "await stopOwnedChild(child, 100, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 13,
+          "text": "  const child = spawn(binary, [], { detached: true, shell: false, stdio: ['pipe', 'pipe', 'pipe'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-build-recovery-worker.test.ts",
+      "call": {
+        "line": 36,
+        "excerpt": "try { await stopOwnedChild(worker.child, 250, false); await waitClose(worker) } catch (error) { errors.push(error) }"
+      },
+      "variable": "worker.child",
+      "group": "root-only",
+      "spawnSites": [
+        {
+          "line": 51,
+          "text": "      const child = spawn(process.execPath, ['--max-old-space-size=64', '--max-semi-space-size=4', workerPath], {"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-build-storage-worker.test.ts",
+      "call": {
+        "line": 23,
+        "excerpt": "const task = stopOwnedChild(child, 100, false).then(() => { children.delete(child) })"
+      },
+      "variable": "child",
+      "group": "root-only",
+      "spawnSites": [
+        {
+          "line": 37,
+          "text": "    const child = spawn(process.execPath, ['--max-old-space-size=64', '--max-semi-space-size=4', workerPath], { detached: true, shell: false, env: { ...env, NODE_DISABLE_COMPILE_CACHE: '1' }, stdio: ['pipe', 'pipe', 'pipe'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "call": {
+        "line": 53,
+        "excerpt": "process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 42,
+          "text": "    const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 107,
+          "text": "    const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "call": {
+        "line": 86,
+        "excerpt": "} finally { stop(); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 42,
+          "text": "    const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 107,
+          "text": "    const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "call": {
+        "line": 132,
+        "excerpt": "assert.equal(reached, true); process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 42,
+          "text": "    const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 107,
+          "text": "    const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "call": {
+        "line": 138,
+        "excerpt": "fs.opendirSync = opendir; syncBuiltinESMExports(); stop(); await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 42,
+          "text": "    const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 107,
+          "text": "    const child = spawn(process.execPath, [worker], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-clipboard-content.test.ts",
+      "call": {
+        "line": 55,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-clipboard-content.test.ts",
+      "call": {
+        "line": 247,
+        "excerpt": "await stopOwnedChild(compiler, 250, true)"
+      },
+      "variable": "compiler",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 42,
+          "text": "    compiler = spawn(clang + '++', ['-mmacosx-version-min=12.0', '-isysroot', sdk, '-std=c++17', '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror',"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "call": {
+        "line": 87,
+        "excerpt": "await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 50,
+          "text": "    return `import { spawn } from 'node:child_process';import { writeFileSync } from 'node:fs';process.stdin.resume();process.stdin.on('end',()=>{const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{detached:false,stdio:'ignore'});writeFileSync(${JSON.stringify(pidFile)},String(child.pid));setInterval(()=>{},1000)})`"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "call": {
+        "line": 44,
+        "excerpt": "const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath, onProcess: pid => roots.push(pid), stop: async child => { await stopOwnedChild(child,250,true); live=false } })"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "call": {
+        "line": 65,
+        "excerpt": "const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath, timeoutMs: 50, onProcess: pid => roots.push(pid), stop: async child => { if(fail)throw Error('Fixture Stop Refusal');await stopOwnedChild(child,250,true) } })"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-clipboard-quit.test.ts",
+      "call": {
+        "line": 50,
+        "excerpt": "await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-clipboard-write-native.test.ts",
+      "call": {
+        "line": 221,
+        "excerpt": "clearTimeout(timer);await stopOwnedChild(child,250,true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 200,
+          "text": "      const child = spawn(process.execPath, ['--input-type=module','-e',`"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-clipboard-write-native.test.ts",
+      "call": {
+        "line": 257,
+        "excerpt": "clearTimeout(timer); await stopOwnedChild(probe, 250, true)"
+      },
+      "variable": "probe",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 226,
+          "text": "    const probe = spawn(process.execPath, ['--expose-gc', '--input-type=module', '-e', `"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "call": {
+        "line": 620,
+        "excerpt": "process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 609,
+          "text": "    const child = spawn(process.execPath, [workerPath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 723,
+          "text": "    const child = spawn(process.execPath, [script], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 876,
+          "text": "    const child = spawn(process.execPath, [worker, databasePath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "call": {
+        "line": 641,
+        "excerpt": "} finally { stop(); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 609,
+          "text": "    const child = spawn(process.execPath, [workerPath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 723,
+          "text": "    const child = spawn(process.execPath, [script], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 876,
+          "text": "    const child = spawn(process.execPath, [worker, databasePath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "call": {
+        "line": 726,
+        "excerpt": "t.after(async () => { for (const child of children) await stopOwnedChild(child, 250, true); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) })"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 609,
+          "text": "    const child = spawn(process.execPath, [workerPath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 723,
+          "text": "    const child = spawn(process.execPath, [script], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 876,
+          "text": "    const child = spawn(process.execPath, [worker, databasePath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "call": {
+        "line": 922,
+        "excerpt": "await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 609,
+          "text": "    const child = spawn(process.execPath, [workerPath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 723,
+          "text": "    const child = spawn(process.execPath, [script], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        },
+        {
+          "line": 876,
+          "text": "    const child = spawn(process.execPath, [worker, databasePath], { detached: true, env: { HOME: f.root, PATH: '/usr/bin:/bin', TMPDIR: tmpdir(), SQLITE_TMPDIR: tmpdir() }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-finder-selection-native.test.ts",
+      "call": {
+        "line": 37,
+        "excerpt": "await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-finder-selection-native.test.ts",
+      "call": {
+        "line": 84,
+        "excerpt": "if (runner?.pid && fixturePids.length === 0) await stopOwnedChild(runner, 250, true)"
+      },
+      "variable": "runner",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 71,
+          "text": "    runner = spawn(binary, [], { shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-finder-selection-native.test.ts",
+      "call": {
+        "line": 85,
+        "excerpt": "if (compiler?.pid && compilerPids.length === 0) await stopOwnedChild(compiler, 250, true)"
+      },
+      "variable": "compiler",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 55,
+          "text": "    compiler = spawn(clang, ["
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-menu-artwork-native.test.ts",
+      "call": {
+        "line": 125,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-menu-raster-native.test.ts",
+      "call": {
+        "line": 239,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-menu-raster-native.test.ts",
+      "call": {
+        "line": 357,
+        "excerpt": "if (reader?.pid && readerPids.length === 0) try { await stopOwnedChild(reader, 250, true) } catch (error) { cleanupErrors.push(error) }"
+      },
+      "variable": "reader",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 325,
+          "text": "    reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-menu-raster-native.test.ts",
+      "call": {
+        "line": 358,
+        "excerpt": "if (compiler?.pid && compilerPids.length === 0) try { await stopOwnedChild(compiler, 250, true) } catch (error) { cleanupErrors.push(error) }"
+      },
+      "variable": "compiler",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 277,
+          "text": "    compiler = spawn(clangxx, ['-std=c++17', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, `-I${fileURLToPath(new URL('../src/', import.meta.url))}`, compilerPath, '-o', binary], {"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "call": {
+        "line": 176,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "call": {
+        "line": 207,
+        "excerpt": "if (fixture?.pid && fixturePids.length === 0) await stopOwnedChild(fixture, 250, true)"
+      },
+      "variable": "fixture",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 198,
+          "text": "    fixture = spawn(binary, [], { shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "call": {
+        "line": 208,
+        "excerpt": "if (compiler?.pid && compilerPids.length === 0) await stopOwnedChild(compiler, 250, true)"
+      },
+      "variable": "compiler",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 191,
+          "text": "    compiler = spawn(clangxx, ['-std=c++17', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk,"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-native-applications-runtime.test.ts",
+      "call": {
+        "line": 40,
+        "excerpt": "} finally { await stopOwnedChild(child) }"
+      },
+      "variable": "child",
+      "group": "default/root-only",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-paste-native.test.ts",
+      "call": {
+        "line": 33,
+        "excerpt": "clearTimeout(timer); await stopOwnedChild(child, 250, true)"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-paste-native.test.ts",
+      "call": {
+        "line": 80,
+        "excerpt": "if (runner?.pid && fixturePids.length === 0) await stopOwnedChild(runner, 250, true)"
+      },
+      "variable": "runner",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 66,
+          "text": "    runner = spawn(binary, [], { shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })"
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-paste-native.test.ts",
+      "call": {
+        "line": 81,
+        "excerpt": "if (compiler?.pid && compilerPids.length === 0) await stopOwnedChild(compiler, 250, true)"
+      },
+      "variable": "compiler",
+      "group": "group",
+      "spawnSites": [
+        {
+          "line": 50,
+          "text": "    compiler = spawn(clang, ["
+        }
+      ],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "spawn site found but not through spawnOwnedChild; lazy registration at stop call"
+    },
+    {
+      "file": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "call": {
+        "line": 547,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child,250,true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-arcs-native.test.ts",
+      "call": {
+        "line": 420,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-bounds-native.test.ts",
+      "call": {
+        "line": 117,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-clip-native.test.ts",
+      "call": {
+        "line": 130,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-container-native.test.ts",
+      "call": {
+        "line": 124,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "call": {
+        "line": 335,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-axis-native.test.ts",
+      "call": {
+        "line": 164,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-canonical-native.test.ts",
+      "call": {
+        "line": 215,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-catalog-native.test.ts",
+      "call": {
+        "line": 184,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-container-native.test.ts",
+      "call": {
+        "line": 224,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-face-native.test.ts",
+      "call": {
+        "line": 122,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-family-native.test.ts",
+      "call": {
+        "line": 132,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-match-native.test.ts",
+      "call": {
+        "line": 145,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-name-native.test.ts",
+      "call": {
+        "line": 238,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-native.test.ts",
+      "call": {
+        "line": 190,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-provider-native.test.ts",
+      "call": {
+        "line": 335,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-style-native.test.ts",
+      "call": {
+        "line": 177,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-font-table-native.test.ts",
+      "call": {
+        "line": 159,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-geometry-native.test.ts",
+      "call": {
+        "line": 75,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-gradient-native.test.ts",
+      "call": {
+        "line": 165,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-image-native.test.ts",
+      "call": {
+        "line": 83,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-layout-native.test.ts",
+      "call": {
+        "line": 76,
+        "excerpt": "finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-mask-native.test.ts",
+      "call": {
+        "line": 122,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-model-native.test.ts",
+      "call": {
+        "line": 157,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-outline-bounds-native.test.ts",
+      "call": {
+        "line": 196,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-paint-native.test.ts",
+      "call": {
+        "line": 113,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-primitives-native.test.ts",
+      "call": {
+        "line": 144,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-cap-native.test.ts",
+      "call": {
+        "line": 251,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-clip-native.test.ts",
+      "call": {
+        "line": 218,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "call": {
+        "line": 354,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-emit-native.test.ts",
+      "call": {
+        "line": 471,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+      "call": {
+        "line": 152,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-join-native.test.ts",
+      "call": {
+        "line": 190,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-stream-native.test.ts",
+      "call": {
+        "line": 496,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-stroke-union-native.test.ts",
+      "call": {
+        "line": 256,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-style-native.test.ts",
+      "call": {
+        "line": 79,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-text-content-native.test.ts",
+      "call": {
+        "line": 201,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-text-index-native.test.ts",
+      "call": {
+        "line": 234,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-text-outline-native.test.ts",
+      "call": {
+        "line": 202,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-text-position-native.test.ts",
+      "call": {
+        "line": 307,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-text-render-native.test.ts",
+      "call": {
+        "line": 139,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-text-space-native.test.ts",
+      "call": {
+        "line": 226,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-walk-native.test.ts",
+      "call": {
+        "line": 741,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    },
+    {
+      "file": "tests/user-raycast-svg-work-native.test.ts",
+      "call": {
+        "line": 116,
+        "excerpt": "} finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }"
+      },
+      "variable": "child",
+      "group": "group",
+      "spawnSites": [],
+      "explicitlyTrackedBeforeStop": false,
+      "spawnOwnedChildAlias": false,
+      "trackingAssessment": "no same-file spawn site; likely managed property/parameter, helper lazily registers ChildProcess on stop"
+    }
+  ],
+  "rawSignals": [
+    {
+      "file": "tests/fixtures/user-raycast-node-network.ts",
+      "line": 21,
+      "excerpt": "await until(() => { try { process.kill(-pid, 0); return undefined } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') return true; throw error } }, 'owned network command group retirement')",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/fixtures/user-raycast-node-network.ts",
+      "line": 22,
+      "excerpt": "assert.throws(() => process.kill(pid, 0), /ESRCH/)",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/trusted-raycast-first-use.test.ts",
+      "line": 205,
+      "excerpt": "assert.throws(() => process.kill(-child.pid!, 0), { code: 'ESRCH' })",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "line": 25,
+      "excerpt": "assert.throws(() => process.kill(descendant, 0), { code: 'ESRCH' })",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/trusted-raycast-lifecycle-faults.test.ts",
+      "line": 27,
+      "excerpt": "try { process.kill(-child.pid!, 'SIGKILL') } catch {}",
+      "negativeGroupTarget": true,
+      "signalZero": false
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 31,
+      "excerpt": "timer = setTimeout(() => { try { process.kill(-child.pid!, 'SIGTERM') } catch {} }, 5_000)",
+      "negativeGroupTarget": true,
+      "signalZero": false
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 54,
+      "excerpt": "assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 55,
+      "excerpt": "assert.throws(() => process.kill(-pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 66,
+      "excerpt": "assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 67,
+      "excerpt": "assert.throws(() => process.kill(-pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 79,
+      "excerpt": "assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "line": 80,
+      "excerpt": "assert.throws(() => process.kill(-pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-build-storage-worker.test.ts",
+      "line": 52,
+      "excerpt": "assert.throws(() => process.kill(-child.pid!, 0), (error: NodeJS.ErrnoException) => error.code === 'ESRCH')",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "line": 53,
+      "excerpt": "process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "line": 86,
+      "excerpt": "} finally { stop(); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`) }",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "line": 132,
+      "excerpt": "assert.equal(reached, true); process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true)",
+      "negativeGroupTarget": true,
+      "signalZero": false
+    },
+    {
+      "file": "tests/user-raycast-cache-publication.test.ts",
+      "line": 139,
+      "excerpt": "assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-content.test.ts",
+      "line": 248,
+      "excerpt": "for (const target of [compiler.pid!, -compiler.pid!]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 29,
+      "excerpt": "for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 60,
+      "excerpt": "assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 61,
+      "excerpt": "assert.throws(() => process.kill(descendantPid, 0), /ESRCH/)",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 70,
+      "excerpt": "assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 80,
+      "excerpt": "assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 93,
+      "excerpt": "assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 104,
+      "excerpt": "for (const pid of f.pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 118,
+      "excerpt": "assert.equal(f.pids.length, 1); assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 121,
+      "excerpt": "assert.equal(f.pids.length, 2); assert.throws(() => process.kill(-f.pids[1]!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+      "line": 128,
+      "excerpt": "assert.throws(() => process.kill(-f.pids[0]!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "line": 22,
+      "excerpt": "t.after(async () => { try { await preparer.close(); for(const pid of roots)assert.throws(()=>process.kill(-pid,0),/ESRCH/);t.diagnostic('Stopped Clipboard preparation groups: '+roots.join(',')) } finally { rmSync(root,{recursive:true,force:true}) } })",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "line": 27,
+      "excerpt": "assert.throws(()=>process.kill(-roots[0]!,0),/ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "line": 36,
+      "excerpt": "t.after(async () => { try { await preparer.close(); for(const pid of roots)assert.throws(()=>process.kill(-pid,0),/ESRCH/); t.diagnostic('Stopped Clipboard preparation groups: '+roots.join(',')) } finally { if(previous===undefined)delete process.env[key];else process.env[key]=previous;rmSync(root,{recursive:true,force:true}) } })",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "line": 45,
+      "excerpt": "t.after(async () => { try { await preparer.close(); for(const pid of roots)assert.throws(()=>process.kill(-pid,0),/ESRCH/);t.diagnostic('Stopped Clipboard preparation groups: '+roots.join(',')) } finally { rmSync(root,{recursive:true,force:true}) } })",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "line": 52,
+      "excerpt": "t.after(async () => { try { await preparer.close(); for(const pid of roots)assert.throws(()=>process.kill(-pid,0),/ESRCH/);t.diagnostic('Stopped Clipboard preparation groups: '+roots.join(',')) } finally { rmSync(root,{recursive:true,force:true}) } })",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "line": 66,
+      "excerpt": "t.after(async () => { fail = false; try { await preparer.close(); for(const pid of roots)assert.throws(()=>process.kill(-pid,0),/ESRCH/);t.diagnostic('Stopped Clipboard preparation groups: '+roots.join(',')) } finally { rmSync(root,{recursive:true,force:true}) } })",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-preparer.test.ts",
+      "line": 70,
+      "excerpt": "discardAfterCleanup(() => { assert.throws(()=>process.kill(-roots[0]!,0),/ESRCH/);discards++ })",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-quit.test.ts",
+      "line": 56,
+      "excerpt": "for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-quit.test.ts",
+      "line": 76,
+      "excerpt": "assert.throws(() => process.kill(-pids[0]!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-write-native.test.ts",
+      "line": 111,
+      "excerpt": "try { process.kill(target, 0); console.log('PROCESS_ALIVE=' + target) }",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-write-native.test.ts",
+      "line": 195,
+      "excerpt": "for (const pid of workerRoots) assert.throws(() => process.kill(-pid, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-write-native.test.ts",
+      "line": 222,
+      "excerpt": "assert.throws(()=>process.kill(-child.pid!,0),/ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-write-native.test.ts",
+      "line": 258,
+      "excerpt": "for (const target of [probe.pid!, -probe.pid!]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-write-native.test.ts",
+      "line": 264,
+      "excerpt": "assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-clipboard-write-native.test.ts",
+      "line": 265,
+      "excerpt": "assert.throws(() => process.kill(-pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 30,
+      "excerpt": "try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) }",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 620,
+      "excerpt": "process.kill(-child.pid!, 'SIGKILL'); await stopOwnedChild(child, 250, true)",
+      "negativeGroupTarget": true,
+      "signalZero": false
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 621,
+      "excerpt": "assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 641,
+      "excerpt": "} finally { stop(); await stopOwnedChild(child, 250, true); assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned process group: ${child.pid}`) }",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 726,
+      "excerpt": "t.after(async () => { for (const child of children) await stopOwnedChild(child, 250, true); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) })",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 765,
+      "excerpt": "assert.equal(injected, true); assert.throws(() => process.kill(pid!, 0), /ESRCH/)",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 887,
+      "excerpt": "process.kill(-child.pid!, 'SIGSTOP'); process.kill(-child.pid!, 'SIGKILL'); interrupted = true; break",
+      "negativeGroupTarget": true,
+      "signalZero": false
+    },
+    {
+      "file": "tests/user-raycast-durable-cache.test.ts",
+      "line": 923,
+      "excerpt": "assert.throws(() => process.kill(-child.pid!, 0), /ESRCH/)",
+      "negativeGroupTarget": true,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-finder-selection-native.test.ts",
+      "line": 43,
+      "excerpt": "assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-menu-raster-native.test.ts",
+      "line": 242,
+      "excerpt": "for (const target of [pid, -pid]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "line": 179,
+      "excerpt": "for (const target of [pid, -pid]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-paste-native.test.ts",
+      "line": 38,
+      "excerpt": "for (const target of [pid, -pid]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    },
+    {
+      "file": "tests/user-raycast-svg-style-native.test.ts",
+      "line": 106,
+      "excerpt": "for (const pid of pids) assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')",
+      "negativeGroupTarget": false,
+      "signalZero": true
+    }
+  ],
+  "unsafeTestSelectorCandidates": [
+    "tests/fixtures/user-raycast-node-network.ts",
+    "tests/trusted-raycast-first-use.test.ts",
+    "tests/trusted-raycast-lifecycle-faults.test.ts",
+    "tests/user-raycast-applications-build.test.ts",
+    "tests/user-raycast-build-storage-worker.test.ts",
+    "tests/user-raycast-cache-publication.test.ts",
+    "tests/user-raycast-clipboard-preparer-lifecycle.test.ts",
+    "tests/user-raycast-clipboard-preparer.test.ts",
+    "tests/user-raycast-clipboard-quit.test.ts",
+    "tests/user-raycast-clipboard-write-native.test.ts",
+    "tests/user-raycast-durable-cache.test.ts"
+  ],
+  "caveats": [
+    "src paths may change during parent-owned edits; SHA-256 pins identify exact bytes inventoried",
+    "calls are literal line-level; multiline or indirect flow is not inferred",
+    "group mode indicates the true flag at call site, not operating-system behavior",
+    "raw probe scan limited to files importing the helper directly or via user-raycast-process facade"
+  ]
+}

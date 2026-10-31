@@ -1,0 +1,46 @@
+✔ shutdown cancels a pending outer import and awaits it before releasing other owned resources (147.286041ms)
+✖ shutdown waits for source fetch completion before retrying its retained cleanup (50.202041ms)
+✖ failed source cleanup rejects shutdown while other owned resources still close (42.741542ms)
+✔ shutdown retries retained build cleanup after 1 failed close attempts (71.595333ms)
+✔ shutdown retries retained build cleanup after 2 failed close attempts (63.372417ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 580.577625
+
+✖ failing tests:
+
+test at tests/user-raycast-build-shutdown.test.ts:46:1
+✖ shutdown waits for source fetch completion before retrying its retained cleanup (50.202041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-shutdown.test.ts:56:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-build-shutdown.test.ts:60:1
+✖ failed source cleanup rejects shutdown while other owned resources still close (42.741542ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-shutdown.test.ts:64:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Private Git cleanup remains pending/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }

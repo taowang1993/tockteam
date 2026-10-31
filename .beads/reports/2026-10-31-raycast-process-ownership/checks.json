@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "sourceCommit": "1c610855f43d234eff50c4ef32011c36a4eb02e9",
+  "baselineCommit": "1ebf7cb3a344e3cc28bf6d1e110b8d470622cf4e",
+  "artifacts": [
+    {
+      "path": "product-application-helper-original.ts",
+      "bytes": 4366,
+      "sha256": "4433bb7e44c38efa265324110bf37a644f0f4136152608b30e2e10ed272ec961"
+    },
+    {
+      "path": "product-application-helper-v4.ts",
+      "bytes": 4692,
+      "sha256": "47a696be425bea2078fb234e51892d132b63190aad36c231379fff72cf8faf50"
+    },
+    {
+      "path": "product-applications-build-original.mjs",
+      "bytes": 3165,
+      "sha256": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20"
+    },
+    {
+      "path": "product-applications-build-v4.mjs",
+      "bytes": 3615,
+      "sha256": "4c9b583f3fda2874cb767c4357e6e7cbf30200c2f9ea63f89e658fdc58d0d5a4"
+    },
+    {
+      "path": "product-build-tools-original.ts",
+      "bytes": 7077,
+      "sha256": "ed833abce11932cd7b2f2a8d43ed8e2250d015d90915916b44ec3007c791f5f8"
+    },
+    {
+      "path": "product-build-tools-v1.ts",
+      "bytes": 7045,
+      "sha256": "bd4f6b41b4f8b96805f64e47f7aba9542f9eebcc1f00c90bfe8fa1cc7339d8f5"
+    },
+    {
+      "path": "product-clipboard-build-original.mjs",
+      "bytes": 3288,
+      "sha256": "5b7da06180883c50eb8cfb47ff69d6c0e48bd40e9afd383f087410640039f398"
+    },
+    {
+      "path": "product-clipboard-build-v4.mjs",
+      "bytes": 3751,
+      "sha256": "dceb2d0df2f5d7aa060068040762bce4a97aa4f90191621c45486818dfc3e067"
+    },
+    {
+      "path": "product-git-source-original.ts",
+      "bytes": 6030,
+      "sha256": "3c522f559308bccc7cabdd6e5c21389012f83a612282c547a8f46a9c16090e63"
+    },
+    {
+      "path": "product-git-source-v4.ts",
+      "bytes": 6926,
+      "sha256": "391a14c01c768262ae7f2e78f13e31f73a6636f048fed55f4e07e086a54cc1cb"
+    },
+    {
+      "path": "product-owned-temporary-green.log",
+      "bytes": 587,
+      "sha256": "574e54a32dee1bcd34fa2a4d0dba702a9c2f571991fa8396d238c550707e4866"
+    },
+    {
+      "path": "product-owned-temporary-review-green.log",
+      "bytes": 769,
+      "sha256": "b3993a9cf875d303828624e8d65ccef5ccf3e1798af780d13d6ba59b3df8ddc1"
+    },
+    {
+      "path": "product-owned-temporary-review-red.log",
+      "bytes": 2498,
+      "sha256": "33a40bf4790fb2ca7df1e9bc3886de039fa14bebb7f3bf6bfeac51880aaba2a8"
+    },
+    {
+      "path": "product-owned-temporary-v4.mjs",
+      "bytes": 1519,
+      "sha256": "0ee4b019cd058f1f117235053936591807336ee7172b9d70dfb0a5f02cb92d04"
+    },
+    {
+      "path": "product-owned-temporary-v5.mjs",
+      "bytes": 1751,
+      "sha256": "efecce3c716efab475d04e988cd4b08c77c0a4b20ae0c06a253906440fb8d2b1"
+    },
+    {
+      "path": "product-process-bridge-v1.ts",
+      "bytes": 617,
+      "sha256": "530fb4ea61a67cfbe84399702e6ee1a70d9af34f70f9f683baee06186affc2ca"
+    },
+    {
+      "path": "product-process-bridge-v4.ts",
+      "bytes": 916,
+      "sha256": "ce37d09ba054292a85ed0bf11e8af74236bc6b539aeca43eefdc39caed7d856e"
+    },
+    {
+      "path": "product-process-callers-inventory.json",
+      "bytes": 113228,
+      "sha256": "fa4be0473cf599c89931802136f34998c88300c99fda9489a77cd28b0998c958"
+    },
+    {
+      "path": "product-process-callers-inventory.md",
+      "bytes": 43788,
+      "sha256": "79b271caf1e532f58c3f54fa4525f920753e76bcb79fe5c18f0ff19d67e6966e"
+    },
+    {
+      "path": "product-process-cleanup-green-20261031-185525.log",
+      "bytes": 1082,
+      "sha256": "e4a517142fd6ebbe1feb9fcb973aab63a69fa4bc0918abe8c44c3e6a97b4c767"
+    },
+    {
+      "path": "product-process-cleanup-original.mjs",
+      "bytes": 1418,
+      "sha256": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056"
+    },
+    {
+      "path": "product-process-cleanup-red-20261031-184742.log",
+      "bytes": 17493,
+      "sha256": "6601371c7ff17db84bd147f03e05c5a19dc6cb92d1084737ef4cc239134838ab"
+    },
+    {
+      "path": "product-process-cleanup-red-expanded-20261031-185011.log",
+      "bytes": 20277,
+      "sha256": "1caff30786095c0519df6a4ead4e02b047a5b69012162bffcb236e220e4a5e96"
+    },
+    {
+      "path": "product-process-cleanup-red-harness.mjs",
+      "bytes": 10395,
+      "sha256": "fa3ed4338a2d693c74044ea0d801fbdffb474cebd28b749a1cf90de2400edf50"
+    },
+    {
+      "path": "product-process-cleanup-v1.mjs",
+      "bytes": 7656,
+      "sha256": "193e6f4e12b9564c170dd2aa5151b28ad502a4d98b774d3508a38bd7497ba2de"
+    },
+    {
+      "path": "product-process-cleanup-v2-review-red.mjs",
+      "bytes": 8619,
+      "sha256": "ac9760d7149b3546666452279714fa6bae7a4ab06f559baaeee490bf26e9d15a"
+    },
+    {
+      "path": "product-process-cleanup-v4.mjs",
+      "bytes": 11427,
+      "sha256": "6119b28aa9f717002b2807117d79afaa9e70e2c7c23e43e3ca540f6bc81e5514"
+    },
+    {
+      "path": "product-process-cleanup.test.mjs",
+      "bytes": 16240,
+      "sha256": "9d31743cd040baa4540b6a9063bee974490de8260208d1207f086af30e1e93cd"
+    },
+    {
+      "path": "product-process-final-noemit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "product-process-integration-red-20261031-190020.log",
+      "bytes": 4101,
+      "sha256": "88e3454c0c347dcc67b7cb2f2599c3cbb11e71d35367d562b08c2f24e8decc0f"
+    },
+    {
+      "path": "product-process-integration-red-20261031-190058.log",
+      "bytes": 4926,
+      "sha256": "deed2ade90b59ed96b4eb8e82f1cdd6a35e14675a87d91727249749e159cf0fa"
+    },
+    {
+      "path": "product-process-integration-red-20261031-190107.log",
+      "bytes": 4967,
+      "sha256": "90cdcf94362f701cf77619dc73a544214a65e9bff6846e72f2ee43544b7ba95c"
+    },
+    {
+      "path": "product-process-integration-red-20261031-190120.log",
+      "bytes": 4405,
+      "sha256": "acf16dbf65754799b1ba9f807ccdda899606979749e69aa86d51d1e893454506"
+    },
+    {
+      "path": "product-process-integration-red-final-20261031-190141.log",
+      "bytes": 5201,
+      "sha256": "60b40e2a704e9b9e141dba74dbd1ab0d52b71e8d27f3e7e60d89ee4b9f4aaf5a"
+    },
+    {
+      "path": "product-process-integration-red-fixed-setup-20261031-190036.log",
+      "bytes": 4503,
+      "sha256": "8de3b5481319cb9b1d8795f0332cb60f348ce6aafa55acf94a3a79f005d14a7a"
+    },
+    {
+      "path": "product-process-integration-updated.test.mjs",
+      "bytes": 18794,
+      "sha256": "d16b8d3a568269e0fc231a1e4f78e2549d946c729cc10438281527125e1784ab"
+    },
+    {
+      "path": "product-process-integration-v4-debug-191136.log",
+      "bytes": 10938,
+      "sha256": "c7ad54c2d583bde3cd271c6ba5385276b521a4b7d56dfb5e75f957d88c3229fb"
+    },
+    {
+      "path": "product-process-integration-v4-guard-v5-run-191213.log",
+      "bytes": 1082,
+      "sha256": "fecac06b8831a44e67284826e8fd7836f06e6b65bfcd4ee93d23cd7950b724dd"
+    },
+    {
+      "path": "product-process-integration-v4-run-191058.log",
+      "bytes": 4818,
+      "sha256": "4eac4b59472cd7fc9ed86f9f82b1a99a5b8745cde9bb190ab37203d8984b74e0"
+    },
+    {
+      "path": "product-process-integration.test.mjs",
+      "bytes": 10490,
+      "sha256": "e6e943d0e34a76319020f83b8d9a0c03f8ea260da61fd2f053d6647340075f0c"
+    },
+    {
+      "path": "product-process-main-source-green.log",
+      "bytes": 598,
+      "sha256": "68ad2ba83331bdc1c3d80a9a1fa686d4d35b3c76eac23070d464a55655d067fb"
+    },
+    {
+      "path": "product-process-main-source-red.log",
+      "bytes": 1942,
+      "sha256": "eacac2b008ef31b638d68491a3ef6c24f0e266a8f53d2947e3499fda0b483ca5"
+    },
+    {
+      "path": "product-process-owner-seams-green.log",
+      "bytes": 4209,
+      "sha256": "fd95a3b3450389421b08e77f5472b7bb2ffa8abadea2363415e155f538cf9611"
+    },
+    {
+      "path": "product-process-owner-seams-red.log",
+      "bytes": 2086,
+      "sha256": "d2f15e6fe4727892262a9ce6dc6ba63c5ad14d4b9d60a62d2a6a4331580aebd6"
+    },
+    {
+      "path": "product-process-parent-source-final.log",
+      "bytes": 7677,
+      "sha256": "5a78308936582e962105f923ce470584861ed095e0e8dd05e0521774dbc6f553"
+    },
+    {
+      "path": "product-process-private-node-20261031-191406.log",
+      "bytes": 320,
+      "sha256": "2b9ced08ca167c70600c37dad2c6b7ea70418e7db0c71a2df4704450d60a6420"
+    },
+    {
+      "path": "product-process-query-slot-green-r2.log",
+      "bytes": 3208,
+      "sha256": "b833df22f32e844b1ece9d454ec7eeb650ca8fcce414b8f6fb87a6c85fb774bb"
+    },
+    {
+      "path": "product-process-query-slot-green.log",
+      "bytes": 6716,
+      "sha256": "e9b505381baeceb726a5e8d2ae4eb682ede99c427e3a11f1a593af98406d7801"
+    },
+    {
+      "path": "product-process-v2-noemit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "product-process-v2-review-red.log",
+      "bytes": 3435,
+      "sha256": "293f6e00366e7cba6cd58d88242d38022248b61d60e9462f65324af27d7873bc"
+    },
+    {
+      "path": "product-process-v3-green.log",
+      "bytes": 1377,
+      "sha256": "702f1fb75f3dfaad17b59e8a58087bb6d3ace6c40fe56216bdebe6e49b8acffe"
+    },
+    {
+      "path": "product-process-v4-noemit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "product-process-wrapper-v3-green.log",
+      "bytes": 2955,
+      "sha256": "758881502d0537b653aaab5662e7f76ec5a2700458d141496b835b55bc267b18"
+    }
+  ],
+  "sources": [
+    {
+      "path": ".agents/references/tocklauncher.md",
+      "bytes": 134562,
+      "sha256": "e0fa78b80dbdb035ff385d212596a6e13c1c39068a31deeb93611d69a6d451a0"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "bytes": 11427,
+      "sha256": "6119b28aa9f717002b2807117d79afaa9e70e2c7c23e43e3ca540f6bc81e5514"
+    },
+    {
+      "path": "scripts/user-raycast-applications-build.mjs",
+      "bytes": 3615,
+      "sha256": "4c9b583f3fda2874cb767c4357e6e7cbf30200c2f9ea63f89e658fdc58d0d5a4"
+    },
+    {
+      "path": "scripts/user-raycast-clipboard-build.mjs",
+      "bytes": 3751,
+      "sha256": "dceb2d0df2f5d7aa060068040762bce4a97aa4f90191621c45486818dfc3e067"
+    },
+    {
+      "path": "scripts/user-raycast-owned-temporary.mjs",
+      "bytes": 1751,
+      "sha256": "efecce3c716efab475d04e988cd4b08c77c0a4b20ae0c06a253906440fb8d2b1"
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 315352,
+      "sha256": "b28f5d182c38d94964b882a5aa93e4f3783b21e54f0242bd964de7f73258e6ba"
+    },
+    {
+      "path": "src/trusted-raycast-clipboard-proof.ts",
+      "bytes": 3098,
+      "sha256": "a6307a5f36911bfb92a9d3ab85701116e0b190c7f22536b8f42997ab65b7a4ad"
+    },
+    {
+      "path": "src/trusted-raycast-manager.ts",
+      "bytes": 37514,
+      "sha256": "c6a36568346e1c64eab1ed065828733fcfeae1c4794fa1b9543128f1528efe45"
+    },
+    {
+      "path": "src/user-raycast-application-helper.ts",
+      "bytes": 4692,
+      "sha256": "47a696be425bea2078fb234e51892d132b63190aad36c231379fff72cf8faf50"
+    },
+    {
+      "path": "src/user-raycast-build-tools.ts",
+      "bytes": 7161,
+      "sha256": "c2f9cd26e1a0fa9d3e50380869743e192f124a4b307c56e9daefa9e0f5d5fa25"
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparer.ts",
+      "bytes": 8915,
+      "sha256": "e03fdf3b2472cfeb21c7e73d44cc0f6347412eeba9040cae2f40644eb3fdca5c"
+    },
+    {
+      "path": "src/user-raycast-git-source.ts",
+      "bytes": 6926,
+      "sha256": "391a14c01c768262ae7f2e78f13e31f73a6636f048fed55f4e07e086a54cc1cb"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "bytes": 101744,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 916,
+      "sha256": "ce37d09ba054292a85ed0bf11e8af74236bc6b539aeca43eefdc39caed7d856e"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-process-integration.mjs",
+      "bytes": 16520,
+      "sha256": "042880b2c5e704cd48e9f20a77c204cc7aea8988cd8c8109f9546f0bf234c2e8"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-process-ownership.mjs",
+      "bytes": 19065,
+      "sha256": "4937b147880b604709569c875e94b3eb33761ecef690ae25993d300b1ec91358"
+    },
+    {
+      "path": "tests/user-raycast-build-shutdown.test.ts",
+      "bytes": 5428,
+      "sha256": "4fc5667e3a0da9d714b1bc41e48ad1c003c18624aa93462bb965a7a56f7d7c3d"
+    },
+    {
+      "path": "tests/user-raycast-owned-temporary.test.ts",
+      "bytes": 4561,
+      "sha256": "065a71d54fb3ccb90c3f7a4e31259077cef0da31e9db6b50fd67b5ad3c000f2d"
+    },
+    {
+      "path": "tests/user-raycast-process-ownership.test.ts",
+      "bytes": 1310,
+      "sha256": "aa76264a3232b355b25b9e8c53918995ffa934f4a63129efbebd2b0b0c46bab7"
+    }
+  ],
+  "commands": [
+    {
+      "label": "Parent source gate",
+      "file": "product-process-parent-source-final.log",
+      "argv": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=4",
+        "tests/user-raycast-process-ownership.test.ts",
+        "tests/user-raycast-owned-temporary.test.ts",
+        "tests/user-raycast-build-tool-owner.test.ts",
+        "tests/user-raycast-build-tool-owner-boundaries.test.ts",
+        "tests/user-raycast-build-tool-owner-regressions.test.ts",
+        "tests/user-raycast-build-shutdown.test.ts"
+      ],
+      "exitCode": 0,
+      "outer": {
+        "tests": 26,
+        "pass": 26,
+        "fail": 0,
+        "skip": 0,
+        "cancel": 0
+      },
+      "nestedVM": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0
+      }
+    },
+    {
+      "label": "Independent integrated VM",
+      "file": "product-process-integration-v4-guard-v5-run-191213.log",
+      "exitCode": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "scope": "Seven frozen source/bridge/helper pins; all filesystem/spawn/ps/signal/timers mocked."
+    },
+    {
+      "label": "Independent first-party Node fixtures",
+      "file": "product-process-private-node-20261031-191406.log",
+      "argv": [
+        "env",
+        "-u",
+        "NODE_OPTIONS",
+        "-u",
+        "NODE_PATH",
+        "-u",
+        "NODE_COMPILE_CACHE",
+        "NODE_DISABLE_COMPILE_CACHE=1",
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=4",
+        "tests/trusted-raycast-process.test.ts",
+        "tests/user-raycast-build-tool-process.test.ts"
+      ],
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "scope": "Actual new first-party root children only; bounded helper metadata census; no retired/fake numeric PID probes."
+    },
+    {
+      "label": "TypeScript",
+      "file": "product-process-final-noemit.log",
+      "argv": [
+        ".stage/node-runtime/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "review": {
+    "references": [
+      "simplification",
+      "security and hardening",
+      "performance"
+    ],
+    "independentStaticConfirmedBlockers": 0,
+    "limits": [
+      "Observed descendants and original-group absence; no unobserved-escape confinement.",
+      "Filesystem pathname checks and removal are not atomic against same-UID races.",
+      "No fresh product build, application, native, packaged, installed or whole-goal acceptance.",
+      "Legacy verification caller migration remains in progress."
+    ]
+  },
+  "stagedNode": {
+    "version": "24.20.0",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "requirementEnvelope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "approvedLauncherControls": true,
+    "requirementAuditComplete": false,
+    "fullGoalComplete": false
+  }
+}

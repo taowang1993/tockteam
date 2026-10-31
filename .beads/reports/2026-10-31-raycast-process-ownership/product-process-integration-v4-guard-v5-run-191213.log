@@ -1,0 +1,17 @@
+(node:26465) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26465) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again (5.534875ms)
+✔ Applications builder retains compiler temp after stop failure and retries cleanup before new work (1.638083ms)
+✔ Clipboard builder retains compiler temp after stop failure and retries cleanup before new work (1.527542ms)
+✔ a replaced ino temp root after failed retirement is preserved and fences later builds (1.480375ms)
+✔ a replaced canonical temp root after failed retirement is preserved and fences later builds (1.213417ms)
+✔ application helper cancellation triggers owner retirement without passing a signal to spawn (2.619333ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.759084

@@ -1,0 +1,13 @@
+✔ shutdown cancels a pending outer import and awaits it before releasing other owned resources (141.572666ms)
+✔ shutdown waits for source fetch completion before retrying its retained cleanup (49.584875ms)
+✔ failed source cleanup rejects shutdown while other owned resources still close (43.007208ms)
+✔ shutdown retries retained build cleanup after 1 failed close attempts (76.879416ms)
+✔ shutdown retries retained build cleanup after 2 failed close attempts (69.854375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 562.044084

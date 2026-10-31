@@ -1,0 +1,167 @@
+import { execFile, spawn } from 'node:child_process'
+
+const children = new WeakMap()
+let censusPending, mutation = 0
+
+/** Register at spawn, before bookkeeping or consumer listeners can fail. Saved PIDs are never owners. */
+export function trackOwnedChild(child, { detached = false } = {}) {
+  const existing = children.get(child)
+  if (existing) {
+    if (existing.detached !== detached) throw Error('Owned child launch mode does not match')
+    return child
+  }
+  let close
+  const state = { detached, closed: false, closedPromise: new Promise(resolve => { close = resolve }),
+    root: undefined, members: new Map(), stopping: undefined, stoppingGroup: false, stopped: false, groupStopped: false }
+  children.set(child, state)
+  const error = () => {}
+  child.on('error', error)
+  child.once('close', () => { state.closed = true; mutation++; child.off('error', error); close() })
+  return child
+}
+
+export function spawnOwnedChild(file, args, options) {
+  return trackOwnedChild(spawn(file, args, options), { detached: options?.detached === true })
+}
+
+const live = (child, state) => !state.closed && child.exitCode === null && child.signalCode === null
+const same = (a, b) => !!a.birth && a.pid === b.pid && a.uid === b.uid && a.birth === b.birth && a.pgid === b.pgid
+  && (!a.session || !b.session || a.session === b.session)
+
+function parseCensus(output) {
+  const rows = new Map()
+  if (typeof output !== 'string' || Buffer.byteLength(output) > 2 * 1024 * 1024) throw Error('Owned child census exceeded its bound')
+  for (const line of output.split('\n')) {
+    if (!line.trim()) continue
+    const fields = line.trim().split(/\s+/)
+    const birth = fields.slice(4, -1).join(' ')
+    if (fields.slice(0, 4).some(value => !/^\d+$/.test(value))
+      || !(fields.length === 6 && birth === '-' || fields.length === 10 && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2} \d{2}:\d{2}:\d{2} \d{4}$/.test(birth))
+      || !/^[0-9a-f]+$/i.test(fields.at(-1))) throw Error('Owned child census is invalid')
+    const [pid, ppid, pgid, uid] = fields.slice(0, 4).map(Number)
+    if ([pid, ppid, pgid, uid].some(value => !Number.isSafeInteger(value)) || rows.has(pid) || rows.size >= 32768) throw Error('Owned child census is invalid')
+    const token = fields.at(-1).replace(/^0+/, '').toLowerCase()
+    rows.set(pid, { pid, ppid, pgid, uid, birth: birth === '-' ? undefined : birth, session: token || undefined })
+  }
+  return rows
+}
+
+/** Share only an in-flight metadata query, and never reuse a query begun before an owned mutation. */
+async function census() {
+  const required = mutation
+  for (;;) {
+    if (censusPending) {
+      if (censusPending.mutation >= required) return censusPending.promise
+      await censusPending.promise
+      continue
+    }
+    if (!['darwin', 'linux'].includes(process.platform)) throw Error('Owned child census is unavailable')
+    const pending = { mutation, promise: undefined }
+    censusPending = pending
+    pending.promise = new Promise((resolve, reject) => {
+      execFile('/bin/ps', ['-A', '-o', `pid=,ppid=,pgid=,uid=,lstart=,${process.platform === 'darwin' ? 'sess' : 'sid'}=`],
+        { encoding: 'utf8', timeout: 1000, maxBuffer: 2 * 1024 * 1024, windowsHide: true, env: { LC_ALL: 'C', LANG: 'C', PATH: '/usr/bin:/bin' } },
+        (error, stdout) => {
+          if (error) { reject(Error('Owned child census failed', { cause: error })); return }
+          try { resolve(parseCensus(stdout)) } catch (reason) { reject(reason) }
+        })
+    }).finally(() => { if (censusPending === pending) censusPending = undefined })
+    return pending.promise
+  }
+}
+
+function capture(child, state, rows) {
+  const root = rows.get(child.pid), uid = process.getuid?.()
+  const current = new Map()
+  if (live(child, state) && root?.pid > 1 && root.birth && root.uid === uid && root.pgid === child.pid) {
+    if (!state.root) state.root = root
+    if (same(state.root, root)) current.set(root.pid, root)
+  }
+  for (const saved of state.members.values()) {
+    const row = rows.get(saved.pid)
+    if (row && same(saved, row)) current.set(row.pid, row)
+  }
+  const descendants = new Map()
+  for (const row of rows.values()) {
+    const siblings = descendants.get(row.ppid) ?? []
+    siblings.push(row); descendants.set(row.ppid, siblings)
+  }
+  // Only a captured ancestor can confer ownership. PGID or session equality alone cannot.
+  const queue = [...current.keys()]
+  for (let index = 0; index < queue.length; index++) {
+    for (const row of descendants.get(queue[index]) ?? []) {
+      if (row.pid <= 1 || row.pid === child.pid || !row.birth || current.has(row.pid) || row.uid !== uid) continue
+      const saved = state.members.get(row.pid)
+      if (saved && !same(saved, row)) continue
+      if (!saved && state.members.size >= 4096) throw Error('Owned child descendants exceeded their bound')
+      state.members.set(row.pid, saved ?? row); current.set(row.pid, row); queue.push(row.pid)
+    }
+  }
+  return [...current.values()].filter(row => row.pid !== child.pid)
+}
+
+async function waitClosed(state, milliseconds) {
+  if (state.closed) return true
+  let timer
+  try { return await Promise.race([state.closedPromise.then(() => true), new Promise(resolve => { timer = setTimeout(() => resolve(false), milliseconds) })]) }
+  finally { clearTimeout(timer) }
+}
+
+function signalRoot(child, state, signal) {
+  if (!live(child, state) || child.pid === undefined) return
+  mutation++
+  try { child.kill(signal) } catch (error) { if (error.code !== 'ESRCH') throw error }
+}
+
+function signalMembers(rows, signal) {
+  // The caller supplies a fresh identity-matched census; no await separates checks from signals.
+  const errors = []
+  for (const row of rows) {
+    mutation++
+    try { process.kill(row.pid, signal) } catch (error) { if (error.code !== 'ESRCH') errors.push(error) }
+  }
+  if (errors.length) throw new AggregateError(errors, 'Owned child signals failed')
+}
+
+/** Retire actual handles and observed descendants; uncertainty keeps the caller's custody fence. */
+export function stopOwnedChild(child, graceMs = 500, group = false) {
+  let state = children.get(child)
+  if (!state) {
+    // Root-only legacy workers have their own close observer. Group callers must register at spawn.
+    if (!group && (child.exitCode !== null || child.signalCode !== null)) return Promise.resolve()
+    trackOwnedChild(child); state = children.get(child)
+  }
+  if (state.stopped && (!group || state.groupStopped)) return Promise.resolve()
+  if (state.stopping) return group && !state.stoppingGroup ? state.stopping.then(() => stopOwnedChild(child, graceMs, group)) : state.stopping
+  const owned = state
+  const stopping = (async () => {
+    const errors = []
+    const observe = async () => {
+      try { return await census() } catch (error) { errors.push(error); return undefined }
+    }
+    const rootSignal = signal => { try { signalRoot(child, owned, signal) } catch (error) { errors.push(error) } }
+    const memberSignal = (rows, signal) => { try { signalMembers(capture(child, owned, rows), signal) } catch (error) { errors.push(error) } }
+    const registeredGroup = group && owned.detached && Number.isSafeInteger(child.pid) && child.pid > 1
+    if (group && !registeredGroup) errors.push(Error('Detached child ownership was not registered at spawn'))
+    if (registeredGroup) {
+      const before = await observe()
+      if (before) { try { capture(child, owned, before) } catch (error) { errors.push(error) } }
+    }
+    // Even a failed census must not prevent stopping the actual registered root.
+    rootSignal('SIGTERM')
+    if (registeredGroup) { const after = await observe(); if (after) memberSignal(after, 'SIGTERM') }
+    await waitClosed(owned, Math.max(0, Math.min(2000, graceMs)))
+    rootSignal('SIGKILL')
+    if (registeredGroup) { const after = await observe(); if (after) memberSignal(after, 'SIGKILL') }
+    if (!await waitClosed(owned, 2000)) errors.push(Error('Trusted command did not close'))
+    if (registeredGroup) {
+      const final = await observe()
+      if (final && (capture(child, owned, final).length || [...final.values()].some(row => row.pgid === child.pid))) errors.push(Error('Trusted command descendants did not stop or their ownership is unknown'))
+    }
+    if (errors.length) throw new AggregateError(errors, 'Trusted command cleanup did not finish')
+    owned.stopped = true; owned.groupStopped = group
+  })()
+  owned.stopping = stopping; owned.stoppingGroup = group
+  void stopping.finally(() => { if (owned.stopping === stopping) owned.stopping = undefined }).catch(() => {})
+  return stopping
+}

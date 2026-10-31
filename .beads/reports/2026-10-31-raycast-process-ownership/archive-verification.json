@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "sourceCommit": "1c610855f43d234eff50c4ef32011c36a4eb02e9",
+  "artifactPinsVerified": 53,
+  "sourcePinsVerified": 19,
+  "checksSha256": "0a6d1f381391276762f236a5ea77429e67a840eaf26949d01ddf5c5d046975ed",
+  "reportSha256": "bebf89603f668e079886439ff3621f8d92585062be2c1f4629be49df0b69d962",
+  "result": "pass",
+  "scope": "Read-only saved-byte and Git-blob verification only; no tests or process/PID probes."
+}
