@@ -1,0 +1,98 @@
+✖ live same-snapshot root-child-grandchild ancestry admits descendants deepest first (1.414375ms)
+✔ same-birth changes in UID, PGID, session, or parent are unresolved and never eligible (0.228875ms)
+✔ unknown birth remains unresolved even outside the original process group (0.081166ms)
+✔ root close removes numeric eligibility but keeps surviving actors in custody history (0.489666ms)
+✖ a known-different birth outside the original group means the old PID lifetime is absent (0.171959ms)
+✔ a group-only row with no live ancestry is never adopted (0.076334ms)
+✔ invalid root pins and duplicate census PIDs are fenced (0.208167ms)
+✔ actor history limit rejects additional captured actors (2.310208ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.282625
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/ownership-build-process-custody-independent.test.mjs:23:1
+✖ live same-snapshot root-child-grandchild ancestry admits descendants deepest first (1.414375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     birth: 'Mon Oct 31 10:00:00 2026',
+  +     group: 41000,
+  +     parent: 40000,
+  +     pid: 41000,
+  +     session: 'abc123',
+  +     uid: 501
+  +   },
+  +   {
+  +     birth: 'Mon Oct 31 10:00:01 2026',
+  +     group: 9001,
+  +     parent: 41000,
+  +     pid: 41001,
+  +     session: 'def456',
+  +     uid: 501
+  +   },
+  +   {
+  +     birth: 'Mon Oct 31 10:00:02 2026',
+  +     group: 9002,
+  +     parent: 41001,
+  +     pid: 41002,
+  +     session: '123abc',
+  +     uid: 501
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-process-custody-independent.test.mjs:29:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: 41000, parent: 40000, group: 41000, uid: 501, birth: 'Mon Oct 31 10:00:00 2026', session: 'abc123' }, { pid: 41001, parent: 41000, group: 9001, uid: 501, birth: 'Mon Oct 31 10:00:01 2026', session: 'def456' }, { pid: 41002, parent: 41001, group: 9002, uid: 501, birth: 'Mon Oct 31 10:00:02 2026', session: '123abc' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/ownership-build-process-custody-independent.test.mjs:79:1
+✖ a known-different birth outside the original group means the old PID lifetime is absent (0.171959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     birth: 'Mon Oct 31 10:00:00 2026',
+  +     group: 41000,
+  +     parent: 40000,
+  +     pid: 41000,
+  +     session: 'abc123',
+  +     uid: 501
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-process-custody-independent.test.mjs:86:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: 41000, parent: 40000, group: 41000, uid: 501, birth: 'Mon Oct 31 10:00:00 2026', session: 'abc123' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+[exit code: 1]

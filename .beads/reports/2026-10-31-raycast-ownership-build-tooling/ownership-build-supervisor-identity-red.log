@@ -1,0 +1,106 @@
+(node:50114) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a naturally closed root with no new group rows is never signaled (5.176667ms)
+✔ a reused root PID in the old PGID is unowned and prevents cleanup success (1.853375ms)
+✔ a same-second root PID/birth reuse with changed UID, group, session and parent is fenced (2.093167ms)
+✔ a live owned root is stopped only through its retained ChildProcess handle (1.222458ms)
+✔ a reused descendant PID with a different birth identity remains untouched (1.200709ms)
+✖ a same-birth descendant with changed ancestry and session is fenced and preserved (1.690709ms)
+✔ an observed PID with unknown birth identity is fenced and never signaled (1.877958ms)
+✖ a live same-group descendant orphaned after root close is not adopted or signaled (1.526291ms)
+✔ a descendant replaced after the ownership snapshot is not signaled by stale PID (1.190791ms)
+✖ a birth-matched descendant is stopped and reaches verified cleanup (1.502291ms)
+✔ a current observed descendant is cleaned before waiting for root close timeout (1.444416ms)
+✖ root close during a descendant signal batch prevents later numeric signals (1.183541ms)
+✖ process census count stays bounded as the owned descendant set grows (2.471917ms)
+✔ an unobserved same-group row is reported as unowned and prevents cleanup success (1.2765ms)
+✔ stop, census, and close failures fail the receipt and preserve unknown temp contents (5.547416ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 10
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.032333
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:329:1
+✖ a same-birth descendant with changed ancestry and session is fenced and preserved (1.690709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:332:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:346:1
+✖ a live same-group descendant orphaned after root close is not adopted or signaled (1.526291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:349:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:362:1
+✖ a birth-matched descendant is stopped and reaches verified cleanup (1.502291ms)
+  AssertionError [ERR_ASSERTION]: Live ancestry descendants are stopped before the retained root handle
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:368:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:380:1
+✖ root close during a descendant signal batch prevents later numeric signals (1.183541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:385:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:391:1
+✖ process census count stays bounded as the owned descendant set grows (2.471917ms)
+  AssertionError [ERR_ASSERTION]: Expected bounded census batches; observed 48 for 40 descendants
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor-v2.test.mjs:395:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

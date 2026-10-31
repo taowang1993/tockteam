@@ -1,0 +1,24 @@
+{
+  "command": "env -u NODE_OPTIONS -u NODE_PATH -u NODE_COMPILE_CACHE NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node --test --test-concurrency=4 /Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-process-custody-independent.test.mjs",
+  "exitCode": 1,
+  "summary": { "tests": 8, "passed": 6, "failed": 2 },
+  "failureNote": "Both failures are assertion mismatches about `remaining`: the helper reports all still-live captured actors there, including eligible live actors and the root. No source or test edits were made after the failed run, and no retry occurred.",
+  "rawLog": "ownership-build-process-custody-independent-v1.log",
+  "pins": {
+    "helper": {
+      "path": "ownership-build-process-custody.mjs",
+      "before": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "after": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+    },
+    "test": {
+      "path": "ownership-build-process-custody-independent.test.mjs",
+      "before": "fd86445eb8b694a17b48aaafab3b46ce9b2bc3ac8b88d5247127a4309b911a4e",
+      "after": "fd86445eb8b694a17b48aaafab3b46ce9b2bc3ac8b88d5247127a4309b911a4e"
+    },
+    "stagedNode": {
+      "path": ".stage/node-runtime/bin/node",
+      "before": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "after": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  }
+}

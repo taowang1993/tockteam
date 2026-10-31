@@ -1,0 +1,37 @@
+{
+  "artifact": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor.test.mjs",
+  "artifactSha256": "c5729db1ae35eb77086d82b2ad4a60caec738c5fd07812b1db9f6505bb3d9715",
+  "copiedFrom": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs",
+    "sha256": "b7ee67bc5fc5d7856b6a234fd78d95aa3e33480131c9d9252e9862dc3db54023",
+    "lineCount": 345,
+    "preserved": true
+  },
+  "defaultSupervisorSource": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor.mjs",
+    "sha256": "7d7c7ec0114fdf311120b47fd96405503be4aec33d1478dde9d44dc8f11b64cc",
+    "shaOverrideEnv": "TOCKTEAM_OWNERSHIP_SUPERVISOR_SHA",
+    "sourceOverrideEnv": "TOCKTEAM_OWNERSHIP_SUPERVISOR_SOURCE"
+  },
+  "preservedExistingCases": 9,
+  "newCases": [
+    "same-second root PID/birth reuse with changed UID, group, session and parent",
+    "same-birth descendant with changed ancestry and session",
+    "unknown descendant birth identity",
+    "orphaned descendant after root close",
+    "root close during descendant signal batch",
+    "census count bounded for 40 descendants"
+  ],
+  "syntheticBoundaries": {
+    "psOutputAdaptsToRequestedColumns": true,
+    "allChildProcessImportsRemainSynthetic": true,
+    "filesystemTimersSignalsAndSpawnAreFake": true,
+    "noPidOsAccess": true,
+    "importWhitelistPreserved": true
+  },
+  "execution": {
+    "testRun": false,
+    "nodeCheck": false,
+    "repoFilesWritten": false
+  }
+}

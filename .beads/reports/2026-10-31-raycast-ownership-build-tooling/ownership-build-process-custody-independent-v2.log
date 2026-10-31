@@ -1,0 +1,16 @@
+✔ live same-snapshot root-child-grandchild ancestry admits descendants deepest first (0.797291ms)
+✔ same-birth changes in UID, PGID, session, or parent are unresolved and never eligible (0.188667ms)
+✔ unknown birth remains unresolved even outside the original process group (0.078625ms)
+✔ root close removes numeric eligibility but keeps surviving actors in custody history (0.073834ms)
+✔ a known-different birth outside the original group means the old PID lifetime is absent (0.447917ms)
+✔ a group-only row with no live ancestry is never adopted (0.070375ms)
+✔ invalid root pins and duplicate census PIDs are fenced (0.224375ms)
+✔ actor history limit rejects additional captured actors (2.439208ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42.298

@@ -1,0 +1,217 @@
+--- /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs	2026-10-31 18:01:57
++++ /Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor.test.mjs	2026-10-31 20:48:49
+@@ -9,10 +9,10 @@
+ const work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+ const repo = '/Users/taowang/projects/tockteam'
+ const root = `${repo}/.cache/raycast-controls-build.noindex-fixture`
+-const driverPath = `${work}/controls-build-driver.mjs`
+-const expectedHead = 'd229959ee2227cfeeefdb4339a98127fc86bb307'
+-const originalPath = process.env.TOCKTEAM_CONTROLS_SUPERVISOR_SOURCE ?? join(work, 'controls-build-supervisor-before-cleanup.mjs')
+-const pinnedSupervisorHash = process.env.TOCKTEAM_CONTROLS_SUPERVISOR_SHA ?? 'a12fd01ab8079a72374501242aee3cd38b15f65035e4f892d6a3b2af17eaef47'
++const driverPath = `${work}/ownership-build-driver.mjs`
++const expectedHead = '39545c7a5fa0a2851e38d406a67412a398f9b65d'
++const originalPath = process.env.TOCKTEAM_OWNERSHIP_SUPERVISOR_SOURCE ?? join(work, 'ownership-build-supervisor.mjs')
++const pinnedSupervisorHash = process.env.TOCKTEAM_OWNERSHIP_SUPERVISOR_SHA ?? '7d7c7ec0114fdf311120b47fd96405503be4aec33d1478dde9d44dc8f11b64cc'
+ const original = readFileSync(originalPath)
+ assert.equal(hostHash('sha256').update(original).digest('hex'), pinnedSupervisorHash, 'Supervisor source must match its caller-pinned SHA')
+ const supervisorSource = original.toString('utf8')
+@@ -96,20 +96,26 @@
+   const existsSync = path => files.has(path) || directories.has(path) || links.has(path)
+ 
+   const processRows = []
+-  const row = (pid, parent, group, birth, command) => ({ pid, parent, group, birth, command })
++  const row = (pid, parent, group, birth, command, options = {}) => ({ pid, parent, group, uid: options.uid ?? 1000, birth, session: options.session ?? '0xabc123', command })
+   const nodePath = `${repo}/.stage/node-runtime/bin/node`
+   const rootRow = row(42000, 41000, 42000, 'Mon Oct 31 17:00:00 2026', `${nodePath} ${driverPath} before`)
+   const descendant = row(42001, 42000, 42000, 'Mon Oct 31 17:00:01 2026', '/fake/descendant --owned')
+   processRows.push(rootRow)
+   if (scenario.descendant) processRows.push(descendant)
+-  const censusText = () => {
++  if (scenario.bulkDescendants) {
++    for (let index = 0; index < scenario.bulkDescendants; index++) processRows.push(row(42100 + index, 42000, 42000, `Mon Oct 31 17:01:${String(index % 60).padStart(2, '0')} 2026`, `/fake/bulk-descendant-${index}`))
++  }
++  const censusText = args => {
+     censusCount++
+     events.push(`census:${censusCount}`)
+     if (censusCount === timeoutCensusAt) throw Error('fake census failure')
+-    return processRows.map(value => `${value.pid} ${value.parent} ${value.group} ${value.birth} ${value.command}`).join('\n')
++    const extended = args.join(' ').includes('uid=') || args.join(' ').includes('sess=')
++    return processRows.map(value => extended
++      ? `${value.pid} ${value.parent} ${value.group} ${value.uid} ${value.birth} ${value.session} ${value.command}`
++      : `${value.pid} ${value.parent} ${value.group} ${value.birth} ${value.command}`).join('\n')
+   }
+   const execFileSync = (file, args) => {
+-    if (file === '/bin/ps') return censusText()
++    if (file === '/bin/ps') return censusText(args)
+     if (file === 'git' && args[0] === 'rev-parse') return expectedHead
+     if (file === 'git' && (args[0] === 'status' || args[0] === 'diff')) return ''
+     if (file === 'git' && args[0] === 'ls-files') {
+@@ -137,6 +143,7 @@
+       if (scenario.throwSignal) throw Error('fake process signal failure')
+       const index = processRows.findIndex(value => value.pid === pid)
+       if (index >= 0) processRows.splice(index, 1)
++      if (scenario.rootCloseDuringDescendantBatch && pid === 42001 && !childClosed) closeOwnedChild('SIGTERM')
+     },
+   }
+   const signalHandlers = new Map()
+@@ -166,9 +173,22 @@
+     events.push(`child.close:${signal}`)
+     processRows.splice(0, processRows.length, ...processRows.filter(value => value.pid !== 42000))
+     if (scenario.rebirthRoot) processRows.push(row(42000, 9000, 42000, 'Tue Nov 01 17:00:00 2026', '/fake/unrelated --reused-root-pid'))
++    if (scenario.rebirthSameBirthRoot) processRows.push(row(42000, 9000, 9001, 'Mon Oct 31 17:00:00 2026', '/fake/unrelated --same-second-root-reuse', { uid: 2000, session: '0xdef456' }))
+     if (scenario.reuseDescendant || scenario.reuseDescendantAfterSnapshot) {
+       processRows.splice(0, processRows.length, ...processRows.filter(value => value.pid !== 42001))
+       processRows.push(row(42001, 9001, 9001, 'Tue Nov 01 17:00:01 2026', '/fake/unrelated --reused-descendant-pid'))
++    }
++    if (scenario.changedDescendantIdentity) {
++      processRows.splice(0, processRows.length, ...processRows.filter(value => value.pid !== 42001))
++      processRows.push(row(42001, 9001, 42000, 'Mon Oct 31 17:00:01 2026', '/fake/unrelated --same-birth-changed-ancestry-session', { session: '0xdef456' }))
++    }
++    if (scenario.unknownDescendantBirth) {
++      processRows.splice(0, processRows.length, ...processRows.filter(value => value.pid !== 42001))
++      processRows.push(row(42001, 1, 42000, 'Unknown Birth Unknown At Unknown', '/fake/orphan --unknown-birth'))
++    }
++    if (scenario.orphanDescendant) {
++      const orphan = processRows.find(value => value.pid === 42001)
++      if (orphan) orphan.parent = 1
+     }
+     if (scenario.unownedGroup) processRows.push(row(42002, 9002, 42000, 'Tue Nov 01 17:00:02 2026', '/fake/unrelated --unobserved-group-member'))
+     child.emit('close', child.exitCode, child.signalCode)
+@@ -207,16 +227,32 @@
+   const moduleCache = new Map()
+   const proofStub = synthetic(proofModule, {
+     collectMainDisplayProcesses(rows, observed) {
+-      const ownedPids = new Set(rows.filter(value => observed.has(`${value.pid}:${value.birth}`)).map(value => value.pid))
++      const sameIdentity = (left, right) => left.pid === right.pid && left.birth === right.birth && left.uid === right.uid
++        && left.group === right.group && (left.session ?? left.sess) === (right.session ?? right.sess) && left.parent === right.parent
++      const known = [...observed.values()]
++      const liveRoots = rows.filter(value => value.pid === value.group && known.some(saved => sameIdentity(saved, value)))
++      const roots = liveRoots
++      const ownedRows = new Map(roots.map(value => [value.pid, value]))
+       let changed = true
+-      while (changed) { changed = false; for (const value of rows) if (ownedPids.has(value.parent) && !ownedPids.has(value.pid)) { ownedPids.add(value.pid); changed = true } }
+-      for (const value of rows) if (ownedPids.has(value.pid)) observed.set(`${value.pid}:${value.birth}`, value)
+-      return rows.filter(value => observed.has(`${value.pid}:${value.birth}`))
++      while (changed) {
++        changed = false
++        for (const value of rows) {
++          if (ownedRows.has(value.pid)) continue
++          const parent = ownedRows.get(value.parent)
++          const root = roots.find(candidate => candidate.group === value.group)
++          if (parent && root && value.uid === root.uid && value.group === root.group && (value.session ?? value.sess) === (root.session ?? root.sess)) {
++            ownedRows.set(value.pid, value); changed = true
++          }
++        }
++      }
++      for (const value of ownedRows.values()) observed.set(`${value.pid}:${value.birth}`, value)
++      return [...ownedRows.values()]
+     },
+     async superviseMainDisplayCapture({ capture, inspect, stop }) {
+       inspect()
+       const captured = Promise.resolve().then(() => capture(new AbortController().signal))
+-      if (scenario.naturallyClosed || scenario.rebirthRoot || scenario.reuseDescendant) {
++      if (scenario.naturallyClosed || scenario.rebirthRoot || scenario.reuseDescendant || scenario.rebirthSameBirthRoot
++        || scenario.changedDescendantIdentity || scenario.unknownDescendantBirth || scenario.orphanDescendant) {
+         closeOwnedChild('SIGTERM')
+         await captured
+         await stop()
+@@ -255,7 +291,7 @@
+   try { await entry.evaluate() } catch (error) { evaluationError = error }
+   const resultPath = join(root, 'before-result.json')
+   const result = files.has(resultPath) ? JSON.parse(String(files.get(resultPath).data)) : undefined
+-  return { events, signals, spawnSpecs, files, directories, links, result, evaluationError, child: () => child, processRows, intervals, root, sourcePath: originalPath }
++  return { events, signals, spawnSpecs, files, directories, links, result, evaluationError, child: () => child, processRows, intervals, root, sourcePath: originalPath, censusCount: () => censusCount }
+ }
+ 
+ test('a naturally closed root with no new group rows is never signaled', async () => {
+@@ -274,6 +310,15 @@
+   assert.ok(h.result?.tmp && h.files.has(join(h.result.tmp, 'foreign.keep')))
+ })
+ 
++test('a same-second root PID/birth reuse with changed UID, group, session and parent is fenced', async () => {
++  const h = await makeHarness({ rebirthSameBirthRoot: true, unknownTemp: true })
++  assert.equal(h.evaluationError, undefined)
++  assert.deepEqual(h.signals, [], 'A same-birth root PID with changed ownership identity is never signaled')
++  assert.equal(h.result?.cleanupPassed, false, JSON.stringify(h.result))
++  assert.equal(h.result?.tmpCleanup?.removed, false)
++  assert.ok(h.result?.tmp && h.files.has(join(h.result.tmp, 'foreign.keep')))
++})
++
+ test('a live owned root is stopped only through its retained ChildProcess handle', async () => {
+   const h = await makeHarness({})
+   assert.equal(h.evaluationError, undefined)
+@@ -289,6 +334,32 @@
+   assert.equal(h.result?.cleanupPassed, true, JSON.stringify(h.result))
+ })
+ 
++test('a same-birth descendant with changed ancestry and session is fenced and preserved', async () => {
++  const h = await makeHarness({ descendant: true, changedDescendantIdentity: true, unknownTemp: true })
++  assert.equal(h.evaluationError, undefined)
++  assert.equal(h.signals.some(value => value.pid === 42001), false)
++  assert.equal(h.result?.cleanupPassed, false, JSON.stringify(h.result))
++  assert.equal(h.result?.tmpCleanup?.removed, false)
++  assert.ok(h.result?.tmp && h.files.has(join(h.result.tmp, 'foreign.keep')))
++})
++
++test('an observed PID with unknown birth identity is fenced and never signaled', async () => {
++  const h = await makeHarness({ descendant: true, unknownDescendantBirth: true, unknownTemp: true })
++  assert.equal(h.evaluationError, undefined)
++  assert.equal(h.signals.some(value => value.pid === 42001), false)
++  assert.equal(h.result?.cleanupPassed, false, JSON.stringify(h.result))
++  assert.ok(h.result?.tmp && h.files.has(join(h.result.tmp, 'foreign.keep')))
++})
++
++test('a live same-group descendant orphaned after root close is not adopted or signaled', async () => {
++  const h = await makeHarness({ descendant: true, orphanDescendant: true, unknownTemp: true })
++  assert.equal(h.evaluationError, undefined)
++  assert.equal(h.signals.some(value => value.pid === 42001), false)
++  assert.equal(h.result?.cleanupPassed, false, JSON.stringify(h.result))
++  assert.equal(h.result?.tmpCleanup?.removed, false)
++  assert.ok(h.result?.tmp && h.files.has(join(h.result.tmp, 'foreign.keep')))
++})
++
+ test('a descendant replaced after the ownership snapshot is not signaled by stale PID', async () => {
+   const h = await makeHarness({ descendant: true, reuseDescendantAfterSnapshot: true })
+   assert.equal(h.evaluationError, undefined)
+@@ -299,8 +370,10 @@
+ test('a birth-matched descendant is stopped and reaches verified cleanup', async () => {
+   const h = await makeHarness({ descendant: true })
+   assert.equal(h.evaluationError, undefined)
+-  assert.ok(h.signals.some(value => value.pid === 42001))
+-  assert.ok(h.events.some(value => value === 'child.close:SIGTERM'))
++  const descendantSignal = h.events.findIndex(value => value === 'process.kill:42001:SIGTERM')
++  const rootHandleStop = h.events.findIndex(value => value === 'child.kill:42000:SIGTERM')
++  assert.ok(descendantSignal >= 0)
++  assert.ok(rootHandleStop > descendantSignal, 'Live ancestry descendants are stopped before the retained root handle')
+   assert.equal(h.result?.cleanupPassed, true, JSON.stringify(h.result))
+ })
+ 
+@@ -312,6 +385,28 @@
+   assert.ok(rootCloseTimeout < 0 || descendantSignal < rootCloseTimeout, 'Descendants are handled before awaiting the close timeout')
+ })
+ 
++test('root close during a descendant signal batch prevents later numeric signals', async () => {
++  const h = await makeHarness({ descendant: true, bulkDescendants: 2, rootCloseDuringDescendantBatch: true, failChildClose: true, unknownTemp: true })
++  assert.equal(h.evaluationError, undefined)
++  const closeAt = h.events.findIndex(value => value.startsWith('child.close:'))
++  assert.ok(closeAt >= 0)
++  assert.equal(h.events.slice(closeAt + 1).some(value => value.startsWith('process.kill:')), false)
++  assert.equal(h.signals.length, 1)
++  assert.equal(h.result?.cleanupPassed, false, JSON.stringify(h.result))
++  assert.ok(h.result?.tmp && h.files.has(join(h.result.tmp, 'foreign.keep')))
++})
++
++test('process census count stays bounded as the owned descendant set grows', async () => {
++  const descendants = 40
++  const h = await makeHarness({ bulkDescendants: descendants })
++  assert.equal(h.evaluationError, undefined)
++  assert.ok(h.censusCount() <= 20, `Expected bounded census batches; observed ${h.censusCount()} for ${descendants} descendants`)
++  assert.equal(h.signals.filter(value => value.pid !== 42000).length, descendants)
++  const firstDescendantSignal = h.events.findIndex(value => value.startsWith('process.kill:'))
++  const rootHandleStop = h.events.findIndex(value => value.startsWith('child.kill:'))
++  assert.ok(firstDescendantSignal >= 0 && rootHandleStop > firstDescendantSignal)
++})
++
+ test('an unobserved same-group row is reported as unowned and prevents cleanup success', async () => {
+   const h = await makeHarness({ unownedGroup: true, unknownTemp: true })
+   assert.equal(h.result?.cleanupPassed, false)

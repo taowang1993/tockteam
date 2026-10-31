@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "sourceCheckpoint": "e02151dca864612f50b634266dfdad53625522b4",
+  "artifacts": [
+    {
+      "path": "ownership-build-baseline-reconstruction-receipt.json",
+      "bytes": 1685,
+      "sha256": "f255a1794e07b73cb05daba63e90c1e022feee4cd4b507cf25d23662150192eb"
+    },
+    {
+      "path": "ownership-build-driver.mjs",
+      "bytes": 13070,
+      "sha256": "151cc215a5ec60d280d5c299eab6532b861f4ad8fcd3fccf24777e3740d5c780"
+    },
+    {
+      "path": "ownership-build-identity-counterexample-red.log",
+      "bytes": 1155,
+      "sha256": "fcea99e8a4bc985f7e60ed99fba3055001aa213cb7e2db0aa1b8884f5d981f48"
+    },
+    {
+      "path": "ownership-build-identity-counterexample.test.mjs",
+      "bytes": 2620,
+      "sha256": "1787a6d2c9833f3a287fedbfe2d93d16a819124e8829aa27f9cf52ab2ca33f97"
+    },
+    {
+      "path": "ownership-build-prelaunch-review-final.md",
+      "bytes": 4344,
+      "sha256": "c2166fac4c0e325d398f54291aee469c28c15f233a98681199fe19b395752084"
+    },
+    {
+      "path": "ownership-build-prelaunch-review.md",
+      "bytes": 5405,
+      "sha256": "98cf59efaf216bae0ff1c4d3734ac8d1da1abeff2d9495693c4377f8bb79a386"
+    },
+    {
+      "path": "ownership-build-process-custody-independent-v1-pins.json",
+      "bytes": 1416,
+      "sha256": "bfcc331714b10974b63a0eb70e81a66ed6853680bba0804817ac41538d6fa2e1"
+    },
+    {
+      "path": "ownership-build-process-custody-independent-v1.log",
+      "bytes": 3897,
+      "sha256": "3e356d40a184541f4ac8d334acec27ebbfab9538b3c4d4647aa839466efd733b"
+    },
+    {
+      "path": "ownership-build-process-custody-independent-v2.log",
+      "bytes": 828,
+      "sha256": "96f03bbcf522011fad08c98b0b22c73a3d8413c8aeb0c9e92f8f97ccf70b8495"
+    },
+    {
+      "path": "ownership-build-process-custody-independent-v2.test.mjs",
+      "bytes": 6988,
+      "sha256": "33258e91b891048aacee1f8c3973d5086f4e452b753aea32c22cf0a6bc832e02"
+    },
+    {
+      "path": "ownership-build-process-custody-independent.test.mjs",
+      "bytes": 6830,
+      "sha256": "fd86445eb8b694a17b48aaafab3b46ce9b2bc3ac8b88d5247127a4309b911a4e"
+    },
+    {
+      "path": "ownership-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+    },
+    {
+      "path": "ownership-build-reconstruct-baseline.mjs",
+      "bytes": 5532,
+      "sha256": "f7106175855c2373fb87036c65c88a4ab2955b1829ed0dfa9eb0a9cbe4aabe4b"
+    },
+    {
+      "path": "ownership-build-reconstruct-baseline.stdout.log",
+      "bytes": 1325,
+      "sha256": "6970bdd92b605ee57d7bd4cdc5c9fc63f4e8a8512ec9d532f4bb0a87f2b083cc"
+    },
+    {
+      "path": "ownership-build-supervisor-before-identity.mjs",
+      "bytes": 19130,
+      "sha256": "7d7c7ec0114fdf311120b47fd96405503be4aec33d1478dde9d44dc8f11b64cc"
+    },
+    {
+      "path": "ownership-build-supervisor-harness.diff",
+      "bytes": 14090,
+      "sha256": "981af4b4ebe7ecb61bb777a2f7a268b51c211053ef6c45efd5a47529ebf8cc1d"
+    },
+    {
+      "path": "ownership-build-supervisor-identity-green-v3.log",
+      "bytes": 1688,
+      "sha256": "336a6e33b28ec850afd7ebb51e6801a4604d2efdadc5939589f6ea47e9c0eccc"
+    },
+    {
+      "path": "ownership-build-supervisor-identity-green-v4.log",
+      "bytes": 1779,
+      "sha256": "d77b2fd5446bf5926c84d24e003b4864160666d094f5835be5dca0856c89629b"
+    },
+    {
+      "path": "ownership-build-supervisor-identity-red-v3.log",
+      "bytes": 7609,
+      "sha256": "25a6edd922445a35c3883eec23d23b5dd1add9164b80fa70b0f3f677f9bc71d8"
+    },
+    {
+      "path": "ownership-build-supervisor-identity-red.log",
+      "bytes": 5298,
+      "sha256": "07e516952d15938031cd10cfcf1eee378b8885658fb0876d0ffd35dad294c155"
+    },
+    {
+      "path": "ownership-build-supervisor-test-authoring-acceptance-v1.json",
+      "bytes": 1508,
+      "sha256": "a90b9d3dc7c0e46f6111269addf45e4ec7bc9fa39f110115f237f82adc7007af"
+    },
+    {
+      "path": "ownership-build-supervisor-v2.test.mjs",
+      "bytes": 26221,
+      "sha256": "fbde4c2f4f72286be0e482065a9b6035140224fcb5a8e5b07e033200611dc707"
+    },
+    {
+      "path": "ownership-build-supervisor-v3.test.mjs",
+      "bytes": 26046,
+      "sha256": "f733a4892f525a1b04a3fd19800d56a488424f858e976572a47985d781df6b50"
+    },
+    {
+      "path": "ownership-build-supervisor-v4.test.mjs",
+      "bytes": 26531,
+      "sha256": "5b09ba89b3a8b4374534f85ea93be8feff0962b5e5a914ea2bdc1b979322bdbc"
+    },
+    {
+      "path": "ownership-build-supervisor.mjs",
+      "bytes": 21234,
+      "sha256": "1877e33ae9d7836322bbc81412cc5541b607303b00e19185551439a179e26dd4"
+    },
+    {
+      "path": "ownership-build-supervisor.test.mjs",
+      "bytes": 26409,
+      "sha256": "c5729db1ae35eb77086d82b2ad4a60caec738c5fd07812b1db9f6505bb3d9715"
+    },
+    {
+      "path": "ownership-build-tools-preparation-v2.log",
+      "bytes": 540,
+      "sha256": "e9ccf8d8781392ff5020b29e65b5a39e86f22c43d4d0af21643249ebde157453"
+    },
+    {
+      "path": "ownership-build-tools-preparation.json",
+      "bytes": 2717,
+      "sha256": "c970bde8a07c6e693a57e9c9ddaa3264fc239789c63c648f7603a0df02b4e7ee"
+    },
+    {
+      "path": "ownership-build-tools-preparation.log",
+      "bytes": 752,
+      "sha256": "ca2dc636f109c7730ba8f88e9528891d4fd6d83d2ef08a34fdc23154b3a68db8"
+    },
+    {
+      "path": "prepare-ownership-build-tools.mjs",
+      "bytes": 4310,
+      "sha256": "6113a0e6b2f05ddcbd54b0c17a28ea90a975e6d440d84331307df137dc654539"
+    },
+    {
+      "path": "prepare-ownership-supervisor-harness-v2.mjs",
+      "bytes": 2822,
+      "sha256": "1c6217017a77bd533df36f5c98f677ba1b1eedd0993fdeb0ce18d6942accdd2f"
+    },
+    {
+      "path": "prepare-ownership-supervisor-harness-v3.mjs",
+      "bytes": 1346,
+      "sha256": "d9aaca87977cac0333da07cbf74f891bcb49790ad4fc63e9cf73d272aa491870"
+    }
+  ],
+  "currentToolPins": {
+    "ownership-build-supervisor.mjs": "1877e33ae9d7836322bbc81412cc5541b607303b00e19185551439a179e26dd4",
+    "ownership-build-process-custody.mjs": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+    "ownership-build-driver.mjs": "151cc215a5ec60d280d5c299eab6532b861f4ad8fcd3fccf24777e3740d5c780",
+    "ownership-build-supervisor-v4.test.mjs": "5b09ba89b3a8b4374534f85ea93be8feff0962b5e5a914ea2bdc1b979322bdbc",
+    "ownership-build-process-custody-independent-v2.test.mjs": "33258e91b891048aacee1f8c3973d5086f4e452b753aea32c22cf0a6bc832e02"
+  },
+  "gates": {
+    "actualOldSourceCounterexample": {
+      "pass": 0,
+      "fail": 1,
+      "operatingSystemEffects": false
+    },
+    "fullPhaseVM": {
+      "legacyPass": 9,
+      "legacyFail": 6,
+      "fixedPass": 16,
+      "fixedFail": 0,
+      "operatingSystemEffects": false
+    },
+    "independentPureMatrix": {
+      "authoredPass": 6,
+      "authoredFail": 2,
+      "correctedPass": 8,
+      "correctedFail": 0,
+      "implementationChangedForExpectationCorrection": false
+    },
+    "nodeSyntax": {
+      "files": 3,
+      "exitCode": 0
+    },
+    "finalIndependentReview": {
+      "references": [
+        "simplification",
+        "security and hardening",
+        "performance"
+      ],
+      "remainingStaticBlockers": 0,
+      "actualPhasesLaunched": false
+    }
+  },
+  "baseline": {
+    "sourceHead": "39545c7a5fa0a2851e38d406a67412a398f9b65d",
+    "rawBytes": 82921839,
+    "rawSha256": "805026e6b70267a251a9ee29e931fa9d2cf81130756c31ce90187058ce591017",
+    "derivedGzipBytes": 10744328,
+    "derivedGzipSha256": "c9c77ca4ea81b59d5878be4aa3056d722c2afc7c125c7966df9e51493da0b970",
+    "mode": "0400",
+    "savedSourcePacks": [
+      {
+        "path": ".beads/reports/2026-10-31-raycast-controls-mac-build/inventories.json.gz",
+        "sha256": "992fb4005098f7355bd28a728d959eb9ccac11b67788f5a2360cd081335c2a7f"
+      },
+      {
+        "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/build-after.json.gz",
+        "sha256": "ea1397241c0077001ee7ae13f5385006161d2c73b627242d063067e4aa3297e4"
+      }
+    ],
+    "distEntries": 225,
+    "stageEntries": 292383,
+    "originalInputs": 3097
+  },
+  "limits": {
+    "noOwnerOrPreflightOrBuildLaunched": true,
+    "snapshotToNumericSignalRaceRemains": true,
+    "nativeProcessHandleConfinement": false,
+    "stagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "requirementEnvelope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "approvedLauncherControls": true,
+    "requirementAuditComplete": false,
+    "fullGoalComplete": false
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "Saved-data-only baseline reconstruction and exact prior-tool replay; no live dist/stage census, process census, owner root or build phase.",
+  "baseline": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-baseline.json.gz",
+    "bytes": 10744328,
+    "sha256": "c9c77ca4ea81b59d5878be4aa3056d722c2afc7c125c7966df9e51493da0b970",
+    "reconstructedBytes": 82921839,
+    "reconstructedSha256": "805026e6b70267a251a9ee29e931fa9d2cf81130756c31ce90187058ce591017",
+    "head": "39545c7a5fa0a2851e38d406a67412a398f9b65d"
+  },
+  "files": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-driver.mjs",
+      "originalGitPath": ".beads/reports/2026-10-31-raycast-controls-mac-build/controls-build-driver.mjs",
+      "originalGitCommit": "1ebf7cb3a344e3cc28bf6d1e110b8d470622cf4e",
+      "originalSha256": "0f2bb1742f0c94e989a8253ec61bddcc8942f080edcf2309d15cb2fc8e147cfb",
+      "sha256": "e075f160a4c9a4e4fe9f4aabb8e5108444bfc35b900c606137226b72340fc02a",
+      "replacements": [
+        [
+          "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs",
+          "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-driver.mjs"
+        ],
+        [
+          "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.mjs",
+          "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor.mjs"
+        ],
+        [
+          "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-baseline.json.gz",
+          "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-baseline.json.gz"
+        ],
+        [
+          "920d8a1ea11b45c951bfed35c311da3e4e1445952eff70ed0b5aaf4f9053e168",
+          "c9c77ca4ea81b59d5878be4aa3056d722c2afc7c125c7966df9e51493da0b970"
+        ],
+        [
+          "d229959ee2227cfeeefdb4339a98127fc86bb307",
+          "39545c7a5fa0a2851e38d406a67412a398f9b65d"
+        ]
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-supervisor.mjs",
+      "originalGitPath": ".beads/reports/2026-10-31-raycast-controls-mac-build/controls-build-supervisor.mjs",
+      "originalGitCommit": "1ebf7cb3a344e3cc28bf6d1e110b8d470622cf4e",
+      "originalSha256": "77c6eb9d98b63bca8c2170a6dd5d280f5c05706e4d516df8087aedd43593fb04",
+      "sha256": "7d7c7ec0114fdf311120b47fd96405503be4aec33d1478dde9d44dc8f11b64cc",
+      "replacements": [
+        [
+          "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs",
+          "/Users/taowang/Documents/Codex/2026-10-31/read/work/ownership-build-driver.mjs"
+        ]
+      ]
+    }
+  ]
+}
