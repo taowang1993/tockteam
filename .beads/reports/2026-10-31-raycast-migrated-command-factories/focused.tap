@@ -1,0 +1,806 @@
+TAP version 13
+# Subtest: public Detail shares the List.Item.Detail component and projects literal text with owned actions
+ok 1 - public Detail shares the List.Item.Detail component and projects literal text with owned actions
+  ---
+  duration_ms: 510.680916
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 404
+# Subtest: shared Detail metadata projects ordered static labels, separators and text tags
+ok 2 - shared Detail metadata projects ordered static labels, separators and text tags
+  ---
+  duration_ms: 474.743167
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 440
+# Subtest: public Detail tags register owned callbacks while static tags remain inert
+ok 3 - public Detail tags register owned callbacks while static tags remain inert
+  ---
+  duration_ms: 478.390125
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 469
+# Subtest: Detail tags use the existing exact 256-action ceiling without allocating static callbacks
+ok 4 - Detail tags use the existing exact 256-action ceiling without allocating static callbacks
+  ---
+  duration_ms: 436.309542
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 500
+# Subtest: Detail tag callbacks belong only to the active mounted navigation screen
+ok 5 - Detail tag callbacks belong only to the active mounted navigation screen
+  ---
+  duration_ms: 469.171792
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 526
+# Subtest: metadata-only item Detail accepts documented null or omitted text and keeps the selected List contract
+ok 6 - metadata-only item Detail accepts documented null or omitted text and keeps the selected List contract
+  ---
+  duration_ms: 436.195459
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 558
+# Subtest: Detail navigation retains mounted state and only the active screen owns actions
+ok 7 - Detail navigation retains mounted state and only the active screen owns actions
+  ---
+  duration_ms: 432.626125
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 588
+# Subtest: the existing bundled List.Item.Detail projection remains unchanged outside selected-user mode
+ok 8 - the existing bundled List.Item.Detail projection remains unchanged outside selected-user mode
+  ---
+  duration_ms: 413.915083
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 620
+# Subtest: Detail admits its exact UTF-8 text, metadata-row and tag-count boundaries
+ok 9 - Detail admits its exact UTF-8 text, metadata-row and tag-count boundaries
+  ---
+  duration_ms: 1407.469333
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 406
+# Observed stopped fixture groups: 435
+# Observed stopped fixture groups: 466
+# Subtest: owned projection rejects oversized UTF-8 text before a usable Detail frame
+ok 10 - owned projection rejects oversized UTF-8 text before a usable Detail frame
+  ---
+  duration_ms: 446.4
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 499
+# Subtest: owned projection rejects invalid loading before a usable Detail frame
+ok 11 - owned projection rejects invalid loading before a usable Detail frame
+  ---
+  duration_ms: 437.975167
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 524
+# Subtest: owned projection rejects unsupported Detail URL before a usable Detail frame
+ok 12 - owned projection rejects unsupported Detail URL before a usable Detail frame
+  ---
+  duration_ms: 417.707709
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 553
+# Subtest: owned projection rejects two metadata panels before a usable Detail frame
+ok 13 - owned projection rejects two metadata panels before a usable Detail frame
+  ---
+  duration_ms: 418.720166
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 582
+# Subtest: owned projection rejects unknown metadata kind before a usable Detail frame
+ok 14 - owned projection rejects unknown metadata kind before a usable Detail frame
+  ---
+  duration_ms: 411.765209
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 611
+# Subtest: owned projection rejects more than 64 metadata rows before a usable Detail frame
+ok 15 - owned projection rejects more than 64 metadata rows before a usable Detail frame
+  ---
+  duration_ms: 403.6745
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 644
+# Subtest: owned projection rejects label without title before a usable Detail frame
+ok 16 - owned projection rejects label without title before a usable Detail frame
+  ---
+  duration_ms: 398.65125
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 674
+# Subtest: owned projection rejects label with non-text value before a usable Detail frame
+ok 17 - owned projection rejects label with non-text value before a usable Detail frame
+  ---
+  duration_ms: 445.7305
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 705
+# Subtest: owned projection rejects active label properties before a usable Detail frame
+ok 18 - owned projection rejects active label properties before a usable Detail frame
+  ---
+  duration_ms: 417.263
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 732
+# Subtest: owned projection rejects separator with content before a usable Detail frame
+ok 19 - owned projection rejects separator with content before a usable Detail frame
+  ---
+  duration_ms: 431.206459
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 767
+# Subtest: owned projection rejects tag under the wrong parent before a usable Detail frame
+ok 20 - owned projection rejects tag under the wrong parent before a usable Detail frame
+  ---
+  duration_ms: 376.697583
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 797
+# Subtest: owned projection rejects non-tag list children before a usable Detail frame
+ok 21 - owned projection rejects non-tag list children before a usable Detail frame
+  ---
+  duration_ms: 419.836625
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 832
+# Subtest: owned projection rejects more than 16 tags before a usable Detail frame
+ok 22 - owned projection rejects more than 16 tags before a usable Detail frame
+  ---
+  duration_ms: 415.608416
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 862
+# Subtest: owned projection rejects tag with a caller-supplied event handle before a usable Detail frame
+ok 23 - owned projection rejects tag with a caller-supplied event handle before a usable Detail frame
+  ---
+  duration_ms: 404.387708
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 890
+# Subtest: owned projection rejects tag callback outside its tag list before a usable Detail frame
+ok 24 - owned projection rejects tag callback outside its tag list before a usable Detail frame
+  ---
+  duration_ms: 403.769333
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 915
+# Subtest: owned projection rejects callback tag list outside metadata before a usable Detail frame
+ok 25 - owned projection rejects callback tag list outside metadata before a usable Detail frame
+  ---
+  duration_ms: 389.650958
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 940
+# Subtest: owned projection rejects aggregate text overflow before a usable Detail frame
+ok 26 - owned projection rejects aggregate text overflow before a usable Detail frame
+  ---
+  duration_ms: 445.844458
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 963
+# Subtest: Host independently rejects forged malformed tag handle before forwarding a Detail frame
+ok 27 - Host independently rejects forged malformed tag handle before forwarding a Detail frame
+  ---
+  duration_ms: 453.642458
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 986
+# Subtest: Host independently rejects forged empty tag handle before forwarding a Detail frame
+ok 28 - Host independently rejects forged empty tag handle before forwarding a Detail frame
+  ---
+  duration_ms: 416.633417
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1011
+# Subtest: Host independently rejects forged oversized tag handle before forwarding a Detail frame
+ok 29 - Host independently rejects forged oversized tag handle before forwarding a Detail frame
+  ---
+  duration_ms: 368.1005
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1028
+# Subtest: Host independently rejects forged non-string tag handle before forwarding a Detail frame
+ok 30 - Host independently rejects forged non-string tag handle before forwarding a Detail frame
+  ---
+  duration_ms: 336.083542
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1046
+# Subtest: Host independently rejects forged aggregate tag callback overflow before forwarding a Detail frame
+ok 31 - Host independently rejects forged aggregate tag callback overflow before forwarding a Detail frame
+  ---
+  duration_ms: 352.781625
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1058
+# Subtest: Host independently rejects forged duplicate tag handle before forwarding a Detail frame
+ok 32 - Host independently rejects forged duplicate tag handle before forwarding a Detail frame
+  ---
+  duration_ms: 320.528334
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1074
+# Subtest: Host independently rejects forged tag handle outside Detail metadata before forwarding a Detail frame
+ok 33 - Host independently rejects forged tag handle outside Detail metadata before forwarding a Detail frame
+  ---
+  duration_ms: 337.648875
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1086
+# Subtest: Host independently rejects forged aggregate text overflow before forwarding a Detail frame
+ok 34 - Host independently rejects forged aggregate text overflow before forwarding a Detail frame
+  ---
+  duration_ms: 349.884833
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1099
+# Subtest: public static Detail rejects unsupported or invalid input: React.createElement(Detail, { markdown: false })
+ok 35 - public static Detail rejects unsupported or invalid input: React.createElement(Detail, { markdown: false })
+  ---
+  duration_ms: 370.446417
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1113
+# Subtest: public static Detail rejects unsupported or invalid input: React.createElement(Detail, { markdown: "界".repeat(5462) })
+ok 36 - public static Detail rejects unsupported or invalid input: React.createElement(Detail, { markdown: "界".repeat(5462) })
+  ---
+  duration_ms: 381.532375
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1125
+# Subtest: public static Detail rejects unsupported or invalid input: React.createElement(Detail, { isLoading: "true" })
+ok 37 - public static Detail rejects unsupported or invalid input: React.createElement(Detail, { isLoading: "true" })
+  ---
+  duration_ms: 387.461125
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1137
+# Subtest: public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.Label, { title: "Title", text: { value: 7 } })) })
+ok 38 - public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.Label, { title: "Title", text: { value: 7 } })) })
+  ---
+  duration_ms: 388.162791
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1149
+# Subtest: public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.Label, { title: "Title", icon: { source: 7 } })) })
+ok 39 - public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.Label, { title: "Title", icon: { source: 7 } })) })
+  ---
+  duration_ms: 371.656834
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1162
+# Subtest: public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, ...Array.from({ length: 65 }, () => React.createElement(Detail.Metadata.Label, { title: "Title" }))) })
+ok 40 - public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, ...Array.from({ length: 65 }, () => React.createElement(Detail.Metadata.Label, { title: "Title" }))) })
+  ---
+  duration_ms: 366.646375
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1174
+# Subtest: public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, ...Array.from({ length: 17 }, () => React.createElement(Detail.Metadata.TagList.Item, { text: "Tag" })))) })
+ok 41 - public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, ...Array.from({ length: 17 }, () => React.createElement(Detail.Metadata.TagList.Item, { text: "Tag" })))) })
+  ---
+  duration_ms: 369.527958
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1186
+# Subtest: public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, React.createElement(Detail.Metadata.TagList.Item, { text: "Tag", onAction: "Not a Callback" }))) })
+ok 42 - public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, React.createElement(Detail.Metadata.TagList.Item, { text: "Tag", onAction: "Not a Callback" }))) })
+  ---
+  duration_ms: 388.661875
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1198
+# Subtest: public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, React.createElement(Detail.Metadata.TagList.Item, { text: "Tag", color: { light: "red", dark: "blue", unknown: true } }))) })
+ok 43 - public static Detail rejects unsupported or invalid input: React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, React.createElement(Detail.Metadata.TagList.Item, { text: "Tag", color: { light: "red", dark: "blue", unknown: true } }))) })
+  ---
+  duration_ms: 379.32425
+  type: 'test'
+  ...
+# Observed stopped fixture groups: 1209
+# Subtest: public Detail Metadata Link retains its URL privately and awaits one owned Host acknowledgement
+ok 44 - public Detail Metadata Link retains its URL privately and awaits one owned Host acknowledgement
+  ---
+  duration_ms: 508.620167
+  type: 'test'
+  ...
+# Stopped link fixture groups: 405
+# Subtest: selected open and both browser Action names acknowledge success and reject unavailable or failed adapters
+ok 45 - selected open and both browser Action names acknowledge success and reject unavailable or failed adapters
+  ---
+  duration_ms: 1025.441208
+  type: 'test'
+  ...
+# Stopped link fixture groups: 439
+# Stopped link fixture groups: 462
+# Subtest: Detail links remain bound to their mounted screen and retired sessions cannot open them
+ok 46 - Detail links remain bound to their mounted screen and retired sessions cannot open them
+  ---
+  duration_ms: 466.348208
+  type: 'test'
+  ...
+# Stopped link fixture groups: 502
+# Subtest: open rejects unavailable files, unsupported URI targets and application overrides without issuing a browser effect
+ok 47 - open rejects unavailable files, unsupported URI targets and application overrides without issuing a browser effect
+  ---
+  duration_ms: 485.334708
+  type: 'test'
+  ...
+# Stopped link fixture groups: 528
+# Subtest: invalid Link URLs and forged or active-target projections never acquire browser authority
+ok 48 - invalid Link URLs and forged or active-target projections never acquire browser authority
+  ---
+  duration_ms: 2491.927791
+  type: 'test'
+  ...
+# Stopped link fixture groups: 564
+# Stopped link fixture groups: 591
+# Stopped link fixture groups: 623
+# Stopped link fixture groups: 659
+# Stopped link fixture groups: 691
+# Stopped link fixture groups: 720
+# Subtest: a command cannot open a browser during initial rendering without a current action
+ok 49 - a command cannot open a browser during initial rendering without a current action
+  ---
+  duration_ms: 426.323959
+  type: 'test'
+  ...
+# Stopped link fixture groups: 752
+# Subtest: malformed native Web requests are rejected independently at the Host boundary
+ok 50 - malformed native Web requests are rejected independently at the Host boundary
+  ---
+  duration_ms: 3753.505958
+  type: 'test'
+  ...
+# Stopped link fixture groups: 788
+# Stopped link fixture groups: 812
+# Stopped link fixture groups: 842
+# Stopped link fixture groups: 868
+# Stopped link fixture groups: 896
+# Stopped link fixture groups: 924
+# Stopped link fixture groups: 948
+# Stopped link fixture groups: 974
+# Stopped link fixture groups: 993
+# Subtest: queued Web effects lose authority if the action finishes before the adapter runs
+ok 51 - queued Web effects lose authority if the action finishes before the adapter runs
+  ---
+  duration_ms: 371.585416
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1018
+# Subtest: only one native request is admitted per action
+ok 52 - only one native request is admitted per action
+  ---
+  duration_ms: 383.370125
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1035
+# Subtest: closing the owner drops late browser acknowledgements
+ok 53 - closing the owner drops late browser acknowledgements
+  ---
+  duration_ms: 376.720084
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1053
+# Subtest: an unacknowledged Web effect times out as failure, never success
+ok 54 - an unacknowledged Web effect times out as failure, never success
+  ---
+  duration_ms: 10422.8925
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1072
+# Subtest: browser Action success callbacks wait for acknowledgement and preserve the original URL for both public names
+ok 55 - browser Action success callbacks wait for acknowledgement and preserve the original URL for both public names
+  ---
+  duration_ms: 369.668792
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1307
+# Subtest: browser callback errors fail the action without repeating its completed Host effect
+ok 56 - browser callback errors fail the action without repeating its completed Host effect
+  ---
+  duration_ms: 1001.926792
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1319
+# Stopped link fixture groups: 1326
+# Stopped link fixture groups: 1334
+# Subtest: browser success callbacks do not revive a closed owner or run on a timeout
+ok 57 - browser success callbacks do not revive a closed owner or run on a timeout
+  ---
+  duration_ms: 10641.777833
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1356
+# Stopped link fixture groups: 1368
+# Subtest: bundled browser callbacks preserve the existing Google Translate provider route and acknowledgement
+ok 58 - bundled browser callbacks preserve the existing Google Translate provider route and acknowledgement
+  ---
+  duration_ms: 15.8085
+  type: 'test'
+  ...
+# Subtest: public Open action names open approved Web targets and acknowledge callbacks with the original target
+ok 59 - public Open action names open approved Web targets and acknowledge callbacks with the original target
+  ---
+  duration_ms: 320.321
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1388
+# Subtest: Open actions report failures, allow retry and do not repeat effects when their callback rejects
+ok 60 - Open actions report failures, allow retry and do not repeat effects when their callback rejects
+  ---
+  duration_ms: 330.28225
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1394
+# Subtest: Open convenience actions preserve unavailable-file, unsupported URI and application boundaries without success callbacks
+ok 61 - Open convenience actions preserve unavailable-file, unsupported URI and application boundaries without success callbacks
+  ---
+  duration_ms: 692.740875
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1400
+# Stopped link fixture groups: 1402
+# Subtest: closing an Open action owner drops its late acknowledgement and callback
+ok 62 - closing an Open action owner drops its late acknowledgement and callback
+  ---
+  duration_ms: 322.666375
+  type: 'test'
+  ...
+# Stopped link fixture groups: 1422
+# Stopped presentation public groups: 453,482
+# Subtest: public descriptions and both separator names render in Form order without becoming submitted or saved fields
+ok 63 - public descriptions and both separator names render in Form order without becoming submitted or saved fields
+  ---
+  duration_ms: 902.598834
+  type: 'test'
+  ...
+# Stopped presentation public groups: 503
+# Subtest: a presentation-only Form submits no values and changes cannot replace another Form's focused field
+ok 64 - a presentation-only Form submits no values and changes cannot replace another Form's focused field
+  ---
+  duration_ms: 505.759834
+  type: 'test'
+  ...
+# Stopped presentation public groups: 531
+# Subtest: bounded plain descriptions accept the existing text ceiling without exposing controls or executing extra props
+ok 65 - bounded plain descriptions accept the existing text ceiling without exposing controls or executing extra props
+  ---
+  duration_ms: 429.911083
+  type: 'test'
+  ...
+# Stopped presentation public groups: 566
+# Subtest: invalid public descriptions and counterfeit presentation handles fail closed in the approved-child pipeline
+    # Subtest: missing description text
+    ok 1 - missing description text
+      ---
+      duration_ms: 450.069709
+      type: 'test'
+      ...
+# Stopped presentation public groups: 593
+    # Subtest: non-string description text
+    ok 2 - non-string description text
+      ---
+      duration_ms: 449.902084
+      type: 'test'
+      ...
+# Stopped presentation public groups: 626
+    # Subtest: non-string description title
+    ok 3 - non-string description title
+      ---
+      duration_ms: 407.71825
+      type: 'test'
+      ...
+# Stopped presentation public groups: 664
+    # Subtest: oversized description text
+    ok 4 - oversized description text
+      ---
+      duration_ms: 440.378917
+      type: 'test'
+      ...
+# Stopped presentation public groups: 702
+    # Subtest: oversized description title
+    ok 5 - oversized description title
+      ---
+      duration_ms: 529.049667
+      type: 'test'
+      ...
+# Stopped presentation public groups: 731
+    # Subtest: counterfeit field handle
+    ok 6 - counterfeit field handle
+      ---
+      duration_ms: 435.075625
+      type: 'test'
+      ...
+# Stopped presentation public groups: 766
+    # Subtest: counterfeit action handle
+    ok 7 - counterfeit action handle
+      ---
+      duration_ms: 455.436583
+      type: 'test'
+      ...
+# Stopped presentation public groups: 802
+    # Subtest: description child action
+    ok 8 - description child action
+      ---
+      duration_ms: 426.13025
+      type: 'test'
+      ...
+# Stopped presentation public groups: 833
+    # Subtest: raw missing description text
+    ok 9 - raw missing description text
+      ---
+      duration_ms: 447.804209
+      type: 'test'
+      ...
+# Stopped presentation public groups: 867
+    # Subtest: raw non-string title
+    ok 10 - raw non-string title
+      ---
+      duration_ms: 464.453292
+      type: 'test'
+      ...
+# Stopped presentation public groups: 897
+    # Subtest: separator with props
+    ok 11 - separator with props
+      ---
+      duration_ms: 449.942167
+      type: 'test'
+      ...
+# Stopped presentation public groups: 926
+    # Subtest: separator with children
+    ok 12 - separator with children
+      ---
+      duration_ms: 443.86825
+      type: 'test'
+      ...
+    1..12
+ok 66 - invalid public descriptions and counterfeit presentation handles fail closed in the approved-child pipeline
+  ---
+  duration_ms: 5401.4
+  type: 'test'
+  ...
+# Subtest: Detail Markdown projects local, data and reference images in source order; invalid and surplus destinations stay unavailable
+ok 67 - Detail Markdown projects local, data and reference images in source order; invalid and surplus destinations stay unavailable
+  ---
+  duration_ms: 454.384042
+  type: 'test'
+  ...
+# Stopped Markdown-image child groups: 666
+# Removed Markdown-image child root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-TJqMpe
+# Subtest: a source update aborts an obsolete remote image and admits only the offline fetch response
+ok 68 - a source update aborts an obsolete remote image and admits only the offline fetch response
+  ---
+  duration_ms: 835.264209
+  type: 'test'
+  ...
+# Stopped Markdown-image child groups: 703
+# Removed Markdown-image child root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-2ORqX3
+# Subtest: the public Detail caller cannot forge a private Markdown-image projection row
+ok 69 - the public Detail caller cannot forge a private Markdown-image projection row
+  ---
+  duration_ms: 423.650291
+  type: 'test'
+  ...
+# Stopped Markdown-image child groups: 760
+# Removed Markdown-image child root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-hU2JD9
+# Subtest: optional Markdown image payloads preserve the document and actions within shared projection budgets
+ok 70 - optional Markdown image payloads preserve the document and actions within shared projection budgets
+  ---
+  duration_ms: 440.969084
+  type: 'test'
+  ...
+# Stopped Markdown-image child groups: 795
+# Removed Markdown-image child root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-puAqWK
+# Subtest: Detail and List.Item.Detail project source-ordered Markdown web links as inert owned actions
+ok 71 - Detail and List.Item.Detail project source-ordered Markdown web links as inert owned actions
+  ---
+  duration_ms: 528.618459
+  type: 'test'
+  ...
+# Stopped Markdown-link fixture process groups: 838
+# Removed Markdown-link fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-links-child-xLU9sq
+# Subtest: Markdown link handles follow navigation and retire when the owner closes
+ok 72 - Markdown link handles follow navigation and retire when the owner closes
+  ---
+  duration_ms: 768.346625
+  type: 'test'
+  ...
+# Stopped Markdown-link fixture process groups: 872, 894
+# Removed Markdown-link fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-links-child-q5AIVd
+# Subtest: Markdown web-link actions share the existing exact 256-action ceiling
+ok 73 - Markdown web-link actions share the existing exact 256-action ceiling
+  ---
+  duration_ms: 1368.527375
+  type: 'test'
+  ...
+# Stopped Markdown-link fixture process groups: 925
+# Removed Markdown-link fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-links-child-OnbjOk
+# Stopped Markdown-link fixture process groups: 950
+# Removed Markdown-link fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-links-child-lyKKqK
+# Stopped Markdown-link fixture process groups: 975
+# Removed Markdown-link fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-links-child-MgTlX2
+# Subtest: closing the owner drops a pending Markdown-link browser acknowledgement
+ok 74 - closing the owner drops a pending Markdown-link browser acknowledgement
+  ---
+  duration_ms: 434.468833
+  type: 'test'
+  ...
+# Stopped Markdown-link fixture process groups: 999
+# Removed Markdown-link fixture root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-links-child-RgwxWy
+# Subtest: push and pop preserve mounted root state while only the visible screen owns actions and search
+ok 75 - push and pop preserve mounted root state while only the visible screen owns actions and search
+  ---
+  duration_ms: 498.7245
+  type: 'test'
+  ...
+# Stopped owned process groups: 962
+# Subtest: clearSearchBar awaits the active search callback and publishes an owned empty query
+ok 76 - clearSearchBar awaits the active search callback and publishes an owned empty query
+  ---
+  duration_ms: 553.381917
+  type: 'test'
+  ...
+# Stopped owned process groups: 988
+# Subtest: popToRoot retains mounted values and restores or explicitly clears the root search
+ok 77 - popToRoot retains mounted values and restores or explicitly clears the root search
+  ---
+  duration_ms: 478.363666
+  type: 'test'
+  ...
+# Stopped owned process groups: 1015
+# Subtest: the current Back handle pops only its owning screen and rejects reused handles
+ok 78 - the current Back handle pops only its owning screen and rejects reused handles
+  ---
+  duration_ms: 387.204625
+  type: 'test'
+  ...
+# Stopped owned process groups: 1036
+# Subtest: pop followed by push in one action creates a fresh screen rather than reusing its old hooks
+ok 79 - pop followed by push in one action creates a fresh screen rather than reusing its old hooks
+  ---
+  duration_ms: 401.349083
+  type: 'test'
+  ...
+# Stopped owned process groups: 1054
+# Subtest: optional defaults, malformed navigation options and the 32-screen boundary are truthful
+ok 80 - optional defaults, malformed navigation options and the 32-screen boundary are truthful
+  ---
+  duration_ms: 366.98025
+  type: 'test'
+  ...
+# Stopped owned process groups: 1073
+# Subtest: active search callbacks refresh with the mounted screen state rather than its original closure
+ok 81 - active search callbacks refresh with the mounted screen state rather than its original closure
+  ---
+  duration_ms: 372.296792
+  type: 'test'
+  ...
+# Stopped owned process groups: 1085
+# Subtest: clearSearchBar publishes clearing but rejects a failed asynchronous callback instead of reporting success
+ok 82 - clearSearchBar publishes clearing but rejects a failed asynchronous callback instead of reporting success
+  ---
+  duration_ms: 377.615417
+  type: 'test'
+  ...
+# Stopped owned process groups: 1097
+# Subtest: List and Grid publish bounded native filtering rules and searchable keywords without a custom callback
+ok 83 - List and Grid publish bounded native filtering rules and searchable keywords without a custom callback
+  ---
+  duration_ms: 731.619875
+  type: 'test'
+  ...
+# Stopped owned process groups: 1114
+# Stopped owned process groups: 1126
+# Subtest: native collection filtering is implicit off for a custom callback but explicit and legacy rules win
+ok 84 - native collection filtering is implicit off for a custom callback but explicit and legacy rules win
+  ---
+  duration_ms: 2290.103667
+  type: 'test'
+  ...
+# Stopped owned process groups: 1138
+# Stopped owned process groups: 1150
+# Stopped owned process groups: 1161
+# Stopped owned process groups: 1173
+# Stopped owned process groups: 1185
+# Stopped owned process groups: 1197
+# Subtest: a stateful item can update past the projection limit without losing its mounted row or actions
+ok 85 - a stateful item can update past the projection limit without losing its mounted row or actions
+  ---
+  duration_ms: 2068.201208
+  type: 'test'
+  ...
+# Stopped owned process groups: 1210
+# Subtest: visible commit limits preserve bounded rows and actions and report overflow without charging hidden screens
+ok 86 - visible commit limits preserve bounded rows and actions and report overflow without charging hidden screens
+  ---
+  duration_ms: 637.539375
+  type: 'test'
+  ...
+# Stopped owned process groups: 1220
+# Stopped owned process groups: 1226
+# Subtest: selected extensions sharing a bundled name retain their own validated keyword projection
+ok 87 - selected extensions sharing a bundled name retain their own validated keyword projection
+  ---
+  duration_ms: 288.718333
+  type: 'test'
+  ...
+# Stopped owned process groups: 1232
+# Subtest: malformed or oversized collection keywords fail before publishing an inert view
+ok 88 - malformed or oversized collection keywords fail before publishing an inert view
+  ---
+  duration_ms: 1173.251458
+  type: 'test'
+  ...
+# Stopped owned process groups: 1238
+# Stopped owned process groups: 1244
+# Stopped owned process groups: 1250
+# Stopped owned process groups: 1256
+# Subtest: visible List and Grid selection callbacks own bounded IDs, current closures and async failure without native authority
+ok 89 - visible List and Grid selection callbacks own bounded IDs, current closures and async failure without native authority
+  ---
+  duration_ms: 788.950875
+  type: 'test'
+  ...
+# Stopped owned process groups: 1263
+# Stopped owned process groups: 1269
+# Subtest: a waiting item action keeps its mounted identity when a selection callback inserts an earlier action
+ok 90 - a waiting item action keeps its mounted identity when a selection callback inserts an earlier action
+  ---
+  duration_ms: 316.933625
+  type: 'test'
+  ...
+# Stopped owned process groups: 1275
+# Subtest: acknowledged search settles its async visible callback before a selection uses the updated row closure
+ok 91 - acknowledged search settles its async visible callback before a selection uses the updated row closure
+  ---
+  duration_ms: 326.402125
+  type: 'test'
+  ...
+# Stopped owned process groups: 1281
+# Subtest: selection callbacks follow only the visible mounted screen and omitted item IDs retain their instance identity
+ok 92 - selection callbacks follow only the visible mounted screen and omitted item IDs retain their instance identity
+  ---
+  duration_ms: 311.263458
+  type: 'test'
+  ...
+# Stopped owned process groups: 1289
+# Subtest: invalid item identities and malformed selection requests never reach an approved callback
+ok 93 - invalid item identities and malformed selection requests never reach an approved callback
+  ---
+  duration_ms: 1968.236125
+  type: 'test'
+  ...
+# Stopped owned process groups: 1295
+# Stopped owned process groups: 1306
+# Stopped owned process groups: 1318
+# Stopped owned process groups: 1328
+# Stopped owned process groups: 1340
+# Stopped owned process groups: 1355
+# Subtest: a forged native request during selection is rejected before the native callback
+ok 94 - a forged native request during selection is rejected before the native callback
+  ---
+  duration_ms: 333.486791
+  type: 'test'
+  ...
+# Stopped owned process groups: 1367
+# Subtest: a forged native request on a Back event is rejected before the native callback
+ok 95 - a forged native request on a Back event is rejected before the native callback
+  ---
+  duration_ms: 299.632125
+  type: 'test'
+  ...
+# Stopped owned process groups: 1374
+1..95
+# tests 107
+# suites 0
+# pass 107
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34565.091292

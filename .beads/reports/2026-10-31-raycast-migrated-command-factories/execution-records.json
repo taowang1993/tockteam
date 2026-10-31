@@ -1,0 +1,23 @@
+{
+  "origin": "Parent-observed Codex exec_command/write_stdin return metadata",
+  "exitCode": 0,
+  "terminal": true,
+  "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap tests/user-raycast-detail-api.test.ts tests/user-raycast-detail-limits.test.ts tests/user-raycast-detail-link.test.ts tests/user-raycast-form-presentation.test.ts tests/user-raycast-markdown-links-child.test.ts tests/user-raycast-markdown-images-child.test.ts tests/user-raycast-navigation.test.ts",
+  "selectors": [
+    "tests/user-raycast-detail-api.test.ts",
+    "tests/user-raycast-detail-limits.test.ts",
+    "tests/user-raycast-detail-link.test.ts",
+    "tests/user-raycast-form-presentation.test.ts",
+    "tests/user-raycast-markdown-links-child.test.ts",
+    "tests/user-raycast-markdown-images-child.test.ts",
+    "tests/user-raycast-navigation.test.ts"
+  ],
+  "testConcurrency": 4,
+  "reportedTestDurationMs": 34565.091292,
+  "initialExecWaitSeconds": 10.003276458,
+  "completionExecWaitSeconds": 0.509415834,
+  "launchSealed": false,
+  "broaderActorCensus": false,
+  "nativeOrGuiExecuted": false,
+  "thirdPartyCommandExecuted": false
+}

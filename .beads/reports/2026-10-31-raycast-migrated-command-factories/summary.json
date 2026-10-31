@@ -1,0 +1,117 @@
+{
+  "sourceHead": "540df0e845bce870a440154a21b3689e6083ef47",
+  "selectors": [
+    "tests/user-raycast-detail-api.test.ts",
+    "tests/user-raycast-detail-limits.test.ts",
+    "tests/user-raycast-detail-link.test.ts",
+    "tests/user-raycast-form-presentation.test.ts",
+    "tests/user-raycast-markdown-links-child.test.ts",
+    "tests/user-raycast-markdown-images-child.test.ts",
+    "tests/user-raycast-navigation.test.ts"
+  ],
+  "toolReturn": {
+    "origin": "Parent-observed Codex exec_command/write_stdin return metadata",
+    "exitCode": 0,
+    "terminal": true,
+    "testConcurrency": 4,
+    "launchSealed": false
+  },
+  "tests": {
+    "total": 107,
+    "topLevel": 95,
+    "nested": 12,
+    "passed": 107,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 34565.091292
+  },
+  "retirement": {
+    "fixtureRows": 143,
+    "commandRootReceipts": 145,
+    "distinctPrintedIntegers": 145,
+    "byLabel": {
+      "Observed stopped fixture groups": {
+        "fixtureRows": 45,
+        "commandRootReceipts": 45
+      },
+      "Stopped link fixture groups": {
+        "fixtureRows": 36,
+        "commandRootReceipts": 36
+      },
+      "Stopped presentation public groups": {
+        "fixtureRows": 15,
+        "commandRootReceipts": 16
+      },
+      "Stopped Markdown-image child groups": {
+        "fixtureRows": 4,
+        "commandRootReceipts": 4
+      },
+      "Stopped Markdown-link fixture process groups": {
+        "fixtureRows": 6,
+        "commandRootReceipts": 7
+      },
+      "Stopped owned process groups": {
+        "fixtureRows": 37,
+        "commandRootReceipts": 37
+      }
+    },
+    "broaderActorCensus": false,
+    "explicitRemovalLogLines": 10
+  },
+  "inputFreeze": {
+    "cpuInputs": 3109,
+    "additionalProofFiles": 3,
+    "selectedOutputs": 4,
+    "nodeAlreadyIncluded": true,
+    "total": 3116,
+    "beforeAfterExact": true,
+    "onlyReviewedBaselineChange": "tests/user-raycast-markdown-tables-child.test.ts",
+    "fullStageReinspected": false,
+    "dependencyTreeSealed": false
+  },
+  "selectedSourcePins": [
+    {
+      "path": "tests/user-raycast-detail-api.test.ts",
+      "bytes": 16206,
+      "sha256": "c38010b846dec0a559f064340ab4bcc7d4900df4edaacd2bfb7ef2424804c76f"
+    },
+    {
+      "path": "tests/user-raycast-detail-limits.test.ts",
+      "bytes": 9885,
+      "sha256": "4c5bd4cd9dd86499e89e9ba087cd0188d23973fb37f30947e2180892d98bd0af"
+    },
+    {
+      "path": "tests/user-raycast-detail-link.test.ts",
+      "bytes": 32759,
+      "sha256": "c31dc81ea426d2a5bbad8f1b331a5b44850a954a41cb5cde4eb888e4e62df839"
+    },
+    {
+      "path": "tests/user-raycast-form-presentation.test.ts",
+      "bytes": 12712,
+      "sha256": "99ec6afd9b182653b732859ccf6e066325c68b22f541e7aeea855fcf3bbd3c55"
+    },
+    {
+      "path": "tests/user-raycast-markdown-links-child.test.ts",
+      "bytes": 15110,
+      "sha256": "0127ef9282a9a01641a1feaa37e88cbe0daca27b47adca8dd63c46521f1bdaab"
+    },
+    {
+      "path": "tests/user-raycast-markdown-images-child.test.ts",
+      "bytes": 13394,
+      "sha256": "b226c589242cebe3ffc0d29bb508f6a6f45a7f4815727fe4cca7c8322fd24104"
+    },
+    {
+      "path": "tests/user-raycast-navigation.test.ts",
+      "bytes": 35550,
+      "sha256": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6"
+    }
+  ],
+  "requirementEnvelope": {
+    "groups": 37,
+    "clauses": 131,
+    "exclusions": 3,
+    "approvedLauncherControls": true,
+    "fullGoalComplete": false
+  }
+}
