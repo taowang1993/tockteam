@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "scope": "Small Existing Setup Preservation Policy Only",
+  "files": [
+    {
+      "source": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs",
+      "path": "original/scripts/user-raycast-roster-benchmark.mjs",
+      "bytes": 31213,
+      "sha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9"
+    },
+    {
+      "source": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "path": "original/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    },
+    {
+      "source": "/Users/taowang/projects/tockteam/src/user-raycast-catalog.ts",
+      "path": "original/src/user-raycast-catalog.ts",
+      "bytes": 22445,
+      "sha256": "6f5edc7f1d36ff2fd21b7384b842c1edae74ed0137cb6d5661393a6d2b754aa4"
+    },
+    {
+      "source": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "path": "original/src/user-raycast-install.ts",
+      "bytes": 62476,
+      "sha256": "85dbef9d7b68cd779828157d3522bffc44e3dec023bdea07c9183f330f7ab010"
+    },
+    {
+      "source": "/Users/taowang/projects/tockteam/tests/fixtures/user-raycast-file-icon.ts",
+      "path": "original/tests/fixtures/user-raycast-file-icon.ts",
+      "bytes": 260,
+      "sha256": "ba9a85c1cfd9d65ef8713106f4fd3f63db00e840856b885ca17943256c384a46"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-review.md",
+      "path": "review.md",
+      "bytes": 4533,
+      "sha256": "4a4e89511348e5350598b2985918fdab539a79c3b3b6654416726c5cf784966c"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-01.noindex/exec-result.json",
+      "path": "runs/01/exec-result.json",
+      "bytes": 695,
+      "sha256": "9662fe042da65b4af3179ced801bf5d5ea45bb499d47f220c3598d725428bfa8"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-01.noindex/frozen.json",
+      "path": "runs/01/frozen.json",
+      "bytes": 780,
+      "sha256": "a98cfa9d44cd1dd13767772f053883cad27fee36e060791f21b94de792db9f60"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-01.noindex/saved-menu-setup-cleanup-variant.mjs",
+      "path": "runs/01/saved-menu-setup-cleanup-variant.mjs",
+      "bytes": 3509,
+      "sha256": "034460231acf26b4abb4645ca817091081b60338ff5dfeda5d3d5372db89edaf"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-01.noindex/saved-menu-setup-preservation.test.mjs",
+      "path": "runs/01/saved-menu-setup-preservation.test.mjs",
+      "bytes": 6561,
+      "sha256": "afaf7c7b138888ff3353388461fbc74a85a1cc0121f4f18a93c0f7c3a8b0fc36"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/exec-result.json",
+      "path": "runs/02/exec-result.json",
+      "bytes": 2330,
+      "sha256": "50359b73205cbf914a44f7e164df9cc42de4130106cdb0d22e8d0c2e0fa4a18c"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/frozen.json",
+      "path": "runs/02/frozen.json",
+      "bytes": 3409,
+      "sha256": "8603d41e80e005976b01456da9a0b1c8c4ee68bd8870b3712f30240a66bfa42e"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/reviewed-src/fixture-cleanup.mjs",
+      "path": "runs/02/reviewed-src/fixture-cleanup.mjs",
+      "bytes": 1309,
+      "sha256": "6a7b173e2c991b509da05a1ba46fdc15d2d3410e0cb974b8d01787cbe9d8a6a1"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/saved-menu-setup-cleanup-boundary.test.mjs",
+      "path": "runs/02/saved-menu-setup-cleanup-boundary.test.mjs",
+      "bytes": 6733,
+      "sha256": "1c291d11641a07e8b571bd64f75fdf2c0b5b6b3c71f3ef946d89e981bd306483"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/saved-menu-setup-cleanup-variant.mjs",
+      "path": "runs/02/saved-menu-setup-cleanup-variant.mjs",
+      "bytes": 3509,
+      "sha256": "034460231acf26b4abb4645ca817091081b60338ff5dfeda5d3d5372db89edaf"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/saved-menu-setup-preservation.test.mjs",
+      "path": "runs/02/saved-menu-setup-preservation.test.mjs",
+      "bytes": 6561,
+      "sha256": "afaf7c7b138888ff3353388461fbc74a85a1cc0121f4f18a93c0f7c3a8b0fc36"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/saved-menu-setup-public-prefix.test.mjs",
+      "path": "runs/02/saved-menu-setup-public-prefix.test.mjs",
+      "bytes": 8822,
+      "sha256": "491d2d3f0ffcb07df51e472f85e464b061a685b2c526d3cdb42b1dd1415a7c4a"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-03.noindex/exec-result.json",
+      "path": "runs/03/exec-result.json",
+      "bytes": 2743,
+      "sha256": "5f79986d30fcf4082238c203df42d37aae284baa6a52c36c73f6b123d7e6900c"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-03.noindex/frozen.json",
+      "path": "runs/03/frozen.json",
+      "bytes": 3402,
+      "sha256": "375aedd4734f0f8bc94adb9ac7a8a99b51ae6e429aac89f3defa2a777ff937c2"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-03.noindex/reviewed-src/fixture-cleanup.mjs",
+      "path": "runs/03/reviewed-src/fixture-cleanup.mjs",
+      "bytes": 1309,
+      "sha256": "6a7b173e2c991b509da05a1ba46fdc15d2d3410e0cb974b8d01787cbe9d8a6a1"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-03.noindex/saved-menu-setup-cleanup-boundary.test.mjs",
+      "path": "runs/03/saved-menu-setup-cleanup-boundary.test.mjs",
+      "bytes": 9487,
+      "sha256": "31ed0929f026637c6eb473bf733c9a8b57e78cf829c3665b6fe83d9624af15af"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-03.noindex/saved-menu-setup-cleanup-variant.mjs",
+      "path": "runs/03/saved-menu-setup-cleanup-variant.mjs",
+      "bytes": 3509,
+      "sha256": "034460231acf26b4abb4645ca817091081b60338ff5dfeda5d3d5372db89edaf"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-03.noindex/saved-menu-setup-preservation.test.mjs",
+      "path": "runs/03/saved-menu-setup-preservation.test.mjs",
+      "bytes": 6561,
+      "sha256": "afaf7c7b138888ff3353388461fbc74a85a1cc0121f4f18a93c0f7c3a8b0fc36"
+    },
+    {
+      "source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-03.noindex/saved-menu-setup-public-prefix.test.mjs",
+      "path": "runs/03/saved-menu-setup-public-prefix.test.mjs",
+      "bytes": 9192,
+      "sha256": "34a9a313383b7e70e1fd7a47e1cc1f2d9f4df9f344253b99d1cbb85987bc64ac"
+    }
+  ]
+}

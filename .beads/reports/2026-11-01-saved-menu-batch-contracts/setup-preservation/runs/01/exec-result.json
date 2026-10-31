@@ -1,0 +1,7 @@
+{
+  "chunk_id": "1525c2",
+  "wall_time_seconds": 0.000006042,
+  "exit_code": 0,
+  "original_token_count": 133,
+  "output": "TAP version 13\n# Subtest: source-creation failure preserves an unsealed fixture until the harness verifies cleanup\nok 1 - source-creation failure preserves an unsealed fixture until the harness verifies cleanup\n  ---\n  duration_ms: 4.730208\n  type: 'test'\n  ...\n# {\"event\":\"setup-preservation-contract\",\"phase\":\"source-creation\",\"sutRemoved\":false,\"preservedAtAssertion\":true,\"harnessRemoved\":true,\"bytes\":1482,\"under1MiB\":true}\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 40.208042\n"
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact frozen evidence whitespace",
+  "fullCheck": {
+    "command": "git diff --cached --check",
+    "actualChunkId": "9124de",
+    "exitCode": 2,
+    "diagnostic": "new blank line at EOF",
+    "paths": [
+      ".beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/01/saved-menu-setup-preservation.test.mjs",
+      ".beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/02/saved-menu-setup-preservation.test.mjs",
+      ".beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/02/saved-menu-setup-public-prefix.test.mjs",
+      ".beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/03/saved-menu-setup-preservation.test.mjs",
+      ".beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/03/saved-menu-setup-public-prefix.test.mjs"
+    ]
+  },
+  "preservedReason": "These five exact test copies were frozen and executed with their final blank line. They are retained byte-for-byte; changing them would invalidate the saved evidence.",
+  "excludedCheck": {
+    "command": "git diff --cached --check -- . ':(exclude).beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/01/saved-menu-setup-preservation.test.mjs' ':(exclude).beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/02/saved-menu-setup-preservation.test.mjs' ':(exclude).beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/02/saved-menu-setup-public-prefix.test.mjs' ':(exclude).beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/03/saved-menu-setup-preservation.test.mjs' ':(exclude).beads/reports/2026-11-01-saved-menu-batch-contracts/setup-preservation/runs/03/saved-menu-setup-public-prefix.test.mjs'",
+    "result": {
+      "chunk_id": "84c507",
+      "wall_time_seconds": 0.000005541,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "evidenceChanged": false,
+  "productSourceChanged": false,
+  "fullGoalComplete": false
+}

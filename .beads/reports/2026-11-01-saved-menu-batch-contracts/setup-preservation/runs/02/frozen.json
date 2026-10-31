@@ -1,0 +1,62 @@
+{
+  "createdAt": "2026-10-31T20:29:48.010Z",
+  "scope": "Existing cleanup-policy coverage; actual small public setup prefixes and a recorded owned unlink fault",
+  "redStage": "Skipped for unchanged existing policy; no new cleanup behavior claimed",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "variant": {
+    "directory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/reviewed-src",
+    "modulePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/reviewed-src/fixture-cleanup.mjs",
+    "modulePin": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-setup-preservation-02.noindex/reviewed-src/fixture-cleanup.mjs",
+      "bytes": 1309,
+      "sha256": "6a7b173e2c991b509da05a1ba46fdc15d2d3410e0cb974b8d01787cbe9d8a6a1",
+      "dev": 16777234,
+      "ino": 521249063,
+      "uid": 501,
+      "mode": 33152
+    },
+    "sourcePin": {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-benchmark.mjs",
+      "bytes": 31213,
+      "sha256": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "dev": 16777234,
+      "ino": 464561607,
+      "uid": 501,
+      "mode": 33188
+    },
+    "helperPin": {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "dev": 16777234,
+      "ino": 516805479,
+      "uid": 501,
+      "mode": 33188
+    },
+    "originalBlock": "  let cleanup\n  try {\n    const current = lstatSync(createdRoot)\n    if (current.isSymbolicLink() || !current.isDirectory() || current.dev !== rootIdentity.dev || current.ino !== rootIdentity.ino || realpathSync(createdRoot) !== rootRealPath) {\n      throw Error('Fixture root identity changed; preserving it for inspection')\n    }\n    if (!fixtureSnapshot) throw Error('Fixture setup did not seal its expected contents; preserving data for inspection')\n    cleanup = Object.freeze(removeRosterFixture(createdRoot, fixtureSnapshot))\n  } catch (error) {\n    cleanup = Object.freeze({ removed: false, verifiedIdentity: false, error: error instanceof Error ? error.message : String(error) })\n    failure ??= cleanup.error\n  }\n  const output = {\n    ...(report ?? {}),\n    ...(failure ? { error: failure } : {}),\n    ownedRootReceipt: Object.freeze({ path: createdRoot, ...rootIdentity, cleanup }),\n  }\n",
+    "transformation": "Copy the exact existing cleanup block; return its output and exit code instead of logging or changing process.exitCode. No cleanup policy changes."
+  },
+  "files": [
+    {
+      "name": "saved-menu-setup-preservation.test.mjs",
+      "bytes": 6561,
+      "sha256": "afaf7c7b138888ff3353388461fbc74a85a1cc0121f4f18a93c0f7c3a8b0fc36"
+    },
+    {
+      "name": "saved-menu-setup-public-prefix.test.mjs",
+      "bytes": 8822,
+      "sha256": "491d2d3f0ffcb07df51e472f85e464b061a685b2c526d3cdb42b1dd1415a7c4a"
+    },
+    {
+      "name": "saved-menu-setup-cleanup-boundary.test.mjs",
+      "bytes": 6733,
+      "sha256": "1c291d11641a07e8b571bd64f75fdf2c0b5b6b3c71f3ef946d89e981bd306483"
+    },
+    {
+      "name": "saved-menu-setup-cleanup-variant.mjs",
+      "bytes": 3509,
+      "sha256": "034460231acf26b4abb4645ca817091081b60338ff5dfeda5d3d5372db89edaf"
+    }
+  ]
+}

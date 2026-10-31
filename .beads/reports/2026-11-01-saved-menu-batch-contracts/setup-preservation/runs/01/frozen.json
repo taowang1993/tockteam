@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-10-31T20:23:26.280Z",
+  "scope": "Existing source-creation preservation rule; no behavior change",
+  "redStage": "Skipped because the existing pinned cleanup policy already implements preservation; no missing-module or manufactured RED",
+  "expectedAdapterSha256": "6a7b173e2c991b509da05a1ba46fdc15d2d3410e0cb974b8d01787cbe9d8a6a1",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "files": [
+    {
+      "name": "saved-menu-setup-preservation.test.mjs",
+      "bytes": 6561,
+      "sha256": "afaf7c7b138888ff3353388461fbc74a85a1cc0121f4f18a93c0f7c3a8b0fc36"
+    },
+    {
+      "name": "saved-menu-setup-cleanup-variant.mjs",
+      "bytes": 3509,
+      "sha256": "034460231acf26b4abb4645ca817091081b60338ff5dfeda5d3d5372db89edaf"
+    }
+  ]
+}
