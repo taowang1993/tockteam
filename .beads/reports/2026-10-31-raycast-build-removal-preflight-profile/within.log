@@ -1,0 +1,3 @@
+{"phase":"creating-private-fixture","files":0,"milliseconds":2.5491670000000113}
+{"phase":"removing-private-fixture","milliseconds":5001.949458}
+{"phase":"complete","outcome":"removed","removalMilliseconds":5291.8940410000005,"fixtureCleaned":true,"children":[{"pid":80131,"closed":true,"exitCode":0,"signalCode":null}]}

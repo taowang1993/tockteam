@@ -1,0 +1,89 @@
+{
+  "kind": "private-first-party-removal-preflight-profile",
+  "variant": "within",
+  "expectedOutcome": "removed",
+  "head": "88a6951c3b0637edc945965d7a8eeeacae5d7199",
+  "node": "v24.20.0",
+  "shape": {
+    "entries": 5065,
+    "depth": 64,
+    "directories": 64,
+    "filesIncludingMarker": 5001
+  },
+  "workerSha256": "d2a01616627a9a5548e47032709c358c426a55bdc8176f60506c50fb6c9efa47",
+  "pins": [
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-file-modes.ts",
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+      "bytes": 4034
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts",
+      "sha256": "a5276e9d2518622e6a66351c52058ad3dad5ba28f95cecacc077dcd1c1ca9350",
+      "bytes": 57887
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-storage-protocol.ts",
+      "sha256": "84d17b4e86f39f53d7c2439200df24670955a1786151b00282342a64b1f35483",
+      "bytes": 7235
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-recovery-protocol.ts",
+      "sha256": "4511c5370f2b539abc9d681b35a0f0ea016bf70388379097c3f2bb10e0a79c7c",
+      "bytes": 9108
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-removal.ts",
+      "sha256": "143715d8341ad24e1600eb93a6092783d6d168192bed96a8dcfd44d843984a59",
+      "bytes": 14604
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-recovery.ts",
+      "sha256": "117f338934709c83807d7fbb5d6595d8e7e90197f7ac8399fd832a1cd6daeeca",
+      "bytes": 5153
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-recovery-worker.ts",
+      "sha256": "064d03d59df9feabec84687e11fbd475bddac94a112fc0e39f4d398e467ceb6e",
+      "bytes": 4754
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/src/user-raycast-build-recovery-owner.ts",
+      "sha256": "be017f76ac31bafaa52c3e615ccadd48f01dda3a9b0d2772deccdfa1f389d4a3",
+      "bytes": 12791
+    },
+    {
+      "file": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+      "sha256": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056",
+      "bytes": 1418
+    }
+  ],
+  "outcome": "removed",
+  "errors": [],
+  "creationMilliseconds": 440.155125,
+  "reason": null,
+  "removalMilliseconds": 5291.8940410000005,
+  "probeQueries": 0,
+  "sourcePresent": false,
+  "holdingPresent": false,
+  "remainingDeepestEntries": 0,
+  "actorStopped": true,
+  "result": {
+    "id": "4f55a8722734c7916d0c90ffcd6f4d5d",
+    "actorId": "b3c82d272352b57842f29513111b7dfd",
+    "state": "removed"
+  },
+  "completionGuard": "removed",
+  "children": [
+    {
+      "pid": 80131,
+      "closed": true,
+      "exitCode": 0,
+      "signalCode": null
+    }
+  ],
+  "fixtureCleaned": true,
+  "inputsUnchanged": true,
+  "elapsedMilliseconds": 5753.755,
+  "expectationMet": true
+}

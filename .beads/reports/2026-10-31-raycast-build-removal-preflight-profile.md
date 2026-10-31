@@ -1,0 +1,13 @@
+# Bounded Build Removal Preflight
+
+Source 88a6951c3b0637edc945965d7a8eeeacae5d7199 adds a read-only preflight and a time-scaled depth/entry/directory work budget before creating a holding folder. A known excessive tree returns a separate correlated preserved/limited response. After exact-child closure and its stopped receipt, the Host checks original marker identity/bytes, entry/activity/claim/actor evidence, original parent and holding-path absence. Deletion retains its independent limits and full custody checks; a later uncertain mutation never becomes preserved.
+
+Confirmed findings: **1**, fixed for this performance slice.
+
+1. **P2 — A known expensive shape could start mutation before its work was bounded.** The prior 100,000-entry/depth-64 profile at cb484c94 timed out after 30,104.037 ms with 64,222 data files remaining in an uncertain holding folder. The new preflight stops that shape before any move or deletion. It does not weaken descriptor, path, device, marker or metadata checks. Per-phase assertion closures retain expected bytes only; every invocation rereads current custody and full contents.
+
+The corrected maximum-shape profile returned **preserved/limited in 3270.851 ms**. All 99,935 data files remained at their original path, no holding folder existed, and the creator's unmoved guard passed. A second tree at the same depth, with 5,000 data files and 5,065 total entries, completed removal in **5291.894 ms**; both source and holding paths were absent and the removed guard passed. Both actual Node workers closed with exit code zero. Input bytes stayed unchanged and both private fixtures were cleaned up. These are single local observations, not throughput or deadline guarantees for every filesystem.
+
+The Parent presence callback recorded zero queries in both runs; the released fixtures had no recorded build tools. Only fresh private first-party fixtures were scanned/moved/removed. No user root, third-party extension command, native/addon/app/GUI/account/clipboard/Keychain or installed app was used. No retired PID was re-probed. Nine exact source pins and the shared worker hash accompany each original result.
+
+The original scripts, logs and results are copied unchanged. The earlier failed baseline remains versioned separately. Source remains subject to final fault-injection, broad lifecycle and independent verification; task .10.5.8.8 is not complete. Metadata retirement and Main/IPC/UI integration remain unfinished. The full 37 groups / 131 clauses / 3 exclusions plus approved extras, 735.324 ms saved-menu pause and native/fidelity/provider/installed/human gates remain open.

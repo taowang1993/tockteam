@@ -1,0 +1,6 @@
+{"phase":"creating-private-fixture","files":0,"milliseconds":2.6149169999999913}
+{"phase":"creating-private-fixture","files":20000,"milliseconds":1719.771458}
+{"phase":"creating-private-fixture","files":40000,"milliseconds":3447.7085}
+{"phase":"creating-private-fixture","files":60000,"milliseconds":5197.518167}
+{"phase":"creating-private-fixture","files":80000,"milliseconds":7159.407542}
+{"phase":"complete","outcome":"preserved","removalMilliseconds":3270.851375,"fixtureCleaned":true,"children":[{"pid":80064,"closed":true,"exitCode":0,"signalCode":null}]}
