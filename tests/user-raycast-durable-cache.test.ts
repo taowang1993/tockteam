@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict'
 import fs, { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { spawn, spawnSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
-// @ts-expect-error Shared first-party process-group cleanup owns descendants.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { syncBuiltinESMExports } from 'node:module'
 import { DatabaseSync } from 'node:sqlite'
 import { tmpdir } from 'node:os'

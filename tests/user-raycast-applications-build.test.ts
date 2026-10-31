@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-// @ts-expect-error This first-party process helper is JavaScript-only and has no declaration file.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 // @ts-expect-error This first-party build script is JavaScript-only and has no declaration file.
 import { buildUserRaycastApplications } from '../scripts/user-raycast-applications-build.mjs'
 

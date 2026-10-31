@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -9,8 +9,7 @@ import { userRaycastMenuRaster } from '../src/user-raycast-menu-raster.ts'
 import { menuGIF, menuJPEG, menuWebP } from './fixtures/user-raycast-menu-rasters.ts'
 // @ts-expect-error First-party macOS toolchain resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
-// @ts-expect-error Cleanup owns the exact detached child and its process group.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 type Case = Readonly<{ name: string; mime: string; bytes: Buffer }>
 type NativeResult = Readonly<{ width: number; height: number; frames: number; orientation: number; hex: string }>

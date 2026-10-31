@@ -154,9 +154,7 @@ test('real pinned store and action publication reach required preferences from a
   } finally { await manager.close(); rmSync(root, { recursive: true, force: true }) }
 })
 
-import { spawn } from 'node:child_process'
-// @ts-expect-error Existing helper terminates and verifies the complete owned process group.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 test('revocation during pending startup suppresses ready, returns cancellation and stops the child', { skip: process.platform === 'win32', timeout: 10000 }, async t => {
   for (const reason of ['capability', 'owner', 'superseded'] as const) {

@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
 import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -9,8 +8,7 @@ import { UserRaycastInstall } from '../../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../../src/user-raycast-manager.ts'
 // @ts-expect-error First-party runtime builder is JavaScript-only.
 import { buildUserRaycast } from '../../scripts/user-raycast-build.mjs'
-// @ts-expect-error First-party process-group retirement is JavaScript-only.
-import { stopOwnedChild } from '../../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../../src/user-raycast-process.ts'
 
 export async function until<T>(read: () => T | undefined, label: string): Promise<T> {
   const end = Date.now() + 10_000

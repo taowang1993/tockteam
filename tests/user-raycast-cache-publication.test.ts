@@ -1,13 +1,11 @@
 import assert from 'node:assert/strict'
 import fs, { lstatSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { spawn } from 'node:child_process'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { tmpdir } from 'node:os'
 import { test } from 'node:test'
 import { syncBuiltinESMExports } from 'node:module'
-// @ts-expect-error Shared first-party process-group cleanup owns descendants.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { nativeFixture } from './fixtures/user-raycast-cache.ts'
 
 const phases = ['Root', 'Database', 'Journal', 'Allocation', 'Owner Receipt', 'Namespace', 'Custom Parent', 'Initialization Before Commit', 'Initialization After Commit'] as const

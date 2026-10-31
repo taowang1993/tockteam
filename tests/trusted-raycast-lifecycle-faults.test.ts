@@ -1,6 +1,5 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createTrustedRaycastMutex } from '../src/trusted-raycast-mutex.ts'
 
@@ -8,8 +7,7 @@ test('mandatory main teardown never competes for bounded mutation queue admissio
   const main = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8')
   assert.doesNotMatch(main, /trustedRaycastMutex\(async \(\) => await trustedRaycast\?\.(?:closeOwner|close|stop)\(/u)
 })
-// @ts-expect-error JavaScript owned-process helper.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 
 test('Translate group cleanup kills descendants even when their leader has exited', { skip: process.platform === 'win32', timeout: 5000 }, async () => {
   const child = spawn(process.execPath, ['-e', `const {spawn}=require('node:child_process'); const child=spawn(process.execPath,['-e', 'process.on("SIGTERM",()=>{});setInterval(()=>{},1000)'],{stdio:'ignore'}); console.log(child.pid); child.unref()`], { detached: true })
