@@ -27,7 +27,7 @@ export type UserRaycastBuildRecoveryInspection = Readonly<UserRaycastBuildInspec
 /** Exclusive metadata coordination only; no worker, process or build-folder removal authority. */
 export type UserRaycastBuildRecoveryActorWriter = Readonly<{ id: string; spawned: (pid: number) => void; stopped: () => void; notStarted: () => void }>
 export type UserRaycastBuildRecoveryClaim = Readonly<{ id: string; nonce: string; assertCurrent: () => void; assertRemoved: () => void; assertUnmoved: () => void
-  beginActor: () => UserRaycastBuildRecoveryActorWriter; cancel: () => void }>
+  beginActor: () => UserRaycastBuildRecoveryActorWriter; retireRemoved: () => void; cancel: () => void }>
 export type UserRaycastBuildFileIdentity = Readonly<{ dev: string; ino: string; birth: string; uid: string; mode: string; nlink: string; size: string; modified: string; changed: string }>
 export type UserRaycastBuildRecoveryActor = Readonly<{ phase: 'none' }> | Readonly<{ phase: 'pending' | 'not-started'; id: string }>
   | Readonly<{ phase: 'running' | 'stopped'; id: string; pid: number }>
@@ -347,20 +347,21 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
       return { value: activity('unknown', []) }
     }
   }
-  const assertEntryEvidence = (id: string, evidence: EntryEvidence) => {
+  const assertEntryFiles = (id: string, record: Workspace, files: ReadonlyMap<string, OwnedFile>) => {
     const entry = join(entriesRoot, id)
-    loadNamespace(false); directory(entry, true, evidence.record.entry)
+    loadNamespace(false); directory(entry, true, record.entry)
     const dir = opendirSync(entry), names: string[] = []
     try {
       for (let row = dir.readSync(); row; row = dir.readSync()) {
-        if (names.length === 8 || !evidence.files.has(row.name)) throw failure()
+        if (names.length === 8 || !files.has(row.name)) throw failure()
         names.push(row.name)
       }
     } finally { dir.closeSync() }
-    if (names.length !== evidence.files.size || new Set(names).size !== names.length) throw failure()
-    for (const [name, file] of evidence.files) exactFile(join(entry, name), file)
-    directory(entry, true, evidence.record.entry); loadNamespace(false)
+    if (names.length !== files.size || new Set(names).size !== names.length) throw failure()
+    for (const [name, file] of files) exactFile(join(entry, name), file)
+    directory(entry, true, record.entry); loadNamespace(false)
   }
+  const assertEntryEvidence = (id: string, evidence: EntryEvidence) => assertEntryFiles(id, evidence.record, evidence.files)
   const captureEntryEvidence = (id: string): EntryEvidence => {
     const entry = join(entriesRoot, id), originalIdentity = readPinned(join(entry, 'identity.json')), value = workspace(json(originalIdentity.bytes))
     const ns = loadNamespace(false), selected = inspectActivity(id).files
@@ -686,6 +687,8 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
             createdAt, pin: snapshot.pin, activityDigest: snapshot.activityDigest, actorDirectory: actorProof }
           const bytes = Buffer.from(`${JSON.stringify(metadata)}\n`), proof = write(path, metadata, registryRoot, ns.root)
           let state: 'active' | 'retiring' | 'removed' | 'canceled' = 'active', actorRemoved = false
+          let entryPhase: 'untouched' | 'retiring' | 'removed' | 'complete' = 'untouched'
+          const entryDirectory = join(entriesRoot, id), remainingEntryFiles = new Map(entryEvidence.files)
           type Actor = { id: string; phase: 'pending' | 'not-started' } | { id: string; phase: 'running' | 'stopped'; pid: number }
           let actor: Actor | undefined
           const actorFiles = new Map<string, OwnedFile>()
@@ -715,8 +718,18 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
             exactClaim(); exactActor(); exactClaim()
           }
           const fullCurrent = () => {
-            if (state !== 'active') throw failure()
+            if (state !== 'active' || entryPhase !== 'untouched') throw failure()
             snapshot.assertCurrent(); exactFile(markerPath, originalMarker); metadataCurrent(); exactFile(markerPath, originalMarker); snapshot.assertCurrent()
+          }
+          const removedPlacement = () => {
+            if (actor?.phase !== 'stopped' || realpathSync(originalRecord.temporaryRoot) !== originalRecord.temporaryRoot) throw failure()
+            directory(originalRecord.temporaryRoot, false, originalRecord.parent)
+            absent(snapshot.info.workspace)
+            absent(join(originalRecord.temporaryRoot, `tockteam-raycast-quarantine-v1-${id}-${actor.id}`))
+          }
+          const retiredEntryCurrent = () => {
+            loadNamespace(false); removedPlacement(); absent(entryDirectory)
+            loadNamespace(false); removedPlacement(); absent(entryDirectory)
           }
           const appendActor = (name: string, value: unknown, coordination: Coordination) => {
             checkCoordination(id, coordination); metadataCurrent()
@@ -725,7 +738,7 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
             metadataCurrent()
           }
           const coordinateActiveClaim = <T>(work: (coordination: Coordination) => T): T => guarded(() => {
-            if (state !== 'active') throw failure()
+            if (state !== 'active' || entryPhase !== 'untouched') throw failure()
             return coordinate(id, work)
           })
           const claim: UserRaycastBuildRecoveryClaim = Object.freeze({ id, nonce,
@@ -738,16 +751,9 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
             }),
             // The owner calls this only after a fixed-worker success reply and exact-child closure/stopped acknowledgement.
             assertRemoved: () => guarded(() => {
-              if (state !== 'active' || actor?.phase !== 'stopped') throw failure()
-              const actorId = actor.id
-              const checkAbsence = () => {
-                if (realpathSync(originalRecord.temporaryRoot) !== originalRecord.temporaryRoot) throw failure()
-                directory(originalRecord.temporaryRoot, false, originalRecord.parent)
-                absent(snapshot.info.workspace)
-                absent(join(originalRecord.temporaryRoot, `tockteam-raycast-quarantine-v1-${id}-${actorId}`))
-              }
-              metadataCurrent(); entryCurrent(); checkAbsence()
-              entryCurrent(); metadataCurrent(); checkAbsence()
+              if (state !== 'active' || entryPhase !== 'untouched' || actor?.phase !== 'stopped') throw failure()
+              metadataCurrent(); entryCurrent(); removedPlacement()
+              entryCurrent(); metadataCurrent(); removedPlacement()
             }),
             beginActor: () => coordinateActiveClaim(coordination => {
               fullCurrent()
@@ -784,31 +790,75 @@ export function createUserRaycastBuildWorkspaceStore(options: Readonly<{ registr
                 }),
               })
             }),
+            // Host-only: call after a correlated removed reply, exact-child close and assertRemoved().
+            retireRemoved: () => guarded(() => {
+              if (state === 'canceled') {
+                if (entryPhase === 'complete') return
+                throw failure()
+              }
+              if (entryPhase === 'untouched') {
+                claim.assertRemoved()
+                entryPhase = 'retiring'
+              }
+              if (entryPhase !== 'complete') {
+                if (state !== 'active') throw failure()
+                coordinate(id, coordination => {
+                  const current = () => {
+                    checkCoordination(id, coordination); metadataCurrent(); removedPlacement()
+                    if (entryPhase === 'retiring') assertEntryFiles(id, originalRecord, remainingEntryFiles)
+                    else if (entryPhase === 'removed') absent(entryDirectory)
+                    else throw failure()
+                    metadataCurrent(); removedPlacement(); checkCoordination(id, coordination)
+                  }
+                  current()
+                  if (entryPhase === 'retiring') {
+                    // A successful unlink updates private progress before its fallible durability acknowledgement.
+                    syncDirectory(entryDirectory, originalRecord.entry); current()
+                    const names = [...remainingEntryFiles.keys()].filter(name => name !== 'identity.json').sort()
+                    if (remainingEntryFiles.has('identity.json')) names.push('identity.json')
+                    for (const name of names) {
+                      current(); exactFile(join(entryDirectory, name), remainingEntryFiles.get(name)!)
+                      unlinkSync(join(entryDirectory, name)); remainingEntryFiles.delete(name)
+                      syncDirectory(entryDirectory, originalRecord.entry)
+                    }
+                    current(); rmdirSync(entryDirectory); entryPhase = 'removed'
+                  }
+                  current(); syncDirectory(entriesRoot, ns.entries); current(); entryPhase = 'complete'
+                })
+              }
+              claim.cancel()
+            }),
             cancel: () => guarded(() => {
               if (state === 'canceled') return
+              if (entryPhase !== 'untouched' && entryPhase !== 'complete') throw failure()
+              const currentClaim = () => {
+                exactClaim()
+                if (entryPhase === 'complete') retiredEntryCurrent()
+              }
               // Retire only exact known metadata, retaining the claim fence until its actor directory is gone.
               coordinate(id, coordination => {
+                if (entryPhase === 'complete') retiredEntryCurrent()
                 if (state === 'active') {
                   metadataCurrent()
                   if (actor?.phase === 'pending' || actor?.phase === 'running') throw failure()
                   state = 'retiring'
                 }
                 if (state === 'retiring') {
-                  exactClaim()
+                  currentClaim()
                   if (!actorRemoved) {
                     exactActor()
                     for (const [name, file] of actorFiles) {
-                      checkCoordination(id, coordination); exactClaim(); exactActor()
+                      checkCoordination(id, coordination); currentClaim(); exactActor()
                       exactFile(join(actorDirectory, name), file)
                       unlinkSync(join(actorDirectory, name)); actorFiles.delete(name)
                     }
-                    exactClaim(); exactActor(); checkCoordination(id, coordination)
+                    currentClaim(); exactActor(); checkCoordination(id, coordination)
                     rmdirSync(actorDirectory); actorRemoved = true
                   }
                   // Never adopt or remove a directory recreated after our own successful rmdir.
                   try { lstatSync(actorDirectory); throw failure() }
                   catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw failure() }
-                  exactClaim(); checkCoordination(id, coordination)
+                  currentClaim(); checkCoordination(id, coordination)
                   unlinkSync(path); state = 'removed'
                 }
                 // A failed durability acknowledgement can retry the sync without unlinking a newer claim.
