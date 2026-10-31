@@ -1,0 +1,7 @@
+{
+  "chunk_id": "d87f91",
+  "wall_time_seconds": 0.000005959,
+  "exit_code": 0,
+  "original_token_count": 288,
+  "output": "TAP version 13\n# Subtest: a failed result save withholds terminal completion and retains its reason after confirmed cleanup\nok 1 - a failed result save withholds terminal completion and retains its reason after confirmed cleanup\n  ---\n  duration_ms: 18.768333\n  type: 'test'\n  ...\n# {\"event\":\"parent-adapter-control\",\"scenario\":\"result-write-failure\",\"actualChildLaunched\":false,\"fakeCensusCalls\":7,\"spawns\":1,\"signals\":0}\n# {\"event\":\"parent-adapter-harness-cleanup\",\"removed\":true,\"knownFiles\":13,\"actualChildLaunched\":false}\n# Subtest: a failed post-save owner check withholds terminal acknowledgment while preserving the saved assessment\nok 2 - a failed post-save owner check withholds terminal acknowledgment while preserving the saved assessment\n  ---\n  duration_ms: 14.488083\n  type: 'test'\n  ...\n# {\"event\":\"parent-adapter-control\",\"scenario\":\"result-owner-failure\",\"actualChildLaunched\":false,\"fakeCensusCalls\":7,\"spawns\":1,\"signals\":0}\n# {\"event\":\"parent-adapter-harness-cleanup\",\"removed\":true,\"knownFiles\":14,\"actualChildLaunched\":false}\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 74.106666\n"
+}

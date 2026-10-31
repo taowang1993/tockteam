@@ -1,0 +1,7 @@
+{
+  "chunk_id": "df4c47",
+  "wall_time_seconds": 0.000006333,
+  "exit_code": 1,
+  "original_token_count": 329,
+  "output": "TAP version 13\n# Subtest: fake slow census calls share one actor-stop deadline and retain uncertainty\nnot ok 1 - fake slow census calls share one actor-stop deadline and retain uncertainty\n  ---\n  duration_ms: 42.540709\n  type: 'test'\n  location: '/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-custody-cleanup-budget.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: 'Expected at most five bounded fake cleanup/final census calls; received 22'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-custody-cleanup-budget.test.mjs:7:10)\n    async Test.run (node:internal/test_runner/test:1404:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n  ...\n# {\"event\":\"parent-adapter-control\",\"scenario\":\"cleanup-budget\",\"actualChildLaunched\":false,\"fakeCensusCalls\":26,\"spawns\":1,\"signals\":0}\n# {\"event\":\"parent-adapter-harness-cleanup\",\"removed\":true,\"knownFiles\":14,\"actualChildLaunched\":false}\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 80.9685\n"
+}

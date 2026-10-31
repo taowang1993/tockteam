@@ -1,0 +1,7 @@
+{
+  "chunk_id": "9a4895",
+  "wall_time_seconds": 0.193548,
+  "exit_code": 0,
+  "original_token_count": 274,
+  "output": "TAP version 13\n# Subtest: late fake IPC settlement cannot remove an abandoned temporary root after the terminal report\nok 1 - late fake IPC settlement cannot remove an abandoned temporary root after the terminal report\n  ---\n  duration_ms: 219.198\n  type: 'test'\n  ...\n# {\"event\":\"parent-adapter-control\",\"scenario\":\"abandoned-after-close\",\"actualChildLaunched\":false,\"fakeCensusCalls\":8,\"spawns\":1,\"signals\":0}\n# {\"event\":\"parent-adapter-harness-cleanup\",\"removed\":true,\"knownFiles\":14,\"actualChildLaunched\":false}\n# Subtest: an oversized fake census still saves bounded diagnostic rows, totals and digests\nok 2 - an oversized fake census still saves bounded diagnostic rows, totals and digests\n  ---\n  duration_ms: 53.909875\n  type: 'test'\n  ...\n# {\"event\":\"parent-adapter-control\",\"scenario\":\"oversized-census\",\"actualChildLaunched\":false,\"fakeCensusCalls\":26,\"spawns\":1,\"signals\":0}\n# {\"event\":\"parent-adapter-harness-cleanup\",\"removed\":true,\"knownFiles\":14,\"actualChildLaunched\":false}\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 310.445042\n"
+}

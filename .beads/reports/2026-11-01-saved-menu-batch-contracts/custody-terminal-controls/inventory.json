@@ -1,0 +1,2399 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only custody-control evidence inventory; fake process/OS/resource/clock/progress controls, actual tiny filesystem evidence only.",
+  "roots": [
+    {
+      "root": "saved-menu-custody-parent-cycle-03-red.noindex",
+      "fileCount": 17,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 22336,
+          "sha256": "cd42da3f46055f19a4a86d6ed4f4dd1dd0331370aa3a70743dba6bdba6a3c2fe"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 15945,
+          "sha256": "a07d139cfac932d944f3e26c0c96282682c4c05b013c148b704d47b457b98a0f"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        }
+      ],
+      "scope": "Unconfirmed fake child close; source-injected timers accelerate only the private parent timeout seam. The harness observes a 1000ms boundary then releases its own fake EventEmitter and drains all pending fixture work before creator-receipt cleanup. No OS child/query/signal/resource/clock.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-03-green.noindex",
+      "fileCount": 17,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 24016,
+          "sha256": "7c91b7389bbf612ee7014396fd43e383909a586f6006ace0027a13f1cff24b65"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 15945,
+          "sha256": "a07d139cfac932d944f3e26c0c96282682c4c05b013c148b704d47b457b98a0f"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        }
+      ],
+      "scope": "Exact shutdown test and controlled fixture as genuine REDfa544a. Parent adds coalesced bounded2000ms lifecycle drain after bounded actor stop, permanent abandoned-work progress gate, actual-handle disconnect/unref on uncertainty, explicit report flags and no success/removal under abandonment. All actors, queries, signals and clocks remain fake; harness drains its own fake continuation before receipt cleanup.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-04-red.noindex",
+      "fileCount": 18,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 24016,
+          "sha256": "7c91b7389bbf612ee7014396fd43e383909a586f6006ace0027a13f1cff24b65"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 16514,
+          "sha256": "58315949e086a67625fe7ab76d04d8999a39fd0907a3d5fc79bded994b8e6067"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+          "bytes": 1676,
+          "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18"
+        }
+      ],
+      "scope": "Two controlled terminal boundaries: fake child close confirmed but IPC callback pending through abandonment, then released only after terminal report and drained; and120fake unknown-group rows with6000byte commands. All process/census/signal/resource/clock/progress ports fake; actual tiny creator-receipted FS only.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-04-green.noindex",
+      "fileCount": 18,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 26270,
+          "sha256": "cb947a9c39a72858ef4bd3f8e5b3b26efe6d24401bb66e31c0ea053d33f630a7"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 16514,
+          "sha256": "58315949e086a67625fe7ab76d04d8999a39fd0907a3d5fc79bded994b8e6067"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+          "bytes": 1676,
+          "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18"
+        }
+      ],
+      "scope": "Exact terminal boundary tests and harness as REDe8b303 (tool output truncated by giant dataURL Error stack, preserved verbatim). Parent only adds permanent abandon guard before removal, bounded actor diagnostic rows/totals/digests, shared error-detail budget and compact report fallback. No actual custody child/OS query/signal/resources/clock; same tiny real FS receipts.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-05-red.noindex",
+      "fileCount": 19,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 26270,
+          "sha256": "cb947a9c39a72858ef4bd3f8e5b3b26efe6d24401bb66e31c0ea053d33f630a7"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 16837,
+          "sha256": "42b0fe6226e61da9877e6d916069d230047988ac92156d706db4967067b1a48a"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+          "bytes": 1676,
+          "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+          "bytes": 802,
+          "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d"
+        }
+      ],
+      "scope": "Fake slow census advances only a synthetic monotonic clock by the requested command timeout; no actual command, process query, OS signal or host clock/resource read. Assert one16000ms actor-stop budget limits repeated census requests and preserves unknown actors/temp. Accelerated local timer seam; tiny real FS receipt cleanup.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-05-green.noindex",
+      "fileCount": 19,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 27087,
+          "sha256": "516c972685dc3ab1b658733a5058ab59589b84398c65d39c571402117fce47e4"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 16837,
+          "sha256": "42b0fe6226e61da9877e6d916069d230047988ac92156d706db4967067b1a48a"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+          "bytes": 1676,
+          "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+          "bytes": 802,
+          "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d"
+        }
+      ],
+      "scope": "Exact slow-census test/fixture as REDdf4c47. Parent adds shared16000ms actor-stop deadline, per-query remaining timeout, bounded delays and close wait; periodic/final inspection shares remaining census budget after cleanup starts. Cooperative private control, not a hard kernel/FS or hostile same-UID deadline. All OS/process/resource/clock ports remain fake.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-controls-coverage-01.noindex",
+      "fileCount": 21,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 27087,
+          "sha256": "516c972685dc3ab1b658733a5058ab59589b84398c65d39c571402117fce47e4"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 16837,
+          "sha256": "42b0fe6226e61da9877e6d916069d230047988ac92156d706db4967067b1a48a"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+          "bytes": 1676,
+          "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+          "bytes": 802,
+          "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+          "bytes": 1071,
+          "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+          "bytes": 7833,
+          "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0"
+        }
+      ],
+      "scope": "Current complete controlled custody suite:13parent boundary cases plus8pure protocol cases on childf1ee. Parent516c and fixture42b. All custody actors/census/signals/resources/clock/progress fake; real small creator-receipted FS only. No production CLI/preparer/actual custody child/native/large/timing.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-06-red.noindex",
+      "fileCount": 22,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 27087,
+          "sha256": "516c972685dc3ab1b658733a5058ab59589b84398c65d39c571402117fce47e4"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 17624,
+          "sha256": "b850a8765314a2e68fa780683c1d4395316828b7fa754195ca44b4f252aa5609"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+          "bytes": 1676,
+          "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+          "bytes": 802,
+          "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+          "bytes": 1071,
+          "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+          "bytes": 7833,
+          "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-result.test.mjs",
+          "bytes": 1567,
+          "sha256": "26f9261776e7ab15ff9c804fb25a01e0e55ddf2eed2abc2fcbcd419e4555685e"
+        }
+      ],
+      "scope": "Controlled final result-save/write and post-save owner-check failures after otherwise confirmed fake-child cleanup. Desired terminal stdout must withhold completion, retain save reason and exit1. A saved report is only a pre-write operational assessment and cannot certify its own persistence. All custody actors/OS/query/signal/resource/clock/progress fake; tiny real FS only.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-06-green.noindex",
+      "fileCount": 22,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 27391,
+          "sha256": "a86d086d3915305f03a7cdcb5464a09f294e951a3dfee6ba6ae2452c25679701"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 17624,
+          "sha256": "b850a8765314a2e68fa780683c1d4395316828b7fa754195ca44b4f252aa5609"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+          "bytes": 1676,
+          "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+          "bytes": 802,
+          "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+          "bytes": 1071,
+          "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+          "bytes": 7833,
+          "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-result.test.mjs",
+          "bytes": 1567,
+          "sha256": "26f9261776e7ab15ff9c804fb25a01e0e55ddf2eed2abc2fcbcd419e4555685e"
+        }
+      ],
+      "scope": "Exact two result-save tests and fixture as RED0ae073. Parent only marks report as pre-save operational assessment, acknowledges successful save/ownercheck in terminal stdout, withholds terminal completion on either failure and retains bounded save reason. All fake custody OS/child/resource/clock/progress; real small FS only.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    },
+    {
+      "root": "saved-menu-custody-controls-coverage-02.noindex",
+      "fileCount": 22,
+      "declaredSourceFiles": [
+        {
+          "name": "saved-menu-snapshot-custody-supervisor.mjs",
+          "bytes": 27391,
+          "sha256": "a86d086d3915305f03a7cdcb5464a09f294e951a3dfee6ba6ae2452c25679701"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-child.mjs",
+          "bytes": 8073,
+          "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec"
+        },
+        {
+          "name": "current-compatibility-build-process-custody.mjs",
+          "bytes": 3905,
+          "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41"
+        },
+        {
+          "name": "saved-menu-snapshot-lifecycle.mjs",
+          "bytes": 4007,
+          "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb"
+        },
+        {
+          "name": "saved-menu-snapshot-system-sampler.mjs",
+          "bytes": 3860,
+          "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+        },
+        {
+          "name": "saved-menu-snapshot-resources.mjs",
+          "bytes": 4479,
+          "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+        },
+        {
+          "name": "saved-menu-snapshot-deadlines.mjs",
+          "bytes": 3392,
+          "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21"
+        },
+        {
+          "name": "saved-menu-snapshot-port-promises.mjs",
+          "bytes": 1444,
+          "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+        },
+        {
+          "name": "saved-menu-snapshot-progress.mjs",
+          "bytes": 2285,
+          "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+        },
+        {
+          "name": "saved-menu-snapshot-progress-writer.mjs",
+          "bytes": 4018,
+          "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+        },
+        {
+          "name": "saved-menu-snapshot-supervision.mjs",
+          "bytes": 1592,
+          "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf"
+        },
+        {
+          "name": "saved-menu-custody-parent-fixture.mjs",
+          "bytes": 17624,
+          "sha256": "b850a8765314a2e68fa780683c1d4395316828b7fa754195ca44b4f252aa5609"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent.test.mjs",
+          "bytes": 1222,
+          "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+          "bytes": 4017,
+          "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-shutdown.test.mjs",
+          "bytes": 993,
+          "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+          "bytes": 1676,
+          "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+          "bytes": 802,
+          "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol.test.mjs",
+          "bytes": 1071,
+          "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+          "bytes": 7833,
+          "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0"
+        },
+        {
+          "name": "saved-menu-snapshot-custody-result.test.mjs",
+          "bytes": 1567,
+          "sha256": "26f9261776e7ab15ff9c804fb25a01e0e55ddf2eed2abc2fcbcd419e4555685e"
+        }
+      ],
+      "scope": "Current23-case combined controls:15parent boundaries plus8pure child protocol cases. Sourceparenta86d/fixtureb850/childf1ee. No actual custody child/OS process query/signal/resource/clock/progress; tiny creator-receipted FS only. Terminal completion separately requires resultSave acknowledgment; report cannot certify its own persistence. No actual preparer/CLI/native/large/timing.",
+      "flags": {
+        "actualChildLaunched": false,
+        "actualOsProcessQuery": false,
+        "actualOsSignal": false,
+        "actualHostResourcesRead": false,
+        "nativeAddonLoaded": false,
+        "largeFixtureCreated": false
+      }
+    }
+  ],
+  "executions": [
+    {
+      "root": "saved-menu-custody-parent-cycle-03-red.noindex",
+      "chunkId": "fa544a",
+      "exitCode": 1,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": false,
+      "outputCharacters": 1358
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-03-green.noindex",
+      "chunkId": "0b982f",
+      "exitCode": 0,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": false,
+      "outputCharacters": 628
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-04-red.noindex",
+      "chunkId": "e8b303",
+      "exitCode": 1,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": true,
+      "outputCharacters": 20104,
+      "outputNote": "Saved exec-result contains the truncated-output warning from the giant data URL Error stack. Assertion failures and the final TAP counts remain visible; this is not classified as a harness failure."
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-04-green.noindex",
+      "chunkId": "9a4895",
+      "exitCode": 0,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": false,
+      "outputCharacters": 1095
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-05-red.noindex",
+      "chunkId": "df4c47",
+      "exitCode": 1,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": false,
+      "outputCharacters": 1313
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-05-green.noindex",
+      "chunkId": "a40e58",
+      "exitCode": 0,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": false,
+      "outputCharacters": 580
+    },
+    {
+      "root": "saved-menu-custody-controls-coverage-01.noindex",
+      "chunkId": "63ec7f",
+      "exitCode": 0,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": false,
+      "outputCharacters": 8140
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-06-red.noindex",
+      "chunkId": "0ae073",
+      "exitCode": 1,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": false,
+      "outputCharacters": 2598
+    },
+    {
+      "root": "saved-menu-custody-parent-cycle-06-green.noindex",
+      "chunkId": "d87f91",
+      "exitCode": 0,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": false,
+      "outputCharacters": 1152
+    },
+    {
+      "root": "saved-menu-custody-controls-coverage-02.noindex",
+      "chunkId": "e69e0a",
+      "exitCode": 0,
+      "sessionId": null,
+      "testCounts": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "outputTruncated": false,
+      "outputCharacters": 9181
+    }
+  ],
+  "files": [
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/exec-result.json",
+      "bytes": 8769,
+      "sha256": "e94fa07e6e5169a74abfee471f750eb2a375e86384534931e3cc231bdf73886d",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/frozen.json",
+      "bytes": 3931,
+      "sha256": "e8bf4db7fec89ac287e4076c1c0c806d9c82c80829a86d1abd5028b842c7e376",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 16837,
+      "sha256": "42b0fe6226e61da9877e6d916069d230047988ac92156d706db4967067b1a48a",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+      "bytes": 802,
+      "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+      "bytes": 7833,
+      "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 27087,
+      "sha256": "516c972685dc3ab1b658733a5058ab59589b84398c65d39c571402117fce47e4",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+      "bytes": 1676,
+      "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-01.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/exec-result.json",
+      "bytes": 9878,
+      "sha256": "b43d5e745e0aa19e1605633770fe43095c3e93b2996b2bfb80a1cac72258e773",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/frozen.json",
+      "bytes": 4189,
+      "sha256": "0b2a0fde84169c65364fcc267b42b4ed8996332c6c1e55f076799b7e154b5aca",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 17624,
+      "sha256": "b850a8765314a2e68fa780683c1d4395316828b7fa754195ca44b4f252aa5609",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+      "bytes": 802,
+      "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+      "bytes": 7833,
+      "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-result.test.mjs",
+      "bytes": 1567,
+      "sha256": "26f9261776e7ab15ff9c804fb25a01e0e55ddf2eed2abc2fcbcd419e4555685e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 27391,
+      "sha256": "a86d086d3915305f03a7cdcb5464a09f294e951a3dfee6ba6ae2452c25679701",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+      "bytes": 1676,
+      "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-coverage-02.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-controls-final-review.md",
+      "bytes": 4713,
+      "sha256": "dd893744ebe26f1c935f5b3a95d4ba13404062b34c67be96419f9cadc4d78c60",
+      "kind": "review"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/exec-result.json",
+      "bytes": 800,
+      "sha256": "26231482620da6ecc0e4678816d9ceb50f4714ee717cf265662cf0f4a0925742",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/frozen.json",
+      "bytes": 3289,
+      "sha256": "9737199c7bdcb3aae8e06c4191b7780db5873312ad618f0766df6ec3272e19b4",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 15945,
+      "sha256": "a07d139cfac932d944f3e26c0c96282682c4c05b013c148b704d47b457b98a0f",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 24016,
+      "sha256": "7c91b7389bbf612ee7014396fd43e383909a586f6006ace0027a13f1cff24b65",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-green.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/exec-result.json",
+      "bytes": 1546,
+      "sha256": "c52a0161c932917d04f57eb41d7433ecdae81c422ecdcc40209b4377f364a707",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/frozen.json",
+      "bytes": 3165,
+      "sha256": "48838725806a5e5eff0f1c078e5f33529f8c8e9a29063b3a6ac248afb6052607",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 15945,
+      "sha256": "a07d139cfac932d944f3e26c0c96282682c4c05b013c148b704d47b457b98a0f",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 22336,
+      "sha256": "cd42da3f46055f19a4a86d6ed4f4dd1dd0331370aa3a70743dba6bdba6a3c2fe",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-03-red.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/exec-result.json",
+      "bytes": 1298,
+      "sha256": "d00d1cae9d5efba77544fc65838b0ac53c5bf950890dfcd035d0a62d54070678",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/frozen.json",
+      "bytes": 3441,
+      "sha256": "3b3b04448634d6dad9fd4c45ab1d24e3847d6d51dad749de416821bb9587e18b",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 16514,
+      "sha256": "58315949e086a67625fe7ab76d04d8999a39fd0907a3d5fc79bded994b8e6067",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 26270,
+      "sha256": "cb947a9c39a72858ef4bd3f8e5b3b26efe6d24401bb66e31c0ea053d33f630a7",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+      "bytes": 1676,
+      "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-green.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/exec-result.json",
+      "bytes": 20355,
+      "sha256": "63c41a70c26382e612eba372a174151272d53dca58a3f24487a135cfa3e4be6b",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/frozen.json",
+      "bytes": 3383,
+      "sha256": "426dfd6a74de6890f4d89f99055de8ac9c6257e9d8eea554f712a065875c16b5",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 16514,
+      "sha256": "58315949e086a67625fe7ab76d04d8999a39fd0907a3d5fc79bded994b8e6067",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 24016,
+      "sha256": "7c91b7389bbf612ee7014396fd43e383909a586f6006ace0027a13f1cff24b65",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+      "bytes": 1676,
+      "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-04-red.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/exec-result.json",
+      "bytes": 752,
+      "sha256": "0ecb1caf64b7278e4365c29358daecd206ce873f0cb254df5c09d22e348f771a",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/frozen.json",
+      "bytes": 3613,
+      "sha256": "76a1a1593955940b1f968c198d8c269d9dc0fbaa5d03f14ba65b66fa4c3a6a2f",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 16837,
+      "sha256": "42b0fe6226e61da9877e6d916069d230047988ac92156d706db4967067b1a48a",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+      "bytes": 802,
+      "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 27087,
+      "sha256": "516c972685dc3ab1b658733a5058ab59589b84398c65d39c571402117fce47e4",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+      "bytes": 1676,
+      "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-green.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/exec-result.json",
+      "bytes": 1497,
+      "sha256": "3641486d263269eb8ff13e1c5443b0bf136a2e24ba478b29b0c7ddcf1ae00b0f",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/frozen.json",
+      "bytes": 3580,
+      "sha256": "d6d2fa52530cef839069e6322e9872e6022b8f4834f94d177c7cfb4a5553a67e",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 16837,
+      "sha256": "42b0fe6226e61da9877e6d916069d230047988ac92156d706db4967067b1a48a",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+      "bytes": 802,
+      "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 26270,
+      "sha256": "cb947a9c39a72858ef4bd3f8e5b3b26efe6d24401bb66e31c0ea053d33f630a7",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+      "bytes": 1676,
+      "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-05-red.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/exec-result.json",
+      "bytes": 1358,
+      "sha256": "d1032f0514d99de9418b2a4395037c832123af6a2f288a68dc7a7c51e220f317",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/frozen.json",
+      "bytes": 4129,
+      "sha256": "d1e9af40583872fe6d5a391bb2f1b76c1c1616e80412504a2f7cf2196d4f7bc0",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 17624,
+      "sha256": "b850a8765314a2e68fa780683c1d4395316828b7fa754195ca44b4f252aa5609",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+      "bytes": 802,
+      "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+      "bytes": 7833,
+      "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-result.test.mjs",
+      "bytes": 1567,
+      "sha256": "26f9261776e7ab15ff9c804fb25a01e0e55ddf2eed2abc2fcbcd419e4555685e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 27391,
+      "sha256": "a86d086d3915305f03a7cdcb5464a09f294e951a3dfee6ba6ae2452c25679701",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+      "bytes": 1676,
+      "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-green.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/current-compatibility-build-process-custody.mjs",
+      "bytes": 3905,
+      "sha256": "0bbfa58a44d160f305938784a7567827c095bb8da874db41ec3f9022dcb3da41",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/exec-result.json",
+      "bytes": 2836,
+      "sha256": "8e6b7e3c43ba4b42225020478b48270f66c6f59d09e1332477195cb2883aa64a",
+      "kind": "execution-receipt"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/frozen.json",
+      "bytes": 4178,
+      "sha256": "70fd8cdf051ac62b0fcc1503507d7248d59e68bae712eced3cd828ddf209cc99",
+      "kind": "manifest"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-custody-parent-fixture.mjs",
+      "bytes": 17624,
+      "sha256": "b850a8765314a2e68fa780683c1d4395316828b7fa754195ca44b4f252aa5609",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-child.mjs",
+      "bytes": 8073,
+      "sha256": "f1ee9a97215862be5ef335f1f4520090294618ef6c7adb7ab03e227fb417f5ec",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-cleanup-budget.test.mjs",
+      "bytes": 802,
+      "sha256": "d994586a3f0754881efb2612b4e54b337958b52cd1b776774b324cb45385d15d",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-parent-boundaries.test.mjs",
+      "bytes": 4017,
+      "sha256": "95fb1fd59a93155dbc0972d4e617fbbdb3f35ac8114782a8af4018f64ac6cb8e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-parent.test.mjs",
+      "bytes": 1222,
+      "sha256": "89128698eecea455ea96015dbb0ff95c4e0117140d05567136997c33499ab944",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-protocol-boundaries.test.mjs",
+      "bytes": 7833,
+      "sha256": "861768b92cf18e2c6ca5b30a0b751007e7b722ac32945834f61584aaf1cf03d0",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-protocol.test.mjs",
+      "bytes": 1071,
+      "sha256": "d40fa2718b33ca09b662a2c4cf2214eb68eccd5bf5837263c258d7844f388d78",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-result.test.mjs",
+      "bytes": 1567,
+      "sha256": "26f9261776e7ab15ff9c804fb25a01e0e55ddf2eed2abc2fcbcd419e4555685e",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-shutdown.test.mjs",
+      "bytes": 993,
+      "sha256": "ab3a14105c20522f73670e49e48951256c58afec764326f317f78e67c438bbf6",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-supervisor.mjs",
+      "bytes": 27087,
+      "sha256": "516c972685dc3ab1b658733a5058ab59589b84398c65d39c571402117fce47e4",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-custody-terminal-boundaries.test.mjs",
+      "bytes": 1676,
+      "sha256": "a2c6bfa05d9fc7e0d0823490d643bf3b2ad99cf56f1af61942932da499998c18",
+      "kind": "test"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-lifecycle.mjs",
+      "bytes": 4007,
+      "sha256": "ec28f8d21ef253bddddb423d4970c1bcab9574854eba4ccc5e6a5142668b47bb",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-supervision.mjs",
+      "bytes": 1592,
+      "sha256": "0349fd200751b2724ba476d63a3016becf1ca4723293ece098448224e0e994bf",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-cycle-06-red.noindex/saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "kind": "source"
+    },
+    {
+      "path": "saved-menu-custody-parent-green-review.md",
+      "bytes": 5582,
+      "sha256": "a25319a838bf1c2598c42b624cffb3c05c5d7c9799f235bb4f8ff7ee131dc285",
+      "kind": "review"
+    }
+  ],
+  "counts": {
+    "roots": 10,
+    "files": 197,
+    "bytes": 1014941,
+    "declaredSourceFiles": 175,
+    "earlierCoverage": {
+      "tests": 21,
+      "parentTests": 13,
+      "pureProtocolTests": 8
+    },
+    "addedCoverage": {
+      "tests": 23,
+      "parentTests": 15,
+      "pureProtocolTests": 8
+    }
+  },
+  "controlBoundary": {
+    "fakeActorAcknowledgements": true,
+    "fakeCensusAndSignals": true,
+    "syntheticResourcesClockAndProgress": true,
+    "actualTinyFilesystemEvidenceOnly": true,
+    "actualChildLaunched": false,
+    "actualOsProcessQuery": false,
+    "actualOsSignal": false,
+    "actualHostResourcesRead": false,
+    "nativeAddonLoaded": false,
+    "largeFixtureCreated": false,
+    "timingComparison": false,
+    "driverOrLaunchClaim": false
+  },
+  "expectedHistoryMismatches": []
+}

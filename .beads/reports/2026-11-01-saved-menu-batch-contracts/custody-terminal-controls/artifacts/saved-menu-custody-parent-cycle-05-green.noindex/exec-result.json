@@ -1,0 +1,7 @@
+{
+  "chunk_id": "a40e58",
+  "wall_time_seconds": 0.000005625,
+  "exit_code": 0,
+  "original_token_count": 145,
+  "output": "TAP version 13\n# Subtest: fake slow census calls share one actor-stop deadline and retain uncertainty\nok 1 - fake slow census calls share one actor-stop deadline and retain uncertainty\n  ---\n  duration_ms: 22.510125\n  type: 'test'\n  ...\n# {\"event\":\"parent-adapter-control\",\"scenario\":\"cleanup-budget\",\"actualChildLaunched\":false,\"fakeCensusCalls\":8,\"spawns\":1,\"signals\":0}\n# {\"event\":\"parent-adapter-harness-cleanup\",\"removed\":true,\"knownFiles\":14,\"actualChildLaunched\":false}\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 59.323291\n"
+}
