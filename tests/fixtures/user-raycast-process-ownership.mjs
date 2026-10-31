@@ -389,3 +389,42 @@ test('a captured PID reused with a known different birth outside its original gr
   assert.ok(h.events.includes('writer.stopped'))
   assert.ok(h.events.includes('lease.release'))
 })
+
+test('retirement evidence is read-only and requires exact-object close plus successful group cleanup', async () => {
+  const h = await makeHarness({ complete: false })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  assert.equal(typeof h.helper.hasOwnedChildRetired, 'function')
+  const read = group => {
+    const interactions = h.events.length + h.numericCalls.length
+    const retired = h.helper.hasOwnedChildRetired(child, { group })
+    assert.equal(h.events.length + h.numericCalls.length, interactions, 'A receipt read cannot perform cleanup or process queries')
+    return retired
+  }
+  assert.equal(read(false), false)
+  child.exitCode = 0
+  assert.equal(read(false), false, 'An exit code is not an observed close')
+  child.exitCode = null
+  child.finish()
+  assert.equal(read(false), false, 'Close alone is not successful cleanup')
+  await h.helper.stopOwnedChild(child, 0, false)
+  assert.equal(read(false), true)
+  assert.equal(read(true), false, 'Root-only cleanup cannot claim group retirement')
+  await h.helper.stopOwnedChild(child, 0, true)
+  assert.equal(read(true), true)
+  assert.equal(h.helper.hasOwnedChildRetired({ pid: child.pid, exitCode: 0, signalCode: null, closed: true, stopped: true, groupStopped: true }, { group: true }), false)
+  const unreadable = new Proxy({}, { get() { throw Error('An untracked object must not be inspected') } })
+  assert.equal(h.helper.hasOwnedChildRetired(unreadable, { group: true }), false)
+  assert.equal(read(true), true)
+})
+
+test('failed group cleanup never publishes successful retirement evidence after actual root close', async () => {
+  const h = await makeHarness({ complete: false, foreignGroup: true })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  assert.equal(typeof h.helper.hasOwnedChildRetired, 'function')
+  await assert.rejects(h.helper.stopOwnedChild(child, 0, true))
+  assert.ok(h.events.some(event => event.startsWith('child.close:')))
+  const interactions = h.events.length + h.numericCalls.length
+  assert.equal(h.helper.hasOwnedChildRetired(child), false)
+  assert.equal(h.helper.hasOwnedChildRetired(child, { group: true }), false)
+  assert.equal(h.events.length + h.numericCalls.length, interactions)
+})

@@ -25,6 +25,12 @@ export function spawnOwnedChild(file, args, options) {
   return trackOwnedChild(spawn(file, args, options), { detached })
 }
 
+/** Read only completed ownership evidence for this exact child; never perform cleanup or query saved IDs. */
+export function hasOwnedChildRetired(child, { group = false } = {}) {
+  const state = children.get(child)
+  return !!state && state.closed && state.stopped && (!group || state.groupStopped)
+}
+
 const live = (child, state) => !state.closed && child.exitCode === null && child.signalCode === null
 const same = (a, b) => !!a.birth && a.pid === b.pid && a.uid === b.uid && a.birth === b.birth && a.pgid === b.pgid
   && (!a.session || !b.session || a.session === b.session)
