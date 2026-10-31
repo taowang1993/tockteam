@@ -49,10 +49,18 @@ export function createUserRaycastBuildStorageController(options: Readonly<{
   }
   const finish = (entry: Claimed): 'removed' | 'preserved' | undefined => {
     if (entry.result === 'unknown') throw unavailable()
-    if (entry.result === 'removed') entry.claim.retireRemoved()
-    else entry.claim.cancel()
+    const result = entry.result
+    if (result === 'removed') entry.claim.retireRemoved()
+    else {
+      try { entry.claim.cancel() }
+      catch (error) {
+        // Partial cancellation cannot re-prove an unmoved source through the ordinary active-claim API.
+        // Keep its fence instead of treating an earlier preserved/release check as retry authority.
+        entry.result = 'unknown'; throw error
+      }
+    }
     claims.delete(entry.claim.id)
-    return entry.result === 'release' ? undefined : entry.result
+    return result === 'release' ? undefined : result
   }
   const releaseUnmoved = (entry: Claimed) => {
     if (entry.result !== 'unknown') return
