@@ -1,0 +1,19 @@
+{
+  "origin": "Parent-observed Codex exec_command return metadata",
+  "focused": {
+    "exitCode": 0,
+    "wallTimeSeconds": 2.036690292,
+    "testConcurrency": 4,
+    "selectors": [
+      "tests/user-raycast-child-retirement.test.ts",
+      "tests/user-raycast-markdown-tables-child.test.ts"
+    ]
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "wallTimeSeconds": 8.004634125,
+    "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false"
+  },
+  "launchSealed": false,
+  "broaderActorCensus": false
+}

@@ -1,0 +1,61 @@
+TAP version 13
+# Subtest: spawn retirement receipts require the exact observed child, actual close and requested stop proof
+    # Subtest: same-context observer reuse and synchronous retirement checks
+        # Subtest: a distinct overlapping context is refused
+        ok 1 - a distinct overlapping context is refused
+          ---
+          duration_ms: 0.30975
+          type: 'test'
+          ...
+        1..1
+    ok 1 - same-context observer reuse and synchronous retirement checks
+      ---
+      duration_ms: 1.793833
+      type: 'test'
+      ...
+    1..1
+ok 1 - spawn retirement receipts require the exact observed child, actual close and requested stop proof
+  ---
+  duration_ms: 2.323666
+  type: 'test'
+  ...
+# Subtest: Detail and List.Item.Detail keep table links source-ordered and click-only
+ok 2 - Detail and List.Item.Detail keep table links source-ordered and click-only
+  ---
+  duration_ms: 439.731917
+  type: 'test'
+  ...
+# Stopped Markdown-table child groups: 92281
+# Removed Markdown-table child root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-tables-child-LSoCet
+# Subtest: a table with 256 valid links fits the global action ceiling and the next action is rejected
+ok 3 - a table with 256 valid links fits the global action ceiling and the next action is rejected
+  ---
+  duration_ms: 963.671958
+  type: 'test'
+  ...
+# Stopped Markdown-table child groups: 92287
+# Removed Markdown-table child root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-tables-child-dvkFRc
+# Stopped Markdown-table child groups: 92293
+# Removed Markdown-table child root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-tables-child-4iOmFl
+# Stopped Markdown-table child groups: 92299
+# Removed Markdown-table child root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-tables-child-qC7fgb
+# Subtest: Host admits the closed legal Markdown-table link row and rejects an extra row for a surplus cell
+ok 4 - Host admits the closed legal Markdown-table link row and rejects an extra row for a surplus cell
+  ---
+  duration_ms: 558.199125
+  type: 'test'
+  ...
+# Owned Host legal process group: 92305
+# Stopped Host legal process group: 92305
+# Owned Host surplus process group: 92311
+# Stopped Host surplus process group: 92311
+# Removed Markdown-table Host root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-table-host-boundary-zNzYbG
+1..4
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2143.672875

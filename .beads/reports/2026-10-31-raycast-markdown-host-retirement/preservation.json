@@ -1,0 +1,77 @@
+{
+  "baselineHead": "677a573350709c3ad71b3e24f9f07ed1819edcc8",
+  "path": "tests/user-raycast-markdown-tables-child.test.ts",
+  "beforeSha256": "a29fafd74751f0d324553193cea7aa76c623c9ef0b4941b56fcf85e31eaf5df1",
+  "afterSha256": "eb2f09cf1e98e3437c1bf6e0050c479d844fa5db67c5ff8905c7965913b9905a",
+  "exactPrescribedEdits": true,
+  "originalTests": [
+    "'Detail and List.Item.Detail keep table links source-ordered and click-only'",
+    "'a table with 256 valid links fits the global action ceiling and the next action is rejected'",
+    "'Host admits the closed legal Markdown-table link row and rejects an extra row for a surplus cell'"
+  ],
+  "unchangedTemplateCount": 19,
+  "beforeNumericProbes": 1,
+  "afterNumericProbes": 0,
+  "frozen": [
+    {
+      "path": "tests/fixtures/user-raycast-child-retirement.ts",
+      "bytes": 3483,
+      "sha256": "10426784542db48be2c5646c481248bd0e1f6742709551d973c219219335b1a5"
+    },
+    {
+      "path": "tests/user-raycast-child-retirement.test.ts",
+      "bytes": 6423,
+      "sha256": "60718695b7337f99e837cda51f4ca42c36249ae1921cc96a4ae2d698d472e321"
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "bytes": 11831,
+      "sha256": "1b1bf3722d49a7d6d8c938061ecf9e6dbee7cee0a8abcf0fba0bdafd84631981"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "bytes": 6358,
+      "sha256": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "bytes": 101744,
+      "sha256": "dcd0d53bd024e28eba454e9f2036fb01ddd6f61f91989ee50524bd587d704b86"
+    },
+    {
+      "path": ".stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "dist/main.js",
+      "bytes": 4448235,
+      "sha256": "b46875e5c55c857d5f7e4f16eda0fa8acdb1f5a2099c957fadcc292eb37a7061"
+    },
+    {
+      "path": "dist/main.js.map",
+      "bytes": 9189226,
+      "sha256": "abe58fc65f3506543933e73c67891bf4891f6c33c3819964c1c62db6af257165"
+    },
+    {
+      "path": "dist/plugins/trusted-raycast/runtime.js",
+      "bytes": 132899,
+      "sha256": "64c411ba34bfa0cc0bca638c4b2056a300c6c490c07e1e86d19466ba21ccab1c"
+    },
+    {
+      "path": "dist/plugins/trusted-raycast/runtime.js.map",
+      "bytes": 267683,
+      "sha256": "1bb27ee3aecb629f834f36e331a3138a8df7f250a0b4e35a124155d747b7991b"
+    }
+  ],
+  "actualSelectors": [
+    "tests/user-raycast-child-retirement.test.ts",
+    "tests/user-raycast-markdown-tables-child.test.ts"
+  ],
+  "goalComplete": false
+}
