@@ -117,6 +117,7 @@ test('a table with 256 valid links fits the global action ceiling and the next a
 })
 
 test('Host admits the closed legal Markdown-table link row and rejects an extra row for a surplus cell', { timeout: 20000 }, async t => {
+  const processes = observeSpawnedChildren(t)
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-markdown-table-host-boundary-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed')), groups = new Set<number>()
   const names = ['legal', 'surplus']
@@ -147,7 +148,7 @@ test('Host admits the closed legal Markdown-table link row and rejects an extra 
           assert.ok(failure || errors.length || messages.some(message => message.type === 'error'), 'Host rejects the hidden surplus-cell link handle')
           assert.equal(messages.some(message => message.type === 'ready' || message.type === 'patch'), false)
         }
-      } finally { await manager.close(); assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped Host ${name} process group: ${pid}`) }
+      } finally { await manager.close(); processes.capture(pid).assertRetired({ group: true }); t.diagnostic(`Stopped Host ${name} process group: ${pid}`) }
     }
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Markdown-table Host root: ${root}`) }
 })
