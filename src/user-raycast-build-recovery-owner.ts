@@ -12,9 +12,10 @@ import { decodeUserRaycastBuildRecoveryFrame, encodeUserRaycastBuildRecoveryFram
 type LaunchOptions = Readonly<{ cwd: string; env: NodeJS.ProcessEnv; detached: true; shell: false; stdio: ['pipe', 'pipe', 'pipe']; windowsHide: true }>
 type Result = Readonly<{ id: string; actorId: string }>
 type RemovedResult = Readonly<Result & { state: 'removed' }>
-type Outcome = Readonly<Result & { state: 'admitted' | 'removed' }>
+type PreservedResult = Readonly<Result & { state: 'preserved'; reason: 'limited' }>
+type Outcome = Readonly<Result & { state: 'admitted' }> | RemovedResult | PreservedResult
 export type UserRaycastBuildRecoveryOwner = Readonly<{ admit: (claim: UserRaycastBuildRecoveryClaim, signal?: AbortSignal) => Promise<Result>
-  remove: (claim: UserRaycastBuildRecoveryClaim, signal?: AbortSignal) => Promise<RemovedResult>; close: () => Promise<void> }>
+  remove: (claim: UserRaycastBuildRecoveryClaim, signal?: AbortSignal) => Promise<RemovedResult | PreservedResult>; close: () => Promise<void> }>
 type Owned = { child: ChildProcess; actor: UserRaycastBuildRecoveryActorWriter; acknowledged: boolean
   closedPromise: Promise<void>; stopIO: () => void; detach: () => void; stopping: Promise<void> | undefined }
 
@@ -112,9 +113,14 @@ export function createUserRaycastBuildRecoveryOwner(options: Readonly<{
       current(); claim.assertCurrent(); admission.assertCurrent(); child.stdin.write(frame)
       const raw = await Promise.race([completed, canceled]); current()
       const response = decodeUserRaycastBuildRecoveryFrame(raw)
-      if (request.version === 2) snapshotUserRaycastBuildRemovalResponse(response, request, pid!)
-      else { snapshotUserRaycastBuildRecoveryResponse(response, request, pid!); claim.assertCurrent(); admission.assertCurrent() }
-      result = Object.freeze({ id: claim.id, actorId: actor.id, state: mode === 'remove' ? 'removed' : 'admitted' })
+      if (request.version === 2) {
+        const confirmed = snapshotUserRaycastBuildRemovalResponse(response, request, pid!)
+        result = confirmed.state === 'preserved' ? Object.freeze({ id: claim.id, actorId: actor.id, state: 'preserved', reason: 'limited' })
+          : Object.freeze({ id: claim.id, actorId: actor.id, state: 'removed' })
+      } else {
+        snapshotUserRaycastBuildRecoveryResponse(response, request, pid!); claim.assertCurrent(); admission.assertCurrent()
+        result = Object.freeze({ id: claim.id, actorId: actor.id, state: 'admitted' })
+      }
     } catch (error) { errors.push(error) }
     finally {
       detachAbort()
@@ -123,7 +129,11 @@ export function createUserRaycastBuildRecoveryOwner(options: Readonly<{
     }
     if (!errors.length) {
       current()
-      if (mode === 'remove') { claim.assertRemoved(); return result! }
+      if (mode === 'remove') {
+        if (result!.state === 'preserved') claim.assertUnmoved()
+        else claim.assertRemoved()
+        return result!
+      }
       claim.assertCurrent()
       const final = store.inspectRecoveryActor(claim.id, claim.nonce).actor
       if (final.phase !== 'stopped' || final.id !== result!.actorId || final.pid !== entry!.child.pid) throw Error('Build recovery admission changed during cleanup')
@@ -141,8 +151,8 @@ export function createUserRaycastBuildRecoveryOwner(options: Readonly<{
   return Object.freeze({
     admit: (claim, signal) => start('admit', claim, signal, result => Object.freeze({ id: result.id, actorId: result.actorId })),
     remove: (claim, signal) => start('remove', claim, signal, result => {
-      if (result.state !== 'removed') throw Error('Invalid build removal result')
-      return Object.freeze({ id: result.id, actorId: result.actorId, state: 'removed' })
+      if (result.state === 'admitted') throw Error('Invalid build removal result')
+      return result
     }),
     close: () => {
       sealed = true; lifetime.abort()

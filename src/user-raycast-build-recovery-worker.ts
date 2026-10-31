@@ -27,6 +27,7 @@ const admit = async (request: UserRaycastBuildRecoveryRequest | UserRaycastBuild
     || !isDeepStrictEqual(admission.pin, request.pin)) throw Error('Build recovery admission changed')
   admission.assertCurrent()
   let assertReady = admission.assertCurrent
+  let removalState: 'removed' | 'preserved' = 'removed'
   if (request.version === 2) {
     const probe = createUserRaycastBuildPresenceProbe()
     const assertEligible = async () => {
@@ -36,10 +37,12 @@ const admit = async (request: UserRaycastBuildRecoveryRequest | UserRaycastBuild
       if (readiness !== 'ready') throw Error('Build removal process state is busy or unknown')
     }
     const completion = await removeUserRaycastBuildWorkspace({ store, original: admission, limits: request.limits, milliseconds: request.milliseconds, signal: lifetime.signal, assertReady: assertEligible })
-    assertReady = completion.assertCurrent
+    assertReady = completion.assertCurrent; removalState = completion.state
   } else { await yieldToLoop(); current(); admission.assertCurrent() }
-  const frame = encodeUserRaycastBuildRecoveryFrame({ version: request.version, nonce: request.nonce, id: request.pin.id, actorId: actor.id, pid: process.pid,
-    state: request.version === 2 ? 'removed' : 'admitted' })
+  const base = { nonce: request.nonce, id: request.pin.id, actorId: actor.id, pid: process.pid }
+  const response = request.version === 1 ? { ...base, version: 1, state: 'admitted' }
+    : removalState === 'preserved' ? { ...base, version: 2, state: 'preserved', reason: 'limited' } : { ...base, version: 2, state: 'removed' }
+  const frame = encodeUserRaycastBuildRecoveryFrame(response)
   current(); assertReady(); current(); finished = true; clearTimeout(startup); clearTimeout(deadline)
   process.stdout.end(frame, () => process.stdin.destroy())
 }

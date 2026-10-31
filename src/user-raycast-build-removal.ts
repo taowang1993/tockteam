@@ -6,6 +6,9 @@ import type { createUserRaycastBuildWorkspaceStore, UserRaycastBuildDirectoryIde
 import { snapshotUserRaycastBuildRemovalLimits, type UserRaycastBuildRemovalLimits } from './user-raycast-build-recovery-protocol.ts'
 
 const MARKER = '.tockteam-build-workspace.json'
+class Limited extends Error {}
+// A depth-weighted work allowance, scaled with time, rejects known-expensive shapes before mutation.
+export const USER_RAYCAST_BUILD_REMOVAL_WORK_LIMIT = 4_000_000
 const changed = () => Error('Build removal custody changed or is unavailable')
 const identity = (stat: BigIntStats): UserRaycastBuildDirectoryIdentity => ({ dev: String(stat.dev), ino: String(stat.ino), birth: String(stat.birthtimeNs), uid: String(stat.uid), mode: String(stat.mode) })
 const fileIdentity = (stat: BigIntStats): UserRaycastBuildFileIdentity => ({ ...identity(stat), nlink: String(stat.nlink), size: String(stat.size), modified: String(stat.mtimeNs), changed: String(stat.ctimeNs) })
@@ -18,7 +21,7 @@ type Frame = { fd: number; stream: Dir; path: string; proof: UserRaycastBuildDir
 export async function removeUserRaycastBuildWorkspace(options: Readonly<{
   store: Pick<ReturnType<typeof createUserRaycastBuildWorkspaceStore>, 'beginRecoveryRemoval'>; original: UserRaycastBuildRecoveryAdmission
   limits: UserRaycastBuildRemovalLimits; milliseconds: number; signal: AbortSignal; assertReady: () => Promise<void>
-}>): Promise<Readonly<{ assertCurrent: () => void }>> {
+}>): Promise<Readonly<{ state: 'removed' | 'preserved'; assertCurrent: () => void }>> {
   const { store, original, milliseconds, signal, assertReady } = options, limits = snapshotUserRaycastBuildRemovalLimits(options.limits), actor = original.actor
   const uid = process.getuid?.(), originalCwd = process.cwd(), deadline = performance.now() + milliseconds
   if (uid === undefined || actor.phase !== 'running' || actor.pid !== process.pid || original.claimantPid !== process.ppid
@@ -26,13 +29,19 @@ export async function removeUserRaycastBuildWorkspace(options: Readonly<{
   const temporaryPath = dirname(original.info.workspace), parentPath = join(temporaryPath, `tockteam-raycast-quarantine-v1-${original.info.id}-${actor.id}`)
   const movedPath = join(parentPath, 'workspace'), fds = new Set<number>(), streams = new Set<Dir>(), stack: Frame[] = []
   const device = original.pin.base.root.dev
-  let visited = 2, directories = 1, bytes = 0n, operations = 0
-  let primary: unknown, failed = false
+  const workLimit = Math.max(1, Math.floor(USER_RAYCAST_BUILD_REMOVAL_WORK_LIMIT * milliseconds / 30_000)), initialWork = 680
+  let visited = 2, directories = 1, bytes = 0n, operations = 0, work = initialWork
+  let primary: unknown, failed = false, mutationStarted = false
   const check = () => {
     signal.throwIfAborted()
-    if (performance.now() >= deadline || visited > limits.entries || directories > limits.directories || bytes > BigInt(limits.bytes)) throw Error('Build removal exceeded its limit')
+    if (performance.now() >= deadline || visited > limits.entries || directories > limits.directories || bytes > BigInt(limits.bytes) || work > workLimit) throw new Limited('Build removal exceeded its limit')
   }
-  const pathBound = (path: string) => { if (Buffer.byteLength(path, 'utf8') > limits.pathBytes) throw Error('Build removal path exceeded its limit') }
+  const pathBound = (path: string) => { if (Buffer.byteLength(path, 'utf8') > limits.pathBytes) throw new Limited('Build removal path exceeded its limit') }
+  const charge = (depth: number, isDirectory: boolean) => { work += 4 * (depth + 3) + 68 + (isDirectory ? 512 : 0) }
+  const absent = (path: string) => {
+    try { lstatSync(path); throw changed() }
+    catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw changed() }
+  }
   const retain = (path: string) => { const fd = openSync(path, constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW); fds.add(fd); return fd }
   const close = (fd: number) => { closeSync(fd); fds.delete(fd) }
   const closeStream = (stream: Dir) => { stream.closeSync(); streams.delete(stream) }
@@ -50,7 +59,60 @@ export async function removeUserRaycastBuildWorkspace(options: Readonly<{
     if (!markerStat.isFile() || markerStat.uid !== BigInt(uid) || String(markerStat.dev) !== device || markerStat.size < 0n) throw changed()
     bytes = markerStat.size; check(); original.assertCurrent()
     await yieldToLoop(); check(); await assertReady(); check(); original.assertCurrent()
+    absent(parentPath)
+    const rootFd = retain(original.info.workspace), scanFds = new Set<number>()
+    directory(rootFd, original.info.workspace, original.pin.base.root)
+    let scanFailure: unknown, scanFailed = false, scanOperations = 0
+    try {
+      process.chdir(original.info.workspace)
+      stack.push({ fd: rootFd, stream: stream(), path: original.info.workspace, proof: original.pin.base.root, name: 'workspace' })
+      const scanChain = () => {
+        check(); directory(temporaryFd, temporaryPath, temporaryProof, false)
+        for (const frame of stack) directory(frame.fd, frame.path, frame.proof)
+        const frame = stack.at(-1)
+        if (frame) directory(frame.fd, '.', frame.proof)
+      }
+      while (stack.length) {
+        scanChain()
+        const frame = stack.at(-1)!, entry = frame.stream.readSync()
+        if (!entry) {
+          closeStream(frame.stream)
+          if (stack.length === 1) break
+          stack.pop(); process.chdir('..'); scanChain(); close(frame.fd); scanFds.delete(frame.fd)
+        } else {
+          const name = entry.name
+          if (!name || name === '.' || name === '..' || name.includes('/') || name.includes('\0')) throw changed()
+          if (stack.length === 1 && name === MARKER) continue
+          const path = join(frame.path, name); pathBound(path)
+          const selected = lstatSync(name, { bigint: true })
+          if (selected.uid !== BigInt(uid) || String(selected.dev) !== device || selected.size < 0n) throw changed()
+          if (!selected.isDirectory() && !selected.isFile() && !selected.isSymbolicLink()) throw changed()
+          visited++; charge(stack.length, selected.isDirectory())
+          if (selected.isDirectory()) {
+            directories++; check()
+            if (stack.length === limits.depth) throw new Limited('Build removal depth exceeded its limit')
+            const proof = identity(selected), fd = retain(name); scanFds.add(fd)
+            directory(fd, name, proof); scanChain(); process.chdir(name); directory(fd, '.', proof)
+            stack.push({ fd, stream: stream(), path, proof, name })
+          } else { bytes += selected.size; check() }
+        }
+        if (++scanOperations % 32 === 0) { await yieldToLoop(); scanChain(); original.assertCurrent() }
+      }
+      scanChain(); original.assertCurrent()
+    } catch (error) { scanFailed = true; scanFailure = error; throw error }
+    finally {
+      const errors: unknown[] = []
+      for (const frame of [...stack].reverse()) if (streams.has(frame.stream)) try { closeStream(frame.stream) } catch (error) { errors.push(error) }
+      for (const fd of scanFds) try { close(fd) } catch (error) { errors.push(error) }
+      stack.length = 0
+      try { process.chdir(originalCwd) } catch (error) { errors.push(error) }
+      if (errors.length) throw new AggregateError([...(scanFailed ? [scanFailure] : []), ...errors], 'Build removal preflight cleanup failed')
+    }
+    // The estimate never replaces checks in the deletion pass, and a fresh readiness check crosses its awaits.
+    visited = 2; directories = 1; bytes = markerStat.size; work = initialWork
+    await assertReady(); check(); original.assertCurrent(); absent(parentPath)
     // A pre-existing or partially created holding directory is never adopted.
+    mutationStarted = true
     mkdirSync(parentPath, { mode: 0o700 })
     const created = lstatSync(parentPath, { bigint: true })
     const parentFd = retain(parentPath)
@@ -59,7 +121,6 @@ export async function removeUserRaycastBuildWorkspace(options: Readonly<{
     const parentProof = directory(parentFd, parentPath)
     fsyncSync(parentFd); directory(temporaryFd, temporaryPath, temporaryProof, false); fsyncSync(temporaryFd)
     const removal = store.beginRecoveryRemoval(original, { parent: parentPath, proof: parentProof })
-    const rootFd = retain(original.info.workspace)
     directory(rootFd, original.info.workspace, original.pin.base.root)
     await assertReady(); check(); removal.assertOriginal()
     renameSync(original.info.workspace, movedPath)
@@ -100,10 +161,10 @@ export async function removeUserRaycastBuildWorkspace(options: Readonly<{
       const path = join(frame.path, name); pathBound(path)
       const selected = lstatSync(name, { bigint: true })
       if (selected.uid !== BigInt(uid) || String(selected.dev) !== device || selected.size < 0n) throw changed()
-      visited++; check()
+      visited++; charge(stack.length, selected.isDirectory()); check()
       if (selected.isDirectory()) {
         directories++; check()
-        if (stack.length === limits.depth) throw Error('Build removal depth exceeded its limit')
+        if (stack.length === limits.depth) throw new Limited('Build removal depth exceeded its limit')
         const proof = identity(selected), fd = retain(name)
         directory(fd, name, proof); chain()
         process.chdir(name); directory(fd, '.', proof)
@@ -131,8 +192,14 @@ export async function removeUserRaycastBuildWorkspace(options: Readonly<{
     process.chdir(temporaryPath)
     check(); directory(temporaryFd, '.', temporaryProof, false); directory(parentFd, parentPath, parentProof); removal.rootRemoved()
     rmdirSync(basename(parentPath)); fsyncSync(temporaryFd); removal.parentRemoved()
-    return Object.freeze({ assertCurrent: removal.assertCurrent })
-  } catch (error) { failed = true; primary = error; throw error }
+    return Object.freeze({ state: 'removed', assertCurrent: removal.assertCurrent })
+  } catch (error) {
+    if (error instanceof Limited && !mutationStarted) {
+      signal.throwIfAborted(); original.assertCurrent(); absent(parentPath)
+      return Object.freeze({ state: 'preserved', assertCurrent: () => { original.assertCurrent(); absent(parentPath) } })
+    }
+    failed = true; primary = error; throw error
+  }
   finally {
     const errors: unknown[] = []
     for (const opened of streams) try { opened.closeSync() } catch (error) { errors.push(error) }
