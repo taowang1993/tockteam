@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: launcher control editors retain their compiled layout and selected-color styles
+ok 1 - launcher control editors retain their compiled layout and selected-color styles
+  ---
+  duration_ms: 130.58
+  type: 'test'
+  ...
+# Subtest: style observations are detached from the scanner and cannot change the stylesheet
+ok 2 - style observations are detached from the scanner and cannot change the stylesheet
+  ---
+  duration_ms: 124.895083
+  type: 'test'
+  ...
+# Subtest: a refused style observation stops the build instead of returning unrecorded CSS
+ok 3 - a refused style observation stops the build instead of returning unrecorded CSS
+  ---
+  duration_ms: 0.552792
+  type: 'test'
+  ...
+# Subtest: browser Tailwind utilities compile against DSH tokens without a global reset
+ok 4 - browser Tailwind utilities compile against DSH tokens without a global reset
+  ---
+  duration_ms: 186.760416
+  type: 'test'
+  ...
+# Subtest: TockTutor interface icons and folder guides match navigation without recoloring note content or state glyphs
+ok 5 - TockTutor interface icons and folder guides match navigation without recoloring note content or state glyphs
+  ---
+  duration_ms: 834.108041
+  type: 'test'
+  ...
+# Subtest: Note Actions Trash keeps its label and icon red without recoloring other icons or skins
+ok 6 - Note Actions Trash keeps its label and icon red without recoloring other icons or skins
+  ---
+  duration_ms: 86.441916
+  type: 'test'
+  ...
+# Subtest: shared browser controls use a quieter two-pixel keyboard focus ring
+ok 7 - shared browser controls use a quieter two-pixel keyboard focus ring
+  ---
+  duration_ms: 77.859917
+  type: 'test'
+  ...
+# Subtest: splash Tailwind build scans only the standalone loading document
+ok 8 - splash Tailwind build scans only the standalone loading document
+  ---
+  duration_ms: 19.644917
+  type: 'test'
+  ...
+# Subtest: owned browser components use Tailwind utilities in markup
+ok 9 - owned browser components use Tailwind utilities in markup
+  ---
+  duration_ms: 1.163917
+  type: 'test'
+  ...
+# Subtest: Tailwind owns shared surface styles and isolated documents keep explicit local sheets
+ok 10 - Tailwind owns shared surface styles and isolated documents keep explicit local sheets
+  ---
+  duration_ms: 30.450375
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1314.928833

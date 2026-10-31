@@ -1,0 +1,148 @@
+{
+  "origin": "Parent-observed Codex exec_command and write_stdin return metadata",
+  "baselineHead": "15809826d3c8230ee1cfcba890edcdd67c657b96",
+  "sourceHead": "30ca19efd64e4942ec4979f254d42584b64764fe",
+  "red": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap tests/launcher-control-styles.test.ts",
+    "toolReturn": {
+      "chunk_id": "b00417",
+      "wall_time_seconds": 0.206432041,
+      "exit_code": 1,
+      "output": ""
+    },
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "intendedFailure": "Production CSS has no Symbol Choices four-column grid; direct editor positive control already passed."
+  },
+  "green": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap tests/launcher-control-styles.test.ts",
+    "toolReturn": {
+      "chunk_id": "58fd49",
+      "wall_time_seconds": 0.168050292,
+      "exit_code": 0,
+      "output": ""
+    },
+    "tests": 1,
+    "pass": 1,
+    "fail": 0
+  },
+  "firstFinal": {
+    "initial": {
+      "command": "set -o noclobber\n.stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap tests/launcher-control-styles.test.ts tests/tailwind.test.ts tests/tailwind-observer.test.ts > /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-control-styles-final.tap 2>&1",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "dc69a0",
+          "wall_time_seconds": 1.003038583,
+          "session_id": 29394,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    },
+    "terminal": {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "89fe75",
+        "wall_time_seconds": 0.000005959,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "firstTypecheck": {
+    "initial": {
+      "command": "set -o noclobber\n.stage/node-runtime/bin/node node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/tsc.js --noEmit > /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-control-styles-typecheck.log 2>&1",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "adf9b1",
+          "wall_time_seconds": 1.002863667,
+          "session_id": 96036,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    },
+    "terminal": {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "079c6c",
+        "wall_time_seconds": 0.000006917,
+        "exit_code": 2,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "classification": "Test-authoring error, not product RED: internal parseDiagnostics is absent from public SourceFile types."
+  },
+  "final": {
+    "command": "set -o noclobber\n.stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap tests/launcher-control-styles.test.ts tests/tailwind.test.ts tests/tailwind-observer.test.ts > /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-control-styles-final-v2.tap 2>&1",
+    "result": {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "e295a6",
+        "wall_time_seconds": 0.906713167,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "typecheck": {
+    "initial": {
+      "command": "set -o noclobber\n.stage/node-runtime/bin/node node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/tsc.js --noEmit > /Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-control-styles-typecheck-v2.log 2>&1",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "e5e7a9",
+          "wall_time_seconds": 1.001093334,
+          "session_id": 79861,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    },
+    "terminal": {
+      "chunk_id": "ce6e57",
+      "wall_time_seconds": 0.000007834,
+      "exit_code": 0,
+      "output": ""
+    }
+  },
+  "whitespace": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "2046fc",
+      "wall_time_seconds": 0.000004834,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "syntax": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "423e43",
+      "wall_time_seconds": 0.000004667,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "testConcurrency": 4,
+  "finalTests": 10,
+  "finalPass": 10,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "frozenRows": 31,
+  "broaderActorCensus": false,
+  "dependenciesSealed": false,
+  "productBuild": false,
+  "nativeAcceptance": false,
+  "visualAcceptance": false,
+  "fullGoalComplete": false
+}
