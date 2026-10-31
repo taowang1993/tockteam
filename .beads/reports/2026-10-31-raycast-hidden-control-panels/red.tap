@@ -1,0 +1,28 @@
+✖ hidden launcher control panels stay out of layout while visible panels keep their layout (437.974542ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 603.665042
+
+✖ failing tests:
+
+test at tests/launcher-control-styles.test.ts:62:1
+✖ hidden launcher control panels stay out of layout while visible panels keep their layout (437.974542ms)
+  AssertionError [ERR_ASSERTION]: the launcher rule does not change other surfaces
+  
+  'none' !== 'flex'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-control-styles.test.ts:94:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'none',
+    expected: 'flex',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

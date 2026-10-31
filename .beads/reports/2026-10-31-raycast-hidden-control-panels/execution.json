@@ -1,0 +1,22 @@
+{
+  "origin": "Parent-observed Codex tool return metadata; human and TAP reporters retained without normalization",
+  "baselineHead": "7de4978b14d4ae6063224973a86471bff5fb29a9",
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "computedProbe": { "chunkId": "48df85", "exitCode": 1, "tests": 1, "pass": 0, "fail": 1, "raw": "red.tap", "classification": "Fixture limitation, not product RED: JSDOM 29.1.1 returns none for a hidden flex element even with only .flex{display:flex}. The outside-root positive control correctly exposed that limitation. Original probe and failure are preserved." },
+  "red": { "chunkId": "9fc3f5", "exitCode": 1, "tests": 1, "pass": 0, "fail": 1, "raw": "author-red.tap", "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap --test-name-pattern='launcher styles hide hidden control panels' tests/launcher-control-styles.test.ts", "intendedFailure": "The actual Command Nicknames element has no matching compiled author hidden-state display:none!important rule despite its flex declaration. This checks declarations and selector matching, not computed browser layout." },
+  "green": { "chunkId": "f63791", "exitCode": 0, "tests": 1, "pass": 1, "fail": 0, "raw": "author-green.tap", "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap --test-name-pattern='launcher styles hide hidden control panels' tests/launcher-control-styles.test.ts" },
+  "firstFinal": { "chunkId": "5e923f", "exitCode": 0, "tests": 11, "pass": 11, "fail": 0, "raw": "final.tap", "frozenRows": 31 },
+  "expandedFenceSetup": { "before": { "chunkId": "2e103f", "exitCode": 1 }, "after": { "chunkId": "163f9e", "exitCode": 1 }, "classification": "Work-only fence authoring errors: recursive type-import inspection encountered a legitimate plugins path outside its initial src/tests/scripts allowlist. No product failure. V2 script is preserved; v3 explicitly allows repository plugins paths and successfully freezes 158 rows.", "interveningTests": { "chunkId": "eb1a86", "exitCode": 0, "tests": 11, "pass": 11, "raw": "final-v2.tap", "expandedFenceEstablished": false } },
+  "final": { "chunkId": "138cd9", "exitCode": 0, "tests": 11, "pass": 11, "fail": 0, "cancelled": 0, "skipped": 0, "raw": "final-v3.tap", "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap tests/launcher-control-styles.test.ts tests/tailwind.test.ts tests/tailwind-observer.test.ts", "before": { "chunkId": "bb4139", "exitCode": 0 }, "after": { "chunkId": "27daef", "exitCode": 0 }, "frozenRows": 158, "freezeIncludesTypeOnlyImports": true, "dependenciesSealed": false },
+  "typecheck": { "initialChunkId": "8c17f9", "terminalChunkId": "fd80a0", "exitCode": 0, "raw": "typecheck.log", "command": ".stage/node-runtime/bin/node node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/tsc.js --noEmit", "sessionTerminal": true },
+  "whitespace": { "chunkId": "05503f", "exitCode": 0 },
+  "finalSourceDiff": { "files": 2, "insertions": 63, "deletions": 0, "stylesheetInsertions": 6, "originalStyleTestBodyUnchanged": true, "newHiddenUntilFoundCasesAddedAfterInitialGreen": true },
+  "reviewReferencesAppliedByParent": 3,
+  "broaderActorCensus": false,
+  "dependenciesSealed": false,
+  "productBuild": false,
+  "nativeAcceptance": false,
+  "visualAcceptance": false,
+  "installedAcceptance": false,
+  "fullGoalComplete": false
+}

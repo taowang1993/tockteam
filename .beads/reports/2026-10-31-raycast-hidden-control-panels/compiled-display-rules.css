@@ -1,0 +1,4 @@
+.tocktutor-crepe-editor .milkdown .milkdown-code-block .tools .language-button[hidden]{display:none}
+.flex{display:flex}
+.\[\&_\[hidden\]\]\:\!hidden [hidden]{display:none!important}
+.\[\&\[data-line-numbers\=false\]_\.cm-gutters\]\:hidden[data-line-numbers=false] .cm-gutters,.\[\&\[hidden\]\]\:hidden[hidden]{display:none}

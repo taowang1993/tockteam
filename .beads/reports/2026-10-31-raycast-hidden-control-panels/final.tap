@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: launcher control editors retain their compiled layout and selected-color styles
+ok 1 - launcher control editors retain their compiled layout and selected-color styles
+  ---
+  duration_ms: 137.90375
+  type: 'test'
+  ...
+# Subtest: launcher styles hide hidden control panels without overriding visible panels or other surfaces
+ok 2 - launcher styles hide hidden control panels without overriding visible panels or other surfaces
+  ---
+  duration_ms: 316.599125
+  type: 'test'
+  ...
+# Subtest: style observations are detached from the scanner and cannot change the stylesheet
+ok 3 - style observations are detached from the scanner and cannot change the stylesheet
+  ---
+  duration_ms: 130.190167
+  type: 'test'
+  ...
+# Subtest: a refused style observation stops the build instead of returning unrecorded CSS
+ok 4 - a refused style observation stops the build instead of returning unrecorded CSS
+  ---
+  duration_ms: 0.65525
+  type: 'test'
+  ...
+# Subtest: browser Tailwind utilities compile against DSH tokens without a global reset
+ok 5 - browser Tailwind utilities compile against DSH tokens without a global reset
+  ---
+  duration_ms: 193.67675
+  type: 'test'
+  ...
+# Subtest: TockTutor interface icons and folder guides match navigation without recoloring note content or state glyphs
+ok 6 - TockTutor interface icons and folder guides match navigation without recoloring note content or state glyphs
+  ---
+  duration_ms: 501.155292
+  type: 'test'
+  ...
+# Subtest: Note Actions Trash keeps its label and icon red without recoloring other icons or skins
+ok 7 - Note Actions Trash keeps its label and icon red without recoloring other icons or skins
+  ---
+  duration_ms: 82.483709
+  type: 'test'
+  ...
+# Subtest: shared browser controls use a quieter two-pixel keyboard focus ring
+ok 8 - shared browser controls use a quieter two-pixel keyboard focus ring
+  ---
+  duration_ms: 75.356083
+  type: 'test'
+  ...
+# Subtest: splash Tailwind build scans only the standalone loading document
+ok 9 - splash Tailwind build scans only the standalone loading document
+  ---
+  duration_ms: 19.791208
+  type: 'test'
+  ...
+# Subtest: owned browser components use Tailwind utilities in markup
+ok 10 - owned browser components use Tailwind utilities in markup
+  ---
+  duration_ms: 0.829875
+  type: 'test'
+  ...
+# Subtest: Tailwind owns shared surface styles and isolated documents keep explicit local sheets
+ok 11 - Tailwind owns shared surface styles and isolated documents keep explicit local sheets
+  ---
+  duration_ms: 28.678
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 983.072708

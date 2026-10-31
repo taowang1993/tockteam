@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: launcher styles hide hidden control panels without overriding visible panels or other surfaces
+not ok 1 - launcher styles hide hidden control panels without overriding visible panels or other surfaces
+  ---
+  duration_ms: 337.015417
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/launcher-control-styles.test.ts:62:1'
+  failureType: 'testCodeFailure'
+  error: 'Command Nicknames has a compiled hidden-state rule that overrides layout utilities'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    assertHidden (file:///Users/taowang/projects/tockteam/tests/launcher-control-styles.test.ts:81:74)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-control-styles.test.ts:92:7)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 498.138917

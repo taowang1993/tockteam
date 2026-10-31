@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Transparent receipt for the overwritten first archive-attempt raw log; this note is not a reconstructed raw log.",
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "firstAttempt": {
+    "command": "env -u NODE_OPTIONS -u NODE_PATH -u NODE_COMPILE_CACHE NODE_DISABLE_COMPILE_CACHE=1 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/archive-launcher-hidden-panels.mjs",
+    "toolReturnExitCode": 1,
+    "toolReturnStdout": "",
+    "stdoutRedirect": "/Users/taowang/Documents/Codex/2026-10-31/read/work/archive-launcher-hidden-panels.log",
+    "failureAsObservedBeforeOverwrite": {
+      "type": "AssertionError [ERR_ASSERTION]",
+      "message": "Expected values to be strictly equal",
+      "actual": 0,
+      "expected": 1,
+      "location": "archive-launcher-hidden-panels.mjs:100:8",
+      "source": "The immediate subsequent cat of the redirected log displayed this assertion and stack location."
+    },
+    "originalRawLogPreserved": false,
+    "overwrittenByOwnedSecondInvocation": true,
+    "rawLogSha256": null,
+    "rawLogBytes": null,
+    "rawEvidenceReconstructed": false,
+    "archiveDirectoryCreatedByAttempt": false
+  },
+  "remainingLogs": [
+    {
+      "path": "archive-launcher-hidden-panels.log",
+      "bytes": 9323,
+      "sha256": "cdf40eb89bc05e8078e8f6d55a0dedda63eb260a24d0e9baa428e7b33791a875",
+      "outcome": "Owned second invocation failed on an exact comparison of the pre-existing style test; this log replaced the first invocation's raw log. Archive creation had not begun."
+    },
+    {
+      "path": "archive-launcher-hidden-panels-v2.log",
+      "bytes": 18993,
+      "sha256": "8fdf519075d21d69a91fb37f33f61c715a0be206de77f8004e50a890abf41ff7",
+      "outcome": "Archive invocation failed on the exact five-line until-found refinement comparison. Archive creation had not begun."
+    },
+    {
+      "path": "archive-launcher-hidden-panels-v3.log",
+      "bytes": 255,
+      "sha256": "a2084db140782540f061bf78082463e476fd40d6eb5bc5466e87a3119ec0a57c",
+      "outcome": "Archive creation succeeded with 24 artifacts, 154 local source pins, 158 final frozen rows, and 4 tool rows."
+    }
+  ],
+  "currentArchive": {
+    "path": ".beads/reports/2026-10-31-raycast-hidden-control-panels",
+    "artifactCount": 24,
+    "sourcePinCount": 154,
+    "checksJsonBytes": 30878,
+    "checksJsonSha256": "f4d9c3960ab36a6cca0ae18f55fafd4992ec5f56cd49d49b3fc90a502f876009",
+    "artifactPinsIndependentlyReadAndMatched": true,
+    "savedOnlyVerifierRun": false
+  },
+  "limitations": [
+    "The first attempt's complete raw output was not preserved; the assertion summary above is transcribed from the actual tool output observed before the owned second invocation replaced the redirected file.",
+    "No attempt was made to rerun any command to recreate the missing raw log."
+  ]
+}
