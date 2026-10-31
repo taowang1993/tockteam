@@ -1,0 +1,104 @@
+(node:13118) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ a naturally closed root PID/PGID rebirth is never signaled (555.105458ms)
+✖ a live owned root is stopped only through its retained ChildProcess handle (523.778708ms)
+✖ a reused descendant PID with a different birth identity remains untouched (538.749875ms)
+✖ a current observed descendant is cleaned before waiting for root close timeout (434.661208ms)
+✔ stop, census, and close failures fail the receipt and preserve unknown temp contents (1574.429875ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3933.61775
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:310:1
+✖ a naturally closed root PID/PGID rebirth is never signaled (555.105458ms)
+  AssertionError [ERR_ASSERTION]: Neither a retired PID nor its reused PGID may be signaled
+  + actual - expected
+  
+  + [
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:313:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: -42000, signal: 'SIGTERM' }, { pid: -42000, signal: 'SIGKILL' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:317:1
+✖ a live owned root is stopped only through its retained ChildProcess handle (523.778708ms)
+  AssertionError [ERR_ASSERTION]: The live root PID/PGID must not be signaled numerically
+  + actual - expected
+  
+  + [
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:321:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: -42000, signal: 'SIGTERM' }, { pid: -42000, signal: 'SIGKILL' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:325:1
+✖ a reused descendant PID with a different birth identity remains untouched (538.749875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:329:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:332:1
+✖ a current observed descendant is cleaned before waiting for root close timeout (434.661208ms)
+  AssertionError [ERR_ASSERTION]: Descendants are handled before awaiting the close timeout
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:337:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

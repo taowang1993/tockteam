@@ -1,0 +1,38 @@
+✔ static admission selects exactly the five regular direct bundle files (0.774708ms)
+✔ static admission rejects an extra directory (0.5375ms)
+✔ static admission rejects an extra symbolic link (0.115584ms)
+✔ static admission rejects an extra nested file (0.096458ms)
+✔ static admission rejects a traversal path (0.072ms)
+✔ live inspection returns the current owned canonical bundle directory identity (0.991791ms)
+✔ live inspection rejects a symlink at the bundle root (2.751084ms)
+✔ live inspection rejects a symlink in the bundle directory ancestry (0.81375ms)
+✔ live inspection rejects a directory mode that differs from the pinned inventory (0.614208ms)
+✔ static admission rejects a missing bundle directory (0.087208ms)
+✔ static admission rejects a symbolic link at the bundle root (0.274708ms)
+✔ static admission rejects a non-directory bundle root (0.166208ms)
+✔ static admission rejects a duplicate entry (0.116042ms)
+✔ static admission rejects a missing digest (0.068ms)
+✔ static admission rejects a malformed digest (0.062167ms)
+✔ static admission rejects an oversized file (0.168167ms)
+✔ static admission rejects a fractional size (0.078459ms)
+✔ static admission rejects a nonregular mode (0.072667ms)
+✔ static admission rejects a false regular-file claim (0.075042ms)
+(node:14069) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a naturally closed root with no new group rows is never signaled (4.530334ms)
+✔ a reused root PID in the old PGID is unowned and prevents cleanup success (1.581333ms)
+✔ a live owned root is stopped only through its retained ChildProcess handle (1.634167ms)
+✔ a reused descendant PID with a different birth identity remains untouched (1.424958ms)
+✔ a descendant replaced after the ownership snapshot is not signaled by stale PID (1.208417ms)
+✔ a birth-matched descendant is stopped and reaches verified cleanup (1.321458ms)
+✔ a current observed descendant is cleaned before waiting for root close timeout (1.604084ms)
+✔ an unobserved same-group row is reported as unowned and prevents cleanup success (1.135083ms)
+✔ stop, census, and close failures fail the receipt and preserve unknown temp contents (4.314667ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.418584

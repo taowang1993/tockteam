@@ -1,0 +1,122 @@
+(node:13151) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ a naturally closed root PID/PGID rebirth is never signaled (552.541583ms)
+✖ a live owned root is stopped only through its retained ChildProcess handle (528.045917ms)
+✖ a reused descendant PID with a different birth identity remains untouched (529.806875ms)
+✖ a current observed descendant is cleaned before waiting for root close timeout (433.373959ms)
+✖ an unobserved same-group row is reported as unowned and prevents cleanup success (777.803667ms)
+✔ stop, census, and close failures fail the receipt and preserve unknown temp contents (1875.622ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4986.711875
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:311:1
+✖ a naturally closed root PID/PGID rebirth is never signaled (552.541583ms)
+  AssertionError [ERR_ASSERTION]: Neither a retired PID nor its reused PGID may be signaled
+  + actual - expected
+  
+  + [
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:314:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: -42000, signal: 'SIGTERM' }, { pid: -42000, signal: 'SIGKILL' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:318:1
+✖ a live owned root is stopped only through its retained ChildProcess handle (528.045917ms)
+  AssertionError [ERR_ASSERTION]: The live root PID/PGID must not be signaled numerically
+  + actual - expected
+  
+  + [
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:322:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: -42000, signal: 'SIGTERM' }, { pid: -42000, signal: 'SIGKILL' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:326:1
+✖ a reused descendant PID with a different birth identity remains untouched (529.806875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:330:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:333:1
+✖ a current observed descendant is cleaned before waiting for root close timeout (433.373959ms)
+  AssertionError [ERR_ASSERTION]: Descendants are handled before awaiting the close timeout
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:338:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:341:1
+✖ an unobserved same-group row is reported as unowned and prevents cleanup success (777.803667ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(h.result?.unownedGroupMatches?.some(value => value.pid === 42002))
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:344:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

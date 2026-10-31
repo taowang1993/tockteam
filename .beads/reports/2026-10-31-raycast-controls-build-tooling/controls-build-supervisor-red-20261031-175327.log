@@ -1,0 +1,32 @@
+file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:241
+  const pathExports = await import('node:path')
+                      ^^^^^
+
+SyntaxError: Unexpected reserved word
+    at compileSourceTextModule (node:internal/modules/esm/utils:319:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+    at #translate (node:internal/modules/esm/loader:438:20)
+    at afterLoad (node:internal/modules/esm/loader:506:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+    at afterResolve (node:internal/modules/esm/loader:611:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+    at node:internal/modules/esm/loader:636:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:361:14)
+
+Node.js v24.20.0
+✖ /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs (25.842125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29.572542
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:1:1
+✖ /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs (25.842125ms)
+  'test failed'

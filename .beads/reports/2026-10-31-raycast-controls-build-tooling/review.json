@@ -1,0 +1,52 @@
+{
+  "scope": "Pre-execution CPU build tooling only",
+  "head": "10a52d5a6850b205157869ea22170bacccef2003",
+  "allThreeReferencesApplied": [
+    "code simplification",
+    "security and hardening",
+    "performance optimization"
+  ],
+  "confirmedFindings": [
+    {
+      "priority": 2,
+      "title": "Retired process-group signal",
+      "path": "controls-build-supervisor.mjs",
+      "status": "fixed",
+      "verification": "Final nine-case VM harness: original 5 failures/9, fixed9/9; independent9/9."
+    },
+    {
+      "priority": 2,
+      "title": "Nonregular bundle descendants omitted",
+      "path": "controls-build-bundled-inventory.mjs",
+      "status": "fixed",
+      "verification": "Genuine RED2/12 for extra directory and symlink, corrected12/12."
+    },
+    {
+      "priority": 2,
+      "title": "Bundle root omitted",
+      "path": "controls-build-bundled-inventory.mjs",
+      "status": "fixed",
+      "verification": "Genuine RED3/15 for missing/symlink/non-directory root; final19/19 including four private live directory tests, independent19/19."
+    }
+  ],
+  "remainingFindings": 0,
+  "parentFinal": {
+    "tests": 28,
+    "passed": 28,
+    "selectors": 2,
+    "sourcePinsBeforeAfter": 9,
+    "sourcePinsUnchanged": true,
+    "privateFixtureRootsRemaining": 0
+  },
+  "independentFinal": {
+    "supervisor": 9,
+    "inventory": 19
+  },
+  "limits": [
+    "VM proof export is stubbed; real helper interval/terminal inspection remains for actual supervised phases.",
+    "Timer cancellation was source-inspected; fake timer clearTimeout is not asserted.",
+    "Actual driver/owner/before/build/after not launched at this checkpoint.",
+    "No app, GUI, native, screenshot, package, installed or third-party execution proof.",
+    "Shared historical stop helpers remain open under tockteam-qwzg.10.5.12.2."
+  ]
+}

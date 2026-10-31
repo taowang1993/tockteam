@@ -1,0 +1,136 @@
+(node:14114) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ a naturally closed root with no new group rows is never signaled (5.026542ms)
+✖ a reused root PID in the old PGID is unowned and prevents cleanup success (1.808083ms)
+✖ a live owned root is stopped only through its retained ChildProcess handle (1.456458ms)
+✔ a reused descendant PID with a different birth identity remains untouched (1.326209ms)
+✔ a descendant replaced after the ownership snapshot is not signaled by stale PID (1.3475ms)
+✔ a birth-matched descendant is stopped and reaches verified cleanup (1.2845ms)
+✖ a current observed descendant is cleaned before waiting for root close timeout (1.752333ms)
+✖ an unobserved same-group row is reported as unowned and prevents cleanup success (2.833916ms)
+✔ stop, census, and close failures fail the receipt and preserve unknown temp contents (5.259667ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 4
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.563125
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:261:1
+✖ a naturally closed root with no new group rows is never signaled (5.026542ms)
+  AssertionError [ERR_ASSERTION]: A retired root must not be signaled
+  + actual - expected
+  
+  + [
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:264:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: -42000, signal: 'SIGTERM' }, { pid: -42000, signal: 'SIGKILL' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:268:1
+✖ a reused root PID in the old PGID is unowned and prevents cleanup success (1.808083ms)
+  AssertionError [ERR_ASSERTION]: Neither the reused PID nor its reused PGID may be signaled
+  + actual - expected
+  
+  + [
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:271:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: -42000, signal: 'SIGTERM' }, { pid: -42000, signal: 'SIGKILL' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:277:1
+✖ a live owned root is stopped only through its retained ChildProcess handle (1.456458ms)
+  AssertionError [ERR_ASSERTION]: The live root PID/PGID must not be signaled numerically
+  + actual - expected
+  
+  + [
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGTERM'
+  +   },
+  +   {
+  +     pid: -42000,
+  +     signal: 'SIGKILL'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:281:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { pid: -42000, signal: 'SIGTERM' }, { pid: -42000, signal: 'SIGKILL' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:307:1
+✖ a current observed descendant is cleaned before waiting for root close timeout (1.752333ms)
+  AssertionError [ERR_ASSERTION]: Descendants are handled before awaiting the close timeout
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:312:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:315:1
+✖ an unobserved same-group row is reported as unowned and prevents cleanup success (2.833916ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(h.result?.unownedGroupMatches?.some(value => value.pid === 42002))
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:318:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

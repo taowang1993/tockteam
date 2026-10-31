@@ -1,0 +1,58 @@
+✔ static admission selects exactly the five regular direct bundle files (0.657584ms)
+✖ static admission rejects an extra directory (0.358875ms)
+✖ static admission rejects an extra symbolic link (0.077083ms)
+✔ static admission rejects an extra nested file (0.421792ms)
+✔ static admission rejects a traversal path (0.109625ms)
+✔ static admission rejects a duplicate entry (0.142709ms)
+✔ static admission rejects a missing digest (0.128583ms)
+✔ static admission rejects a malformed digest (0.096333ms)
+✔ static admission rejects an oversized file (2.031833ms)
+✔ static admission rejects a fractional size (0.209667ms)
+✔ static admission rejects a nonregular mode (0.117166ms)
+✔ static admission rejects a false regular-file claim (0.116291ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38.478416
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:19:4
+✖ static admission rejects an extra directory (0.358875ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:22:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:19:4
+✖ static admission rejects an extra symbolic link (0.077083ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:22:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

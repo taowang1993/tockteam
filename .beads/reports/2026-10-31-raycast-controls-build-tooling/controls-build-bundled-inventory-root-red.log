@@ -1,0 +1,79 @@
+✔ static admission selects exactly the five regular direct bundle files (1.105041ms)
+✔ static admission rejects an extra directory (0.566334ms)
+✔ static admission rejects an extra symbolic link (0.116583ms)
+✔ static admission rejects an extra nested file (0.10125ms)
+✔ static admission rejects a traversal path (0.069209ms)
+✖ static admission rejects a missing bundle directory (0.114375ms)
+✖ static admission rejects a symbolic link at the bundle root (0.07025ms)
+✖ static admission rejects a non-directory bundle root (0.060125ms)
+✔ static admission rejects a duplicate entry (0.111083ms)
+✔ static admission rejects a missing digest (0.104458ms)
+✔ static admission rejects a malformed digest (0.080958ms)
+✔ static admission rejects an oversized file (2.160125ms)
+✔ static admission rejects a fractional size (0.1665ms)
+✔ static admission rejects a nonregular mode (0.121917ms)
+✔ static admission rejects a false regular-file claim (0.109083ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 12
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40.238459
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:35:4
+✖ static admission rejects a missing bundle directory (0.114375ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:38:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:35:4
+✖ static admission rejects a symbolic link at the bundle root (0.07025ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:38:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:35:4
+✖ static admission rejects a non-directory bundle root (0.060125ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs:38:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

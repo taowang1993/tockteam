@@ -1,0 +1,92 @@
+(node:13028) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ a naturally closed root PID/PGID rebirth is never signaled (452.976917ms)
+✖ a live owned root is stopped only through its retained ChildProcess handle (439.94575ms)
+✖ a reused descendant PID with a different birth identity remains untouched (529.866583ms)
+✖ a current observed descendant is cleaned before waiting for root close timeout (446.281875ms)
+✖ stop, census, and close failures fail the receipt and preserve unknown temp contents (838.048042ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3060.798958
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:309:1
+✖ a naturally closed root PID/PGID rebirth is never signaled (452.976917ms)
+  Error: ENOENT /Users/taowang/projects/tockteam/scripts/process-cleanup.mjs
+      at readFileSync (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:121:25)
+      at loadModule (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:286:51)
+      at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:299:74
+      at [kLink] (node:internal/vm/module:345:28)
+      at SourceTextModule.link (node:internal/vm/module:208:22)
+      at makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:293:15)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:310:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'ENOENT'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:316:1
+✖ a live owned root is stopped only through its retained ChildProcess handle (439.94575ms)
+  Error: ENOENT /Users/taowang/projects/tockteam/scripts/process-cleanup.mjs
+      at readFileSync (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:121:25)
+      at loadModule (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:286:51)
+      at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:299:74
+      at [kLink] (node:internal/vm/module:345:28)
+      at SourceTextModule.link (node:internal/vm/module:208:22)
+      at makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:293:15)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:317:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    code: 'ENOENT'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:324:1
+✖ a reused descendant PID with a different birth identity remains untouched (529.866583ms)
+  Error: ENOENT /Users/taowang/projects/tockteam/scripts/process-cleanup.mjs
+      at readFileSync (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:121:25)
+      at loadModule (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:286:51)
+      at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:299:74
+      at [kLink] (node:internal/vm/module:345:28)
+      at SourceTextModule.link (node:internal/vm/module:208:22)
+      at makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:293:15)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:325:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    code: 'ENOENT'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:331:1
+✖ a current observed descendant is cleaned before waiting for root close timeout (446.281875ms)
+  Error: ENOENT /Users/taowang/projects/tockteam/scripts/process-cleanup.mjs
+      at readFileSync (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:121:25)
+      at loadModule (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:286:51)
+      at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:299:74
+      at [kLink] (node:internal/vm/module:345:28)
+      at SourceTextModule.link (node:internal/vm/module:208:22)
+      at makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:293:15)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:332:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    code: 'ENOENT'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:339:1
+✖ stop, census, and close failures fail the receipt and preserve unknown temp contents (838.048042ms)
+  Error: ENOENT /Users/taowang/projects/tockteam/scripts/process-cleanup.mjs
+      at readFileSync (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:121:25)
+      at loadModule (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:286:51)
+      at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:299:74
+      at [kLink] (node:internal/vm/module:345:28)
+      at SourceTextModule.link (node:internal/vm/module:208:22)
+      at makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:293:15)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:340:23)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    code: 'ENOENT'
+  }

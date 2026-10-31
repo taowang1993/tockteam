@@ -1,0 +1,139 @@
+{
+  "command": {
+    "node": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--experimental-vm-modules",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs"
+    ],
+    "env": {
+      "TOCKTEAM_CONTROLS_SUPERVISOR_SOURCE": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.mjs",
+      "TOCKTEAM_CONTROLS_SUPERVISOR_SHA": "77c6eb9d98b63bca8c2170a6dd5d280f5c05706e4d516df8087aedd43593fb04"
+    },
+    "cwd": "/Users/taowang/projects/tockteam"
+  },
+  "status": 0,
+  "signal": null,
+  "before": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs",
+      "bytes": 12908,
+      "mode": 33152,
+      "sha256": "0f2bb1742f0c94e989a8253ec61bddcc8942f080edcf2309d15cb2fc8e147cfb"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.mjs",
+      "bytes": 19129,
+      "mode": 33152,
+      "sha256": "77c6eb9d98b63bca8c2170a6dd5d280f5c05706e4d516df8087aedd43593fb04"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs",
+      "bytes": 20309,
+      "mode": 33060,
+      "sha256": "b7ee67bc5fc5d7856b6a234fd78d95aa3e33480131c9d9252e9862dc3db54023"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.mjs",
+      "bytes": 1549,
+      "mode": 33188,
+      "sha256": "3231a4daaa0e9fd8526f5259ed232499304dcac6240c13f821ee1019393f2f57"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs",
+      "bytes": 5809,
+      "mode": 33188,
+      "sha256": "96b7a87284cdf98df60e9911442a52793faadaa15d54de279d90c1943dc7294c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-static-admission.mjs",
+      "bytes": 5380,
+      "mode": 33188,
+      "sha256": "0635b5f58a72a9670c066de5833004e559c2f3734583916a5d88acc5e42a9038"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "mode": 33261,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/process-cleanup.mjs",
+      "bytes": 7090,
+      "mode": 33188,
+      "sha256": "b3c0e97351034918a0efa502ea3e508af34f2b19f5b0254c13a3e4d4ced4edaa"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs",
+      "bytes": 15122,
+      "mode": 33188,
+      "sha256": "863f1c837308d64dd454dcb4135549f69299d38d9f307534eff832e9de1576c5"
+    }
+  ],
+  "after": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs",
+      "bytes": 12908,
+      "mode": 33152,
+      "sha256": "0f2bb1742f0c94e989a8253ec61bddcc8942f080edcf2309d15cb2fc8e147cfb"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.mjs",
+      "bytes": 19129,
+      "mode": 33152,
+      "sha256": "77c6eb9d98b63bca8c2170a6dd5d280f5c05706e4d516df8087aedd43593fb04"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs",
+      "bytes": 20309,
+      "mode": 33060,
+      "sha256": "b7ee67bc5fc5d7856b6a234fd78d95aa3e33480131c9d9252e9862dc3db54023"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.mjs",
+      "bytes": 1549,
+      "mode": 33188,
+      "sha256": "3231a4daaa0e9fd8526f5259ed232499304dcac6240c13f821ee1019393f2f57"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-bundled-inventory.test.mjs",
+      "bytes": 5809,
+      "mode": 33188,
+      "sha256": "96b7a87284cdf98df60e9911442a52793faadaa15d54de279d90c1943dc7294c"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-static-admission.mjs",
+      "bytes": 5380,
+      "mode": 33188,
+      "sha256": "0635b5f58a72a9670c066de5833004e559c2f3734583916a5d88acc5e42a9038"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "mode": 33261,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/process-cleanup.mjs",
+      "bytes": 7090,
+      "mode": 33188,
+      "sha256": "b3c0e97351034918a0efa502ea3e508af34f2b19f5b0254c13a3e4d4ced4edaa"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs",
+      "bytes": 15122,
+      "mode": 33188,
+      "sha256": "863f1c837308d64dd454dcb4135549f69299d38d9f307534eff832e9de1576c5"
+    }
+  ],
+  "unchanged": true,
+  "remainingPrivateFixtureRoots": [],
+  "log": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-tooling-final-gate.log",
+    "bytes": 2439,
+    "mode": 33152,
+    "sha256": "1c47c03e1e9565df90b40091c5925b571d4e461d6b9b6360537ea04a9d715481"
+  }
+}

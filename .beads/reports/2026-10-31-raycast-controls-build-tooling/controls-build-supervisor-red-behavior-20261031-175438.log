@@ -1,0 +1,62 @@
+(node:13095) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ a naturally closed root PID/PGID rebirth is never signaled (451.88675ms)
+✖ a live owned root is stopped only through its retained ChildProcess handle (432.74275ms)
+✖ a reused descendant PID with a different birth identity remains untouched (539.309334ms)
+✖ a current observed descendant is cleaned before waiting for root close timeout (441.463166ms)
+✖ stop, census, and close failures fail the receipt and preserve unknown temp contents (886.587375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3105.753333
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:310:1
+✖ a naturally closed root PID/PGID rebirth is never signaled (451.88675ms)
+  SyntaxError: The requested module 'node:path' does not provide an export named 'isAbsolute'
+      at SourceTextModule.link (node:internal/vm/module:209:17)
+      at async makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:294:3)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:311:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:317:1
+✖ a live owned root is stopped only through its retained ChildProcess handle (432.74275ms)
+  SyntaxError: The requested module 'node:path' does not provide an export named 'isAbsolute'
+      at SourceTextModule.link (node:internal/vm/module:209:17)
+      at async makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:294:3)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:318:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:325:1
+✖ a reused descendant PID with a different birth identity remains untouched (539.309334ms)
+  SyntaxError: The requested module 'node:path' does not provide an export named 'isAbsolute'
+      at SourceTextModule.link (node:internal/vm/module:209:17)
+      at async makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:294:3)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:326:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:332:1
+✖ a current observed descendant is cleaned before waiting for root close timeout (441.463166ms)
+  SyntaxError: The requested module 'node:path' does not provide an export named 'isAbsolute'
+      at SourceTextModule.link (node:internal/vm/module:209:17)
+      at async makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:294:3)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:333:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:340:1
+✖ stop, census, and close failures fail the receipt and preserve unknown temp contents (886.587375ms)
+  SyntaxError: The requested module 'node:path' does not provide an export named 'isAbsolute'
+      at SourceTextModule.link (node:internal/vm/module:209:17)
+      at async makeHarness (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:294:3)
+      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:341:23)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

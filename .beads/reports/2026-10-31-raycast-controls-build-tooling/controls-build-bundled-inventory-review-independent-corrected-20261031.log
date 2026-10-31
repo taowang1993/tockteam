@@ -1,0 +1,27 @@
+✔ static admission selects exactly the five regular direct bundle files (0.788417ms)
+✔ static admission rejects an extra directory (0.570167ms)
+✔ static admission rejects an extra symbolic link (0.138417ms)
+✔ static admission rejects an extra nested file (0.105625ms)
+✔ static admission rejects a traversal path (0.076333ms)
+✔ live inspection returns the current owned canonical bundle directory identity (0.871542ms)
+✔ live inspection rejects a symlink at the bundle root (2.451917ms)
+✔ live inspection rejects a symlink in the bundle directory ancestry (0.62675ms)
+✔ live inspection rejects a directory mode that differs from the pinned inventory (0.426208ms)
+✔ static admission rejects a missing bundle directory (0.08425ms)
+✔ static admission rejects a symbolic link at the bundle root (0.18225ms)
+✔ static admission rejects a non-directory bundle root (0.160833ms)
+✔ static admission rejects a duplicate entry (0.088291ms)
+✔ static admission rejects a missing digest (0.052ms)
+✔ static admission rejects a malformed digest (0.068ms)
+✔ static admission rejects an oversized file (0.165292ms)
+✔ static admission rejects a fractional size (0.079291ms)
+✔ static admission rejects a nonregular mode (0.076708ms)
+✔ static admission rejects a false regular-file claim (0.076625ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44.732625

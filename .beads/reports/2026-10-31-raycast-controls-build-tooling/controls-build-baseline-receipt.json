@@ -1,0 +1,13 @@
+{
+  "output": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-baseline.json.gz",
+  "sha256": "920d8a1ea11b45c951bfed35c311da3e4e1445952eff70ed0b5aaf4f9053e168",
+  "rawSha256": "a467edeaf1b32cc5d097eac786df948e42c8949ef1f5da15df79de425341d601",
+  "rawBytes": 82828970,
+  "head": "d229959ee2227cfeeefdb4339a98127fc86bb307",
+  "distEntries": 223,
+  "stageEntries": 292383,
+  "sourceArchive": {
+    "path": ".beads/reports/2026-10-30-raycast-command-nicknames-mac-build/inventories.json.gz",
+    "sha256": "fb98d25130adc5708cf953fabf4e16788a6e190297317330656347ac8595b970"
+  }
+}

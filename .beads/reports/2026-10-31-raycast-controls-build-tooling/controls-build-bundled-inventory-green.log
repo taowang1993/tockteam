@@ -1,0 +1,20 @@
+✔ static admission selects exactly the five regular direct bundle files (0.7065ms)
+✔ static admission rejects an extra directory (0.526ms)
+✔ static admission rejects an extra symbolic link (0.111916ms)
+✔ static admission rejects an extra nested file (0.092166ms)
+✔ static admission rejects a traversal path (0.069167ms)
+✔ static admission rejects a duplicate entry (0.099291ms)
+✔ static admission rejects a missing digest (0.055792ms)
+✔ static admission rejects a malformed digest (0.067417ms)
+✔ static admission rejects an oversized file (1.937417ms)
+✔ static admission rejects a fractional size (0.189459ms)
+✔ static admission rejects a nonregular mode (0.116833ms)
+✔ static admission rejects a false regular-file claim (0.120917ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38.519708

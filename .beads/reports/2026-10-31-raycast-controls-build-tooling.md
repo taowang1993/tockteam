@@ -1,0 +1,19 @@
+# Launcher Controls Build Tooling
+
+The current CPU build driver and supervisor are ready for a fresh owned before/build/after sequence. No build owner, phase or product build has started at this checkpoint. Product source and Git were clean at 10a52d5a6850b205157869ea22170bacccef2003. The next owner must bind the actual clean execution HEAD; this report commit changes evidence only.
+
+The previous nickname build's exact after-inventory was reconstructed from committed archives: 223 compiled entries, 292,383 stage entries, 82,828,970 raw bytes, SHA-256 a467edeaf1b32cc5d097eac786df948e42c8949ef1f5da15df79de425341d601. The working gzip is pinned 920d8a1ea11b45c951bfed35c311da3e4e1445952eff70ed0b5aaf4f9053e168. It is not duplicated here; controls-build-baseline-receipt.json records its source chain. The existing nickname archive verifier passed all 31 artifact pins before reconstruction.
+
+Total confirmed tooling findings: **3, all P2 and fixed**. Remaining confirmed findings: **0**. Parent and independent reviews applied simplification, security/hardening and performance references.
+
+1. **P2 — Retired process-group signal.** The inherited stop helper sent a negative-PGID signal after actual child close. The new supervisor uses the retained live child handle, checks each observed descendant's fresh birth before a positive signal, drains before waiting for close, and refuses cleanup success for unknown group actors. The unchanged historical helper is tracked separately in .12.2. Original final-harness result: 5 failures out of 9; fixed and independent: 9/9 each.
+2. **P2 — Nonregular descendants omitted.** The first static inspector selected only rows with hashes, hiding extra directories or symbolic links. The pure helper now checks all descendants and exactly five regular direct files with bounded sizes and hashes. RED 2/12 became 12/12.
+3. **P2 — Bundle root omitted.** The next guard ignored the bundle directory node itself. It now requires one real directory entry and checks current UID, mode, canonical path and stable directory identity before/after reading. RED 3/15 became 19/19, including four fresh private directory/symlink cases; independent 19/19.
+
+The final parent command selected exactly two inspected tooling files on staged Node24.20.0 with concurrency4 and VM modules. It passed 28/28, with nine tool/Node/helper pins unchanged and zero remaining private test directories. Exact command, environment, pins and log hash are in controls-build-tooling-final-gate.json. Independent raw logs are preserved alongside it. The VM's process, census, signal, filesystem and timer effects are simulated; the real proof helper is stubbed. Timer cancellation is source-inspected. Real monitored phase behavior is not proved by these unit checks.
+
+All intermediate failures are retained unchanged: early VM setup failures, earlier adapted-source failures, the expanded fixture's OOM (removed unnecessary 292,383-entry fake stage data), and an independent command's wrong-working-directory exit 127. These are not successful gates. The final small VM fixture and private directory checks pass without real process/PID probes.
+
+The driver compares the full current dist and stage against the prior inventory before output mutation, freezes tracked source and tests, uses a single-use build admission, and checks source/stage/Node again afterward. The static inspector reads only the three fixed bundled artifacts through public checked readers; it does not load extension modules or renew execution approvals. Dependency trees are not sealed, so no reproducibility claim follows.
+
+This is preparation for tockteam-qwzg.10.5.12.1. The parent .10.5.12, all 37 groups / 131 clauses / 3 exclusions plus approved controls, the 735.324 ms restoration pause, guarded app/native/screenshot/installed/provider/release/human gates remain open.

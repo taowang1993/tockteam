@@ -1,0 +1,30 @@
+node:internal/crypto/hash:102
+    validateString(algorithm, 'algorithm');
+    ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "algorithm" argument must be of type string. Received an instance of Buffer
+    at new Hash (node:internal/crypto/hash:102:5)
+    at createHash (node:crypto:146:10)
+    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:22:14
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.20.0
+✖ /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs (28.116875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31.318542
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:1:1
+✖ /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs (28.116875ms)
+  'test failed'

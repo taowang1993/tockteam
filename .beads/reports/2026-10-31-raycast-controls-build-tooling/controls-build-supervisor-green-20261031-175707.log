@@ -1,0 +1,70 @@
+(node:13338) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ a naturally closed root with no new group rows is never signaled (568.778208ms)
+✔ a reused root PID in the old PGID is unowned and prevents cleanup success (419.212166ms)
+✖ a live owned root is stopped only through its retained ChildProcess handle (512.703459ms)
+✖ a reused descendant PID with a different birth identity remains untouched (622.597041ms)
+✔ a current observed descendant is cleaned before waiting for root close timeout (442.527417ms)
+✔ an unobserved same-group row is reported as unowned and prevents cleanup success (444.650542ms)
+✔ stop, census, and close failures fail the receipt and preserve unknown temp contents (3721.552666ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7140.444042
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:312:1
+✖ a naturally closed root with no new group rows is never signaled (568.778208ms)
+  AssertionError [ERR_ASSERTION]: {"phase":"before","startedAt":"2026-10-31T09:57:08.452Z","node":"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node","driver":"/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs","work":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture","owner":{"path":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture","dev":101,"ino":202,"uid":1000,"head":"d229959ee2227cfeeefdb4339a98127fc86bb307"},"homePreserved":true,"preflightCensusPassed":true,"tmp":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture/before-tmp.noindex-41000-1793440628453","tmpIdentity":{"path":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture/before-tmp.noindex-41000-1793440628453","dev":300,"ino":71,"uid":1000},"rootPid":42000,"childTerminal":{"code":0,"signal":null},"childClosed":true,"observed":[{"pid":42000,"parent":41000,"group":42000,"birth":"Mon Oct 31 17:00:00 2026","command":"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs before"}],"remainingOwned":[],"unownedMarkerMatches":[],"unownedGroupMatches":[],"finalCensusPassed":true,"processCleanupPassed":true,"tmpCleanup":{"removed":false,"failure":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n"},"cleanupPassed":false,"cleanupFinishedAt":"2026-10-31T09:57:08.549Z","terminal":{"code":0,"signal":null},"checkPassed":true,"terminalInspectionPassed":true,"failures":[{"stage":"temporary-cleanup","error":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n"}],"endedAt":"2026-10-31T09:57:08.549Z"}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:316:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:328:1
+✖ a live owned root is stopped only through its retained ChildProcess handle (512.703459ms)
+  AssertionError [ERR_ASSERTION]: {"phase":"before","startedAt":"2026-10-31T09:57:09.404Z","node":"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node","driver":"/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs","work":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture","owner":{"path":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture","dev":101,"ino":202,"uid":1000,"head":"d229959ee2227cfeeefdb4339a98127fc86bb307"},"homePreserved":true,"preflightCensusPassed":true,"tmp":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture/before-tmp.noindex-41000-1793440629404","tmpIdentity":{"path":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture/before-tmp.noindex-41000-1793440629404","dev":300,"ino":71,"uid":1000},"rootPid":42000,"childTerminal":{"code":0,"signal":null},"childClosed":true,"observed":[{"pid":42000,"parent":41000,"group":42000,"birth":"Mon Oct 31 17:00:00 2026","command":"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs before"}],"remainingOwned":[],"unownedMarkerMatches":[],"unownedGroupMatches":[],"finalCensusPassed":true,"processCleanupPassed":true,"tmpCleanup":{"removed":false,"failure":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n"},"cleanupPassed":false,"cleanupFinishedAt":"2026-10-31T09:57:09.481Z","terminal":{"code":0,"signal":null},"checkPassed":true,"terminalInspectionPassed":true,"failures":[{"stage":"temporary-cleanup","error":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n"}],"endedAt":"2026-10-31T09:57:09.481Z"}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:333:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:336:1
+✖ a reused descendant PID with a different birth identity remains untouched (622.597041ms)
+  AssertionError [ERR_ASSERTION]: {"phase":"before","startedAt":"2026-10-31T09:57:10.004Z","node":"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node","driver":"/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs","work":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture","owner":{"path":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture","dev":101,"ino":202,"uid":1000,"head":"d229959ee2227cfeeefdb4339a98127fc86bb307"},"homePreserved":true,"preflightCensusPassed":true,"tmp":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture/before-tmp.noindex-41000-1793440630004","tmpIdentity":{"path":"/Users/taowang/projects/tockteam/.cache/raycast-controls-build.noindex-fixture/before-tmp.noindex-41000-1793440630004","dev":300,"ino":71,"uid":1000},"rootPid":42000,"childTerminal":{"code":0,"signal":null},"childClosed":true,"observed":[{"pid":42000,"parent":41000,"group":42000,"birth":"Mon Oct 31 17:00:00 2026","command":"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-driver.mjs before"},{"pid":42001,"parent":42000,"group":42000,"birth":"Mon Oct 31 17:00:01 2026","command":"/fake/descendant --owned"}],"remainingOwned":[],"unownedMarkerMatches":[],"unownedGroupMatches":[],"finalCensusPassed":true,"processCleanupPassed":true,"tmpCleanup":{"removed":false,"failure":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n"},"cleanupPassed":false,"cleanupFinishedAt":"2026-10-31T09:57:10.104Z","terminal":{"code":0,"signal":null},"checkPassed":true,"terminalInspectionPassed":true,"failures":[{"stage":"temporary-cleanup","error":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n"}],"endedAt":"2026-10-31T09:57:10.104Z"}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:340:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

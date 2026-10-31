@@ -1,0 +1,216 @@
+{
+  "head": "10a52d5a6850b205157869ea22170bacccef2003",
+  "scope": "Finite reviewed pre-execution tooling; not a product build",
+  "compiledOutputsTouched": false,
+  "stageTouched": false,
+  "ownerCreated": false,
+  "buildStarted": false,
+  "tools": {
+    "controls-build-driver.mjs": "0f2bb1742f0c94e989a8253ec61bddcc8942f080edcf2309d15cb2fc8e147cfb",
+    "controls-build-supervisor.mjs": "77c6eb9d98b63bca8c2170a6dd5d280f5c05706e4d516df8087aedd43593fb04",
+    "controls-build-supervisor.test.mjs": "b7ee67bc5fc5d7856b6a234fd78d95aa3e33480131c9d9252e9862dc3db54023",
+    "controls-build-bundled-inventory.mjs": "3231a4daaa0e9fd8526f5259ed232499304dcac6240c13f821ee1019393f2f57",
+    "controls-build-bundled-inventory.test.mjs": "96b7a87284cdf98df60e9911442a52793faadaa15d54de279d90c1943dc7294c",
+    "controls-build-static-admission.mjs": "0635b5f58a72a9670c066de5833004e559c2f3734583916a5d88acc5e42a9038"
+  },
+  "baseline": {
+    "output": "/Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-baseline.json.gz",
+    "sha256": "920d8a1ea11b45c951bfed35c311da3e4e1445952eff70ed0b5aaf4f9053e168",
+    "rawSha256": "a467edeaf1b32cc5d097eac786df948e42c8949ef1f5da15df79de425341d601",
+    "rawBytes": 82828970,
+    "head": "d229959ee2227cfeeefdb4339a98127fc86bb307",
+    "distEntries": 223,
+    "stageEntries": 292383,
+    "sourceArchive": {
+      "path": ".beads/reports/2026-10-30-raycast-command-nicknames-mac-build/inventories.json.gz",
+      "sha256": "fb98d25130adc5708cf953fabf4e16788a6e190297317330656347ac8595b970"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "controls-build-baseline-receipt.json",
+      "bytes": 595,
+      "sha256": "10ca866239207ad33ef63a3cf4e6f39ed351226028ed6e313f571c5fe2a6fefe"
+    },
+    {
+      "path": "controls-build-bundled-inventory-before-guard.mjs",
+      "bytes": 764,
+      "sha256": "413e43e1c661912dcc6454dcc37ed302c78f6488913b958438b5d4c99413f711"
+    },
+    {
+      "path": "controls-build-bundled-inventory-before-root.mjs",
+      "bytes": 748,
+      "sha256": "113c8792094931404682ec658760233fa8f6914de1f96cc342041cef0b3e6ba5"
+    },
+    {
+      "path": "controls-build-bundled-inventory-final-green.log",
+      "bytes": 1426,
+      "sha256": "f1a41b67f116c999635b41981af8a7f8df9a1289cae7071aab45f6e847603ee6"
+    },
+    {
+      "path": "controls-build-bundled-inventory-green.log",
+      "bytes": 875,
+      "sha256": "f82b9f17f0723e6e9878a57e96f97636132cc96a050fa3ffee2cf6f28c0e8f4f"
+    },
+    {
+      "path": "controls-build-bundled-inventory-red.log",
+      "bytes": 2732,
+      "sha256": "f07c46ae2cedc137cc79a960cdc3a48186efc095d79279c5506a7aa286a379e9"
+    },
+    {
+      "path": "controls-build-bundled-inventory-review-independent-20261031.log",
+      "bytes": 63,
+      "sha256": "f09776acd48a32df7ae75dccc34e1f39556c13297bad31c5bfab6d0ce930563b"
+    },
+    {
+      "path": "controls-build-bundled-inventory-review-independent-corrected-20261031.log",
+      "bytes": 1433,
+      "sha256": "bb0e5fa7076c0d27229d664b9ef0a55755c1a7049881618e6c6497015ea3164b"
+    },
+    {
+      "path": "controls-build-bundled-inventory-root-green.log",
+      "bytes": 1090,
+      "sha256": "74ea6f15abad38646b1f6b4688450d51bc28a1f30e4ffa53cf64a6be7d60c5cb"
+    },
+    {
+      "path": "controls-build-bundled-inventory-root-red.log",
+      "bytes": 3883,
+      "sha256": "ef7b63925dc74cc2b4e4e4966036e919ee16c205a4d390cf55cc8909e74d8a7b"
+    },
+    {
+      "path": "controls-build-bundled-inventory.mjs",
+      "bytes": 1549,
+      "sha256": "3231a4daaa0e9fd8526f5259ed232499304dcac6240c13f821ee1019393f2f57"
+    },
+    {
+      "path": "controls-build-bundled-inventory.test.mjs",
+      "bytes": 5809,
+      "sha256": "96b7a87284cdf98df60e9911442a52793faadaa15d54de279d90c1943dc7294c"
+    },
+    {
+      "path": "controls-build-driver.mjs",
+      "bytes": 12908,
+      "sha256": "0f2bb1742f0c94e989a8253ec61bddcc8942f080edcf2309d15cb2fc8e147cfb"
+    },
+    {
+      "path": "controls-build-static-admission.mjs",
+      "bytes": 5380,
+      "sha256": "0635b5f58a72a9670c066de5833004e559c2f3734583916a5d88acc5e42a9038"
+    },
+    {
+      "path": "controls-build-supervisor-before-cleanup.mjs",
+      "bytes": 18323,
+      "sha256": "a12fd01ab8079a72374501242aee3cd38b15f65035e4f892d6a3b2af17eaef47"
+    },
+    {
+      "path": "controls-build-supervisor-final-original-red.log",
+      "bytes": 5446,
+      "sha256": "92e9d1cb2c2fd2d84beb75f8fa2b18851abd065e473e630eec07c89766213cd0"
+    },
+    {
+      "path": "controls-build-supervisor-green-20261031-175650.log",
+      "bytes": 3102,
+      "sha256": "3f87ce6695511aeeace106af30c1921fece9babf52a6978d2ad47070d85bd8a4"
+    },
+    {
+      "path": "controls-build-supervisor-green-20261031-175707.log",
+      "bytes": 8366,
+      "sha256": "f1f64aa097c94c2ab02221d788dcd47d31a03223ee0cf76eeeff0ef7c5e41c73"
+    },
+    {
+      "path": "controls-build-supervisor-green-20261031-175747.log",
+      "bytes": 952,
+      "sha256": "698c70202f443225d0acb6f98e71c924e1e84373d5136cc968e46e0dd8b77355"
+    },
+    {
+      "path": "controls-build-supervisor-green-20261031-180027.log",
+      "bytes": 5825,
+      "sha256": "4cdbadfa3b66698ffe593c96bfc26911656868ace438cfacc4d7fed062f6b350"
+    },
+    {
+      "path": "controls-build-supervisor-green-20261031-180139.log",
+      "bytes": 1119,
+      "sha256": "1359aec5d1f3fdbe839dade1840b285c3d6d9cc44fabb1f0bbd17390b9718965"
+    },
+    {
+      "path": "controls-build-supervisor-green-20261031-180202.log",
+      "bytes": 1117,
+      "sha256": "365f4483e71f437dbe5a02456d2a4acbc31d1e537b3d57f2929406289d11751d"
+    },
+    {
+      "path": "controls-build-supervisor-green7-baseline.mjs",
+      "bytes": 22677,
+      "sha256": "27dd80a9f7dd87f1cce5d68faa7a6d8a7f820b748efa49487160016f3c6d0124"
+    },
+    {
+      "path": "controls-build-supervisor-independent-review-20261031.log",
+      "bytes": 1117,
+      "sha256": "3005fba698f694f8c867efed141118f88b3ae2fb7285eb9affc3bcfdf5e38207"
+    },
+    {
+      "path": "controls-build-supervisor-red-20261031-175327.log",
+      "bytes": 1377,
+      "sha256": "43581c6bf66784bf21b4cc4b6247fb668b714c47ab4d3a52a90e1c0b08fe4be0"
+    },
+    {
+      "path": "controls-build-supervisor-red-behavior-20261031-175340.log",
+      "bytes": 1099,
+      "sha256": "3e554331fd1fc2972260f9a883c30ad7238a209cb15702b18cdde66963b66d54"
+    },
+    {
+      "path": "controls-build-supervisor-red-behavior-20261031-175351.log",
+      "bytes": 6638,
+      "sha256": "5d2984492c63379005c18a8f99d5f71b66a452cb7e9571d0f55959c0068898b0"
+    },
+    {
+      "path": "controls-build-supervisor-red-behavior-20261031-175438.log",
+      "bytes": 4581,
+      "sha256": "19fd83df571348eae6a3a0f7e848ade93ee3e98716654a0c54105a1750d6e579"
+    },
+    {
+      "path": "controls-build-supervisor-red-behavior-20261031-175452.log",
+      "bytes": 4086,
+      "sha256": "04d194802743dd19d4ae37b1ef13f4c132f67992d0566c7ad8febdf58c38b1fc"
+    },
+    {
+      "path": "controls-build-supervisor-red-behavior-20261031-175526.log",
+      "bytes": 4966,
+      "sha256": "31286121d19214af41d1e21c88800ecba428e10f57417c1631e9f969d3ab6248"
+    },
+    {
+      "path": "controls-build-supervisor-red-harness.mjs",
+      "bytes": 21847,
+      "sha256": "6339ea1820d7c592a3d6ee265046b84517130379bf50087097aa89171c6411ce"
+    },
+    {
+      "path": "controls-build-supervisor.mjs",
+      "bytes": 19129,
+      "sha256": "77c6eb9d98b63bca8c2170a6dd5d280f5c05706e4d516df8087aedd43593fb04"
+    },
+    {
+      "path": "controls-build-supervisor.test.mjs",
+      "bytes": 20309,
+      "sha256": "b7ee67bc5fc5d7856b6a234fd78d95aa3e33480131c9d9252e9862dc3db54023"
+    },
+    {
+      "path": "controls-build-tooling-final-gate.json",
+      "bytes": 5310,
+      "sha256": "75129cf12e64b93d365199204c227044b963a4bef6a2af18815134e003e2cf55"
+    },
+    {
+      "path": "controls-build-tooling-final-gate.log",
+      "bytes": 2439,
+      "sha256": "1c47c03e1e9565df90b40091c5925b571d4e461d6b9b6360537ea04a9d715481"
+    },
+    {
+      "path": "review.json",
+      "bytes": 1830,
+      "sha256": "aa0ca8403efbeb0d11f15538438bd945660aa00aa230a4660cb12722b17a7742"
+    }
+  ],
+  "report": {
+    "path": "../2026-10-31-raycast-controls-build-tooling.md",
+    "bytes": 3870,
+    "sha256": "ce5b4b32572a221203fbbaad3aaf3c9ce7c74b1a64e3a7c13935cb6dd565d6a3"
+  }
+}

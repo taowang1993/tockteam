@@ -1,0 +1,19 @@
+(node:13801) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a naturally closed root with no new group rows is never signaled (8.90025ms)
+✔ a reused root PID in the old PGID is unowned and prevents cleanup success (1.370333ms)
+✔ a live owned root is stopped only through its retained ChildProcess handle (1.191792ms)
+✔ a reused descendant PID with a different birth identity remains untouched (1.112458ms)
+✔ a descendant replaced after the ownership snapshot is not signaled by stale PID (1.093667ms)
+✔ a birth-matched descendant is stopped and reaches verified cleanup (1.015791ms)
+✔ a current observed descendant is cleaned before waiting for root close timeout (1.366958ms)
+✔ an unobserved same-group row is reported as unowned and prevents cleanup success (1.414083ms)
+✔ stop, census, and close failures fail the receipt and preserve unknown temp contents (4.653125ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.006709

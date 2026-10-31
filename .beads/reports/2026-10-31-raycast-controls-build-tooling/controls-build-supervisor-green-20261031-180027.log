@@ -1,0 +1,57 @@
+
+<--- Last few GCs --->
+
+[13688:0xb6080c000]    10354 ms: Scavenge (interleaved) 4071.5 (4098.8) -> 4071.1 (4109.3) MB, pooled: 0 MB, 3.96 / 0.00 ms  (average mu = 0.232, current mu = 0.178) allocation failure; 
+[13688:0xb6080c000]    11529 ms: Mark-Compact 4078.2 (4109.5) -> 4072.1 (4115.2) MB, pooled: 0 MB, 1169.50 / 0.00 ms  (average mu = 0.110, current mu = 0.023) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x100701e58 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+ 2: 0x1009808e0 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+ 3: 0x100bdfd94 v8::internal::Heap::stack() [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+ 4: 0x100be3168 v8::internal::Heap::HasLowYoungGenerationAllocationRate() [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+ 5: 0x100bf435c v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags)::$_1::operator()() const [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+ 6: 0x100bf3c30 void heap::base::Stack::SetMarkerAndCallbackImpl<v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags)::$_1>(heap::base::Stack*, void*, void const*) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+ 7: 0x1015ba440 PushAllRegistersAndIterateStack [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+ 8: 0x100bdda98 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+ 9: 0x100bd27a4 v8::internal::HeapAllocator::AllocateRawWithRetryOrFailSlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+10: 0x100bb3e84 v8::internal::Factory::NewFillerObject(int, v8::internal::AllocationAlignment, v8::internal::AllocationType, v8::internal::AllocationOrigin) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+11: 0x1010432e8 v8::internal::Runtime_AllocateInYoungGeneration(int, unsigned long*, v8::internal::Isolate*) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+12: 0x1016aa5dc Builtins_WasmCEntry [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+13: 0x1016aaa24 Builtins_StringAdd_CheckNone [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+14: 0x1246b0194 
+15: 0x1246bbc08 
+16: 0x1246eb438 
+17: 0x10160cbec Builtins_InterpreterEntryTrampoline [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+18: 0x10164b7e8 Builtins_AsyncFunctionAwaitResolveClosure [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+19: 0x101720e58 Builtins_PromiseFulfillReactionJob [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+20: 0x10163abd0 Builtins_RunMicrotasks [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+21: 0x10160a7b0 Builtins_JSRunMicrotasksEntry [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+22: 0x100b23f70 v8::internal::(anonymous namespace)::Invoke(v8::internal::Isolate*, v8::internal::(anonymous namespace)::InvokeParams const&) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+23: 0x100b247e4 v8::internal::(anonymous namespace)::InvokeWithTryCatch(v8::internal::Isolate*, v8::internal::(anonymous namespace)::InvokeParams const&) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+24: 0x100b24920 v8::internal::Execution::TryRunMicrotasks(v8::internal::Isolate*, v8::internal::MicrotaskQueue*) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+25: 0x100b536c4 v8::internal::MicrotaskQueue::RunMicrotasks(v8::internal::Isolate*) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+26: 0x100b54024 v8::internal::MicrotaskQueue::PerformCheckpoint(v8::Isolate*) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+27: 0x1005df0b8 node::InternalCallbackScope::Close() [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+28: 0x1005dea90 node::InternalCallbackScope::~InternalCallbackScope() [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+29: 0x1006aa5e8 node::StartExecution(node::Environment*, std::__1::function<v8::MaybeLocal<v8::Value> (node::StartExecutionCallbackInfoWithModule const&)>) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+30: 0x1005e58a0 node::LoadEnvironment(node::Environment*, std::__1::function<v8::MaybeLocal<v8::Value> (node::StartExecutionCallbackInfoWithModule const&)>, std::__1::function<void (node::Environment*, v8::Local<v8::Value>, v8::Local<v8::Value>)>) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+31: 0x10075d04c node::NodeMainInstance::Run() [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+32: 0x1006ae538 node::Start(int, char**) [/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node]
+33: 0x184cb84e4 start [/usr/lib/dyld]
+✖ /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs (11610.532625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11614.034625
+
+✖ failing tests:
+
+test at ../../Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs:1:1
+✖ /Users/taowang/Documents/Codex/2026-10-31/read/work/controls-build-supervisor.test.mjs (11610.532625ms)
+  'test failed'
