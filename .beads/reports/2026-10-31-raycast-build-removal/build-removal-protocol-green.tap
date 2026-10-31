@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: version two removal requests snapshot the creator-admitted actor pin
+ok 1 - version two removal requests snapshot the creator-admitted actor pin
+  ---
+  duration_ms: 0.940208
+  type: 'test'
+  ...
+# Subtest: removal limit snapshot has exact bounded fields and freezes a detached copy
+ok 2 - removal limit snapshot has exact bounded fields and freezes a detached copy
+  ---
+  duration_ms: 0.828083
+  type: 'test'
+  ...
+# Subtest: v1 read requests remain valid only in the existing contract and v2 remove is operation-specific
+ok 3 - v1 read requests remain valid only in the existing contract and v2 remove is operation-specific
+  ---
+  duration_ms: 0.199709
+  type: 'test'
+  ...
+# Subtest: removal requests reject malformed schemas, identities, correlations and bounds
+ok 4 - removal requests reject malformed schemas, identities, correlations and bounds
+  ---
+  duration_ms: 0.425083
+  type: 'test'
+  ...
+# Subtest: request data accessors and sparse actor-file arrays are rejected without running getters
+ok 5 - request data accessors and sparse actor-file arrays are rejected without running getters
+  ---
+  duration_ms: 0.13325
+  type: 'test'
+  ...
+# Subtest: removal response confirms exactly the selected request, actor and expected PID
+ok 6 - removal response confirms exactly the selected request, actor and expected PID
+  ---
+  duration_ms: 0.193916
+  type: 'test'
+  ...
+# Subtest: v2 remove requests and confirmations use the existing bounded frame codec
+ok 7 - v2 remove requests and confirmations use the existing bounded frame codec
+  ---
+  duration_ms: 0.337
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61.136917

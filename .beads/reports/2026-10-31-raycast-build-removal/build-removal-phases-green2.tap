@@ -1,0 +1,207 @@
+TAP version 13
+# Subtest: a recovery-removal guard begins from the original running admission before any move
+ok 1 - a recovery-removal guard begins from the original running admission before any move
+  ---
+  duration_ms: 102.027833
+  type: 'test'
+  ...
+# Subtest: phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+not ok 2 - phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+  ---
+  duration_ms: 115.528416
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-phases.test.ts:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    repeating the current phase returns its bound admission
+    
+    ... Skipped lines
+    {
+      actor: {
+        id: '00000000000000000000000000000008',
+        phase: 'running',
+        pid: 45678
+      },
+      assertCurrent: [Function: assertCurrent],
+      claimantPid: 76728,
+      info: {
+        command: 'build',
+        createdAt: 1793403025067,
+        digest: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        id: '00000000000000000000000000000005',
+        ownerPid: 76728,
+        title: 'Removal Phase Fixture',
+        workspace: '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-recovery-removal-phases-bOl5qY/temporary/tockteam-raycast-quarantine-v1-00000000000000000000000000000005-00000000000000000000000000000008/workspace'
+      },
+      pin: {
+        activityDigest: '4c9b96c073b634fe06d6fc6b234bdc503be1eee2f335d93eb5d471404851f7ad',
+        actorDirectory: {
+          birth: '1793403025096131853',
+          dev: '16777234',
+          ino: '519683521',
+          mode: '16832',
+          uid: '501'
+        },
+        base: {
+          id: '00000000000000000000000000000005',
+          namespaceDigest: '13b632f660fbbaf61a5316e8e4cd430637944e467dc3db44648c1f6c9c43ce1e',
+          recordDigest: '4279a668ed0b2b76a42c3777210fb9e1819a7e5fd8ac785f86637dbfc8d648b5',
+          root: {
+            birth: '1793403025071628997',
+            dev: '16777234',
+            ino: '519683515',
+            mode: '16832',
+            uid: '501'
+          }
+        },
+        claim: {
+          birth: '1793403025096229979',
+          changed: '1793403025096287480',
+          dev: '16777234',
+          ino: '519683522',
+          mode: '33152',
+          modified: '1793403025096287480',
+          nlink: '1',
+          size: '747',
+          uid: '501'
+        },
+        evidenceDigest: '621fd5724b9dfeff92d5d7a695cdb91cd44cfefacbd04bd27605ef706ce5e5f5',
+    ...}
+    
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: marker-last removal verifies the original marker before each caller-owned phase
+not ok 3 - marker-last removal verifies the original marker before each caller-owned phase
+  ---
+  duration_ms: 124.800041
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-phases.test.ts:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Values have same structure but are not reference-equal:
+    
+    {
+      path: '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-recovery-removal-phases-SQwatz/temporary/tockteam-raycast-quarantine-v1-00000000000000000000000000000009-0000000000000000000000000000000c/workspace/.tockteam-build-workspace.json',
+      proof: {
+        birth: '1793403025187589620',
+        changed: '1793403025187642246',
+        dev: '16777234',
+        ino: '519683536',
+        mode: '33152',
+        modified: '1793403025187642246',
+        nlink: '1',
+        size: '735',
+        uid: '501'
+      }
+    }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    path: '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-recovery-removal-phases-SQwatz/temporary/tockteam-raycast-quarantine-v1-00000000000000000000000000000009-0000000000000000000000000000000c/workspace/.tockteam-build-workspace.json'
+    proof:
+      dev: '16777234'
+      ino: '519683536'
+      birth: '1793403025187589620'
+      uid: '501'
+      mode: '33152'
+      nlink: '1'
+      size: '735'
+      modified: '1793403025187642246'
+      changed: '1793403025187642246'
+  actual:
+    path: '/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-recovery-removal-phases-SQwatz/temporary/tockteam-raycast-quarantine-v1-00000000000000000000000000000009-0000000000000000000000000000000c/workspace/.tockteam-build-workspace.json'
+    proof:
+      dev: '16777234'
+      ino: '519683536'
+      birth: '1793403025187589620'
+      uid: '501'
+      mode: '33152'
+      nlink: '1'
+      size: '735'
+      modified: '1793403025187642246'
+      changed: '1793403025187642246'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-phases.test.ts:85:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: each phase rejects skips, stale original snapshots, and copied or foreign admissions
+not ok 4 - each phase rejects skips, stale original snapshots, and copied or foreign admissions
+  ---
+  duration_ms: 95.265292
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-phases.test.ts:96:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-phases.test.ts:108:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: a nonempty or replaced quarantine parent and a forged placement proof are refused
+ok 5 - a nonempty or replaced quarantine parent and a forged placement proof are refused
+  ---
+  duration_ms: 151.925542
+  type: 'test'
+  ...
+# Subtest: initial guard cannot infer an already moved root, and original path reappearance is refused
+ok 6 - initial guard cannot infer an already moved root, and original path reappearance is refused
+  ---
+  duration_ms: 91.815917
+  type: 'test'
+  ...
+# Subtest: extra entries block empty and parent-removed confirmations without being touched
+not ok 7 - extra entries block empty and parent-removed confirmations without being touched
+  ---
+  duration_ms: 123.294416
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-phases.test.ts:144:1'
+  failureType: 'testCodeFailure'
+  error: 'Build workspace ownership changed or is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    guarded (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:55:88)
+    Object.parentRemoved (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:649:30)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-phases.test.ts:158:35)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+ok 8 - replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+  ---
+  duration_ms: 180.283667
+  type: 'test'
+  ...
+# Subtest: full original metadata remains pinned through moved and marker-ready phases
+ok 9 - full original metadata remains pinned through moved and marker-ready phases
+  ---
+  duration_ms: 90.191791
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 5
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1140.78725

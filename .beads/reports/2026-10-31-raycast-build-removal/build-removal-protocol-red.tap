@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: version two removal requests snapshot the creator-admitted actor pin
+not ok 1 - version two removal requests snapshot the creator-admitted actor pin
+  ---
+  duration_ms: 0.389333
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-protocol.test.ts:19:1'
+  failureType: 'testCodeFailure'
+  error: 'api.snapshotUserRaycastBuildRemovalRequest is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-protocol.test.ts:20:22)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.552709

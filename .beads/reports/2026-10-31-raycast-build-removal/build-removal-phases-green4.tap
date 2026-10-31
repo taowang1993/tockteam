@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: a recovery-removal guard begins from the original running admission before any move
+ok 1 - a recovery-removal guard begins from the original running admission before any move
+  ---
+  duration_ms: 106.015583
+  type: 'test'
+  ...
+# Subtest: phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+ok 2 - phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+  ---
+  duration_ms: 116.213
+  type: 'test'
+  ...
+# Subtest: marker-last removal verifies the original marker before each caller-owned phase
+ok 3 - marker-last removal verifies the original marker before each caller-owned phase
+  ---
+  duration_ms: 164.85
+  type: 'test'
+  ...
+# Subtest: each phase rejects skips, stale original snapshots, and copied or foreign admissions
+ok 4 - each phase rejects skips, stale original snapshots, and copied or foreign admissions
+  ---
+  duration_ms: 122.422084
+  type: 'test'
+  ...
+# Subtest: a nonempty or replaced quarantine parent and a forged placement proof are refused
+ok 5 - a nonempty or replaced quarantine parent and a forged placement proof are refused
+  ---
+  duration_ms: 157.938
+  type: 'test'
+  ...
+# Subtest: initial guard cannot infer an already moved root, and original path reappearance is refused
+ok 6 - initial guard cannot infer an already moved root, and original path reappearance is refused
+  ---
+  duration_ms: 89.47825
+  type: 'test'
+  ...
+# Subtest: extra entries block empty and parent-removed confirmations without being touched
+ok 7 - extra entries block empty and parent-removed confirmations without being touched
+  ---
+  duration_ms: 135.808125
+  type: 'test'
+  ...
+# Subtest: replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+ok 8 - replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+  ---
+  duration_ms: 186.126625
+  type: 'test'
+  ...
+# Subtest: full original metadata remains pinned through moved and marker-ready phases
+ok 9 - full original metadata remains pinned through moved and marker-ready phases
+  ---
+  duration_ms: 88.032041
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1231.194167

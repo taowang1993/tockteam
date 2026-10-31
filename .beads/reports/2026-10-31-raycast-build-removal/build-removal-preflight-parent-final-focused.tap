@@ -1,0 +1,311 @@
+TAP version 13
+# Subtest: every completed data directory is synced after its last unlink before its removal
+ok 1 - every completed data directory is synced after its last unlink before its removal
+  ---
+  duration_ms: 608.106666
+  type: 'test'
+  ...
+# Subtest: a creator removal guard accepts only its stopped actor after the exact source path is absent
+ok 2 - a creator removal guard accepts only its stopped actor after the exact source path is absent
+  ---
+  duration_ms: 258.069542
+  type: 'test'
+  ...
+# Subtest: removal proof is refused without a stopped actor and never changes caller files
+ok 3 - removal proof is refused without a stopped actor and never changes caller files
+  ---
+  duration_ms: 738.234041
+  type: 'test'
+  ...
+# Subtest: a present source directory or dangling source link is not proof of removal
+ok 4 - a present source directory or dangling source link is not proof of removal
+  ---
+  duration_ms: 480.022584
+  type: 'test'
+  ...
+# Subtest: a file at the original parent path is an unknown location, not an absent workspace
+ok 5 - a file at the original parent path is an unknown location, not an absent workspace
+  ---
+  duration_ms: 253.040333
+  type: 'test'
+  ...
+# Subtest: quarantine residue of any kind prevents removal confirmation and is preserved
+ok 6 - quarantine residue of any kind prevents removal confirmation and is preserved
+  ---
+  duration_ms: 729.066834
+  type: 'test'
+  ...
+# Subtest: original temporary parent identity is pinned through removal confirmation
+ok 7 - original temporary parent identity is pinned through removal confirmation
+  ---
+  duration_ms: 206.734375
+  type: 'test'
+  ...
+# Subtest: original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+ok 8 - original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+  ---
+  duration_ms: 840.861459
+  type: 'test'
+  ...
+# Subtest: a canceled claim cannot assert removal or allocate new evidence
+ok 9 - a canceled claim cannot assert removal or allocate new evidence
+  ---
+  duration_ms: 213.6745
+  type: 'test'
+  ...
+# Subtest: a creator can confirm a stopped operation preserved the original tree without a holding directory
+ok 10 - a creator can confirm a stopped operation preserved the original tree without a holding directory
+  ---
+  duration_ms: 136.933834
+  type: 'test'
+  ...
+# Subtest: preservation confirmation requires the original marker file identity and stopped actor
+ok 11 - preservation confirmation requires the original marker file identity and stopped actor
+  ---
+  duration_ms: 237.497417
+  type: 'test'
+  ...
+# Subtest: a valid v2 removed reply is insufficient while the original workspace remains present
+ok 12 - a valid v2 removed reply is insufficient while the original workspace remains present
+  ---
+  duration_ms: 311.47525
+  type: 'test'
+  ...
+# Subtest: v1 tags and mismatched v2 nonce, actor, or PID never confirm removal and still stop the owned handle
+ok 13 - v1 tags and mismatched v2 nonce, actor, or PID never confirm removal and still stop the owned handle
+  ---
+  duration_ms: 1077.156
+  type: 'test'
+  ...
+# Subtest: close before execution begins prevents launch and leaves the claim cancellable
+ok 14 - close before execution begins prevents launch and leaves the claim cancellable
+  ---
+  duration_ms: 123.765375
+  type: 'test'
+  ...
+# Subtest: uncertain started acknowledgement sends no removal request or not-started event
+ok 15 - uncertain started acknowledgement sends no removal request or not-started event
+  ---
+  duration_ms: 235.955459
+  type: 'test'
+  ...
+# Subtest: failed stop retains the same fake handle for close retry without admitting another removal
+ok 16 - failed stop retains the same fake handle for close retry without admitting another removal
+  ---
+  duration_ms: 267.654792
+  type: 'test'
+  ...
+# Subtest: cancel waits for the retained stop, closes pipes, and leaves actor evidence terminal
+ok 17 - cancel waits for the retained stop, closes pipes, and leaves actor evidence terminal
+  ---
+  duration_ms: 260.118042
+  type: 'test'
+  ...
+# Subtest: source reappearance during asynchronous stop invalidates the removed reply and preserves the canary
+ok 18 - source reappearance during asynchronous stop invalidates the removed reply and preserves the canary
+  ---
+  duration_ms: 266.248625
+  type: 'test'
+  ...
+# Subtest: a recovery-removal guard begins from the original running admission before any move
+ok 19 - a recovery-removal guard begins from the original running admission before any move
+  ---
+  duration_ms: 222.504792
+  type: 'test'
+  ...
+# Subtest: phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+ok 20 - phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+  ---
+  duration_ms: 261.7495
+  type: 'test'
+  ...
+# Subtest: marker-last removal verifies the original marker before each caller-owned phase
+ok 21 - marker-last removal verifies the original marker before each caller-owned phase
+  ---
+  duration_ms: 319.532042
+  type: 'test'
+  ...
+# Subtest: each phase rejects skips, stale original snapshots, and copied or foreign admissions
+ok 22 - each phase rejects skips, stale original snapshots, and copied or foreign admissions
+  ---
+  duration_ms: 266.911833
+  type: 'test'
+  ...
+# Subtest: a nonempty or replaced quarantine parent and a forged placement proof are refused
+ok 23 - a nonempty or replaced quarantine parent and a forged placement proof are refused
+  ---
+  duration_ms: 361.375542
+  type: 'test'
+  ...
+# Subtest: initial guard cannot infer an already moved root, and original path reappearance is refused
+ok 24 - initial guard cannot infer an already moved root, and original path reappearance is refused
+  ---
+  duration_ms: 243.36475
+  type: 'test'
+  ...
+# Subtest: extra entries block empty and parent-removed confirmations without being touched
+ok 25 - extra entries block empty and parent-removed confirmations without being touched
+  ---
+  duration_ms: 269.168833
+  type: 'test'
+  ...
+# Subtest: replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+ok 26 - replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+  ---
+  duration_ms: 444.781
+  type: 'test'
+  ...
+# Subtest: full original metadata remains pinned through moved and marker-ready phases
+ok 27 - full original metadata remains pinned through moved and marker-ready phases
+  ---
+  duration_ms: 166.615208
+  type: 'test'
+  ...
+# Subtest: byte-identical entry, claim, and actor-file replacements do not inherit the removal guard
+ok 28 - byte-identical entry, claim, and actor-file replacements do not inherit the removal guard
+  ---
+  duration_ms: 517.697458
+  type: 'test'
+  ...
+# Subtest: a known entry limit preserves the original tree before any holding-directory creation or move
+ok 29 - a known entry limit preserves the original tree before any holding-directory creation or move
+  ---
+  duration_ms: 378.613625
+  type: 'test'
+  ...
+# Subtest: byte, depth, directory, path and entry caps preserve private workspaces before holding creation
+    # Subtest: bytes limit
+    ok 1 - bytes limit
+      ---
+      duration_ms: 369.602416
+      type: 'test'
+      ...
+    # Subtest: depth limit
+    ok 2 - depth limit
+      ---
+      duration_ms: 368.09275
+      type: 'test'
+      ...
+    # Subtest: directories limit
+    ok 3 - directories limit
+      ---
+      duration_ms: 361.5375
+      type: 'test'
+      ...
+    # Subtest: path bytes limit
+    ok 4 - path bytes limit
+      ---
+      duration_ms: 346.970375
+      type: 'test'
+      ...
+    # Subtest: entries limit
+    ok 5 - entries limit
+      ---
+      duration_ms: 350.271792
+      type: 'test'
+      ...
+    1..5
+ok 30 - byte, depth, directory, path and entry caps preserve private workspaces before holding creation
+  ---
+  duration_ms: 1797.422584
+  type: 'test'
+  ...
+# Subtest: version two removal requests snapshot the creator-admitted actor pin
+ok 31 - version two removal requests snapshot the creator-admitted actor pin
+  ---
+  duration_ms: 0.870709
+  type: 'test'
+  ...
+# Subtest: removal limit snapshot has exact bounded fields and freezes a detached copy
+ok 32 - removal limit snapshot has exact bounded fields and freezes a detached copy
+  ---
+  duration_ms: 0.885459
+  type: 'test'
+  ...
+# Subtest: v1 read requests remain valid only in the existing contract and v2 remove is operation-specific
+ok 33 - v1 read requests remain valid only in the existing contract and v2 remove is operation-specific
+  ---
+  duration_ms: 0.174916
+  type: 'test'
+  ...
+# Subtest: removal requests reject malformed schemas, identities, correlations and bounds
+ok 34 - removal requests reject malformed schemas, identities, correlations and bounds
+  ---
+  duration_ms: 0.38375
+  type: 'test'
+  ...
+# Subtest: request data accessors and sparse actor-file arrays are rejected without running getters
+ok 35 - request data accessors and sparse actor-file arrays are rejected without running getters
+  ---
+  duration_ms: 0.119625
+  type: 'test'
+  ...
+# Subtest: removal response confirms exactly the selected request, actor and expected PID
+ok 36 - removal response confirms exactly the selected request, actor and expected PID
+  ---
+  duration_ms: 0.188667
+  type: 'test'
+  ...
+# Subtest: v2 remove requests and confirmations use the existing bounded frame codec
+ok 37 - v2 remove requests and confirmations use the existing bounded frame codec
+  ---
+  duration_ms: 0.416708
+  type: 'test'
+  ...
+# Subtest: a correlated limited outcome preserves data and has an exact separate response schema
+ok 38 - a correlated limited outcome preserves data and has an exact separate response schema
+  ---
+  duration_ms: 0.237791
+  type: 'test'
+  ...
+# Subtest: removal refuses a still-present recorded build tool before launching any cleanup child
+ok 39 - removal refuses a still-present recorded build tool before launching any cleanup child
+  ---
+  duration_ms: 197.085791
+  type: 'test'
+  ...
+# Subtest: a live recorded group or an uncertain presence result refuses removal without launching
+ok 40 - a live recorded group or an uncertain presence result refuses removal without launching
+  ---
+  duration_ms: 435.071084
+  type: 'test'
+  ...
+# Subtest: a ready result across an await cannot keep changed original activity current
+ok 41 - a ready result across an await cannot keep changed original activity current
+  ---
+  duration_ms: 117.611458
+  type: 'test'
+  ...
+# Subtest: close interrupts a pending readiness callback before any actor intent or child launch
+ok 42 - close interrupts a pending readiness callback before any actor intent or child launch
+  ---
+  duration_ms: 151.342291
+  type: 'test'
+  ...
+# Subtest: removal cannot use a store without a fresh recovery reader
+ok 43 - removal cannot use a store without a fresh recovery reader
+  ---
+  duration_ms: 114.633417
+  type: 'test'
+  ...
+# Subtest: the fixed worker independently refuses live process metadata even after an optimistic Host probe
+ok 44 - the fixed worker independently refuses live process metadata even after an optimistic Host probe
+  ---
+  duration_ms: 338.962416
+  type: 'test'
+  ...
+# Subtest: the actual fixed worker removes its claimed private tree and preserves symlink targets and unrelated folders
+ok 45 - the actual fixed worker removes its claimed private tree and preserves symlink targets and unrelated folders
+  ---
+  duration_ms: 517.957417
+  type: 'test'
+  ...
+1..45
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4168.039916

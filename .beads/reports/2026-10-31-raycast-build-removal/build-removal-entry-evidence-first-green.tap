@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+ok 1 - one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+  ---
+  duration_ms: 267.190542
+  type: 'test'
+  ...
+# Subtest: claims reject cloned, foreign, stale and pending recovery snapshots
+ok 2 - claims reject cloned, foreign, stale and pending recovery snapshots
+  ---
+  duration_ms: 286.937083
+  type: 'test'
+  ...
+# Subtest: a live claim fences its retained creator and cancel restores write authority
+ok 3 - a live claim fences its retained creator and cancel restores write authority
+  ---
+  duration_ms: 199.837917
+  type: 'test'
+  ...
+# Subtest: a pre-existing lock or claim sidecar is never adopted or removed
+ok 4 - a pre-existing lock or claim sidecar is never adopted or removed
+  ---
+  duration_ms: 133.728958
+  type: 'test'
+  ...
+# Subtest: tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+ok 5 - tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+  ---
+  duration_ms: 157.797916
+  type: 'test'
+  ...
+# Subtest: cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+ok 6 - cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+  ---
+  duration_ms: 174.011625
+  type: 'test'
+  ...
+# Subtest: namespace replacement preserves the displaced claim and refuses cancellation
+ok 7 - namespace replacement preserves the displaced claim and refuses cancellation
+  ---
+  duration_ms: 157.988167
+  type: 'test'
+  ...
+# Subtest: moved assertions retain the original temporary parent identity when old-path absence is ambiguous
+ok 8 - moved assertions retain the original temporary parent identity when old-path absence is ambiguous
+  ---
+  duration_ms: 223.01
+  type: 'test'
+  ...
+# Subtest: original and moved admissions retain marker file identities across identical-byte replacements
+ok 9 - original and moved admissions retain marker file identities across identical-byte replacements
+  ---
+  duration_ms: 590.56375
+  type: 'test'
+  ...
+# Subtest: identical claim or actor-file replacements cannot rebind an old running admission
+ok 10 - identical claim or actor-file replacements cannot rebind an old running admission
+  ---
+  duration_ms: 416.749459
+  type: 'test'
+  ...
+# Subtest: ordinary readers ignore extra relocation arguments and never adopt the moved root
+ok 11 - ordinary readers ignore extra relocation arguments and never adopt the moved root
+  ---
+  duration_ms: 186.514625
+  type: 'test'
+  ...
+# Subtest: placement input is copied without evaluating accessors or retaining mutable caller proofs
+ok 12 - placement input is copied without evaluating accessors or retaining mutable caller proofs
+  ---
+  duration_ms: 171.338709
+  type: 'test'
+  ...
+# Subtest: replaced quarantine parents and roots preserve both displaced data and new canaries
+ok 13 - replaced quarantine parents and roots preserve both displaced data and new canaries
+  ---
+  duration_ms: 422.559958
+  type: 'test'
+  ...
+# Subtest: incomplete fixture moves cannot be inferred from source absence or a matching parent name
+ok 14 - incomplete fixture moves cannot be inferred from source absence or a matching parent name
+  ---
+  duration_ms: 240.605667
+  type: 'test'
+  ...
+# Subtest: a same-store running admission can verify its exact moved root while ordinary readers refuse it
+ok 15 - a same-store running admission can verify its exact moved root while ordinary readers refuse it
+  ---
+  duration_ms: 290.419667
+  type: 'test'
+  ...
+# Subtest: a reappearing original path, including a dangling link, invalidates a bound moved admission
+ok 16 - a reappearing original path, including a dangling link, invalidates a bound moved admission
+  ---
+  duration_ms: 451.537416
+  type: 'test'
+  ...
+# Subtest: foreign stores, copied admissions, pending and retired admissions cannot authorize relocation
+ok 17 - foreign stores, copied admissions, pending and retired admissions cannot authorize relocation
+  ---
+  duration_ms: 584.479417
+  type: 'test'
+  ...
+# Subtest: relocation parent must be the exact private directory and contain only the moved workspace
+ok 18 - relocation parent must be the exact private directory and contain only the moved workspace
+  ---
+  duration_ms: 458.366542
+  type: 'test'
+  ...
+# Subtest: a moved admission cannot be rebound as a new original and namespace changes remain visible
+ok 19 - a moved admission cannot be rebound as a new original and namespace changes remain visible
+  ---
+  duration_ms: 254.893458
+  type: 'test'
+  ...
+# Subtest: a creator removal guard accepts only its stopped actor after the exact source path is absent
+ok 20 - a creator removal guard accepts only its stopped actor after the exact source path is absent
+  ---
+  duration_ms: 256.612583
+  type: 'test'
+  ...
+# Subtest: removal proof is refused without a stopped actor and never changes caller files
+ok 21 - removal proof is refused without a stopped actor and never changes caller files
+  ---
+  duration_ms: 933.74475
+  type: 'test'
+  ...
+# Subtest: a present source directory or dangling source link is not proof of removal
+ok 22 - a present source directory or dangling source link is not proof of removal
+  ---
+  duration_ms: 471.356583
+  type: 'test'
+  ...
+# Subtest: a file at the original parent path is an unknown location, not an absent workspace
+ok 23 - a file at the original parent path is an unknown location, not an absent workspace
+  ---
+  duration_ms: 310.609791
+  type: 'test'
+  ...
+# Subtest: quarantine residue of any kind prevents removal confirmation and is preserved
+ok 24 - quarantine residue of any kind prevents removal confirmation and is preserved
+  ---
+  duration_ms: 436.579583
+  type: 'test'
+  ...
+# Subtest: original temporary parent identity is pinned through removal confirmation
+ok 25 - original temporary parent identity is pinned through removal confirmation
+  ---
+  duration_ms: 98.972292
+  type: 'test'
+  ...
+# Subtest: original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+ok 26 - original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+  ---
+  duration_ms: 409.873792
+  type: 'test'
+  ...
+# Subtest: a canceled claim cannot assert removal or allocate new evidence
+ok 27 - a canceled claim cannot assert removal or allocate new evidence
+  ---
+  duration_ms: 106.413541
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3093.369791

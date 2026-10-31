@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: a known entry limit preserves the original tree before any holding-directory creation or move
+not ok 1 - a known entry limit preserves the original tree before any holding-directory creation or move
+  ---
+  duration_ms: 241.026
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-preflight.test.ts:12:1'
+  failureType: 'testCodeFailure'
+  error: 'Build recovery worker failed'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.close (file:///Users/taowang/projects/tockteam/src/user-raycast-build-recovery-owner.ts:82:107)
+    ChildProcess.wrapper (node:events:639:12)
+    ChildProcess.emit (node:events:526:24)
+    maybeClose (node:internal/child_process:1141:16)
+    ChildProcess._handle.onexit (node:internal/child_process:306:5)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 310.6125

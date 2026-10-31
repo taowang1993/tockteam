@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: every completed data directory is synced after its last unlink before its removal
+not ok 1 - every completed data directory is synced after its last unlink before its removal
+  ---
+  duration_ms: 179.784
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-failures.test.ts:41:1'
+  failureType: 'testCodeFailure'
+  error: 'A completed data directory was not synced before rmdir'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-failures.test.ts:66:11
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-failures.test.ts:64:18)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 244.718917

@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: a creator removal guard accepts only its stopped actor after the exact source path is absent
+ok 1 - a creator removal guard accepts only its stopped actor after the exact source path is absent
+  ---
+  duration_ms: 208.83575
+  type: 'test'
+  ...
+# Subtest: removal proof is refused without a stopped actor and never changes caller files
+ok 2 - removal proof is refused without a stopped actor and never changes caller files
+  ---
+  duration_ms: 557.948542
+  type: 'test'
+  ...
+# Subtest: a present source directory or dangling source link is not proof of removal
+ok 3 - a present source directory or dangling source link is not proof of removal
+  ---
+  duration_ms: 358.15325
+  type: 'test'
+  ...
+# Subtest: a file at the original parent path is an unknown location, not an absent workspace
+ok 4 - a file at the original parent path is an unknown location, not an absent workspace
+  ---
+  duration_ms: 182.235875
+  type: 'test'
+  ...
+# Subtest: quarantine residue of any kind prevents removal confirmation and is preserved
+ok 5 - quarantine residue of any kind prevents removal confirmation and is preserved
+  ---
+  duration_ms: 495.451625
+  type: 'test'
+  ...
+# Subtest: original temporary parent identity is pinned through removal confirmation
+ok 6 - original temporary parent identity is pinned through removal confirmation
+  ---
+  duration_ms: 166.509208
+  type: 'test'
+  ...
+# Subtest: original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+ok 7 - original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+  ---
+  duration_ms: 542.044417
+  type: 'test'
+  ...
+# Subtest: a canceled claim cannot assert removal or allocate new evidence
+ok 8 - a canceled claim cannot assert removal or allocate new evidence
+  ---
+  duration_ms: 124.234625
+  type: 'test'
+  ...
+# Subtest: a creator can confirm a stopped operation preserved the original tree without a holding directory
+ok 9 - a creator can confirm a stopped operation preserved the original tree without a holding directory
+  ---
+  duration_ms: 126.519125
+  type: 'test'
+  ...
+# Subtest: preservation confirmation requires the original marker file identity and stopped actor
+ok 10 - preservation confirmation requires the original marker file identity and stopped actor
+  ---
+  duration_ms: 198.005958
+  type: 'test'
+  ...
+# Subtest: a recovery-removal guard begins from the original running admission before any move
+ok 11 - a recovery-removal guard begins from the original running admission before any move
+  ---
+  duration_ms: 170.603625
+  type: 'test'
+  ...
+# Subtest: phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+ok 12 - phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+  ---
+  duration_ms: 184.632125
+  type: 'test'
+  ...
+# Subtest: marker-last removal verifies the original marker before each caller-owned phase
+ok 13 - marker-last removal verifies the original marker before each caller-owned phase
+  ---
+  duration_ms: 249.738083
+  type: 'test'
+  ...
+# Subtest: each phase rejects skips, stale original snapshots, and copied or foreign admissions
+ok 14 - each phase rejects skips, stale original snapshots, and copied or foreign admissions
+  ---
+  duration_ms: 195.310083
+  type: 'test'
+  ...
+# Subtest: a nonempty or replaced quarantine parent and a forged placement proof are refused
+ok 15 - a nonempty or replaced quarantine parent and a forged placement proof are refused
+  ---
+  duration_ms: 258.77025
+  type: 'test'
+  ...
+# Subtest: initial guard cannot infer an already moved root, and original path reappearance is refused
+ok 16 - initial guard cannot infer an already moved root, and original path reappearance is refused
+  ---
+  duration_ms: 150.871875
+  type: 'test'
+  ...
+# Subtest: extra entries block empty and parent-removed confirmations without being touched
+ok 17 - extra entries block empty and parent-removed confirmations without being touched
+  ---
+  duration_ms: 208.081125
+  type: 'test'
+  ...
+# Subtest: replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+ok 18 - replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+  ---
+  duration_ms: 291.675792
+  type: 'test'
+  ...
+# Subtest: full original metadata remains pinned through moved and marker-ready phases
+ok 19 - full original metadata remains pinned through moved and marker-ready phases
+  ---
+  duration_ms: 149.539916
+  type: 'test'
+  ...
+# Subtest: byte-identical entry, claim, and actor-file replacements do not inherit the removal guard
+ok 20 - byte-identical entry, claim, and actor-file replacements do not inherit the removal guard
+  ---
+  duration_ms: 370.465792
+  type: 'test'
+  ...
+# Subtest: version two removal requests snapshot the creator-admitted actor pin
+ok 21 - version two removal requests snapshot the creator-admitted actor pin
+  ---
+  duration_ms: 1.1635
+  type: 'test'
+  ...
+# Subtest: removal limit snapshot has exact bounded fields and freezes a detached copy
+ok 22 - removal limit snapshot has exact bounded fields and freezes a detached copy
+  ---
+  duration_ms: 1.170709
+  type: 'test'
+  ...
+# Subtest: v1 read requests remain valid only in the existing contract and v2 remove is operation-specific
+ok 23 - v1 read requests remain valid only in the existing contract and v2 remove is operation-specific
+  ---
+  duration_ms: 0.233542
+  type: 'test'
+  ...
+# Subtest: removal requests reject malformed schemas, identities, correlations and bounds
+ok 24 - removal requests reject malformed schemas, identities, correlations and bounds
+  ---
+  duration_ms: 0.524375
+  type: 'test'
+  ...
+# Subtest: request data accessors and sparse actor-file arrays are rejected without running getters
+ok 25 - request data accessors and sparse actor-file arrays are rejected without running getters
+  ---
+  duration_ms: 0.238208
+  type: 'test'
+  ...
+# Subtest: removal response confirms exactly the selected request, actor and expected PID
+ok 26 - removal response confirms exactly the selected request, actor and expected PID
+  ---
+  duration_ms: 0.478875
+  type: 'test'
+  ...
+# Subtest: v2 remove requests and confirmations use the existing bounded frame codec
+ok 27 - v2 remove requests and confirmations use the existing bounded frame codec
+  ---
+  duration_ms: 0.641125
+  type: 'test'
+  ...
+# Subtest: a correlated limited outcome preserves data and has an exact separate response schema
+ok 28 - a correlated limited outcome preserves data and has an exact separate response schema
+  ---
+  duration_ms: 0.401
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3031.204083

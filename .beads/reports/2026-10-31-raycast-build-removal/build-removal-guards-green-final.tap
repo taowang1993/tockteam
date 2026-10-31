@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: a creator removal guard accepts only its stopped actor after the exact source path is absent
+ok 1 - a creator removal guard accepts only its stopped actor after the exact source path is absent
+  ---
+  duration_ms: 121.366209
+  type: 'test'
+  ...
+# Subtest: removal proof is refused without a stopped actor and never changes caller files
+ok 2 - removal proof is refused without a stopped actor and never changes caller files
+  ---
+  duration_ms: 352.289791
+  type: 'test'
+  ...
+# Subtest: a present source directory or dangling source link is not proof of removal
+ok 3 - a present source directory or dangling source link is not proof of removal
+  ---
+  duration_ms: 208.599125
+  type: 'test'
+  ...
+# Subtest: a file at the original parent path is an unknown location, not an absent workspace
+ok 4 - a file at the original parent path is an unknown location, not an absent workspace
+  ---
+  duration_ms: 103.505125
+  type: 'test'
+  ...
+# Subtest: quarantine residue of any kind prevents removal confirmation and is preserved
+ok 5 - quarantine residue of any kind prevents removal confirmation and is preserved
+  ---
+  duration_ms: 321.894666
+  type: 'test'
+  ...
+# Subtest: original temporary parent identity is pinned through removal confirmation
+ok 6 - original temporary parent identity is pinned through removal confirmation
+  ---
+  duration_ms: 103.300917
+  type: 'test'
+  ...
+# Subtest: original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+ok 7 - original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+  ---
+  duration_ms: 412.857209
+  type: 'test'
+  ...
+# Subtest: a canceled claim cannot assert removal or allocate new evidence
+ok 8 - a canceled claim cannot assert removal or allocate new evidence
+  ---
+  duration_ms: 110.353875
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1797.841625

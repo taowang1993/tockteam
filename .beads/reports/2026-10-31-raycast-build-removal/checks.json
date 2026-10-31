@@ -1,0 +1,389 @@
+{
+  "executionCheckpoint": "f5d9c48d59e9e1851792d94383c1020c50536bdf",
+  "productionCheckpoint": "88a6951c3b0637edc945965d7a8eeeacae5d7199",
+  "confirmedFindings": 3,
+  "remainingConfirmedFindings": 0,
+  "parent": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-removal.test.ts tests/user-raycast-build-removal-guards.test.ts tests/user-raycast-build-removal-phases.test.ts tests/user-raycast-build-removal-protocol.test.ts tests/user-raycast-build-removal-owner-boundaries.test.ts tests/user-raycast-build-removal-readiness.test.ts tests/user-raycast-build-removal-failures.test.ts tests/user-raycast-build-removal-preflight.test.ts tests/user-raycast-build-removal-custody.test.ts tests/user-raycast-build-recovery-moved.test.ts tests/user-raycast-build-recovery-moved-boundaries.test.ts tests/user-raycast-build-recovery-owner.test.ts tests/user-raycast-build-recovery-worker.test.ts tests/user-raycast-build-recovery-protocol.test.ts tests/user-raycast-build-recovery-admission.test.ts tests/user-raycast-build-recovery-actor.test.ts tests/user-raycast-build-recovery-actor-failures.test.ts tests/user-raycast-build-recovery-coordination.test.ts tests/user-raycast-build-recovery-claims.test.ts tests/user-raycast-build-recovery-claim-failures.test.ts tests/user-raycast-build-recovery-inspection.test.ts tests/user-raycast-build-presence.test.ts tests/user-raycast-build-inspection.test.ts tests/user-raycast-build-storage-packaging.test.ts tests/user-raycast-build-storage-protocol.test.ts tests/user-raycast-build-storage-walk.test.ts tests/user-raycast-build-storage-owner.test.ts tests/user-raycast-build-storage-worker.test.ts tests/user-raycast-build-inventory.test.ts tests/user-raycast-build-inventory-boundaries.test.ts tests/user-raycast-build-recovery.test.ts tests/user-raycast-build-workspaces.test.ts tests/user-raycast-build-workspace-ownership.test.ts tests/user-raycast-build-activity.test.ts tests/user-raycast-build-activity-boundaries.test.ts tests/user-raycast-build-activity-write-failure.test.ts tests/user-raycast-build.test.ts tests/user-raycast-build-tool-owner.test.ts tests/user-raycast-build-tool-owner-boundaries.test.ts tests/user-raycast-build-tool-owner-regressions.test.ts tests/user-raycast-build-tool-process.test.ts tests/user-raycast-source-build.test.ts tests/user-raycast-build-main.test.ts tests/user-raycast-build-main-boundaries.test.ts tests/user-raycast-build-main-source.test.ts",
+    "selectors": 45,
+    "tests": 253,
+    "pass": 253,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "raw": "build-removal-final-parent.tap"
+  },
+  "independent": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-removal.test.ts tests/user-raycast-build-removal-guards.test.ts tests/user-raycast-build-removal-phases.test.ts tests/user-raycast-build-removal-protocol.test.ts tests/user-raycast-build-removal-owner-boundaries.test.ts tests/user-raycast-build-removal-readiness.test.ts tests/user-raycast-build-removal-failures.test.ts tests/user-raycast-build-removal-preflight.test.ts tests/user-raycast-build-removal-custody.test.ts",
+    "selectors": 9,
+    "tests": 57,
+    "pass": 57,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "raw": "build-removal-final-independent.tap",
+    "allThreeReviewReferences": true
+  },
+  "typecheck": {
+    "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+    "exitCode": 0,
+    "raw": "build-removal-final-types.txt"
+  },
+  "protectedPins": [
+    {
+      "path": "src/main.ts",
+      "bytes": 309845,
+      "sha256": "93c88f081f62a0efadf03853b8543df6ea94e77135363f8ce80760fe39f5edff"
+    },
+    {
+      "path": ".stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+      "bytes": 792583,
+      "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70"
+    },
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 57887,
+      "sha256": "a5276e9d2518622e6a66351c52058ad3dad5ba28f95cecacc077dcd1c1ca9350"
+    },
+    {
+      "path": "src/user-raycast-build-removal.ts",
+      "bytes": 14604,
+      "sha256": "143715d8341ad24e1600eb93a6092783d6d168192bed96a8dcfd44d843984a59"
+    },
+    {
+      "path": "src/user-raycast-build-recovery-protocol.ts",
+      "bytes": 9108,
+      "sha256": "4511c5370f2b539abc9d681b35a0f0ea016bf70388379097c3f2bb10e0a79c7c"
+    },
+    {
+      "path": "src/user-raycast-build-recovery-worker.ts",
+      "bytes": 4754,
+      "sha256": "064d03d59df9feabec84687e11fbd475bddac94a112fc0e39f4d398e467ceb6e"
+    },
+    {
+      "path": "src/user-raycast-build-recovery-owner.ts",
+      "bytes": 12791,
+      "sha256": "be017f76ac31bafaa52c3e615ccadd48f01dda3a9b0d2772deccdfa1f389d4a3"
+    }
+  ],
+  "pins": [
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 57887,
+      "sha256": "a5276e9d2518622e6a66351c52058ad3dad5ba28f95cecacc077dcd1c1ca9350",
+      "snapshot": "pins/src__user-raycast-build-workspaces.ts"
+    },
+    {
+      "path": "src/user-raycast-build-removal.ts",
+      "bytes": 14604,
+      "sha256": "143715d8341ad24e1600eb93a6092783d6d168192bed96a8dcfd44d843984a59",
+      "snapshot": "pins/src__user-raycast-build-removal.ts"
+    },
+    {
+      "path": "src/user-raycast-build-recovery-protocol.ts",
+      "bytes": 9108,
+      "sha256": "4511c5370f2b539abc9d681b35a0f0ea016bf70388379097c3f2bb10e0a79c7c",
+      "snapshot": "pins/src__user-raycast-build-recovery-protocol.ts"
+    },
+    {
+      "path": "src/user-raycast-build-recovery-worker.ts",
+      "bytes": 4754,
+      "sha256": "064d03d59df9feabec84687e11fbd475bddac94a112fc0e39f4d398e467ceb6e",
+      "snapshot": "pins/src__user-raycast-build-recovery-worker.ts"
+    },
+    {
+      "path": "src/user-raycast-build-recovery-owner.ts",
+      "bytes": 12791,
+      "sha256": "be017f76ac31bafaa52c3e615ccadd48f01dda3a9b0d2772deccdfa1f389d4a3",
+      "snapshot": "pins/src__user-raycast-build-recovery-owner.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-removal.test.ts",
+      "bytes": 3024,
+      "sha256": "d77b679ab15297dcf8b219151d079d2c991d5c17fdc23246c9279eba18219fb4",
+      "snapshot": "pins/tests__user-raycast-build-removal.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-removal-guards.test.ts",
+      "bytes": 8251,
+      "sha256": "31d457eb60395182f2772783afe1af1035c422f00b8e4cce24eb79d4e9e1b6cf",
+      "snapshot": "pins/tests__user-raycast-build-removal-guards.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-removal-phases.test.ts",
+      "bytes": 10600,
+      "sha256": "66b06fb6aa19b45737bfd36611532d22b4ec118b68a2227fa8462bd6b7d853e7",
+      "snapshot": "pins/tests__user-raycast-build-removal-phases.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-removal-protocol.test.ts",
+      "bytes": 10211,
+      "sha256": "cea0f2d8da34c6c76e638d6df52c43f18cd82c4eccb0ff6e5f220071ecd3345d",
+      "snapshot": "pins/tests__user-raycast-build-removal-protocol.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-removal-owner-boundaries.test.ts",
+      "bytes": 9107,
+      "sha256": "74623f5dbc14c446a8dcdf15d3c9676d7d2d574aa4905b033cb3439e8b328484",
+      "snapshot": "pins/tests__user-raycast-build-removal-owner-boundaries.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-removal-readiness.test.ts",
+      "bytes": 9299,
+      "sha256": "239520e2e34dec9447999a19835d725d357b17719dad858b53774fa87f5da1d5",
+      "snapshot": "pins/tests__user-raycast-build-removal-readiness.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-removal-failures.test.ts",
+      "bytes": 4986,
+      "sha256": "e2d4ef807fa3dbc111e37c260b6e47f57841c1abbf54a9c9d7a7076f67e93c96",
+      "snapshot": "pins/tests__user-raycast-build-removal-failures.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-removal-preflight.test.ts",
+      "bytes": 7813,
+      "sha256": "af099da0557350f21a3e18f66b3a50821d2b80bdcb2acc7976e32c7639ecbda3",
+      "snapshot": "pins/tests__user-raycast-build-removal-preflight.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-removal-custody.test.ts",
+      "bytes": 12834,
+      "sha256": "a94af3c6f0f4cdec6054e2df5e3ced5c62441f6df5e8ba8e11eea2aea57a8f20",
+      "snapshot": "pins/tests__user-raycast-build-removal-custody.test.ts"
+    }
+  ],
+  "rawFiles": [
+    {
+      "name": "build-removal-entry-evidence-first-green.tap",
+      "bytes": 6669,
+      "sha256": "f05376aa4da307172089273789c0c91ec7b82091a0843436bd2e326df96dd16e"
+    },
+    {
+      "name": "build-removal-final-parent.tap",
+      "bytes": 60434,
+      "sha256": "4fb397b50d778b33518fc1a4a01555ceecf2b59990fc8fc5939274788855ec6c"
+    },
+    {
+      "name": "build-removal-final-independent.tap",
+      "bytes": 13302,
+      "sha256": "9c68dd7cd57e28ea4da15e23d09f912ef2be2f9150b468ad9c41a1e2b1381e5c"
+    },
+    {
+      "name": "build-removal-final-types.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-removal-first-combined.tap",
+      "bytes": 17378,
+      "sha256": "3f77d76c9f8fa67f2504d285b3917894d6b92172ee60303ffd5cb1d1e1d420cd"
+    },
+    {
+      "name": "build-removal-first-tsc.txt",
+      "bytes": 1171,
+      "sha256": "0475e34395d0ece077247da81dabd62e66490118cbc8b6ed2e174f7de607ccb3"
+    },
+    {
+      "name": "build-removal-guards-green-final.tap",
+      "bytes": 1974,
+      "sha256": "9d806fb06637fe80d7f2f7d318bbbe3fbdcb4867c0ba70724cb585e5b881fffc"
+    },
+    {
+      "name": "build-removal-guards-green.tap",
+      "bytes": 3046,
+      "sha256": "1dbb90f5fd1a2227cdba88f806fe36091f863aacf30496b3f8ef544223cf6ae6"
+    },
+    {
+      "name": "build-removal-guards-parent-first.tap",
+      "bytes": 8055,
+      "sha256": "abc6a7a22d0d6f444381b7101b7b1677fb470f4117ec6a8963b7c07de196b169"
+    },
+    {
+      "name": "build-removal-guards-red.tap",
+      "bytes": 981,
+      "sha256": "60f08ba0eaa75dfc20101f8c50857d0020005f49d9dbf98a36d9887212f5ab11"
+    },
+    {
+      "name": "build-removal-nested-sync-corrected-red.tap",
+      "bytes": 892,
+      "sha256": "0e8105c49ed8e769812bd6dae4f8958f3319ce7576694c8e106650f93f6e091b"
+    },
+    {
+      "name": "build-removal-nested-sync-green.tap",
+      "bytes": 353,
+      "sha256": "fe259332dbd5b6828c6d0fc36b711ff1e1e162167848e1f12ac6004d67896785"
+    },
+    {
+      "name": "build-removal-nested-sync-red.tap",
+      "bytes": 1454,
+      "sha256": "7baf1af3ba93a6f19769e8ab0568074fcf7d63f05a014cd7d910a64d9f018b21"
+    },
+    {
+      "name": "build-removal-nested-sync-witness-red.tap",
+      "bytes": 1045,
+      "sha256": "354a554fa8ac2d325eb56f74a8020867e6a76540889cd1257dd137e40ea3d319"
+    },
+    {
+      "name": "build-removal-owner-boundaries-luna-final.tap",
+      "bytes": 1855,
+      "sha256": "55db8522b63960237524c93b9484e57325261ecd128c285ac5709bba756bf6c0"
+    },
+    {
+      "name": "build-removal-owner-boundaries-luna-green.tap",
+      "bytes": 3070,
+      "sha256": "84643c6ff8c22f6499ee0bed663c8d6061eb0ce0be1e79388d8fb7c129a27da2"
+    },
+    {
+      "name": "build-removal-owner-first-green.tap",
+      "bytes": 407,
+      "sha256": "629f51172f8b55b8bedc815cca20b468eac425dda45e9c23c34b784f1d468b05"
+    },
+    {
+      "name": "build-removal-owner-red.tap",
+      "bytes": 989,
+      "sha256": "0397bb32e8fdc9079ea55bb08f6d3d6ee1565a27e3af66c7f4909aad94c4115a"
+    },
+    {
+      "name": "build-removal-phases-green.tap",
+      "bytes": 9867,
+      "sha256": "fad4d493ba7a601e3082bec7d0434dc8afdc5f19045eb214e8fa36d0bb59b270"
+    },
+    {
+      "name": "build-removal-phases-green2.tap",
+      "bytes": 8453,
+      "sha256": "11ed18bca89bfdcb026435a2bb1e8a2ffadaf9c0f4b0db80eca6047fbb4e0477"
+    },
+    {
+      "name": "build-removal-phases-green3.tap",
+      "bytes": 5347,
+      "sha256": "47c2b2964b0d5405c2fb5a1047b48fce602feaab9ed8840e61ad32f5395a6008"
+    },
+    {
+      "name": "build-removal-phases-green4.tap",
+      "bytes": 2280,
+      "sha256": "7b9908da0dfc75701ca89faf91823d4dc70c931cba5a5a413e833708e93b8140"
+    },
+    {
+      "name": "build-removal-phases-green5.tap",
+      "bytes": 2542,
+      "sha256": "5810919999ed2534cb07aaddb81f7bf35e29b4eb9df6d8632af6558ebf3b687e"
+    },
+    {
+      "name": "build-removal-phases-red.tap",
+      "bytes": 1128,
+      "sha256": "9e8cc9c73c962719da7d1aa6f6cb133978e09d0a25894e79f5ae7f44f2a429b5"
+    },
+    {
+      "name": "build-removal-preflight-first-green.tap",
+      "bytes": 9556,
+      "sha256": "31a6ed7d99ea0520d752762b0571972294f7c88c97e81441178892af44261384"
+    },
+    {
+      "name": "build-removal-preflight-luna-green.tap",
+      "bytes": 1271,
+      "sha256": "324471e09cd35c499ad1d888d987b45f449f4213c3c95208bb1fca77bc775dc3"
+    },
+    {
+      "name": "build-removal-preflight-parent-final-focused.tap",
+      "bytes": 11614,
+      "sha256": "ac25c95376a7f0c9391d47799ffc5bc4babf547154ec3d1b9bc66ddd9d0ae6a1"
+    },
+    {
+      "name": "build-removal-preflight-red.tap",
+      "bytes": 915,
+      "sha256": "57dde3edb9113891a30cc35a7e8243e17d3359d5851d93bbbf9137abde9bf7ca"
+    },
+    {
+      "name": "build-removal-preflight-tsc.txt",
+      "bytes": 522,
+      "sha256": "27e57f3ff3e6dbaf1d9fc9e98c4c42706a8f14fd2f8babb524bae44737391217"
+    },
+    {
+      "name": "build-removal-preflight-types-green.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-removal-preserved-guards-protocol-green.tap",
+      "bytes": 6772,
+      "sha256": "c2aeb1c199025a08286f9a9cc15f4389706c443f496f42c86e3c0629e5b9b7ee"
+    },
+    {
+      "name": "build-removal-preserved-protocol-red.tap",
+      "bytes": 1300,
+      "sha256": "526d9f5c50ea92d90ddcc95c5b35a569ce8b9b28ed0f6788f69bdae24e4e277e"
+    },
+    {
+      "name": "build-removal-protocol-green.tap",
+      "bytes": 1721,
+      "sha256": "53ff18ec3492ca0dd77a59c1f914794a8eae6f1456ccbaa353da2323ca262a2e"
+    },
+    {
+      "name": "build-removal-protocol-red.tap",
+      "bytes": 956,
+      "sha256": "3ef3b7ea1026d028c78b73421df95bb80b0b69b75106acf7d146da72880e9916"
+    },
+    {
+      "name": "build-removal-readiness-expanded-green.tap",
+      "bytes": 1526,
+      "sha256": "2d61601ef2c9cc2a2ed43b1f8a068747bd17b1276556cc8ff4fcb2ec24872c13"
+    },
+    {
+      "name": "build-removal-readiness-expanded.tap",
+      "bytes": 3732,
+      "sha256": "6687102f0b5f2cc8fad860f18a9bd614b7537bb0b7d398b5fd8775af223dbe86"
+    },
+    {
+      "name": "build-removal-readiness-first-green.tap",
+      "bytes": 2631,
+      "sha256": "71b4f60e4a27aebcf7cae56d6ce470aa9463d23e6814c4cd06b1e7916681533d"
+    },
+    {
+      "name": "build-removal-readiness-red.tap",
+      "bytes": 987,
+      "sha256": "f247af523f2ae05cdf046c530cfd6b692e07cd656df7667cd504c3c7d618bde3"
+    },
+    {
+      "name": "build-removal-second-combined.tap",
+      "bytes": 13828,
+      "sha256": "e5bc4e232d68b2d729494399650971904845c780f412357657d8977d7fa8a066"
+    },
+    {
+      "name": "build-removal-second-tsc.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-removal-unmoved-guard-red.tap",
+      "bytes": 994,
+      "sha256": "687bd37bcf63ca0ff687ff6118d2c46d1add6761c8a3a451102a701da10e9638"
+    },
+    {
+      "name": "build-removal-custody-parent-first.tap",
+      "bytes": 1794,
+      "sha256": "cfa263a8cfebc6abcba4664509fa7197720b1c013e50c4baaaa3e44b80e7b36e"
+    }
+  ],
+  "profiles": {
+    "baselineReport": ".beads/reports/2026-10-31-raycast-build-removal-baseline.md",
+    "correctedReport": ".beads/reports/2026-10-31-raycast-build-removal-preflight-profile.md",
+    "correctedEvidenceCheckpoint": "e7f0153983d77d742c214aad8313780ab156c6a5",
+    "repeatedForFinalEvidence": false
+  },
+  "scope": {
+    "privateFirstPartyNodeFixturesOnly": true,
+    "actualUserRootScansOrRemoval": false,
+    "savedPidOSProbes": false,
+    "nativeOrGUIExecution": false,
+    "mainIpcUiIntegrated": false,
+    "metadataRetirementImplemented": false,
+    "fullGoalComplete": false
+  }
+}

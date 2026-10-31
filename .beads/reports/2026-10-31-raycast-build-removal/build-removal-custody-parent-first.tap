@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: EXDEV before the workspace rename preserves source data and leaves any holding residue empty
+ok 1 - EXDEV before the workspace rename preserves source data and leaves any holding residue empty
+  ---
+  duration_ms: 207.8655
+  type: 'test'
+  ...
+# Subtest: a rename that moves the workspace and then throws is never rolled back
+ok 2 - a rename that moves the workspace and then throws is never rolled back
+  ---
+  duration_ms: 179.421208
+  type: 'test'
+  ...
+# Subtest: the first fsync failure after a completed rename preserves the moved tree without rollback
+ok 3 - the first fsync failure after a completed rename preserves the moved tree without rollback
+  ---
+  duration_ms: 179.548958
+  type: 'test'
+  ...
+# Subtest: a replacement moved root after the first data unlink is not followed or removed
+ok 4 - a replacement moved root after the first data unlink is not followed or removed
+  ---
+  duration_ms: 199.781959
+  type: 'test'
+  ...
+# Subtest: a foreign-device leaf stat refuses preflight before holding or data mutation
+ok 5 - a foreign-device leaf stat refuses preflight before holding or data mutation
+  ---
+  duration_ms: 144.677792
+  type: 'test'
+  ...
+# Subtest: a leaf changed after its original lstat but before unlink is preserved in the moved tree
+ok 6 - a leaf changed after its original lstat but before unlink is preserved in the moved tree
+  ---
+  duration_ms: 199.206958
+  type: 'test'
+  ...
+# Subtest: an unsupported FIFO-like stat is refused during preflight without creating holding state
+ok 7 - an unsupported FIFO-like stat is refused during preflight without creating holding state
+  ---
+  duration_ms: 142.638375
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1317.12825

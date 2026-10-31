@@ -1,0 +1,5 @@
+tests/user-raycast-build-removal-phases.test.ts(51,31): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(target: (this: Readonly<...>, args_0: Readonly<{ info: Readonly<Readonly<{ digest: string; command: string; title: string; }> & { id: string; workspace: string; ownerPid: number; createdAt: number; }>; claimantPid: number; actor: UserRaycastBuildRecoveryActor; pin: Readonly<...>; assertCurrent: () => void; }>, args_1: { ...; }) => Readonly<...>, thisArgument: Readonly<...>, argumentsList: readonly [...]): Readonly<...>', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type '(this: Readonly<...>, args_0: Readonly<{ info: Readonly<Readonly<{ digest: string; command: string; title: string; }> & { id: string; workspace: string; ownerPid: number; createdAt: number; }>; claimantPid: number; actor: UserRaycastBuildRecoveryActor; pin: Readonly<...>; assertCurrent: () => void; }>, args_1: { ......'.
+  Overload 2 of 2, '(target: Function, thisArgument: any, argumentsList: ArrayLike<any>): any', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'Function'.

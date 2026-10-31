@@ -1,0 +1,73 @@
+TAP version 13
+# Subtest: a creator removal guard accepts only its stopped actor after the exact source path is absent
+ok 1 - a creator removal guard accepts only its stopped actor after the exact source path is absent
+  ---
+  duration_ms: 121.402375
+  type: 'test'
+  ...
+# Subtest: removal proof is refused without a stopped actor and never changes caller files
+not ok 2 - removal proof is refused without a stopped actor and never changes caller files
+  ---
+  duration_ms: 345.620584
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-guards.test.ts:39:1'
+  failureType: 'testCodeFailure'
+  error: 'Build workspace ownership changed or is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    guarded (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:50:88)
+    coordinateActiveClaim (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:632:92)
+    Object.notStarted (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:677:35)
+    fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-guards.test.ts:24:52)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-guards.test.ts:41:15)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+  ...
+# Subtest: a present source directory or dangling source link is not proof of removal
+ok 3 - a present source directory or dangling source link is not proof of removal
+  ---
+  duration_ms: 206.96125
+  type: 'test'
+  ...
+# Subtest: a file at the original parent path is an unknown location, not an absent workspace
+ok 4 - a file at the original parent path is an unknown location, not an absent workspace
+  ---
+  duration_ms: 115.65375
+  type: 'test'
+  ...
+# Subtest: quarantine residue of any kind prevents removal confirmation and is preserved
+ok 5 - quarantine residue of any kind prevents removal confirmation and is preserved
+  ---
+  duration_ms: 326.146292
+  type: 'test'
+  ...
+# Subtest: original temporary parent identity is pinned through removal confirmation
+ok 6 - original temporary parent identity is pinned through removal confirmation
+  ---
+  duration_ms: 107.153166
+  type: 'test'
+  ...
+# Subtest: original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+ok 7 - original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+  ---
+  duration_ms: 428.800208
+  type: 'test'
+  ...
+# Subtest: a canceled claim cannot assert removal or allocate new evidence
+ok 8 - a canceled claim cannot assert removal or allocate new evidence
+  ---
+  duration_ms: 119.449
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1833.407166

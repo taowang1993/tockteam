@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: a recovery-removal guard begins from the original running admission before any move
+not ok 1 - a recovery-removal guard begins from the original running admission before any move
+  ---
+  duration_ms: 76.630292
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-phases.test.ts:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the workspace store should expose the removal phase guard
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-phases.test.ts:31:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137.635333

@@ -1,0 +1,1532 @@
+TAP version 13
+# Subtest: rejected tool transitions leave the private journal unchanged
+ok 1 - rejected tool transitions leave the private journal unchanged
+  ---
+  duration_ms: 134.4575
+  type: 'test'
+  ...
+# Subtest: release works with no tools, is idempotent, and sequential tool IDs are unique
+ok 2 - release works with no tools, is idempotent, and sequential tool IDs are unique
+  ---
+  duration_ms: 254.5545
+  type: 'test'
+  ...
+# Subtest: a journal append from another writer invalidates the retained writer without overwriting it
+ok 3 - a journal append from another writer invalidates the retained writer without overwriting it
+  ---
+  duration_ms: 64.436708
+  type: 'test'
+  ...
+# Subtest: malformed, linked, oversized, noncanonical, partial and conflicting journals report unknown
+ok 4 - malformed, linked, oversized, noncanonical, partial and conflicting journals report unknown
+  ---
+  duration_ms: 676.92825
+  type: 'test'
+  ...
+# Subtest: missing or malformed base ownership still throws, while deleted release history becomes unknown
+ok 5 - missing or malformed base ownership still throws, while deleted release history becomes unknown
+  ---
+  duration_ms: 199.1625
+  type: 'test'
+  ...
+# Subtest: valid-looking receipts cannot change tool identity, process group or sequential ownership
+ok 6 - valid-looking receipts cannot change tool identity, process group or sequential ownership
+  ---
+  duration_ms: 674.662792
+  type: 'test'
+  ...
+# Subtest: new activity operations remain pinned to the original ownership pair
+ok 7 - new activity operations remain pinned to the original ownership pair
+  ---
+  duration_ms: 91.113417
+  type: 'test'
+  ...
+# Subtest: a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+ok 8 - a failed intent sync cannot grant a tool writer or be silently adopted by the retained lease
+  ---
+  duration_ms: 135.782625
+  type: 'test'
+  ...
+# Subtest: a failed start or stop sync retains its visible evidence but revokes further journal use
+ok 9 - a failed start or stop sync retains its visible evidence but revokes further journal use
+  ---
+  duration_ms: 481.799167
+  type: 'test'
+  ...
+# Subtest: release is not acknowledged when either its file or directory sync fails
+ok 10 - release is not acknowledged when either its file or directory sync fails
+  ---
+  duration_ms: 130.639917
+  type: 'test'
+  ...
+# Subtest: build activity is durable before a tool launches and releases only after every tool is terminal
+ok 11 - build activity is durable before a tool launches and releases only after every tool is terminal
+  ---
+  duration_ms: 240.10175
+  type: 'test'
+  ...
+# Subtest: inspection returns a frozen stable base-record and workspace-root pin without creating missing storage
+ok 12 - inspection returns a frozen stable base-record and workspace-root pin without creating missing storage
+  ---
+  duration_ms: 58.879333
+  type: 'test'
+  ...
+# Subtest: inspection pins paired complete bytes even when an edit retains the same file size
+ok 13 - inspection pins paired complete bytes even when an edit retains the same file size
+  ---
+  duration_ms: 74.278417
+  type: 'test'
+  ...
+# Subtest: inspection and retained writers reject replaced namespaces while preserving the displaced records
+ok 14 - inspection and retained writers reject replaced namespaces while preserving the displaced records
+  ---
+  duration_ms: 130.913333
+  type: 'test'
+  ...
+# Subtest: inspection pins exact namespace bytes across a same-size canonical replacement
+ok 15 - inspection pins exact namespace bytes across a same-size canonical replacement
+  ---
+  duration_ms: 37.927375
+  type: 'test'
+  ...
+# Subtest: inspection rejects replacement of the selected workspace root without following a symlink
+ok 16 - inspection rejects replacement of the selected workspace root without following a symlink
+  ---
+  duration_ms: 64.705667
+  type: 'test'
+  ...
+# Subtest: released records remain inspectable, but their original writer is retired
+ok 17 - released records remain inspectable, but their original writer is retired
+  ---
+  duration_ms: 131.317042
+  type: 'test'
+  ...
+# Subtest: an unmatched marker or registry member invalidates inspection without repairing either copy
+ok 18 - an unmatched marker or registry member invalidates inspection without repairing either copy
+  ---
+  duration_ms: 117.868375
+  type: 'test'
+  ...
+# Subtest: invalid cursors and limits reject; pre-canceled and missing inspections never create storage
+ok 19 - invalid cursors and limits reject; pre-canceled and missing inspections never create storage
+  ---
+  duration_ms: 85.040666
+  type: 'test'
+  ...
+# Subtest: unknown names and one unreadable member do not hide or rewrite healthy records
+ok 20 - unknown names and one unreadable member do not hide or rewrite healthy records
+  ---
+  duration_ms: 106.454417
+  type: 'test'
+  ...
+# Subtest: namespace and entries-root replacement return unavailable without recreating or following canaries
+ok 21 - namespace and entries-root replacement return unavailable without recreating or following canaries
+  ---
+  duration_ms: 122.840917
+  type: 'test'
+  ...
+# Subtest: a fresh list observes a changed but consistent title pair rather than a prior read cache
+ok 22 - a fresh list observes a changed but consistent title pair rather than a prior read cache
+  ---
+  duration_ms: 58.439584
+  type: 'test'
+  ...
+# Subtest: oversized directory listing is bounded and non-mutating
+ok 23 - oversized directory listing is bounded and non-mutating
+  ---
+  duration_ms: 1287.935917
+  type: 'test'
+  ...
+# Subtest: recorded build inventory is read-only when missing and pages fresh ownership/activity records
+ok 24 - recorded build inventory is read-only when missing and pages fresh ownership/activity records
+  ---
+  duration_ms: 205.371083
+  type: 'test'
+  ...
+# Subtest: quit or a retired caller before the operation starts performs no approval, build or workspace creation
+ok 25 - quit or a retired caller before the operation starts performs no approval, build or workspace creation
+  ---
+  duration_ms: 73.310167
+  type: 'test'
+  ...
+# Subtest: pending approval keeps the done fence until cancellation is observed and no build starts
+ok 26 - pending approval keeps the done fence until cancellation is observed and no build starts
+  ---
+  duration_ms: 33.043416
+  type: 'test'
+  ...
+# Subtest: navigation during approval rejects the retired document before workspace creation
+ok 27 - navigation during approval rejects the retired document before workspace creation
+  ---
+  duration_ms: 20.189708
+  type: 'test'
+  ...
+# Subtest: cancellation while the fake build is pending waits for it and never imports the built output
+ok 28 - cancellation while the fake build is pending waits for it and never imports the built output
+  ---
+  duration_ms: 88.281833
+  type: 'test'
+  ...
+# Subtest: busy and done remain published while owned tools close, then the workspace releases
+ok 29 - busy and done remain published while owned tools close, then the workspace releases
+  ---
+  duration_ms: 68.843833
+  type: 'test'
+  ...
+# Subtest: failed owner close remains retained and blocks a second build before approval
+ok 30 - failed owner close remains retained and blocks a second build before approval
+  ---
+  duration_ms: 77.884042
+  type: 'test'
+  ...
+# Subtest: actual Main builds with a private fake SDK and stages the result through the actual catalog
+ok 31 - actual Main builds with a private fake SDK and stages the result through the actual catalog
+  ---
+  duration_ms: 1034.0665
+  type: 'test'
+  ...
+# Subtest: Main tracks catalog import and owner cleanup as part of the entire build operation
+ok 32 - Main tracks catalog import and owner cleanup as part of the entire build operation
+  ---
+  duration_ms: 129.913125
+  type: 'test'
+  ...
+# Subtest: presence checks use validated process or group numbers with only signal zero
+ok 33 - presence checks use validated process or group numbers with only signal zero
+  ---
+  duration_ms: 0.580208
+  type: 'test'
+  ...
+# Subtest: the default adapter captures its callback without an automatic process check
+ok 34 - the default adapter captures its callback without an automatic process check
+  ---
+  duration_ms: 0.07375
+  type: 'test'
+  ...
+# Subtest: only an own ESRCH result means absent; refused, reused and malformed results preserve uncertainty
+ok 35 - only an own ESRCH result means absent; refused, reused and malformed results preserve uncertainty
+  ---
+  duration_ms: 0.109208
+  type: 'test'
+  ...
+# Subtest: invalid targets, getters and inherited fields never reach the presence callback
+ok 36 - invalid targets, getters and inherited fields never reach the presence callback
+  ---
+  duration_ms: 0.066417
+  type: 'test'
+  ...
+# Subtest: an error-code getter is never invoked as absence evidence
+ok 37 - an error-code getter is never invoked as absence evidence
+  ---
+  duration_ms: 0.059042
+  type: 'test'
+  ...
+# Subtest: the pure classifier composes with the adapter without signaling or adopting recovered identifiers
+ok 38 - the pure classifier composes with the adapter without signaling or adopting recovered identifiers
+  ---
+  duration_ms: 0.236167
+  type: 'test'
+  ...
+# Subtest: retired claims and actors refuse before allocating another coordination directory
+ok 39 - retired claims and actors refuse before allocating another coordination directory
+  ---
+  duration_ms: 182.005667
+  type: 'test'
+  ...
+# Subtest: a changed claim during cancellation stops before removing the remaining actor evidence
+ok 40 - a changed claim during cancellation stops before removing the remaining actor evidence
+  ---
+  duration_ms: 220.164959
+  type: 'test'
+  ...
+# Subtest: unacknowledged actor event file or directory sync never grants or adopts its next phase
+ok 41 - unacknowledged actor event file or directory sync never grants or adopts its next phase
+  ---
+  duration_ms: 1799.973
+  type: 'test'
+  ...
+# Subtest: an interrupted cancellation resumes only its remaining exact actor metadata
+ok 42 - an interrupted cancellation resumes only its remaining exact actor metadata
+  ---
+  duration_ms: 237.62375
+  type: 'test'
+  ...
+# Subtest: a removed event filename recreated before retry is preserved without borrowing its old identity
+ok 43 - a removed event filename recreated before retry is preserved without borrowing its old identity
+  ---
+  duration_ms: 232.520584
+  type: 'test'
+  ...
+# Subtest: an orphan actor directory fences writers and new claims even without a sidecar
+ok 44 - an orphan actor directory fences writers and new claims even without a sidecar
+  ---
+  duration_ms: 173.902125
+  type: 'test'
+  ...
+# Subtest: returned claim and actor handles expose a fixed ownership message when metadata disappears
+ok 45 - returned claim and actor handles expose a fixed ownership message when metadata disappears
+  ---
+  duration_ms: 228.039667
+  type: 'test'
+  ...
+# Subtest: recovery claims can begin one durable actor intent
+ok 46 - recovery claims can begin one durable actor intent
+  ---
+  duration_ms: 254.062125
+  type: 'test'
+  ...
+# Subtest: running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+ok 47 - running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+  ---
+  duration_ms: 372.704833
+  type: 'test'
+  ...
+# Subtest: a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+ok 48 - a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+  ---
+  duration_ms: 390.214458
+  type: 'test'
+  ...
+# Subtest: a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+ok 49 - a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+  ---
+  duration_ms: 258.814167
+  type: 'test'
+  ...
+# Subtest: unknown actor members refuse assertion and cancellation without deleting their canary
+ok 50 - unknown actor members refuse assertion and cancellation without deleting their canary
+  ---
+  duration_ms: 197.415667
+  type: 'test'
+  ...
+# Subtest: edited or identically replaced actor receipts refuse assertion and cancellation
+ok 51 - edited or identically replaced actor receipts refuse assertion and cancellation
+  ---
+  duration_ms: 393.400833
+  type: 'test'
+  ...
+# Subtest: a replaced actor directory and its canary are never adopted or removed
+ok 52 - a replaced actor directory and its canary are never adopted or removed
+  ---
+  duration_ms: 181.208291
+  type: 'test'
+  ...
+# Subtest: admission snapshots track actor lifecycle, pin evidence, and invalidate on every transition
+ok 53 - admission snapshots track actor lifecycle, pin evidence, and invalidate on every transition
+  ---
+  duration_ms: 330.605166
+  type: 'test'
+  ...
+# Subtest: pending actors have distinct admitted state and strict nonce and ID inputs
+ok 54 - pending actors have distinct admitted state and strict nonce and ID inputs
+  ---
+  duration_ms: 227.20825
+  type: 'test'
+  ...
+# Subtest: admission rejects claim schema and correlation tampering without replacing the edited bytes
+ok 55 - admission rejects claim schema and correlation tampering without replacing the edited bytes
+  ---
+  duration_ms: 847.705166
+  type: 'test'
+  ...
+# Subtest: admission rejects invalid actor journal events and leaves each damaged journal in place
+ok 56 - admission rejects invalid actor journal events and leaves each damaged journal in place
+  ---
+  duration_ms: 1513.060958
+  type: 'test'
+  ...
+# Subtest: retained admission detects byte changes and identical-byte replacement; fresh pins expose changed evidence
+ok 57 - retained admission detects byte changes and identical-byte replacement; fresh pins expose changed evidence
+  ---
+  duration_ms: 429.250458
+  type: 'test'
+  ...
+# Subtest: fresh admission refuses a replaced actor directory and preserves its canary
+ok 58 - fresh admission refuses a replaced actor directory and preserves its canary
+  ---
+  duration_ms: 226.857417
+  type: 'test'
+  ...
+# Subtest: workspace and journal changes invalidate admission before actor data can be trusted
+ok 59 - workspace and journal changes invalidate admission before actor data can be trusted
+  ---
+  duration_ms: 463.379958
+  type: 'test'
+  ...
+# Subtest: a fresh admission reader grants no creator handle and rejects a valid but unrelated nonce
+ok 60 - a fresh admission reader grants no creator handle and rejects a valid but unrelated nonce
+  ---
+  duration_ms: 254.250042
+  type: 'test'
+  ...
+# Subtest: base-pin mismatch, stopped-PID mismatch and unknown event names refuse without repairing evidence
+ok 61 - base-pin mismatch, stopped-PID mismatch and unknown event names refuse without repairing evidence
+  ---
+  duration_ms: 544.703958
+  type: 'test'
+  ...
+# Subtest: a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+ok 62 - a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+  ---
+  duration_ms: 269.7565
+  type: 'test'
+  ...
+# Subtest: failed coordination cleanup never returns a new claim or adopts its leftover lock
+ok 63 - failed coordination cleanup never returns a new claim or adopts its leftover lock
+  ---
+  duration_ms: 145.765792
+  type: 'test'
+  ...
+# Subtest: cancel cannot acknowledge success while its coordination cleanup remains uncertain
+ok 64 - cancel cannot acknowledge success while its coordination cleanup remains uncertain
+  ---
+  duration_ms: 131.686958
+  type: 'test'
+  ...
+# Subtest: retrying a removed claim sync never unlinks a newer claimant
+ok 65 - retrying a removed claim sync never unlinks a newer claimant
+  ---
+  duration_ms: 244.55975
+  type: 'test'
+  ...
+# Subtest: a byte-identical replacement claim is preserved because its original file identity changed
+ok 66 - a byte-identical replacement claim is preserved because its original file identity changed
+  ---
+  duration_ms: 159.750375
+  type: 'test'
+  ...
+# Subtest: an unknown lock blocks creator assertions and writes without changing activity
+ok 67 - an unknown lock blocks creator assertions and writes without changing activity
+  ---
+  duration_ms: 118.511959
+  type: 'test'
+  ...
+# Subtest: a known running snapshot is only metadata coordination and cancel restores its retained writer
+ok 68 - a known running snapshot is only metadata coordination and cancel restores its retained writer
+  ---
+  duration_ms: 237.622167
+  type: 'test'
+  ...
+# Subtest: one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+ok 69 - one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+  ---
+  duration_ms: 242.439875
+  type: 'test'
+  ...
+# Subtest: claims reject cloned, foreign, stale and pending recovery snapshots
+ok 70 - claims reject cloned, foreign, stale and pending recovery snapshots
+  ---
+  duration_ms: 286.479917
+  type: 'test'
+  ...
+# Subtest: a live claim fences its retained creator and cancel restores write authority
+ok 71 - a live claim fences its retained creator and cancel restores write authority
+  ---
+  duration_ms: 183.578125
+  type: 'test'
+  ...
+# Subtest: a pre-existing lock or claim sidecar is never adopted or removed
+ok 72 - a pre-existing lock or claim sidecar is never adopted or removed
+  ---
+  duration_ms: 109.019333
+  type: 'test'
+  ...
+# Subtest: tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+ok 73 - tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+  ---
+  duration_ms: 169.27075
+  type: 'test'
+  ...
+# Subtest: cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+ok 74 - cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+  ---
+  duration_ms: 183.925958
+  type: 'test'
+  ...
+# Subtest: namespace replacement preserves the displaced claim and refuses cancellation
+ok 75 - namespace replacement preserves the displaced claim and refuses cancellation
+  ---
+  duration_ms: 137.933167
+  type: 'test'
+  ...
+# Subtest: a re-entering callback cannot borrow another operation coordination capability
+ok 76 - a re-entering callback cannot borrow another operation coordination capability
+  ---
+  duration_ms: 119.417834
+  type: 'test'
+  ...
+# Subtest: recovery inspection returns a frozen stable full-custody pin and journal digest
+ok 77 - recovery inspection returns a frozen stable full-custody pin and journal digest
+  ---
+  duration_ms: 89.923917
+  type: 'test'
+  ...
+# Subtest: each valid activity transition invalidates the preceding exact recovery snapshot
+ok 78 - each valid activity transition invalidates the preceding exact recovery snapshot
+  ---
+  duration_ms: 190.568791
+  type: 'test'
+  ...
+# Subtest: deleted or malformed journal receipts cannot produce a recovery snapshot
+ok 79 - deleted or malformed journal receipts cannot produce a recovery snapshot
+  ---
+  duration_ms: 172.880333
+  type: 'test'
+  ...
+# Subtest: advisory readiness across an awaited presence check cannot keep changed activity current
+ok 80 - advisory readiness across an awaited presence check cannot keep changed activity current
+  ---
+  duration_ms: 109.559167
+  type: 'test'
+  ...
+# Subtest: paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+ok 81 - paired base edits, unmatched marker bytes, namespace replacement and workspace replacement all retire the snapshot
+  ---
+  duration_ms: 245.490625
+  type: 'test'
+  ...
+# Subtest: malformed IDs and absent registries fail without creating inspection state
+ok 82 - malformed IDs and absent registries fail without creating inspection state
+  ---
+  duration_ms: 1.495625
+  type: 'test'
+  ...
+# Subtest: moved assertions retain the original temporary parent identity when old-path absence is ambiguous
+ok 83 - moved assertions retain the original temporary parent identity when old-path absence is ambiguous
+  ---
+  duration_ms: 251.273958
+  type: 'test'
+  ...
+# Subtest: original and moved admissions retain marker file identities across identical-byte replacements
+ok 84 - original and moved admissions retain marker file identities across identical-byte replacements
+  ---
+  duration_ms: 639.894083
+  type: 'test'
+  ...
+# Subtest: identical claim or actor-file replacements cannot rebind an old running admission
+ok 85 - identical claim or actor-file replacements cannot rebind an old running admission
+  ---
+  duration_ms: 423.828917
+  type: 'test'
+  ...
+# Subtest: ordinary readers ignore extra relocation arguments and never adopt the moved root
+ok 86 - ordinary readers ignore extra relocation arguments and never adopt the moved root
+  ---
+  duration_ms: 246.466417
+  type: 'test'
+  ...
+# Subtest: placement input is copied without evaluating accessors or retaining mutable caller proofs
+ok 87 - placement input is copied without evaluating accessors or retaining mutable caller proofs
+  ---
+  duration_ms: 193.507708
+  type: 'test'
+  ...
+# Subtest: replaced quarantine parents and roots preserve both displaced data and new canaries
+ok 88 - replaced quarantine parents and roots preserve both displaced data and new canaries
+  ---
+  duration_ms: 392.391083
+  type: 'test'
+  ...
+# Subtest: incomplete fixture moves cannot be inferred from source absence or a matching parent name
+ok 89 - incomplete fixture moves cannot be inferred from source absence or a matching parent name
+  ---
+  duration_ms: 282.503583
+  type: 'test'
+  ...
+# Subtest: a same-store running admission can verify its exact moved root while ordinary readers refuse it
+ok 90 - a same-store running admission can verify its exact moved root while ordinary readers refuse it
+  ---
+  duration_ms: 277.171542
+  type: 'test'
+  ...
+# Subtest: a reappearing original path, including a dangling link, invalidates a bound moved admission
+ok 91 - a reappearing original path, including a dangling link, invalidates a bound moved admission
+  ---
+  duration_ms: 421.900542
+  type: 'test'
+  ...
+# Subtest: foreign stores, copied admissions, pending and retired admissions cannot authorize relocation
+ok 92 - foreign stores, copied admissions, pending and retired admissions cannot authorize relocation
+  ---
+  duration_ms: 668.704083
+  type: 'test'
+  ...
+# Subtest: relocation parent must be the exact private directory and contain only the moved workspace
+ok 93 - relocation parent must be the exact private directory and contain only the moved workspace
+  ---
+  duration_ms: 595.171125
+  type: 'test'
+  ...
+# Subtest: a moved admission cannot be rebound as a new original and namespace changes remain visible
+ok 94 - a moved admission cannot be rebound as a new original and namespace changes remain visible
+  ---
+  duration_ms: 185.031167
+  type: 'test'
+  ...
+# Subtest: the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+ok 95 - the cleanup owner records intent before launch and actual PID before GO, then acknowledges closure
+  ---
+  duration_ms: 357.792708
+  type: 'test'
+  ...
+# Subtest: close owns preparation before its first await and leaves an unstarted claim cancellable
+ok 96 - close owns preparation before its first await and leaves an unstarted claim cancellable
+  ---
+  duration_ms: 170.296667
+  type: 'test'
+  ...
+# Subtest: a synchronous launch failure acknowledges no child without sending GO
+ok 97 - a synchronous launch failure acknowledges no child without sending GO
+  ---
+  duration_ms: 243.576958
+  type: 'test'
+  ...
+# Subtest: an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+ok 98 - an uncertain started receipt with a returned child sends no GO and preserves its running evidence
+  ---
+  duration_ms: 225.614042
+  type: 'test'
+  ...
+# Subtest: workspace changes after launch cannot bypass stopping the retained child
+ok 99 - workspace changes after launch cannot bypass stopping the retained child
+  ---
+  duration_ms: 192.295709
+  type: 'test'
+  ...
+# Subtest: missing pipes after a returned handle still stop it without falsely acknowledging no child
+ok 100 - missing pipes after a returned handle still stop it without falsely acknowledging no child
+  ---
+  duration_ms: 181.116541
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for retries and keep the actor running until closure succeeds
+ok 101 - failed stops retain the exact child for retries and keep the actor running until closure succeeds
+  ---
+  duration_ms: 283.38625
+  type: 'test'
+  ...
+# Subtest: close waits for the actual stop, closes pipes promptly and rejects concurrent work
+ok 102 - close waits for the actual stop, closes pipes promptly and rejects concurrent work
+  ---
+  duration_ms: 247.270709
+  type: 'test'
+  ...
+# Subtest: a changed workspace during asynchronous cleanup rejects the previous successful response
+ok 103 - a changed workspace during asynchronous cleanup rejects the previous successful response
+  ---
+  duration_ms: 188.982833
+  type: 'test'
+  ...
+# Subtest: forged response correlations fail while the known child and actor still close
+ok 104 - forged response correlations fail while the known child and actor still close
+  ---
+  duration_ms: 657.372583
+  type: 'test'
+  ...
+# Subtest: oversized output closes bounded pipes and retains a failed-stop handle for retry
+ok 105 - oversized output closes bounded pipes and retains a failed-stop handle for retry
+  ---
+  duration_ms: 230.581167
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker is never signalled through any saved numeric identifier
+ok 106 - an already-closed fixed worker is never signalled through any saved numeric identifier
+  ---
+  duration_ms: 254.768917
+  type: 'test'
+  ...
+# Subtest: a stop callback cannot acknowledge a running actor without the actual close event
+ok 107 - a stop callback cannot acknowledge a running actor without the actual close event
+  ---
+  duration_ms: 2232.213458
+  type: 'test'
+  ...
+# Subtest: the Host deadline retires an actual unresponsive first-party child before rejecting
+ok 108 - the Host deadline retires an actual unresponsive first-party child before rejecting
+  ---
+  duration_ms: 2146.028417
+  type: 'test'
+  ...
+# Subtest: retained children keep an error listener alive through failed-stop retries
+ok 109 - retained children keep an error listener alive through failed-stop retries
+  ---
+  duration_ms: 179.182583
+  type: 'test'
+  ...
+# Subtest: the actual packaged worker and owner complete the fresh admission and terminal journal flow
+ok 110 - the actual packaged worker and owner complete the fresh admission and terminal journal flow
+  ---
+  duration_ms: 317.334416
+  type: 'test'
+  ...
+# Subtest: request snapshots validate and deeply freeze an admission pin
+ok 111 - request snapshots validate and deeply freeze an admission pin
+  ---
+  duration_ms: 1.152875
+  type: 'test'
+  ...
+# Subtest: request rejects malformed roots, correlation fields, identities, and exact schemas
+ok 112 - request rejects malformed roots, correlation fields, identities, and exact schemas
+  ---
+  duration_ms: 1.01925
+  type: 'test'
+  ...
+# Subtest: request validators reject accessors without evaluating them and reject unsafe arrays
+ok 113 - request validators reject accessors without evaluating them and reject unsafe arrays
+  ---
+  duration_ms: 0.144291
+  type: 'test'
+  ...
+# Subtest: responses are tied to the exact request owner, actor, and expected PID
+ok 114 - responses are tied to the exact request owner, actor, and expected PID
+  ---
+  duration_ms: 0.331041
+  type: 'test'
+  ...
+# Subtest: request and response frames use bounded length-prefixed canonical JSON
+ok 115 - request and response frames use bounded length-prefixed canonical JSON
+  ---
+  duration_ms: 0.375125
+  type: 'test'
+  ...
+# Subtest: a pinned worker admits one unchanged running actor and leaves all workspace data present
+ok 116 - a pinned worker admits one unchanged running actor and leaves all workspace data present
+  ---
+  duration_ms: 250.947333
+  type: 'test'
+  ...
+# Subtest: stale expected pins and replaced actor-file identities are refused without data removal
+ok 117 - stale expected pins and replaced actor-file identities are refused without data removal
+  ---
+  duration_ms: 343.155333
+  type: 'test'
+  ...
+# Subtest: wrong recorded actor PID and wrong claimant parent are refused without probing numeric metadata
+ok 118 - wrong recorded actor PID and wrong claimant parent are refused without probing numeric metadata
+  ---
+  duration_ms: 391.202833
+  type: 'test'
+  ...
+# Subtest: wrong actor identifiers and nonmatching claim nonces are refused
+ok 119 - wrong actor identifiers and nonmatching claim nonces are refused
+  ---
+  duration_ms: 371.445416
+  type: 'test'
+  ...
+# Subtest: missing, extra, oversized, noncanonical, and trailing framed requests are refused
+ok 120 - missing, extra, oversized, noncanonical, and trailing framed requests are refused
+  ---
+  duration_ms: 738.860792
+  type: 'test'
+  ...
+# Subtest: early EOF and no-GO startup terminate within their fixed bounds
+ok 121 - early EOF and no-GO startup terminate within their fixed bounds
+  ---
+  duration_ms: 2314.251959
+  type: 'test'
+  ...
+# Subtest: active recovery checks the owner first and then every recorded actor PID and group
+ok 122 - active recovery checks the owner first and then every recorded actor PID and group
+  ---
+  duration_ms: 0.846583
+  type: 'test'
+  ...
+# Subtest: released recovery ignores the owner but checks stopped actors; empty activity needs no probe
+ok 123 - released recovery ignores the owner but checks stopped actors; empty activity needs no probe
+  ---
+  duration_ms: 0.126583
+  type: 'test'
+  ...
+# Subtest: pending, malformed and invalid PID data stay unknown without invoking the probe
+ok 124 - pending, malformed and invalid PID data stay unknown without invoking the probe
+  ---
+  duration_ms: 0.156042
+  type: 'test'
+  ...
+# Subtest: present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown
+ok 125 - present or reused process IDs conservatively mean busy; unknown probes and throws mean unknown
+  ---
+  duration_ms: 0.491708
+  type: 'test'
+  ...
+# Subtest: abort before a probe or during an awaited probe returns unknown
+ok 126 - abort before a probe or during an awaited probe returns unknown
+  ---
+  duration_ms: 0.119208
+  type: 'test'
+  ...
+# Subtest: all-absent maximum activity makes no more than five sequential probes
+ok 127 - all-absent maximum activity makes no more than five sequential probes
+  ---
+  duration_ms: 0.12225
+  type: 'test'
+  ...
+# Subtest: the classifier probes the same owner PID that it validated
+ok 128 - the classifier probes the same owner PID that it validated
+  ---
+  duration_ms: 0.14525
+  type: 'test'
+  ...
+# Subtest: actor PID and group checks use one captured value per field
+ok 129 - actor PID and group checks use one captured value per field
+  ---
+  duration_ms: 0.164208
+  type: 'test'
+  ...
+# Subtest: abort settles an in-flight asynchronous probe even if that probe never resolves
+ok 130 - abort settles an in-flight asynchronous probe even if that probe never resolves
+  ---
+  duration_ms: 0.182625
+  type: 'test'
+  ...
+# Subtest: metadata mutation during validation cannot expand the bounded probe set
+ok 131 - metadata mutation during validation cannot expand the bounded probe set
+  ---
+  duration_ms: 0.128958
+  type: 'test'
+  ...
+# Subtest: group presence, inconclusive groups and invalid released activity are all preserved
+ok 132 - group presence, inconclusive groups and invalid released activity are all preserved
+  ---
+  duration_ms: 0.135792
+  type: 'test'
+  ...
+# Subtest: asynchronous probes stay sequential and abort retires their listener
+ok 133 - asynchronous probes stay sequential and abort retires their listener
+  ---
+  duration_ms: 2.465417
+  type: 'test'
+  ...
+# Subtest: EXDEV before the workspace rename preserves source data and leaves any holding residue empty
+ok 134 - EXDEV before the workspace rename preserves source data and leaves any holding residue empty
+  ---
+  duration_ms: 362.059042
+  type: 'test'
+  ...
+# Subtest: a rename that moves the workspace and then throws is never rolled back
+ok 135 - a rename that moves the workspace and then throws is never rolled back
+  ---
+  duration_ms: 361.341292
+  type: 'test'
+  ...
+# Subtest: the first fsync failure after a completed rename preserves the moved tree without rollback
+ok 136 - the first fsync failure after a completed rename preserves the moved tree without rollback
+  ---
+  duration_ms: 317.627791
+  type: 'test'
+  ...
+# Subtest: a replacement moved root after the first data unlink is not followed or removed
+ok 137 - a replacement moved root after the first data unlink is not followed or removed
+  ---
+  duration_ms: 382.388458
+  type: 'test'
+  ...
+# Subtest: a foreign-device leaf stat refuses preflight before holding or data mutation
+ok 138 - a foreign-device leaf stat refuses preflight before holding or data mutation
+  ---
+  duration_ms: 283.666292
+  type: 'test'
+  ...
+# Subtest: a leaf changed after its original lstat but before unlink is preserved in the moved tree
+ok 139 - a leaf changed after its original lstat but before unlink is preserved in the moved tree
+  ---
+  duration_ms: 335.46175
+  type: 'test'
+  ...
+# Subtest: an unsupported FIFO-like stat is refused during preflight without creating holding state
+ok 140 - an unsupported FIFO-like stat is refused during preflight without creating holding state
+  ---
+  duration_ms: 272.467833
+  type: 'test'
+  ...
+# Subtest: every completed data directory is synced after its last unlink before its removal
+ok 141 - every completed data directory is synced after its last unlink before its removal
+  ---
+  duration_ms: 526.35625
+  type: 'test'
+  ...
+# Subtest: a creator removal guard accepts only its stopped actor after the exact source path is absent
+ok 142 - a creator removal guard accepts only its stopped actor after the exact source path is absent
+  ---
+  duration_ms: 240.662875
+  type: 'test'
+  ...
+# Subtest: removal proof is refused without a stopped actor and never changes caller files
+ok 143 - removal proof is refused without a stopped actor and never changes caller files
+  ---
+  duration_ms: 784.511875
+  type: 'test'
+  ...
+# Subtest: a present source directory or dangling source link is not proof of removal
+ok 144 - a present source directory or dangling source link is not proof of removal
+  ---
+  duration_ms: 414.355709
+  type: 'test'
+  ...
+# Subtest: a file at the original parent path is an unknown location, not an absent workspace
+ok 145 - a file at the original parent path is an unknown location, not an absent workspace
+  ---
+  duration_ms: 209.108334
+  type: 'test'
+  ...
+# Subtest: quarantine residue of any kind prevents removal confirmation and is preserved
+ok 146 - quarantine residue of any kind prevents removal confirmation and is preserved
+  ---
+  duration_ms: 483.408667
+  type: 'test'
+  ...
+# Subtest: original temporary parent identity is pinned through removal confirmation
+ok 147 - original temporary parent identity is pinned through removal confirmation
+  ---
+  duration_ms: 186.955708
+  type: 'test'
+  ...
+# Subtest: original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+ok 148 - original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+  ---
+  duration_ms: 720.538709
+  type: 'test'
+  ...
+# Subtest: a canceled claim cannot assert removal or allocate new evidence
+ok 149 - a canceled claim cannot assert removal or allocate new evidence
+  ---
+  duration_ms: 178.605709
+  type: 'test'
+  ...
+# Subtest: a creator can confirm a stopped operation preserved the original tree without a holding directory
+ok 150 - a creator can confirm a stopped operation preserved the original tree without a holding directory
+  ---
+  duration_ms: 173.490667
+  type: 'test'
+  ...
+# Subtest: preservation confirmation requires the original marker file identity and stopped actor
+ok 151 - preservation confirmation requires the original marker file identity and stopped actor
+  ---
+  duration_ms: 289.637584
+  type: 'test'
+  ...
+# Subtest: a valid v2 removed reply is insufficient while the original workspace remains present
+ok 152 - a valid v2 removed reply is insufficient while the original workspace remains present
+  ---
+  duration_ms: 183.865958
+  type: 'test'
+  ...
+# Subtest: v1 tags and mismatched v2 nonce, actor, or PID never confirm removal and still stop the owned handle
+ok 153 - v1 tags and mismatched v2 nonce, actor, or PID never confirm removal and still stop the owned handle
+  ---
+  duration_ms: 793.231167
+  type: 'test'
+  ...
+# Subtest: close before execution begins prevents launch and leaves the claim cancellable
+ok 154 - close before execution begins prevents launch and leaves the claim cancellable
+  ---
+  duration_ms: 116.187167
+  type: 'test'
+  ...
+# Subtest: uncertain started acknowledgement sends no removal request or not-started event
+ok 155 - uncertain started acknowledgement sends no removal request or not-started event
+  ---
+  duration_ms: 176.583208
+  type: 'test'
+  ...
+# Subtest: failed stop retains the same fake handle for close retry without admitting another removal
+ok 156 - failed stop retains the same fake handle for close retry without admitting another removal
+  ---
+  duration_ms: 197.0025
+  type: 'test'
+  ...
+# Subtest: cancel waits for the retained stop, closes pipes, and leaves actor evidence terminal
+ok 157 - cancel waits for the retained stop, closes pipes, and leaves actor evidence terminal
+  ---
+  duration_ms: 184.515958
+  type: 'test'
+  ...
+# Subtest: source reappearance during asynchronous stop invalidates the removed reply and preserves the canary
+ok 158 - source reappearance during asynchronous stop invalidates the removed reply and preserves the canary
+  ---
+  duration_ms: 196.407167
+  type: 'test'
+  ...
+# Subtest: a recovery-removal guard begins from the original running admission before any move
+ok 159 - a recovery-removal guard begins from the original running admission before any move
+  ---
+  duration_ms: 145.71275
+  type: 'test'
+  ...
+# Subtest: phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+ok 160 - phase guard is monotonic, idempotent at its current phase, and never deletes fixture data
+  ---
+  duration_ms: 161.379625
+  type: 'test'
+  ...
+# Subtest: marker-last removal verifies the original marker before each caller-owned phase
+ok 161 - marker-last removal verifies the original marker before each caller-owned phase
+  ---
+  duration_ms: 251.631125
+  type: 'test'
+  ...
+# Subtest: each phase rejects skips, stale original snapshots, and copied or foreign admissions
+ok 162 - each phase rejects skips, stale original snapshots, and copied or foreign admissions
+  ---
+  duration_ms: 200.585583
+  type: 'test'
+  ...
+# Subtest: a nonempty or replaced quarantine parent and a forged placement proof are refused
+ok 163 - a nonempty or replaced quarantine parent and a forged placement proof are refused
+  ---
+  duration_ms: 275.793083
+  type: 'test'
+  ...
+# Subtest: initial guard cannot infer an already moved root, and original path reappearance is refused
+ok 164 - initial guard cannot infer an already moved root, and original path reappearance is refused
+  ---
+  duration_ms: 161.954791
+  type: 'test'
+  ...
+# Subtest: extra entries block empty and parent-removed confirmations without being touched
+ok 165 - extra entries block empty and parent-removed confirmations without being touched
+  ---
+  duration_ms: 217.410834
+  type: 'test'
+  ...
+# Subtest: replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+ok 166 - replacement quarantine root or parent invalidates the phase guard and preserves replacement data
+  ---
+  duration_ms: 326.07225
+  type: 'test'
+  ...
+# Subtest: full original metadata remains pinned through moved and marker-ready phases
+ok 167 - full original metadata remains pinned through moved and marker-ready phases
+  ---
+  duration_ms: 149.712791
+  type: 'test'
+  ...
+# Subtest: byte-identical entry, claim, and actor-file replacements do not inherit the removal guard
+ok 168 - byte-identical entry, claim, and actor-file replacements do not inherit the removal guard
+  ---
+  duration_ms: 461.031542
+  type: 'test'
+  ...
+# Subtest: a known entry limit preserves the original tree before any holding-directory creation or move
+ok 169 - a known entry limit preserves the original tree before any holding-directory creation or move
+  ---
+  duration_ms: 302.48125
+  type: 'test'
+  ...
+# Subtest: byte, depth, directory, path and entry caps preserve private workspaces before holding creation
+    # Subtest: bytes limit
+    ok 1 - bytes limit
+      ---
+      duration_ms: 282.622333
+      type: 'test'
+      ...
+    # Subtest: depth limit
+    ok 2 - depth limit
+      ---
+      duration_ms: 286.882833
+      type: 'test'
+      ...
+    # Subtest: directories limit
+    ok 3 - directories limit
+      ---
+      duration_ms: 289.898834
+      type: 'test'
+      ...
+    # Subtest: path bytes limit
+    ok 4 - path bytes limit
+      ---
+      duration_ms: 270.321084
+      type: 'test'
+      ...
+    # Subtest: entries limit
+    ok 5 - entries limit
+      ---
+      duration_ms: 320.672958
+      type: 'test'
+      ...
+    1..5
+ok 170 - byte, depth, directory, path and entry caps preserve private workspaces before holding creation
+  ---
+  duration_ms: 1451.183625
+  type: 'test'
+  ...
+# Subtest: version two removal requests snapshot the creator-admitted actor pin
+ok 171 - version two removal requests snapshot the creator-admitted actor pin
+  ---
+  duration_ms: 0.839875
+  type: 'test'
+  ...
+# Subtest: removal limit snapshot has exact bounded fields and freezes a detached copy
+ok 172 - removal limit snapshot has exact bounded fields and freezes a detached copy
+  ---
+  duration_ms: 0.7775
+  type: 'test'
+  ...
+# Subtest: v1 read requests remain valid only in the existing contract and v2 remove is operation-specific
+ok 173 - v1 read requests remain valid only in the existing contract and v2 remove is operation-specific
+  ---
+  duration_ms: 0.208834
+  type: 'test'
+  ...
+# Subtest: removal requests reject malformed schemas, identities, correlations and bounds
+ok 174 - removal requests reject malformed schemas, identities, correlations and bounds
+  ---
+  duration_ms: 0.415459
+  type: 'test'
+  ...
+# Subtest: request data accessors and sparse actor-file arrays are rejected without running getters
+ok 175 - request data accessors and sparse actor-file arrays are rejected without running getters
+  ---
+  duration_ms: 0.122958
+  type: 'test'
+  ...
+# Subtest: removal response confirms exactly the selected request, actor and expected PID
+ok 176 - removal response confirms exactly the selected request, actor and expected PID
+  ---
+  duration_ms: 0.182417
+  type: 'test'
+  ...
+# Subtest: v2 remove requests and confirmations use the existing bounded frame codec
+ok 177 - v2 remove requests and confirmations use the existing bounded frame codec
+  ---
+  duration_ms: 0.284208
+  type: 'test'
+  ...
+# Subtest: a correlated limited outcome preserves data and has an exact separate response schema
+ok 178 - a correlated limited outcome preserves data and has an exact separate response schema
+  ---
+  duration_ms: 0.163209
+  type: 'test'
+  ...
+# Subtest: removal refuses a still-present recorded build tool before launching any cleanup child
+ok 179 - removal refuses a still-present recorded build tool before launching any cleanup child
+  ---
+  duration_ms: 170.757583
+  type: 'test'
+  ...
+# Subtest: a live recorded group or an uncertain presence result refuses removal without launching
+ok 180 - a live recorded group or an uncertain presence result refuses removal without launching
+  ---
+  duration_ms: 352.847584
+  type: 'test'
+  ...
+# Subtest: a ready result across an await cannot keep changed original activity current
+ok 181 - a ready result across an await cannot keep changed original activity current
+  ---
+  duration_ms: 125.838709
+  type: 'test'
+  ...
+# Subtest: close interrupts a pending readiness callback before any actor intent or child launch
+ok 182 - close interrupts a pending readiness callback before any actor intent or child launch
+  ---
+  duration_ms: 106.812833
+  type: 'test'
+  ...
+# Subtest: removal cannot use a store without a fresh recovery reader
+ok 183 - removal cannot use a store without a fresh recovery reader
+  ---
+  duration_ms: 128.4825
+  type: 'test'
+  ...
+# Subtest: the fixed worker independently refuses live process metadata even after an optimistic Host probe
+ok 184 - the fixed worker independently refuses live process metadata even after an optimistic Host probe
+  ---
+  duration_ms: 643.559917
+  type: 'test'
+  ...
+# Subtest: the actual fixed worker removes its claimed private tree and preserves symlink targets and unrelated folders
+ok 185 - the actual fixed worker removes its claimed private tree and preserves symlink targets and unrelated folders
+  ---
+  duration_ms: 486.404125
+  type: 'test'
+  ...
+# Subtest: the real fixed worker counts a private recorded tree and its actual group is stopped
+ok 186 - the real fixed worker counts a private recorded tree and its actual group is stopped
+  ---
+  duration_ms: 79.179042
+  type: 'test'
+  ...
+# Subtest: close owns preparation before the first await and rejects further work without spawning
+ok 187 - close owns preparation before the first await and rejects further work without spawning
+  ---
+  duration_ms: 38.793375
+  type: 'test'
+  ...
+# Subtest: invalid and unknown IDs never spawn and uncertain records stay unavailable
+ok 188 - invalid and unknown IDs never spawn and uncertain records stay unavailable
+  ---
+  duration_ms: 18.474834
+  type: 'test'
+  ...
+# Subtest: cancel waits for the actual child stop even after its folder marker changes
+ok 189 - cancel waits for the actual child stop even after its folder marker changes
+  ---
+  duration_ms: 36.466916
+  type: 'test'
+  ...
+# Subtest: failed stops retain the exact child for close retries and block another scan
+ok 190 - failed stops retain the exact child for close retries and block another scan
+  ---
+  duration_ms: 53.926667
+  type: 'test'
+  ...
+# Subtest: oversized output closes both read pipes while a failed stop remains retained
+ok 191 - oversized output closes both read pipes while a failed stop remains retained
+  ---
+  duration_ms: 41.679959
+  type: 'test'
+  ...
+# Subtest: forged responses are rejected and still stop the owned handle
+ok 192 - forged responses are rejected and still stop the owned handle
+  ---
+  duration_ms: 52.127166
+  type: 'test'
+  ...
+# Subtest: ownership changed during cleanup cannot publish a successful measurement
+ok 193 - ownership changed during cleanup cannot publish a successful measurement
+  ---
+  duration_ms: 60.207209
+  type: 'test'
+  ...
+# Subtest: target count is captured and bounded before inspecting proxy-backed input arrays
+ok 194 - target count is captured and bounded before inspecting proxy-backed input arrays
+  ---
+  duration_ms: 22.756584
+  type: 'test'
+  ...
+# Subtest: an already-closed fixed worker never receives signals through its former numeric group
+ok 195 - an already-closed fixed worker never receives signals through its former numeric group
+  ---
+  duration_ms: 26.609208
+  type: 'test'
+  ...
+# Subtest: the Host deadline stops an owned unresponsive first-party worker before returning
+ok 196 - the Host deadline stops an owned unresponsive first-party worker before returning
+  ---
+  duration_ms: 2037.614
+  type: 'test'
+  ...
+# Subtest: retained storage children keep an error listener alive through failed-stop retries
+ok 197 - retained storage children keep an error listener alive through failed-stop retries
+  ---
+  duration_ms: 21.174958
+  type: 'test'
+  ...
+# Subtest: the approved first-party packaging entry emits separate build storage and recovery workers
+ok 198 - the approved first-party packaging entry emits separate build storage and recovery workers
+  ---
+  duration_ms: 331.975583
+  type: 'test'
+  ...
+# Subtest: request snapshots accept bounded pins and detach and freeze every copied layer
+ok 199 - request snapshots accept bounded pins and detach and freeze every copied layer
+  ---
+  duration_ms: 1.426042
+  type: 'test'
+  ...
+# Subtest: request validation rejects forged schemas, roots, identifiers, and digests
+ok 200 - request validation rejects forged schemas, roots, identifiers, and digests
+  ---
+  duration_ms: 0.180166
+  type: 'test'
+  ...
+# Subtest: request record accessors are rejected without invoking their getters
+ok 201 - request record accessors are rejected without invoking their getters
+  ---
+  duration_ms: 0.071208
+  type: 'test'
+  ...
+# Subtest: request target arrays reject accessor elements without invoking them
+ok 202 - request target arrays reject accessor elements without invoking them
+  ---
+  duration_ms: 0.067167
+  type: 'test'
+  ...
+# Subtest: request target arrays that change length during inspection are refused
+ok 203 - request target arrays that change length during inspection are refused
+  ---
+  duration_ms: 0.065208
+  type: 'test'
+  ...
+# Subtest: limits require exact safe integer fields within each declared range
+ok 204 - limits require exact safe integer fields within each declared range
+  ---
+  duration_ms: 0.380333
+  type: 'test'
+  ...
+# Subtest: response snapshots preserve request ordering and bound measured counters
+ok 205 - response snapshots preserve request ordering and bound measured counters
+  ---
+  duration_ms: 0.286291
+  type: 'test'
+  ...
+# Subtest: response arrays reject getters and sparse results before using any element
+ok 206 - response arrays reject getters and sparse results before using any element
+  ---
+  duration_ms: 0.102125
+  type: 'test'
+  ...
+# Subtest: response totals respect the shared request entry and byte budgets
+ok 207 - response totals respect the shared request entry and byte budgets
+  ---
+  duration_ms: 0.123292
+  type: 'test'
+  ...
+# Subtest: frame encoding and decoding round-trip valid snapshots and reject malformed framing
+ok 208 - frame encoding and decoding round-trip valid snapshots and reject malformed framing
+  ---
+  duration_ms: 0.34475
+  type: 'test'
+  ...
+# Subtest: walk measures lstat metadata sizes only and never follows a directory symlink
+ok 209 - walk measures lstat metadata sizes only and never follows a directory symlink
+  ---
+  duration_ms: 59.932833
+  type: 'test'
+  ...
+# Subtest: root replacement after opening returns unavailable without following the replacement
+ok 210 - root replacement after opening returns unavailable without following the replacement
+  ---
+  duration_ms: 24.592792
+  type: 'test'
+  ...
+# Subtest: child replacement immediately after open returns unavailable and leaves the outside target untouched
+ok 211 - child replacement immediately after open returns unavailable and leaves the outside target untouched
+  ---
+  duration_ms: 29.560417
+  type: 'test'
+  ...
+# Subtest: moving a child after traversal but before returning is detected as unavailable
+ok 212 - moving a child after traversal but before returning is detected as unavailable
+  ---
+  duration_ms: 40.078083
+  type: 'test'
+  ...
+# Subtest: a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+ok 213 - a paired base-record edit at a yield invalidates the walk and preserves the changed pair
+  ---
+  duration_ms: 78.375
+  type: 'test'
+  ...
+# Subtest: depth, entry and aggregate-byte budgets return limited
+ok 214 - depth, entry and aggregate-byte budgets return limited
+  ---
+  duration_ms: 53.073833
+  type: 'test'
+  ...
+# Subtest: a single metadata entry above the byte budget is limited rather than unavailable
+ok 215 - a single metadata entry above the byte budget is limited rather than unavailable
+  ---
+  duration_ms: 45.447125
+  type: 'test'
+  ...
+# Subtest: abort at an owned checkpoint rejects and restores the caller working directory
+ok 216 - abort at an owned checkpoint rejects and restores the caller working directory
+  ---
+  duration_ms: 40.555875
+  type: 'test'
+  ...
+# Subtest: worker accepts a split frame with a live parent pipe and returns only bounded opaque results
+ok 217 - worker accepts a split frame with a live parent pipe and returns only bounded opaque results
+  ---
+  duration_ms: 71.833458
+  type: 'test'
+  ...
+# Subtest: parent pipe EOF cancels a complete request before a larger private tree finishes
+ok 218 - parent pipe EOF cancels a complete request before a larger private tree finishes
+  ---
+  duration_ms: 196.228542
+  type: 'test'
+  ...
+# Subtest: malformed, oversized and extra framed input exit without publishing metadata
+ok 219 - malformed, oversized and extra framed input exit without publishing metadata
+  ---
+  duration_ms: 127.487083
+  type: 'test'
+  ...
+# Subtest: an incomplete frame expires even while the parent retains the pipe
+ok 220 - an incomplete frame expires even while the parent retains the pipe
+  ---
+  duration_ms: 2066.097625
+  type: 'test'
+  ...
+# Subtest: a changed pin receives unavailable and an exhausted byte budget receives limited
+ok 221 - a changed pin receives unavailable and an exhausted byte budget receives limited
+  ---
+  duration_ms: 82.321792
+  type: 'test'
+  ...
+# Subtest: a synchronous launch failure records not-started without attempting stop
+ok 222 - a synchronous launch failure records not-started without attempting stop
+  ---
+  duration_ms: 99.806833
+  type: 'test'
+  ...
+# Subtest: an asynchronous pre-PID child error is stopped before the intent becomes not-started
+ok 223 - an asynchronous pre-PID child error is stopped before the intent becomes not-started
+  ---
+  duration_ms: 98.507666
+  type: 'test'
+  ...
+# Subtest: PID bookkeeping failure never prevents cleanup of the actual launched child
+ok 224 - PID bookkeeping failure never prevents cleanup of the actual launched child
+  ---
+  duration_ms: 0.303916
+  type: 'test'
+  ...
+# Subtest: failed stop retains the exact child for retry and a completed close is idempotent
+ok 225 - failed stop retains the exact child for retry and a completed close is idempotent
+  ---
+  duration_ms: 109.633291
+  type: 'test'
+  ...
+# Subtest: close cancels and drains a live run before release, and overlapping runs are refused
+ok 226 - close cancels and drains a live run before release, and overlapping runs are refused
+  ---
+  duration_ms: 96.867834
+  type: 'test'
+  ...
+# Subtest: bounded output, timeout and caller cancellation all stop their fake children
+ok 227 - bounded output, timeout and caller cancellation all stop their fake children
+  ---
+  duration_ms: 407.67075
+  type: 'test'
+  ...
+# Subtest: a durable owner rejects another workspace before recording intent or launching its tool
+ok 228 - a durable owner rejects another workspace before recording intent or launching its tool
+  ---
+  duration_ms: 91.429625
+  type: 'test'
+  ...
+# Subtest: a failed stop retains child custody while closing output pipes instead of draining forever
+ok 229 - a failed stop retains child custody while closing output pipes instead of draining forever
+  ---
+  duration_ms: 171.1775
+  type: 'test'
+  ...
+# Subtest: an ambiguous PID acknowledgement preserves durable running state while still stopping the actual child
+ok 230 - an ambiguous PID acknowledgement preserves durable running state while still stopping the actual child
+  ---
+  duration_ms: 140.836125
+  type: 'test'
+  ...
+# Subtest: changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried
+ok 231 - changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried
+  ---
+  duration_ms: 86.437459
+  type: 'test'
+  ...
+# Subtest: a failed close retains the same child for a later close retry
+ok 232 - a failed close retains the same child for a later close retry
+  ---
+  duration_ms: 81.118375
+  type: 'test'
+  ...
+# Subtest: a build tool owner records intent before launch and completion only after its owned child stops
+ok 233 - a build tool owner records intent before launch and completion only after its owned child stops
+  ---
+  duration_ms: 82.614375
+  type: 'test'
+  ...
+# Subtest: the real owner cancels its private first-party Node child and releases only after group cleanup
+ok 234 - the real owner cancels its private first-party Node child and releases only after group cleanup
+  ---
+  duration_ms: 100.411916
+  type: 'test'
+  ...
+# Subtest: unknown existing registry files and registry symlinks are preserved and refused
+ok 235 - unknown existing registry files and registry symlinks are preserved and refused
+  ---
+  duration_ms: 3.182042
+  type: 'test'
+  ...
+# Subtest: a removed or replaced cached registry is never recreated or adopted
+ok 236 - a removed or replaced cached registry is never recreated or adopted
+  ---
+  duration_ms: 59.455042
+  type: 'test'
+  ...
+# Subtest: entries and individual entry directories are identity-bound
+ok 237 - entries and individual entry directories are identity-bound
+  ---
+  duration_ms: 26.196875
+  type: 'test'
+  ...
+# Subtest: workspace replacement and symlink redirection cannot adopt another target
+ok 238 - workspace replacement and symlink redirection cannot adopt another target
+  ---
+  duration_ms: 14.841417
+  type: 'test'
+  ...
+# Subtest: marker and entry identity tampering or absence refuse ownership without touching canaries
+ok 239 - marker and entry identity tampering or absence refuse ownership without touching canaries
+  ---
+  duration_ms: 126.821209
+  type: 'test'
+  ...
+# Subtest: ownership records reject links, oversized files and non-private modes
+ok 240 - ownership records reject links, oversized files and non-private modes
+  ---
+  duration_ms: 152.506542
+  type: 'test'
+  ...
+# Subtest: malformed IDs, source records and identity factories fail before creating registry state
+ok 241 - malformed IDs, source records and identity factories fail before creating registry state
+  ---
+  duration_ms: 0.680209
+  type: 'test'
+  ...
+# Subtest: a retained lease rejects a consistently rewritten pair instead of accepting new metadata
+ok 242 - a retained lease rejects a consistently rewritten pair instead of accepting new metadata
+  ---
+  duration_ms: 32.54525
+  type: 'test'
+  ...
+# Subtest: a valid relocated pair cannot bless the original lease path after it becomes a symlink
+ok 243 - a valid relocated pair cannot bless the original lease path after it becomes a symlink
+  ---
+  duration_ms: 14.41625
+  type: 'test'
+  ...
+# Subtest: a new private build folder can be reopened only through its durable ownership record
+ok 244 - a new private build folder can be reopened only through its durable ownership record
+  ---
+  duration_ms: 53.9325
+  type: 'test'
+  ...
+# Subtest: a shared system temp parent still creates an exclusively owned private workspace
+ok 245 - a shared system temp parent still creates an exclusively owned private workspace
+  ---
+  duration_ms: 33.674334
+  type: 'test'
+  ...
+# Subtest: the private first-party runtime bundles XML, CommonMark and table dependencies and retains exact or labeled supplemental notices
+ok 246 - the private first-party runtime bundles XML, CommonMark and table dependencies and retains exact or labeled supplemental notices
+  ---
+  duration_ms: 168.751959
+  type: 'test'
+  ...
+# Removed private runtime notice root: /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-notices.noindex-0QHJyn
+# Subtest: approved source builds accept both exact SDK CLI paths and reject other entries before execution
+ok 247 - approved source builds accept both exact SDK CLI paths and reject other entries before execution
+  ---
+  duration_ms: 3645.914042
+  type: 'test'
+  ...
+# Subtest: approved source build uses the pinned SDK without lifecycle scripts and retains all commands and assets
+ok 248 - approved source build uses the pinned SDK without lifecycle scripts and retains all commands and assets
+  ---
+  duration_ms: 1994.526375
+  type: 'test'
+  ...
+# fake npm pid=80944 ppid=80931; fake SDK pid=80945 ppid=80931; both process groups exited
+# menu fake npm pid=80946 ppid=80931; fake SDK pid=80947 ppid=80931; both process groups exited
+1..248
+# tests 253
+# suites 0
+# pass 253
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21136.931542

@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: removal refuses a still-present recorded build tool before launching any cleanup child
+ok 1 - removal refuses a still-present recorded build tool before launching any cleanup child
+  ---
+  duration_ms: 111.403
+  type: 'test'
+  ...
+# Subtest: a live recorded group or an uncertain presence result refuses removal without launching
+ok 2 - a live recorded group or an uncertain presence result refuses removal without launching
+  ---
+  duration_ms: 213.277375
+  type: 'test'
+  ...
+# Subtest: a ready result across an await cannot keep changed original activity current
+ok 3 - a ready result across an await cannot keep changed original activity current
+  ---
+  duration_ms: 102.275166
+  type: 'test'
+  ...
+# Subtest: close interrupts a pending readiness callback before any actor intent or child launch
+ok 4 - close interrupts a pending readiness callback before any actor intent or child launch
+  ---
+  duration_ms: 74.788416
+  type: 'test'
+  ...
+# Subtest: removal cannot use a store without a fresh recovery reader
+ok 5 - removal cannot use a store without a fresh recovery reader
+  ---
+  duration_ms: 61.996792
+  type: 'test'
+  ...
+# Subtest: the fixed worker independently refuses live process metadata even after an optimistic Host probe
+ok 6 - the fixed worker independently refuses live process metadata even after an optimistic Host probe
+  ---
+  duration_ms: 273.4785
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 906.788291

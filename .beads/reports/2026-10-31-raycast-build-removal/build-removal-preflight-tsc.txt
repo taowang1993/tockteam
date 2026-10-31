@@ -1,0 +1,4 @@
+tests/user-raycast-build-removal-readiness.test.ts(74,25): error TS2345: Argument of type '(query: Readonly<{ pid: number; group: boolean; }>) => Promise<string>' is not assignable to parameter of type 'Probe'.
+  Type 'Promise<string>' is not assignable to type '"unknown" | "absent" | "present" | Promise<"unknown" | "absent" | "present">'.
+    Type 'Promise<string>' is not assignable to type 'Promise<"unknown" | "absent" | "present">'.
+      Type 'string' is not assignable to type '"unknown" | "absent" | "present"'.

@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: a correlated limited outcome preserves data and has an exact separate response schema
+not ok 1 - a correlated limited outcome preserves data and has an exact separate response schema
+  ---
+  duration_ms: 0.822375
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-protocol.test.ts:120:1'
+  failureType: 'testCodeFailure'
+  error: 'Invalid build recovery worker message'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    invalid (file:///Users/taowang/projects/tockteam/src/user-raycast-build-recovery-protocol.ts:13:23)
+    record (file:///Users/taowang/projects/tockteam/src/user-raycast-build-recovery-protocol.ts:18:176)
+    Module.snapshotUserRaycastBuildRemovalResponse (file:///Users/taowang/projects/tockteam/src/user-raycast-build-recovery-protocol.ts:81:15)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-protocol.test.ts:123:35)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.107334

@@ -1,0 +1,199 @@
+TAP version 13
+# Subtest: recovery claims can begin one durable actor intent
+ok 1 - recovery claims can begin one durable actor intent
+  ---
+  duration_ms: 289.1655
+  type: 'test'
+  ...
+# Subtest: running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+ok 2 - running actor acknowledgements are terminal, exact and do not allow claim cancellation early
+  ---
+  duration_ms: 382.578625
+  type: 'test'
+  ...
+# Subtest: a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+ok 3 - a stale workspace prevents actor admission and spawn but permits terminal metadata acknowledgement
+  ---
+  duration_ms: 447.035666
+  type: 'test'
+  ...
+# Subtest: a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+ok 4 - a redirected workspace blocks spawn while stopped acknowledgement and own metadata cancellation remain possible
+  ---
+  duration_ms: 247.215083
+  type: 'test'
+  ...
+# Subtest: unknown actor members refuse assertion and cancellation without deleting their canary
+ok 5 - unknown actor members refuse assertion and cancellation without deleting their canary
+  ---
+  duration_ms: 141.001083
+  type: 'test'
+  ...
+# Subtest: edited or identically replaced actor receipts refuse assertion and cancellation
+ok 6 - edited or identically replaced actor receipts refuse assertion and cancellation
+  ---
+  duration_ms: 285.766
+  type: 'test'
+  ...
+# Subtest: a replaced actor directory and its canary are never adopted or removed
+ok 7 - a replaced actor directory and its canary are never adopted or removed
+  ---
+  duration_ms: 147.228167
+  type: 'test'
+  ...
+# Subtest: a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+ok 8 - a failed claim file or parent sync withholds the lease and preserves uncertain metadata
+  ---
+  duration_ms: 299.647542
+  type: 'test'
+  ...
+# Subtest: failed coordination cleanup never returns a new claim or adopts its leftover lock
+ok 9 - failed coordination cleanup never returns a new claim or adopts its leftover lock
+  ---
+  duration_ms: 132.485709
+  type: 'test'
+  ...
+# Subtest: cancel cannot acknowledge success while its coordination cleanup remains uncertain
+ok 10 - cancel cannot acknowledge success while its coordination cleanup remains uncertain
+  ---
+  duration_ms: 143.066875
+  type: 'test'
+  ...
+# Subtest: retrying a removed claim sync never unlinks a newer claimant
+ok 11 - retrying a removed claim sync never unlinks a newer claimant
+  ---
+  duration_ms: 308.058333
+  type: 'test'
+  ...
+# Subtest: a byte-identical replacement claim is preserved because its original file identity changed
+ok 12 - a byte-identical replacement claim is preserved because its original file identity changed
+  ---
+  duration_ms: 163.701667
+  type: 'test'
+  ...
+# Subtest: an unknown lock blocks creator assertions and writes without changing activity
+ok 13 - an unknown lock blocks creator assertions and writes without changing activity
+  ---
+  duration_ms: 104.112625
+  type: 'test'
+  ...
+# Subtest: a known running snapshot is only metadata coordination and cancel restores its retained writer
+ok 14 - a known running snapshot is only metadata coordination and cancel restores its retained writer
+  ---
+  duration_ms: 227.76875
+  type: 'test'
+  ...
+# Subtest: one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+ok 15 - one claim is frozen, exclusive, creator-owned and cancellable without touching workspace files
+  ---
+  duration_ms: 247.82725
+  type: 'test'
+  ...
+# Subtest: claims reject cloned, foreign, stale and pending recovery snapshots
+ok 16 - claims reject cloned, foreign, stale and pending recovery snapshots
+  ---
+  duration_ms: 266.346041
+  type: 'test'
+  ...
+# Subtest: a live claim fences its retained creator and cancel restores write authority
+ok 17 - a live claim fences its retained creator and cancel restores write authority
+  ---
+  duration_ms: 204.060917
+  type: 'test'
+  ...
+# Subtest: a pre-existing lock or claim sidecar is never adopted or removed
+ok 18 - a pre-existing lock or claim sidecar is never adopted or removed
+  ---
+  duration_ms: 204.926208
+  type: 'test'
+  ...
+# Subtest: tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+ok 19 - tampered claim metadata refuses assertion and cancellation without overwriting the replacement
+  ---
+  duration_ms: 160.9415
+  type: 'test'
+  ...
+# Subtest: cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+ok 20 - cancel can release its exact claim after the workspace is replaced, while preserving the outside canary
+  ---
+  duration_ms: 149.767
+  type: 'test'
+  ...
+# Subtest: namespace replacement preserves the displaced claim and refuses cancellation
+ok 21 - namespace replacement preserves the displaced claim and refuses cancellation
+  ---
+  duration_ms: 129.208291
+  type: 'test'
+  ...
+# Subtest: a creator removal guard accepts only its stopped actor after the exact source path is absent
+ok 22 - a creator removal guard accepts only its stopped actor after the exact source path is absent
+  ---
+  duration_ms: 293.06625
+  type: 'test'
+  ...
+# Subtest: removal proof is refused without a stopped actor and never changes caller files
+not ok 23 - removal proof is refused without a stopped actor and never changes caller files
+  ---
+  duration_ms: 976.118667
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-guards.test.ts:39:1'
+  failureType: 'testCodeFailure'
+  error: 'Build workspace ownership changed or is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    guarded (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:50:88)
+    coordinateActiveClaim (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:632:92)
+    Object.notStarted (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:676:35)
+    fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-guards.test.ts:24:52)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-removal-guards.test.ts:41:15)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+  ...
+# Subtest: a present source directory or dangling source link is not proof of removal
+ok 24 - a present source directory or dangling source link is not proof of removal
+  ---
+  duration_ms: 400.54775
+  type: 'test'
+  ...
+# Subtest: a file at the original parent path is an unknown location, not an absent workspace
+ok 25 - a file at the original parent path is an unknown location, not an absent workspace
+  ---
+  duration_ms: 187.533084
+  type: 'test'
+  ...
+# Subtest: quarantine residue of any kind prevents removal confirmation and is preserved
+ok 26 - quarantine residue of any kind prevents removal confirmation and is preserved
+  ---
+  duration_ms: 367.102958
+  type: 'test'
+  ...
+# Subtest: original temporary parent identity is pinned through removal confirmation
+ok 27 - original temporary parent identity is pinned through removal confirmation
+  ---
+  duration_ms: 101.330375
+  type: 'test'
+  ...
+# Subtest: original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+ok 28 - original entry, activity, claim, and actor evidence changes invalidate a retained removal guard
+  ---
+  duration_ms: 397.104584
+  type: 'test'
+  ...
+# Subtest: a canceled claim cannot assert removal or allocate new evidence
+ok 29 - a canceled claim cannot assert removal or allocate new evidence
+  ---
+  duration_ms: 110.294125
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 28
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2903.448791

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: every completed data directory is synced after its last unlink before its removal
+ok 1 - every completed data directory is synced after its last unlink before its removal
+  ---
+  duration_ms: 571.708084
+  type: 'test'
+  ...
+# Subtest: a valid v2 removed reply is insufficient while the original workspace remains present
+ok 2 - a valid v2 removed reply is insufficient while the original workspace remains present
+  ---
+  duration_ms: 281.640916
+  type: 'test'
+  ...
+# Subtest: v1 tags and mismatched v2 nonce, actor, or PID never confirm removal and still stop the owned handle
+ok 3 - v1 tags and mismatched v2 nonce, actor, or PID never confirm removal and still stop the owned handle
+  ---
+  duration_ms: 610.1745
+  type: 'test'
+  ...
+# Subtest: close before execution begins prevents launch and leaves the claim cancellable
+ok 4 - close before execution begins prevents launch and leaves the claim cancellable
+  ---
+  duration_ms: 57.893666
+  type: 'test'
+  ...
+# Subtest: uncertain started acknowledgement sends no removal request or not-started event
+ok 5 - uncertain started acknowledgement sends no removal request or not-started event
+  ---
+  duration_ms: 114.995625
+  type: 'test'
+  ...
+# Subtest: failed stop retains the same fake handle for close retry without admitting another removal
+ok 6 - failed stop retains the same fake handle for close retry without admitting another removal
+  ---
+  duration_ms: 127.754625
+  type: 'test'
+  ...
+# Subtest: cancel waits for the retained stop, closes pipes, and leaves actor evidence terminal
+ok 7 - cancel waits for the retained stop, closes pipes, and leaves actor evidence terminal
+  ---
+  duration_ms: 117.967541
+  type: 'test'
+  ...
+# Subtest: source reappearance during asynchronous stop invalidates the removed reply and preserves the canary
+ok 8 - source reappearance during asynchronous stop invalidates the removed reply and preserves the canary
+  ---
+  duration_ms: 113.030458
+  type: 'test'
+  ...
+# Subtest: removal refuses a still-present recorded build tool before launching any cleanup child
+ok 9 - removal refuses a still-present recorded build tool before launching any cleanup child
+  ---
+  duration_ms: 219.495083
+  type: 'test'
+  ...
+# Subtest: the actual fixed worker removes its claimed private tree and preserves symlink targets and unrelated folders
+ok 10 - the actual fixed worker removes its claimed private tree and preserves symlink targets and unrelated folders
+  ---
+  duration_ms: 607.717292
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1504.263042

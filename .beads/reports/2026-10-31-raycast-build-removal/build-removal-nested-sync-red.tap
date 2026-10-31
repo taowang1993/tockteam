@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: every completed data directory is synced after its last unlink before its removal
+not ok 1 - every completed data directory is synced after its last unlink before its removal
+  ---
+  duration_ms: 53.411334
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-removal-failures.test.ts:41:1'
+  failureType: 'testCodeFailure'
+  error: '[private-first-party-fs-proof] "onResolve" filter is not a valid Go regular expression: "(?u)^node:fs$"'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    /Users/taowang/projects/tockteam/node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/lib/main.js:949:34
+    responseCallbacks.<computed> (/Users/taowang/projects/tockteam/node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/lib/main.js:603:9)
+    handleIncomingPacket (/Users/taowang/projects/tockteam/node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/lib/main.js:657:31)
+    Socket.readFromStdout (/Users/taowang/projects/tockteam/node_modules/.pnpm/esbuild@0.25.12/node_modules/esbuild/lib/main.js:581:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:567:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:518:3)
+    Readable.push (node:internal/streams/readable:398:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.992416
