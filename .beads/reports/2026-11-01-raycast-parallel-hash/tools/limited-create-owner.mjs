@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { chmodSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, readdirSync, writeFileSync } from 'node:fs'
+import { basename, join } from 'node:path'
+import { repo, workBase, node, record, verifyPins, verifyTree, sha256 } from './parallel-hash-inputs.mjs'
+
+for (const key of ['NODE_OPTIONS', 'NODE_PATH', 'ELECTRON_RUN_AS_NODE']) assert.equal(process.env[key], undefined)
+assert.equal(process.execPath, node)
+assert.equal(process.version, 'v24.20.0')
+const decision = JSON.parse(readFileSync(join(workBase, 'parallel-hash-limited-decision.json')))
+const oldRoot = decision.reuse.root, oldOwnerPath = join(oldRoot, 'owner.json')
+const priorRootStat = lstatSync(oldRoot)
+assert.ok(priorRootStat.isDirectory() && !priorRootStat.isSymbolicLink() && priorRootStat.uid === process.getuid() && (priorRootStat.mode & 0o777) === 0o700 && realpathSync(oldRoot) === oldRoot)
+const oldOwnerBytes = readFileSync(oldOwnerPath)
+assert.equal(sha256(oldOwnerBytes), decision.reuse.ownerSha256)
+const old = JSON.parse(oldOwnerBytes)
+const assertPriorRoot = () => {
+  const current = lstatSync(oldRoot)
+  assert.equal(old.root, oldRoot)
+  assert.ok(current.isDirectory() && !current.isSymbolicLink() && current.dev === old.dev && current.ino === old.ino && current.uid === old.uid && current.uid === process.getuid() && (current.mode & 0o777) === 0o700 && realpathSync(oldRoot) === oldRoot)
+}
+assertPriorRoot()
+const priorLocatorPath = join(workBase, 'parallel-hash-root-v3.json')
+const priorLocator = JSON.parse(readFileSync(priorLocatorPath))
+assert.equal(priorLocator.root, oldRoot)
+assert.deepEqual(record(oldOwnerPath), priorLocator.ownerPin)
+assert.equal(execFileSync('/usr/bin/git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(), decision.productHead)
+assert.equal(execFileSync('/usr/bin/git', ['status', '--porcelain'], { cwd: repo, encoding: 'utf8' }), '')
+assert.equal(old.head, decision.productHead)
+assert.equal(process.arch, old.nodeAbi.arch)
+assert.equal(process.versions.modules, old.nodeAbi.modules)
+assert.equal(process.versions.v8, old.nodeAbi.v8)
+for (const [key, value] of Object.entries(old.nodeAbi.options)) assert.equal(process.config.variables[key], value)
+const reuseNames = ['owner.json', 'compiled.json', 'compile-driver.json', 'compile-result.json', 'small-driver.json', 'small-checks.json', 'small-result.json', 'measure-driver.json', 'measure-result.json', 'measure.log', 'parallel-hash.node']
+const reusePins = [...reuseNames.map(name => record(join(oldRoot, name))), record(priorLocatorPath)]
+for (const [phase, code] of [['compile', 0], ['small', 0], ['measure', 1]]) {
+  const result = JSON.parse(readFileSync(join(oldRoot, `${phase}-result.json`)))
+  assert.deepEqual(result.terminal, { code, signal: null })
+  for (const key of ['processCleanupPassed', 'cleanupPassed', 'terminalInspectionPassed', 'homePreserved']) assert.equal(result[key], true)
+  for (const key of ['remainingOwned', 'unresolvedOwnership', 'unownedMarkerMatches', 'unownedGroupMatches']) assert.deepEqual(result[key], [])
+  assert.equal(result.tmpCleanup.removed, true)
+}
+const small = JSON.parse(readFileSync(join(oldRoot, 'small-checks.json')))
+assert.equal(small.passed, decision.reuse.boundaryChecksPassed)
+assert.equal(small.checks, 89)
+assert.equal(small.failed, 0)
+const declined = JSON.parse(readFileSync(join(oldRoot, 'measure-driver.json')))
+assert.equal(declined.inputsBefore, true)
+assert.equal(declined.checksPassed, false)
+assert.ok(declined.failure.includes('Require room for the private1GiB memory fixture'))
+assert.ok(!readdirSync(oldRoot).includes('measurement.json'))
+const compiled = JSON.parse(readFileSync(join(oldRoot, 'compiled.json')))
+assert.deepEqual(record(compiled.modulePin.path), compiled.modulePin)
+assert.equal(compiled.modulePin.sha256, decision.reuse.moduleSha256)
+assert.equal(record(join(workBase, 'parallel-hash.cc')).sha256, decision.reuse.nativeSourceSha256)
+verifyPins([...old.sources, ...old.proofPins, ...old.frozenProofPins, ...old.supportPins, old.nodePin, ...reusePins])
+verifyTree(join(repo, 'dist'), old.dist)
+verifyTree(old.includeRoot, old.headers)
+verifyTree(old.cppIncludeRoot, old.cppHeaders)
+for (const row of old.sdkLinks) assert.equal(realpathSync(row.path), row.target)
+const names = ['parallel-hash-limited-decision.json', 'parallel-hash-limited-create-owner.mjs', 'parallel-hash-limited-driver.mjs', 'parallel-hash-limited-measure.mjs', 'parallel-hash-limited-workload.mjs', 'parallel-hash-supervisor.mjs', 'parallel-hash-inputs.mjs', 'current-compatibility-build-process-custody.mjs', 'parallel-hash.cc', 'parallel-hash-native-prelaunch-review-v2.md', 'parallel-hash-driver-prelaunch-review-v2.md', 'parallel-hash-limited-prelaunch-review.md', 'parallel-hash-root-decision.json', 'saved-menu-parallel-hash-preprototype-review.md']
+const proofPins = names.map(name => record(join(workBase, name)))
+const root = mkdtempSync(join(workBase, 'parallel-hash-experiment.noindex-'))
+chmodSync(root, 0o700)
+const stat = lstatSync(root)
+assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === process.getuid() && realpathSync(root) === root)
+mkdirSync(join(root, 'frozen'), { mode: 0o700 })
+const frozenProofPins = proofPins.map(original => {
+  const bytes = readFileSync(original.path)
+  assert.equal(sha256(bytes), original.sha256)
+  const name = basename(original.path) === 'parallel-hash-limited-driver.mjs' ? 'parallel-hash-driver.mjs' : basename(original.path)
+  const path = join(root, 'frozen', name)
+  writeFileSync(path, bytes, { flag: 'wx', mode: 0o600 })
+  const copied = record(path)
+  assert.equal(copied.sha256, original.sha256)
+  return copied
+})
+const modulePath = join(root, 'parallel-hash.node'), moduleBytes = readFileSync(compiled.modulePin.path)
+assert.equal(sha256(moduleBytes), decision.reuse.moduleSha256)
+writeFileSync(modulePath, moduleBytes, { flag: 'wx', mode: 0o700 })
+const modulePin = record(modulePath)
+assert.equal(modulePin.sha256, compiled.modulePin.sha256)
+verifyPins([...proofPins, ...reusePins])
+assertPriorRoot()
+const owner = { schemaVersion: 1, root, dev: stat.dev, ino: stat.ino, uid: stat.uid, head: old.head, node, nodeAbi: old.nodeAbi, nodePin: old.nodePin, sources: old.sources, dist: old.dist, includeRoot: old.includeRoot, headers: old.headers, cppIncludeRoot: old.cppIncludeRoot, cppHeaders: old.cppHeaders, sdkLinks: old.sdkLinks, supportPins: old.supportPins, proofPins, frozenProofPins, reusePins, modulePin, reuse: decision.reuse, decision, createdAt: new Date().toISOString(), scope: 'Separate128MiB CPU-only probe, exact native module and89checks reused; planned1GiB result remains unverified' }
+const ownerPath = join(root, 'owner.json')
+writeFileSync(ownerPath, JSON.stringify(owner, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+const locator = { root, ownerPin: record(ownerPath), reusedFrom: oldRoot, moduleSha256: modulePin.sha256, createdAt: owner.createdAt }
+writeFileSync(join(workBase, 'parallel-hash-limited-root.json'), JSON.stringify(locator, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+console.log(JSON.stringify(locator))

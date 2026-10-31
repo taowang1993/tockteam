@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "scope": "Saved filesystem/JSON analysis only; no process queries or native/benchmark replay",
+  "runs": [
+    {
+      "id": "attempt1",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-jlmS19",
+      "ownerSha256": "19d5318dcb8be4ffc685e22e5585dfd53d546905f889202c05e489998f9f755d",
+      "phases": [
+        {
+          "phase": "compile",
+          "code": 1,
+          "observedActorRows": 1,
+          "checkPassed": false,
+          "cleanupPassed": true,
+          "inputsBefore": true,
+          "inputsAfter": false,
+          "resultSha256": "e975a761a08d5467cb4b7c2a06706b538da73a9bb13afbef44d0e7fae1a60d59"
+        }
+      ]
+    },
+    {
+      "id": "attempt2",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-Q0IXqb",
+      "ownerSha256": "d8dbd63cd0180c8f07145e157a24d4483221331ff3a7cb2936ed9070cbf399fd",
+      "phases": [
+        {
+          "phase": "compile",
+          "code": 1,
+          "observedActorRows": 3,
+          "checkPassed": false,
+          "cleanupPassed": true,
+          "inputsBefore": true,
+          "inputsAfter": false,
+          "resultSha256": "fbe32981b60376c84db60fbae555e9293db548d7246a58bc38a20609d61951cc"
+        }
+      ]
+    },
+    {
+      "id": "attempt3",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-d4NXX1",
+      "ownerSha256": "a8ac44ae7fa88d2802efaa59b3cee7af6e5c088cb94547e33dbe6134c79bfb4b",
+      "phases": [
+        {
+          "phase": "compile",
+          "code": 0,
+          "observedActorRows": 3,
+          "checkPassed": true,
+          "cleanupPassed": true,
+          "inputsBefore": true,
+          "inputsAfter": true,
+          "resultSha256": "c01a83a7224635878f0edc9d35c124f6c9f387255112f385c9616e37806d24d9"
+        },
+        {
+          "phase": "small",
+          "code": 0,
+          "observedActorRows": 1,
+          "checkPassed": true,
+          "cleanupPassed": true,
+          "inputsBefore": true,
+          "inputsAfter": true,
+          "resultSha256": "4a5568e1db47089b5855dee7b23c1c7942c842ff8400f20f63787594f10352dc"
+        },
+        {
+          "phase": "measure",
+          "code": 1,
+          "observedActorRows": 1,
+          "checkPassed": false,
+          "cleanupPassed": true,
+          "inputsBefore": true,
+          "inputsAfter": false,
+          "resultSha256": "97baa0a00ab47e2278926de77b7fdfc6ca0950a70708fa49ac527d67bef428af"
+        }
+      ]
+    },
+    {
+      "id": "limited",
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/parallel-hash-experiment.noindex-hNAiHS",
+      "ownerSha256": "fa0af068318459b38787dfbff50cba88bc80cbcdf30c14568f0283afc8403fa5",
+      "phases": [
+        {
+          "phase": "measure",
+          "code": 0,
+          "observedActorRows": 1,
+          "checkPassed": true,
+          "cleanupPassed": true,
+          "inputsBefore": true,
+          "inputsAfter": true,
+          "resultSha256": "e5fd45e94630605287715e915b9e0a0e005bb4217fc996e799a2147c846c1026"
+        }
+      ]
+    }
+  ],
+  "capturedActorRows": 10,
+  "boundaryChecks": 89,
+  "measuredBytesPerPass": 133730964,
+  "medians": {
+    "node-openssl": 46.65149999999994,
+    "native-1": 46.34375,
+    "native-4": 11.248041000000057
+  },
+  "ratio": 0.24110781003826398,
+  "speedup": 4.147522221869542,
+  "maxNativeFourBatchMs": 12.622499999999945,
+  "materialGain": true,
+  "sourcePins": 1057,
+  "distEntries": 225,
+  "nodeHeaderEntries": 3428,
+  "cppHeaderEntries": 1774,
+  "nativeModuleSha256": "394f999d3b7c0c3873712cfd60fa0288d326d517e5e7f0fc61f49f402635b599",
+  "measurementSha256": "08594c657130f18715beb48b8f87b85364aa2d2ce19ff2847dd1b679ba928e1f",
+  "oneGiBMeasurementComplete": false,
+  "existingSaved64MaximumMs": 735.324,
+  "productIntegration": false,
+  "fullGoalComplete": false,
+  "checkedAt": "2026-10-31T17:52:05.677Z"
+}
