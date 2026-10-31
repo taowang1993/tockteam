@@ -8,21 +8,24 @@ import { stop } from 'esbuild'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 after(() => stop())
 async function fixture(t: TestContext, source: string) {
+  const processes = observeSpawnedChildren(t), retirements = new Map<number, CapturedChildRetirement>()
   const root = mkdtempSync(join(tmpdir(), 'tockteam-action-submenu-')), runtime = join(root, 'runtime'), folder = join(root, 'source'), owner = { webContentsId: 23 }
   const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), effects: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => { rememberChild(); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: (_owner, text) => { effects.push(text); throw Error('Clipboard prohibited') }, openWebURL: (_owner, url) => { effects.push(url); throw Error('Browser prohibited') } })
-  t.after(async () => { try { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH'); t.diagnostic(`Stopped submenu fixture groups: ${[...groups].join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
+  const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); if (!retirements.has(pid)) retirements.set(pid, processes.capture(pid)) } }
+  t.after(async () => { try { await manager.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } t.diagnostic(`Stopped submenu fixture groups: ${[...groups].join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'action-submenu-fixture', title: 'Offline Action Submenu', commands: [{ name: 'show', mode: 'view' }] }))
   writeFileSync(join(folder, 'show.js'), `const React=require('react');const { Detail, Action, ActionPanel, ActionPanelSubmenu, useNavigation }=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};\n${source}`)
   const chosen = install.prepare(folder, 'show'); install.approve(chosen.digest); install.enable()
-  const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid); await opening
+  const opening = manager.start(owner); rememberChild(); await opening
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const wait = async (check: () => boolean) => { const until = performance.now() + 3000; while (!check() && !errors.length && performance.now() < until) await new Promise(resolve => setTimeout(resolve, 5)); assert.deepEqual(errors, []); assert.ok(check(), 'Submenu fixture did not reach expected state') }
   const invoke = (title: string) => { const frame = latest(), node = nodes(frame.root as Node).find(node => node.type === 'raycast-action' && node.props.title === title), from = messages.length; assert.ok(node?.props.actionEventId, 'Missing owned action: ' + title); manager.send(owner, { sessionId: frame.sessionId, revision: frame.revision, eventId: String(node.props.actionEventId), kind: 'action' }); return { frame, node, from } }
