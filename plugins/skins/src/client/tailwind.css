@@ -676,6 +676,12 @@
   color: var(--dsw-alias-brand-primary-invert, Canvas);
 }
 
+/* Layout utilities must not reveal hidden launcher controls. */
+#launcher-root[hidden]:not([hidden='until-found' i]),
+#launcher-root [hidden]:not([hidden='until-found' i]) {
+  display: none !important;
+}
+
 /* First-use approval is a short security review, not an empty form. */
 #launcher-root [data-view='extension-first-use'] {
   --tockteam-approval-panel: color-mix(in srgb, var(--dsw-alias-bg-layer-2, Canvas) 72%, var(--dsw-alias-bg-overlay, Canvas));

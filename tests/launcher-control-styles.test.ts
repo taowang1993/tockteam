@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import ts from 'typescript'
 import { buildTailwindCss } from '../scripts/tailwind.mjs'
+import { createUserRaycastCommandAliases } from '../src/launcher-user-raycast-command-aliases.ts'
+import { createUserRaycastCommandShortcuts } from '../src/launcher-user-raycast-command-shortcuts.ts'
+import { createUserRaycastSavedTextActions } from '../src/launcher-user-raycast-saved-text-actions.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 
@@ -53,4 +57,57 @@ test('launcher control editors retain their compiled layout and selected-color s
   })
   assertIconStyles(css)
   for (const editor of editors) assert.ok(scanned.has(join(root, editor)), `${editor} contributes its actual styles to the launcher`)
+})
+
+test('launcher styles hide hidden control panels without overriding visible panels or other surfaces', async () => {
+  const css = await buildTailwindCss(root, launcherSources())
+  // Keep the actual compiled display rules; JSDOM does not parse the full modern stylesheet.
+  const displayRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/gu)].filter(([, selector, declarations]) =>
+    /(?:^|;)display:/u.test(declarations!) && (selector!.split(',').some(part => part.trim() === '.flex') || selector!.includes('[hidden]')),
+  ).map(match => match[0]).join('\n')
+  assert.match(displayRules, /\.flex\{display:flex\}/u, 'the real author layout rule is present')
+  const require = createRequire(join(root, 'plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json'))
+  const { JSDOM } = require('jsdom')
+  const dom = new JSDOM('<!doctype html><main id="launcher-root" class="flex"></main>')
+  const controls: { element: HTMLElement; dispose(): void }[] = []
+  try {
+    const { document } = dom.window
+    const style = document.createElement('style'); style.textContent = displayRules; document.head.append(style)
+    assert.ok(style.sheet)
+    const rules = Array.from(style.sheet.cssRules) as CSSStyleRule[]
+    // Inspect author declarations directly: JSDOM's computed style does not preserve UA/author precedence here.
+    const displays = (element: HTMLElement) => rules.filter(rule => element.matches(rule.selectorText))
+      .map(rule => [rule.style.getPropertyValue('display'), rule.style.getPropertyPriority('display')])
+    const assertHidden = (element: HTMLElement, label: string) => assert.ok(
+      displays(element).some(([value, priority]) => value === 'none' && priority === 'important'),
+      `${label} has a compiled hidden-state rule that overrides layout utilities`,
+    )
+    const launcher = document.getElementById('launcher-root')!
+    const save = async () => { assert.fail('layout checks must not send a request') }
+    const reload = () => { assert.fail('layout checks must not reload state') }
+    for (const create of [createUserRaycastCommandAliases, createUserRaycastCommandShortcuts, createUserRaycastSavedTextActions]) {
+      const control = create(document, save, reload); controls.push(control); launcher.append(control.element)
+      const label = control.element.getAttribute('aria-label')
+      assert.equal(control.element.hidden, true, `${label} starts hidden`)
+      assertHidden(control.element, label ?? 'Control')
+      control.element.hidden = false
+      assert.deepEqual(displays(control.element), [['flex', '']], `${label} retains its visible layout`)
+      control.element.hidden = true
+      assertHidden(control.element, label ?? 'Control')
+    }
+    launcher.hidden = true
+    assertHidden(launcher, 'Launcher Root')
+    launcher.hidden = false
+    assert.deepEqual(displays(launcher), [['flex', '']], 'the visible root retains its layout')
+    launcher.setAttribute('hidden', 'UNTIL-FOUND')
+    assert.deepEqual(displays(launcher), [['flex', '']], 'the root preserves hidden-until-found layout behavior')
+    launcher.hidden = false
+    const untilFound = document.createElement('section'); untilFound.className = 'flex'; untilFound.setAttribute('hidden', 'until-found'); launcher.append(untilFound)
+    assert.deepEqual(displays(untilFound), [['flex', '']], 'hidden-until-found descendants retain their layout behavior')
+    const outside = document.createElement('section'); outside.className = 'flex'; outside.hidden = true; document.body.append(outside)
+    assert.deepEqual(displays(outside), [['flex', '']], 'the launcher rule does not change other surfaces')
+  } finally {
+    for (const control of controls) control.dispose()
+    dom.window.close()
+  }
 })
