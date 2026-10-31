@@ -1,0 +1,79 @@
+{
+  "baselineHead": "14cd331f32616bc175200d3525f98a806bb0cee3",
+  "files": [
+    {
+      "file": "tests/user-raycast-detail-api.test.ts",
+      "originalSha256": "a78f2c96392cb647f855843bd8e07acdf4002c15461a5038b32f12dbbc73877d",
+      "updatedSha256": "cff9ce7edc3c30a31425c20acb9b5e4de9ead0b2d45944b02629ec639e337e61",
+      "topLevelTestStatementCount": 8,
+      "templateLiteralCount": 11,
+      "processKillCalls": []
+    },
+    {
+      "file": "tests/user-raycast-detail-limits.test.ts",
+      "originalSha256": "b7bacca2499e7ead9005dd429797b45e30c78cff2b632d1e0b0155ee0fc8eced",
+      "updatedSha256": "3a73e8c17fd0ed3004cfac16914db193af88761882fdfd21112df4a7f910c872",
+      "topLevelTestStatementCount": 4,
+      "templateLiteralCount": 8,
+      "processKillCalls": []
+    },
+    {
+      "file": "tests/user-raycast-detail-link.test.ts",
+      "originalSha256": "262b1bc4870b1f5a5c67a54ac5a0ea193bb1ba1cdcc195e89fdfcd6fdb4d6e96",
+      "updatedSha256": "0770d99187e8779509c92e47c8967dbbce44042e3bd1e2e9c1c6d8efeae8877f",
+      "topLevelTestStatementCount": 19,
+      "templateLiteralCount": 24,
+      "processKillCalls": []
+    },
+    {
+      "file": "tests/user-raycast-form-presentation.test.ts",
+      "originalSha256": "842409dff375a8c91a08d654145f3125bd365cc2dc8d32027973dbac8a3a0a12",
+      "updatedSha256": "e7fb243b86d6c83c81e2000b37aaff1215bf20bd002b9cf030ad01a8b5bd12c0",
+      "topLevelTestStatementCount": 4,
+      "templateLiteralCount": 17,
+      "processKillCalls": []
+    },
+    {
+      "file": "tests/user-raycast-markdown-links-child.test.ts",
+      "originalSha256": "c35fcc8f28b46adf486f78c1ce8f75ccb253afaa4f5c707e892ec90c2528fc79",
+      "updatedSha256": "3a03bb0716cc002d0a98131ec7c3e41609415d9cdd59bc952fce42bceb23917a",
+      "topLevelTestStatementCount": 4,
+      "templateLiteralCount": 11,
+      "processKillCalls": []
+    },
+    {
+      "file": "tests/user-raycast-markdown-tables-child.test.ts",
+      "originalSha256": "747cd9dbb8c99732d82f403e51d630dba4c59107b65101fb511882cc34db2c22",
+      "updatedSha256": "79adb69ccf10bbc8a4843bca0b19f6f057b0ff9e7262a33c34058701ba8095f6",
+      "topLevelTestStatementCount": 3,
+      "templateLiteralCount": 19,
+      "processKillCalls": [
+        {
+          "line": 150,
+          "text": "process.kill(-pid!, 0)"
+        }
+      ]
+    },
+    {
+      "file": "tests/user-raycast-markdown-images-child.test.ts",
+      "originalSha256": "817c238e061dae3f294d90e54ed9b874a7530285fa8c4e4e5ee350fb400412e5",
+      "updatedSha256": "c37892af3e145a762ba7fd73607c52824f844629a455f5148b9df24fa5d62d94",
+      "topLevelTestStatementCount": 4,
+      "templateLiteralCount": 15,
+      "processKillCalls": []
+    },
+    {
+      "file": "tests/user-raycast-navigation.test.ts",
+      "originalSha256": "bb16583037585e2de2c2429e18a895aade4259b9a1bb7fcd5713c06e7de79092",
+      "updatedSha256": "11ed8fda1e5d57442e22d9c29b002ffe705f220a81655fb2c4dde7052d4d1a2e",
+      "topLevelTestStatementCount": 21,
+      "templateLiteralCount": 28,
+      "processKillCalls": []
+    }
+  ],
+  "acceptance": {
+    "testStatementsByteIdentical": true,
+    "templateLiteralsByteIdentical": true,
+    "sourceWasParsedOnly": true
+  }
+}

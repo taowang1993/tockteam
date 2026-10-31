@@ -1,0 +1,78 @@
+{
+  "baselineHead": "14cd331f32616bc175200d3525f98a806bb0cee3",
+  "files": [
+    {
+      "file": "tests/user-raycast-detail-api.test.ts",
+      "sha256": "c38010b846dec0a559f064340ab4bcc7d4900df4edaacd2bfb7ef2424804c76f",
+      "unchangedTestContainingStatements": 8,
+      "unchangedTemplateLiterals": 11,
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-detail-limits.test.ts",
+      "sha256": "4c5bd4cd9dd86499e89e9ba087cd0188d23973fb37f30947e2180892d98bd0af",
+      "unchangedTestContainingStatements": 4,
+      "unchangedTemplateLiterals": 8,
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-detail-link.test.ts",
+      "sha256": "c31dc81ea426d2a5bbad8f1b331a5b44850a954a41cb5cde4eb888e4e62df839",
+      "unchangedTestContainingStatements": 19,
+      "unchangedTemplateLiterals": 24,
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-form-presentation.test.ts",
+      "sha256": "99ec6afd9b182653b732859ccf6e066325c68b22f541e7aeea855fcf3bbd3c55",
+      "unchangedTestContainingStatements": 4,
+      "unchangedTemplateLiterals": 17,
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-markdown-links-child.test.ts",
+      "sha256": "0127ef9282a9a01641a1feaa37e88cbe0daca27b47adca8dd63c46521f1bdaab",
+      "unchangedTestContainingStatements": 4,
+      "unchangedTemplateLiterals": 11,
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-markdown-tables-child.test.ts",
+      "sha256": "a29fafd74751f0d324553193cea7aa76c623c9ef0b4941b56fcf85e31eaf5df1",
+      "unchangedTestContainingStatements": 3,
+      "unchangedTemplateLiterals": 19,
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-markdown-images-child.test.ts",
+      "sha256": "b226c589242cebe3ffc0d29bb508f6a6f45a7f4815727fe4cca7c8322fd24104",
+      "unchangedTestContainingStatements": 4,
+      "unchangedTemplateLiterals": 15,
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-navigation.test.ts",
+      "sha256": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6",
+      "unchangedTestContainingStatements": 21,
+      "unchangedTemplateLiterals": 28,
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-action-push.test.ts",
+      "sha256": "d3bc73238a696aebfdf06ed4b9160d2199c2b44d9af677cf23e59b620bdae2e4",
+      "unchangedTestContainingStatements": 4,
+      "unchangedTemplateLiterals": 7,
+      "pass": true
+    },
+    {
+      "file": "tests/user-raycast-action-submenu.test.ts",
+      "sha256": "ee344ae7ab7919f7a68f1beaf971262d779efb8b5a87bf4aac173fb4a6b04155",
+      "unchangedTestContainingStatements": 4,
+      "unchangedTemplateLiterals": 7,
+      "pass": true
+    }
+  ],
+  "testContainingStatements": 75,
+  "templates": 147,
+  "scope": "Every top-level statement containing a test call, including loops, plus all template literals is byte-identical. Statement counts are static evidence, not executed-test counts. Historical direct-call-only checker undercounted three loop statements."
+}

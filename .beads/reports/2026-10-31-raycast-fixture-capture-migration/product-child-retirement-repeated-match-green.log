@@ -1,0 +1,13 @@
+▶ spawn retirement receipts require the exact observed child, actual close and requested stop proof
+  ▶ same-context observer reuse and synchronous retirement checks
+    ✔ a distinct overlapping context is refused (0.374542ms)
+  ✔ same-context observer reuse and synchronous retirement checks (2.017084ms)
+✔ spawn retirement receipts require the exact observed child, actual close and requested stop proof (2.628459ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.526041
