@@ -1,0 +1,543 @@
+{
+  "input": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-compatibility-anchor-check-f71.json",
+    "sha256": "0c87f4a0683f89e934b951e171a250e60766dfff11400eb33b505304dfd46c83",
+    "analysisHead": "f71f447db6f397723c7f97917be4acb942a5b53f",
+    "analysisHeadMeaning": "Parent-supplied label for this read-only analysis; not verified against Git."
+  },
+  "scope": {
+    "dynamicTestEvidenceIds": [
+      "e179",
+      "e235",
+      "e237",
+      "e248",
+      "e344",
+      "e486"
+    ],
+    "ambiguousAssertionEvidenceIds": [
+      "e253",
+      "e307",
+      "e311",
+      "e368",
+      "e452",
+      "e479",
+      "e482",
+      "e492"
+    ]
+  },
+  "counts": {
+    "dynamicTests": 6,
+    "dynamicAssertions": 17,
+    "dynamicTestsResolved": 6,
+    "ambiguousAssertionEntries": 13,
+    "ambiguousAssertionsResolved": 13,
+    "ambiguousAssertionsUnresolved": 0
+  },
+  "dynamicTests": [
+    {
+      "id": "e179",
+      "path": "tests/user-raycast-local-storage.test.ts",
+      "savedFileSha256": "d5bb79cd8950ada1fa42e7988b2f4f117a564dd2f9db629026f8dc407136df75",
+      "currentFileSha256": "d5bb79cd8950ada1fa42e7988b2f4f117a564dd2f9db629026f8dc407136df75",
+      "filePinMatched": true,
+      "testName": "${mode} commands enumerate exact private data across cold opens without exposing Cache namespaces",
+      "savedTestLine": 99,
+      "currentTestLine": 99,
+      "testCallStatus": "exact-template-at-saved-line",
+      "rawFirstArgument": "`${mode} commands enumerate exact private data across cold opens without exposing Cache namespaces`",
+      "callback": {
+        "startLine": 99,
+        "endLine": 118
+      },
+      "assertions": [
+        {
+          "savedLine": 115,
+          "currentLine": 115,
+          "code": "assert.deepEqual(await f.run(mode), { previous, values: Object.fromEntries([['runs', next], ['__proto__', extensionId]]), named: 'fake named value' })",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e235",
+      "path": "tests/user-raycast-environment.test.ts",
+      "savedFileSha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6",
+      "currentFileSha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6",
+      "filePinMatched": true,
+      "testName": "selected ${mode} commands expose immutable SDK identity at import and namespace Cache by command",
+      "savedTestLine": 15,
+      "currentTestLine": 15,
+      "testCallStatus": "exact-template-at-saved-line",
+      "rawFirstArgument": "`selected ${mode} commands expose immutable SDK identity at import and namespace Cache by command`",
+      "callback": {
+        "startLine": 15,
+        "endLine": 77
+      },
+      "assertions": [
+        {
+          "savedLine": 26,
+          "currentLine": 26,
+          "code": "for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/)",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e237",
+      "path": "tests/user-raycast-launch.test.ts",
+      "savedFileSha256": "9222e4c9fef819115eced4113ac1b1a4159c0b78abb1a13e02780a3c9b152809",
+      "currentFileSha256": "9222e4c9fef819115eced4113ac1b1a4159c0b78abb1a13e02780a3c9b152809",
+      "filePinMatched": true,
+      "testName": "selected ${mode} manual commands receive matching truthful SDK and top-level launch information",
+      "savedTestLine": 17,
+      "currentTestLine": 17,
+      "testCallStatus": "exact-template-at-saved-line",
+      "rawFirstArgument": "`selected ${mode} manual commands receive matching truthful SDK and top-level launch information`",
+      "callback": {
+        "startLine": 17,
+        "endLine": 61
+      },
+      "assertions": [
+        {
+          "savedLine": 55,
+          "currentLine": 55,
+          "code": "assert.equal(messages.find(message => message.type === 'outcome')?.succeeded, true, JSON.stringify({ errors, messages }))",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 56,
+          "currentLine": 56,
+          "code": "assert.equal(messages.find(message => message.type === 'toast')?.title, title)",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 57,
+          "currentLine": 57,
+          "code": "} else assert.ok(JSON.stringify(messages.find(message => message.type === 'ready')?.root).includes(JSON.stringify(title)), JSON.stringify({ errors, messages }))",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 58,
+          "currentLine": 58,
+          "code": "assert.deepEqual(errors, [])",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e248",
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "savedFileSha256": "bb82a104e4a9fc8328dbe6cfa306c9469d73fc4137c98d5be4b199bdcba08f57",
+      "currentFileSha256": "bb82a104e4a9fc8328dbe6cfa306c9469d73fc4137c98d5be4b199bdcba08f57",
+      "filePinMatched": true,
+      "testName": "${mode} captures app appearance before import and a later launch gets the new snapshot",
+      "savedTestLine": 54,
+      "currentTestLine": 54,
+      "testCallStatus": "exact-template-at-saved-line",
+      "rawFirstArgument": "`${mode} captures app appearance before import and a later launch gets the new snapshot`",
+      "callback": {
+        "startLine": 54,
+        "endLine": 64
+      },
+      "assertions": [
+        {
+          "savedLine": 56,
+          "currentLine": 56,
+          "code": "await f.open(); assert.deepEqual(f.value(), { appearance: 'dark', theme: 'dark', excluded: 7 }); assert.deepEqual(JSON.parse(readFileSync(f.proof, 'utf8')), f.value())",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 57,
+          "currentLine": 57,
+          "code": "assert.deepEqual(f.captured, [{ owner: 48, mode }]); f.setAppearance('light')",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e344",
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "savedFileSha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "currentFileSha256": "99ef037a1c74e2173b9651a4cfc182e301b91a39776940be04e0e9f38d3af7a3",
+      "filePinMatched": true,
+      "testName": "an SDK ${launchType} menu is usable but does not return after restart unless enabled in Settings",
+      "savedTestLine": 209,
+      "currentTestLine": 209,
+      "testCallStatus": "exact-template-at-saved-line",
+      "rawFirstArgument": "`an SDK ${launchType} menu is usable but does not return after restart unless enabled in Settings`",
+      "callback": {
+        "startLine": 209,
+        "endLine": 234
+      },
+      "assertions": [
+        {
+          "savedLine": 214,
+          "currentLine": 214,
+          "code": "assert.deepEqual(f.install.menuRecords(), [])",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 215,
+          "currentLine": 215,
+          "code": "assert.equal(f.owner.liveCommandCount, 2)",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 217,
+          "currentLine": 217,
+          "code": "assert.equal(live.title, 'SDK SDK ' + launchType)",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 218,
+          "currentLine": 218,
+          "code": "assert.equal(live.rows[0]!.title, 'SDK Action', 'The opened SDK menu must expose a usable action')",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 221,
+          "currentLine": 221,
+          "code": "assert.deepEqual(f.install.menuRecords(), [])",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e486",
+      "path": "tests/user-raycast-unsupported-services.test.ts",
+      "savedFileSha256": "59ba197efeb4ec8a54306f699610a67ae9adce81bc9d480ea642eebc648a25b0",
+      "currentFileSha256": "59ba197efeb4ec8a54306f699610a67ae9adce81bc9d480ea642eebc648a25b0",
+      "filePinMatched": true,
+      "testName": "${name} imports and interops without executing or pretending to provide its excluded service",
+      "savedTestLine": 16,
+      "currentTestLine": 16,
+      "testCallStatus": "exact-template-at-saved-line",
+      "rawFirstArgument": "`${name} imports and interops without executing or pretending to provide its excluded service`",
+      "callback": {
+        "startLine": 16,
+        "endLine": 25
+      },
+      "assertions": [
+        {
+          "savedLine": 18,
+          "currentLine": 18,
+          "code": "assert.ok(service, `The ${name} namespace must load even when it is unused`)",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 19,
+          "currentLine": 19,
+          "code": "assert.equal(Object.isFrozen(service), true)",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 22,
+          "currentLine": 22,
+          "code": "assert.equal(typeof copied[member], 'function', `${member} must be an own enumerable member for compiled namespace imports`)",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        },
+        {
+          "savedLine": 23,
+          "currentLine": 23,
+          "code": "assert.throws(() => (copied[member] as (...args: unknown[]) => never)('inert', {}), new RegExp(`${name}.*unavailable.*TockTeam`))",
+          "status": "exact-line-in-named-callback",
+          "method": "exact-saved-file-sha+ast-template-at-saved-line+callback-line"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    }
+  ],
+  "ambiguousAssertions": [
+    {
+      "id": "e253",
+      "path": "tests/user-raycast-launch-context.test.ts",
+      "savedFileSha256": "d39dd00cd6ad6797ee8e7822a7e492f33c98e2b35cca70481f14babbe53812c5",
+      "currentFileSha256": "d39dd00cd6ad6797ee8e7822a7e492f33c98e2b35cca70481f14babbe53812c5",
+      "currentPinMatched": true,
+      "savedTestName": "the legacy SDK context retains immutable JSON launch data without inventing absent context",
+      "savedTestLine": 13,
+      "currentTestLine": 13,
+      "callback": {
+        "startLine": 13,
+        "endLine": 29
+      },
+      "assertions": [
+        {
+          "savedLine": 19,
+          "currentLine": 19,
+          "code": "assert.deepEqual(api.environment.launchContext, expected)",
+          "status": "resolved-exact-saved-line",
+          "method": "unchanged-file-sha+exact-static-test-call+exact-trimmed-saved-line+callback-containment"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e307",
+      "path": "tests/launcher-command-inputs.test.ts",
+      "savedFileSha256": "cf543115bd2fded1ae2e67cce2e42bf598d8b806b7432b5b2506a0d6a80d5f3c",
+      "historicalFileSha256": "cf543115bd2fded1ae2e67cce2e42bf598d8b806b7432b5b2506a0d6a80d5f3c",
+      "currentFileSha256": "2de4ce15f53d7fa35e90f0fc3af1d8e8f0a9ee99dccdb95ffe3a7777812f5d57",
+      "currentPinMatched": false,
+      "historicalCommit": "10f9eeaac05c921fa4e1175f01fb3e432209303b",
+      "savedTestName": "field keyboard navigation returns to search at the boundary and Enter respects native editing rules",
+      "savedTestLine": 203,
+      "historicalTestLine": 203,
+      "currentTestLine": 259,
+      "historicalCallback": {
+        "startLine": 203,
+        "endLine": 221
+      },
+      "currentCallback": {
+        "startLine": 259,
+        "endLine": 277
+      },
+      "testCallAstUnchanged": true,
+      "callbackAstUnchanged": true,
+      "assertions": [
+        {
+          "savedLine": 212,
+          "currentLine": 268,
+          "proposedLine": 268,
+          "code": "assert.equal(f.document.activeElement, f.search)",
+          "status": "resolved-exact-line-shift",
+          "method": "historical-git-blob-sha+unchanged-test-call-and-callback-AST+saved-line-plus-56+exact-trimmed-code+callback-containment"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e311",
+      "path": "tests/launcher-command-inputs.test.ts",
+      "savedFileSha256": "cf543115bd2fded1ae2e67cce2e42bf598d8b806b7432b5b2506a0d6a80d5f3c",
+      "historicalFileSha256": "cf543115bd2fded1ae2e67cce2e42bf598d8b806b7432b5b2506a0d6a80d5f3c",
+      "currentFileSha256": "2de4ce15f53d7fa35e90f0fc3af1d8e8f0a9ee99dccdb95ffe3a7777812f5d57",
+      "currentPinMatched": false,
+      "historicalCommit": "10f9eeaac05c921fa4e1175f01fb3e432209303b",
+      "savedTestName": "switching targets preserves only bounded non-password drafts and success clears live passwords",
+      "savedTestLine": 80,
+      "historicalTestLine": 80,
+      "currentTestLine": 136,
+      "historicalCallback": {
+        "startLine": 80,
+        "endLine": 96
+      },
+      "currentCallback": {
+        "startLine": 136,
+        "endLine": 152
+      },
+      "testCallAstUnchanged": true,
+      "callbackAstUnchanged": true,
+      "assertions": [
+        {
+          "savedLine": 88,
+          "currentLine": 144,
+          "proposedLine": 144,
+          "code": "assert.equal(f.document.querySelector<HTMLInputElement>('[name=\"secret\"]')!.value, '')",
+          "status": "resolved-exact-line-shift",
+          "method": "historical-git-blob-sha+unchanged-test-call-and-callback-AST+saved-line-plus-56+exact-trimmed-code+callback-containment"
+        },
+        {
+          "savedLine": 90,
+          "currentLine": 146,
+          "proposedLine": 146,
+          "code": "assert.equal(f.document.querySelector<HTMLInputElement>('[name=\"query\"]')!.value, 'draft')",
+          "status": "resolved-exact-line-shift",
+          "method": "historical-git-blob-sha+unchanged-test-call-and-callback-AST+saved-line-plus-56+exact-trimmed-code+callback-containment"
+        },
+        {
+          "savedLine": 91,
+          "currentLine": 147,
+          "proposedLine": 147,
+          "code": "assert.equal(f.document.querySelector<HTMLInputElement>('[name=\"secret\"]')!.value, '')",
+          "status": "resolved-exact-line-shift",
+          "method": "historical-git-blob-sha+unchanged-test-call-and-callback-AST+saved-line-plus-56+exact-trimmed-code+callback-containment"
+        },
+        {
+          "savedLine": 94,
+          "currentLine": 150,
+          "proposedLine": 150,
+          "code": "assert.equal(f.document.querySelector<HTMLInputElement>('[name=\"secret\"]')!.value, '')",
+          "status": "resolved-exact-line-shift",
+          "method": "historical-git-blob-sha+unchanged-test-call-and-callback-AST+saved-line-plus-56+exact-trimmed-code+callback-containment"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e368",
+      "path": "tests/user-raycast-menu-refresh-state.test.ts",
+      "savedFileSha256": "18794d3ea9107e6d4eabcf0979b892ecdcde97d9453af9207629785aaf942dc7",
+      "currentFileSha256": "18794d3ea9107e6d4eabcf0979b892ecdcde97d9453af9207629785aaf942dc7",
+      "currentPinMatched": true,
+      "savedTestName": "refresh state survives cold reads, button changes, loading/null projections, and identical activation",
+      "savedTestLine": 42,
+      "currentTestLine": 42,
+      "callback": {
+        "startLine": 42,
+        "endLine": 59
+      },
+      "assertions": [
+        {
+          "savedLine": 52,
+          "currentLine": 52,
+          "code": "assert.deepEqual(new UserRaycastInstall(f.installPath).menuRecords()[0]!.refresh, refresh)",
+          "status": "resolved-exact-saved-line",
+          "method": "unchanged-file-sha+exact-static-test-call+exact-trimmed-saved-line+callback-containment"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e452",
+      "path": "tests/user-raycast-install.test.ts",
+      "savedFileSha256": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0",
+      "currentFileSha256": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0",
+      "currentPinMatched": true,
+      "savedTestName": "candidate mutation or links fail closed and a previous installation can be recovered",
+      "savedTestLine": 50,
+      "currentTestLine": 50,
+      "callback": {
+        "startLine": 50,
+        "endLine": 71
+      },
+      "assertions": [
+        {
+          "savedLine": 65,
+          "currentLine": 65,
+          "code": "assert.equal(f.store.status().installed, false)",
+          "status": "resolved-exact-saved-line",
+          "method": "unchanged-file-sha+exact-static-test-call+exact-trimmed-saved-line+callback-containment"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e479",
+      "path": "tests/user-raycast-node-dgram.test.ts",
+      "savedFileSha256": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e",
+      "currentFileSha256": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e",
+      "currentPinMatched": true,
+      "savedTestName": "a selected command exchanges exact binary UDP bytes over loopback and observes socket closure",
+      "savedTestLine": 9,
+      "currentTestLine": 9,
+      "callback": {
+        "startLine": 9,
+        "endLine": 74
+      },
+      "assertions": [
+        {
+          "savedLine": 25,
+          "currentLine": 25,
+          "code": "assert.deepEqual(serverErrors, [])",
+          "status": "resolved-exact-saved-line",
+          "method": "unchanged-file-sha+exact-static-test-call+exact-trimmed-saved-line+callback-containment"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e482",
+      "path": "tests/user-raycast-node-network-retirement.test.ts",
+      "savedFileSha256": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2",
+      "currentFileSha256": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2",
+      "currentPinMatched": true,
+      "savedTestName": "closing a selected view command retires its authenticated TLS and held HTTPS peers",
+      "savedTestLine": 7,
+      "currentTestLine": 7,
+      "callback": {
+        "startLine": 7,
+        "endLine": 68
+      },
+      "assertions": [
+        {
+          "savedLine": 59,
+          "currentLine": 59,
+          "code": "assert.deepEqual(f.errors, [])",
+          "status": "resolved-exact-saved-line",
+          "method": "unchanged-file-sha+exact-static-test-call+exact-trimmed-saved-line+callback-containment"
+        },
+        {
+          "savedLine": 60,
+          "currentLine": 60,
+          "code": "assert.deepEqual(f.nativeEffects, [])",
+          "status": "resolved-exact-saved-line",
+          "method": "unchanged-file-sha+exact-static-test-call+exact-trimmed-saved-line+callback-containment"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    },
+    {
+      "id": "e492",
+      "path": "tests/user-raycast-oauth-registration.test.ts",
+      "savedFileSha256": "ecff6eda3ae4eb66c72245325dd08a5bf8b65a4d311ede761e09ae7d9a999d85",
+      "currentFileSha256": "ecff6eda3ae4eb66c72245325dd08a5bf8b65a4d311ede761e09ae7d9a999d85",
+      "currentPinMatched": true,
+      "savedTestName": "missing, foreign, unsafe and secret-throwing registrations fail without granting callback authority",
+      "savedTestLine": 92,
+      "currentTestLine": 92,
+      "callback": {
+        "startLine": 92,
+        "endLine": 106
+      },
+      "assertions": [
+        {
+          "savedLine": 101,
+          "currentLine": 101,
+          "code": "await assert.rejects(new api.OAuth.PKCEClient({ redirectMethod: 'web' }).authorizationRequest(parameters()), unavailable)",
+          "status": "resolved-exact-saved-line",
+          "method": "unchanged-file-sha+exact-static-test-call+exact-trimmed-saved-line+callback-containment"
+        },
+        {
+          "savedLine": 104,
+          "currentLine": 104,
+          "code": "await assert.rejects(new api.OAuth.PKCEClient({ redirectMethod: 'web' }).authorizationRequest(parameters()), unavailable)",
+          "status": "resolved-exact-saved-line",
+          "method": "unchanged-file-sha+exact-static-test-call+exact-trimmed-saved-line+callback-containment"
+        }
+      ],
+      "parseDiagnostics": [],
+      "semanticProof": false
+    }
+  ],
+  "limitations": {
+    "semanticProof": false,
+    "fullAcceptance": false,
+    "templateExpansion": false,
+    "testExecution": false
+  }
+}

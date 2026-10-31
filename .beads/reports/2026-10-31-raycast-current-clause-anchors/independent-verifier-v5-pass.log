@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "indexSha256": "0e12ba2f46114a26a349039da76cf3ceaeadae57e158a1fc22c3466289a73b39",
+  "historicalObjects": 510,
+  "preservedRecords": 131,
+  "sourceFiles": 216,
+  "primaryFiles": 215,
+  "supplementalFiles": [
+    "src/user-raycast-build-tools.ts"
+  ],
+  "sourceAnchors": 270,
+  "testAnchors": 240,
+  "assertions": 809,
+  "manualSourceMappings": [
+    {
+      "id": "e20",
+      "path": "src/trusted-raycast-compat-api.ts",
+      "line": 195,
+      "matchingLines": [
+        195,
+        225
+      ],
+      "disambiguator": "original-line+unchanged-file-sha"
+    },
+    {
+      "id": "e359",
+      "path": "src/main.ts",
+      "line": 2646,
+      "matchingLines": [
+        2646
+      ],
+      "disambiguator": "exact-line"
+    },
+    {
+      "id": "e390",
+      "path": "src/main.ts",
+      "line": 2771,
+      "matchingLines": [
+        2771
+      ],
+      "disambiguator": "exact-line"
+    },
+    {
+      "id": "e401",
+      "path": "src/user-raycast-oauth-client.ts",
+      "line": 111,
+      "matchingLines": [
+        111,
+        186
+      ],
+      "disambiguator": "original-line+unchanged-file-sha"
+    },
+    {
+      "id": "e449",
+      "path": "src/user-raycast-source-build.ts",
+      "line": 14,
+      "matchingLines": [
+        14
+      ],
+      "disambiguator": "exact-line"
+    },
+    {
+      "id": "e466",
+      "path": "src/user-raycast-source-build.ts",
+      "line": 49,
+      "matchingLines": [
+        49
+      ],
+      "disambiguator": "exact-line"
+    },
+    {
+      "id": "e469",
+      "path": "src/user-raycast-source-build.ts",
+      "line": 65,
+      "matchingLines": [
+        65
+      ],
+      "disambiguator": "exact-line"
+    },
+    {
+      "id": "e470",
+      "path": "scripts/trusted-raycast-process.mjs",
+      "line": 152,
+      "matchingLines": [
+        152
+      ],
+      "disambiguator": "exact-line"
+    },
+    {
+      "id": "e612",
+      "path": "src/main.ts",
+      "line": 2923,
+      "matchingLines": [
+        2923,
+        3775
+      ],
+      "disambiguator": "context:2919"
+    }
+  ],
+  "dynamicTests": 6,
+  "dynamicAssertions": 17,
+  "ambiguousAssertions": 13,
+  "movedCallbacks": [
+    "e307",
+    "e311"
+  ],
+  "nonFirstNamedAnchors": 0,
+  "duplicateTestNameAnchors": [],
+  "sourceHead": "f71f447db6f397723c7f97917be4acb942a5b53f",
+  "semanticReconciliationComplete": false,
+  "requirementAuditComplete": false,
+  "fullAcceptance": false,
+  "sourceCopiesMatchedGit": true
+}
