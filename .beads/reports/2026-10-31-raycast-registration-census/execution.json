@@ -1,0 +1,92 @@
+{
+  "origin": "Parent-observed Codex exec_command and write_stdin return metadata",
+  "baselineHead": "63b1f274df79cb8f02b318a4bf55c293550cc6cd",
+  "red": {
+    "command": ".stage/node-runtime/bin/node --experimental-vm-modules --test --test-concurrency=4 --test-reporter=tap --test-name-pattern='a newly registered child cannot adopt descendants from a pre-registration census' tests/fixtures/user-raycast-process-ownership.mjs",
+    "toolReturn": {
+      "chunk_id": "fff953",
+      "wall_time_seconds": 0.00000525,
+      "exit_code": 1,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "intendedFailure": "Fake prior descendant42001 received SIGTERM"
+  },
+  "green": {
+    "command": ".stage/node-runtime/bin/node --experimental-vm-modules --test --test-concurrency=4 --test-reporter=tap --test-name-pattern='a newly registered child cannot adopt descendants from a pre-registration census' tests/fixtures/user-raycast-process-ownership.mjs",
+    "toolReturn": {
+      "chunk_id": "73fd9f",
+      "wall_time_seconds": 0.000005917,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "tests": 1,
+    "pass": 1,
+    "fail": 0
+  },
+  "final": {
+    "command": "set -o noclobber\n.stage/node-runtime/bin/node --test --test-concurrency=4 --test-reporter=tap tests/user-raycast-process-ownership.test.ts > /Users/taowang/Documents/Codex/2026-10-31/read/work/process-registration-census-final.tap 2>&1",
+    "result": {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "c6aab0",
+        "wall_time_seconds": 0.17160675,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "typecheck": {
+    "initial": {
+      "command": "set -o noclobber\n.stage/node-runtime/bin/node node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/tsc.js --noEmit > /Users/taowang/Documents/Codex/2026-10-31/read/work/process-registration-census-typecheck.log 2>&1",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "a66353",
+          "wall_time_seconds": 1.002373,
+          "session_id": 80782,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    },
+    "terminal": {
+      "chunk_id": "00e8a8",
+      "wall_time_seconds": 2.964963792,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "whitespace": {
+    "command": "git diff --check",
+    "result": {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "bdd15f",
+        "wall_time_seconds": 0.000005875,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "finalCounts": {
+    "outerTests": 2,
+    "ownershipVmTests": 17,
+    "integrationVmTests": 6,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "processBoundary": "Actual helper code executes inside SourceTextModule with fake process.kill, fake execFile, fake spawn, fake timers and in-memory census rows. Only first-party Node test runner/fixture execution is real; no synthetic PID is queried or signaled.",
+  "broaderActorCensus": false,
+  "productBuild": false,
+  "nativeAcceptance": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,45 @@
+TAP version 13
+# (node:20238) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20238) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# Subtest: a newly registered child cannot adopt descendants from a pre-registration census
+not ok 1 - a newly registered child cannot adopt descendants from a pre-registration census
+  ---
+  duration_ms: 4.353542
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/fixtures/user-raycast-process-ownership.mjs:222:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    A surviving child of the prior root must never inherit signal authority
+    + actual - expected
+    
+    + [
+    +   {
+    +     pid: 42001,
+    +     signal: 'SIGTERM'
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      pid: 42001
+      signal: 'SIGTERM'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/fixtures/user-raycast-process-ownership.mjs:244:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.072

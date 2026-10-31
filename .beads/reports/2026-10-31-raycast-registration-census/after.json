@@ -1,0 +1,145 @@
+[
+  {
+    "path": "scripts/trusted-raycast-process.mjs",
+    "sha256": "81b814bbf45b58bf82347d9b59cfc24f9f6d2c439f7c14775db9d14a36be0993",
+    "bytes": 11844,
+    "dev": "16777234",
+    "ino": "176496063",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793456564412475742",
+    "ctimeNs": "1793456564412475742"
+  },
+  {
+    "path": "scripts/user-raycast-owned-temporary.mjs",
+    "sha256": "efecce3c716efab475d04e988cd4b08c77c0a4b20ae0c06a253906440fb8d2b1",
+    "bytes": 1751,
+    "dev": "16777234",
+    "ino": "520340399",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793445082921362579",
+    "ctimeNs": "1793445082921362579"
+  },
+  {
+    "path": "scripts/user-raycast-applications-build.mjs",
+    "sha256": "4c9b583f3fda2874cb767c4357e6e7cbf30200c2f9ea63f89e658fdc58d0d5a4",
+    "bytes": 3615,
+    "dev": "16777234",
+    "ino": "379299945",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793444889636109837",
+    "ctimeNs": "1793444889636109837"
+  },
+  {
+    "path": "scripts/user-raycast-clipboard-build.mjs",
+    "sha256": "dceb2d0df2f5d7aa060068040762bce4a97aa4f90191621c45486818dfc3e067",
+    "bytes": 3751,
+    "dev": "16777234",
+    "ino": "471736773",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793444889636192834",
+    "ctimeNs": "1793444889636192834"
+  },
+  {
+    "path": "src/user-raycast-process.ts",
+    "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+    "bytes": 1068,
+    "dev": "16777234",
+    "ino": "520336650",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793449280340992443",
+    "ctimeNs": "1793449280340992443"
+  },
+  {
+    "path": "src/user-raycast-build-tools.ts",
+    "sha256": "c2f9cd26e1a0fa9d3e50380869743e192f124a4b307c56e9daefa9e0f5d5fa25",
+    "bytes": 7161,
+    "dev": "16777234",
+    "ino": "519529620",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793444584193959093",
+    "ctimeNs": "1793444584193959093"
+  },
+  {
+    "path": "src/user-raycast-git-source.ts",
+    "sha256": "391a14c01c768262ae7f2e78f13e31f73a6636f048fed55f4e07e086a54cc1cb",
+    "bytes": 6926,
+    "dev": "16777234",
+    "ino": "285514955",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793444889635968883",
+    "ctimeNs": "1793444889635968883"
+  },
+  {
+    "path": "src/user-raycast-application-helper.ts",
+    "sha256": "47a696be425bea2078fb234e51892d132b63190aad36c231379fff72cf8faf50",
+    "bytes": 4692,
+    "dev": "16777234",
+    "ino": "472654837",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793444708254929608",
+    "ctimeNs": "1793444708254929608"
+  },
+  {
+    "path": "tests/user-raycast-process-ownership.test.ts",
+    "sha256": "0d7613d274f7ff486ce3bf84cddac220a3e60ac353453f08e5de31b84bf06276",
+    "bytes": 1310,
+    "dev": "16777234",
+    "ino": "520338005",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793456581319633361",
+    "ctimeNs": "1793456581319633361"
+  },
+  {
+    "path": "tests/fixtures/user-raycast-process-ownership.mjs",
+    "sha256": "96d311dd54e7f12992d9d93305369f365b45d8c18c0685ef81cea44e69fc5ce1",
+    "bytes": 26072,
+    "dev": "16777234",
+    "ino": "520337916",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793456581319357487",
+    "ctimeNs": "1793456581319357487"
+  },
+  {
+    "path": "tests/fixtures/user-raycast-process-integration.mjs",
+    "sha256": "042880b2c5e704cd48e9f20a77c204cc7aea8988cd8c8109f9546f0bf234c2e8",
+    "bytes": 16520,
+    "dev": "16777234",
+    "ino": "520341688",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1793445202378714560",
+    "ctimeNs": "1793445202378714560"
+  },
+  {
+    "path": ".stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "bytes": 121911744,
+    "dev": "16777234",
+    "ino": "469485738",
+    "uid": "501",
+    "mode": "33261",
+    "mtimeNs": "1787733929000000000",
+    "ctimeNs": "1792374337724547415"
+  },
+  {
+    "path": "node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/tsc.js",
+    "sha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983",
+    "bytes": 267,
+    "dev": "16777234",
+    "ino": "482726319",
+    "uid": "501",
+    "mode": "33188",
+    "mtimeNs": "1788131116856225200",
+    "ctimeNs": "1792706567966112597"
+  }
+]
