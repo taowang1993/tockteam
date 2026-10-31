@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "New sampler API scaffold; exact source body with only pinned native bindings replaced by in-memory first-party fixtures",
+  "baseline": "Sampling is not implemented; no deliberate wrong filesystem mapping or missing module",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 408,
+      "sha256": "3f1d5312177d48183bbd8b27126f43f795c438b7aaa4fe816aacb67737297e5d"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.test.mjs",
+      "bytes": 2683,
+      "sha256": "ec9106061509e83a102455cc8a8abe8c926b604a4e0be820ae6f04a9fd26cf08"
+    }
+  ]
+}

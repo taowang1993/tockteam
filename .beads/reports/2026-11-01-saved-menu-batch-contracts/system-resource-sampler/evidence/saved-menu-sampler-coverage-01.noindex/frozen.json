@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "stage": "COVERAGE",
+  "scope": "Small fake native-binding sampler controls. Root updated released Luna draft pins/injection manifest location and corrected two draft assertions BEFORE first execution, added process binding and filesystem property protections. No draft fixture failure counted as RED.",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.test.mjs",
+      "bytes": 5486,
+      "sha256": "eee029cea6fed24da04c80b682db0d56a40d98178df738a953d2109aac735ae5"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler-boundaries.test.mjs",
+      "bytes": 17899,
+      "sha256": "e3a294677d66038fec0406d47e420a493cea3633196b3554f6e0106da879e3cf"
+    }
+  ]
+}

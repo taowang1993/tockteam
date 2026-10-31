@@ -1,0 +1,7 @@
+{
+  "chunk_id": "740acf",
+  "wall_time_seconds": 0.000006125,
+  "exit_code": 0,
+  "original_token_count": 81,
+  "output": "TAP version 13\n# Subtest: sampler maps unprivileged available filesystem blocks to disk bytes\nok 1 - sampler maps unprivileged available filesystem blocks to disk bytes\n  ---\n  duration_ms: 2.301417\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 37.946083\n"
+}

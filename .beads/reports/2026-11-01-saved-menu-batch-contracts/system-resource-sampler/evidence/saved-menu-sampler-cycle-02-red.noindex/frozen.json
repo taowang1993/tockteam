@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "New sampler partial-evidence retention on injected synchronous native API failure; all native bindings are replaced before import",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 1885,
+      "sha256": "6cb2086efbf6979eb109f2e3676a93c0a0aa9db7843d9a367c5991b375ec0a7c"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.test.mjs",
+      "bytes": 4020,
+      "sha256": "e8bb3e02e890b4e6c0b4a461adb7d9099d6914d1702fb68951012df35c27712b"
+    }
+  ]
+}

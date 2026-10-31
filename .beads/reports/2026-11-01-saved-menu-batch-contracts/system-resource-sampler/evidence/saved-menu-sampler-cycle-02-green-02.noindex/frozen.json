@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Cycle02 original behavioral assertions unchanged; exact injection guard now accepts process API names in diagnostic strings. Previous GREEN attempt d9ab59 failed in overbroad harness before sampler import, not a behavioral RED.",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3188,
+      "sha256": "d8e67678326a69ed4026c5f6221ce12713e2c6d07e8a6b755dea3295c402b345"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.test.mjs",
+      "bytes": 4032,
+      "sha256": "dac41d0af36a8bcbeb50418fb05a477301998a31ee1f85d8995ec456fa930034"
+    }
+  ]
+}

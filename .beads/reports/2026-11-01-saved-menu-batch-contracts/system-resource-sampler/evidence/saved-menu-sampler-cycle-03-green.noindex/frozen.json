@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Exact cycle03 test bytes. Capture validated own synchronous process functions and original receiver at import; capture fs/os query references as well.",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.test.mjs",
+      "bytes": 5486,
+      "sha256": "eee029cea6fed24da04c80b682db0d56a40d98178df738a953d2109aac735ae5"
+    }
+  ]
+}

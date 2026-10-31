@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "RED",
+  "scope": "Private sampler binding-custody regression: replacing process API properties after import must not execute the replacements. All native bindings replaced before import.",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3188,
+      "sha256": "d8e67678326a69ed4026c5f6221ce12713e2c6d07e8a6b755dea3295c402b345"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.test.mjs",
+      "bytes": 5486,
+      "sha256": "eee029cea6fed24da04c80b682db0d56a40d98178df738a953d2109aac735ae5"
+    }
+  ]
+}

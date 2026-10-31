@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "stage": "READ_ONLY_PREFLIGHT",
+  "scope": "One separately reviewed read-only query on the fixed canonical repository/cache volume. This manifest freezes the launch inputs, not an execution outcome.",
+  "plannedActualHostResourcesRead": true,
+  "nativeAddonLoadPermitted": false,
+  "largeFixturePermitted": false,
+  "driverPermitted": false,
+  "timingPermitted": false,
+  "runtimePin": {
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "receipt": "node-runtime-pin-exec-result.json",
+    "receiptSha256": "a2860a7a38a7f21744795c87a808ff7a20cbba0656fd7f51c7b8c24a8c4d1e30",
+    "actualChunkId": "9506ba",
+    "actualExitCode": 0
+  },
+  "files": [
+    {
+      "name": "saved-menu-system-resource-preflight.mjs",
+      "bytes": 4043,
+      "sha256": "ff87c0c20fd374401feafea828fbaacedcc079d0c46f801f9289c234da34c00d"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3860,
+      "sha256": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed"
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    }
+  ]
+}

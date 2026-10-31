@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "headBeforeCommit": "a0eadb25c8f814a646caa158941e1056e3f26db7",
+  "sourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "reportBase": ".beads/reports/2026-11-01-saved-menu-batch-contracts/system-resource-sampler",
+  "reportSha256": "7156e31bb168bb0fa7b24bde60c500b1cf6b9ef95f22f3bd17b28847764b31d4",
+  "checksSha256": "4c4f6218566bf353fa20cd11a744daac1fc5d78a8a40a9acc5fb7f150d28ee21",
+  "sumsSha256": "18da059b2f56b7837733e1b9f1949da6002715a41e8858748451f843aa710748",
+  "archiveFiles": 49,
+  "artifacts": 47,
+  "artifactBytes": 167985,
+  "checksumRows": 48,
+  "raw": {
+    "archive": {
+      "originalPath": "saved-menu-system-sampler-archive-exec-result.json",
+      "bytes": 621,
+      "sha256": "f8384d3a42faab14cce666ff5b930e04130e253ac77c833bbc0da7c4579bc284",
+      "actualToolResult": {
+        "chunk_id": "887ade",
+        "wall_time_seconds": 0.000006084,
+        "exit_code": 0,
+        "original_token_count": 115,
+        "output": "{\n  \"destination\": \"/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-saved-menu-batch-contracts/system-resource-sampler\",\n  \"artifacts\": 47,\n  \"archiveFiles\": 49,\n  \"artifactBytes\": 167985,\n  \"checksSha256\": \"4c4f6218566bf353fa20cd11a744daac1fc5d78a8a40a9acc5fb7f150d28ee21\",\n  \"sumsSha256\": \"18da059b2f56b7837733e1b9f1949da6002715a41e8858748451f843aa710748\",\n  \"historicalPrivateFindings\": 1,\n  \"currentFindings\": 0,\n  \"fullGoalComplete\": false\n}\n"
+      }
+    },
+    "checksums": {
+      "originalPath": "saved-menu-system-sampler-checksums-exec-result.json",
+      "bytes": 3834,
+      "sha256": "4cd92723e7766359ad78d1487dbfd5cfeccc01d42581ededdbf67c1ee14922e0",
+      "actualToolResult": {
+        "chunk_id": "faa1e2",
+        "wall_time_seconds": 0.000005834,
+        "exit_code": 0,
+        "original_token_count": 915,
+        "output": "archive-tool.mjs: OK\nchecks.json: OK\nevidence/saved-menu-resource-preflight-01.noindex/exec-result.json: OK\nevidence/saved-menu-resource-preflight-01.noindex/frozen.json: OK\nevidence/saved-menu-resource-preflight-01.noindex/node-runtime-pin-exec-result.json: OK\nevidence/saved-menu-resource-preflight-01.noindex/saved-menu-snapshot-port-promises.mjs: OK\nevidence/saved-menu-resource-preflight-01.noindex/saved-menu-snapshot-resources.mjs: OK\nevidence/saved-menu-resource-preflight-01.noindex/saved-menu-snapshot-system-sampler.mjs: OK\nevidence/saved-menu-resource-preflight-01.noindex/saved-menu-system-resource-preflight.mjs: OK\nevidence/saved-menu-resource-preflight-01.noindex/source-verification-exec-result.json: OK\nevidence/saved-menu-sampler-coverage-01.noindex/exec-result.json: OK\nevidence/saved-menu-sampler-coverage-01.noindex/frozen.json: OK\nevidence/saved-menu-sampler-coverage-01.noindex/saved-menu-snapshot-system-sampler-boundaries.test.mjs: OK\nevidence/saved-menu-sampler-coverage-01.noindex/saved-menu-snapshot-system-sampler.mjs: OK\nevidence/saved-menu-sampler-coverage-01.noindex/saved-menu-snapshot-system-sampler.test.mjs: OK\nevidence/saved-menu-sampler-cycle-01-green.noindex/exec-result.json: OK\nevidence/saved-menu-sampler-cycle-01-green.noindex/frozen.json: OK\nevidence/saved-menu-sampler-cycle-01-green.noindex/saved-menu-snapshot-system-sampler.mjs: OK\nevidence/saved-menu-sampler-cycle-01-green.noindex/saved-menu-snapshot-system-sampler.test.mjs: OK\nevidence/saved-menu-sampler-cycle-01-red.noindex/exec-result.json: OK\nevidence/saved-menu-sampler-cycle-01-red.noindex/frozen.json: OK\nevidence/saved-menu-sampler-cycle-01-red.noindex/saved-menu-snapshot-system-sampler.mjs: OK\nevidence/saved-menu-sampler-cycle-01-red.noindex/saved-menu-snapshot-system-sampler.test.mjs: OK\nevidence/saved-menu-sampler-cycle-02-green-02.noindex/exec-result.json: OK\nevidence/saved-menu-sampler-cycle-02-green-02.noindex/frozen.json: OK\nevidence/saved-menu-sampler-cycle-02-green-02.noindex/saved-menu-snapshot-system-sampler.mjs: OK\nevidence/saved-menu-sampler-cycle-02-green-02.noindex/saved-menu-snapshot-system-sampler.test.mjs: OK\nevidence/saved-menu-sampler-cycle-02-green.noindex/exec-result.json: OK\nevidence/saved-menu-sampler-cycle-02-green.noindex/frozen.json: OK\nevidence/saved-menu-sampler-cycle-02-green.noindex/saved-menu-snapshot-system-sampler.mjs: OK\nevidence/saved-menu-sampler-cycle-02-green.noindex/saved-menu-snapshot-system-sampler.test.mjs: OK\nevidence/saved-menu-sampler-cycle-02-red.noindex/exec-result.json: OK\nevidence/saved-menu-sampler-cycle-02-red.noindex/frozen.json: OK\nevidence/saved-menu-sampler-cycle-02-red.noindex/saved-menu-snapshot-system-sampler.mjs: OK\nevidence/saved-menu-sampler-cycle-02-red.noindex/saved-menu-snapshot-system-sampler.test.mjs: OK\nevidence/saved-menu-sampler-cycle-03-green.noindex/exec-result.json: OK\nevidence/saved-menu-sampler-cycle-03-green.noindex/frozen.json: OK\nevidence/saved-menu-sampler-cycle-03-green.noindex/saved-menu-snapshot-system-sampler.mjs: OK\nevidence/saved-menu-sampler-cycle-03-green.noindex/saved-menu-snapshot-system-sampler.test.mjs: OK\nevidence/saved-menu-sampler-cycle-03-red.noindex/exec-result.json: OK\nevidence/saved-menu-sampler-cycle-03-red.noindex/frozen.json: OK\nevidence/saved-menu-sampler-cycle-03-red.noindex/saved-menu-snapshot-system-sampler.mjs: OK\nevidence/saved-menu-sampler-cycle-03-red.noindex/saved-menu-snapshot-system-sampler.test.mjs: OK\nhistory-inventory.json: OK\nreport.md: OK\nreviews/saved-menu-resource-preflight-review.md: OK\nreviews/saved-menu-system-sampler-review-addendum.md: OK\nreviews/saved-menu-system-sampler-review.md: OK\n"
+      }
+    },
+    "ownedStage": {
+      "originalPath": "saved-menu-system-sampler-stage-exec-result.json",
+      "bytes": 240,
+      "sha256": "d8040768d5d2cdb59322fc90aad06a3998c78c7abf4f539b8facd10f1504b313",
+      "actualToolResult": {
+        "chunk_id": "8df1ab",
+        "wall_time_seconds": 0.552572458,
+        "exit_code": 0,
+        "original_token_count": 26,
+        "output": "{\"ownedFiles\":49,\"allWorkingAndIndexBytesMatch\":true,\"head\":\"a0eadb25c8f814a646caa158941e1056e3f26db7\"}\n"
+      }
+    },
+    "fullWhitespace": {
+      "originalPath": "saved-menu-system-sampler-whitespace-exec-result.json",
+      "bytes": 126,
+      "sha256": "179d9289763cf1e0b7d0a6f1d2cfcdbdde54e415218ad49aadbf797c1a6b1368",
+      "actualToolResult": {
+        "chunk_id": "27f7f4",
+        "wall_time_seconds": 0.000005417,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "finalPublicationReview": {
+    "sha256": "5728de7dadba5692ddf939517e22d741fe418ccaaab6c4ff95220a4b492b84ee",
+    "text": "# Saved-Menu System Sampler Publication Review\n\n## Result\n\n**Confirmed publication findings: 0.** The report, checks, inventory, and saved execution receipts agree on this finite checkpoint. This review uses saved files only; I did not rerun selectors, sampler APIs, archive generation, or checksum verification.\n\n## Published artifact and receipt consistency\n\n- `report.md` is pinned at SHA-256 `7156e31bb168bb0fa7b24bde60c500b1cf6b9ef95f22f3bd17b28847764b31d4`. `checks.json` is pinned by the archive receipt at `4c4f6218566bf353fa20cd11a744daac1fc5d78a8a40a9acc5fb7f150d28ee21`; `history-inventory.json` is `bf36f0c18358f5a91f8f176ea91e4af4a4ffc72d44817405c7899b8ffd71e468`.\n- The checks record agrees with the report: 47 artifacts, 167,985 artifact bytes, 14/14 final controls, one historical private-tool P2 resolved, zero current confirmed findings, 277 inherited ledger entries and 1,057 source pins unchanged. Driver, child custody, native addon, large fixture, performance, launch, requirements audit, and full-goal flags are false.\n- The 33-row history inventory totals 102,264 bytes and the archive contains the earlier RED/GREEN runs, all three reviews, final 14-control run, and one real read-only preflight. Its eight history roots match the eight execution rows in `checks.json`.\n- Archiver receipt `887ade` exited 0 and records 47 artifacts / 49 total files. The checksum receipt `faa1e2` exited 0 with all 48 rows `OK`; its sums file is SHA-256 `18da059b2f56b7837733e1b9f1949da6002715a41e8858748451f843aa710748`. These saved receipts were inspected, not rerun.\n- The post-publication ownership guard `8df1ab` exited 0 for 49 files and reports working/index bytes matched at HEAD `a0eadb25c8f814a646caa158941e1056e3f26db7`. Staged whitespace check `27f7f4` exited 0. No report or source bytes changed afterward.\n\n## Preflight claims checked\n\nThe archived actual preflight result `61a9bf` exited 0 with one reader call, no sample failures, a passing unchanged policy, and matching repository/cache endpoint pins. Its exact four source hashes and Node path/version/ABI/V8/architecture agree with the external source-verification receipt `8cefc6` and Node binary hash receipt `9506ba`. The environment list records the expected minimal variables plus macOS `__CF_USER_TEXT_ENCODING`; preload and coverage settings were clear, compile cache was disabled, and `execArgv` was empty.\n\nThe sample values satisfy the stated floors: available memory 25,067,667,456 bytes; free memory 791,838,720; total memory 68,719,476,736; RSS 53,657,600; available disk 495,847,477,248; zero process constraint remains unknown. This is one point-in-time read of the repository `.cache` volume. It does not prove future capacity, continuous path identity, sampling cadence, a driver, or permission to proceed.\n\nThe report accurately preserves the old intermediate `d9ab59` output as a truncated harness-only injection-guard failure, not a product regression or GREEN. The three genuine runtime RED/GREEN cycles are correctly distinguished from that attempt. It also carries forward the initial sampler P2 as historical and resolved by the captured-function fix, while reporting zero current findings.\n\n## Limits and verdict\n\nThe report does not claim driver or child custody, deadline enforcement, cleanup completion, a large fixture, addon behavior, comparative timing, product integration, or launch approval. The 735.324 ms pause and full 37 groups / 131 clauses / three exclusions remain open; the prior resident attempt still has zero timed samples. No completion or speedup inference is supported.\n\nApplied all three review references: code simplification, security and hardening, and performance optimization. The publication is consistent with the saved evidence and its stated limits. This is metadata-publication acceptance only, not feature or launch approval.\n",
+    "allThreeReferencesApplied": true,
+    "confirmedFindings": 0
+  },
+  "historicalPrivateToolFindings": 1,
+  "resolvedFindings": 1,
+  "currentConfirmedFindings": 0,
+  "ledgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "ledgerVerificationEntries": 277,
+  "ledgerSourcePins": 1057,
+  "driverPreparationAuthorized": true,
+  "actualHostResourcesRead": true,
+  "actualChildCustodyVerified": false,
+  "actualDriverVerified": false,
+  "largeFixtureCreated": false,
+  "nativeAddonLoaded": false,
+  "performanceMeasured": false,
+  "launchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

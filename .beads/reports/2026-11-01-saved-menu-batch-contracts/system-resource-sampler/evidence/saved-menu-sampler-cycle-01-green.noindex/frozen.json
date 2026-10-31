@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "First read-only Node API mapping, with source-pinned API bindings replaced by inert numeric fixtures",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 1885,
+      "sha256": "6cb2086efbf6979eb109f2e3676a93c0a0aa9db7843d9a367c5991b375ec0a7c"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.test.mjs",
+      "bytes": 2683,
+      "sha256": "ec9106061509e83a102455cc8a8abe8c926b604a4e0be820ae6f04a9fd26cf08"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "GREEN",
+  "scope": "Same two tests as cycle02 RED; independent native API failures preserve partial readings and original causes. All native bindings replaced before import.",
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "actualHostResourcesRead": false,
+  "files": [
+    {
+      "name": "saved-menu-snapshot-system-sampler.mjs",
+      "bytes": 3188,
+      "sha256": "d8e67678326a69ed4026c5f6221ce12713e2c6d07e8a6b755dea3295c402b345"
+    },
+    {
+      "name": "saved-menu-snapshot-system-sampler.test.mjs",
+      "bytes": 4020,
+      "sha256": "e8bb3e02e890b4e6c0b4a461adb7d9099d6914d1702fb68951012df35c27712b"
+    }
+  ]
+}
