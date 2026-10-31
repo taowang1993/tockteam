@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "createdAt": "2026-10-31T19:33:11.124Z",
+  "issue": "tockteam-qwzg.8.13.8.1.9.2",
+  "sourceHead": "c7f7d49ab3f086cbc09a7379b5ceb39b681e8b20",
+  "productSourceHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "plan": {
+    "path": ".beads/plans/2026-11-01-bounded-saved-menu-snapshot-batches.md",
+    "bytes": 16872,
+    "sha256": "feb816dd536c7d141a2f656961de8769363ca9f77a338e0afcde35f60ad21e65"
+  },
+  "review": {
+    "path": "review.md",
+    "bytes": 11648,
+    "sha256": "dea5ba8485ebe7ca7d4aae27289b84d918a6ea7e86ce135916b80c7f01cb324e",
+    "readByRoot": true
+  },
+  "decision": "GO for deterministic private source copies and small inert contract tests only",
+  "largeFixtureLaunchAllowed": false,
+  "actualAddonLoadAllowed": false,
+  "timingRunAllowed": false,
+  "launchCondition": {
+    "severity": "P2",
+    "description": "Prove creator-owned partial-setup custody and exact cleanup, or fail closed and preserve/report unreceipted data. Test source creation, catalog approval, state seeding and final cleanup before separate launch review."
+  },
+  "checks": {
+    "identityEmitterSyntaxExit": 0,
+    "smallTestSyntaxExit": 0,
+    "smallTestExecuted": false,
+    "productSourceChanged": false
+  },
+  "remaining": {
+    "saved64PauseResolved": false,
+    "nativeAccepted": false,
+    "installedAccepted": false,
+    "fullGoalComplete": false
+  }
+}
