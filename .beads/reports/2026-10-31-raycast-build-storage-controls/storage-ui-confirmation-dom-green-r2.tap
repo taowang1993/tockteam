@@ -1,0 +1,29 @@
+✔ recorded build files remain manageable while extensions are disabled and no extension is installed (94.727292ms)
+✔ storage inspection starts only on demand and safely describes missing, empty, unavailable, and unknown records (53.67625ms)
+✔ measuring a page sends only known non-removed IDs and removal requires measured, known, safe activity (8.152833ms)
+✔ page navigation uses cursor requests and replaces rather than accumulates rows (15.775333ms)
+✔ malformed replies and started removal failures show fixed recovery text without Host diagnostics (7.722708ms)
+✔ limited and unavailable measurements remain non-removable and a limited removal stays visible (5.713375ms)
+✔ removal confirmation cancels inline or with Escape and successful removal restores focus (5.936625ms)
+✔ duplicate confirmation stays single-flight and reports a balanced busy lifecycle (4.80025ms)
+✔ blocked, hidden, detached, and disposed views fence queued calls; stale replies require explicit refresh (40.140917ms)
+✔ a held removal reply cannot clear a retired view or authorize another removal without refresh (21.226ms)
+✔ disabled management UI reaches owned preload, guarded IPC, Main and private storage without executing an extension (331.343208ms)
+✔ date action activation offers an explicit picker without calling the command until Apply or Clear (113.790292ms)
+✔ date action Cancel and Escape are inert, while Clear sends a typed null and waits for the callback outcome (29.052833ms)
+✔ date action day mode has inclusive day bounds and Enter applies only a valid local draft (24.065583ms)
+✔ date action shortcut opens a picker once without invoking its callback or swallowing ordinary typing (13.994416ms)
+✔ date action revision patches and disposal retire the picker and cannot reuse detached controls (15.345167ms)
+✔ date action rejected transport re-enables the trigger without replaying a selection (11.298958ms)
+✔ Form date actions open a local picker and Clear uses action rather than field or submit authority (10.807292ms)
+✔ List date actions open a local picker and Clear uses action rather than field or submit authority (14.848625ms)
+✔ Grid date actions open a local picker and Clear uses action rather than field or submit authority (15.618083ms)
+✔ date action refuses a nonexistent local daylight-saving time before dispatch (17.789208ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 826.151541

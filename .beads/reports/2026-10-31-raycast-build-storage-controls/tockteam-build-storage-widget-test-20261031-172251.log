@@ -1,0 +1,37 @@
+✔ storage inspection starts only on demand and safely describes missing, empty, unavailable, and unknown records (45.290667ms)
+✖ measuring a page sends only known non-removed IDs and removal requires measured, known, safe activity (6.443583ms)
+✔ page navigation uses cursor requests and replaces rather than accumulates rows (14.797333ms)
+✔ malformed replies and started removal failures show fixed recovery text without Host diagnostics (6.382708ms)
+✔ limited and unavailable measurements remain non-removable and a limited removal stays visible (5.141292ms)
+✔ removal confirmation cancels inline or with Escape and successful removal restores focus (5.074292ms)
+✔ duplicate confirmation stays single-flight and reports a balanced busy lifecycle (4.293833ms)
+✔ blocked, hidden, detached, and disposed views fence queued calls; stale replies require explicit refresh (34.961875ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.419083
+
+✖ failing tests:
+
+test at tests/user-raycast-build-storage-widget.test.ts:87:1
+✖ measuring a page sends only known non-removed IDs and removal requires measured, known, safe activity (6.443583ms)
+  AssertionError [ERR_ASSERTION]: unknown records have no removal control
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-widget.test.ts:96:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,35 @@
+✔ storage inspection starts only on demand and safely describes missing, empty, unavailable, and unknown records (50.177541ms)
+✖ measuring a page sends only known non-removed IDs and removal requires measured, known, safe activity (6.9665ms)
+✔ page navigation uses cursor requests and replaces rather than accumulates rows (12.876583ms)
+✔ malformed replies and started removal failures show fixed recovery text without Host diagnostics (6.35175ms)
+✔ limited and unavailable measurements remain non-removable and a limited removal stays visible (5.300541ms)
+✔ removal confirmation cancels inline or with Escape and successful removal restores focus (5.278333ms)
+✔ duplicate confirmation stays single-flight and reports a balanced busy lifecycle (4.239792ms)
+✔ blocked, hidden, detached, and disposed views fence queued calls; stale replies require explicit refresh (33.418875ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.359666
+
+✖ failing tests:
+
+test at tests/user-raycast-build-storage-widget.test.ts:87:1
+✖ measuring a page sends only known non-removed IDs and removal requires measured, known, safe activity (6.9665ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /1 KiB · 2 Files · 1 Folders/u. Input:
+  
+  'Build 1build · Unreleased Build1 KiB · 2 Files · 1 FolderRemove'
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-widget.test.ts:106:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Build 1build · Unreleased Build1 KiB · 2 Files · 1 FolderRemove',
+    expected: /1 KiB · 2 Files · 1 Folders/u,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -1,0 +1,31 @@
+✔ same-installation nickname save preserves the active SDK Form and later patches (105.686958ms)
+✔ same-installation command visibility save preserves the active SDK Form and later patches (18.872917ms)
+✔ same-installation launcher visibility save preserves the active SDK Form and later patches (15.918125ms)
+✔ same-installation extension visibility save preserves the active SDK Form and later patches (16.088917ms)
+✔ same-installation saved text action removal save preserves the active SDK Form and later patches (22.149042ms)
+✔ same-installation build storage check save preserves the active SDK Form and later patches (17.4935ms)
+✔ same-installation build storage measure save preserves the active SDK Form and later patches (15.624916ms)
+✔ same-installation build storage remove save preserves the active SDK Form and later patches (15.473333ms)
+✔ an actual enablement change still retires the active Form (15.710333ms)
+✔ a held storage request blocks adjacent controls without replacing the live Form or its drafts (11.358959ms)
+✔ recorded build files remain manageable while extensions are disabled and no extension is installed (95.195125ms)
+✔ storage inspection starts only on demand and safely describes missing, empty, unavailable, and unknown records (57.537459ms)
+✔ measuring a page sends only known non-removed IDs and removal requires measured, known, safe activity (8.041584ms)
+✔ page navigation uses cursor requests and replaces rather than accumulates rows (12.479291ms)
+✔ malformed replies and started removal failures show fixed recovery text without Host diagnostics (7.368666ms)
+✔ limited and unavailable measurements remain non-removable and a limited removal stays visible (7.573041ms)
+✔ removal confirmation cancels inline or with Escape and successful removal restores focus (9.86125ms)
+✔ duplicate confirmation stays single-flight and reports a balanced busy lifecycle (5.615083ms)
+✔ blocked, hidden, detached, and disposed views fence queued calls; stale replies require explicit refresh (34.302583ms)
+✔ a held removal reply cannot clear a retired view or authorize another removal without refresh (22.299167ms)
+✔ unavailable extension management sections remain hidden with the emitted launcher flex rule (197.10825ms)
+✔ launcher visibility remains manageable with no installed extensions (77.574709ms)
+✔ hidden saved text actions remain removable in management with no installed extensions (78.033834ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 854.9225

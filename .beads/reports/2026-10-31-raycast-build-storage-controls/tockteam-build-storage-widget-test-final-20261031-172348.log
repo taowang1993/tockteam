@@ -1,0 +1,16 @@
+✔ storage inspection starts only on demand and safely describes missing, empty, unavailable, and unknown records (49.879333ms)
+✔ measuring a page sends only known non-removed IDs and removal requires measured, known, safe activity (6.945ms)
+✔ page navigation uses cursor requests and replaces rather than accumulates rows (12.8955ms)
+✔ malformed replies and started removal failures show fixed recovery text without Host diagnostics (6.56525ms)
+✔ limited and unavailable measurements remain non-removable and a limited removal stays visible (5.316209ms)
+✔ removal confirmation cancels inline or with Escape and successful removal restores focus (5.369ms)
+✔ duplicate confirmation stays single-flight and reports a balanced busy lifecycle (4.292875ms)
+✔ blocked, hidden, detached, and disposed views fence queued calls; stale replies require explicit refresh (32.106792ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.572458

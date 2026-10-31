@@ -1,0 +1,1 @@
+tests/user-raycast-build-storage-widget.test.ts(81,84): error TS2339: Property 'hidden' does not exist on type 'Element'.

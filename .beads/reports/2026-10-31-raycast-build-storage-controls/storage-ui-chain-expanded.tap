@@ -1,0 +1,29 @@
+✔ same-installation nickname save preserves the active SDK Form and later patches (115.093667ms)
+✔ same-installation command visibility save preserves the active SDK Form and later patches (20.085292ms)
+✔ same-installation launcher visibility save preserves the active SDK Form and later patches (17.391875ms)
+✔ same-installation extension visibility save preserves the active SDK Form and later patches (18.63925ms)
+✔ same-installation saved text action removal save preserves the active SDK Form and later patches (18.406542ms)
+✔ same-installation build storage check save preserves the active SDK Form and later patches (17.495292ms)
+✔ same-installation build storage measure save preserves the active SDK Form and later patches (14.354583ms)
+✔ same-installation build storage remove save preserves the active SDK Form and later patches (14.615333ms)
+✔ an actual enablement change still retires the active Form (17.518459ms)
+✔ a held storage request blocks adjacent controls without replacing the live Form or its drafts (20.216667ms)
+✔ recorded build files remain manageable while extensions are disabled and no extension is installed (97.472584ms)
+✔ storage inspection starts only on demand and safely describes missing, empty, unavailable, and unknown records (62.335042ms)
+✔ measuring a page sends only known non-removed IDs and removal requires measured, known, safe activity (9.969583ms)
+✔ page navigation uses cursor requests and replaces rather than accumulates rows (17.75775ms)
+✔ malformed replies and started removal failures show fixed recovery text without Host diagnostics (8.730625ms)
+✔ limited and unavailable measurements remain non-removable and a limited removal stays visible (6.302125ms)
+✔ removal confirmation cancels inline or with Escape and successful removal restores focus (7.22475ms)
+✔ duplicate confirmation stays single-flight and reports a balanced busy lifecycle (5.996125ms)
+✔ blocked, hidden, detached, and disposed views fence queued calls; stale replies require explicit refresh (48.933916ms)
+✔ a held removal reply cannot clear a retired view or authorize another removal without refresh (24.13325ms)
+✔ disabled management UI reaches owned preload, guarded IPC, Main and private storage without executing an extension (360.408875ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 910.235583

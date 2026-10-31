@@ -1,0 +1,28 @@
+✔ same-installation nickname save preserves the active SDK Form and later patches (107.567208ms)
+✔ same-installation command visibility save preserves the active SDK Form and later patches (18.599917ms)
+✔ same-installation launcher visibility save preserves the active SDK Form and later patches (13.930208ms)
+✔ same-installation extension visibility save preserves the active SDK Form and later patches (14.789333ms)
+✔ same-installation saved text action removal save preserves the active SDK Form and later patches (17.950083ms)
+✔ same-installation build storage check save preserves the active SDK Form and later patches (11.783125ms)
+✔ same-installation build storage measure save preserves the active SDK Form and later patches (12.813542ms)
+✔ same-installation build storage remove save preserves the active SDK Form and later patches (13.627416ms)
+✔ an actual enablement change still retires the active Form (13.91725ms)
+✔ a held storage request blocks adjacent controls without replacing the live Form or its drafts (18.208791ms)
+✔ recorded build files remain manageable while extensions are disabled and no extension is installed (96.984875ms)
+✔ storage inspection starts only on demand and safely describes missing, empty, unavailable, and unknown records (57.741375ms)
+✔ measuring a page sends only known non-removed IDs and removal requires measured, known, safe activity (8.933166ms)
+✔ page navigation uses cursor requests and replaces rather than accumulates rows (16.702541ms)
+✔ malformed replies and started removal failures show fixed recovery text without Host diagnostics (8.06275ms)
+✔ limited and unavailable measurements remain non-removable and a limited removal stays visible (6.844667ms)
+✔ removal confirmation cancels inline or with Escape and successful removal restores focus (6.565792ms)
+✔ duplicate confirmation stays single-flight and reports a balanced busy lifecycle (5.211125ms)
+✔ blocked, hidden, detached, and disposed views fence queued calls; stale replies require explicit refresh (44.686875ms)
+✔ disabled management UI reaches owned preload, guarded IPC, Main and private storage without executing an extension (340.997167ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 876.702167

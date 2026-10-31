@@ -1,0 +1,41 @@
+✔ same-installation nickname save preserves the active SDK Form and later patches (103.103583ms)
+✔ same-installation command visibility save preserves the active SDK Form and later patches (18.064917ms)
+✔ same-installation launcher visibility save preserves the active SDK Form and later patches (14.853541ms)
+✔ same-installation extension visibility save preserves the active SDK Form and later patches (13.773875ms)
+✔ same-installation saved text action removal save preserves the active SDK Form and later patches (16.783292ms)
+✔ same-installation build storage check save preserves the active SDK Form and later patches (17.064667ms)
+✔ same-installation build storage measure save preserves the active SDK Form and later patches (13.800292ms)
+✔ same-installation build storage remove save preserves the active SDK Form and later patches (15.660167ms)
+✔ an actual enablement change still retires the active Form (13.086125ms)
+✖ a held storage request blocks adjacent controls without replacing the live Form or its drafts (14.82625ms)
+✔ recorded build files remain manageable while extensions are disabled and no extension is installed (88.849375ms)
+✔ unavailable extension management sections remain hidden with the emitted launcher flex rule (244.022167ms)
+✔ launcher visibility remains manageable with no installed extensions (87.075292ms)
+✔ hidden saved text actions remain removable in management with no installed extensions (79.713458ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 857.952167
+
+✖ failing tests:
+
+test at tests/user-raycast-adjacent-settings-drafts.test.ts:160:1
+✖ a held storage request blocks adjacent controls without replacing the live Form or its drafts (14.82625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-adjacent-settings-drafts.test.ts:169:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
