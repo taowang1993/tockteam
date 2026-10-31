@@ -1,6 +1,5 @@
-// @ts-expect-error JavaScript helper owns bounded process-group termination.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
-import { spawn, execFileSync, type ChildProcessWithoutNullStreams } from 'node:child_process'
+import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'
+import { execFileSync, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { existsSync, mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -41,6 +40,7 @@ export class TrustedRaycastManager {
   private session: Session | undefined
   private stopping: Promise<void> | undefined
   private preview: Preview | undefined
+  private readonly sessionListeners = new WeakMap<Session, () => void>()
   private setup: CanPreferenceSetup | undefined
   private disposed = false
   private lifecycleToken = Symbol()
@@ -190,15 +190,14 @@ export class TrustedRaycastManager {
           finished = true
           clearTimeout(timer)
           // Drain the pipes to EOF: paused stdio would keep the child 'close' event from ever firing.
-          child.stdout.removeAllListeners('data'); child.stdout.resume()
+          child.stdout.off('data', data); child.stdout.resume()
           child.stderr.resume()
-          child.stdin.removeAllListeners()
-          child.removeAllListeners()
+          child.off('error', failed); child.off('close', closed)
           if (error) reject(error); else resolve()
         }
         const timer = setTimeout(() => finish(new Error('Translate preview readiness timed out')), 15000)
         child.stdout.setEncoding('utf8')
-        child.stdout.on('data', (chunk: string) => {
+        const data = (chunk: string): void => {
           let lines: string[]
           try { lines = readLines(chunk) }
           catch { finish(new Error('Translate preview output exceeded its bound')); return }
@@ -209,9 +208,11 @@ export class TrustedRaycastManager {
               if (message.type === 'error') { finish(new Error(message.message)); return }
             } catch (error) { finish(error instanceof Error ? error : new Error('Invalid Translate preview output')); return }
           }
-        })
-        child.once('error', () => finish(new Error('Translate preview failed to start')))
-        child.once('close', () => finish(new Error('Translate preview closed before readiness')))
+        }
+        const failed = (): void => finish(new Error('Translate preview failed to start'))
+        const closed = (): void => finish(new Error('Translate preview closed before readiness'))
+        child.stdout.on('data', data)
+        child.once('error', failed); child.once('close', closed)
       })
       return ''
     } finally { try { canIUse?.close() } finally { await this.stopPreview() } }
@@ -251,7 +252,7 @@ export class TrustedRaycastManager {
       const readLines = createTrustedRaycastLineReader()
       let stderrBytes = 0; let diagnostic = ''
       child.stdout.setEncoding('utf8')
-      child.stdout.on('data', (chunk: string) => {
+      const data = (chunk: string): void => {
         if (this.session !== session || session.revoked) return
         let lines: string[]
         try { lines = readLines(chunk) }
@@ -307,8 +308,8 @@ export class TrustedRaycastManager {
             resolveReady()
           } catch (error) { fail(error instanceof Error ? error : new Error('Invalid Translate output')); return }
         }
-      })
-      child.stderr.on('data', (chunk: Buffer) => {
+      }
+      const diagnosticData = (chunk: Buffer): void => {
         if (this.session !== session || session.revoked) return
         stderrBytes += chunk.length
         if (stderrBytes > 65536) { fail(new Error('Translate diagnostic output exceeded its bound')); return }
@@ -318,10 +319,16 @@ export class TrustedRaycastManager {
           const line = diagnostic.slice(0, end); diagnostic = diagnostic.slice(end + 1)
           // Diagnostics are bounded, but ordinary service failures use typed view toasts.
         }
+      }
+      const inputFailed = (): void => fail(new Error('Translate input channel closed'))
+      const failed = (): void => fail(new Error('Translate child failed to start'))
+      const closed = (): void => fail(new Error('Translate runtime closed'))
+      child.stdout.on('data', data); child.stderr.on('data', diagnosticData)
+      child.stdin.on('error', inputFailed); child.once('error', failed); child.once('close', closed)
+      this.sessionListeners.set(session, () => {
+        child.stdout.off('data', data); child.stderr.off('data', diagnosticData)
+        child.stdin.off('error', inputFailed); child.off('error', failed); child.off('close', closed)
       })
-      child.stdin.on('error', () => fail(new Error('Translate input channel closed')))
-      child.once('error', () => fail(new Error('Translate child failed to start')))
-      child.once('close', () => fail(new Error('Translate runtime closed')))
       const timer = setTimeout(() => fail(new Error('Translate readiness timed out')), Math.max(1, 15000 - (Date.now() - startedAt)))
       try { await ready } finally { clearTimeout(timer) }
     } catch (error) {
@@ -503,10 +510,7 @@ export class TrustedRaycastManager {
         }
       } finally {
         await stopOwnedChild(session.child, 250, true)
-        session.child.stdout.removeAllListeners()
-        session.child.stderr.removeAllListeners()
-        session.child.stdin.removeAllListeners()
-        session.child.removeAllListeners()
+        this.sessionListeners.get(session)?.(); this.sessionListeners.delete(session)
         rmSync(session.workspace, { recursive: true, force: true })
         this.session = undefined
       }

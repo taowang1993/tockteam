@@ -30,6 +30,7 @@ import { buildUserRaycastSource, createUserRaycastBuildToolOwner } from './user-
 import type { UserRaycastBuildToolOwner } from './user-raycast-build-tools.ts'
 import { createUserRaycastBuildWorkspaceStore } from './user-raycast-build-workspaces.ts'
 import { createUserRaycastBuildStorageController, type UserRaycastBuildStorageContext } from './user-raycast-build-storage-controller.ts'
+import { retryUserRaycastGitSourceCleanup } from './user-raycast-git-source.ts'
 import { createUserRaycastBuildStorageOwner } from './user-raycast-build-storage-owner.ts'
 import { createUserRaycastBuildRecoveryOwner } from './user-raycast-build-recovery-owner.ts'
 import { createUserRaycastBuildPresenceProbe } from './user-raycast-build-recovery.ts'
@@ -3410,6 +3411,11 @@ function initializeLauncher(): void {
     launcherResultImages?.close()
     const iconCleanup = userRaycastIconAssets?.close() ?? Promise.resolve()
     const storageCleanup = userRaycastBuildStorage?.close() ?? Promise.resolve()
+    const sourceCleanup = (async () => {
+      userRaycastFetchAbort?.abort()
+      await userRaycastFetchDone
+      await retryUserRaycastGitSourceCleanup()
+    })()
     const buildCleanup = (async () => {
       await userRaycastBuildDone
       const results = await Promise.allSettled([...userRaycastBuildOwners].map(async owner => {
@@ -3456,7 +3462,7 @@ function initializeLauncher(): void {
       await localClose
       await coreSearch.close()
     })()
-    const cleanup = await Promise.allSettled([existingCleanup, buildCleanup, storageCleanup, iconCleanup, commandShortcutIntents?.close(), commandShortcutRecording?.close(), commandShortcutRegistrations?.close()])
+    const cleanup = await Promise.allSettled([existingCleanup, buildCleanup, storageCleanup, sourceCleanup, iconCleanup, commandShortcutIntents?.close(), commandShortcutRecording?.close(), commandShortcutRegistrations?.close()])
     const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
     if (errors.length === 1) throw errors[0]
     if (errors.length) throw new AggregateError(errors, 'Launcher cleanup could not be confirmed')

@@ -1,7 +1,6 @@
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { isAbsolute } from 'node:path'
-// @ts-expect-error First-party process-group retirement is shared with the existing native builders.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'
 import type { NativeApplicationRequest } from './user-raycast-applications.ts'
 import type { UserRaycastNativeSelectionRequest } from './user-raycast-selected-text.ts'
 
@@ -29,9 +28,10 @@ export function createUserRaycastApplicationHelper(helperPath: string): Readonly
     if (signal.aborted) return Promise.reject(Error('Mac read is no longer current'))
     if (Buffer.byteLength(input) > 65536) return Promise.reject(Error('Mac read request exceeded its bound'))
     const work = (async (): Promise<unknown> => {
-      const child = spawn(helperPath, [], { shell: false, detached: true, signal, stdio: ['pipe', 'pipe', 'pipe'] })
+      const child = spawn(helperPath, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
       const entry: Owned = { child }; children.add(entry)
       let timer: ReturnType<typeof setTimeout> | undefined
+      let detachAbort = () => {}
       const chunks: Buffer[] = []
       const completed = new Promise<Buffer>((resolve, reject) => {
         let size = 0
@@ -45,13 +45,20 @@ export function createUserRaycastApplicationHelper(helperPath: string): Readonly
         child.once('close', code => code === 0 ? resolve(Buffer.concat(chunks)) : reject(Error('Mac read helper failed')))
       })
       void completed.catch(() => {})
+      const cancelled = new Promise<never>((_resolve, reject) => {
+        const abort = () => reject(Error('Mac read is no longer current'))
+        if (signal.aborted) { abort(); return }
+        signal.addEventListener('abort', abort, { once: true })
+        detachAbort = () => signal.removeEventListener('abort', abort)
+      })
+      void cancelled.catch(() => {})
       try {
         child.stdin!.on('error', () => {})
         child.stdin!.end(input)
-        const value = await Promise.race([completed, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Mac read timed out')), 5000) })])
+        const value = await Promise.race([completed, cancelled, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Mac read timed out')), 5000) })])
         if (signal.aborted) throw Error('Mac read is no longer current')
         return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(value)) as unknown
-      } finally { clearTimeout(timer); await retire(entry) }
+      } finally { clearTimeout(timer); detachAbort(); await retire(entry) }
     })()
     active.add(work); void work.finally(() => active.delete(work)).catch(() => {})
     return work

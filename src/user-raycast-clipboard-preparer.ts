@@ -1,8 +1,7 @@
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
+import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'
 import { basename, isAbsolute } from 'node:path'
 import { MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES, snapshotUserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
-// @ts-expect-error First-party owned process-group retirement is JavaScript-only.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
 
 type Options = Readonly<{
   nodePath: string; workerPath: string; timeoutMs?: number

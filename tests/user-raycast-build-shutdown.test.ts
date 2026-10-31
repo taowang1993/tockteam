@@ -12,6 +12,7 @@ function shutdown(context: Record<string, any>) {
   const resource = (name: string) => ({ close: async () => { closed.push(name) } })
   Object.assign(context, {
     launcherResultImages: undefined, userRaycastIconAssets: undefined,
+    retryUserRaycastGitSourceCleanup: noop,
     userRaycastLinks: { cancel() {} }, userRaycastFetchAbort: undefined, userRaycastFetchDone: undefined,
     userRaycastSelection: { busy: false, dismissPreferences() {}, closePreferences: noop },
     userRaycastApplications: resource('applications'), userRaycastSelections: resource('selections'),
@@ -39,6 +40,30 @@ test('shutdown cancels a pending outer import and awaits it before releasing oth
   } finally { f.imported.resolve(); await outcome; await flushing }
   assert.equal(f.context.userRaycastSourceBusy, false)
   assert.equal(f.context.userRaycastBuildOwners.size, 0)
+  assert.ok(resources.closed.includes('core'))
+})
+
+test('shutdown waits for source fetch completion before retrying its retained cleanup', async t => {
+  const f = fixture(t), resources = shutdown(f.context)
+  let finish!: () => void, retries = 0
+  f.context.userRaycastFetchDone = new Promise<void>(resolve => { finish = resolve })
+  f.context.retryUserRaycastGitSourceCleanup = async () => { retries++ }
+  const flushing = resources.flush()
+  await tick()
+  assert.equal(retries, 0)
+  finish()
+  await flushing
+  assert.equal(retries, 1)
+  assert.ok(resources.closed.includes('core'))
+})
+
+test('failed source cleanup rejects shutdown while other owned resources still close', async t => {
+  const f = fixture(t), resources = shutdown(f.context)
+  let retries = 0
+  f.context.retryUserRaycastGitSourceCleanup = async () => { retries++; throw Error('Private Git cleanup remains pending') }
+  await assert.rejects(resources.flush(), /Private Git cleanup remains pending/u)
+  assert.equal(retries, 1)
+  assert.ok(resources.closed.includes('trusted'))
   assert.ok(resources.closed.includes('core'))
 })
 

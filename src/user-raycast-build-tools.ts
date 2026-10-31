@@ -1,6 +1,5 @@
-// @ts-expect-error Shared first-party process-group cleanup owns build descendants.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
 import { spawn, type ChildProcess } from 'node:child_process'
+import { stopOwnedChild, trackOwnedChild } from './user-raycast-process.ts'
 import { realpathSync } from 'node:fs'
 import { join } from 'node:path'
 import type { UserRaycastBuildToolStage, UserRaycastBuildToolWriter, UserRaycastBuildWorkspaceLease } from './user-raycast-build-workspaces.ts'
@@ -51,6 +50,8 @@ export function createUserRaycastBuildToolOwner(options: Readonly<{
       const child = launch(request.file, request.args, { cwd: request.cwd, env: request.env, detached: true, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })
       // Attach in memory before PID bookkeeping or any other fallible post-spawn operation.
       entry = { child, writer, recorded: false, stopOutput: () => {}, detach: () => {}, stopping: undefined }; owned.add(entry)
+      // An injected stop seam supplies its own close/probe protocol; the default always tracks.
+      if (!options.stop) trackOwnedChild(child, { detached: true })
       const observed = entry
       let bytes = 0
       const result = new Promise<void>((resolve, reject) => {

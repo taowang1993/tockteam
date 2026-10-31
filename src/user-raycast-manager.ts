@@ -1,6 +1,5 @@
-// @ts-expect-error Shared first-party process-group cleanup owns descendants.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
-import { execFileSync, spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
+import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'
+import { execFileSync, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { snapshotUserRaycastFileIcon } from './user-raycast-file-icon.ts'
 import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync } from 'node:fs'

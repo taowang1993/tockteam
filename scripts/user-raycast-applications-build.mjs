@@ -1,8 +1,9 @@
-import { spawn } from 'node:child_process'
-import { accessSync, chmodSync, constants, existsSync, mkdirSync, mkdtempSync, renameSync, rmSync } from 'node:fs'
+import { accessSync, chmodSync, constants, existsSync, mkdirSync, mkdtempSync, renameSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { stopOwnedChild } from './trusted-raycast-process.mjs'
+import { stopOwnedChild, spawnOwnedChild as spawn, createOwnedChildCleanupGate } from './trusted-raycast-process.mjs'
+import { createUserRaycastOwnedTemporary } from './user-raycast-owned-temporary.mjs'
+const cleanupGate = createOwnedChildCleanupGate()
 
 export function userRaycastMacToolchain() {
   const toolchains = [
@@ -18,14 +19,22 @@ export function userRaycastMacToolchain() {
 
 /** Build one first-party, read-only macOS helper; never compile selected extension code. */
 export async function buildUserRaycastApplications(output, options = {}) {
-  if (!isAbsolute(output)) throw new Error('Application helper output must be absolute')
-  if (process.platform !== 'darwin') return
-  const [compiler, sdk] = userRaycastMacToolchain()
-  mkdirSync(output, { recursive: true })
-  const temporary = mkdtempSync(join(output, '.applications-build-'))
-  const binary = join(temporary, 'applications-helper')
-  let child, timer
-  try {
+  return cleanupGate.run(async retain => {
+    if (!isAbsolute(output)) throw new Error('Application helper output must be absolute')
+    if (process.platform !== 'darwin') return
+    const [compiler, sdk] = userRaycastMacToolchain()
+    mkdirSync(output, { recursive: true })
+    const temporary = mkdtempSync(join(output, '.applications-build-'))
+    const ownedTemporary = createUserRaycastOwnedTemporary(temporary)
+    let child, timer, retirement
+    const retire = () => child ? retirement ??= stopOwnedChild(child, 250, true) : Promise.resolve()
+    retain(async phase => {
+      if (phase === 'retry') retirement = undefined
+      await retire()
+      ownedTemporary.remove()
+    })
+    ownedTemporary.pin()
+    const binary = join(temporary, 'applications-helper')
     child = spawn(compiler, ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,
       '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'ApplicationServices', '-framework', 'CoreServices',
       fileURLToPath(new URL('../src/user-raycast-applications.m', import.meta.url)), '-o', binary], {
@@ -46,8 +55,9 @@ export async function buildUserRaycastApplications(output, options = {}) {
     try {
       await Promise.race([Promise.all([completed, Promise.resolve().then(() => options.onProcess?.(child.pid))]),
         new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Application helper compilation timed out')), 60_000) })])
-    } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+    } finally { clearTimeout(timer) }
+    await retire()
     chmodSync(binary, 0o755)
     renameSync(binary, join(output, 'applications-helper'))
-  } finally { rmSync(temporary, { recursive: true, force: true }) }
+  })
 }

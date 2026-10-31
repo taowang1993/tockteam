@@ -1,7 +1,5 @@
-import { spawn } from 'node:child_process'
+import { stopOwnedChild, spawnOwnedChild as spawn } from './user-raycast-process.ts'
 import { randomUUID } from 'node:crypto'
-// @ts-expect-error Existing helper owns bounded process-group termination.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
 
 type Clipboard = Readonly<{ writeText(text: string): void; readText(): string }>
 
