@@ -1,0 +1,141 @@
+{
+  "productionCheckpoint": "5eeb6a8e9946ef85a25f5fdcf5dfb4759fd52730",
+  "executionCheckpoint": "59f6ff47f12107f3302fe4e9a4d5f754dff73c8b",
+  "confirmedFindings": 0,
+  "remainingConfirmedFindings": 0,
+  "parent": {
+    "head": "59f6ff47f12107f3302fe4e9a4d5f754dff73c8b",
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-retirement.test.ts tests/user-raycast-build-retirement-boundaries.test.ts tests/user-raycast-build-retirement-failures.test.ts tests/user-raycast-build-removal.test.ts tests/user-raycast-build-removal-guards.test.ts tests/user-raycast-build-removal-phases.test.ts tests/user-raycast-build-removal-protocol.test.ts tests/user-raycast-build-removal-owner-boundaries.test.ts tests/user-raycast-build-removal-readiness.test.ts tests/user-raycast-build-removal-failures.test.ts tests/user-raycast-build-removal-preflight.test.ts tests/user-raycast-build-removal-custody.test.ts tests/user-raycast-build-recovery-moved.test.ts tests/user-raycast-build-recovery-moved-boundaries.test.ts tests/user-raycast-build-recovery-owner.test.ts tests/user-raycast-build-recovery-worker.test.ts tests/user-raycast-build-recovery-protocol.test.ts tests/user-raycast-build-recovery-admission.test.ts tests/user-raycast-build-recovery-actor.test.ts tests/user-raycast-build-recovery-actor-failures.test.ts tests/user-raycast-build-recovery-coordination.test.ts tests/user-raycast-build-recovery-claims.test.ts tests/user-raycast-build-recovery-claim-failures.test.ts tests/user-raycast-build-recovery-inspection.test.ts tests/user-raycast-build-presence.test.ts tests/user-raycast-build-inspection.test.ts tests/user-raycast-build-storage-packaging.test.ts tests/user-raycast-build-storage-protocol.test.ts tests/user-raycast-build-storage-walk.test.ts tests/user-raycast-build-storage-owner.test.ts tests/user-raycast-build-storage-worker.test.ts tests/user-raycast-build-inventory.test.ts tests/user-raycast-build-inventory-boundaries.test.ts tests/user-raycast-build-recovery.test.ts tests/user-raycast-build-workspaces.test.ts tests/user-raycast-build-workspace-ownership.test.ts tests/user-raycast-build-activity.test.ts tests/user-raycast-build-activity-boundaries.test.ts tests/user-raycast-build-activity-write-failure.test.ts tests/user-raycast-build.test.ts tests/user-raycast-build-tool-owner.test.ts tests/user-raycast-build-tool-owner-boundaries.test.ts tests/user-raycast-build-tool-owner-regressions.test.ts tests/user-raycast-build-tool-process.test.ts tests/user-raycast-source-build.test.ts tests/user-raycast-build-main.test.ts tests/user-raycast-build-main-boundaries.test.ts tests/user-raycast-build-main-source.test.ts",
+    "selectors": 48,
+    "exitCode": 0,
+    "signal": null,
+    "source": "src/user-raycast-build-workspaces.ts",
+    "sha256": "df60f5e860bc0104fa174f53c9b57e68d00a3ad865ccf2f20566fb580962b214",
+    "tests": 268,
+    "pass": 268,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "raw": "build-retirement-final-parent.tap"
+  },
+  "independent": {
+    "command": ".stage/node-runtime/bin/node --test --test-concurrency=4 --test-timeout=15000 --test-reporter=tap tests/user-raycast-build-retirement.test.ts tests/user-raycast-build-retirement-boundaries.test.ts tests/user-raycast-build-retirement-failures.test.ts tests/user-raycast-build-removal.test.ts tests/user-raycast-build-removal-guards.test.ts tests/user-raycast-build-removal-phases.test.ts tests/user-raycast-build-removal-protocol.test.ts tests/user-raycast-build-removal-owner-boundaries.test.ts tests/user-raycast-build-removal-readiness.test.ts tests/user-raycast-build-removal-failures.test.ts tests/user-raycast-build-removal-preflight.test.ts tests/user-raycast-build-removal-custody.test.ts",
+    "selectors": 12,
+    "tests": 72,
+    "pass": 72,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "allThreeReviewReferences": true,
+    "raw": "build-retirement-final-independent.tap"
+  },
+  "typecheck": {
+    "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+    "exitCode": 0,
+    "raw": "build-retirement-final-types.txt"
+  },
+  "protectedPins": [
+    {
+      "path": "src/main.ts",
+      "bytes": 309845,
+      "sha256": "93c88f081f62a0efadf03853b8543df6ea94e77135363f8ce80760fe39f5edff"
+    },
+    {
+      "path": ".stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+      "bytes": 792583,
+      "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70"
+    }
+  ],
+  "pins": [
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 61012,
+      "sha256": "df60f5e860bc0104fa174f53c9b57e68d00a3ad865ccf2f20566fb580962b214",
+      "snapshot": "pins/src__user-raycast-build-workspaces.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-retirement.test.ts",
+      "bytes": 3579,
+      "sha256": "a4568b456ade886c29f3f294427a80b92d0c9257d7b60586bc86e0c911b2d58c",
+      "snapshot": "pins/tests__user-raycast-build-retirement.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-retirement-boundaries.test.ts",
+      "bytes": 8979,
+      "sha256": "bad096d2ddb476c267b855ffaf49d356e896dbda292792d27d8ecbd643fb67ff",
+      "snapshot": "pins/tests__user-raycast-build-retirement-boundaries.test.ts"
+    },
+    {
+      "path": "tests/user-raycast-build-retirement-failures.test.ts",
+      "bytes": 9569,
+      "sha256": "fe569a88e260427a0467c9aa563edfe3a9986533daf62462bc3f8dda909e26e8",
+      "snapshot": "pins/tests__user-raycast-build-retirement-failures.test.ts"
+    }
+  ],
+  "rawFiles": [
+    {
+      "name": "build-retirement-public-red.tap",
+      "bytes": 1140,
+      "sha256": "90b44790bc857130b357bcb47e530a8a6c6ea58c2faca02986d65f9e71e6cd97"
+    },
+    {
+      "name": "build-retirement-first-green.tap",
+      "bytes": 1248,
+      "sha256": "644b8d8bcd216fd9ab573fe44e2168c5012a168009c79460778f83d94d0339a6"
+    },
+    {
+      "name": "build-retirement-first-focused.tap",
+      "bytes": 4665,
+      "sha256": "7cde189ee61dab0f1eca94ef3eebb85de811ec4e919aae5a8c6bef142e90f606"
+    },
+    {
+      "name": "build-retirement-boundaries-parent-first.tap",
+      "bytes": 1855,
+      "sha256": "711b7d4eea334c8d1a6bc55d3a2e5cb8def2cdf4d2e32c909e69fe649ffe2fc4"
+    },
+    {
+      "name": "build-retirement-first-types.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-retirement-failures-parent-first.tap",
+      "bytes": 2116,
+      "sha256": "61fab9a976ef9c0dd62b36fa128d5b41ab3111bcc6e59b76652f7c7f10f1e7ba"
+    },
+    {
+      "name": "build-retirement-final-parent.tap",
+      "bytes": 64165,
+      "sha256": "d46193cc365265d4b6d91414b9e1adc7958301d522c57d614744c421e15d5036"
+    },
+    {
+      "name": "build-retirement-final-parent-command.json",
+      "bytes": 2702,
+      "sha256": "2d83261a4c5512089e3d9e05cd0a704ce2030c64fa2bbbd1f5f76bbb419d495d"
+    },
+    {
+      "name": "build-retirement-final-types.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-retirement-final-independent.tap",
+      "bytes": 17050,
+      "sha256": "8fad0768871dca1c21f659ba317cf5aae4513a9d945ca8e9bd19b428ca01b8c8"
+    }
+  ],
+  "scope": {
+    "newPrivateFixturesOnly": true,
+    "savedPidOSProbes": false,
+    "actualUserRootsTouched": false,
+    "nativeOrGUI": false,
+    "mainIpcUiIntegrated": false,
+    "fullGoalComplete": false
+  }
+}

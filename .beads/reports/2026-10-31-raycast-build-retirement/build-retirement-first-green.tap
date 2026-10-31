@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: confirmed fixed-worker removal retires only its original entry, actor and claim metadata
+not ok 1 - confirmed fixed-worker removal retires only its original entry, actor and claim metadata
+  ---
+  duration_ms: 384.757625
+  type: 'test'
+  location: '/Users/taowang/projects/tockteam/tests/user-raycast-build-retirement.test.ts:12:1'
+  failureType: 'testCodeFailure'
+  error: 'Build workspace ownership changed or is unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failure (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:54:23)
+    current (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:562:144)
+    Object.assertCurrent (file:///Users/taowang/projects/tockteam/src/user-raycast-build-workspaces.ts:573:86)
+    TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-retirement.test.ts:42:68)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 455.100625

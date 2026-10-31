@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: a failed entry sync after successful unlink resumes from the retained remaining set
+ok 1 - a failed entry sync after successful unlink resumes from the retained remaining set
+  ---
+  duration_ms: 184.511791
+  type: 'test'
+  ...
+# Subtest: successful entry rmdir is retained before its failed parent sync and can retry without a new entry
+ok 2 - successful entry rmdir is retained before its failed parent sync and can retry without a new entry
+  ---
+  duration_ms: 184.402208
+  type: 'test'
+  ...
+# Subtest: a recreated entry after failed parent sync is preserved and keeps the original claim fence
+ok 3 - a recreated entry after failed parent sync is preserved and keeps the original claim fence
+  ---
+  duration_ms: 146.462334
+  type: 'test'
+  ...
+# Subtest: an unlink that succeeds and then throws remains ambiguous and cannot adopt missing metadata
+ok 4 - an unlink that succeeds and then throws remains ambiguous and cannot adopt missing metadata
+  ---
+  duration_ms: 129.237
+  type: 'test'
+  ...
+# Subtest: an entry rmdir that succeeds then throws never grants actor or claim retirement on retry
+ok 5 - an entry rmdir that succeeds then throws never grants actor or claim retirement on retry
+  ---
+  duration_ms: 135.589125
+  type: 'test'
+  ...
+# Subtest: a holding folder reappearing during entry retirement stops subsequent metadata deletion
+ok 6 - a holding folder reappearing during entry retirement stops subsequent metadata deletion
+  ---
+  duration_ms: 113.397916
+  type: 'test'
+  ...
+# Subtest: a holding folder reappearing during actor retirement keeps the remaining actor files and claim
+ok 7 - a holding folder reappearing during actor retirement keeps the remaining actor files and claim
+  ---
+  duration_ms: 143.889
+  type: 'test'
+  ...
+# Subtest: a terminal claim-unlink sync retry never removes a newer claim at the same path
+ok 8 - a terminal claim-unlink sync retry never removes a newer claim at the same path
+  ---
+  duration_ms: 156.254625
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1265.4975
