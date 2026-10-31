@@ -1,0 +1,17 @@
+✔ owned storage requests remain available without reading enabled extension state (1.45125ms)
+✔ storage IPC denies malformed or unauthorized requests before any Host operation (0.386625ms)
+✔ storage IPC rejects uncorrelated replies and keeps Host paths and PIDs out of errors (0.301125ms)
+✔ storage IPC suppresses held replies after owner retirement (0.205916ms)
+✔ storage IPC suppresses held replies after dispose retirement (0.149667ms)
+✔ preload exposes only the fixed storage channels and snapshots their requests and replies (1.627291ms)
+✔ preload rejects malformed storage input and exact arity failures without transport (0.453917ms)
+✔ preload retains its original request during a held invoke and deeply copies replies (0.128792ms)
+✔ preload rejects extra fields and mismatched storage confirmations and masks transport diagnostics (0.474375ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.243625

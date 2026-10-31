@@ -1,0 +1,31 @@
+✔ quit or a retired caller before the operation starts performs no approval, build or workspace creation (101.925917ms)
+✔ pending approval keeps the done fence until cancellation is observed and no build starts (50.187584ms)
+✔ navigation during approval rejects the retired document before workspace creation (32.894ms)
+✔ cancellation while the fake build is pending waits for it and never imports the built output (57.978792ms)
+✔ busy and done remain published while owned tools close, then the workspace releases (56.932917ms)
+✔ failed owner close remains retained and blocks a second build before approval (54.908875ms)
+✔ Main tracks catalog import and owner cleanup as part of the entire build operation (158.530333ms)
+✔ shutdown cancels a pending outer import and awaits it before releasing other owned resources (189.110834ms)
+✔ shutdown retries retained build cleanup after 1 failed close attempts (102.489666ms)
+✔ shutdown retries retained build cleanup after 2 failed close attempts (92.247416ms)
+✔ Main admits no source build while the shared storage controller owns an operation (95.769166ms)
+✔ Main lazily shares the build store and fixed workers without requiring enabled extensions (193.941875ms)
+✔ Main reserves storage synchronously and blocks builds through worker disposal (139.32825ms)
+✔ all three full-build fences reject storage before creating a worker (107.344167ms)
+✔ actual outer catalog import keeps storage fenced after the build tools return (134.596208ms)
+✔ Main aborts storage on closed and retires every document listener (100.959917ms)
+✔ Main aborts storage on destroyed and retires every document listener (103.482625ms)
+✔ Main aborts storage on render-process-gone and retires every document listener (101.458042ms)
+✔ Main aborts storage on did-start-navigation and retires every document listener (97.44175ms)
+✔ Main aborts storage on ipc-disposed and retires every document listener (101.025ms)
+✔ subframe and same-document navigation do not retire an owned storage request (99.02275ms)
+✔ Main refuses late storage projection when any captured document identity changes (1105.071708ms)
+✔ Main recovery uses the same private store and fixed recovery worker without adopting a failed factory (183.438583ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2770.679375

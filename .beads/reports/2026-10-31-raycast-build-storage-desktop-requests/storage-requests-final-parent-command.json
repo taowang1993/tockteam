@@ -1,0 +1,211 @@
+{
+  "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "args": [
+    "--test",
+    "--test-concurrency=4",
+    "--test-timeout=15000",
+    "--test-reporter=tap",
+    "tests/user-raycast-build-storage-contract.test.ts",
+    "tests/user-raycast-build-storage-ipc.test.ts",
+    "tests/user-raycast-build-storage-preload.test.ts",
+    "tests/user-raycast-build-storage-main.test.ts",
+    "tests/user-raycast-build-main.test.ts",
+    "tests/user-raycast-build-main-boundaries.test.ts",
+    "tests/user-raycast-build-main-source.test.ts",
+    "tests/user-raycast-build-shutdown.test.ts",
+    "tests/user-raycast-build-storage-controller.test.ts",
+    "tests/user-raycast-build-storage-controller-boundaries.test.ts",
+    "tests/user-raycast-build-storage-controller-lifecycle.test.ts",
+    "tests/user-raycast-build-storage-packaging.test.ts",
+    "tests/user-raycast-build-tool-owner.test.ts",
+    "tests/user-raycast-build-tool-owner-regressions.test.ts",
+    "tests/user-raycast-ipc.test.ts",
+    "tests/launcher-preload-bridge.test.ts",
+    "tests/launcher-security.test.ts",
+    "tests/user-raycast-symbol-picker-contract.test.ts",
+    "tests/user-raycast-symbol-picker-ipc.test.ts",
+    "tests/user-raycast-symbol-picker-main.test.ts",
+    "tests/user-raycast-extension-appearance-preload.test.ts",
+    "tests/user-raycast-command-shortcut-recording-ipc.test.ts",
+    "tests/user-raycast-command-shortcut-recording-preload.test.ts",
+    "tests/user-raycast-extension-icons-main.test.ts"
+  ],
+  "startedAt": "2026-10-31T09:15:02.411Z",
+  "before": [
+    {
+      "path": "src/main.ts",
+      "bytes": 315090,
+      "sha256": "944cbeb265ec335d5aa25e544bcb8ea8b23d79123d72f05c02d125c0fa3bec6a"
+    },
+    {
+      "path": "src/user-raycast-ipc.ts",
+      "bytes": 39812,
+      "sha256": "c20e1293fc05cead51d7ab9e954839c351ad48b8b66c62271e4670b8694d027d"
+    },
+    {
+      "path": "src/launcher-preload-bridge.ts",
+      "bytes": 49083,
+      "sha256": "e1c15fe1e3a99a8badc3756a2d5bc1938bf2e78e95d2be1f27184a90b40a2bb1"
+    },
+    {
+      "path": "src/user-raycast-build-storage-contract.ts",
+      "bytes": 8995,
+      "sha256": "022fc32ab4f5d6bbeeb9f7b8cab83c7af5b7ec7ad74c108b162cd84a43c29c28"
+    },
+    {
+      "path": "src/user-raycast-build-storage-controller.ts",
+      "bytes": 11094,
+      "sha256": "8cb81ef1755e13939b6cb0913b8b7adeb4f25ba201c437baae6444c37691063e"
+    },
+    {
+      "path": "src/user-raycast-build-workspaces.ts",
+      "bytes": 61012,
+      "sha256": "df60f5e860bc0104fa174f53c9b57e68d00a3ad865ccf2f20566fb580962b214"
+    },
+    {
+      "path": "src/user-raycast-build-removal.ts",
+      "bytes": 14604,
+      "sha256": "143715d8341ad24e1600eb93a6092783d6d168192bed96a8dcfd44d843984a59"
+    },
+    {
+      "path": "scripts/user-raycast-root-search-proof.mjs",
+      "bytes": 7667,
+      "sha256": "38a71345c7c3a8066eb05b2829ec012ea4117033a57a0087e63220654ad896a9"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-build-main.ts",
+      "bytes": 4289,
+      "sha256": "07d60555af7b6acc1f348539833875eaa052737bef211d66cb06e56b0d037c33"
+    },
+    {
+      "path": ".stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": ".beads/reports/2026-10-30-raycast-menu-snapshot-mac-build/compatibility-ledger.json",
+      "bytes": 792583,
+      "sha256": "468efe9ec735522e9fdcb83334f57484421dfd82d606a4c5c1d794840f769c70"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-contract.test.ts",
+      "bytes": 13693,
+      "sha256": "3e925740f405a91af1d8636c758d59457a38a8bbbb5e6e50d01a30a0fb5b9724"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-ipc.test.ts",
+      "bytes": 6380,
+      "sha256": "21ddb50ccc79745e4b4288baf01bb71f2f06c066b35641c44a4c46e9f3815358"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-preload.test.ts",
+      "bytes": 4674,
+      "sha256": "39097e2c0ba085cfc2aadbba0eda71cc69925ab21437bc8b5b1927e7a81803da"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-main.test.ts",
+      "bytes": 21148,
+      "sha256": "6ef840104b4131e75814b883f72815649aeb9d79918efc3f6ea7637b6781821a"
+    },
+    {
+      "path": "tests/user-raycast-build-main.test.ts",
+      "bytes": 1670,
+      "sha256": "86da197ce2f71afb32912860e70acf8ea555cf59e81537db5bb9289159edd714"
+    },
+    {
+      "path": "tests/user-raycast-build-main-boundaries.test.ts",
+      "bytes": 6946,
+      "sha256": "70cf937d1d1ab3898f967fad3ecdc5f1a05e43802184df32585135868e0af1ff"
+    },
+    {
+      "path": "tests/user-raycast-build-main-source.test.ts",
+      "bytes": 3433,
+      "sha256": "5430e7868d8749d8fd51effb69ff2a571ae8569d0134a82d94d6f7bf0f33b857"
+    },
+    {
+      "path": "tests/user-raycast-build-shutdown.test.ts",
+      "bytes": 4335,
+      "sha256": "8b7a76533b93a6242fa189fa040d59c5b2fa9801c6bcbc0dbd5d4c57d2653ff5"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-controller.test.ts",
+      "bytes": 4407,
+      "sha256": "010593d7bbd833871db71cd2c4c0ea27bb6557557a6811bc1e4ca6f356df7f55"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-controller-boundaries.test.ts",
+      "bytes": 12104,
+      "sha256": "34acc93914cdf82dcdfc2fca12103a2ff26e337bfeaa75b47b8f6774fe14e1c8"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-controller-lifecycle.test.ts",
+      "bytes": 11911,
+      "sha256": "3795377c97167fee11f07345110577842da3e39c3828f7d935b7356f0cbcd6aa"
+    },
+    {
+      "path": "tests/user-raycast-build-storage-packaging.test.ts",
+      "bytes": 1314,
+      "sha256": "39532b57241fd78a441b39afb89e32035c59aedc8827bf55f0969dbb54634d62"
+    },
+    {
+      "path": "tests/user-raycast-build-tool-owner.test.ts",
+      "bytes": 2486,
+      "sha256": "ff05ddf68b0e2bc3311eb29ac4a0cbf1780f2edc9facc8939f281770153d0e7e"
+    },
+    {
+      "path": "tests/user-raycast-build-tool-owner-regressions.test.ts",
+      "bytes": 7132,
+      "sha256": "16e5accb069d791f5f6fd04e97c17415cfb6c386a33aa08ad52626b674516cd8"
+    },
+    {
+      "path": "tests/user-raycast-ipc.test.ts",
+      "bytes": 5932,
+      "sha256": "e14005dda75e7a6d8c5e04b01f532b9198eff422b9c6c9c7a7f817c3236567bd"
+    },
+    {
+      "path": "tests/launcher-preload-bridge.test.ts",
+      "bytes": 8540,
+      "sha256": "ec9d44fb67ebaad8a266fc842d1a6b0b8a7902931208cae22f4ba2880f184313"
+    },
+    {
+      "path": "tests/launcher-security.test.ts",
+      "bytes": 4498,
+      "sha256": "30d0bb440131b7930d78609de5ceae8489ab04ef976b2843318e70b8b404c0bc"
+    },
+    {
+      "path": "tests/user-raycast-symbol-picker-contract.test.ts",
+      "bytes": 8832,
+      "sha256": "a012d91200c87fa671c6e54451d5a378974dedc7473ea0e1733f23e41b895384"
+    },
+    {
+      "path": "tests/user-raycast-symbol-picker-ipc.test.ts",
+      "bytes": 13696,
+      "sha256": "2021aa749941ee494a6f2378f2094e73b2d31ef7455ae405e5734899b34a7a1b"
+    },
+    {
+      "path": "tests/user-raycast-symbol-picker-main.test.ts",
+      "bytes": 8500,
+      "sha256": "911f05cb2d2f3d82e6d03455235f6647e672ed5826e37f80f9bdcd72755864f4"
+    },
+    {
+      "path": "tests/user-raycast-extension-appearance-preload.test.ts",
+      "bytes": 6575,
+      "sha256": "9baa90d5685a16786dcf275aefaf30e47644298ff6a42851310991ea98e7d750"
+    },
+    {
+      "path": "tests/user-raycast-command-shortcut-recording-ipc.test.ts",
+      "bytes": 9761,
+      "sha256": "b22457ceedd2471aa4376b4eff4a2afe1fb9d5f7d67515a23d14fb1f4b5c9ffd"
+    },
+    {
+      "path": "tests/user-raycast-command-shortcut-recording-preload.test.ts",
+      "bytes": 8374,
+      "sha256": "811f317682770377e97d72e65882e17d225021a83844d3aa7ce7c73b83ea62f5"
+    },
+    {
+      "path": "tests/user-raycast-extension-icons-main.test.ts",
+      "bytes": 27013,
+      "sha256": "0f7df07bc67a16b36dab3d2fb98ea4d53cecc7eab8d080756b7c93cdb1ac8c82"
+    }
+  ]
+}

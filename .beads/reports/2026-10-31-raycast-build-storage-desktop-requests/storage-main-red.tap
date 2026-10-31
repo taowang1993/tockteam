@@ -1,0 +1,50 @@
+✖ Main admits no source build while the shared storage controller owns an operation (97.9965ms)
+✖ Main lazily shares the build store and fixed workers without requiring enabled extensions (48.630583ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 324.396167
+
+✖ failing tests:
+
+test at tests/user-raycast-build-storage-main.test.ts:36:1
+✖ Main admits no source build while the shared storage controller owns an operation (97.9965ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-main.test.ts:40:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /busy|unavailable/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-build-storage-main.test.ts:44:1
+✖ Main lazily shares the build store and fixed workers without requiring enabled extensions (48.630583ms)
+  AssertionError [ERR_ASSERTION]: Use the unique production search assembly
+  
+  0 !== 1
+  
+      at rootSearchMainBindings (file:///Users/taowang/projects/tockteam/scripts/user-raycast-root-search-proof.mjs:60:10)
+      at expression (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-main.test.ts:12:49)
+      at fixture (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-main.test.ts:30:52)
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-main.test.ts:45:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

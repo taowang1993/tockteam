@@ -1,0 +1,16 @@
+✔ storage IPC and request snapshots expose only bounded browser DTOs (1.261125ms)
+✔ page snapshots validate status, cursor order, row fields, copy and deeply freeze (1.06725ms)
+✔ measurement and removal responses correlate exactly with the snapshotted request (0.300375ms)
+✔ all snapshots reject accessors, exotic arrays, symbols, and hostile reflection traps without getters (0.160542ms)
+✔ owned storage requests remain available without reading enabled extension state (1.607292ms)
+✔ Main admits no source build while the shared storage controller owns an operation (65.597084ms)
+✔ Main lazily shares the build store and fixed workers without requiring enabled extensions (142.965167ms)
+✔ preload exposes only the fixed storage channels and snapshots their requests and replies (1.521875ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 379.888

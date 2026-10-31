@@ -1,0 +1,21 @@
+✖ actual Main symbol callbacks paginate without native rendering and bind previews and updates to current generation (100.502917ms)
+✔ actual Main callbacks fail with a fixed message when Darwin icon assets are unavailable (49.59625ms)
+✔ actual Main retires catalog and preview replies when generation or quitting changes during the wait (32.426209ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 351.552625
+
+✖ failing tests:
+
+test at tests/user-raycast-symbol-picker-main.test.ts:36:1
+✖ actual Main symbol callbacks paginate without native rendering and bind previews and updates to current generation (100.502917ms)
+  ReferenceError: presentCommandShortcuts is not defined
+      at evalmachine.<anonymous>:6:5
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-symbol-picker-main.test.ts:76:24)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

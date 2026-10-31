@@ -1,0 +1,762 @@
+TAP version 13
+# Subtest: launcher preload forwards validated theme events and ignores stale revisions
+ok 1 - launcher preload forwards validated theme events and ignores stale revisions
+  ---
+  duration_ms: 1.071333
+  type: 'test'
+  ...
+# Subtest: launcher preload exposes only the finite renderer operations still used by the launcher
+ok 2 - launcher preload exposes only the finite renderer operations still used by the launcher
+  ---
+  duration_ms: 2.294083
+  type: 'test'
+  ...
+# Subtest: launcher preferences and permissions are isolated and deny all capabilities
+ok 3 - launcher preferences and permissions are isolated and deny all capabilities
+  ---
+  duration_ms: 0.980791
+  type: 'test'
+  ...
+# Subtest: launcher URL policy accepts only the exact canonical generated file URL
+ok 4 - launcher URL policy accepts only the exact canonical generated file URL
+  ---
+  duration_ms: 0.197917
+  type: 'test'
+  ...
+# Subtest: launcher IPC guard rejects identity, frame, URL, role, and session drift before side effects
+ok 5 - launcher IPC guard rejects identity, frame, URL, role, and session drift before side effects
+  ---
+  duration_ms: 0.529375
+  type: 'test'
+  ...
+# Subtest: launcher CSP permits only bundled local and data fonts
+ok 6 - launcher CSP permits only bundled local and data fonts
+  ---
+  duration_ms: 0.356959
+  type: 'test'
+  ...
+# Subtest: launcher CSP is strict and contains no unsafe or network sources
+ok 7 - launcher CSP is strict and contains no unsafe or network sources
+  ---
+  duration_ms: 0.0865
+  type: 'test'
+  ...
+# Subtest: quit or a retired caller before the operation starts performs no approval, build or workspace creation
+ok 8 - quit or a retired caller before the operation starts performs no approval, build or workspace creation
+  ---
+  duration_ms: 89.736792
+  type: 'test'
+  ...
+# Subtest: pending approval keeps the done fence until cancellation is observed and no build starts
+ok 9 - pending approval keeps the done fence until cancellation is observed and no build starts
+  ---
+  duration_ms: 40.592833
+  type: 'test'
+  ...
+# Subtest: navigation during approval rejects the retired document before workspace creation
+ok 10 - navigation during approval rejects the retired document before workspace creation
+  ---
+  duration_ms: 28.328958
+  type: 'test'
+  ...
+# Subtest: cancellation while the fake build is pending waits for it and never imports the built output
+ok 11 - cancellation while the fake build is pending waits for it and never imports the built output
+  ---
+  duration_ms: 108.022791
+  type: 'test'
+  ...
+# Subtest: busy and done remain published while owned tools close, then the workspace releases
+ok 12 - busy and done remain published while owned tools close, then the workspace releases
+  ---
+  duration_ms: 39.685125
+  type: 'test'
+  ...
+# Subtest: failed owner close remains retained and blocks a second build before approval
+ok 13 - failed owner close remains retained and blocks a second build before approval
+  ---
+  duration_ms: 76.323584
+  type: 'test'
+  ...
+# Subtest: actual Main builds with a private fake SDK and stages the result through the actual catalog
+ok 14 - actual Main builds with a private fake SDK and stages the result through the actual catalog
+  ---
+  duration_ms: 871.334292
+  type: 'test'
+  ...
+# Subtest: Main tracks catalog import and owner cleanup as part of the entire build operation
+ok 15 - Main tracks catalog import and owner cleanup as part of the entire build operation
+  ---
+  duration_ms: 157.343792
+  type: 'test'
+  ...
+# Subtest: shutdown cancels a pending outer import and awaits it before releasing other owned resources
+ok 16 - shutdown cancels a pending outer import and awaits it before releasing other owned resources
+  ---
+  duration_ms: 181.631208
+  type: 'test'
+  ...
+# Subtest: shutdown retries retained build cleanup after 1 failed close attempts
+ok 17 - shutdown retries retained build cleanup after 1 failed close attempts
+  ---
+  duration_ms: 130.587875
+  type: 'test'
+  ...
+# Subtest: shutdown retries retained build cleanup after 2 failed close attempts
+ok 18 - shutdown retries retained build cleanup after 2 failed close attempts
+  ---
+  duration_ms: 123.66
+  type: 'test'
+  ...
+# Subtest: storage IPC and request snapshots expose only bounded browser DTOs
+ok 19 - storage IPC and request snapshots expose only bounded browser DTOs
+  ---
+  duration_ms: 1.123458
+  type: 'test'
+  ...
+# Subtest: page snapshots validate status, cursor order, row fields, copy and deeply freeze
+ok 20 - page snapshots validate status, cursor order, row fields, copy and deeply freeze
+  ---
+  duration_ms: 0.91125
+  type: 'test'
+  ...
+# Subtest: measurement and removal responses correlate exactly with the snapshotted request
+ok 21 - measurement and removal responses correlate exactly with the snapshotted request
+  ---
+  duration_ms: 0.273584
+  type: 'test'
+  ...
+# Subtest: all snapshots reject accessors, exotic arrays, symbols, and hostile reflection traps without getters
+ok 22 - all snapshots reject accessors, exotic arrays, symbols, and hostile reflection traps without getters
+  ---
+  duration_ms: 0.173917
+  type: 'test'
+  ...
+# Subtest: response snapshots reject every invalid expected request and numeric boundary violation
+ok 23 - response snapshots reject every invalid expected request and numeric boundary violation
+  ---
+  duration_ms: 0.430625
+  type: 'test'
+  ...
+# Subtest: build activity blocks removal before claim or owner creation
+ok 24 - build activity blocks removal before claim or owner creation
+  ---
+  duration_ms: 62.026084
+  type: 'test'
+  ...
+# Subtest: present or unknown owner probes preserve the record without creating a recovery owner
+ok 25 - present or unknown owner probes preserve the record without creating a recovery owner
+  ---
+  duration_ms: 69.511667
+  type: 'test'
+  ...
+# Subtest: a changed record while the local presence probe is pending is rechecked before claim
+ok 26 - a changed record while the local presence probe is pending is rechecked before claim
+  ---
+  duration_ms: 49.68925
+  type: 'test'
+  ...
+# Subtest: the operation reservation is synchronous and measure snapshots IDs until owner close completes
+ok 27 - the operation reservation is synchronous and measure snapshots IDs until owner close completes
+  ---
+  duration_ms: 43.237875
+  type: 'test'
+  ...
+# Subtest: malformed measure selectors reject without constructing a worker owner or running getters
+ok 28 - malformed measure selectors reject without constructing a worker owner or running getters
+  ---
+  duration_ms: 69.114334
+  type: 'test'
+  ...
+# Subtest: close aborts a pending presence classification without creating a recovery worker
+ok 29 - close aborts a pending presence classification without creating a recovery worker
+  ---
+  duration_ms: 65.292125
+  type: 'test'
+  ...
+# Subtest: confirmed removal retires its metadata and waits for owner disposal before publishing
+ok 30 - confirmed removal retires its metadata and waits for owner disposal before publishing
+  ---
+  duration_ms: 252.483209
+  type: 'test'
+  ...
+# Subtest: failed owner close retains global busy state until controller close retries it
+ok 31 - failed owner close retains global busy state until controller close retries it
+  ---
+  duration_ms: 195.238333
+  type: 'test'
+  ...
+# Subtest: a preserved removal cancels its claim and retains original workspace metadata
+ok 32 - a preserved removal cancels its claim and retains original workspace metadata
+  ---
+  duration_ms: 147.89475
+  type: 'test'
+  ...
+# Subtest: stale caller after confirmed removal rejects projection but still retires the exact metadata
+ok 33 - stale caller after confirmed removal rejects projection but still retires the exact metadata
+  ---
+  duration_ms: 226.451583
+  type: 'test'
+  ...
+# Subtest: an existing retained claim blocks this ID without creating another recovery owner
+ok 34 - an existing retained claim blocks this ID without creating another recovery owner
+  ---
+  duration_ms: 98.923875
+  type: 'test'
+  ...
+# Subtest: failed unmoved cancellation never retries past a newly appeared holding path
+    # Subtest: preserved followed by remove
+    ok 1 - preserved followed by remove
+      ---
+      duration_ms: 240.966208
+      type: 'test'
+      ...
+    # Subtest: preserved followed by close
+    ok 2 - preserved followed by close
+      ---
+      duration_ms: 227.758917
+      type: 'test'
+      ...
+    # Subtest: release followed by remove
+    ok 3 - release followed by remove
+      ---
+      duration_ms: 203.234875
+      type: 'test'
+      ...
+    # Subtest: release followed by close
+    ok 4 - release followed by close
+      ---
+      duration_ms: 183.660958
+      type: 'test'
+      ...
+    1..4
+ok 35 - failed unmoved cancellation never retries past a newly appeared holding path
+  ---
+  duration_ms: 856.379125
+  type: 'test'
+  ...
+# Subtest: confirmed removed metadata can retry a failed sync through its original claim without a second worker
+ok 36 - confirmed removed metadata can retry a failed sync through its original claim without a second worker
+  ---
+  duration_ms: 225.782292
+  type: 'test'
+  ...
+# Subtest: an unknown moved result keeps its claim and refuses another removal while inventory stays readable
+ok 37 - an unknown moved result keeps its claim and refuses another removal while inventory stays readable
+  ---
+  duration_ms: 141.871459
+  type: 'test'
+  ...
+# Subtest: a recovery owner factory failure releases its unstarted claim before a later explicit retry
+ok 38 - a recovery owner factory failure releases its unstarted claim before a later explicit retry
+  ---
+  duration_ms: 279.6165
+  type: 'test'
+  ...
+# Subtest: build and caller changes during pre-claim classification prevent claim creation
+    # Subtest: build
+    ok 1 - build
+      ---
+      duration_ms: 47.971458
+      type: 'test'
+      ...
+    # Subtest: caller
+    ok 2 - caller
+      ---
+      duration_ms: 35.825542
+      type: 'test'
+      ...
+    1..2
+ok 39 - build and caller changes during pre-claim classification prevent claim creation
+  ---
+  duration_ms: 84.167459
+  type: 'test'
+  ...
+# Subtest: shutdown coalesces owner disposal while draining a canceled measurement
+ok 40 - shutdown coalesces owner disposal while draining a canceled measurement
+  ---
+  duration_ms: 49.457375
+  type: 'test'
+  ...
+# Subtest: inventory pagination stays at thirty-two opaque rows and never projects host evidence
+ok 41 - inventory pagination stays at thirty-two opaque rows and never projects host evidence
+  ---
+  duration_ms: 1016.792458
+  type: 'test'
+  ...
+# Subtest: the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+ok 42 - the Host controller projects bounded metadata, measures with a fixed worker, and retires confirmed removal
+  ---
+  duration_ms: 652.3325
+  type: 'test'
+  ...
+# Subtest: owned storage requests remain available without reading enabled extension state
+ok 43 - owned storage requests remain available without reading enabled extension state
+  ---
+  duration_ms: 1.941167
+  type: 'test'
+  ...
+# Subtest: storage IPC denies malformed or unauthorized requests before any Host operation
+ok 44 - storage IPC denies malformed or unauthorized requests before any Host operation
+  ---
+  duration_ms: 0.428333
+  type: 'test'
+  ...
+# Subtest: storage IPC rejects uncorrelated replies and keeps Host paths and PIDs out of errors
+ok 45 - storage IPC rejects uncorrelated replies and keeps Host paths and PIDs out of errors
+  ---
+  duration_ms: 0.356458
+  type: 'test'
+  ...
+# Subtest: storage IPC suppresses held replies after owner retirement
+ok 46 - storage IPC suppresses held replies after owner retirement
+  ---
+  duration_ms: 0.317167
+  type: 'test'
+  ...
+# Subtest: storage IPC suppresses held replies after dispose retirement
+ok 47 - storage IPC suppresses held replies after dispose retirement
+  ---
+  duration_ms: 0.206541
+  type: 'test'
+  ...
+# Subtest: Main admits no source build while the shared storage controller owns an operation
+ok 48 - Main admits no source build while the shared storage controller owns an operation
+  ---
+  duration_ms: 76.896875
+  type: 'test'
+  ...
+# Subtest: Main lazily shares the build store and fixed workers without requiring enabled extensions
+ok 49 - Main lazily shares the build store and fixed workers without requiring enabled extensions
+  ---
+  duration_ms: 188.3635
+  type: 'test'
+  ...
+# Subtest: Main reserves storage synchronously and blocks builds through worker disposal
+ok 50 - Main reserves storage synchronously and blocks builds through worker disposal
+  ---
+  duration_ms: 155.13725
+  type: 'test'
+  ...
+# Subtest: all three full-build fences reject storage before creating a worker
+ok 51 - all three full-build fences reject storage before creating a worker
+  ---
+  duration_ms: 127.918667
+  type: 'test'
+  ...
+# Subtest: actual outer catalog import keeps storage fenced after the build tools return
+ok 52 - actual outer catalog import keeps storage fenced after the build tools return
+  ---
+  duration_ms: 201.918083
+  type: 'test'
+  ...
+# Subtest: Main aborts storage on closed and retires every document listener
+ok 53 - Main aborts storage on closed and retires every document listener
+  ---
+  duration_ms: 133.828875
+  type: 'test'
+  ...
+# Subtest: Main aborts storage on destroyed and retires every document listener
+ok 54 - Main aborts storage on destroyed and retires every document listener
+  ---
+  duration_ms: 124.150083
+  type: 'test'
+  ...
+# Subtest: Main aborts storage on render-process-gone and retires every document listener
+ok 55 - Main aborts storage on render-process-gone and retires every document listener
+  ---
+  duration_ms: 130.71575
+  type: 'test'
+  ...
+# Subtest: Main aborts storage on did-start-navigation and retires every document listener
+ok 56 - Main aborts storage on did-start-navigation and retires every document listener
+  ---
+  duration_ms: 132.413
+  type: 'test'
+  ...
+# Subtest: Main aborts storage on ipc-disposed and retires every document listener
+ok 57 - Main aborts storage on ipc-disposed and retires every document listener
+  ---
+  duration_ms: 131.736208
+  type: 'test'
+  ...
+# Subtest: subframe and same-document navigation do not retire an owned storage request
+ok 58 - subframe and same-document navigation do not retire an owned storage request
+  ---
+  duration_ms: 120.074042
+  type: 'test'
+  ...
+# Subtest: Main refuses late storage projection when any captured document identity changes
+ok 59 - Main refuses late storage projection when any captured document identity changes
+  ---
+  duration_ms: 1189.023417
+  type: 'test'
+  ...
+# Subtest: Main recovery uses the same private store and fixed recovery worker without adopting a failed factory
+ok 60 - Main recovery uses the same private store and fixed recovery worker without adopting a failed factory
+  ---
+  duration_ms: 183.680667
+  type: 'test'
+  ...
+# Subtest: Main denies an unavailable document before lazy storage initialization
+ok 61 - Main denies an unavailable document before lazy storage initialization
+  ---
+  duration_ms: 615.886041
+  type: 'test'
+  ...
+# Subtest: Main shutdown aborts and drains storage despite an independent cleanup failure
+ok 62 - Main shutdown aborts and drains storage despite an independent cleanup failure
+  ---
+  duration_ms: 122.218875
+  type: 'test'
+  ...
+# Subtest: Main retains a failed storage owner, blocks builds, and retries it at shutdown
+ok 63 - Main retains a failed storage owner, blocks builds, and retries it at shutdown
+  ---
+  duration_ms: 118.115709
+  type: 'test'
+  ...
+# Subtest: restricted preload and the actual IPC guard reach Main storage without extension runtime state
+ok 64 - restricted preload and the actual IPC guard reach Main storage without extension runtime state
+  ---
+  duration_ms: 186.735167
+  type: 'test'
+  ...
+# Subtest: the approved first-party packaging entry emits separate build storage and recovery workers
+ok 65 - the approved first-party packaging entry emits separate build storage and recovery workers
+  ---
+  duration_ms: 121.709458
+  type: 'test'
+  ...
+# Subtest: preload exposes only the fixed storage channels and snapshots their requests and replies
+ok 66 - preload exposes only the fixed storage channels and snapshots their requests and replies
+  ---
+  duration_ms: 2.218791
+  type: 'test'
+  ...
+# Subtest: preload rejects malformed storage input and exact arity failures without transport
+ok 67 - preload rejects malformed storage input and exact arity failures without transport
+  ---
+  duration_ms: 0.724917
+  type: 'test'
+  ...
+# Subtest: preload retains its original request during a held invoke and deeply copies replies
+ok 68 - preload retains its original request during a held invoke and deeply copies replies
+  ---
+  duration_ms: 0.20225
+  type: 'test'
+  ...
+# Subtest: preload rejects extra fields and mismatched storage confirmations and masks transport diagnostics
+ok 69 - preload rejects extra fields and mismatched storage confirmations and masks transport diagnostics
+  ---
+  duration_ms: 0.520583
+  type: 'test'
+  ...
+# Subtest: a durable owner rejects another workspace before recording intent or launching its tool
+ok 70 - a durable owner rejects another workspace before recording intent or launching its tool
+  ---
+  duration_ms: 113.963291
+  type: 'test'
+  ...
+# Subtest: a failed stop retains child custody while closing output pipes instead of draining forever
+ok 71 - a failed stop retains child custody while closing output pipes instead of draining forever
+  ---
+  duration_ms: 178.370666
+  type: 'test'
+  ...
+# Subtest: an ambiguous PID acknowledgement preserves durable running state while still stopping the actual child
+ok 72 - an ambiguous PID acknowledgement preserves durable running state while still stopping the actual child
+  ---
+  duration_ms: 127.336875
+  type: 'test'
+  ...
+# Subtest: changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried
+ok 73 - changed workspace custody cannot bypass stopping and cannot cause an already stopped child to be retried
+  ---
+  duration_ms: 107.061917
+  type: 'test'
+  ...
+# Subtest: a failed close retains the same child for a later close retry
+ok 74 - a failed close retains the same child for a later close retry
+  ---
+  duration_ms: 159.922958
+  type: 'test'
+  ...
+# Subtest: a build tool owner records intent before launch and completion only after its owned child stops
+ok 75 - a build tool owner records intent before launch and completion only after its owned child stops
+  ---
+  duration_ms: 169.49025
+  type: 'test'
+  ...
+# Subtest: owned recording channels snapshot exact requests and confirm begin with the exact lease
+ok 76 - owned recording channels snapshot exact requests and confirm begin with the exact lease
+  ---
+  duration_ms: 1.889208
+  type: 'test'
+  ...
+# Subtest: begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+ok 77 - begin rejects stale owners and mismatched lease confirmation without leaking Host errors
+  ---
+  duration_ms: 0.32575
+  type: 'test'
+  ...
+# Subtest: queued begin loses authority on owner disposal and disposer closes retained callbacks first
+ok 78 - queued begin loses authority on owner disposal and disposer closes retained callbacks first
+  ---
+  duration_ms: 0.14675
+  type: 'test'
+  ...
+# Subtest: recording handlers contain Host errors, require void end and ack confirmations, and fence queued replies
+ok 79 - recording handlers contain Host errors, require void end and ack confirmations, and fence queued replies
+  ---
+  duration_ms: 0.487
+  type: 'test'
+  ...
+# Subtest: dispose removes handlers even when recording cleanup fails and preserves both errors
+ok 80 - dispose removes handlers even when recording cleanup fails and preserves both errors
+  ---
+  duration_ms: 0.433125
+  type: 'test'
+  ...
+# Subtest: begin snapshots the request and accepts only its fresh bounded lease confirmation
+ok 81 - begin snapshots the request and accepts only its fresh bounded lease confirmation
+  ---
+  duration_ms: 1.698625
+  type: 'test'
+  ...
+# Subtest: invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce
+ok 82 - invalid begins invoke nothing; mismatched same-request leases are canceled with their own nonce
+  ---
+  duration_ms: 0.458625
+  type: 'test'
+  ...
+# Subtest: a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke
+ok 83 - a lease for another request is never canceled; extra args and accessor inputs are rejected before invoke
+  ---
+  duration_ms: 0.187542
+  type: 'test'
+  ...
+# Subtest: expired and excessively long leases are canceled using the correlated nonce
+ok 84 - expired and excessively long leases are canceled using the correlated nonce
+  ---
+  duration_ms: 0.193041
+  type: 'test'
+  ...
+# Subtest: end and acknowledgement require exact void confirmations and redact transport errors
+ok 85 - end and acknowledgement require exact void confirmations and redact transport errors
+  ---
+  duration_ms: 0.273083
+  type: 'test'
+  ...
+# Subtest: view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe
+ok 86 - view listener receives frozen validated messages, rejects extra args, and fences delivery after unsubscribe
+  ---
+  duration_ms: 0.155333
+  type: 'test'
+  ...
+# Subtest: retired native handlers cannot deliver into a later subscription
+ok 87 - retired native handlers cannot deliver into a later subscription
+  ---
+  duration_ms: 0.12825
+  type: 'test'
+  ...
+# Subtest: an old unsubscribe closure cannot remove a later subscription of the same callback
+ok 88 - an old unsubscribe closure cannot remove a later subscription of the same callback
+  ---
+  duration_ms: 0.065458
+  type: 'test'
+  ...
+# Subtest: preload snapshots picker and appearance requests before asynchronous invoke and validates confirmations
+ok 89 - preload snapshots picker and appearance requests before asynchronous invoke and validates confirmations
+  ---
+  duration_ms: 2.03125
+  type: 'test'
+  ...
+# Subtest: preload rejects malformed requests and extra arguments before invoking IPC
+ok 90 - preload rejects malformed requests and extra arguments before invoking IPC
+  ---
+  duration_ms: 0.459875
+  type: 'test'
+  ...
+# Subtest: preload rejects echoed request, preview appearance, and mutation identity or value mismatches
+ok 91 - preload rejects echoed request, preview appearance, and mutation identity or value mismatches
+  ---
+  duration_ms: 0.375042
+  type: 'test'
+  ...
+# Subtest: preload does not leak private paths from preview transport errors
+ok 92 - preload does not leak private paths from preview transport errors
+  ---
+  duration_ms: 0.158792
+  type: 'test'
+  ...
+# Subtest: the actual Main appearance-store binding prepares non-reset icons before persistence
+ok 93 - the actual Main appearance-store binding prepares non-reset icons before persistence
+  ---
+  duration_ms: 70.655
+  type: 'test'
+  ...
+# Subtest: actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+ok 94 - actual Darwin Main initialization, store and sync wire symbols, original command art, reset and no-rescan
+  ---
+  duration_ms: 160.598292
+  type: 'test'
+  ...
+# Subtest: non-Mac Main initialization avoids the artwork renderer and service factory
+ok 95 - non-Mac Main initialization avoids the artwork renderer and service factory
+  ---
+  duration_ms: 27.353208
+  type: 'test'
+  ...
+# Subtest: startup icon publication does not supersede a query already loading extension commands
+ok 96 - startup icon publication does not supersede a query already loading extension commands
+  ---
+  duration_ms: 74.773417
+  type: 'test'
+  ...
+# Subtest: actual Main refreshes late chosen and reset images only for the current registered result owner
+ok 97 - actual Main refreshes late chosen and reset images only for the current registered result owner
+  ---
+  duration_ms: 124.974042
+  type: 'test'
+  ...
+# Subtest: the actual Main flush closes and drains the injected extension icon service
+ok 98 - the actual Main flush closes and drains the injected extension icon service
+  ---
+  duration_ms: 26.654125
+  type: 'test'
+  ...
+# Subtest: an early fetch cleanup failure still drains icon work and preserves the original error
+ok 99 - an early fetch cleanup failure still drains icon work and preserves the original error
+  ---
+  duration_ms: 24.003208
+  type: 'test'
+  ...
+# Subtest: Main cleanup succeeds normally and retains both independent failures
+ok 100 - Main cleanup succeeds normally and retains both independent failures
+  ---
+  duration_ms: 42.917458
+  type: 'test'
+  ...
+# Subtest: a Raycast command name may use camelCase without changing the extension ID rule
+ok 101 - a Raycast command name may use camelCase without changing the extension ID rule
+  ---
+  duration_ms: 0.537458
+  type: 'test'
+  ...
+# Subtest: menu-bar identity crosses only the same finite source, candidate and status checks
+ok 102 - menu-bar identity crosses only the same finite source, candidate and status checks
+  ---
+  duration_ms: 0.341041
+  type: 'test'
+  ...
+# Subtest: only the owning launcher may choose, approve and open a user extension
+ok 103 - only the owning launcher may choose, approve and open a user extension
+  ---
+  duration_ms: 1.170291
+  type: 'test'
+  ...
+# Subtest: only the owning launcher can fetch a selected source and build its reviewed digest
+ok 104 - only the owning launcher can fetch a selected source and build its reviewed digest
+  ---
+  duration_ms: 0.648625
+  type: 'test'
+  ...
+# Subtest: picker IPC names and request snapshots are frozen, bounded, and authority-free
+ok 105 - picker IPC names and request snapshots are frozen, bounded, and authority-free
+  ---
+  duration_ms: 0.923625
+  type: 'test'
+  ...
+# Subtest: real suggested catalog pages preserve pagination, categories and copied nested data
+ok 106 - real suggested catalog pages preserve pagination, categories and copied nested data
+  ---
+  duration_ms: 2.6905
+  type: 'test'
+  ...
+# Subtest: catalog pages reject bad echoed requests, inconsistent pagination and unlisted categories
+ok 107 - catalog pages reject bad echoed requests, inconsistent pagination and unlisted categories
+  ---
+  duration_ms: 0.453166
+  type: 'test'
+  ...
+# Subtest: page parser enforces row/category bounds and accepts a full boundary page
+ok 108 - page parser enforces row/category bounds and accepts a full boundary page
+  ---
+  duration_ms: 1.2935
+  type: 'test'
+  ...
+# Subtest: strict snapshots reject accessors, sparse/exotic arrays and hostile proxy traps
+ok 109 - strict snapshots reject accessors, sparse/exotic arrays and hostile proxy traps
+  ---
+  duration_ms: 0.426875
+  type: 'test'
+  ...
+# Subtest: preview snapshots require only a palette appearance and bounded PNG data URL syntax
+ok 110 - preview snapshots require only a palette appearance and bounded PNG data URL syntax
+  ---
+  duration_ms: 0.716125
+  type: 'test'
+  ...
+# Subtest: catalog and preview are readonly owner-bound operations without requiring an installed extension
+ok 111 - catalog and preview are readonly owner-bound operations without requiring an installed extension
+  ---
+  duration_ms: 2.066167
+  type: 'test'
+  ...
+# Subtest: catalog and preview reject invalid or mismatched replies and mask callback failures
+ok 112 - catalog and preview reject invalid or mismatched replies and mask callback failures
+  ---
+  duration_ms: 0.700792
+  type: 'test'
+  ...
+# Subtest: appearance saves are allowed while disabled, confirm exact state, and support reset to null
+ok 113 - appearance saves are allowed while disabled, confirm exact state, and support reset to null
+  ---
+  duration_ms: 0.911459
+  type: 'test'
+  ...
+# Subtest: appearance updates reject stale prior data, wrong identity or digest, no install, and uncertain metadata before callback
+ok 114 - appearance updates reject stale prior data, wrong identity or digest, no install, and uncertain metadata before callback
+  ---
+  duration_ms: 0.607417
+  type: 'test'
+  ...
+# Subtest: appearance mutation requires an exact saved confirmation and masks uncertain callback failures
+ok 115 - appearance mutation requires an exact saved confirmation and masks uncertain callback failures
+  ---
+  duration_ms: 0.61025
+  type: 'test'
+  ...
+# Subtest: deferred catalog, preview, and appearance callbacks cannot publish after owner retirement
+ok 116 - deferred catalog, preview, and appearance callbacks cannot publish after owner retirement
+  ---
+  duration_ms: 2.666667
+  type: 'test'
+  ...
+# Subtest: actual Main symbol callbacks paginate without native rendering and bind previews and updates to current generation
+ok 117 - actual Main symbol callbacks paginate without native rendering and bind previews and updates to current generation
+  ---
+  duration_ms: 138.528417
+  type: 'test'
+  ...
+# Subtest: actual Main callbacks fail with a fixed message when Darwin icon assets are unavailable
+ok 118 - actual Main callbacks fail with a fixed message when Darwin icon assets are unavailable
+  ---
+  duration_ms: 70.712584
+  type: 'test'
+  ...
+# Subtest: actual Main retires catalog and preview replies when generation or quitting changes during the wait
+ok 119 - actual Main retires catalog and preview replies when generation or quitting changes during the wait
+  ---
+  duration_ms: 41.663625
+  type: 'test'
+  ...
+1..119
+# tests 125
+# suites 0
+# pass 125
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5359.5655

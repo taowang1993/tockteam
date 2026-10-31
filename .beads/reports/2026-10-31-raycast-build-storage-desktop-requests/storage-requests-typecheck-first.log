@@ -1,0 +1,2 @@
+tests/user-raycast-build-storage-main.test.ts(174,62): error TS2322: Type 'true' is not assignable to type 'false'.
+tests/user-raycast-build-storage-main.test.ts(175,67): error TS2322: Type 'true' is not assignable to type 'false'.

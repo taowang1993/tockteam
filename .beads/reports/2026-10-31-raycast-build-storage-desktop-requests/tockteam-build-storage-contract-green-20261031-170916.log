@@ -1,0 +1,70 @@
+✖ storage IPC and request snapshots expose only bounded browser DTOs (1.193ms)
+✖ page snapshots validate status, cursor order, row fields, copy and deeply freeze (0.437458ms)
+✔ measurement and removal responses correlate exactly with the snapshotted request (0.588459ms)
+✔ all snapshots reject accessors, exotic arrays, symbols, and hostile reflection traps without getters (0.118542ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.154333
+
+✖ failing tests:
+
+test at tests/user-raycast-build-storage-contract.test.ts:15:1
+✖ storage IPC and request snapshots expose only bounded browser DTOs (1.193ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   after: '00000000000000000000000000000001'
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-contract.test.ts:37:73)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { after: '00000000000000000000000000000001' },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/user-raycast-build-storage-contract.test.ts:47:1
+✖ page snapshots validate status, cursor order, row fields, copy and deeply freeze (0.437458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   entries: [
+  +     {
+  +       id: '00000000000000000000000000000002',
+  +       state: 'unknown'
+  +     }
+  +   ],
+  +   state: 'available',
+  +   truncated: false,
+  +   unknownEntries: 0
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-contract.test.ts:81:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { state: 'available', entries: [ [Object] ], unknownEntries: 0, truncated: false },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,39 @@
+✔ storage IPC and request snapshots expose only bounded browser DTOs (1.497375ms)
+✔ page snapshots validate status, cursor order, row fields, copy and deeply freeze (1.153042ms)
+✔ measurement and removal responses correlate exactly with the snapshotted request (0.426542ms)
+✔ all snapshots reject accessors, exotic arrays, symbols, and hostile reflection traps without getters (0.25275ms)
+✔ response snapshots reject every invalid expected request and numeric boundary violation (0.407417ms)
+✔ owned storage requests remain available without reading enabled extension state (1.4305ms)
+✔ storage IPC denies malformed or unauthorized requests before any Host operation (0.45525ms)
+✔ storage IPC rejects uncorrelated replies and keeps Host paths and PIDs out of errors (0.334167ms)
+✔ storage IPC suppresses held replies after owner retirement (0.228292ms)
+✔ storage IPC suppresses held replies after dispose retirement (0.220167ms)
+✔ Main admits no source build while the shared storage controller owns an operation (64.292292ms)
+✔ Main lazily shares the build store and fixed workers without requiring enabled extensions (143.26975ms)
+✔ Main reserves storage synchronously and blocks builds through worker disposal (119.951542ms)
+✔ all three full-build fences reject storage before creating a worker (108.976625ms)
+✔ actual outer catalog import keeps storage fenced after the build tools return (138.867709ms)
+✔ Main aborts storage on closed and retires every document listener (101.773375ms)
+✔ Main aborts storage on destroyed and retires every document listener (100.838667ms)
+✔ Main aborts storage on render-process-gone and retires every document listener (105.352292ms)
+✔ Main aborts storage on did-start-navigation and retires every document listener (102.492417ms)
+✔ Main aborts storage on ipc-disposed and retires every document listener (104.400125ms)
+✔ subframe and same-document navigation do not retire an owned storage request (102.701084ms)
+✔ Main refuses late storage projection when any captured document identity changes (1129.791ms)
+✔ Main recovery uses the same private store and fixed recovery worker without adopting a failed factory (180.531958ms)
+✔ Main denies an unavailable document before lazy storage initialization (605.924333ms)
+✔ Main shutdown aborts and drains storage despite an independent cleanup failure (117.800334ms)
+✔ Main retains a failed storage owner, blocks builds, and retries it at shutdown (123.415042ms)
+✔ restricted preload and the actual IPC guard reach Main storage without extension runtime state (175.936792ms)
+✔ preload exposes only the fixed storage channels and snapshots their requests and replies (1.567541ms)
+✔ preload rejects malformed storage input and exact arity failures without transport (0.528792ms)
+✔ preload retains its original request during a held invoke and deeply copies replies (0.168709ms)
+✔ preload rejects extra fields and mismatched storage confirmations and masks transport diagnostics (0.382916ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3728.636417

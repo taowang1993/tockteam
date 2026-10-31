@@ -1,0 +1,25 @@
+✔ Main admits no source build while the shared storage controller owns an operation (67.907833ms)
+✔ Main lazily shares the build store and fixed workers without requiring enabled extensions (142.935917ms)
+✔ Main reserves storage synchronously and blocks builds through worker disposal (120.785625ms)
+✔ all three full-build fences reject storage before creating a worker (102.096833ms)
+✔ actual outer catalog import keeps storage fenced after the build tools return (137.745084ms)
+✔ Main aborts storage on closed and retires every document listener (99.958375ms)
+✔ Main aborts storage on destroyed and retires every document listener (110.285083ms)
+✔ Main aborts storage on render-process-gone and retires every document listener (101.401084ms)
+✔ Main aborts storage on did-start-navigation and retires every document listener (100.454834ms)
+✔ Main aborts storage on ipc-disposed and retires every document listener (101.641333ms)
+✔ subframe and same-document navigation do not retire an owned storage request (96.781875ms)
+✔ Main refuses late storage projection when any captured document identity changes (1101.196833ms)
+✔ Main recovery uses the same private store and fixed recovery worker without adopting a failed factory (182.780583ms)
+✔ Main denies an unavailable document before lazy storage initialization (597.163916ms)
+✔ Main shutdown aborts and drains storage despite an independent cleanup failure (116.195333ms)
+✔ Main retains a failed storage owner, blocks builds, and retries it at shutdown (125.246708ms)
+✔ restricted preload and the actual IPC guard reach Main storage without extension runtime state (180.864792ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3689.004

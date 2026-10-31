@@ -1,0 +1,105 @@
+✔ launcher preload forwards validated theme events and ignores stale revisions (0.886834ms)
+✖ launcher preload exposes only the finite renderer operations still used by the launcher (0.686959ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.50525
+
+✖ failing tests:
+
+test at tests/launcher-preload-bridge.test.ts:21:1
+✖ launcher preload exposes only the finite renderer operations still used by the launcher (0.686959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      'cancelAction',
+      'commandInfo',
+      'commandShortcutDismiss',
+      'commandShortcutRefresh',
+  ...
+      'userRaycastApprove',
+  +   'userRaycastBuildStorageList',
+  +   'userRaycastBuildStorageMeasure',
+  +   'userRaycastBuildStorageRemove',
+      'userRaycastChoose',
+      'userRaycastClose',
+      'userRaycastCommandAliasUpdate',
+      'userRaycastCommandShortcutRecordingAck',
+      'userRaycastCommandShortcutRecordingBegin',
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-preload-bridge.test.ts:45:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'cancelAction',                           'commandInfo',
+      'commandShortcutDismiss',                 'commandShortcutRefresh',
+      'dismiss',                                'getLocalExtensionSettings',
+      'getSurfaceSettings',                     'getTheme',
+      'getTrustedRaycastTrust',                 'invokeAction',
+      'onCommandShortcutView',                  'onLocale',
+      'onResultImages',                         'onTheme',
+      'onTrustedRaycastView',                   'onUserRaycastCommandShortcutRecordingView',
+      'onUserRaycastPreferencesView',           'onUserRaycastView',
+      'openSettings',                           'recordSearch',
+      'search',                                 'trustedRaycastClose',
+      'trustedRaycastEvent',                    'trustedRaycastFirstUse',
+      'trustedRaycastTrustAction',              'userRaycastApprove',
+      'userRaycastBuildStorageList',            'userRaycastBuildStorageMeasure',
+      'userRaycastBuildStorageRemove',          'userRaycastChoose',
+      'userRaycastClose',                       'userRaycastCommandAliasUpdate',
+      'userRaycastCommandShortcutRecordingAck', 'userRaycastCommandShortcutRecordingBegin',
+      'userRaycastCommandShortcutRecordingEnd', 'userRaycastCommandShortcutUpdate',
+      'userRaycastCommandVisibilityUpdate',     'userRaycastEvent',
+      'userRaycastExtensionAppearanceUpdate',   'userRaycastExtensionVisibilityUpdate',
+      'userRaycastLauncherVisibilityUpdate',    'userRaycastMutate',
+      'userRaycastOpen',                        'userRaycastPreferencesDismiss',
+      'userRaycastPreferencesGet',              'userRaycastPreferencesPick',
+      'userRaycastPreferencesPresented',        'userRaycastPreferencesUpdate',
+      'userRaycastSavedTextActionRemove',       'userRaycastSelect',
+      'userRaycastSourceBuild',                 'userRaycastSourcePrepare',
+      'userRaycastState',                       'userRaycastSymbolCatalog',
+      'userRaycastSymbolPreview'
+    ],
+    expected: [
+      'cancelAction',                             'commandInfo',
+      'commandShortcutDismiss',                   'commandShortcutRefresh',
+      'dismiss',                                  'getLocalExtensionSettings',
+      'getSurfaceSettings',                       'getTheme',
+      'getTrustedRaycastTrust',                   'invokeAction',
+      'onCommandShortcutView',                    'onLocale',
+      'onResultImages',                           'onTheme',
+      'onTrustedRaycastView',                     'onUserRaycastCommandShortcutRecordingView',
+      'onUserRaycastPreferencesView',             'onUserRaycastView',
+      'openSettings',                             'recordSearch',
+      'search',                                   'trustedRaycastClose',
+      'trustedRaycastEvent',                      'trustedRaycastFirstUse',
+      'trustedRaycastTrustAction',                'userRaycastApprove',
+      'userRaycastChoose',                        'userRaycastClose',
+      'userRaycastCommandAliasUpdate',            'userRaycastCommandShortcutRecordingAck',
+      'userRaycastCommandShortcutRecordingBegin', 'userRaycastCommandShortcutRecordingEnd',
+      'userRaycastCommandShortcutUpdate',         'userRaycastCommandVisibilityUpdate',
+      'userRaycastEvent',                         'userRaycastExtensionAppearanceUpdate',
+      'userRaycastExtensionVisibilityUpdate',     'userRaycastLauncherVisibilityUpdate',
+      'userRaycastMutate',                        'userRaycastOpen',
+      'userRaycastPreferencesDismiss',            'userRaycastPreferencesGet',
+      'userRaycastPreferencesPick',               'userRaycastPreferencesPresented',
+      'userRaycastPreferencesUpdate',             'userRaycastSavedTextActionRemove',
+      'userRaycastSelect',                        'userRaycastSourceBuild',
+      'userRaycastSourcePrepare',                 'userRaycastState',
+      'userRaycastSymbolCatalog',                 'userRaycastSymbolPreview'
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

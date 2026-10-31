@@ -1,0 +1,12 @@
+✔ storage IPC and request snapshots expose only bounded browser DTOs (0.831209ms)
+✔ page snapshots validate status, cursor order, row fields, copy and deeply freeze (0.742042ms)
+✔ measurement and removal responses correlate exactly with the snapshotted request (0.220834ms)
+✔ all snapshots reject accessors, exotic arrays, symbols, and hostile reflection traps without getters (0.106833ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.277292

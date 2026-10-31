@@ -1,0 +1,191 @@
+✔ storage IPC and request snapshots expose only bounded browser DTOs (0.823917ms)
+✔ page snapshots validate status, cursor order, row fields, copy and deeply freeze (0.762583ms)
+✔ measurement and removal responses correlate exactly with the snapshotted request (0.283583ms)
+✔ all snapshots reject accessors, exotic arrays, symbols, and hostile reflection traps without getters (0.189209ms)
+✖ response snapshots reject every invalid expected request and numeric boundary violation (1.282042ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.35425
+
+✖ failing tests:
+
+test at tests/user-raycast-build-storage-contract.test.ts:157:1
+✖ response snapshots reject every invalid expected request and numeric boundary violation (1.282042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   entries: [
+  +     {
+  +       id: '00000000000000000000000000000001',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000002',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000003',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000004',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000005',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000006',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000007',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000008',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000009',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000000a',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000000b',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000000c',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000000d',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000000e',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000000f',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000010',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000011',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000012',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000013',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000014',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000015',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000016',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000017',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000018',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000019',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000001a',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000001b',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000001c',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000001d',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000001e',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '0000000000000000000000000000001f',
+  +       state: 'unknown'
+  +     },
+  +     {
+  +       id: '00000000000000000000000000000020',
+  +       state: 'unknown'
+  +     }
+  +   ],
+  +   next: '00000000000000000000000000000020',
+  +   state: 'available',
+  +   truncated: false,
+  +   unknownEntries: 0
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/user-raycast-build-storage-contract.test.ts:174:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {
+      state: 'available',
+      entries: [
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object]
+      ],
+      unknownEntries: 0,
+      truncated: false,
+      next: '00000000000000000000000000000020'
+    },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
