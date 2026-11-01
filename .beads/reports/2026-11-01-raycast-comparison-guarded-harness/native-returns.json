@@ -1,0 +1,312 @@
+{
+  "sourceHead": "3e580d6a8f11fc86a9a1c3ead427ece9eaba312f",
+  "runs": [
+    {
+      "kind": "cycle-01-red",
+      "freeze": {
+        "chunk_id": "974524",
+        "wall_time_seconds": 0.133994,
+        "exit_code": 0,
+        "original_token_count": 126,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-cycle-01-red.noindex\",\"files\":5,\"leaves\":7,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":5390,\"sha256\":\"ad0208841c839fcbfb558960f6b135e8fb7b442d304cbb50458b747bcdc64bd7\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521606286\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5390\",\"mtimeNs\":\"1793541050805695691\",\"ctimeNs\":\"1793541050805695691\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "288fbe",
+        "wall_time_seconds": 0.000006708,
+        "exit_code": 0,
+        "original_token_count": 58,
+        "output": "saved-menu-comparison-guarded-harness.mjs: OK\nsaved-menu-comparison-guarded-harness.test.mjs: OK\nsaved-menu-snapshot-resources.mjs: OK\nsaved-menu-snapshot-deadlines.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nfrozen.json: OK\n"
+      },
+      "execution": {
+        "chunk_id": "f32644",
+        "wall_time_seconds": 0.000005375,
+        "exit_code": 1,
+        "original_token_count": 260,
+        "output": "✖ a refused resource boundary prevents fixture creation and still permits cleanup (0.57475ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 35.446041\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-cycle-01-red.noindex/saved-menu-comparison-guarded-harness.test.mjs:5:1\n✖ a refused resource boundary prevents fixture creation and still permits cleanup (0.57475ms)\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\n      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-cycle-01-red.noindex/saved-menu-comparison-guarded-harness.test.mjs:21:3)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+      },
+      "expected": {
+        "exit": 1,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      }
+    },
+    {
+      "kind": "cycle-01-green",
+      "freeze": {
+        "chunk_id": "b00147",
+        "wall_time_seconds": 0.126588542,
+        "exit_code": 0,
+        "original_token_count": 127,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-cycle-01-green.noindex\",\"files\":5,\"leaves\":7,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":5397,\"sha256\":\"87a5c52e936ed9c499ac87b634f0eb52397e07e44160ec10dfb3d1ba67492140\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521606414\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5397\",\"mtimeNs\":\"1793541237883088807\",\"ctimeNs\":\"1793541237883088807\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "08d464",
+        "wall_time_seconds": 0.0000065,
+        "exit_code": 0,
+        "original_token_count": 58,
+        "output": "saved-menu-comparison-guarded-harness.mjs: OK\nsaved-menu-comparison-guarded-harness.test.mjs: OK\nsaved-menu-snapshot-resources.mjs: OK\nsaved-menu-snapshot-deadlines.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nfrozen.json: OK\n"
+      },
+      "execution": {
+        "chunk_id": "6ef0a0",
+        "wall_time_seconds": 0.000005709,
+        "exit_code": 0,
+        "original_token_count": 53,
+        "output": "✔ a refused resource boundary prevents fixture creation and still permits cleanup (1.227416ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 35.925167\n"
+      },
+      "expected": {
+        "exit": 0,
+        "tests": 1,
+        "pass": 1,
+        "fail": 0
+      }
+    },
+    {
+      "kind": "final-01",
+      "freeze": {
+        "chunk_id": "f435ca",
+        "wall_time_seconds": 0.132247833,
+        "exit_code": 0,
+        "original_token_count": 125,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-final-01.noindex\",\"files\":7,\"leaves\":9,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":7125,\"sha256\":\"9cd4d961364da104aefd398f1e2ec1285710be779e1dc973ddbcf1325a51e16a\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521606448\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"7125\",\"mtimeNs\":\"1793541252644330167\",\"ctimeNs\":\"1793541252644330167\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "3bac57",
+        "wall_time_seconds": 0.000005917,
+        "exit_code": 0,
+        "original_token_count": 84,
+        "output": "saved-menu-comparison-guarded-harness.mjs: OK\nsaved-menu-comparison-guarded-harness.test.mjs: OK\nsaved-menu-snapshot-resources.mjs: OK\nsaved-menu-snapshot-deadlines.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-comparison-guarded-harness-regressions.test.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nfrozen.json: OK\n"
+      },
+      "execution": {
+        "chunk_id": "96f150",
+        "wall_time_seconds": 0.000006125,
+        "exit_code": 0,
+        "original_token_count": 379,
+        "output": "✔ resource sampling occurs at setup call128 and after inventory while every call checks currency (1.030833ms)\n✔ actual sampler emits identical guard observations for all comparators through the fixed rotation (5.977166ms)\n✔ setup deadline refusal retains its error and cleanup remains available (0.298292ms)\n✔ overall deadline at the next case prevents work and does not guard cleanup (0.146333ms)\n✔ ordinary rejecting Promise returns from synchronous guard ports are observed and refused (0.21475ms)\n✔ guard thenables are rejected without touching their then accessors (0.179583ms)\n✔ resource callback reentry poisons the outer call even when its error is swallowed (0.164584ms)\n✔ sample getters, proxies and invalid fields are rejected without callbacks or traps (0.353208ms)\n✔ incorrect rotation and case comparator sampling fail before the next fixture work (0.177416ms)\n✔ post-case resource failure retains returned-work metadata and leaves the case incomplete (0.186875ms)\n✔ owner failure precedes fixture creation and retains its original identity (0.082833ms)\n✔ cleanup failure stays separate, repeats without rerunning cleanup, and cannot replace work failure (0.125458ms)\n✔ pending work rejects concurrent disposal and still cleans after that work settles (0.083125ms)\n✔ a refused resource boundary prevents fixture creation and still permits cleanup (1.225ms)\nℹ tests 14\nℹ suites 0\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 44.219917\n"
+      },
+      "expected": {
+        "exit": 0,
+        "tests": 14,
+        "pass": 14,
+        "fail": 0
+      }
+    },
+    {
+      "kind": "cycle-02-red",
+      "freeze": {
+        "chunk_id": "1c1f81",
+        "wall_time_seconds": 0.124620875,
+        "exit_code": 0,
+        "original_token_count": 126,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-cycle-02-red.noindex\",\"files\":5,\"leaves\":7,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":5423,\"sha256\":\"45f34fc94117099a79031866651d08ae17c9d2713865cfab63e525cde3f8f737\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521606528\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5423\",\"mtimeNs\":\"1793541318115432703\",\"ctimeNs\":\"1793541318115432703\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "7c19f2",
+        "wall_time_seconds": 0.000006667,
+        "exit_code": 0,
+        "original_token_count": 61,
+        "output": "saved-menu-comparison-guarded-harness.mjs: OK\nsaved-menu-snapshot-resources.mjs: OK\nsaved-menu-snapshot-deadlines.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-comparison-guarded-harness-lifecycle.test.mjs: OK\nfrozen.json: OK\n"
+      },
+      "execution": {
+        "chunk_id": "3ac548",
+        "wall_time_seconds": 0.000005834,
+        "exit_code": 1,
+        "original_token_count": 281,
+        "output": "✖ bound generators cannot masquerade as completed comparison lifecycle work (1.070542ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 35.904834\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-cycle-02-red.noindex/saved-menu-comparison-guarded-harness-lifecycle.test.mjs:8:1\n✖ bound generators cannot masquerade as completed comparison lifecycle work (1.070542ms)\n  AssertionError [ERR_ASSERTION]: Missing expected rejection: ordinary bound generator at setup must be rejected before lifecycle work\n      at async TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-cycle-02-red.noindex/saved-menu-comparison-guarded-harness-lifecycle.test.mjs:16:5)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+      },
+      "expected": {
+        "exit": 1,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      }
+    },
+    {
+      "kind": "cycle-02-green",
+      "freeze": {
+        "chunk_id": "023073",
+        "wall_time_seconds": 0.127574,
+        "exit_code": 0,
+        "original_token_count": 127,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-cycle-02-green.noindex\",\"files\":5,\"leaves\":7,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":5427,\"sha256\":\"7ad4da0a0d6f4e6382a615e2e717533176f8edc34bfec10af2577b06a31689c8\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521606563\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5427\",\"mtimeNs\":\"1793541335301840714\",\"ctimeNs\":\"1793541335301840714\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "77c7de",
+        "wall_time_seconds": 0.000006333,
+        "exit_code": 0,
+        "original_token_count": 61,
+        "output": "saved-menu-comparison-guarded-harness.mjs: OK\nsaved-menu-snapshot-resources.mjs: OK\nsaved-menu-snapshot-deadlines.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-comparison-guarded-harness-lifecycle.test.mjs: OK\nfrozen.json: OK\n"
+      },
+      "execution": {
+        "chunk_id": "caf7b1",
+        "wall_time_seconds": 0.000005791,
+        "exit_code": 0,
+        "original_token_count": 52,
+        "output": "✔ bound generators cannot masquerade as completed comparison lifecycle work (1.251166ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 35.122458\n"
+      },
+      "expected": {
+        "exit": 0,
+        "tests": 1,
+        "pass": 1,
+        "fail": 0
+      }
+    },
+    {
+      "kind": "final-02",
+      "freeze": {
+        "chunk_id": "d2822c",
+        "wall_time_seconds": 0.131249417,
+        "exit_code": 0,
+        "original_token_count": 125,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-final-02.noindex\",\"files\":8,\"leaves\":10,\"frozen\":{\"name\":\"frozen.json\",\"bytes\":8095,\"sha256\":\"af24d436c2e9d9b381e5c0201af56e78f8ef03e36481ee287866f0e6631cdefa\",\"copyIdentity\":{\"dev\":\"16777234\",\"ino\":\"521606593\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"8095\",\"mtimeNs\":\"1793541340764669417\",\"ctimeNs\":\"1793541340764669417\"}},\"syntheticPortsOnly\":true,\"sourceModulesEvaluated\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "0cea65",
+        "wall_time_seconds": 0.000005792,
+        "exit_code": 0,
+        "original_token_count": 99,
+        "output": "saved-menu-comparison-guarded-harness.mjs: OK\nsaved-menu-comparison-guarded-harness.test.mjs: OK\nsaved-menu-snapshot-resources.mjs: OK\nsaved-menu-snapshot-deadlines.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\nsaved-menu-comparison-guarded-harness-regressions.test.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-comparison-guarded-harness-lifecycle.test.mjs: OK\nfrozen.json: OK\n"
+      },
+      "execution": {
+        "chunk_id": "8391af",
+        "wall_time_seconds": 0.000006875,
+        "exit_code": 0,
+        "original_token_count": 402,
+        "output": "✔ bound generators cannot masquerade as completed comparison lifecycle work (1.457459ms)\n✔ resource sampling occurs at setup call128 and after inventory while every call checks currency (1.232667ms)\n✔ actual sampler emits identical guard observations for all comparators through the fixed rotation (6.578417ms)\n✔ setup deadline refusal retains its error and cleanup remains available (0.340041ms)\n✔ overall deadline at the next case prevents work and does not guard cleanup (0.165666ms)\n✔ ordinary rejecting Promise returns from synchronous guard ports are observed and refused (0.195667ms)\n✔ guard thenables are rejected without touching their then accessors (0.149959ms)\n✔ resource callback reentry poisons the outer call even when its error is swallowed (0.1555ms)\n✔ sample getters, proxies and invalid fields are rejected without callbacks or traps (0.259125ms)\n✔ incorrect rotation and case comparator sampling fail before the next fixture work (0.316084ms)\n✔ post-case resource failure retains returned-work metadata and leaves the case incomplete (0.209542ms)\n✔ owner failure precedes fixture creation and retains its original identity (0.090834ms)\n✔ cleanup failure stays separate, repeats without rerunning cleanup, and cannot replace work failure (0.138875ms)\n✔ pending work rejects concurrent disposal and still cleans after that work settles (0.083834ms)\n✔ a refused resource boundary prevents fixture creation and still permits cleanup (1.239667ms)\nℹ tests 15\nℹ suites 0\nℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 45.103167\n"
+      },
+      "expected": {
+        "exit": 0,
+        "tests": 15,
+        "pass": 15,
+        "fail": 0
+      }
+    }
+  ],
+  "current": [
+    {
+      "name": "saved-menu-comparison-guarded-harness.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness.mjs",
+      "bytes": 9265,
+      "sha256": "a87c76ee0d5ce6eb5b41959b34781c90c43c104684d0e43e07444ca8340508df",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521606239",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9265",
+        "mtimeNs": "1793541328425041999",
+        "ctimeNs": "1793541328425041999"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-guarded-harness.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness.test.mjs",
+      "bytes": 1969,
+      "sha256": "576cbcac6449e372dc7175fcff535f214fcfc296ddf5cb93bb18b48b2dea4f12",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521606240",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1969",
+        "mtimeNs": "1793541021940112628",
+        "ctimeNs": "1793541021940112628"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-resources.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521254055",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4479",
+        "mtimeNs": "1793480991486296246",
+        "ctimeNs": "1793480991486296246"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-deadlines.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-deadlines.mjs",
+      "bytes": 3392,
+      "sha256": "edda9a441f0c43df637431d6eb663fbde79e3496d753e8dbb3fe9d2ca1c12b21",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521254575",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3392",
+        "mtimeNs": "1793481023540637588",
+        "ctimeNs": "1793481023540637588"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-port-promises.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521255927",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1444",
+        "mtimeNs": "1793480991486025483",
+        "ctimeNs": "1793480991486025483"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-guarded-harness-regressions.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-regressions.test.mjs",
+      "bytes": 11044,
+      "sha256": "1c4a43ce2037dabfb20e6739c37bc620324ffde49180cae2abf5e327780fdfb4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521606386",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11044",
+        "mtimeNs": "1793541191894003782",
+        "ctimeNs": "1793541191894003782"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-sampling.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-sampling.mjs",
+      "bytes": 6681,
+      "sha256": "6e4a9ed1280faaf8d175209d3fd0aeb9144aced3e11fdd116bdfb8bdc49a0392",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521525095",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6681",
+        "mtimeNs": "1793494668726652627",
+        "ctimeNs": "1793494668726652627"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-guarded-harness-lifecycle.test.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-lifecycle.test.mjs",
+      "bytes": 1429,
+      "sha256": "3fdd4a2cb181ef577287b7cf8a8ee68ef4f291a9478e55e1cf0af8571064dd7e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521606513",
+        "uid": "501",
+        "mode": "33152",
+        "size": "1429",
+        "mtimeNs": "1793541317849545113",
+        "ctimeNs": "1793541317849545113"
+      }
+    }
+  ],
+  "unusedDraft": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-boundaries.test.mjs",
+    "bytes": 6521,
+    "sha256": "29894e78a166c9135dacec92f6d05ef23d10d4e3333462a01afa93fc5e50eeff"
+  }
+}

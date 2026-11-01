@@ -1,0 +1,131 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createGuardedSavedMenuComparison } from '/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/work/saved-menu-comparison-guarded-harness.mjs';
+
+const names = ['current-node', 'batched-node', 'batched-native-four'];
+const resources = () => ({ files: 0, bytes: 0, entries: 0, directories: 0 });
+function rig({ readResources = resources, now = () => 0, ensureCurrent = () => undefined, setup = async () => {}, runParity = async () => {}, runCase = async () => {}, dispose = async () => {} } = {}) {
+  let controls;
+  const calls = [];
+  const wrapper = createGuardedSavedMenuComparison({
+    createHarness(ports) { controls = ports; return { setup: async () => setup(), runParity: async () => runParity(), runCase: async (...args) => { calls.push(args[0]); return runCase(...args); }, dispose: async () => dispose() }; },
+    readResources, now, ensureCurrent,
+  });
+  return { wrapper, calls, controls: () => controls };
+}
+const rejectThenable = () => Object.defineProperty({}, 'then', { value() {} });
+
+test('setup checks ownership on the 128th control call and records after-inventory', async () => {
+  let ownerCalls = 0;
+  const r = rig({ ensureCurrent: () => { ownerCalls++; } });
+  await r.wrapper.setup();
+  const s = r.wrapper.snapshot();
+  assert.equal(s.setupCurrentnessCalls, 0); // fixture did not request control checks
+  assert.equal(ownerCalls, 1);
+  assert.ok(s.resources.some(x => x.stage === 'before-owner'));
+  assert.ok(s.resources.some(x => x.stage === 'before-fixture'));
+  assert.ok(s.resources.some(x => x.stage === 'after-inventory'));
+});
+
+test('setup cadence reaches owner check at call 128', async () => {
+  let ownerCalls = 0;
+  const r = rig({ ensureCurrent: () => { ownerCalls++; } });
+  await r.wrapper.setup();
+  for (let i = 0; i < 127; i++) r.controls().ensureCurrent();
+  assert.equal(ownerCalls, 1);
+  r.controls().ensureCurrent();
+  assert.equal(ownerCalls, 2);
+  assert.equal(r.wrapper.snapshot().setupCurrentnessCalls, 128);
+});
+
+test('expired setup prevents parity and still permits cleanup', async () => {
+  let t = 0, cleaned = 0, parity = 0;
+  const r = rig({ now: () => t, setup: async () => { t = 46 * 60_000; }, runParity: async () => parity++, dispose: async () => cleaned++ });
+  await assert.rejects(r.wrapper.setup());
+  await assert.rejects(r.wrapper.runParity());
+  await r.wrapper.dispose();
+  assert.equal(parity, 0); assert.equal(cleaned, 1);
+});
+
+test('overall deadline after parity prevents case and cleanup remains available', async () => {
+  let t = 0, cleaned = 0, caseCalls = 0;
+  const r = rig({ now: () => t, runParity: async () => { t = 61 * 60_000; }, runCase: async () => caseCalls++, dispose: async () => cleaned++ });
+  await r.wrapper.setup(); await r.wrapper.runParity();
+  await assert.rejects(r.wrapper.runCase({ round: 0, comparator: names[0] }));
+  await r.wrapper.dispose();
+  assert.equal(caseCalls, 0); assert.equal(cleaned, 1);
+});
+
+test('async read, owner, and clock ports are rejected without leaked rejected promises', async () => {
+  for (const option of [
+    { readResources: () => Promise.reject(Error('resource async')) },
+    { ensureCurrent: () => Promise.reject(Error('owner async')) },
+    { now: () => Promise.reject(Error('clock async')) },
+  ]) {
+    const r = rig(option);
+    await assert.rejects(r.wrapper.setup());
+    await r.wrapper.dispose();
+  }
+  const r = rig({ now: rejectThenable });
+  await r.wrapper.setup();
+  await assert.rejects(r.wrapper.runParity());
+  await r.wrapper.dispose();
+});
+
+test('resource callback reentry is rejected even when swallowed', async () => {
+  let wrapper;
+  const r = rig({ readResources: () => { if (wrapper) { try { wrapper.snapshot(); } catch {} } return resources(); } });
+  wrapper = r.wrapper;
+  await assert.rejects(wrapper.setup());
+  assert.equal(wrapper.snapshot().failed, true);
+  await wrapper.dispose();
+});
+
+test('invalid sample shapes reject without invoking getters or proxy traps', async () => {
+  const r = rig(); await r.wrapper.setup(); await r.wrapper.runParity();
+  let touched = 0;
+  const getter = Object.defineProperty({}, 'group', { get() { touched++; return 0; } });
+  assert.throws(() => r.controls().sample(getter));
+  assert.throws(() => r.controls().sample(new Proxy({}, { get() { touched++; throw Error('trap'); }, ownKeys() { touched++; throw Error('keys'); } })));
+  assert.equal(touched, 0);
+  await r.wrapper.dispose();
+});
+
+test('wrong rotation refuses before calling fixture', async () => {
+  let n = 0; const r = rig({ runCase: async () => n++ });
+  await r.wrapper.setup(); await r.wrapper.runParity();
+  await assert.rejects(r.wrapper.runCase({ round: 0, comparator: names[1] }));
+  assert.equal(n, 0); await r.wrapper.dispose();
+});
+
+test('post-case resource-floor failure is recorded without advancing completed cases', async () => {
+  let reads = 0;
+  const r = rig({ readResources: () => (++reads < 4 ? resources() : { files: -1, bytes: 0, entries: 0, directories: 0 }) });
+  await r.wrapper.setup(); await r.wrapper.runParity();
+  await assert.rejects(r.wrapper.runCase({ round: 0, comparator: names[0] }));
+  const s = r.wrapper.snapshot();
+  assert.equal(s.completedCases, 0); assert.equal(s.failed, true);
+  assert.ok(s.resources.some(x => x.stage === 'after-case' && x.failed));
+  await r.wrapper.dispose();
+});
+
+test('cleanup failure stays separate from first work failure', async () => {
+  const workError = Error('work'), cleanupError = Error('cleanup');
+  const r = rig({ runParity: async () => { throw workError; }, dispose: async () => { throw cleanupError; } });
+  await r.wrapper.setup();
+  await assert.rejects(r.wrapper.runParity(), e => e === workError);
+  await assert.rejects(r.wrapper.dispose(), e => e === cleanupError);
+  const s = r.wrapper.snapshot();
+  assert.equal(s.firstFailure, workError); assert.equal(s.cleanupFailure, cleanupError);
+  await assert.rejects(r.wrapper.runCase({ round: 0, comparator: names[0] }), e => e === workError);
+});
+
+test('concurrent dispose rejects while setup is pending, then cleanup succeeds', async () => {
+  let release; let cleaned = 0;
+  const r = rig({ setup: () => new Promise(resolve => { release = resolve; }), dispose: async () => cleaned++ });
+  const pending = r.wrapper.setup();
+  await assert.rejects(r.wrapper.dispose());
+  release(); await pending;
+  await r.wrapper.dispose();
+  assert.equal(cleaned, 1); assert.equal(r.wrapper.snapshot().disposed, true);
+});
