@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Controlled setup/dispose lifecycle regression with injected in-memory filesystem and Promise ports; no actual harness, application fixture or comparison IPC",
+  "sourceHead": "c7498be137acd4165ef904db46d8e3daba71e67b",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "proofRoot": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex",
+    "dev": 16777234,
+    "ino": 521592173,
+    "uid": 501,
+    "mode": 16832
+  },
+  "externalInputs": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "ledger": {
+    "sha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521218378",
+      "uid": "501",
+      "mode": "33152",
+      "size": "880735",
+      "mtimeNs": "1793472386557062111",
+      "ctimeNs": "1793472386557062111"
+    }
+  },
+  "sources": [
+    {
+      "name": "saved-menu-comparison-tiny-harness.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-tiny-harness.mjs",
+      "bytes": 17642,
+      "sha256": "1ae26649aef9808c584a02ee4d7429f4ee591c0c54c3e8cb48278bd1bd83f517",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521590976",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17642",
+        "mtimeNs": "1793530803365293818",
+        "ctimeNs": "1793530803365293818"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521592174",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17642",
+        "mtimeNs": "1793531756581436049",
+        "ctimeNs": "1793531756581436049"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-tiny-harness-lifecycle.test.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-tiny-harness-lifecycle.test.mjs",
+      "bytes": 14897,
+      "sha256": "ef3d8452e5ba7a6cabd49fdc2b9a9586f31a5adb0eefe10453c9c22a0160724e",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521591517",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14897",
+        "mtimeNs": "1793531411098003386",
+        "ctimeNs": "1793531411098003386"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521592175",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14897",
+        "mtimeNs": "1793531756591666064",
+        "ctimeNs": "1793531756591666064"
+      }
+    },
+    {
+      "name": "saved-menu-snapshot-custody-prepare.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521592176",
+        "uid": "501",
+        "mode": "33152",
+        "size": "12476",
+        "mtimeNs": "1793531756597469488",
+        "ctimeNs": "1793531756597469488"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-tiny-harness-source-review.md",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-tiny-harness-source-review.md",
+      "bytes": 4308,
+      "sha256": "b7208138c7388013a3ac3f3d0d79842505bb2c6b864891ad79330aca70343705",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521591254",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4308",
+        "mtimeNs": "1793531060197673986",
+        "ctimeNs": "1793531060197673986"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521592177",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4308",
+        "mtimeNs": "1793531756601341854",
+        "ctimeNs": "1793531756601341854"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-tiny-harness-lifecycle-contract.md",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-tiny-harness-lifecycle-contract.md",
+      "bytes": 4344,
+      "sha256": "82e6f339bd1550119cb7d77e96b2b5cf23f87f3d229cc3343348fd54989af8ce",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521591539",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4344",
+        "mtimeNs": "1793531277784148422",
+        "ctimeNs": "1793531277784148422"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521592178",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4344",
+        "mtimeNs": "1793531756606331504",
+        "ctimeNs": "1793531756606331504"
+      }
+    },
+    {
+      "name": "saved-menu-comparison-tiny-harness-lifecycle-launch-review-01.md",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-tiny-harness-lifecycle-launch-review-01.md",
+      "bytes": 5969,
+      "sha256": "936e814d8c0dc968d14cb4a9062d4ad47c690176b653e51913241c6f17bd2838",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521592119",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5969",
+        "mtimeNs": "1793531714664954880",
+        "ctimeNs": "1793531714665078842"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521592179",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5969",
+        "mtimeNs": "1793531756610195745",
+        "ctimeNs": "1793531756610195745"
+      }
+    },
+    {
+      "name": "freeze-saved-menu-comparison-tiny-harness-lifecycle-proof.mjs",
+      "originalPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/freeze-saved-menu-comparison-tiny-harness-lifecycle-proof.mjs",
+      "bytes": 9107,
+      "sha256": "c0698d86e779c8474175fb0c3548c90e6e26963bfcc5f2a36ecec018c02f391c",
+      "originalIdentity": {
+        "dev": "16777234",
+        "ino": "521591558",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9107",
+        "mtimeNs": "1793531294129975565",
+        "ctimeNs": "1793531294129975565"
+      },
+      "copyIdentity": {
+        "dev": "16777234",
+        "ino": "521592180",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9107",
+        "mtimeNs": "1793531756613133375",
+        "ctimeNs": "1793531756613133375"
+      }
+    }
+  ],
+  "invocation": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/saved-menu-comparison-tiny-harness-lifecycle.test.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "executionStateAtFreeze": "Not yet invoked",
+  "workerProcessCreated": false,
+  "fixtureCreated": false,
+  "actualNativeAddonLoaded": false,
+  "hostResourcesRead": false,
+  "benchmarkClockRead": false,
+  "performanceMeasured": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

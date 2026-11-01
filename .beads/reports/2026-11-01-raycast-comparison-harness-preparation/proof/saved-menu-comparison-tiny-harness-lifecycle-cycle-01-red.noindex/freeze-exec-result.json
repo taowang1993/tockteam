@@ -1,0 +1,7 @@
+{
+  "chunk_id": "f8876d",
+  "wall_time_seconds": 0.177626208,
+  "exit_code": 0,
+  "original_token_count": 73,
+  "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex\",\"sourceFiles\":7,\"frozenBytes\":8316,\"frozenSha256\":\"2c4491d25490a2464f82fa1f16f3e79f4724fd5f7a1835a98b83b0e658cbacf8\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+}

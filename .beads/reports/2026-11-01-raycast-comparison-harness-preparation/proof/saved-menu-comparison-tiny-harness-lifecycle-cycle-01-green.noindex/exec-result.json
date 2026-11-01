@@ -1,0 +1,7 @@
+{
+  "chunk_id": "c2c476",
+  "wall_time_seconds": 0.000005792,
+  "exit_code": 0,
+  "original_token_count": 93,
+  "output": "✔ tiny harness disposal rejects while setup is paused at its first module load (7.787208ms)\nℹ Runs the extracted source body with fake ports only; this is not public harness, actual filesystem, IPC, native, resource, clock, or cleanup-authority proof.\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 45.438834\n"
+}

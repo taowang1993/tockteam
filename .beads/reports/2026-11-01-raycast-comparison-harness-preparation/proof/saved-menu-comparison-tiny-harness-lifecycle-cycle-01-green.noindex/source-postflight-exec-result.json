@@ -1,0 +1,7 @@
+{
+  "chunk_id": "8ab2ce",
+  "wall_time_seconds": 0.013219083,
+  "exit_code": 0,
+  "original_token_count": 180,
+  "output": "{\"sourceFilesRechecked\":7,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"tests\":1,\"pass\":1,\"fail\":0,\"behaviourFailures\":0,\"fixtureSetupFailures\":0,\"controlledActualSourceBodyExercised\":true,\"activeDisposeExplicitlyRejected\":true,\"fakeRestoreCallsBeforeSetupSettled\":0,\"fakeRemoveCallsBeforeSetupSettled\":0,\"fakeMapUnchangedBeforeSetupSettled\":true,\"originalSetupRejectionIdentityPreserved\":true,\"finalFakeCleanupAfterSetupSettled\":true,\"actualApplicationModuleImported\":false,\"actualFilesystemFixtureCreated\":false,\"actualComparisonChildCreated\":false,\"actualComparisonIpcExercised\":false,\"fakePathsAndIdentifiersNotQueriedThroughOs\":true,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

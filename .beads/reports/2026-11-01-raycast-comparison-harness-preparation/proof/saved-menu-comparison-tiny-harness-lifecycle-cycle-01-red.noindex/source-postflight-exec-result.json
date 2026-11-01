@@ -1,0 +1,7 @@
+{
+  "chunk_id": "c72d87",
+  "wall_time_seconds": 0.028828125,
+  "exit_code": 0,
+  "original_token_count": 171,
+  "output": "{\"sourceFilesRechecked\":7,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"tests\":1,\"pass\":0,\"fail\":1,\"behaviourFailures\":1,\"fixtureSetupFailures\":0,\"controlledActualSourceBodyExercised\":true,\"activeDisposeUnexpectedlyFulfilled\":true,\"fakeRestoreCallsBeforeSetupSettled\":1,\"fakeRemoveCallsBeforeSetupSettled\":1,\"fakeMapChangedBeforeSetupSettled\":true,\"finalFakeCleanupVerifiedBeforeFailureOracle\":true,\"actualApplicationModuleImported\":false,\"actualFilesystemFixtureCreated\":false,\"actualComparisonChildCreated\":false,\"actualComparisonIpcExercised\":false,\"fakePathsAndIdentifiersNotQueriedThroughOs\":true,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-harness-preparation-evidence",
+  "sourceHead": "c7498be137acd4165ef904db46d8e3daba71e67b",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "ledgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "artifactIdentityPolicy": "Content digests; original identities remain in frozen proof records",
+  "artifacts": [
+    {
+      "path": "audit-program.txt",
+      "bytes": 46570,
+      "sha256": "c20378737ef22ff6cf025e8eda6f9cb0795cd30a8846d4e0518145be432e1ce6"
+    },
+    {
+      "path": "baseline-review.md",
+      "bytes": 4301,
+      "sha256": "324ed3b8256afb424ecb6696dd110fed59de3176f3778c73ef7570ffee64c748"
+    },
+    {
+      "path": "ipc-fixture-draft-01.txt",
+      "bytes": 15010,
+      "sha256": "88a0a3d64022cadcf108121d002a19fcc46d9e4757aaccd90f6f3d5067f318a4"
+    },
+    {
+      "path": "ipc-test-draft-01.txt",
+      "bytes": 5631,
+      "sha256": "359dd9d254f022bc9af15163d10ca371b5c73a986900c23ee7b1ad456c52d5c2"
+    },
+    {
+      "path": "ipc-test-draft-02.txt",
+      "bytes": 5281,
+      "sha256": "b11607d6013f9d44d0e7d1a307195978d88bba04b099677f7d7a10d73b55f52d"
+    },
+    {
+      "path": "lifecycle-review.md",
+      "bytes": 4482,
+      "sha256": "8da802e6a8cb7f3c48edebfeb7e7d8e6821189b20f7bffd3bb2579ce0bbc2ef1"
+    },
+    {
+      "path": "lifecycle-test-draft-01.txt",
+      "bytes": 14883,
+      "sha256": "9a8a228dc06016d67d99228e277bb46ca94e47ec7655bf72eaec20894d702f77"
+    },
+    {
+      "path": "module-draft-01.txt",
+      "bytes": 17556,
+      "sha256": "406e78fcd120a3e53553c68279f9e5d599038b7dd2c544ac0d5fff55ac8b3835"
+    },
+    {
+      "path": "operations.json",
+      "bytes": 37851,
+      "sha256": "4016f902bedd01eb4dd6690ab5795d6a4af05d0be7318a7382e0c65015d748de"
+    },
+    {
+      "path": "package-import-checked.json",
+      "bytes": 49748,
+      "sha256": "f07c312ff29eaba619f329cbfb0b5a6bec830e2a517336be936c91f9697caf3a"
+    },
+    {
+      "path": "package-import-inventory.json",
+      "bytes": 20708,
+      "sha256": "e409971fd8a409af4f765f8ab565b17355a2846893ef4c1243c375f1c752f188"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 2623,
+      "sha256": "77b1f1f584da27693dcb5ebf70ba6eab9f0edc8e5f940c2eb8937bc1bf667dd6"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/exec-result.json",
+      "bytes": 23236,
+      "sha256": "db801ab1b231a5793d5163ab1fa63f9ce92d40dac6b23458083ed60676d279ea"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 1308,
+      "sha256": "f393b96f79cb8ac21023c06ca171663c20c2b9ca94e9ee599d96c4add353af1c"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 427,
+      "sha256": "1bb71c13dc00fc5c80a9d9d812d6d1b3fee2d903414c0f778159aef6754925ae"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/freeze-saved-menu-comparison-harness-ipc-proof.mjs",
+      "bytes": 10872,
+      "sha256": "973c6e7041754c9cde833f9d4abb53da4c425f7d290f9057258fbe8fb87665f4"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/frozen.json",
+      "bytes": 21291,
+      "sha256": "bbc8e0b07fb49fc78f9c37d04540abfd2df2e5e1c2dadb78efe00dc41427043b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-assessment.mjs",
+      "bytes": 4094,
+      "sha256": "d3cab0b7ed13af4ecfd43f17f1ebf32b5e330311d9610ee62f2a86d1d21fe57f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-checkpoints.mjs",
+      "bytes": 10539,
+      "sha256": "37265a5af14aa763675d17a79496ef7dff7bd3d2a2c65089776d19953b3b6ff5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-collector.mjs",
+      "bytes": 7899,
+      "sha256": "af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-dispatch.mjs",
+      "bytes": 893,
+      "sha256": "af2fe5f0f9320bfdd65acc7a1a3ee38aadcd9bfa19dc5a4710e416802debbcbd"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-harness-ipc-child.mjs",
+      "bytes": 7658,
+      "sha256": "7a4c9ed9168b4aa88ef61fb4bd46405f05b33ebd46ba51bf3654bd6c13ff519d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-harness-ipc-contract.md",
+      "bytes": 4655,
+      "sha256": "49b602c2351a19c8ada7defb073ecb96077134832fd9dd43523c8678be65290f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-harness-ipc-fixture.mjs",
+      "bytes": 15351,
+      "sha256": "e3523bfc395a791a6e239be4589b9ff0e1ed80eefb5627ef38f0fd8a4fd51af3"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-harness-ipc-launch-review-01.md",
+      "bytes": 5670,
+      "sha256": "01b654d68ad57e9aa3eb6b9b300d4356b92b76caf405c09bf99cd92e4108f699"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-harness-ipc.test.mjs",
+      "bytes": 5272,
+      "sha256": "b2844d0ee29930849fa380f691a848fd536b005fe3012496a14a98c336c5063a"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-comparison-worker.mjs",
+      "bytes": 2556,
+      "sha256": "450fa5b54401cc7f04f8a3378213918f082b0eb812918595c21fc18bb658370a"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-fixture-fs-hooks.mjs",
+      "bytes": 6072,
+      "sha256": "8be917305d02682c7610be66499c19b45e5bc8466eebb928983c83c000356356"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-fixture-mutation-witness.mjs",
+      "bytes": 42188,
+      "sha256": "8608f130427cb9a0e647f02a8f3c1acccbd9e87194c17c03e15f950846010bf1"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-assessment.mjs",
+      "bytes": 6852,
+      "sha256": "c8149831f58e681ec2d4c9b5a1eb67902ae9bc15e7c949281788086b66b053bb"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-collect.mjs",
+      "bytes": 16446,
+      "sha256": "cacea59a3d3a457b7b0319c0b14bc5ac7736e3012b6bedfe24ba73249c463ac1"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-snapshot-port-promises.mjs",
+      "bytes": 1444,
+      "sha256": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-snapshot-progress-writer.mjs",
+      "bytes": 4018,
+      "sha256": "438c1f4891775cf8111bf2b55620a8db4d051531436405fe585cfbcb945bba0d"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-snapshot-progress.mjs",
+      "bytes": 2285,
+      "sha256": "8e3e4a9bfcbd63e15bedec1e25c36da9c398d51824c54ff1a69b89591f3a8d2e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-snapshot-resources.mjs",
+      "bytes": 4479,
+      "sha256": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-worker-progress-ipc-fixture.mjs",
+      "bytes": 8231,
+      "sha256": "80d4b97284a45e1924ef0c4cd39c1e2eb70b16cf98a9a65e99f5172df3145223"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-worker-progress-parent-port.mjs",
+      "bytes": 5752,
+      "sha256": "3785b076596f4b1f7de495ed745eac6ffc5c8ac3ae4357cecb50897ad895fc74"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/saved-menu-worker-progress.mjs",
+      "bytes": 15105,
+      "sha256": "0fcfe9e4254b71ae6924cf5921f48dbac286ff4e97696dd4bf1aaeaab3e28fd5"
+    },
+    {
+      "path": "proof/saved-menu-comparison-harness-ipc-cycle-01-red.noindex/source-postflight-exec-result.json",
+      "bytes": 712,
+      "sha256": "33e3db02e3227f7b96a2d96dd0f174078631e216ed455a0c0176c755bc05a6b8"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/SHA256SUMS",
+      "bytes": 915,
+      "sha256": "0ad7e9261231feb25317be35f605cb880c560ad94e3d82f017efd444b119dd67"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/exec-result.json",
+      "bytes": 507,
+      "sha256": "162f92349912250d84ceef0b6e168a7e9b81f78a907498b1e2219e38a47d2f7b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 637,
+      "sha256": "6c10bddc634f210a43f43d401ed7d8070eafb8c3b825ce07d8f1135f1c51bb97"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 438,
+      "sha256": "fb376d5db1dab51a5eabdd6a9160b31cf579845265e079a85c666b3af7d07db0"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/freeze-saved-menu-comparison-tiny-harness-lifecycle-green-proof.mjs",
+      "bytes": 9105,
+      "sha256": "96c71be89115f511bf95d18120eb990cfdf8d783493e15bc455e8c2fa957b05f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/frozen.json",
+      "bytes": 8332,
+      "sha256": "1ecd9484c913e677fa6beb2e85ca0ef267b4871b1bb75242cbfe1aa343babd3f"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/saved-menu-comparison-tiny-harness-lifecycle-contract.md",
+      "bytes": 4344,
+      "sha256": "82e6f339bd1550119cb7d77e96b2b5cf23f87f3d229cc3343348fd54989af8ce"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/saved-menu-comparison-tiny-harness-lifecycle-launch-review-02.md",
+      "bytes": 5823,
+      "sha256": "f7366d447a4ff6762850790617989483bc3c0e381bb0c8ce0d85dc2a4e402046"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/saved-menu-comparison-tiny-harness-lifecycle.test.mjs",
+      "bytes": 14897,
+      "sha256": "ef3d8452e5ba7a6cabd49fdc2b9a9586f31a5adb0eefe10453c9c22a0160724e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/saved-menu-comparison-tiny-harness-source-review.md",
+      "bytes": 4308,
+      "sha256": "b7208138c7388013a3ac3f3d0d79842505bb2c6b864891ad79330aca70343705"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/saved-menu-comparison-tiny-harness.mjs",
+      "bytes": 18263,
+      "sha256": "cbee6636bb9bd05d68c7c440f4c0e9acd778d2c3ca6b6ac38f6aa8c8adcc89d2"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-green.noindex/source-postflight-exec-result.json",
+      "bytes": 892,
+      "sha256": "3845cb164e0fc9827acd1b9c29c31ca099bfe91033247fcb783d483d29589043"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/EXTERNAL-SHA256SUMS",
+      "bytes": 143,
+      "sha256": "9d5120d47d78aa9d449f8d1f291a739f52ebd9ecfbc9d5ca0f390f068e3e5291"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/SHA256SUMS",
+      "bytes": 909,
+      "sha256": "954e54eeef50b4281caffeb54649cc74f479ab296448a51f374b1c30a5729dca"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/exec-result.json",
+      "bytes": 2179,
+      "sha256": "5dd3ed48591b89e5d83a8fa78b5d79a16ea71a033155efac8970642347240dbb"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 631,
+      "sha256": "1640d36f21933ff40be1d3723e3b9c7147e0cf2279704c1526a0f38afa85a015"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 436,
+      "sha256": "badf1f4b83c117cf105fcec880722c915186cff71e71219f0ac3733c242ab927"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/freeze-saved-menu-comparison-tiny-harness-lifecycle-proof.mjs",
+      "bytes": 9107,
+      "sha256": "c0698d86e779c8474175fb0c3548c90e6e26963bfcc5f2a36ecec018c02f391c"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/frozen.json",
+      "bytes": 8316,
+      "sha256": "2c4491d25490a2464f82fa1f16f3e79f4724fd5f7a1835a98b83b0e658cbacf8"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/saved-menu-comparison-tiny-harness-lifecycle-contract.md",
+      "bytes": 4344,
+      "sha256": "82e6f339bd1550119cb7d77e96b2b5cf23f87f3d229cc3343348fd54989af8ce"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/saved-menu-comparison-tiny-harness-lifecycle-launch-review-01.md",
+      "bytes": 5969,
+      "sha256": "936e814d8c0dc968d14cb4a9062d4ad47c690176b653e51913241c6f17bd2838"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/saved-menu-comparison-tiny-harness-lifecycle.test.mjs",
+      "bytes": 14897,
+      "sha256": "ef3d8452e5ba7a6cabd49fdc2b9a9586f31a5adb0eefe10453c9c22a0160724e"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/saved-menu-comparison-tiny-harness-source-review.md",
+      "bytes": 4308,
+      "sha256": "b7208138c7388013a3ac3f3d0d79842505bb2c6b864891ad79330aca70343705"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/saved-menu-comparison-tiny-harness.mjs",
+      "bytes": 17642,
+      "sha256": "1ae26649aef9808c584a02ee4d7429f4ee591c0c54c3e8cb48278bd1bd83f517"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "proof/saved-menu-comparison-tiny-harness-lifecycle-cycle-01-red.noindex/source-postflight-exec-result.json",
+      "bytes": 854,
+      "sha256": "e8ef0441b149a55da1cde1e4c3f3da4a0f40c489bbc9f537805b660e97ca76c0"
+    },
+    {
+      "path": "public-import-checked.json",
+      "bytes": 65144,
+      "sha256": "b1da38fe61fe8a37143dd8762ad4b3b942213e490722215f99b770b06f392c47"
+    },
+    {
+      "path": "public-import-inventory.json",
+      "bytes": 60650,
+      "sha256": "5ad27b8148bd62cba27089a949102a24ae63cbe4d994b3137d5e99f558e40a98"
+    },
+    {
+      "path": "report.md",
+      "bytes": 4601,
+      "sha256": "7caae45e3b1cea63d6e5230ec5f23eb93827ffa24020937c90d6730998dc2951"
+    }
+  ],
+  "fullGoalComplete": false
+}
