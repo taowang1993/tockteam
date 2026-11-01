@@ -1,0 +1,115 @@
+{
+  "findings": {
+    "counts": {
+      "currentFreshDisposalSource": 0,
+      "currentProduct": 0,
+      "historicalFreshDisposalP2": 0
+    },
+    "coverageNote": {
+      "severity": "nonblocking",
+      "text": "The primary test checks repeat-call object identity and the final no-fixture snapshot, but does not directly assert the returned object's two false fields or Object.isFrozen(first). The source implements both values and freezes the object; this is a test assertion opportunity, not an observed implementation defect."
+    },
+    "currentFindings": []
+  },
+  "kind": "saved-menu-comparison-full-fresh-disposal-source-review",
+  "limits": [
+    "This confirms fresh disposal only. It does not validate disposal during active work, setup failure, fixture cleanup, witness integration, full recipe composition, or full lifecycle behavior.",
+    "The aggregate's earlier private helper tests do not expand this review's fresh-disposal scope; no full builder or product code was imported or invoked.",
+    "The aggregate's 19/19 result is saved evidence; the reviewer did not execute tests. The task and full goal remain open."
+  ],
+  "release": {
+    "launchOrFullGoalApproval": false,
+    "sourceReviewLeaseReleased": true
+  },
+  "reviewDate": "2026-11-02",
+  "reviewReferencesApplied": [
+    {
+      "assessment": "The fresh-only behavior is a small cached synchronous result and two derived snapshot fields; it does not introduce unnecessary cleanup machinery.",
+      "name": "Code Simplification Reference"
+    },
+    {
+      "assessment": "The new path only changes local state and returns a frozen record. It does not invoke captured work ports or acquire filesystem, fixture, process, or cleanup authority.",
+      "name": "Security and Hardening Reference"
+    },
+    {
+      "assessment": "The addition is constant-time and makes no workload or performance claim.",
+      "name": "Performance Optimization Reference"
+    }
+  ],
+  "reviewedFiles": {
+    "currentSource": {
+      "bytes": 3749,
+      "path": "work/saved-menu-comparison-full-harness.mjs",
+      "sha256": "08e087b6ec457994d2d7742f24b1fbb0aed85c0d16263e4848b46dfd34d14b75"
+    },
+    "priorSource": {
+      "bytes": 3435,
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-ports-checkpoint/proof/pure-ports-characterization/saved-menu-comparison-full-harness.mjs",
+      "sha256": "6b1521b6dbb5e59bfb2d28157c667703d4c2be897f64c0132b18785259b87212"
+    },
+    "test": {
+      "bytes": 1164,
+      "path": "work/saved-menu-comparison-full-lifecycle.test.mjs",
+      "sha256": "bb5d7fb21ea01c9262f22f23ab7616eae09a24a803c16ef740db3172415e0e88"
+    }
+  },
+  "savedEvidence": {
+    "aggregateFrozenJson": {
+      "bytes": 13340,
+      "sha256": "dd7756c9fb659cd64a294f39275d317cee37e17ea4161b89d3c8af3d4bb7a804"
+    },
+    "aggregateOriginalReturns": {
+      "aggregate": "e5dd63",
+      "bytes": 3892,
+      "external": "8c88e8",
+      "freeze": "05cfc3",
+      "path": "work/saved-menu-comparison-full-fresh-disposal-01-originals.json",
+      "sha256": "92c569930a5887e8b7fec6832be5ce226e604bee085d8aeb7fe3e5c3001b67da"
+    },
+    "aggregateResult": {
+      "asyncWarnings": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "failed": 0,
+      "passed": 19,
+      "skipped": 0,
+      "tests": 19,
+      "todo": 0
+    },
+    "aggregateRoot": "work/saved-menu-comparison-full-fresh-disposal-01.noindex",
+    "focusedFreshDisposalHistory": {
+      "green": {
+        "chunkId": "f52120",
+        "exitCode": 0,
+        "passed": 1,
+        "sameTestSha256": "bb5d7fb21ea01c9262f22f23ab7616eae09a24a803c16ef740db3172415e0e88",
+        "tests": 1
+      },
+      "red": {
+        "chunkId": "ee8e82",
+        "exitCode": 1,
+        "result": "The expected failure was the first phase assertion (undefined did not equal new); later assertions were not reached."
+      }
+    },
+    "postflight": {
+      "chunkId": "6e4eac",
+      "identityChecks": "21 proof leaves, 18 current inputs, runtime, ledger, and clean main were checked against full identities."
+    }
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "checkpoint": "fresh-disposal source delta only",
+    "producerOrTestRerun": false,
+    "repositoryOrSourceEdits": false,
+    "reviewerExecution": false,
+    "task310Status": "in_progress"
+  },
+  "sourceReview": {
+    "anchors": {
+      "implementation": "work/saved-menu-comparison-full-harness.mjs:59-77",
+      "test": "work/saved-menu-comparison-full-lifecycle.test.mjs:5-28"
+    },
+    "assessment": "The constructor remains preparation-only. Fresh dispose synchronously memoizes and returns one frozen {fixtureCreated:false,removed:false} value; repeat calls return the same object. The snapshot distinguishes new/disposed and keeps workActive, setupStarted, and fixtureCreated false. No setup, filesystem call, fixture removal, or work callback is added. Existing option/port capture is unchanged.",
+    "deltaBytes": 314
+  }
+}

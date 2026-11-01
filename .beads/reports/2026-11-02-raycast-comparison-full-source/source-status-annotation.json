@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "full-composition-source-status-annotation",
+  "priorPostflightReturn": {
+    "chunk_id": "0f959d",
+    "wall_time_seconds": 0.122512167,
+    "exit_code": 0,
+    "original_token_count": 307,
+    "output": "{\"proofLeaves\":39,\"primaryIdentical\":true,\"currentSourceSha256\":\"6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad\",\"greenTests\":1,\"greenPass\":1,\"deferredInterfaceAndFreshDisposalAssertionsExecuted\":true,\"originals\":{\"name\":\"saved-menu-comparison-full-composition-green-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-green-01-originals.json\",\"bytes\":2330,\"sha256\":\"57ab5721524ac5226cd2321ac7f913d7217a62bf0ecd137343bf4b37adc880ad\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624335\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2330\",\"mtimeNs\":\"1793556299576331115\",\"ctimeNs\":\"1793556299576331115\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-composition-cycle-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-cycle-01-inventory.json\",\"bytes\":21321,\"sha256\":\"85af2e9384bb113b68f52a08cec56b14e2d8685c4651b858a91e5b438c874eef\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624336\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"21321\",\"mtimeNs\":\"1793556299581482402\",\"ctimeNs\":\"1793556299581482402\"}},\"setupImplemented\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+  },
+  "priorInventory": {
+    "name": "saved-menu-comparison-full-composition-cycle-01-inventory.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-cycle-01-inventory.json",
+    "bytes": 21321,
+    "sha256": "85af2e9384bb113b68f52a08cec56b14e2d8685c4651b858a91e5b438c874eef",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521624336",
+      "uid": "501",
+      "mode": "33152",
+      "size": "21321",
+      "mtimeNs": "1793556299581482402",
+      "ctimeNs": "1793556299581482402"
+    }
+  },
+  "correction": {
+    "field": "setupImplemented",
+    "recorded": false,
+    "classification": "Inherited postflight-template annotation; source implementation and runtime invocation are distinct.",
+    "deferredSetupSourceImplemented": true,
+    "setupInvoked": false,
+    "fullBuilderImported": false,
+    "fixtureCreated": false,
+    "proofOutcomeChanged": false
+  },
+  "sourcePins": {
+    "main": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-harness.mjs",
+      "bytes": 5400,
+      "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521616751",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5400",
+        "mtimeNs": "1793556107330283268",
+        "ctimeNs": "1793556107330283268"
+      },
+      "syntaxPassed": true,
+      "mainModuleImported": false,
+      "setupInvoked": false,
+      "fullBuilderImported": false,
+      "fixtureCreated": false,
+      "fullGoalComplete": false
+    },
+    "owner": {
+      "name": "saved-menu-comparison-full-fixture-owner.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15440,
+      "sha256": "80c080ed91e407914886692182e0817fff93dfcc512ac4afe347cc3fb8e5221f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521623061",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15440",
+        "mtimeNs": "1793555895023524112",
+        "ctimeNs": "1793555895023524112"
+      }
+    },
+    "sourceReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-owner-source-review.json",
+      "bytes": 7216,
+      "sha256": "98b8a1a1d5f4a464e539c766d738b9f4de4ccbc3d15124c391c3e00e4757c111",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521623894",
+        "uid": "501",
+        "mode": "33152",
+        "size": "7216",
+        "mtimeNs": "1793555966543116592",
+        "ctimeNs": "1793555966543116592"
+      }
+    }
+  },
+  "originalPostflightAndInventoryPreserved": true,
+  "fullGoalComplete": false
+}

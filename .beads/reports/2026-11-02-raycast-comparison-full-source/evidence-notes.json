@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "kind": "full-composition-source-evidence-notes",
+  "currentSource": {
+    "main": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-harness.mjs",
+      "bytes": 5400,
+      "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521616751",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5400",
+        "mtimeNs": "1793556107330283268",
+        "ctimeNs": "1793556107330283268"
+      },
+      "syntaxPassed": true,
+      "mainModuleImported": false,
+      "setupInvoked": false,
+      "fullBuilderImported": false,
+      "fixtureCreated": false,
+      "fullGoalComplete": false
+    },
+    "owner": {
+      "name": "saved-menu-comparison-full-fixture-owner.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15440,
+      "sha256": "80c080ed91e407914886692182e0817fff93dfcc512ac4afe347cc3fb8e5221f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521623061",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15440",
+        "mtimeNs": "1793555895023524112",
+        "ctimeNs": "1793555895023524112"
+      }
+    },
+    "recipe": {
+      "name": "saved-menu-comparison-full-recipe-01.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-recipe-01.mjs",
+      "bytes": 14453,
+      "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521623085",
+        "uid": "501",
+        "mode": "33152",
+        "size": "14453",
+        "mtimeNs": "1793555125626906455",
+        "ctimeNs": "1793555125626906455"
+      }
+    }
+  },
+  "status": {
+    "setupSourceImplemented": true,
+    "setupInvoked": false,
+    "fullRecipeModuleImported": false,
+    "publicTypeScriptModulesImported": false,
+    "fixtureCreated": false,
+    "nativeHashAddonLoaded": false,
+    "hostResourcesOrBenchmarkClockRead": false,
+    "performanceMeasured": false,
+    "fullFixtureLaunchApproved": false,
+    "fullGoalComplete": false
+  },
+  "corrections": [
+    {
+      "kind": "legacy-postflight-annotation",
+      "record": {
+        "name": "saved-menu-comparison-full-composition-status-annotation-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-status-annotation-01.json",
+        "bytes": 4318,
+        "sha256": "7ba8d9c32f718cb7a75db74ae33a94708e2c4bccaf443b7c3b66cc81337f36f5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521624364",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4318",
+          "mtimeNs": "1793556343262521111",
+          "ctimeNs": "1793556343262521111"
+        }
+      },
+      "note": "The original 0f959d postflight and its inventory retain setupImplemented=false from an older template. The explicit current source/runtime distinction is setupSourceImplemented=true and setupInvoked=false. No test outcome or original native return was changed."
+    },
+    {
+      "kind": "review-prose-baseline-byte-label",
+      "review": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-result-review.json",
+        "bytes": 8221,
+        "sha256": "468ab32a73df7a9395ef9eb9af2fe568cf50a98b03876767d8ce41e00fb42f3a",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521624654",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8221",
+          "mtimeNs": "1793556744046308681",
+          "ctimeNs": "1793556744046308681"
+        }
+      },
+      "note": "The review's main_delta prose calls the preserved preparation-only baseline 5,400 bytes. The prior main is 5,510 bytes with SHA-256 37d6aa75a158f4cfca03fe52b95343c7822e4a57c034a9213ab7a754d397d566; the connected current main is 5,400 bytes with SHA-256 6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad. Reviewed hashes, source diff, and result joins are unaffected; the original review is preserved."
+    },
+    {
+      "kind": "withdrawn-review-import-target-reading",
+      "verification": {
+        "chunk_id": "be5788",
+        "wall_time_seconds": 0.000006542,
+        "exit_code": 0,
+        "original_token_count": 183,
+        "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs\",\"sha256\":\"6abb9a524f120e8875f9fc9de1ab41a8be3de6fb8281bf559fd1c043cb545668\",\"matchingLines\":[{\"line\":7,\"text\":\"import { createSavedMenuComparisonHarness } from './saved-menu-comparison-harness.mjs'\"},{\"line\":148,\"text\":\"    state.comparison = createSavedMenuComparisonHarness({\"}]}\n{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness.mjs\",\"sha256\":\"02e56fdf205f3895852e05ea5ccd95fad6e5b9d3f4a6cedc5e02ee05f54b2cda\",\"matchingLines\":[{\"line\":35,\"text\":\"export function createSavedMenuComparisonHarness({ originalCatalog, createDerivedCatalog, createOriginalMenus, createDerivedMenus,\"}]}\n"
+      },
+      "note": "The proposed missing-export concern was withdrawn after verifying owner line 7 targets saved-menu-comparison-harness.mjs (02e56fdf), which exports createSavedMenuComparisonHarness at line 35. It never targeted the similarly named full-harness module; no source change was made for this concern."
+    }
+  ],
+  "interpretations": [
+    {
+      "field": "sourcePreparationOnly",
+      "note": "The constant exposed by this research API is a legacy source-artifact marker and is not a live execution-status guarantee. Use setupStarted, fullBuilderImportAttempted/fullBuilderImported, and fixtureCreated for runtime status. Retire or rename the marker before any real full-fixture launch."
+    }
+  ],
+  "sourceRefinements": {
+    "ownerDraftsPreserved": [
+      {
+        "name": "saved-menu-comparison-full-fixture-owner-draft-01.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-draft-01.txt",
+        "bytes": 15615,
+        "sha256": "6abb9a524f120e8875f9fc9de1ab41a8be3de6fb8281bf559fd1c043cb545668",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521623547",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15615",
+          "mtimeNs": "1793555764405043780",
+          "ctimeNs": "1793555764405043780"
+        }
+      },
+      {
+        "name": "saved-menu-comparison-full-fixture-owner-draft-02.txt",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner-draft-02.txt",
+        "bytes": 15504,
+        "sha256": "2c6dda2a9b70e2f5f3914c4a80c841097a40ff185755a5cafb2ad7ac95063f9e",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521623583",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15504",
+          "mtimeNs": "1793555895019097188",
+          "ctimeNs": "1793555895019097188"
+        }
+      }
+    ],
+    "fixedBeforeFirstOwnerImport": [
+      "Removed nested owner identity checks from the callback already surrounded by the unchanged recipe's own guards; owner checks at separate boundaries and witness guards remain.",
+      "Removed the redundant post-seal full-root recapture and the redundant pre-removal recapture; the witness's latest complete receipt/seal and trusted remover's full validation remain."
+    ],
+    "measuredSpeedupClaimed": false
+  },
+  "unexecutedTestRefinement": {
+    "draft": {
+      "name": "saved-menu-comparison-full-work-lifetime-boundaries-draft-01.txt",
+      "bytes": 9038,
+      "sha256": "eca7175ae16051c0cdce672d8951ae5162ce8344bde7468e318ffd6dd9a0bed3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521622495",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9038",
+        "mtimeNs": "1793554404291795528",
+        "ctimeNs": "1793554404291795528"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-boundaries-draft-01.txt"
+    },
+    "accepted": {
+      "name": "saved-menu-comparison-full-work-lifetime-boundaries.test.mjs",
+      "bytes": 10005,
+      "sha256": "08f2ac8031b3b9fe2101a74260f77116bb53f9af0ca28c297fa6ba35ee64d16d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521622356",
+        "uid": "501",
+        "mode": "33152",
+        "size": "10005",
+        "mtimeNs": "1793554404296464481",
+        "ctimeNs": "1793554404296464481"
+      },
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-boundaries.test.mjs"
+    },
+    "notes": "Before first execution, use explicit entered promises instead of incidental microtask-count assumptions; include nonfunction arguments and preparation-failure cases. The original draft was never run. The agent reported a summary-print typo after write/readback, with separate bounded readback confirming both pins; this is not a native test or producer failure."
+  },
+  "reviewOrchestrationNote": "The reviewer reported a btoa error before tool dispatch while preparing its owner note; no file write or native tool call occurred. This is retained as agent-reported context, not a fabricated native return.",
+  "knownDependencyRevalidation": {
+    "name": "saved-menu-comparison-full-known-dependencies-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-known-dependencies-01.json",
+    "bytes": 4123,
+    "sha256": "b10d727ebc409d8cee0f57a2d9b611c7df25ee711d3a198c243767b188deb3e0",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521624825",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4123",
+      "mtimeNs": "1793556933332606724",
+      "ctimeNs": "1793556933332606724"
+    }
+  },
+  "dependencyLimits": {
+    "knownPriorFileIdentitiesMatched": true,
+    "completeRuntimeClosureClaimed": false,
+    "packageOriginAuthenticationEstablished": false,
+    "fullLaunchReviewStillRequired": true
+  },
+  "finalPureAggregate": {
+    "nativeReturn": {
+      "chunk_id": "fd28b4",
+      "wall_time_seconds": 0.024989083,
+      "exit_code": 0,
+      "original_token_count": 625,
+      "output": "✔ The full harness rejects a measurement accessor before invoking any port (0.518375ms)\n✔ The full composition exposes deferred work and can dispose before setup without acquiring a fixture (0.950292ms)\n✔ rejects non-object and non-plain options (0.566958ms)\n✔ rejects an options Proxy without triggering its traps (0.13225ms)\n✔ requires an own data digestJobs property without evaluating accessors (0.380125ms)\n✔ rejects a digest function Proxy without invoking traps or the function (0.08125ms)\n✔ rejects generator and async-generator digests, including bound variants (0.139334ms)\n✔ rejects a bound async digest function (0.134208ms)\n✔ accepts ordinary digest functions on plain and null-prototype options without invoking callbacks (0.310917ms)\n✔ The full-recipe harness rejects an asynchronous digest port before invoking work (0.454625ms)\n✔ A fresh full harness can be disposed without starting setup or invoking work controls (0.746041ms)\n✔ preparation owns work until settlement and cannot be replayed (0.761208ms)\n✔ working holds ownership, blocks overlapping operations, and restores ready state (0.128042ms)\n✔ rejects malformed operations before phase changes and accepts bound async functions (0.217208ms)\n✔ preserves falsy preparation, work, and cleanup failures and caches failed disposal (0.312625ms)\n✔ disposal blocks work and reentry, then returns its cached Promise and value (0.165375ms)\n✔ A pure full lifetime permits cleanup after a falsy work failure and blocks re-entry (1.139625ms)\n✔ captures valid plain and null-prototype options without invoking business callbacks (0.982584ms)\n✔ retains captured callback values, receivers, and argument identities after mutation (0.296084ms)\n✔ preserves digest return identity and the exact thrown reason (0.113167ms)\n✔ returns the supplied measurement Promise and preserves synchronous error identity (0.106709ms)\n✔ all work ports run while owned and reject after ownership ends (0.27475ms)\n✔ requires boolean owner results without invoking business callbacks or thenable getters (0.3425ms)\n✔ observes and rejects a rejected Promise from a synchronous owner reader (0.197458ms)\n✔ rejects malformed measurement, owner, and control ports without running getters or traps (0.185791ms)\n✔ Full comparison backends refuse work before the owner becomes active (0.912125ms)\nℹ tests 26\nℹ suites 0\nℹ pass 26\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 123.078459\n"
+    },
+    "postflight": {
+      "chunk_id": "8d330e",
+      "wall_time_seconds": 0.062427583,
+      "exit_code": 0,
+      "original_token_count": 306,
+      "output": "{\"proofLeaves\":31,\"sourceCopiesAndOriginalsMatched\":28,\"tests\":26,\"pass\":26,\"fail\":0,\"noAsyncWarnings\":true,\"originals\":{\"name\":\"saved-menu-comparison-full-composition-characterization-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-characterization-01-originals.json\",\"bytes\":5098,\"sha256\":\"d915a893af098678699999ca745072fdf706cc80ea3cd5fd924310041b1a8cd7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624472\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5098\",\"mtimeNs\":\"1793556439914773801\",\"ctimeNs\":\"1793556439914773801\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-composition-characterization-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-characterization-01-inventory.json\",\"bytes\":20386,\"sha256\":\"265f40ad7a936d660f12c2ef390759434c19813f84670842c1864f7a7270281f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624473\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"20386\",\"mtimeNs\":\"1793556439919777549\",\"ctimeNs\":\"1793556439919777549\"}},\"sourceCompositionImplemented\":true,\"setupInvoked\":false,\"setupSourceImplemented\":true,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+    },
+    "tests": 26,
+    "pass": 26,
+    "fail": 0
+  },
+  "allThreeReviewReferencesApplied": true
+}

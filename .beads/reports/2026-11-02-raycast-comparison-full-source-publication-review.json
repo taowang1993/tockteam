@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "kind": "full-source-publication-review",
+  "reviewedAt": "2026-11-02",
+  "sourcePublicationAccepted": true,
+  "currentFindings": [],
+  "currentProductFindings": [],
+  "referencesApplied": [
+    {
+      "name": "Code Simplification Reference",
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md"
+    },
+    {
+      "name": "Security and Hardening Reference",
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md"
+    },
+    {
+      "name": "Performance Optimization Reference",
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    }
+  ],
+  "reviewedInputs": [
+    {
+      "role": "archive-evidence",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/evidence.json",
+      "bytes": 34662,
+      "sha256": "e04d9255f23de9eeed112765965aea80a78346f6c80086f0b7d26dacc7ef1285"
+    },
+    {
+      "role": "archive-checksums",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/SHA256SUMS",
+      "bytes": 26609,
+      "sha256": "868b192425ee2c8f7170092918b1881134cbfb527bd874eec7064a157c364900"
+    },
+    {
+      "role": "publication-checks-sidecar",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source-checks.json",
+      "bytes": 222186,
+      "sha256": "9702d0ea846ba14cacc75cd4b9899e894977f2405e17ab97c3f15f2b6af8a1b1"
+    },
+    {
+      "role": "published-report",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/report.md",
+      "bytes": 6181,
+      "sha256": "d417a2a8d5234f22ffd977ff1e598c5a51516bb6148d0da628803881251a3367"
+    },
+    {
+      "role": "publisher-source",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/publish-saved-menu-comparison-full-source-01.mjs",
+      "bytes": 19685,
+      "sha256": "b5844db9a4f43433912c6882460c3972fc50f2f007425664d044aaf70d0184ec"
+    },
+    {
+      "role": "portable-verifier-source",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/verify-saved-menu-comparison-full-source-01.mjs",
+      "bytes": 35121,
+      "sha256": "114cb4cd4bebcec69b595d53d2fd06b79b22e6f1016b078d8ca4bc696946b5b6"
+    },
+    {
+      "role": "supplement-registry",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-source-supplements-01.json",
+      "bytes": 13764,
+      "sha256": "8cd884ca7e9e3d704456defdf1cb7b3727385b7dd556cbab56385b6b85ff67a4"
+    },
+    {
+      "role": "accepted-prepublication-review",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-source-prepublication-review-02.json",
+      "bytes": 8968,
+      "sha256": "778dfdfe3aefc7854cfedc25e2ba31c97ce34564f44303999f1f1d619660f985"
+    },
+    {
+      "role": "reviewed-publication-caller",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/run-saved-menu-comparison-full-source-publication-02.mjs",
+      "bytes": 7506,
+      "sha256": "4594a1577f0e8fb9b5af2ef06a5e4207d666d2fa23933702f9e6ebadaf556dae"
+    },
+    {
+      "role": "prior-checkpoint-verifier",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/verify-saved-menu-comparison-full-ports-checkpoint-02.mjs",
+      "bytes": 17904,
+      "sha256": "9a80cf29e3e535a309fe9d6d8b4e63109dac5a7f2014d4a51fead8bef5264341"
+    },
+    {
+      "role": "pinned-custody-helper",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    }
+  ],
+  "assessment": {
+    "publicationPath": "Reviewed caller02 only; direct publisher invocation was not accepted.",
+    "checks": {
+      "archiveFiles": 209,
+      "artifacts": 207,
+      "proofRoots": 9,
+      "newProofLeaves": 178,
+      "newOriginalApiReturns": 36,
+      "priorArchiveFiles": 105,
+      "priorProofLeaves": 93,
+      "priorOriginalApiReturns": 32,
+      "combinedProofRoots": 17,
+      "combinedProofLeaves": 271,
+      "combinedOriginalApiReturns": 68,
+      "combinedProfileTests": 108,
+      "combinedPasses": 102,
+      "combinedControlledRed": 6,
+      "finalTests": 26,
+      "finalPasses": 26,
+      "checksumManifestEntries": 208,
+      "externalChecksumLinesOk": 208
+    },
+    "crossChecks": {
+      "sidecarCreatedFiles": 209,
+      "evidenceArtifactRows": 207,
+      "duplicateNames": 0,
+      "missingArtifactNames": 0,
+      "extraArtifactNames": 0,
+      "artifactSizeOrHashMismatches": 0,
+      "sidecarEvidenceAndChecksumPinsMatch": true,
+      "originalToolReturnsPreservedVerbatimInSidecar": true,
+      "publisherReturn": {
+        "chunk_id": "cff702",
+        "exit_code": 0
+      },
+      "externalChecksumReturn": {
+        "chunk_id": "d1eab5",
+        "exit_code": 0
+      },
+      "portableReturn": {
+        "chunk_id": "4e615c",
+        "exit_code": 0
+      }
+    },
+    "currentFindings": 0,
+    "currentProductFindings": 0,
+    "historicalPrivateSourceFindingsFixedBeforeImport": 2,
+    "historicalPublicationPrep": [
+      "Caller01 expected top-level review fields that were nested in review01; caller02 consumed the corrected review02 schema before dispatch.",
+      "Two earlier metadata-only API recovery events are preserved in the checks sidecar and were not producer or test failures."
+    ],
+    "reportAssessment": "The report accurately describes source preparation, test-history totals, fixed private findings, and the unresolved runtime boundaries. The portable check validates saved-byte and cross-record consistency; it does not establish source origin, live custody, or cleanup authority."
+  },
+  "blankEof": {
+    "present": true,
+    "count": 5,
+    "note": "These immutable archived copies end with two LF bytes. Preserve exact bytes; do not normalize whitespace.",
+    "exceptions": [
+      {
+        "path": "proof/composition-characterization/saved-menu-comparison-full-harness.mjs",
+        "bytes": 5400,
+        "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad"
+      },
+      {
+        "path": "proof/composition-interface-green/saved-menu-comparison-full-harness.mjs",
+        "bytes": 5400,
+        "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad"
+      },
+      {
+        "path": "proof/composition-interface-red/saved-menu-comparison-full-harness.mjs",
+        "bytes": 5510,
+        "sha256": "37d6aa75a158f4cfca03fe52b95343c7822e4a57c034a9213ab7a754d397d566"
+      },
+      {
+        "path": "proof/work-lifetime-characterization/saved-menu-comparison-full-harness.mjs",
+        "bytes": 5510,
+        "sha256": "37d6aa75a158f4cfca03fe52b95343c7822e4a57c034a9213ab7a754d397d566"
+      },
+      {
+        "path": "proof/work-lifetime-green/saved-menu-comparison-full-harness.mjs",
+        "bytes": 5510,
+        "sha256": "37d6aa75a158f4cfca03fe52b95343c7822e4a57c034a9213ab7a754d397d566"
+      }
+    ]
+  },
+  "scope": {
+    "sourcePreparationOnly": true,
+    "setupSourceImplemented": true,
+    "setupInvoked": false,
+    "fullBuilderImported": false,
+    "recipeImportedOrInvoked": false,
+    "fixtureCreated": false,
+    "nativeAddonLoaded": false,
+    "hostResourcesRead": false,
+    "performanceMeasured": false,
+    "completeRuntimeClosureClaimed": false,
+    "originAuthenticationEstablished": false,
+    "cleanupAuthorityEstablished": false,
+    "finiteSourcePreparationAcceptanceMet": true,
+    "fullGoalComplete": false,
+    "taskState": "Source preparation checkpoint is published; owned commit/export remains pending. Task .3.10 remains in progress; parent comparison, performance gate, and full goal remain open."
+  },
+  "publication": {
+    "root": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source",
+    "sourceHead": "4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c",
+    "productRecordPrefix": "e78",
+    "compatibilityLedgerPrefix": "09957",
+    "sidecarPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source-checks.json",
+    "noProducerOrApplicationExecutionInReview": true
+  }
+}

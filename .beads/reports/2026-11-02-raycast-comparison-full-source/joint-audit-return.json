@@ -1,0 +1,7 @@
+{
+  "chunk_id": "3be4f0",
+  "wall_time_seconds": 1.36994425,
+  "exit_code": 0,
+  "original_token_count": 255,
+  "output": "{\"sourceHead\":\"4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c\",\"newProfiles\":9,\"newProofLeaves\":178,\"newSerializedOriginalApiReturns\":36,\"priorCommittedFiles\":107,\"priorProofLeaves\":93,\"combinedProofLeaves\":271,\"combinedSerializedOriginalApiReturns\":68,\"combinedTests\":108,\"combinedPass\":102,\"combinedControlledRed\":6,\"finalTests\":26,\"finalPass\":26,\"currentOriginals\":36,\"summary\":{\"name\":\"saved-menu-comparison-full-source-joint-summary-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-source-joint-summary-01.json\",\"bytes\":34978,\"sha256\":\"90c7491f04a110d319da43ebe310ecc59f562851e2c5bf927db4760b2697fa98\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521625369\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"34978\",\"mtimeNs\":\"1793557589744549248\",\"ctimeNs\":\"1793557589744549248\"}},\"setupSourceImplemented\":true,\"setupInvoked\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"producerRerun\":false,\"workloadModulesImported\":false,\"fullFixtureLaunchApproved\":false,\"fullGoalComplete\":false}\n"
+}

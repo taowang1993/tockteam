@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+assert.equal(process.argv.length, 1)
+assert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))
+assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
+const helperName = 'saved-menu-snapshot-custody-prepare.mjs'
+const helperPath = join(work, helperName)
+const helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'
+const folderIdentity = () => {
+  assert.equal(realpathSync(work), work)
+  const stat = lstatSync(work, { bigint: true })
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)
+  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))
+}
+const bootstrapFolder = folderIdentity()
+function bootstrapHelper() {
+  assert.deepEqual(folderIdentity(), bootstrapFolder)
+  assert.equal(realpathSync(helperPath), helperPath)
+  const before = lstatSync(helperPath, { bigint: true })
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)
+  assert.equal(before.size, 12476n)
+  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  const errors = []
+  try {
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    const buffer = Buffer.alloc(12477)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(fd, buffer, total, buffer.length - total, null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)
+    assert.deepEqual(folderIdentity(), bootstrapFolder)
+  } catch (error) { errors.push(error) }
+  try { closeSync(fd) } catch (error) { errors.push(error) }
+  if (errors.length === 1) throw errors[0]
+  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })
+  return identity
+}
+const helperIdentity = bootstrapHelper()
+const { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)
+assert.deepEqual(bootstrapHelper(), helperIdentity)
+
+
+function saveNew(name, content) {
+ assert.ok(typeof name==='string'&&!name.includes('/')&&!name.includes('\n'))
+ const bytes=Buffer.from(content),path=join(work,name)
+ assert.ok(bytes.length<=65536);assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+ const pin=directoryPin(work),fd=openSync(path,'wx',0o600),errors=[]
+ let identity
+ try {writeFileSync(fd,bytes);fsyncSync(fd);identity=full(fstatSync(fd,{bigint:true}))}catch(error){errors.push(error)}
+ try{closeSync(fd)}catch(error){errors.push(error)}
+ if(errors.length===1)throw errors[0];if(errors.length>1)throw new AggregateError(errors,'Create and close failed',{cause:errors[0]})
+ const saved=checkedFile(path,65536);assert.ok(saved.content.equals(bytes));assert.deepEqual(saved.identity,identity)
+ assert.deepEqual(directoryPin(work),pin);assert.equal(Number(saved.identity.mode)&0o777,0o600)
+ return {name,path,bytes:saved.bytes,sha256:saved.sha256,identity:saved.identity}
+}
+
+const config={"sourceHead":"4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c","publicAudit":{"name":"saved-menu-comparison-harness-public-import-checked-v2.json","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-02.noindex/saved-menu-comparison-harness-public-import-checked-v2.json","bytes":50616,"sha256":"27eb4486968464b3104bda866944d66aa7dbcea7c021993ea6f67009d41a61ea","identity":{"dev":"16777234","ino":"521613960","uid":"501","mode":"33152","size":"50616","mtimeNs":"1793547658394490455","ctimeNs":"1793547658394490455"}},"packageAudit":{"name":"saved-menu-comparison-harness-package-import-checked.json","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-guarded-harness-ipc-resource-refusal-02.noindex/saved-menu-comparison-harness-package-import-checked.json","bytes":49748,"sha256":"f07c312ff29eaba619f329cbfb0b5a6bec830e2a517336be936c91f9697caf3a","identity":{"dev":"16777234","ino":"521613962","uid":"501","mode":"33152","size":"49748","mtimeNs":"1793547658400545553","ctimeNs":"1793547658400545553"}},"publicFormat":{"label":"repository public TypeScript","start":"/Users/taowang/projects/tockteam/src","nearest":{"path":"/Users/taowang/projects/tockteam/package.json","bytes":12397,"sha256":"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318","identity":{"dev":"16777234","ino":"443833219","uid":"501","mode":"33188","size":"12397","mtimeNs":"1792803285091196058","ctimeNs":"1792803285091196058"},"type":"module"},"absentCandidates":["/Users/taowang/projects/tockteam/src/package.json"]},"sourceInputs":{"name":"saved-menu-comparison-full-setup-source-inputs-02.json","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-source-inputs-02.json","bytes":4872,"sha256":"138cdb0fdd1fce5abdc901d2d819516ef7d6c9843fe4130c950dc97f2e86ca60","identity":{"dev":"16777234","ino":"521624078","uid":"501","mode":"33152","size":"4872","mtimeNs":"1793556042060473681","ctimeNs":"1793556042060473681"}},"main":{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-harness.mjs","bytes":5400,"sha256":"6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad","identity":{"dev":"16777234","ino":"521616751","uid":"501","mode":"33152","size":"5400","mtimeNs":"1793556107330283268","ctimeNs":"1793556107330283268"},"syntaxPassed":true,"mainModuleImported":false,"setupInvoked":false,"fullBuilderImported":false,"fixtureCreated":false,"fullGoalComplete":false},"owner":{"name":"saved-menu-comparison-full-fixture-owner.mjs","path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs","bytes":15440,"sha256":"80c080ed91e407914886692182e0817fff93dfcc512ac4afe347cc3fb8e5221f","identity":{"dev":"16777234","ino":"521623061","uid":"501","mode":"33152","size":"15440","mtimeNs":"1793555895023524112","ctimeNs":"1793555895023524112"}}};
+function pinned(p,bound=65536,retain=true){const f=checkedFile(p.path,bound,retain);assert.equal(f.bytes,p.bytes);assert.equal(f.sha256,p.sha256);assert.deepEqual(f.identity,p.identity);return f}
+const publicAudit=JSON.parse(pinned(config.publicAudit).content),packages=JSON.parse(pinned(config.packageAudit).content)
+assert.equal(publicAudit.files.length,131);assert.equal(packages.files.length,46);assert.equal(packages.aliases.length,14);assert.equal(packages.packageRoots.length,12);assert.equal(packages.resolutions.length,51)
+for(const row of [...publicAudit.files,...packages.files])pinned(row,1048576,false)
+for(const row of packages.aliases){assert.deepEqual(full(lstatSync(row.path,{bigint:true})),row.identity);assert.equal(realpathSync(row.path),row.canonicalRoot)}
+for(const row of packages.packageRoots)assert.deepEqual(directoryPin(row.root),row.pin)
+for(const path of config.publicFormat.absentCandidates)assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+const rootPackage=pinned(config.publicFormat.nearest),packageData=JSON.parse(rootPackage.content);assert.equal(packageData.type,'module')
+const cachePackage=join(repo,'.cache/package.json');assert.throws(()=>lstatSync(cachePackage),{code:'ENOENT'})
+for(const name of ['user-raycast-install.ts','user-raycast-catalog.ts','user-raycast-desktop-menus.ts','user-raycast-file-modes.ts'])assert.ok(publicAudit.files.some(row=>row.path===join(repo,'src',name)))
+const input=JSON.parse(pinned(config.sourceInputs).content)
+for(const row of [...input.templates,input.icon,input.emitter,input.savedState,input.recipe,config.main,config.owner])pinned(row,1048576,false)
+const savedState=pinned(input.savedState).content.toString('utf8');assert.equal(/\bimport\s*\(/u.test(savedState),false)
+assert.equal(execFileSync('/usr/bin/git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim(),config.sourceHead)
+assert.equal(execFileSync('/usr/bin/git',['status','--porcelain=v1','-z','--untracked-files=all'],{cwd:repo,encoding:'utf8'}),'')
+const record={schemaVersion:1,purpose:'full-comparison-known-source-dependency-revalidation',sourceHead:config.sourceHead,priorPublicAudit:config.publicAudit,priorPackageAudit:config.packageAudit,publicSourceFiles:131,packageFiles:46,aliases:14,packageRoots:12,recordedEntryAndLiteralResolutions:51,allRecordedFileHashesAndFullIdentitiesMatch:true,allRecordedAliasAndPackageRootsMatch:true,fullOwnerEntrypointsAndCanonicalFileModesIncluded:true,seedHelperHasNoDynamicImports:true,sourceInputs:config.sourceInputs,main:config.main,owner:config.owner,moduleFormat:{public:config.publicFormat,privateFuture:{start:join(repo,'.cache'),nearest:config.publicFormat.nearest,absentCandidates:[cachePackage],creatorMustKeepFutureRootAndPrivateSrcFreeOfUnrecordedPackageJson:true}},completeRuntimeClosureClaimed:false,packageOriginAuthenticationEstablished:false,sourceOrPackageModulesImported:false,setupInvoked:false,fixtureCreated:false,fullFixtureLaunchApproved:false,fullGoalComplete:false}
+console.log(JSON.stringify({pin:saveNew('saved-menu-comparison-full-known-dependencies-01.json',JSON.stringify(record)+'\n'),publicSourceFiles:131,packageFiles:46,aliases:14,packageRoots:12,recordedResolutions:51,recordedIdentitiesAllMatched:true,privateScopeType:'module',completeRuntimeClosureClaimed:false,fullFixtureLaunchApproved:false}));

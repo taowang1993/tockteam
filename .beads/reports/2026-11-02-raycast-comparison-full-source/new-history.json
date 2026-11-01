@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "kind": "full-comparison-source-original-api-history",
+  "sourceHead": "4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c",
+  "priorCheckpoint": {
+    "commit": "4985abff687bc2fd2bd8a8c0ec9fc9b854d9e50c",
+    "relativeRoot": ".beads/reports/2026-11-02-raycast-comparison-full-ports-checkpoint",
+    "history": {
+      "name": "pure-history.json",
+      "bytes": 31160,
+      "sha256": "bc1d0b2e044ea893a878958114b956956df813887e2411967d19b944535f36b6"
+    },
+    "profiles": 8,
+    "proofLeaves": 93,
+    "originalApiReturns": 32
+  },
+  "runs": [
+    {
+      "kind": "lifecycle-red",
+      "expected": {
+        "exit": 1,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      },
+      "freeze": {
+        "chunk_id": "b0cbc5",
+        "wall_time_seconds": 0.227148666,
+        "exit_code": 0,
+        "original_token_count": 105,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-lifecycle-red-01.noindex\",\"files\":13,\"leaves\":16,\"frozen\":{\"bytes\":9582,\"sha256\":\"1064056271303a7f725ed929c9f5e4493c4a09ba7bab35fa1a3484609cf3e6df\"},\"localChecksumEntries\":14,\"externalChecksumEntries\":3,\"fixtureCreated\":false,\"sourcePreparationOnly\":true,\"fullBuilderImported\":false,\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "e1366e",
+        "wall_time_seconds": 0.135781958,
+        "exit_code": 0,
+        "original_token_count": 211,
+        "output": "freeze-saved-menu-comparison-full-lifecycle-red-01.mjs: OK\nfrozen.json: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-full-harness.mjs: OK\nsaved-menu-comparison-full-lifecycle.test.mjs: OK\nsaved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "ee8e82",
+        "wall_time_seconds": 0.000006166,
+        "exit_code": 1,
+        "original_token_count": 300,
+        "output": "✖ A fresh full harness can be disposed without starting setup or invoking work controls (0.79825ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 41.18175\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-lifecycle-red-01.noindex/saved-menu-comparison-full-lifecycle.test.mjs:5:1\n✖ A fresh full harness can be disposed without starting setup or invoking work controls (0.79825ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  undefined !== 'new'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-lifecycle-red-01.noindex/saved-menu-comparison-full-lifecycle.test.mjs:14:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: 'new',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "postflight": {
+        "chunk_id": "5aa023",
+        "wall_time_seconds": 0.0507215,
+        "exit_code": 0,
+        "original_token_count": 282,
+        "output": "{\"proofLeaves\":16,\"sourceCopiesAndOriginalsMatched\":13,\"expectedInitialPhaseAssertionFailed\":true,\"laterDisposalAssertionsExecuted\":false,\"originals\":{\"name\":\"saved-menu-comparison-full-lifecycle-red-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-lifecycle-red-01-originals.json\",\"bytes\":3001,\"sha256\":\"df386fffe80167fb240d7cf8ba47b21a55351f7621e1d431b54cf9a7dbf28314\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521621795\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3001\",\"mtimeNs\":\"1793553570393548517\",\"ctimeNs\":\"1793553570393548517\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-lifecycle-red-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-lifecycle-red-01-inventory.json\",\"bytes\":10643,\"sha256\":\"50700edfb1aa9620ad2741f02fa00ecc7b88a03e147aeb34a65cb155be5be988\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521621796\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"10643\",\"mtimeNs\":\"1793553570399921749\",\"ctimeNs\":\"1793553570399921749\"}},\"setupInvoked\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+      }
+    },
+    {
+      "kind": "lifecycle-green",
+      "expected": {
+        "exit": 0,
+        "tests": 1,
+        "pass": 1,
+        "fail": 0
+      },
+      "freeze": {
+        "chunk_id": "d66480",
+        "wall_time_seconds": 0.220982875,
+        "exit_code": 0,
+        "original_token_count": 105,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-lifecycle-green-01.noindex\",\"files\":13,\"leaves\":16,\"frozen\":{\"bytes\":9594,\"sha256\":\"4cae9ba0d68f92d1f3e16bdbe7ec2130207798f72a1ccc63a2ef5e8d252beed5\"},\"localChecksumEntries\":14,\"externalChecksumEntries\":3,\"fixtureCreated\":false,\"sourcePreparationOnly\":true,\"fullBuilderImported\":false,\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "038961",
+        "wall_time_seconds": 0.134029125,
+        "exit_code": 0,
+        "original_token_count": 211,
+        "output": "freeze-saved-menu-comparison-full-lifecycle-green-01.mjs: OK\nfrozen.json: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-full-harness.mjs: OK\nsaved-menu-comparison-full-lifecycle.test.mjs: OK\nsaved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "f52120",
+        "wall_time_seconds": 0.0000065,
+        "exit_code": 0,
+        "original_token_count": 55,
+        "output": "✔ A fresh full harness can be disposed without starting setup or invoking work controls (0.498375ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 40.545916\n"
+      },
+      "postflight": {
+        "chunk_id": "7af827",
+        "wall_time_seconds": 0.106028834,
+        "exit_code": 0,
+        "original_token_count": 300,
+        "output": "{\"proofLeaves\":32,\"primaryIdentical\":true,\"currentSourceSha256\":\"08e087b6ec457994d2d7742f24b1fbb0aed85c0d16263e4848b46dfd34d14b75\",\"greenTests\":1,\"greenPass\":1,\"laterDisposalAssertionsExecuted\":true,\"originals\":{\"name\":\"saved-menu-comparison-full-lifecycle-green-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-lifecycle-green-01-originals.json\",\"bytes\":2001,\"sha256\":\"e6ebf8368fe9e58a8125b5309492e496418faa3ece6c55fcac8aa0e7db87fc7a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521621871\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2001\",\"mtimeNs\":\"1793553632567721817\",\"ctimeNs\":\"1793553632567721817\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-lifecycle-cycle-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-lifecycle-cycle-01-inventory.json\",\"bytes\":16236,\"sha256\":\"2b39384a9eaad3e71f32c371f66b059a00b4f8664ec32baae04d25a66f9ced25\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521621872\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"16236\",\"mtimeNs\":\"1793553632571887946\",\"ctimeNs\":\"1793553632571887946\"}},\"setupImplemented\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+      }
+    },
+    {
+      "kind": "fresh-disposal-characterization",
+      "expected": {
+        "exit": 0,
+        "tests": 19,
+        "pass": 19,
+        "fail": 0
+      },
+      "freeze": {
+        "chunk_id": "05cfc3",
+        "wall_time_seconds": 0.242336666,
+        "exit_code": 0,
+        "original_token_count": 105,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fresh-disposal-01.noindex\",\"files\":18,\"leaves\":21,\"frozen\":{\"bytes\":13340,\"sha256\":\"dd7756c9fb659cd64a294f39275d317cee37e17ea4161b89d3c8af3d4bb7a804\"},\"localChecksumEntries\":19,\"externalChecksumEntries\":3,\"fixtureCreated\":false,\"sourcePreparationOnly\":true,\"fullBuilderImported\":false,\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "8c88e8",
+        "wall_time_seconds": 0.133822875,
+        "exit_code": 0,
+        "original_token_count": 280,
+        "output": "freeze-saved-menu-comparison-full-fresh-disposal-01.mjs: OK\nfrozen.json: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-full-capture.test.mjs: OK\nsaved-menu-comparison-full-constructor-boundaries.test.mjs: OK\nsaved-menu-comparison-full-constructor.test.mjs: OK\nsaved-menu-comparison-full-harness.mjs: OK\nsaved-menu-comparison-full-lifecycle.test.mjs: OK\nsaved-menu-comparison-full-work-ports-boundaries.test.mjs: OK\nsaved-menu-comparison-full-work-ports.test.mjs: OK\nsaved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "e5dd63",
+        "wall_time_seconds": 0.000011375,
+        "exit_code": 0,
+        "original_token_count": 452,
+        "output": "✔ The full harness rejects a measurement accessor before invoking any port (0.443042ms)\n✔ rejects non-object and non-plain options (0.476667ms)\n✔ rejects an options Proxy without triggering its traps (0.122417ms)\n✔ requires an own data digestJobs property without evaluating accessors (0.462916ms)\n✔ rejects a digest function Proxy without invoking traps or the function (0.094292ms)\n✔ rejects generator and async-generator digests, including bound variants (0.102542ms)\n✔ rejects a bound async digest function (0.05425ms)\n✔ accepts ordinary digest functions on plain and null-prototype options without invoking callbacks (0.186333ms)\n✔ The full-recipe harness rejects an asynchronous digest port before invoking work (0.423ms)\n✔ A fresh full harness can be disposed without starting setup or invoking work controls (0.482708ms)\n✔ captures valid plain and null-prototype options without invoking business callbacks (0.701958ms)\n✔ retains captured callback values, receivers, and argument identities after mutation (0.1885ms)\n✔ preserves digest return identity and the exact thrown reason (0.094084ms)\n✔ returns the supplied measurement Promise and preserves synchronous error identity (0.096084ms)\n✔ all work ports run while owned and reject after ownership ends (0.225875ms)\n✔ requires boolean owner results without invoking business callbacks or thenable getters (0.231458ms)\n✔ observes and rejects a rejected Promise from a synchronous owner reader (0.155208ms)\n✔ rejects malformed measurement, owner, and control ports without running getters or traps (0.177292ms)\n✔ Full comparison backends refuse work before the owner becomes active (0.732792ms)\nℹ tests 19\nℹ suites 0\nℹ pass 19\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 76.929667\n"
+      },
+      "postflight": {
+        "chunk_id": "6e4eac",
+        "wall_time_seconds": 0.050197542,
+        "exit_code": 0,
+        "original_token_count": 285,
+        "output": "{\"proofLeaves\":21,\"sourceCopiesAndOriginalsMatched\":18,\"tests\":19,\"pass\":19,\"fail\":0,\"noAsyncWarnings\":true,\"originals\":{\"name\":\"saved-menu-comparison-full-fresh-disposal-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fresh-disposal-01-originals.json\",\"bytes\":3892,\"sha256\":\"92c569930a5887e8b7fec6832be5ce226e604bee085d8aeb7fe3e5c3001b67da\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521621949\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3892\",\"mtimeNs\":\"1793553694054322809\",\"ctimeNs\":\"1793553694054322809\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-fresh-disposal-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fresh-disposal-01-inventory.json\",\"bytes\":13963,\"sha256\":\"6db86864c3327c42ef3b82798873f4cfc4dee5408996524a474e4a4856281a3d\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521621950\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"13963\",\"mtimeNs\":\"1793553694059507991\",\"ctimeNs\":\"1793553694059507991\"}},\"onlyFreshDisposalImplemented\":true,\"setupImplemented\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+      }
+    },
+    {
+      "kind": "work-lifetime-red",
+      "expected": {
+        "exit": 1,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      },
+      "freeze": {
+        "chunk_id": "ec8238",
+        "wall_time_seconds": 0.225353792,
+        "exit_code": 0,
+        "original_token_count": 106,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-red-01.noindex\",\"files\":13,\"leaves\":16,\"frozen\":{\"bytes\":9622,\"sha256\":\"9583522cee78ad9b081a2f1a0d3cbf4b8a64c73efcffd49c6ea348a6001d5206\"},\"localChecksumEntries\":14,\"externalChecksumEntries\":3,\"fixtureCreated\":false,\"sourcePreparationOnly\":true,\"fullBuilderImported\":false,\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "f65e66",
+        "wall_time_seconds": 0.133569709,
+        "exit_code": 0,
+        "original_token_count": 213,
+        "output": "freeze-saved-menu-comparison-full-work-lifetime-red-01.mjs: OK\nfrozen.json: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-full-harness.mjs: OK\nsaved-menu-comparison-full-work-lifetime.test.mjs: OK\nsaved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "840f64",
+        "wall_time_seconds": 0.000006333,
+        "exit_code": 1,
+        "original_token_count": 313,
+        "output": "✖ A pure full lifetime permits cleanup after a falsy work failure and blocks re-entry (0.684583ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 41.321042\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-red-01.noindex/saved-menu-comparison-full-work-lifetime.test.mjs:6:1\n✖ A pure full lifetime permits cleanup after a falsy work failure and blocks re-entry (0.684583ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'undefined'\n  - 'function'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-red-01.noindex/saved-menu-comparison-full-work-lifetime.test.mjs:7:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'undefined',\n    expected: 'function',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "postflight": {
+        "chunk_id": "b66bdd",
+        "wall_time_seconds": 0.052231584,
+        "exit_code": 0,
+        "original_token_count": 291,
+        "output": "{\"proofLeaves\":16,\"sourceCopiesAndOriginalsMatched\":13,\"expectedMissingLifetimeExportAssertionFailed\":true,\"laterFailedWorkAndCleanupAssertionsExecuted\":false,\"originals\":{\"name\":\"saved-menu-comparison-full-work-lifetime-red-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-red-01-originals.json\",\"bytes\":3067,\"sha256\":\"6df99e7105f00dfe2eac654d864bc38670273c13e89a66bb0dc305c424ccada0\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521622151\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3067\",\"mtimeNs\":\"1793554013443503036\",\"ctimeNs\":\"1793554013443503036\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-work-lifetime-red-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-red-01-inventory.json\",\"bytes\":10667,\"sha256\":\"b50330fb40f77eb3cb93651bf0e397885bda838d9e620acd34b4ab415e5e1081\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521622152\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"10667\",\"mtimeNs\":\"1793554013449378706\",\"ctimeNs\":\"1793554013449378706\"}},\"setupInvoked\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+      }
+    },
+    {
+      "kind": "work-lifetime-green",
+      "expected": {
+        "exit": 0,
+        "tests": 1,
+        "pass": 1,
+        "fail": 0
+      },
+      "freeze": {
+        "chunk_id": "67a5de",
+        "wall_time_seconds": 0.232805875,
+        "exit_code": 0,
+        "original_token_count": 106,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-green-01.noindex\",\"files\":13,\"leaves\":16,\"frozen\":{\"bytes\":9634,\"sha256\":\"e549ea07b3bd779f03ed9ae47825e09d6db60cf56c866bbc69db3cd9fd65203d\"},\"localChecksumEntries\":14,\"externalChecksumEntries\":3,\"fixtureCreated\":false,\"sourcePreparationOnly\":true,\"fullBuilderImported\":false,\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "353d66",
+        "wall_time_seconds": 0.117082417,
+        "exit_code": 0,
+        "original_token_count": 213,
+        "output": "freeze-saved-menu-comparison-full-work-lifetime-green-01.mjs: OK\nfrozen.json: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-full-harness.mjs: OK\nsaved-menu-comparison-full-work-lifetime.test.mjs: OK\nsaved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "5d0d3d",
+        "wall_time_seconds": 0.000006375,
+        "exit_code": 0,
+        "original_token_count": 54,
+        "output": "✔ A pure full lifetime permits cleanup after a falsy work failure and blocks re-entry (0.989917ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 39.773208\n"
+      },
+      "postflight": {
+        "chunk_id": "4a96ec",
+        "wall_time_seconds": 0.105210291,
+        "exit_code": 0,
+        "original_token_count": 306,
+        "output": "{\"proofLeaves\":32,\"primaryIdentical\":true,\"currentSourceSha256\":\"37d6aa75a158f4cfca03fe52b95343c7822e4a57c034a9213ab7a754d397d566\",\"greenTests\":1,\"greenPass\":1,\"failedWorkAndCleanupAssertionsExecuted\":true,\"originals\":{\"name\":\"saved-menu-comparison-full-work-lifetime-green-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-green-01-originals.json\",\"bytes\":2013,\"sha256\":\"bc279fd5f2729791ebe47741f7f86002c3fbaea1d15c65545e51bf02b2762a1a\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521622316\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2013\",\"mtimeNs\":\"1793554131302580917\",\"ctimeNs\":\"1793554131302580917\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-work-lifetime-cycle-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-cycle-01-inventory.json\",\"bytes\":16435,\"sha256\":\"b2a8f6ef0cc3a8277c93be9d24d0e1a04767d77622496d0bf0c25e35d84a2106\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521622317\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"16435\",\"mtimeNs\":\"1793554131308620171\",\"ctimeNs\":\"1793554131308620171\"}},\"setupImplemented\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+      }
+    },
+    {
+      "kind": "work-lifetime-characterization",
+      "expected": {
+        "exit": 0,
+        "tests": 25,
+        "pass": 25,
+        "fail": 0
+      },
+      "freeze": {
+        "chunk_id": "05e592",
+        "wall_time_seconds": 0.24872425,
+        "exit_code": 0,
+        "original_token_count": 109,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-characterization-01.noindex\",\"files\":20,\"leaves\":23,\"frozen\":{\"bytes\":15050,\"sha256\":\"982d8ef0efc2394269ba5f69d96795bfba877074e379ffdcd6c73641f2474203\"},\"localChecksumEntries\":21,\"externalChecksumEntries\":3,\"fixtureCreated\":false,\"sourcePreparationOnly\":true,\"fullBuilderImported\":false,\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "440596",
+        "wall_time_seconds": 0.118506708,
+        "exit_code": 0,
+        "original_token_count": 314,
+        "output": "freeze-saved-menu-comparison-full-work-lifetime-characterization-01.mjs: OK\nfrozen.json: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-full-capture.test.mjs: OK\nsaved-menu-comparison-full-constructor-boundaries.test.mjs: OK\nsaved-menu-comparison-full-constructor.test.mjs: OK\nsaved-menu-comparison-full-harness.mjs: OK\nsaved-menu-comparison-full-lifecycle.test.mjs: OK\nsaved-menu-comparison-full-work-lifetime-boundaries.test.mjs: OK\nsaved-menu-comparison-full-work-lifetime.test.mjs: OK\nsaved-menu-comparison-full-work-ports-boundaries.test.mjs: OK\nsaved-menu-comparison-full-work-ports.test.mjs: OK\nsaved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "062f87",
+        "wall_time_seconds": 0.000006166,
+        "exit_code": 0,
+        "original_token_count": 595,
+        "output": "✔ The full harness rejects a measurement accessor before invoking any port (0.472125ms)\n✔ rejects non-object and non-plain options (0.583417ms)\n✔ rejects an options Proxy without triggering its traps (0.129833ms)\n✔ requires an own data digestJobs property without evaluating accessors (0.607042ms)\n✔ rejects a digest function Proxy without invoking traps or the function (0.083417ms)\n✔ rejects generator and async-generator digests, including bound variants (0.17775ms)\n✔ rejects a bound async digest function (0.073416ms)\n✔ accepts ordinary digest functions on plain and null-prototype options without invoking callbacks (0.225792ms)\n✔ The full-recipe harness rejects an asynchronous digest port before invoking work (0.522625ms)\n✔ A fresh full harness can be disposed without starting setup or invoking work controls (0.516084ms)\n✔ preparation owns work until settlement and cannot be replayed (0.5395ms)\n✔ working holds ownership, blocks overlapping operations, and restores ready state (0.12875ms)\n✔ rejects malformed operations before phase changes and accepts bound async functions (0.211959ms)\n✔ preserves falsy preparation, work, and cleanup failures and caches failed disposal (0.271375ms)\n✔ disposal blocks work and reentry, then returns its cached Promise and value (0.165333ms)\n✔ A pure full lifetime permits cleanup after a falsy work failure and blocks re-entry (0.986166ms)\n✔ captures valid plain and null-prototype options without invoking business callbacks (0.697042ms)\n✔ retains captured callback values, receivers, and argument identities after mutation (0.176167ms)\n✔ preserves digest return identity and the exact thrown reason (0.086542ms)\n✔ returns the supplied measurement Promise and preserves synchronous error identity (0.132041ms)\n✔ all work ports run while owned and reject after ownership ends (0.347166ms)\n✔ requires boolean owner results without invoking business callbacks or thenable getters (0.251792ms)\n✔ observes and rejects a rejected Promise from a synchronous owner reader (0.182542ms)\n✔ rejects malformed measurement, owner, and control ports without running getters or traps (0.177208ms)\n✔ Full comparison backends refuse work before the owner becomes active (0.82975ms)\nℹ tests 25\nℹ suites 0\nℹ pass 25\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 81.548167\n"
+      },
+      "postflight": {
+        "chunk_id": "04db29",
+        "wall_time_seconds": 0.053855333,
+        "exit_code": 0,
+        "original_token_count": 300,
+        "output": "{\"proofLeaves\":23,\"sourceCopiesAndOriginalsMatched\":20,\"tests\":25,\"pass\":25,\"fail\":0,\"noAsyncWarnings\":true,\"originals\":{\"name\":\"saved-menu-comparison-full-work-lifetime-characterization-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-characterization-01-originals.json\",\"bytes\":4623,\"sha256\":\"352b04056a96c121e7c36a8273d450ce4434fc520e0ef95288307663289aeced\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521622582\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4623\",\"mtimeNs\":\"1793554508249531593\",\"ctimeNs\":\"1793554508249531593\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-work-lifetime-characterization-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-work-lifetime-characterization-01-inventory.json\",\"bytes\":15369,\"sha256\":\"db97d0f2aa9d6fd69a9902aedcd36230485e62702b8183a0dec20a4e887205b7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521622583\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"15369\",\"mtimeNs\":\"1793554508253705519\",\"ctimeNs\":\"1793554508253705519\"}},\"pureLifetimeImplemented\":true,\"setupImplemented\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+      }
+    },
+    {
+      "kind": "composition-interface-red",
+      "expected": {
+        "exit": 1,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      },
+      "freeze": {
+        "chunk_id": "555ac9",
+        "wall_time_seconds": 0.309931542,
+        "exit_code": 0,
+        "original_token_count": 105,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-red-01.noindex\",\"files\":13,\"leaves\":16,\"frozen\":{\"bytes\":9622,\"sha256\":\"2bf0164a32a042910cfedc686362b78c355794b9e0424875a1025dc629949093\"},\"localChecksumEntries\":14,\"externalChecksumEntries\":3,\"fixtureCreated\":false,\"sourcePreparationOnly\":true,\"fullBuilderImported\":false,\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "b97bc2",
+        "wall_time_seconds": 0.138179125,
+        "exit_code": 0,
+        "original_token_count": 212,
+        "output": "freeze-saved-menu-comparison-full-composition-red-01.mjs: OK\nfrozen.json: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-full-composition.test.mjs: OK\nsaved-menu-comparison-full-harness.mjs: OK\nsaved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "07dbf0",
+        "wall_time_seconds": 0.000005625,
+        "exit_code": 1,
+        "original_token_count": 319,
+        "output": "✖ The full composition exposes deferred work and can dispose before setup without acquiring a fixture (0.842042ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 42.297916\n\n✖ failing tests:\n\ntest at ../../Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-red-01.noindex/saved-menu-comparison-full-composition.test.mjs:5:1\n✖ The full composition exposes deferred work and can dispose before setup without acquiring a fixture (0.842042ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'undefined'\n  - 'function'\n  \n      at TestContext.<anonymous> (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-red-01.noindex/saved-menu-comparison-full-composition.test.mjs:13:75)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'undefined',\n    expected: 'function',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "postflight": {
+        "chunk_id": "51aaef",
+        "wall_time_seconds": 0.047276042,
+        "exit_code": 0,
+        "original_token_count": 290,
+        "output": "{\"proofLeaves\":16,\"sourceCopiesAndOriginalsMatched\":13,\"expectedMissingSetupMethodAssertionFailed\":true,\"laterDeferredInterfaceAndDisposalAssertionsExecuted\":false,\"originals\":{\"name\":\"saved-menu-comparison-full-composition-red-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-red-01-originals.json\",\"bytes\":3086,\"sha256\":\"4707d49581addfbe5bc4bfa4c76f8a45dc95e69c19c55229c37ddd6af58fa0cb\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521622968\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"3086\",\"mtimeNs\":\"1793554937779180100\",\"ctimeNs\":\"1793554937779180100\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-composition-red-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-red-01-inventory.json\",\"bytes\":10655,\"sha256\":\"c030ee47004ac96a1e3207188ca7c935bc9d1101a09166c30cd8ed1c609ad9ad\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521622969\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"10655\",\"mtimeNs\":\"1793554937783570775\",\"ctimeNs\":\"1793554937783570775\"}},\"setupInvoked\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+      }
+    },
+    {
+      "kind": "composition-interface-green",
+      "expected": {
+        "exit": 0,
+        "tests": 1,
+        "pass": 1,
+        "fail": 0
+      },
+      "freeze": {
+        "chunk_id": "56c404",
+        "wall_time_seconds": 0.306203458,
+        "exit_code": 0,
+        "original_token_count": 106,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-green-01.noindex\",\"files\":20,\"leaves\":23,\"frozen\":{\"bytes\":13608,\"sha256\":\"546245a24180ff22d7652076330f7dd5345057eb4d21ebf72e853ee6b8163d53\"},\"localChecksumEntries\":21,\"externalChecksumEntries\":3,\"fixtureCreated\":false,\"sourcePreparationOnly\":true,\"fullBuilderImported\":false,\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "abc51c",
+        "wall_time_seconds": 0.135862084,
+        "exit_code": 0,
+        "original_token_count": 287,
+        "output": "freeze-saved-menu-comparison-full-composition-green-01.mjs: OK\nfrozen.json: OK\ninput-assets-icon.png: OK\ninput-user-raycast-catalog.ts.txt: OK\ninput-user-raycast-desktop-menus.ts.txt: OK\ninput-user-raycast-install.ts.txt: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-full-composition.test.mjs: OK\nsaved-menu-comparison-full-fixture-owner.mjs: OK\nsaved-menu-comparison-full-harness.mjs: OK\nsaved-menu-comparison-full-recipe-01.mjs: OK\nsaved-menu-comparison-full-setup-source-inputs-02.json: OK\nsaved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "3fcb12",
+        "wall_time_seconds": 0.000006166,
+        "exit_code": 0,
+        "original_token_count": 58,
+        "output": "✔ The full composition exposes deferred work and can dispose before setup without acquiring a fixture (0.857375ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 41.792834\n"
+      },
+      "postflight": {
+        "chunk_id": "0f959d",
+        "wall_time_seconds": 0.122512167,
+        "exit_code": 0,
+        "original_token_count": 307,
+        "output": "{\"proofLeaves\":39,\"primaryIdentical\":true,\"currentSourceSha256\":\"6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad\",\"greenTests\":1,\"greenPass\":1,\"deferredInterfaceAndFreshDisposalAssertionsExecuted\":true,\"originals\":{\"name\":\"saved-menu-comparison-full-composition-green-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-green-01-originals.json\",\"bytes\":2330,\"sha256\":\"57ab5721524ac5226cd2321ac7f913d7217a62bf0ecd137343bf4b37adc880ad\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624335\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"2330\",\"mtimeNs\":\"1793556299576331115\",\"ctimeNs\":\"1793556299576331115\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-composition-cycle-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-cycle-01-inventory.json\",\"bytes\":21321,\"sha256\":\"85af2e9384bb113b68f52a08cec56b14e2d8685c4651b858a91e5b438c874eef\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624336\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"21321\",\"mtimeNs\":\"1793556299581482402\",\"ctimeNs\":\"1793556299581482402\"}},\"setupImplemented\":false,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+      }
+    },
+    {
+      "kind": "composition-characterization",
+      "expected": {
+        "exit": 0,
+        "tests": 26,
+        "pass": 26,
+        "fail": 0
+      },
+      "freeze": {
+        "chunk_id": "e78934",
+        "wall_time_seconds": 0.318864958,
+        "exit_code": 0,
+        "original_token_count": 109,
+        "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-characterization-01.noindex\",\"files\":28,\"leaves\":31,\"frozen\":{\"bytes\":19753,\"sha256\":\"b5bf481988ee5f55a1ae09b67c956f1a72506f34615f2fa8458b2ca80d17d6ae\"},\"localChecksumEntries\":29,\"externalChecksumEntries\":3,\"fixtureCreated\":false,\"sourcePreparationOnly\":true,\"fullBuilderImported\":false,\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+      },
+      "external": {
+        "chunk_id": "65bcae",
+        "wall_time_seconds": 0.132285375,
+        "exit_code": 0,
+        "original_token_count": 401,
+        "output": "freeze-saved-menu-comparison-full-composition-characterization-01.mjs: OK\nfrozen.json: OK\ninput-assets-icon.png: OK\ninput-user-raycast-catalog.ts.txt: OK\ninput-user-raycast-desktop-menus.ts.txt: OK\ninput-user-raycast-install.ts.txt: OK\nsaved-menu-batch-variant.mjs: OK\nsaved-menu-comparison-full-capture.test.mjs: OK\nsaved-menu-comparison-full-composition.test.mjs: OK\nsaved-menu-comparison-full-constructor-boundaries.test.mjs: OK\nsaved-menu-comparison-full-constructor.test.mjs: OK\nsaved-menu-comparison-full-fixture-owner.mjs: OK\nsaved-menu-comparison-full-harness.mjs: OK\nsaved-menu-comparison-full-lifecycle.test.mjs: OK\nsaved-menu-comparison-full-recipe-01.mjs: OK\nsaved-menu-comparison-full-setup-source-inputs-02.json: OK\nsaved-menu-comparison-full-work-lifetime-boundaries.test.mjs: OK\nsaved-menu-comparison-full-work-lifetime.test.mjs: OK\nsaved-menu-comparison-full-work-ports-boundaries.test.mjs: OK\nsaved-menu-comparison-full-work-ports.test.mjs: OK\nsaved-menu-comparison-guarded-tiny-harness.mjs: OK\nsaved-menu-comparison-harness.mjs: OK\nsaved-menu-comparison-native.mjs: OK\nsaved-menu-comparison-sampling.mjs: OK\nsaved-menu-fixture-file-handle-hooks.mjs: OK\nsaved-menu-fixture-fs-hooks.mjs: OK\nsaved-menu-fixture-mutation-witness.mjs: OK\nsaved-menu-readonly-file-url.mjs: OK\nsaved-menu-snapshot-port-promises.mjs: OK\n/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs: OK\n"
+      },
+      "execution": {
+        "chunk_id": "fd28b4",
+        "wall_time_seconds": 0.024989083,
+        "exit_code": 0,
+        "original_token_count": 625,
+        "output": "✔ The full harness rejects a measurement accessor before invoking any port (0.518375ms)\n✔ The full composition exposes deferred work and can dispose before setup without acquiring a fixture (0.950292ms)\n✔ rejects non-object and non-plain options (0.566958ms)\n✔ rejects an options Proxy without triggering its traps (0.13225ms)\n✔ requires an own data digestJobs property without evaluating accessors (0.380125ms)\n✔ rejects a digest function Proxy without invoking traps or the function (0.08125ms)\n✔ rejects generator and async-generator digests, including bound variants (0.139334ms)\n✔ rejects a bound async digest function (0.134208ms)\n✔ accepts ordinary digest functions on plain and null-prototype options without invoking callbacks (0.310917ms)\n✔ The full-recipe harness rejects an asynchronous digest port before invoking work (0.454625ms)\n✔ A fresh full harness can be disposed without starting setup or invoking work controls (0.746041ms)\n✔ preparation owns work until settlement and cannot be replayed (0.761208ms)\n✔ working holds ownership, blocks overlapping operations, and restores ready state (0.128042ms)\n✔ rejects malformed operations before phase changes and accepts bound async functions (0.217208ms)\n✔ preserves falsy preparation, work, and cleanup failures and caches failed disposal (0.312625ms)\n✔ disposal blocks work and reentry, then returns its cached Promise and value (0.165375ms)\n✔ A pure full lifetime permits cleanup after a falsy work failure and blocks re-entry (1.139625ms)\n✔ captures valid plain and null-prototype options without invoking business callbacks (0.982584ms)\n✔ retains captured callback values, receivers, and argument identities after mutation (0.296084ms)\n✔ preserves digest return identity and the exact thrown reason (0.113167ms)\n✔ returns the supplied measurement Promise and preserves synchronous error identity (0.106709ms)\n✔ all work ports run while owned and reject after ownership ends (0.27475ms)\n✔ requires boolean owner results without invoking business callbacks or thenable getters (0.3425ms)\n✔ observes and rejects a rejected Promise from a synchronous owner reader (0.197458ms)\n✔ rejects malformed measurement, owner, and control ports without running getters or traps (0.185791ms)\n✔ Full comparison backends refuse work before the owner becomes active (0.912125ms)\nℹ tests 26\nℹ suites 0\nℹ pass 26\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 123.078459\n"
+      },
+      "postflight": {
+        "chunk_id": "8d330e",
+        "wall_time_seconds": 0.062427583,
+        "exit_code": 0,
+        "original_token_count": 306,
+        "output": "{\"proofLeaves\":31,\"sourceCopiesAndOriginalsMatched\":28,\"tests\":26,\"pass\":26,\"fail\":0,\"noAsyncWarnings\":true,\"originals\":{\"name\":\"saved-menu-comparison-full-composition-characterization-01-originals.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-characterization-01-originals.json\",\"bytes\":5098,\"sha256\":\"d915a893af098678699999ca745072fdf706cc80ea3cd5fd924310041b1a8cd7\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624472\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"5098\",\"mtimeNs\":\"1793556439914773801\",\"ctimeNs\":\"1793556439914773801\"}},\"inventory\":{\"name\":\"saved-menu-comparison-full-composition-characterization-01-inventory.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-composition-characterization-01-inventory.json\",\"bytes\":20386,\"sha256\":\"265f40ad7a936d660f12c2ef390759434c19813f84670842c1864f7a7270281f\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624473\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"20386\",\"mtimeNs\":\"1793556439919777549\",\"ctimeNs\":\"1793556439919777549\"}},\"sourceCompositionImplemented\":true,\"setupInvoked\":false,\"setupSourceImplemented\":true,\"fixtureCreated\":false,\"fullBuilderImported\":false,\"fullGoalComplete\":false}\n"
+      }
+    }
+  ],
+  "profiles": 9,
+  "proofLeaves": 178,
+  "originalApiReturns": 36,
+  "combinedProfiles": 17,
+  "combinedProofLeaves": 271,
+  "combinedOriginalApiReturns": 68,
+  "combinedTests": 108,
+  "combinedPass": 102,
+  "combinedControlledRed": 6,
+  "finalTests": 26,
+  "finalPass": 26,
+  "supportingOriginalApiReturns": {
+    "knownDependencyRevalidation": {
+      "chunk_id": "b95e39",
+      "wall_time_seconds": 0.037328667,
+      "exit_code": 0,
+      "original_token_count": 166,
+      "output": "{\"pin\":{\"name\":\"saved-menu-comparison-full-known-dependencies-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-known-dependencies-01.json\",\"bytes\":4123,\"sha256\":\"b10d727ebc409d8cee0f57a2d9b611c7df25ee711d3a198c243767b188deb3e0\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624825\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4123\",\"mtimeNs\":\"1793556933332606724\",\"ctimeNs\":\"1793556933332606724\"}},\"publicSourceFiles\":131,\"packageFiles\":46,\"aliases\":14,\"packageRoots\":12,\"recordedResolutions\":51,\"recordedIdentitiesAllMatched\":true,\"privateScopeType\":\"module\",\"completeRuntimeClosureClaimed\":false,\"fullFixtureLaunchApproved\":false}\n"
+    }
+  },
+  "setupSourceImplemented": true,
+  "setupInvoked": false,
+  "fullBuilderImported": false,
+  "fixtureCreated": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,134 @@
+{
+  "review": "Full saved-menu fixture owner source review",
+  "scope": "Read-only source review of the isolated owner module before integration. No module import, setup, fixture creation, test, native operation, or benchmark was performed.",
+  "reviewed_owner": {
+    "path": "work/saved-menu-comparison-full-fixture-owner.mjs",
+    "bytes": 15440,
+    "sha256": "80c080ed91e407914886692182e0817fff93dfcc512ac4afe347cc3fb8e5221f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521623061",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15440",
+      "mtimeNs": "1793555895023524112",
+      "ctimeNs": "1793555895023524112"
+    }
+  },
+  "other_reviewed_pins": [
+    {
+      "path": "work/saved-menu-comparison-full-recipe-01.mjs",
+      "bytes": 14453,
+      "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde",
+      "result": "Byte-identical to the preserved original full-recipe source."
+    },
+    {
+      "path": "work/saved-menu-comparison-full-harness.mjs",
+      "bytes": 5510,
+      "sha256": "37d6aa75a158f4cfca03fe52b95343c7822e4a57c034a9213ab7a754d397d566"
+    },
+    {
+      "path": "work/saved-menu-comparison-harness.mjs",
+      "sha256": "02e56fdf205f3895852e05ea5ccd95fad6e5b9d3f4a6cedc5e02ee05f54b2cda",
+      "result": "The owner imports createSavedMenuComparisonHarness from this file; that export exists at line 35."
+    },
+    {
+      "path": "work/saved-menu-comparison-full-composition.test.mjs",
+      "bytes": 1595,
+      "sha256": "f56cd6c6538719a7d463062f9d91f9182b5e5dfef4ab602f2095605877e0fe74",
+      "result": "The reported red is against the prior stub and does not exercise this owner."
+    }
+  ],
+  "references_applied": [
+    {
+      "name": "Code simplification",
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "application": "Checked for repeated currentness and receipt work and whether it could be removed without weakening the known-receipt boundary."
+    },
+    {
+      "name": "Security and hardening",
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "application": "Reviewed the cache-parent/root creator pin, witness boundary, deferred public imports, cleanup gates, and preserve-on-uncertainty behavior."
+    },
+    {
+      "name": "Performance optimization",
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "application": "Reviewed costs tied to the large fixed fixture. Performance conclusions are structural only; no measurements were authorized."
+    }
+  ],
+  "findings": [],
+  "findings_fixed_before_import": [
+    {
+      "id": "HIST-01",
+      "priority": "P2",
+      "category": [
+        "performance",
+        "simplification"
+      ],
+      "description": "The prior owner nested its cache/root identity checks around ports.ensureCurrent even though the unchanged recipe already checks those identities before and after each supplied currentness callback. V3 passes the captured ports.ensureCurrent callback directly into the recipe and retains owner.advance checks at owner-controlled boundaries.",
+      "status": "Fixed in v3 before any import or setup. No measured speedup is claimed."
+    },
+    {
+      "id": "HIST-02",
+      "priority": "P2",
+      "category": [
+        "performance",
+        "simplification"
+      ],
+      "description": "The prior owner performed full-root captures after sealAndRestore and immediately before removeRosterFixture, although sealAndRestore validates the latest complete receipt and the trusted remover performs its own complete capture and receipt comparison.",
+      "status": "Both redundant captures were removed in v3. Identity checks, the witness-issued receipt, seal/restore checks, and the remover's full receipt validation remain. No measured speedup is claimed."
+    }
+  ],
+  "counts": {
+    "current_source_findings": 0,
+    "historical_private_source_findings_fixed_before_import": 2,
+    "product_findings": 0
+  },
+  "source_assessment": {
+    "constructor_only": {
+      "suitable_for_a_future_pure_constructor_and_fresh_dispose_test": true,
+      "basis": [
+        "The owner constructor creates only in-memory state and returns methods; setupOwned is invoked only through lifetime.prepare when setup is called.",
+        "Fresh disposal returns before any filesystem operation because attempted is false.",
+        "Public TypeScript imports and the full-recipe import remain deferred inside setupOwned.",
+        "Static local imports define helpers but do not themselves create the fixture or install the witness."
+      ],
+      "verification_status": "Not run in this review; any such test still needs its own dependency pins and review."
+    },
+    "full_fixture_integration": {
+      "accepted": false,
+      "launch_go": false,
+      "reasons": [
+        "The owner was syntax-checked only (reported native result 7a89ab); it was never imported or exercised.",
+        "No owner-specific test verifies setup, full-recipe wiring, partial-failure cleanup, or final removal.",
+        "The complete source closure still needs the separately identified asset, emitter templates, and other runtime inputs pinned before a later integration review."
+      ]
+    }
+  },
+  "security_review": {
+    "current_security_findings": 0,
+    "positive_source_observations": [
+      "It creates a random canonical direct child of the cache, verifies the cache owner and permissions, requires the fixture root to be private mode 0700, and records the creator identity before installing the witness.",
+      "The witness is installed before public-module imports and writes, with an identity-only guard separate from resource/currentness admission.",
+      "Removal is gated on settled work, comparison disposal, closed menus, drained witness operations, zero descriptors/handles/pending work, restored bindings, and the previously issued complete receipt.",
+      "The trusted remover re-captures and compares against that receipt before deleting selected entries; uncertain state is preserved rather than adopted."
+    ],
+    "limitations": [
+      "These are source observations, not runtime evidence.",
+      "No full fixture, application module, package graph, native backend, host resource, clock, or performance run was performed or authorized."
+    ]
+  },
+  "verification": {
+    "owner_module_imported_or_executed": false,
+    "owner_specific_test_executed": false,
+    "syntax_only_result": "7a89ab, success",
+    "prior_stub_red": "07dbf0 is the missing setup-method assertion against the preparation-only stub; it is not an owner result.",
+    "pure_lifetime_green": "The reported 25/25 pure lifetime tests exercise the lifetime helper, not this owner.",
+    "recipe_copy_match": "cmp confirmed the adjacent recipe copy matches the preserved original source byte-for-byte."
+  },
+  "overall": {
+    "task_3_10_status": "in_progress",
+    "full_goal_complete": false,
+    "recommendation": "The v3 owner is suitable for the narrowly scoped constructor-only test after dependency pinning. Keep full setup and fixture integration blocked pending a separate test/source review and explicit launch review."
+  }
+}

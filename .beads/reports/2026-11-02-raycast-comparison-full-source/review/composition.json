@@ -1,0 +1,193 @@
+{
+  "review": "Connected full-harness composition and pure-result review",
+  "scope": "Read-only review of the main-module composition and its constructor-only test results. No producer, owner setup, fixture, native, host-resource, clock, or performance work was run.",
+  "reviewed_inputs": {
+    "main": {
+      "path": "work/saved-menu-comparison-full-harness.mjs",
+      "bytes": 5400,
+      "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521616751",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5400",
+        "mtimeNs": "1793556107330283268",
+        "ctimeNs": "1793556107330283268"
+      }
+    },
+    "owner": {
+      "path": "work/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15440,
+      "sha256": "80c080ed91e407914886692182e0817fff93dfcc512ac4afe347cc3fb8e5221f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521623061",
+        "uid": "501",
+        "mode": "33152",
+        "size": "15440",
+        "mtimeNs": "1793555895023524112",
+        "ctimeNs": "1793555895023524112"
+      }
+    },
+    "recipe": {
+      "path": "work/saved-menu-comparison-full-recipe-01.mjs",
+      "bytes": 14453,
+      "sha256": "2c24d79d83f3e9254fe2f7825da93dea67450138098c0f9e73af2a964745dfde",
+      "byte_matches_preserved_original": true
+    },
+    "primary_test": {
+      "path": "work/saved-menu-comparison-full-composition.test.mjs",
+      "bytes": 1595,
+      "sha256": "f56cd6c6538719a7d463062f9d91f9182b5e5dfef4ab602f2095605877e0fe74"
+    },
+    "frozen_profile": {
+      "path": "work/saved-menu-comparison-full-composition-characterization-01.noindex/frozen.json",
+      "bytes": 19753,
+      "sha256": "b5bf481988ee5f55a1ae09b67c956f1a72506f34615f2fa8458b2ca80d17d6ae"
+    },
+    "original_return_history": {
+      "path": "work/saved-menu-comparison-full-composition-history-02.json",
+      "bytes": 17452,
+      "sha256": "c177418307b6ea68a1c27bf8ca375617f48ab92347992b6fd30c56c9967e51c2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521624523",
+        "uid": "501",
+        "mode": "33152",
+        "size": "17452",
+        "mtimeNs": "1793556551249417582",
+        "ctimeNs": "1793556551249417582"
+      }
+    }
+  },
+  "review_references_applied": [
+    {
+      "name": "Code simplification",
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "application": "The main change is limited to importing the reviewed owner and returning it from the existing factory; captured port validation and lifetime behavior are unchanged."
+    },
+    {
+      "name": "Security and hardening",
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "application": "Checked that setup and the full-recipe import remain deferred, the test exercises only construction and fresh disposal, and the recorded results do not claim fixture or public-module execution."
+    },
+    {
+      "name": "Performance optimization",
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "application": "No workload or performance claim is made by this characterization; no performance result is inferred from the test timings."
+    }
+  ],
+  "source_review": {
+    "main_delta": "Compared with the preserved 5,400-byte preparation-only source, the current main adds one static owner import, updates the factory comment, and returns createFullSavedMenuFixtureOwner({ ports, lifetime }); port capture and lifetime code are unchanged.",
+    "owner_import_target": "The owner statically imports the existing createSavedMenuComparisonHarness from work/saved-menu-comparison-harness.mjs, whose export was verified. The full owner and adjacent recipe hashes match the prior source review.",
+    "deferral": [
+      "The owner constructor creates in-memory state; setupOwned runs only when setup is called.",
+      "The recipe and public TypeScript modules remain dynamically imported inside setupOwned.",
+      "The constructor-only test imports the main and owner modules but does not call setup, create a fixture, import the full recipe, or load the public TypeScript modules."
+    ]
+  },
+  "actual_results": {
+    "original_red": {
+      "chunk_id": "07dbf0",
+      "exit_code": 1,
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "assertion": "The unchanged primary stopped at the expected missing setup-method assertion against the old stub."
+    },
+    "same_test_green": {
+      "chunk_id": "3fcb12",
+      "exit_code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "summary": "All deferred-method, pre-setup rejection, zero-callback, fresh-disposal, and cached-result assertions ran."
+    },
+    "aggregate": {
+      "chunk_id": "fd28b4",
+      "exit_code": 0,
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "asynchronous_warnings": 0,
+      "frozen_root": "work/saved-menu-comparison-full-composition-characterization-01.noindex",
+      "proof_leaves": 31,
+      "pinned_source_copies": 28,
+      "frozen_bytes": 19753,
+      "frozen_sha256": "b5bf481988ee5f55a1ae09b67c956f1a72506f34615f2fa8458b2ca80d17d6ae",
+      "postflight_chunk_id": "8d330e",
+      "postflight_exit_code": 0,
+      "postflight_summary": {
+        "source_copies_and_originals_matched": 28,
+        "setup_source_implemented": true,
+        "setup_invoked": false,
+        "fixture_created": false,
+        "full_builder_imported": false,
+        "full_goal_complete": false
+      }
+    },
+    "saved_original_api_returns": {
+      "total_across_history": 68,
+      "prior": 56,
+      "current_composition": 12,
+      "current_runs": [
+        {
+          "kind": "composition-interface-red",
+          "freeze": "555ac9",
+          "external": "b97bc2",
+          "execution": "07dbf0",
+          "postflight": "51aaef",
+          "execution_exit": 1
+        },
+        {
+          "kind": "composition-interface-green",
+          "freeze": "56c404",
+          "external": "abc51c",
+          "execution": "3fcb12",
+          "postflight": "0f959d",
+          "execution_exit": 0
+        },
+        {
+          "kind": "composition-characterization",
+          "freeze": "e78934",
+          "external": "65bcae",
+          "execution": "fd28b4",
+          "postflight": "8d330e",
+          "execution_exit": 0
+        }
+      ],
+      "return_schema": [
+        "chunk_id",
+        "exit_code",
+        "original_token_count",
+        "output",
+        "wall_time_seconds"
+      ],
+      "note": "The 12 current native return objects are preserved as serialized records in the history file; their terminal statuses and test summaries match their recorded outputs. This is saved-data consistency, not independent origin authentication."
+    }
+  },
+  "findings": [],
+  "counts": {
+    "current_source_findings": 0,
+    "current_result_consistency_findings": 0,
+    "product_findings": 0,
+    "prior_owner_performance_findings_fixed_before_import": 2,
+    "expected_private_interface_reds_not_product_defects": 1
+  },
+  "interpretation_note": "The owner retains sourcePreparationOnly metadata while exposing a setup method. The separate status record correctly distinguishes setupSourceImplemented=true from setupInvoked=false; future summaries should use those explicit fields rather than treating sourcePreparationOnly alone as proof that setup is absent or executed.",
+  "remaining_gaps": [
+    "The pure characterization does not execute the owner setup, full recipe, or public TypeScript modules.",
+    "Complete typed/runtime package admission and dependency-closure evidence remain incomplete.",
+    "No full fixture, native addon, host-resource, clock, performance, or full-goal result is claimed.",
+    "The .3.10 task remains in progress pending the remaining source/import-closure evidence and repository publication steps."
+  ],
+  "decision": {
+    "source_composition": "The new factory wiring and the reported pure test results are internally consistent at this constructor-only boundary.",
+    "full_fixture_launch_go": false,
+    "full_goal_complete": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "b95e39",
+  "wall_time_seconds": 0.037328667,
+  "exit_code": 0,
+  "original_token_count": 166,
+  "output": "{\"pin\":{\"name\":\"saved-menu-comparison-full-known-dependencies-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-known-dependencies-01.json\",\"bytes\":4123,\"sha256\":\"b10d727ebc409d8cee0f57a2d9b611c7df25ee711d3a198c243767b188deb3e0\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521624825\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"4123\",\"mtimeNs\":\"1793556933332606724\",\"ctimeNs\":\"1793556933332606724\"}},\"publicSourceFiles\":131,\"packageFiles\":46,\"aliases\":14,\"packageRoots\":12,\"recordedResolutions\":51,\"recordedIdentitiesAllMatched\":true,\"privateScopeType\":\"module\",\"completeRuntimeClosureClaimed\":false,\"fullFixtureLaunchApproved\":false}\n"
+}
