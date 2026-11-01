@@ -1,0 +1,65 @@
+{
+  "review": "launcher-table-child-build-launch-review-05",
+  "reviewedPins": {
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-05.mjs",
+      "bytes": 33117,
+      "sha256": "45d760e083d601ad12da451d844b0fc19b4d3653c36831b1bb358d0de41e9103",
+      "full7": {"dev":"16777234","ino":"521757002","uid":"501","mode":"33152","size":"33117","mtimeNs":"1793575265526649148","ctimeNs":"1793575265526649148"}
+    },
+    "config": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-config-02.json",
+      "bytes": 15233,
+      "sha256": "50550cffc6b95f594600a593cb295198685c6c5fe45f8d5721d571fc0215b910",
+      "full7": {"dev":"16777234","ino":"521756992","uid":"501","mode":"33152","size":"15233","mtimeNs":"1793575254685899835","ctimeNs":"1793575254685899835"}
+    },
+    "priorDriverReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-launch-review-04.json",
+      "bytes": 5236,
+      "sha256": "83e7634e09e42bd7e79017f90ce78b038522b0b9e2c505ea22012bac635a220f"
+    },
+    "priorEnvironmentRefusal": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-environment-refusal-04.json",
+      "bytes": 3982,
+      "sha256": "84aa6109b858bc29c1c10e5bff7b87ae64d300f3523aa8a7d8449977f54fd7dc",
+      "classification": "Terminal environment-guard refusal before root creation/import/build; do not replay."
+    },
+    "configuredSourceHead": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+    "newProfileRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex",
+    "newProfileRootAbsentAtReview": true
+  },
+  "referencesApplied": [
+    {"name":"code-simplification","path":"/Users/taowang/.agents/skills/review/references/code-simplification.md","sha256":"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"},
+    {"name":"security-and-hardening","path":"/Users/taowang/.agents/skills/review/references/security-and-hardening.md","sha256":"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"},
+    {"name":"performance-optimization","path":"/Users/taowang/.agents/skills/review/references/performance-optimization.md","sha256":"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"}
+  ],
+  "decision": {
+    "launchApproved": true,
+    "approvedScope": "One fresh execution of the exact driver-05 profile using config-02, the configured Node 24.20.0 runtime, repository head, fixed environment and new private root. It performs three serial static package compilations; generated child bundles are scanned as data and not executed.",
+    "requiresFinalInvocationPinCheck": true,
+    "reviewerExecutedDriverBuildTestsOrGeneratedCode": false,
+    "profileRootCreatedByReviewer": false,
+    "actualStaticBuildCountAtReview": 0,
+    "currentFindings": 0,
+    "productFindings": 0,
+    "limits": [
+      "The one previous driver-04 invocation ended at its environment assertion because the host added __CF_USER_TEXT_ENCODING=0x1F5:0x0:0x52. The saved receipt records no profile root, registry/failure-helper/esbuild import, compiler spawn, tar invocation or build. This is an environment preflight refusal, not a product or build failure, and must not be replayed.",
+      "Driver-05 explicitly pins that exact observed key/value in a fresh config and profile, verifies the nine-key environment set and every expected value without serializing or dumping arbitrary process.env contents, and keeps extra keys rejected.",
+      "No extension execution, GUI/app launch, native digest addon, host performance measurement or full-goal completion is approved or claimed.",
+      "The pinned source registry is not a complete dynamic dependency closure and package-origin authentication is not claimed. The 180-second deadline remains cooperative during synchronous I/O."
+    ]
+  },
+  "findings": [],
+  "historicalFindingsResolvedBeforeThisAttempt": [
+    {"id":"driver-01 identity/stream P2s and driver-03 prerelease observer P2","status":"resolved in reviewed driver-04 and unchanged by driver-05 environment-only delta","summary":"Held-handle cleanup, stream error/close observation and pre-release guarded setup were reviewed in driver-04; driver-05 changes only config/profile pins and exact environment validation."}
+  ],
+  "reviewPerspectiveSummary": {
+    "simplification": "The delta is limited to a fresh profile/config and an explicit exact environment map; the core static build and cleanup lifecycle are unchanged from driver-04.",
+    "securityAndHardening": "The added platform key is pinned to the observed value, the environment key set must exactly match, and unexpected values are rejected without being included in diagnostics. A new empty profile root prevents reuse of the prior failed invocation's path.",
+    "performance-optimization": "The profile remains three serial static compilations with bounded output scanning. No speed or latency improvement is measured or claimed."
+  },
+  "reviewLimits": {
+    "profileExecution": "Not performed by reviewer. The exact failed prior invocation is preserved and not retried.",
+    "resultAcceptance": "Launch approval is not evidence of successful compilation, byte reduction or clean actor retirement; that requires a separate source/result review after the single attempt."
+  }
+}

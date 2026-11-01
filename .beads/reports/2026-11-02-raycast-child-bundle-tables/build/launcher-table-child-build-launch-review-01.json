@@ -1,0 +1,79 @@
+{
+  "review": "launcher-table-child-build-launch-review-01",
+  "reviewedPins": {
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-01.mjs",
+      "bytes": 30160,
+      "sha256": "f6307f9bedfbbea81d908748fcb00fd27b01250b42c093d4772b652afb1e233d",
+      "full7": {"dev":"16777234","ino":"521756602","uid":"501","mode":"33152","size":"30160","mtimeNs":"1793574699565156489","ctimeNs":"1793574699565156489"}
+    },
+    "config": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-config-01.json",
+      "bytes": 14117,
+      "sha256": "67ed8a0fd3e3d91e608008b3562d5e71c750c08d3b4ebdfd1465bcde53353e7b",
+      "full7": {"dev":"16777234","ino":"521756429","uid":"501","mode":"33152","size":"14117","mtimeNs":"1793574417758671938","ctimeNs":"1793574417758671938"}
+    },
+    "trustedBuildWrapper": {
+      "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-build.mjs",
+      "bytes": 5800,
+      "sha256": "c000be359276a81f1bea91ffa20bb9fe5e2e3637333b338827a8b70c72a0468b",
+      "full7": {"dev":"16777234","ino":"234882328","uid":"501","mode":"33188","size":"5800","mtimeNs":"1790157451169572229","ctimeNs":"1790157451169572229"}
+    },
+    "configuredSourceHead": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+    "reviewOutputAndProfileRootWereAbsentBeforeCreation": true
+  },
+  "referencesApplied": [
+    {"name":"code-simplification","path":"/Users/taowang/.agents/skills/review/references/code-simplification.md","bytes":4631,"sha256":"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"},
+    {"name":"security-and-hardening","path":"/Users/taowang/.agents/skills/review/references/security-and-hardening.md","bytes":7685,"sha256":"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"},
+    {"name":"performance-optimization","path":"/Users/taowang/.agents/skills/review/references/performance-optimization.md","bytes":6484,"sha256":"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"}
+  ],
+  "scope": {
+    "decision": "NO_GO_FOR_DRIVER_01",
+    "launchApproved": false,
+    "profileRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-01.noindex",
+    "profileRootCreatedOrBuildInvoked": false,
+    "reviewWasSourceOnly": true,
+    "reviewerExecutedDriverBuildTestsOrGeneratedCode": false,
+    "plannedOperation": "One isolated profile with three serial static package compilations; generated children are scanned as bytes and are not executed.",
+    "limits": [
+      "The profile pins the 793-file source registry, three baseline packages, Node/esbuild identities and output bytes. It does not establish complete dynamic dependency closure or general package-origin authentication.",
+      "No child app, GUI, native digest addon, host performance measurement or full-goal completion is claimed.",
+      "No producer, test, compiler, actor or profile-root execution occurred during this review."
+    ]
+  },
+  "findings": [
+    {
+      "id": "P2-01",
+      "severity": "P2",
+      "status": "current blocker in driver-01",
+      "title": "A failed initial compiler identity read can leave the spawned actor running",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-01.mjs",
+      "lines": [294, 334, 388, 403],
+      "detail": "wrappedSpawn stores the ChildProcess, then calls currentActor() before returning it to esbuild. If PID/PPID/PGID/UID/birth/command capture or validation fails, actor.identity stays null and the wrapper throws. requestAbort attempts signalActor, but signalActor first calls verifyActor(), which cannot match a null identity. In finally, stopOwnedCompiler sets stopped=true and its esbuildStop call is inside a try that first verifies the actor; that verification also fails, so esbuildStop is skipped. Its SIGKILL fallback repeats the same identity check. The bounded close waits may therefore expire without retiring the process, while later stop calls return immediately because stopped is already true. The safe output policy preserves the profile on uncertainty, but it does not ensure the compiler is stopped. This can leave a compiler process alive on the planned identity-capture failure path.",
+      "requiredCorrection": "Before wrappedSpawn throws, use only the just-returned held ChildProcess handle for an immediate bounded termination fallback when identity was never captured; wait for its close and keep the profile failed. Do not signal a PID/group or reuse a stale identity. Also make esbuildStop independent of identity verification when it is safe to call, and keep later validated signal paths identity-gated.",
+      "securityAndScope": "This is an actor-lifecycle cleanup gap in the private build driver, not a product-code finding. No fallback may signal a saved PID or process group when initial identity is unknown."
+    },
+    {
+      "id": "P2-02",
+      "severity": "P2",
+      "status": "current blocker in driver-01",
+      "title": "Compiler stdio stream failures are not observed before spawn returns",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-01.mjs",
+      "lines": [302, 309, 327, 334],
+      "detail": "The wrapper changes all three stdio channels to pipes and installs a ChildProcess-level error listener plus stdout/stderr data listeners, but no error or close listeners on stdin, stdout or stderr. It then synchronously performs the identity ps check before returning the child to esbuild, so a stream error in that interval is not guaranteed to have a consumer in this driver and can be unhandled or bypass its abort/failure accounting. A process-level ChildProcess 'error' event does not cover stream errors. Close state is tracked only at ChildProcess level, not per stream.",
+      "requiredCorrection": "Attach bounded error and close observers to each owned stdio stream immediately after spawn and before identity probing; funnel stream errors into the existing first-failure/abort path, and require stream closure before actor retirement. Preserve the original error and keep all waits bounded.",
+      "securityAndScope": "This is an unhandled-failure/lifecycle gap in the private build driver. The accepted esbuild package may also observe streams, but that dependency behavior is not a substitute for the driver's stated lifecycle proof."
+    }
+  ],
+  "counts": {"currentDriverFindings":2,"productFindings":0,"historicalFixedFindings":0},
+  "reviewPerspectiveSummary": {
+    "simplification": "Keep cleanup paths small and explicit; the null-identity path should be a dedicated held-handle fallback, not a retry through normal PID verification.",
+    "securityAndHardening": "Source/config/baseline and output checks are tightly pinned, but those checks do not compensate for actors that cannot be safely stopped or stdio failures that escape cleanup accounting.",
+    "performanceOptimization": "The profile is deliberately serialized and bounded, scans output in fixed-size chunks, and makes no latency claim. No performance evidence is produced by this source review."
+  },
+  "historicalNotes": {"none":"The two findings above are current source/launch blockers for driver-01. They are not product defects or observed runtime failures; no runtime failure was produced by this review."},
+  "decision": {
+    "launchApproved": false,
+    "reason": "Do not launch driver-01 until the identity-capture failure path can retire its held child and all owned stdio stream errors/closures are observed within bounded cleanup."
+  }
+}

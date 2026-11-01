@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "metadata-registry-original-returns",
+  "sourcePin": {
+    "name": "pin-launcher-table-child-inputs-03.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/pin-launcher-table-child-inputs-03.mjs",
+    "bytes": 10015,
+    "sha256": "c83298f6a85d501fa8cf1add0bc8be8c2b8bcb46e76dcaad2d3ce38cdd26c752",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521755146",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10015",
+      "mtimeNs": "1793573336542462180",
+      "ctimeNs": "1793573336542462180"
+    }
+  },
+  "preflight": {
+    "chunk_id": "79c4b0",
+    "wall_time_seconds": 0.000006542,
+    "exit_code": 0,
+    "original_token_count": 42,
+    "output": "{\"sourceMatched\":true,\"syntaxPassed\":true,\"rootReviewedMetadataOnly\":true,\"bytes\":10015,\"sha256\":\"c83298f6a85d501fa8cf1add0bc8be8c2b8bcb46e76dcaad2d3ce38cdd26c752\"}\n"
+  },
+  "initial": {
+    "chunk_id": "8972f9",
+    "wall_time_seconds": 1.002776042,
+    "session_id": 23705,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "42e999",
+    "wall_time_seconds": 0.000012042,
+    "exit_code": 0,
+    "original_token_count": 227,
+    "output": "{\"directory\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex\",\"root\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex\",\"dev\":16777234,\"ino\":521755191,\"uid\":501,\"mode\":16832},\"head\":\"3f86e399a1162ba5dc47edd4674ef63a8b1db9cb\",\"sourceCount\":793,\"sourceBytes\":18013760,\"partCount\":25,\"index\":{\"name\":\"index.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/index.json\",\"bytes\":18600,\"sha256\":\"c21a2eb66d42771b2d82ba1adfe898ee5d2b253a3c38b8e3db266bf903503ab6\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521755217\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"18600\",\"mtimeNs\":\"1793573382640307402\",\"ctimeNs\":\"1793573382640307402\"}},\"metadataFiles\":26,\"metadataBytes\":420781,\"allInputPinsMatchedBeforeAndAfter\":true,\"metadataOnly\":true,\"buildsRun\":false,\"fullGoalComplete\":false}\n"
+  },
+  "acceptedResult": {
+    "directory": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex",
+    "root": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex",
+      "dev": 16777234,
+      "ino": 521755191,
+      "uid": 501,
+      "mode": 16832
+    },
+    "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+    "sourceCount": 793,
+    "sourceBytes": 18013760,
+    "partCount": 25,
+    "index": {
+      "name": "index.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/index.json",
+      "bytes": 18600,
+      "sha256": "c21a2eb66d42771b2d82ba1adfe898ee5d2b253a3c38b8e3db266bf903503ab6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521755217",
+        "uid": "501",
+        "mode": "33152",
+        "size": "18600",
+        "mtimeNs": "1793573382640307402",
+        "ctimeNs": "1793573382640307402"
+      }
+    },
+    "metadataFiles": 26,
+    "metadataBytes": 420781,
+    "allInputPinsMatchedBeforeAndAfter": true,
+    "metadataOnly": true,
+    "buildsRun": false,
+    "fullGoalComplete": false
+  },
+  "limits": {
+    "metadataOnly": true,
+    "noArchiveExtraction": true,
+    "noCompilerOrBuilderImport": true,
+    "noFixtureOrMeasurement": true,
+    "failedAgentRecordIsAgentSuppliedAndNotIndependentlyApiOriginAuthenticated": true
+  },
+  "sourceReview": {
+    "rootAuthoredAndFullyRead": true,
+    "normalRetainedCap65536Unchanged": true,
+    "usesPinnedExistingBoundedReaderAd7": true,
+    "createsDirectoryOnlyAfterAllInputsVerified": true,
+    "allMetadataExclusiveAndBoundedReadback": true,
+    "allFilePinsFull7Strings": true,
+    "allCloseErrorsIndependent": true,
+    "directoryIdentityPinned": true,
+    "noCapturedCodeImportOrCompiler": true,
+    "script02NotExecuted": true,
+    "script02SourceIssuesCorrected": [
+      "Initial-size-only loop could read growth without stopping at declared maximum",
+      "Close failure could mask primary failure",
+      "Unbounded JSON readback and missing file identity/root inode bindings"
+    ]
+  }
+}

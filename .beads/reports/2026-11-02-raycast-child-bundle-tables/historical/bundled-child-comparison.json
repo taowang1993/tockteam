@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "extensionId": "google-translate",
+      "previousChildSha256": "69f54a0fb8ae66b55a9b0a45a83d80ad8fc010bbbae0b54394ad014ba47c9bea",
+      "currentChildSha256": "f515452946fca6e779c3e162a05cd260ca00e3bc1ce94a9026509e6eeaac673c",
+      "diffStatus": 1,
+      "diffBytes": 4684,
+      "diffLines": 138,
+      "unchangedIdentityFields": [
+        "artifactSha256",
+        "command",
+        "extensionId",
+        "projectionSha256",
+        "react",
+        "reconciler",
+        "resolutionSha256"
+      ],
+      "extensionCodeExecuted": false
+    },
+    {
+      "extensionId": "kaomoji-search",
+      "previousChildSha256": "bf35f126108d63329b0105f4b6dd364beb76f4d26bf447772434e233d0ad4f44",
+      "currentChildSha256": "c44caf65d0fa34bc0e4dde0d1227605caa3c0f0116bf608affea027e677eb220",
+      "diffStatus": 1,
+      "diffBytes": 4680,
+      "diffLines": 138,
+      "unchangedIdentityFields": [
+        "artifactSha256",
+        "command",
+        "extensionId",
+        "projectionSha256",
+        "react",
+        "reconciler",
+        "resolutionSha256"
+      ],
+      "extensionCodeExecuted": false
+    },
+    {
+      "extensionId": "can-i-use",
+      "previousChildSha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+      "currentChildSha256": "644d9030a535cd8964dad676b0c489bf52a4d858725119515d8e78223b61477c",
+      "diffStatus": 1,
+      "diffBytes": 2567,
+      "diffLines": 89,
+      "unchangedIdentityFields": [
+        "artifactSha256",
+        "command",
+        "extensionId",
+        "projectionSha256",
+        "react",
+        "reconciler",
+        "resolutionSha256"
+      ],
+      "extensionCodeExecuted": false
+    }
+  ],
+  "extensionCodeExecuted": false,
+  "scope": "Source-text difference and static identity only; no renewed execution approval."
+}

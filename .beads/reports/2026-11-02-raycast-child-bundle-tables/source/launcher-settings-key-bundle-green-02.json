@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "settings-key-bundle-green",
+  "issue": "tockteam-qwzg.10.5.12.3",
+  "sourceHead": "33e26cc3bd76d6e3ec7813121c4c59298351d505",
+  "sourcePins": {
+    "sources": [
+      {
+        "path": "src/launcher-command-shortcuts.ts",
+        "bytes": 6054,
+        "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "519143836",
+          "uid": "501",
+          "mode": "33188",
+          "size": "6054",
+          "mtimeNs": "1793572159106460096",
+          "ctimeNs": "1793572159106460096"
+        },
+        "snapshot": {
+          "name": "launcher-command-shortcuts-after-bundle-tables-02.ts",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-shortcuts-after-bundle-tables-02.ts",
+          "bytes": 6054,
+          "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521754279",
+            "uid": "501",
+            "mode": "33152",
+            "size": "6054",
+            "mtimeNs": "1793572170703771671",
+            "ctimeNs": "1793572170703771671"
+          }
+        }
+      },
+      {
+        "path": "src/launcher-extension-appearances.ts",
+        "bytes": 3973,
+        "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "519050908",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3973",
+          "mtimeNs": "1793572079736010823",
+          "ctimeNs": "1793572079736010823"
+        },
+        "snapshot": {
+          "name": "launcher-extension-appearances-after-bundle-tables-02.ts",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-extension-appearances-after-bundle-tables-02.ts",
+          "bytes": 3973,
+          "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521754280",
+            "uid": "501",
+            "mode": "33152",
+            "size": "3973",
+            "mtimeNs": "1793572170727834505",
+            "ctimeNs": "1793572170727834505"
+          }
+        }
+      }
+    ],
+    "testUnchanged": true,
+    "testSha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7",
+    "syntaxChecks": 2
+  },
+  "primaryTest": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-settings-key-bundle.test.ts",
+    "bytes": 2468,
+    "sha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521754163",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2468",
+      "mtimeNs": "1793571989267628559",
+      "ctimeNs": "1793571989267628559"
+    }
+  },
+  "redNativeReturn": {
+    "chunk_id": "007361",
+    "wall_time_seconds": 0.000006166,
+    "exit_code": 1,
+    "original_token_count": 260,
+    "output": "✖ settings-key-only bundle retains only setting constants (35.338666ms)\nℹ bundle=3401B shortcut-module=1223B appearance-module=903B\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 91.648791\n\n✖ failing tests:\n\ntest at tests/launcher-settings-key-bundle.test.ts:9:1\n✖ settings-key-only bundle retains only setting constants (35.338666ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(shortcutBytes  <= 128)\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-settings-key-bundle.test.ts:54:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+  },
+  "incompleteFixNativeReturn": {
+    "chunk_id": "cd2e41",
+    "wall_time_seconds": 0.0000065,
+    "exit_code": 1,
+    "original_token_count": 259,
+    "output": "✖ settings-key-only bundle retains only setting constants (11.609708ms)\nℹ bundle=2233B shortcut-module=874B appearance-module=84B\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 68.992\n\n✖ failing tests:\n\ntest at tests/launcher-settings-key-bundle.test.ts:9:1\n✖ settings-key-only bundle retains only setting constants (11.609708ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(shortcutBytes  <= 128)\n  \n      at TestContext.<anonymous> (file:///Users/taowang/projects/tockteam/tests/launcher-settings-key-bundle.test.ts:54:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+  },
+  "greenNativeReturn": {
+    "chunk_id": "6cf6ea",
+    "wall_time_seconds": 0.000006167,
+    "exit_code": 0,
+    "original_token_count": 62,
+    "output": "✔ settings-key-only bundle retains only setting constants (9.448292ms)\nℹ bundle=1434B shortcut-module=75B appearance-module=84B\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 65.060459\n"
+  },
+  "observed": {
+    "baselineBundleBytes": 3401,
+    "finalBundleBytes": 1434,
+    "reductionBytes": 1967,
+    "shortcutModuleBefore": 1223,
+    "shortcutModuleAfter": 75,
+    "appearanceModuleBefore": 903,
+    "appearanceModuleAfter": 84
+  },
+  "primaryTestByteUnchangedAcrossRedAndGreen": true,
+  "fullChildBundlesRebuilt": false,
+  "latencyMeasured": false,
+  "extensionCodeExecuted": false,
+  "fullGoalComplete": false
+}

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "source-only UI table bundle review",
+  "task": "tockteam-qwzg.10.5.12.3",
+  "sourceHead": "33e26cc3bd76d6e3ec7813121c4c59298351d505",
+  "referencesApplied": [
+    {
+      "name": "code-simplification",
+      "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "bytes": 4631,
+      "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"
+    },
+    {
+      "name": "security-and-hardening",
+      "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "bytes": 7685,
+      "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"
+    },
+    {
+      "name": "performance-optimization",
+      "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+      "bytes": 6484,
+      "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"
+    }
+  ],
+  "reviewedPins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-command-shortcuts.ts",
+      "bytes": 6054,
+      "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519143836",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6054",
+        "mtimeNs": "1793572159106460096",
+        "ctimeNs": "1793572159106460096"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-extension-appearances.ts",
+      "bytes": 3973,
+      "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519050908",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3973",
+        "mtimeNs": "1793572079736010823",
+        "ctimeNs": "1793572079736010823"
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/launcher-settings-key-bundle.test.ts",
+      "bytes": 2468,
+      "sha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521754163",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2468",
+        "mtimeNs": "1793571989267628559",
+        "ctimeNs": "1793571989267628559"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-shortcuts-before-bundle-tables-01.ts",
+      "bytes": 5980,
+      "sha256": "470c17404408d95bd9b881d92a1e182d4c9f14965026240a769ca66f8bcac02f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521754161",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5980",
+        "mtimeNs": "1793571989249135896",
+        "ctimeNs": "1793571989249135896"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-extension-appearances-before-bundle-tables-01.ts",
+      "bytes": 3909,
+      "sha256": "a3788243f5afdbadb0fc0583afbd9e529d8b0caf177d2277bf060608f09f7dc6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521754162",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3909",
+        "mtimeNs": "1793571989263797005",
+        "ctimeNs": "1793571989263797005"
+      }
+    }
+  ],
+  "findings": {
+    "current": [],
+    "product": [],
+    "currentCount": 0,
+    "productCount": 0
+  },
+  "reviewAssessment": {
+    "sourceReviewAccepted": true,
+    "fullChildBundleProofAccepted": false,
+    "fullGoalComplete": false
+  },
+  "sourceDiff": {
+    "pathsChanged": [
+      "src/launcher-command-shortcuts.ts",
+      "src/launcher-extension-appearances.ts",
+      "tests/launcher-settings-key-bundle.test.ts"
+    ],
+    "otherGitPathsChanged": false,
+    "originalFilesMatchHeadBlobs": true,
+    "productionChanges": "The source diff adds esbuild pure annotations to table-only constructors and freezes. The SPECIAL_KEYS initializer is wrapped in a pure IIFE so the spread-generated numeric-key rows are tree-shaken with the unused map. The map rows, setting strings, exports, and validation functions otherwise remain byte-for-byte unchanged.",
+    "behavioralAssessment": "With standard built-ins, the IIFE returns the same Map and generated rows as the original initializer. The PURE comments only authorize build-time removal when the initializer result is unused."
+  },
+  "proofReview": {
+    "preRed": {
+      "file": "work/launcher-settings-key-bundle-pre-red-01.json",
+      "bytes": 3460,
+      "sha256": "9298dceab3fb1f7346e0e2b9874b4295ff3692cf122606b3e7b22f929bcb01d1",
+      "status": "pre-run input snapshot; no execution"
+    },
+    "red": {
+      "file": "work/launcher-settings-key-bundle-red-01.json",
+      "bytes": 4424,
+      "sha256": "965708bad566cf5900368c7a747b4108992cb44f97ceccef3f291043f2c4323c",
+      "nativeCall": "007361",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "assertion": "shortcut module bytes at most 128",
+      "observedBundleBytes": 3401,
+      "observedShortcutModuleBytes": 1223,
+      "observedAppearanceModuleBytes": 903,
+      "secondSizeAssertionReached": false
+    },
+    "incompleteFix": {
+      "file": "work/launcher-settings-key-bundle-first-fix-failed-01.json",
+      "bytes": 7193,
+      "sha256": "7b754c4dec360662b1521bf9420d63c9b2076c97357ed1238529b01749df7441",
+      "nativeCall": "cd2e41",
+      "exit": 1,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "observedBundleBytes": 2233,
+      "observedShortcutModuleBytes": 874,
+      "observedAppearanceModuleBytes": 84,
+      "classification": "Historical incomplete source fix: the spread iterator retained SPECIAL_KEYS despite annotation on new Map. It was not a passing result or a product regression."
+    },
+    "green": {
+      "file": "work/launcher-settings-key-bundle-green-02.json",
+      "bytes": 6204,
+      "sha256": "46456442e11f307252c6a21dd1c0dc65efdd3abdf0dfcf0f7d48d50a0f4c6b65",
+      "nativeCall": "6cf6ea",
+      "exit": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "bundleBytes": 1434,
+      "shortcutModuleBytes": 75,
+      "appearanceModuleBytes": 84,
+      "sameTestHashAcrossRedGreen": true
+    },
+    "focusedSuite": "Root-reported focused 27/27 result; no test was executed by this reviewer.",
+    "testMechanics": "The focused test uses esbuild buildSync with write:false, asserts the two source inputs and <=128 output bytes per module, then evaluates the generated settings-key-only bundle in a 1-second VM and checks both setting strings. It registers the actual esbuild stop() API for cleanup. It does not import extension code or launch the app/native addon."
+  },
+  "scopeAndLimits": {
+    "changeIsDataTableInitializerOnly": true,
+    "selectedTestIsSettingsKeyOnlyBundle": true,
+    "actualChildBundleRebuilt": false,
+    "bundleByteReductionEvidence": "The focused generated bundle reduced from 3401 bytes to 1434 bytes, with the shortcut source contribution dropping from 1223 to 75 bytes and the appearance contribution from 903 to 84 bytes. This is the small settings-only entry tested here, not proof for all actual child bundles.",
+    "latencyMeasured": false,
+    "performanceGainClaimed": false,
+    "typecheckNotPerformedByReviewer": true,
+    "thirdPartyExtensionCodeExecuted": false,
+    "appNativeGuiHostDataQueried": false,
+    "retiredProcessesOrHandlesQueried": false,
+    "productBehaviorTestsRunByReviewer": false,
+    "remainingGate": "The full set of real child bundle byte checks and issue acceptance remain open under a separate concrete scope."
+  },
+  "threePerspectives": {
+    "code-simplification": "The change remains narrowly scoped to build-time purity annotations. The SPECIAL_KEYS wrapper names the needed purity boundary; it preserves the map initializer while allowing the unused table to disappear. No unrelated runtime refactor is included.",
+    "security-and-hardening": "The test uses a virtual entry with fixed first-party imports, write:false, and a timeout-limited VM for the generated scalar bundle. It checks only build output and constant values; no untrusted extension code, filesystem output, app state, or privileged API is involved.",
+    "performance-optimization": "The focused test measures emitted byte contributions rather than runtime speed. The final settings-only bundle is 1434B versus 3401B baseline. This verifies the specific entry-size budget but does not establish a child-bundle-wide or latency improvement."
+  },
+  "limitations": [
+    "This review inspected source diffs and preserved proof JSONs only; it did not run the test, typecheck, build, product modules, app, native addon, or extension code.",
+    "Build proof covers the settings-key-only virtual entry, not the full production child bundles. Full child bundle size proof and issue acceptance remain open.",
+    "No 735.324 ms or other latency/performance claim is made."
+  ],
+  "release": {
+    "exclusiveNewFile": true,
+    "mode": "0600",
+    "ownerReleased": true
+  }
+}

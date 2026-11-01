@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "root-static-child-build-go",
+  "decision": "GO_FOR_ONE_EXACT_STATIC_PROFILE_ATTEMPT",
+  "sourceHead": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "driver": {
+    "name": "launcher-table-child-build-driver-05.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-05.mjs",
+    "bytes": 33117,
+    "sha256": "45d760e083d601ad12da451d844b0fc19b4d3653c36831b1bb358d0de41e9103",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521757002",
+      "uid": "501",
+      "mode": "33152",
+      "size": "33117",
+      "mtimeNs": "1793575265526649148",
+      "ctimeNs": "1793575265526649148"
+    }
+  },
+  "config": {
+    "name": "launcher-table-child-build-config-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-config-02.json",
+    "bytes": 15233,
+    "sha256": "50550cffc6b95f594600a593cb295198685c6c5fe45f8d5721d571fc0215b910",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521756992",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15233",
+      "mtimeNs": "1793575254685899835",
+      "ctimeNs": "1793575254685899835"
+    }
+  },
+  "independentReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-launch-review-05.json",
+    "bytes": 5416,
+    "sha256": "6dc4d6d83b738a7ebe2b3fc47eaa91f64cd25fa4f22b73b0b231b9f569b46c19",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521757051",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5416",
+      "mtimeNs": "1793575307743795257",
+      "ctimeNs": "1793575307743795257"
+    }
+  },
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex",
+  "invocation": {
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-05.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "ESBUILD_WORKER_THREADS": "0",
+      "ESBUILD_MAX_BUFFER": "65536",
+      "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/tmp",
+      "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x52"
+    }
+  },
+  "rootReadFinalSourceAndAllThreeReviews": true,
+  "currentRootFindings": 0,
+  "currentProductFindings": 0,
+  "historicalToolingFindings": 3,
+  "historicalFindingsResolvedBeforeAnyBuild": true,
+  "rootAssessment": [
+    "One private serial build of each of the three existing reviewed artifacts is necessary to verify this already-authorized source fix.",
+    "Only the unmodified static build helper is called; generated children remain data. Private package outputs are deliberately retained.",
+    "Compiler startup and stream setup are guarded before release; an unknown initial identity allows only the just-created held native child handle to be stopped.",
+    "Released-actor signals require a fresh matching identity. Success requires actual close, all stdio closes, settled work and empty compiler group before retirement.",
+    "Outer cleanup removes only the exact pinned empty temporary directory after actors settle; helper owns its fresh extraction workspace.",
+    "A synchronous I/O deadline is cooperative; final guards prevent an observed overrun from passing.",
+    "Normal retained metadata cap stays65536; larger artifacts/code are streamed by the caller, while the existing builder handles its explicitly admitted artifact payload.",
+    "This is a launch decision, not successful build, full dependency closure, binary-origin, latency or full-goal evidence.",
+    "The previous exact Node invocation stopped at the environment guard before creating a profile or starting any build. It is preserved terminal data. This fresh profile pins the observed additional host variable explicitly and rejects other keys without dumping unknown values."
+  ],
+  "scope": {
+    "builds": 3,
+    "attempts": 1,
+    "generatedExtensionExecution": false,
+    "rootDistOrStageWrite": false,
+    "appOrGuiLaunch": false,
+    "nativeDigestAddonLoad": false,
+    "userProfileOrAccountEffects": false,
+    "latencyBenchmark": false,
+    "fullGoalComplete": false
+  },
+  "actualProfileRootStillAbsent": true,
+  "buildsRunAtDecision": 0,
+  "priorTerminalEnvironmentRefusal": {
+    "name": "launcher-table-child-build-environment-refusal-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-environment-refusal-04.json",
+    "bytes": 3982,
+    "sha256": "84aa6109b858bc29c1c10e5bff7b87ae64d300f3523aa8a7d8449977f54fd7dc",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521756977",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3982",
+      "mtimeNs": "1793575241180549046",
+      "ctimeNs": "1793575241180549046"
+    }
+  },
+  "originalTerminalInvocationNotReplayed": true,
+  "actualStaticBuildCountAtDecision": 0,
+  "environmentMetadataProbe": {
+    "originalApiChunk": "a0b0de",
+    "exitCode": 0,
+    "exactExplicitNineKeyEnvironmentMatched": true,
+    "compilerOrBuilderImported": false
+  },
+  "rootReadFinalSourceAndAllFourLaunchReviews": true
+}

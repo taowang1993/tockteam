@@ -1,0 +1,486 @@
+{
+  "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 224,
+  "rows": [
+    {
+      "relativePath": "scripts/tocktutor-capture-artifact.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-capture-artifact.mjs",
+      "bytes": 13793,
+      "sha256": "4952e5402fdb8fcc7a0ab1712e4f7a6e9734b02ffc43fdc1cae60a7a5a5b7504",
+      "identity": {
+        "dev": "16777234",
+        "ino": "368983103",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13793",
+        "mtimeNs": "1791947500686123510",
+        "ctimeNs": "1791947500686123510"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-creation-palette-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-creation-palette-proof.mjs",
+      "bytes": 23024,
+      "sha256": "f36e330b19804ae5d9b4e1d0b1b4c8ee572081bfb2c4a89de9a20b9c98888a3c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "350822716",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23024",
+        "mtimeNs": "1792459714472293936",
+        "ctimeNs": "1792459714472293936"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-capture-handoff.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-capture-handoff.d.mts",
+      "bytes": 617,
+      "sha256": "31b1ea281fbcd322657eecd10a6605043581c4f4d45ff0e424973adfe1f037ca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "383516010",
+        "uid": "501",
+        "mode": "33188",
+        "size": "617",
+        "mtimeNs": "1792278795652312596",
+        "ctimeNs": "1792278795652312596"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-capture-handoff.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-capture-handoff.mjs",
+      "bytes": 2495,
+      "sha256": "6ec7aadc0df2458722bf4f4805f2ec6239e9c192fd33eb0e7b45bcc5fe7d79d8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "369583210",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2495",
+        "mtimeNs": "1792165238998783169",
+        "ctimeNs": "1792165238998783169"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-filters-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-filters-proof.mjs",
+      "bytes": 29437,
+      "sha256": "aae09079c5e261a5e1bd7f0122d412475f413bad1642a60eedc3dd10a300e96c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "353406631",
+        "uid": "501",
+        "mode": "33188",
+        "size": "29437",
+        "mtimeNs": "1792309808717326576",
+        "ctimeNs": "1792309808717326576"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-prepare-copy.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-prepare-copy.d.mts",
+      "bytes": 773,
+      "sha256": "e5621b73fdc750cc19fd56471e3519da5db0801e802edf65d692571de5dc5f0b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "383516020",
+        "uid": "501",
+        "mode": "33188",
+        "size": "773",
+        "mtimeNs": "1792278800581743414",
+        "ctimeNs": "1792278800581743414"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-prepare-copy.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-prepare-copy.mjs",
+      "bytes": 6460,
+      "sha256": "a7e5d0e59a5b792f5030cabe0d046502075d3dd422f8cbbcdac8ec462c055cdd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "369986311",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6460",
+        "mtimeNs": "1791978723383803905",
+        "ctimeNs": "1791978723383803905"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-proof.mjs",
+      "bytes": 25407,
+      "sha256": "b5cad35b0152086dc2e08726f0108993b3e407153ad31b98117c3fd9bfe5eac7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "350288486",
+        "uid": "501",
+        "mode": "33188",
+        "size": "25407",
+        "mtimeNs": "1792717231860917270",
+        "ctimeNs": "1792717231860917270"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-queries-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-queries-proof.mjs",
+      "bytes": 33615,
+      "sha256": "9c1f64d4bc9d0aaefeb407bd224db55bb500fa62000de7975c89aed8bec653cb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "356396523",
+        "uid": "501",
+        "mode": "33188",
+        "size": "33615",
+        "mtimeNs": "1792309798471394027",
+        "ctimeNs": "1792309798471394027"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-review-processes.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-review-processes.d.mts",
+      "bytes": 1098,
+      "sha256": "d4d4e869e83e0aa5cbc77f35eeb82845636507646c9c4ba51e249d8dfe0f9d88",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479990991",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1098",
+        "mtimeNs": "1792459870327917327",
+        "ctimeNs": "1792459870327917327"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-review-processes.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-review-processes.mjs",
+      "bytes": 1548,
+      "sha256": "38622b6689fe3d98af1032493b5b2847504915298151edb9c4445f322eafe448",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479989183",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1548",
+        "mtimeNs": "1792459742975047689",
+        "ctimeNs": "1792459742975047689"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-review-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-review-proof.mjs",
+      "bytes": 20398,
+      "sha256": "67b83fbd65ca971313e85467b50d19180a1ea08c41178e0c655c8786398a6510",
+      "identity": {
+        "dev": "16777234",
+        "ino": "390435055",
+        "uid": "501",
+        "mode": "33188",
+        "size": "20398",
+        "mtimeNs": "1792459776695378846",
+        "ctimeNs": "1792459776695378846"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-runtime-copy.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-runtime-copy.d.mts",
+      "bytes": 389,
+      "sha256": "51de526eacec05d8acb8cc2d6750a734531c707da38710b4d4b98b33c1594287",
+      "identity": {
+        "dev": "16777234",
+        "ino": "383516028",
+        "uid": "501",
+        "mode": "33188",
+        "size": "389",
+        "mtimeNs": "1792278804658958538",
+        "ctimeNs": "1792278804658958538"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-graph-runtime-copy.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-runtime-copy.mjs",
+      "bytes": 2641,
+      "sha256": "b88d3a95ac6ca45c5f9ad7e7e01aa650c2accb1a9e854145a8c292d86d3c6b3a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "369698503",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2641",
+        "mtimeNs": "1791977115556774691",
+        "ctimeNs": "1791977115556774691"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-heading-layout-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-heading-layout-checks.js",
+      "bytes": 4456,
+      "sha256": "743581ac09945954f1463f482bdfa7bca11a90840a29ab7a3c980e6e05d4f4d0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "247205893",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4456",
+        "mtimeNs": "1790401648287832026",
+        "ctimeNs": "1790401648287832026"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-image-layout-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-image-layout-checks.js",
+      "bytes": 2624,
+      "sha256": "9801822a84c2a046aed80858664b402436edf64052634e81983344629089fced",
+      "identity": {
+        "dev": "16777234",
+        "ino": "293318381",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2624",
+        "mtimeNs": "1790770169629613584",
+        "ctimeNs": "1790770169629613584"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-import-review-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-import-review-proof.mjs",
+      "bytes": 8241,
+      "sha256": "2211b1388c3aee4972c1ff1ec9e8f62a5421b38e66ab800930d6341568bb9aa3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479906542",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8241",
+        "mtimeNs": "1792456381697392158",
+        "ctimeNs": "1792456381697392158"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-installed-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-installed-proof.mjs",
+      "bytes": 34530,
+      "sha256": "c20b5d8620838fdf1bbb0cdccdff8e745e97da06a3251cc26a2b62e2a321fa6a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "488168614",
+        "uid": "501",
+        "mode": "33188",
+        "size": "34530",
+        "mtimeNs": "1792971890682496897",
+        "ctimeNs": "1792971890682496897"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-main-display-proof.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.d.mts",
+      "bytes": 591,
+      "sha256": "6d4c78df1e9a3ffedde6c5bfc70c5da2d0231e0c799b31ee71cb8dda3d66ff1e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "518846752",
+        "uid": "501",
+        "mode": "33188",
+        "size": "591",
+        "mtimeNs": "1793342067383196255",
+        "ctimeNs": "1793342067383196255"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-main-display-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-main-display-proof.mjs",
+      "bytes": 15122,
+      "sha256": "863f1c837308d64dd454dcb4135549f69299d38d9f307534eff832e9de1576c5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "483438703",
+        "uid": "501",
+        "mode": "33188",
+        "size": "15122",
+        "mtimeNs": "1793342570672996362",
+        "ctimeNs": "1793342570672996362"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-markdown-slash-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-markdown-slash-checks.js",
+      "bytes": 7607,
+      "sha256": "a153788bae56c65a1569bb93063b2e175979f617c286cb0b9e003f0dadc60737",
+      "identity": {
+        "dev": "16777234",
+        "ino": "252511816",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7607",
+        "mtimeNs": "1791155797011484309",
+        "ctimeNs": "1791155797011484309"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-markdown-slash-theme-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-markdown-slash-theme-checks.js",
+      "bytes": 6506,
+      "sha256": "73a05ea38d526159ace4ee36d16a6a02746fd93bc0be2c41f12a9bf6c944173e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "252520158",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6506",
+        "mtimeNs": "1790655815138652258",
+        "ctimeNs": "1790655815138652258"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-marketplace-metadata-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-marketplace-metadata-proof.mjs",
+      "bytes": 28566,
+      "sha256": "a8b4f391660596aa0916a4192dbdbaeada918955cb01065f6ac0bedd9daccd6a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "479988899",
+        "uid": "501",
+        "mode": "33188",
+        "size": "28566",
+        "mtimeNs": "1792460324780881079",
+        "ctimeNs": "1792460324780881079"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-native-flow-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-native-flow-proof.mjs",
+      "bytes": 7555,
+      "sha256": "85ada6e7be1dfe866b559be883f9709ffd1df9425bc5f7751ec95ef9849c4028",
+      "identity": {
+        "dev": "16777234",
+        "ino": "490682557",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7555",
+        "mtimeNs": "1792790834085132817",
+        "ctimeNs": "1792790834085132817"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-note-actions-checks.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-note-actions-checks.mjs",
+      "bytes": 7974,
+      "sha256": "cc138712afa7e28097005ca238c5dc64308e2f0093fa69a90631a222479f499e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "349323607",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7974",
+        "mtimeNs": "1791350896418241034",
+        "ctimeNs": "1791350896418241034"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-pane-divider-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-pane-divider-checks.js",
+      "bytes": 9827,
+      "sha256": "d5ef41ee39ceafc23a89a9fa2ac3162fa51daf94bd71f6dee8757698424c347e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "252601093",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9827",
+        "mtimeNs": "1790430862636472813",
+        "ctimeNs": "1790430862636472813"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-search-layout-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-search-layout-checks.js",
+      "bytes": 3372,
+      "sha256": "1751e915f98814913d538db684613b2d559a493c94b80d6c1e922759f6f71046",
+      "identity": {
+        "dev": "16777234",
+        "ino": "345130896",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3372",
+        "mtimeNs": "1791210273019978176",
+        "ctimeNs": "1791210273020080385"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-sidebar-hover-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-sidebar-hover-checks.js",
+      "bytes": 5259,
+      "sha256": "961914f3ec489507c41d3ec12701c4c9b488ac19596240baff9bb8b5ef5bf567",
+      "identity": {
+        "dev": "16777234",
+        "ino": "251568305",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5259",
+        "mtimeNs": "1790422622549050782",
+        "ctimeNs": "1790422622549050782"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-sidebar-menu-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-sidebar-menu-checks.js",
+      "bytes": 5092,
+      "sha256": "2c1fd2bb7f2e697d93847e35e3728a4add6197e25761957477c3900c91a3401d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "250307172",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5092",
+        "mtimeNs": "1790412919714890489",
+        "ctimeNs": "1790412919714890489"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-slash-menu-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-slash-menu-checks.js",
+      "bytes": 10910,
+      "sha256": "ba41d7f860b03b08d49dc149f60b2039dbe25d6ad8d9a0201a50949213270438",
+      "identity": {
+        "dev": "16777234",
+        "ino": "247869228",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10910",
+        "mtimeNs": "1791155797011497683",
+        "ctimeNs": "1791155797011497683"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-tab-hover-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-tab-hover-checks.js",
+      "bytes": 6195,
+      "sha256": "085b0eabb429ab4c683c975bd2cfbb29641e06cf9f6f617d9f6b47062b0ffc22",
+      "identity": {
+        "dev": "16777234",
+        "ino": "251856941",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6195",
+        "mtimeNs": "1790424197049613025",
+        "ctimeNs": "1790424197049613025"
+      }
+    },
+    {
+      "relativePath": "scripts/tocktutor-tab-seam-checks.js",
+      "path": "/Users/taowang/projects/tockteam/scripts/tocktutor-tab-seam-checks.js",
+      "bytes": 4351,
+      "sha256": "26ebdca8a178ccf75cf85dd97222d2ca7e0cb3c95b2b3fe622999303fce393f9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "253423621",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4351",
+        "mtimeNs": "1790427088380165146",
+        "ctimeNs": "1790427088380165146"
+      }
+    }
+  ]
+}

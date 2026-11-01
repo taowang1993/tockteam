@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "kind": "finite-static-child-bundle-evidence",
+  "sourceHead": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "issue": "tockteam-qwzg.10.5.12.3",
+  "selectedReport": "report.md",
+  "root": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables",
+    "dev": 16777234,
+    "ino": 521758630,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sourceInputRegistry": {
+    "name": "index.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/index.json",
+    "bytes": 18600,
+    "sha256": "c21a2eb66d42771b2d82ba1adfe898ee5d2b253a3c38b8e3db266bf903503ab6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521755217",
+      "uid": "501",
+      "mode": "33152",
+      "size": "18600",
+      "mtimeNs": "1793573382640307402",
+      "ctimeNs": "1793573382640307402"
+    }
+  },
+  "files": [
+    {
+      "path": "report.md",
+      "role": "selected-report",
+      "bytes": 6757,
+      "sha256": "4421aa7751caf390d1669d9968b3d85f6c44ae032c189c8692039e595639f205"
+    },
+    {
+      "path": "drafts/report-01.md",
+      "role": "superseded-report-draft",
+      "bytes": 6727,
+      "sha256": "ccba3b6c0f5e7c7851522feb0532d5b600b2da7189d06e3a5e414c6e2748631b"
+    },
+    {
+      "path": "source/launcher-command-shortcuts-before-bundle-tables-01.ts",
+      "role": "original-source-snapshot",
+      "bytes": 5980,
+      "sha256": "470c17404408d95bd9b881d92a1e182d4c9f14965026240a769ca66f8bcac02f"
+    },
+    {
+      "path": "source/launcher-extension-appearances-before-bundle-tables-01.ts",
+      "role": "original-source-snapshot",
+      "bytes": 3909,
+      "sha256": "a3788243f5afdbadb0fc0583afbd9e529d8b0caf177d2277bf060608f09f7dc6"
+    },
+    {
+      "path": "source/launcher-settings-key-bundle.test.ts",
+      "role": "unchanged-regression-test",
+      "bytes": 2468,
+      "sha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7"
+    },
+    {
+      "path": "source/launcher-command-shortcuts-after-bundle-tables-01.ts",
+      "role": "source-snapshot",
+      "bytes": 6060,
+      "sha256": "00f7771bf56e91b988a34ee3d282567f4f8fc031d34a33e0c3e3b43452478755"
+    },
+    {
+      "path": "source/launcher-extension-appearances-after-bundle-tables-01.ts",
+      "role": "source-snapshot",
+      "bytes": 3973,
+      "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9"
+    },
+    {
+      "path": "source/launcher-command-shortcuts-after-bundle-tables-02.ts",
+      "role": "source-snapshot",
+      "bytes": 6054,
+      "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c"
+    },
+    {
+      "path": "source/launcher-extension-appearances-after-bundle-tables-02.ts",
+      "role": "source-snapshot",
+      "bytes": 3973,
+      "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9"
+    },
+    {
+      "path": "source/launcher-settings-key-bundle-pre-red-01.json",
+      "role": "pre-red-record",
+      "bytes": 3460,
+      "sha256": "9298dceab3fb1f7346e0e2b9874b4295ff3692cf122606b3e7b22f929bcb01d1"
+    },
+    {
+      "path": "source/launcher-settings-key-bundle-red-01.json",
+      "role": "actual-test-record",
+      "bytes": 4424,
+      "sha256": "965708bad566cf5900368c7a747b4108992cb44f97ceccef3f291043f2c4323c"
+    },
+    {
+      "path": "source/launcher-settings-key-bundle-first-fix-failed-01.json",
+      "role": "actual-test-record",
+      "bytes": 7193,
+      "sha256": "7b754c4dec360662b1521bf9420d63c9b2076c97357ed1238529b01749df7441"
+    },
+    {
+      "path": "source/launcher-settings-key-bundle-green-02.json",
+      "role": "actual-test-record",
+      "bytes": 6204,
+      "sha256": "46456442e11f307252c6a21dd1c0dc65efdd3abdf0dfcf0f7d48d50a0f4c6b65"
+    },
+    {
+      "path": "source/launcher-settings-bundle-source-quality-01.json",
+      "role": "source-quality-or-review",
+      "bytes": 6772,
+      "sha256": "82ab05dfedb27a5faab7b57685099c12146ada3bbd35a21d1f0bc4c545e643fd"
+    },
+    {
+      "path": "source/launcher-settings-bundle-tables-source-review-01.json",
+      "role": "source-quality-or-review",
+      "bytes": 8990,
+      "sha256": "950d1df57a4123df85d700bb4f015318852a1e8222271a0831cc5ba1bfd8fe1c"
+    },
+    {
+      "path": "source/launcher-settings-bundle-source-commit-01.json",
+      "role": "source-commit-proof",
+      "bytes": 3900,
+      "sha256": "a30cb2b041f54226d6caaf37886b01bfb24ae6a96dba482da19d95b72f252118"
+    },
+    {
+      "path": "prepare/pin-launcher-table-child-inputs-02.mjs",
+      "role": "unexecuted-registry-draft",
+      "bytes": 10569,
+      "sha256": "02fa219eafc18d8376c0806e439b141e3e9d89aeb70f2d4e1c00267115496deb"
+    },
+    {
+      "path": "prepare/pin-launcher-table-child-inputs-failed-01.json",
+      "role": "agent-supplied-failure-record",
+      "bytes": 12631,
+      "sha256": "a4b4364f2c6ea8ac079d6860c41feff5870e5d9970b477fefe9bab531e5507ef"
+    },
+    {
+      "path": "prepare/pin-launcher-table-child-inputs-03.mjs",
+      "role": "executed-metadata-registry-source",
+      "bytes": 10015,
+      "sha256": "c83298f6a85d501fa8cf1add0bc8be8c2b8bcb46e76dcaad2d3ce38cdd26c752"
+    },
+    {
+      "path": "build/launcher-table-child-build-driver-01.mjs",
+      "role": "unexecuted-source-draft",
+      "bytes": 30160,
+      "sha256": "f6307f9bedfbbea81d908748fcb00fd27b01250b42c093d4772b652afb1e233d"
+    },
+    {
+      "path": "build/launcher-table-child-build-driver-02.mjs",
+      "role": "unexecuted-source-draft",
+      "bytes": 31822,
+      "sha256": "bfafb4bd52160a838e257170775c761faf70a86ae4b3ccd71318c676cde56bbe"
+    },
+    {
+      "path": "build/launcher-table-child-build-driver-03.mjs",
+      "role": "unexecuted-source-draft",
+      "bytes": 32226,
+      "sha256": "e9d955c6413c086d0ede863808cd8fbc51bc0be2c57658191b7ded377c147a0f"
+    },
+    {
+      "path": "build/launcher-table-child-build-driver-04.mjs",
+      "role": "pre-build-refused-invocation-source",
+      "bytes": 32626,
+      "sha256": "99b72b05775855ac69455cd97d1b2b599484525d419eabb33f3e5ce22a5e428c"
+    },
+    {
+      "path": "build/launcher-table-child-build-driver-05.mjs",
+      "role": "successful-profile-source",
+      "bytes": 33117,
+      "sha256": "45d760e083d601ad12da451d844b0fc19b4d3653c36831b1bb358d0de41e9103"
+    },
+    {
+      "path": "build/launcher-table-child-build-config-01.json",
+      "role": "build-config",
+      "bytes": 14117,
+      "sha256": "67ed8a0fd3e3d91e608008b3562d5e71c750c08d3b4ebdfd1465bcde53353e7b"
+    },
+    {
+      "path": "build/launcher-table-child-build-config-02.json",
+      "role": "build-config",
+      "bytes": 15233,
+      "sha256": "50550cffc6b95f594600a593cb295198685c6c5fe45f8d5721d571fc0215b910"
+    },
+    {
+      "path": "build/launcher-table-child-build-launch-review-01.json",
+      "role": "source-only-no-go-review",
+      "bytes": 7622,
+      "sha256": "748000ae76b889d4280c4e4a26bc3823e52fa54caf652bc013175cc7456c2318"
+    },
+    {
+      "path": "build/launcher-table-child-build-launch-review-03.json",
+      "role": "source-only-no-go-review",
+      "bytes": 5050,
+      "sha256": "250540cd3a7837b77c38b5188f92106a6ce19a3d3dd6fa2f446b92e741696c01"
+    },
+    {
+      "path": "build/launcher-table-child-build-launch-review-04.json",
+      "role": "independent-review",
+      "bytes": 5236,
+      "sha256": "83e7634e09e42bd7e79017f90ce78b038522b0b9e2c505ea22012bac635a220f"
+    },
+    {
+      "path": "build/launcher-table-child-build-launch-review-05.json",
+      "role": "independent-review",
+      "bytes": 5416,
+      "sha256": "6dc4d6d83b738a7ebe2b3fc47eaa91f64cd25fa4f22b73b0b231b9f569b46c19"
+    },
+    {
+      "path": "build/launcher-table-child-build-post-review-01.json",
+      "role": "independent-review",
+      "bytes": 7282,
+      "sha256": "91d0c6b97df8f1abd2af75db8b4eace8245b8e66a209a83d1c13861b51cf8e77"
+    },
+    {
+      "path": "build/launcher-table-child-build-root-go-04.json",
+      "role": "root-custody-or-verification",
+      "bytes": 4146,
+      "sha256": "6ebff0f1068847333fbfcf3b58355d1e6d60b452b75320a25adfbe815bee83b8"
+    },
+    {
+      "path": "build/launcher-table-child-build-root-go-05.json",
+      "role": "root-custody-or-verification",
+      "bytes": 5361,
+      "sha256": "abd12f6fbdf8779c17e2e30c7b6c2aff50b13d27f627a2429b152945a5de4c43"
+    },
+    {
+      "path": "build/launcher-table-child-build-environment-refusal-04.json",
+      "role": "root-custody-or-verification",
+      "bytes": 3982,
+      "sha256": "84aa6109b858bc29c1c10e5bff7b87ae64d300f3523aa8a7d8449977f54fd7dc"
+    },
+    {
+      "path": "build/verify-launcher-child-bundle-output-01.mjs",
+      "role": "root-custody-or-verification",
+      "bytes": 17507,
+      "sha256": "f799a0b75e4446509a2a5064b65dfe9c012550048f917ba70e95187de7f64344"
+    },
+    {
+      "path": "build/launcher-table-child-build-independent-output-check-01.json",
+      "role": "independent-file-check-or-original-api",
+      "bytes": 5410,
+      "sha256": "45ac6cda6f13862f6f7dab082795229d321cfad3fc204e58dd7c6b66713d9580"
+    },
+    {
+      "path": "build/launcher-table-child-build-actual-history-01.json",
+      "role": "independent-file-check-or-original-api",
+      "bytes": 3987,
+      "sha256": "25e4e063f491bedba41a0c8e7fff222f266741361fe14412608516c91b5a1d1b"
+    },
+    {
+      "path": "build/result.json",
+      "role": "actual-static-build-result",
+      "bytes": 22207,
+      "sha256": "4060d79633eb9bd08158bec8e72d39282370b5be5616a36e7a698215dceffea6"
+    },
+    {
+      "path": "build/google-translate.diff",
+      "role": "actual-byte-diff",
+      "bytes": 2428,
+      "sha256": "38add506776d7f2b0772b6a7cb88521f2e17359afcee073faf8e2eaa7333f125"
+    },
+    {
+      "path": "build/kaomoji-search.diff",
+      "role": "actual-byte-diff",
+      "bytes": 2424,
+      "sha256": "6240d3188890d9d5f680b34887c52503ae1cb49d827b7b624b75a1fce4f7b036"
+    },
+    {
+      "path": "build/can-i-use.diff",
+      "role": "actual-byte-diff",
+      "bytes": 2343,
+      "sha256": "1840f77b8167a1e6630e7eca7eae16515957767c4fabb92904f638734497b85e"
+    },
+    {
+      "path": "historical/controls-build-summary.json",
+      "role": "historical-baseline-data",
+      "bytes": 14602,
+      "sha256": "da49e40cb4ce567b92f61b4d22ff66fec18003a24a034aa6b1a05f757f59aa8b"
+    },
+    {
+      "path": "historical/bundled-child-comparison.json",
+      "role": "historical-baseline-data",
+      "bytes": 1823,
+      "sha256": "d51dcf2382a8b89dd3513d53d0a7c6a35f6320c674402a0f995f9db4149f6c72"
+    },
+    {
+      "path": "build/trusted-raycast-build.mjs",
+      "role": "unmodified-build-helper-data",
+      "bytes": 5800,
+      "sha256": "c000be359276a81f1bea91ffa20bb9fe5e2e3637333b338827a8b70c72a0468b"
+    },
+    {
+      "path": "build/trusted-raycast-can-i-use-aliases.mjs",
+      "role": "unmodified-first-party-build-dependency-data",
+      "bytes": 1120,
+      "sha256": "15d1e5766c84d85f744fe2bc5d16b700b514c899df5dab0ab9dd3b4d3b72db83"
+    },
+    {
+      "path": "build/trusted-raycast-artifact-admission.ts",
+      "role": "unmodified-first-party-build-dependency-data",
+      "bytes": 9626,
+      "sha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5"
+    },
+    {
+      "path": "build/trusted-raycast-descriptors.ts",
+      "role": "unmodified-first-party-build-dependency-data",
+      "bytes": 2648,
+      "sha256": "0cfd4354fa0bc95dc97321f3021bd11ba50f3dd304842879e23a0915d8868f0e"
+    },
+    {
+      "path": "build/saved-menu-full-setup-failure.mjs",
+      "role": "unmodified-bounded-error-helper-data",
+      "bytes": 2013,
+      "sha256": "491fd9f27e73c3afee367ab1d60196a1897381892af0cb144b1276a8ac8dc1f2"
+    },
+    {
+      "path": "prepare/saved-menu-snapshot-custody-prepare.mjs",
+      "role": "unmodified-bounded-reader-data",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b"
+    },
+    {
+      "path": "prepare/launcher-table-child-input-registry-history-01.json",
+      "role": "metadata-registry-original-returns",
+      "bytes": 4345,
+      "sha256": "dffed0dfc44c114a30e2cf932774e6b2243aeadd3ee327a1dffffcc2bbb78cc6"
+    },
+    {
+      "path": "build/launcher-table-child-build-environment-probe-05.mjs",
+      "role": "metadata-only-environment-probe-source",
+      "bytes": 825,
+      "sha256": "98ec6ecb001448b9094f0e2e3e258ece8c44fac096a6ff984c7cfe044190e754"
+    },
+    {
+      "path": "source/launcher-settings-key-bundle-test-draft-01.ts",
+      "role": "unexecuted-agent-test-draft",
+      "bytes": 2371,
+      "sha256": "0138d7605c606d927076178d573a5bdf599efbd59057b275f1b6ca0164c21ce8"
+    },
+    {
+      "path": "source/launcher-settings-key-bundle-before-newline-correction-01.ts",
+      "role": "historical-misnamed-unchanged-test-copy",
+      "bytes": 2468,
+      "sha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7"
+    },
+    {
+      "path": "inputs/index.json",
+      "role": "frozen-input-index",
+      "bytes": 18600,
+      "sha256": "c21a2eb66d42771b2d82ba1adfe898ee5d2b253a3c38b8e3db266bf903503ab6"
+    },
+    {
+      "path": "inputs/source-pins-001.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16653,
+      "sha256": "8e64407fc186d5500b10c5fd8359b65ba8db36b0d2669f612378f6496d655b85"
+    },
+    {
+      "path": "inputs/source-pins-002.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 17941,
+      "sha256": "b179cd9d6c37bd9e6a3b7a67921466e8eba3febdb175e08e8cdb35383e93c372"
+    },
+    {
+      "path": "inputs/source-pins-003.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16327,
+      "sha256": "c3d407058c0e27b8cc8c8d5ba4829d2e5b1d8c876eede3b5439d7378c6d17076"
+    },
+    {
+      "path": "inputs/source-pins-004.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16027,
+      "sha256": "54e3dcdc8e8c5a9ba502c400e0587d973c501d85d82796c88878f0c20156c5f7"
+    },
+    {
+      "path": "inputs/source-pins-005.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16072,
+      "sha256": "7d0f76c588efbbcdcc48bd587101c796b4038d7d84d1b87e8e1b4684753bc71b"
+    },
+    {
+      "path": "inputs/source-pins-006.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16171,
+      "sha256": "d38225422540b3db91f3c77232fca81c10d05672a26024c20f9b625081f556f4"
+    },
+    {
+      "path": "inputs/source-pins-007.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16148,
+      "sha256": "1ba44e8c5a1b511155fac42780f0de089c9009b52ac17bb7a309d204199efbc0"
+    },
+    {
+      "path": "inputs/source-pins-008.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16554,
+      "sha256": "e6a762bd1bef671479d4a809b4e31cfba33f7e900b52bd322b9508929bc7e8b3"
+    },
+    {
+      "path": "inputs/source-pins-009.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16652,
+      "sha256": "ca89c2f0cefca3375d3636adb8d3eba4ccc52f729900681352bd9e8fcaf9949f"
+    },
+    {
+      "path": "inputs/source-pins-010.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16542,
+      "sha256": "cbc6ecfc92407888af66123f5703b2c4781708cd3b751941d6cc741a09d8ed8b"
+    },
+    {
+      "path": "inputs/source-pins-011.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 15687,
+      "sha256": "024efab43346da24a499b01ff9e74503bb422c7107bbd3226054ed27b08eb9c1"
+    },
+    {
+      "path": "inputs/source-pins-012.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 15817,
+      "sha256": "5e8d38f871df37644fd43dcb18e3e5ffa559cd271df764d62134a95c0079cdb4"
+    },
+    {
+      "path": "inputs/source-pins-013.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16154,
+      "sha256": "c3835732e5063d4fb8e31e66fa5fd5ab0b6a39ef980c54293166ee6e75363ef1"
+    },
+    {
+      "path": "inputs/source-pins-014.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 15888,
+      "sha256": "8c3eb0001de6b7a89f07dd91cc4ed92306df0c5a96e1765d9990a69f2e6194cc"
+    },
+    {
+      "path": "inputs/source-pins-015.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16128,
+      "sha256": "43fbce25237b2e81e94c40fe6bd050c09df0c74d32ca0b0adca7bd63f11f3594"
+    },
+    {
+      "path": "inputs/source-pins-016.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 15694,
+      "sha256": "2643fe3274741b6171b4dddffb3a033c376093622de5dd3f33c193b159bb5833"
+    },
+    {
+      "path": "inputs/source-pins-017.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16330,
+      "sha256": "46f99be7b8ade5bd48998396cd2adb8d6e1ddd86418c0568fd137e7690e65038"
+    },
+    {
+      "path": "inputs/source-pins-018.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16090,
+      "sha256": "886f1bcebee7a1146ac6d554003fd0d82bb25e1310de462d3b40bb968718e0e5"
+    },
+    {
+      "path": "inputs/source-pins-019.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16208,
+      "sha256": "85f6a6c596ff9eee6641cfaf76fe139e84356470384bc7a909dc1cd2be868d97"
+    },
+    {
+      "path": "inputs/source-pins-020.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16230,
+      "sha256": "2e41dcf42217a319a4e239640bf0463ca24d988fc61ba5ad78fc5d599503acf1"
+    },
+    {
+      "path": "inputs/source-pins-021.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16072,
+      "sha256": "c7673cbbe18a591085e9e1a87a78298711ac8c2a51b7c0b183265fe06068b14d"
+    },
+    {
+      "path": "inputs/source-pins-022.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16166,
+      "sha256": "bca836f16c70bc07af9e0be89a4f583e0c9ef0aad62a8d35d8c82bd01481dbb1"
+    },
+    {
+      "path": "inputs/source-pins-023.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16272,
+      "sha256": "44ad970a9849b43ed87c692593f0ba62a40d1130f1d5a57b3b37b65a99c69d81"
+    },
+    {
+      "path": "inputs/source-pins-024.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 16034,
+      "sha256": "38d563ab4a69773788796b5d48463bffd5405a8220e87fefec70d36d3141ec44"
+    },
+    {
+      "path": "inputs/source-pins-025.json",
+      "role": "frozen-source-pin-part",
+      "bytes": 12324,
+      "sha256": "1d4f1d7d51e7902310cf7c91884617e3f77c7eb9e2ff667468d4abdcbebb5f16"
+    },
+    {
+      "path": "build/build-google-translate.json",
+      "role": "actual-per-child-result",
+      "bytes": 4001,
+      "sha256": "04ee08e003924544aad9f26848db1ff69687b231c5b5612cc0ffd07806a35ea6"
+    },
+    {
+      "path": "build/build-kaomoji-search.json",
+      "role": "actual-per-child-result",
+      "bytes": 4045,
+      "sha256": "66d76605133f795d1db6ef59c9aaa22d646954602f84fd60431ef85ce3690f33"
+    },
+    {
+      "path": "build/build-can-i-use.json",
+      "role": "actual-per-child-result",
+      "bytes": 3896,
+      "sha256": "942f3068699897f53c3c2eec4445061ec785308c80274401932a7590ba3ee2d5"
+    },
+    {
+      "path": "prepare/archive-launcher-child-bundle-tables-02.mjs",
+      "role": "metadata-only-archive-program-data",
+      "bytes": 40354,
+      "sha256": "896248c626617e1161d1132a04da17a671a80ff3348dfab4adc8e8f0ba5258bb"
+    },
+    {
+      "path": "prepare/archive-launcher-child-bundle-tables-01.mjs",
+      "role": "failed-metadata-archive-source-data",
+      "bytes": 38897,
+      "sha256": "9db62556a30baa729d2f64d7ef373b82d2ed4b1a13bf762e0fde3490be891bd2"
+    },
+    {
+      "path": "prepare/launcher-child-bundle-tables-archive-preflight-failure-01.json",
+      "role": "metadata-archive-preflight-refusal",
+      "bytes": 1984,
+      "sha256": "11bb02fbcbc9f0dcfcfd3c6fed8a190bfde6d936297540cfcb44584e7d15aa42"
+    }
+  ],
+  "custodyParts": [
+    {
+      "path": "custody-001.json",
+      "bytes": 20373,
+      "sha256": "66d4200e5c064723d4d15dd4c4e37c2480c1fdc9d9f08c5af3f4a2607f9c84eb"
+    },
+    {
+      "path": "custody-002.json",
+      "bytes": 20325,
+      "sha256": "915092bda14316fbffbddfbb0d2cf2caed3268308e206b6b6406721ffcd19576"
+    },
+    {
+      "path": "custody-003.json",
+      "bytes": 19965,
+      "sha256": "8468942db1a8182cf9d9b80eb97f0db63fb7fc7f4e324d207dfb39811c50ee56"
+    },
+    {
+      "path": "custody-004.json",
+      "bytes": 20345,
+      "sha256": "eb4bfd4122f9cf44cf258e0d4b8a6b7e742379efe48b8de557508219429be23b"
+    },
+    {
+      "path": "custody-005.json",
+      "bytes": 20150,
+      "sha256": "ac943af8a83c0406ec6f5d8dc78ab273d3e8e74761ee06bccb939e3d07138c10"
+    },
+    {
+      "path": "custody-006.json",
+      "bytes": 6614,
+      "sha256": "1395228f65cfd275005efb828f4f3fb77e529c18d2c8862bcb87e3dd08a769fc"
+    }
+  ],
+  "actualBuild": {
+    "profiles": 1,
+    "children": 3,
+    "totalSavedBytes": 5558,
+    "sourceFiles": 793,
+    "sourceBytes": 18013760,
+    "result": "build/result.json",
+    "requiredSettingsRetained": true,
+    "unusedTablesRemoved": true
+  },
+  "history": {
+    "earlierEnvironmentRefusalSpentNoBuild": true,
+    "priorInvocationNotReplayed": true,
+    "sourceOnlyLifecycleFindingsResolvedBeforeCompiler": 3,
+    "originalAgentRegistryFailureRecordNotIndependentlyApiOriginAuthenticated": true,
+    "historicalMisnamedTestCopyIsByteEqualToFinalPrimaryTest": true,
+    "metadataArchiveLocatorRefusalPreserved": "prepare/launcher-child-bundle-tables-archive-preflight-failure-01.json"
+  },
+  "limits": {
+    "normalRetainedMetadataFileBytes": 65536,
+    "files": 160,
+    "depth": 2,
+    "aggregateBytes": 4194304,
+    "capturedScriptsAreDataNotReplayEntryPoints": true,
+    "generatedExtensionExecuted": false,
+    "packageOutputsRemainPrivateAndAreNotRepublished": true,
+    "fullTreeOrStageAudit": false,
+    "dynamicDependencyClosure": false,
+    "packageOriginAuthenticated": false,
+    "latencyMeasured": false,
+    "fullGoalComplete": false
+  },
+  "reportLinkTargetsVerified": [
+    "source/launcher-settings-bundle-source-quality-01.json",
+    "source/launcher-settings-bundle-tables-source-review-01.json",
+    "build/result.json",
+    "build/google-translate.diff",
+    "build/kaomoji-search.diff",
+    "build/can-i-use.diff"
+  ]
+}

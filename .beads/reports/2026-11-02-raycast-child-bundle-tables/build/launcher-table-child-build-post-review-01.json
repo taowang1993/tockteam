@@ -1,0 +1,75 @@
+{
+  "review": "launcher-table-child-build-post-review-01",
+  "referencesApplied": [
+    {"name":"code-simplification","path":"/Users/taowang/.agents/skills/review/references/code-simplification.md","bytes":4631,"sha256":"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"},
+    {"name":"security-and-hardening","path":"/Users/taowang/.agents/skills/review/references/security-and-hardening.md","bytes":7685,"sha256":"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"},
+    {"name":"performance-optimization","path":"/Users/taowang/.agents/skills/review/references/performance-optimization.md","bytes":6484,"sha256":"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"}
+  ],
+  "reviewedPins": {
+    "driver": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-05.mjs","bytes":33117,"sha256":"45d760e083d601ad12da451d844b0fc19b4d3653c36831b1bb358d0de41e9103"},
+    "config": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-config-02.json","bytes":15233,"sha256":"50550cffc6b95f594600a593cb295198685c6c5fe45f8d5721d571fc0215b910"},
+    "result": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/result.json","bytes":22207,"sha256":"4060d79633eb9bd08158bec8e72d39282370b5be5616a36e7a698215dceffea6","full7":{"dev":"16777234","ino":"521758252","uid":"501","mode":"33152","size":"22207","mtimeNs":"1793575340254390833","ctimeNs":"1793575340254390833"}},
+    "report": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-child-bundle-tables-report-02.md","bytes":6757,"sha256":"4421aa7751caf390d1669d9968b3d85f6c44ae032c189c8692039e595639f205","full7":{"dev":"16777234","ino":"521758287","uid":"501","mode":"33152","size":"6757","mtimeNs":"1793575440168290643","ctimeNs":"1793575440168290643"}},
+    "sourceQuality": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-bundle-source-quality-01.json","bytes":6772,"sha256":"82ab05dfedb27a5faab7b57685099c12146ada3bbd35a21d1f0bc4c545e643fd"},
+    "sourceReview": {"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-bundle-tables-source-review-01.json","bytes":8990,"sha256":"950d1df57a4123df85d700bb4f015318852a1e8222271a0831cc5ba1bfd8fe1c"}
+  },
+  "actualResult": {
+    "nativeDriverReturn": {"chunkId":"35793d","exitCode":0,"builds":3},
+    "profileRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex",
+    "complete": true,
+    "byteTotals": {"before":1032641,"after":1027083,"saved":5558},
+    "children": [
+      {"id":"google-translate","before":425603,"after":423777,"saved":1826,"sha256":"75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c","tables":[],"settings":["LAUNCHER_COMMAND_SHORTCUT_SETTING","LAUNCHER_EXTENSION_APPEARANCES_SETTING","LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING"]},
+      {"id":"kaomoji-search","before":339801,"after":337975,"saved":1826,"sha256":"39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f","tables":[],"settings":["LAUNCHER_COMMAND_SHORTCUT_SETTING","LAUNCHER_EXTENSION_APPEARANCES_SETTING","LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING"]},
+      {"id":"can-i-use","before":267237,"after":265331,"saved":1906,"sha256":"152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54","tables":[],"settings":[]}
+    ],
+    "diffsIndependentlyHashed": [
+      {"name":"google-translate.diff","bytes":2428,"sha256":"38add506776d7f2b0772b6a7cb88521f2e17359afcee073faf8e2eaa7333f125"},
+      {"name":"kaomoji-search.diff","bytes":2424,"sha256":"6240d3188890d9d5f680b34887c52503ae1cb49d827b7b624b75a1fce4f7b036"},
+      {"name":"can-i-use.diff","bytes":2343,"sha256":"1840f77b8167a1e6630e7eca7eae16515957767c4fabb92904f638734497b85e"}
+    ],
+    "inputAndBaselineChecks": 6,
+    "sourceFiles": 793,
+    "sourceBytes": 18013760,
+    "baselineFiles": 15,
+    "tarCalls": 3,
+    "tarCallsSuccessful": true,
+    "compiler": {"exitCode":0,"closeCode":0,"signal":null,"streamsClosed":true,"processGroupEmptyBeforeRetirement":true,"pendingBuildSettled":true,"retired":true,"stderrBytes":0,"protocolBytes":5151,"addonAttempts":0},
+    "cleanup": {"temporaryDirectoryRemovedAfterPinnedEmptyCheck":true,"wrappersRestored":true,"signalListenersRemoved":true,"partialOutputsPreservedOnFailure":true,"compiledOutputsRetained":true}
+  },
+  "findings": {"current":[],"product":[],"currentCount":0,"productCount":0},
+  "reportAssessment": {
+    "acceptedAsAccurateForFiniteStaticBuild": true,
+    "checks": [
+      "The savings total is 5,558 bytes and matches the three child deltas.",
+      "All six unwanted declarations are absent from all three scanned children; required settings declarations remain in Google Translate and Kaomoji.",
+      "The retained archive, resolution and PNG payload hashes match baselines; build identities change only in child and metadata hashes.",
+      "The three saved diffs show the described unused table initializer removals; the Can I Use diff also removes now-empty module comments/spacing.",
+      "The report correctly classifies the prior environment refusal as pre-build and keeps native/addon, application, latency, full-fixture and full-goal claims out of scope."
+    ],
+    "relativeLinkRequirement": "The report links target publication-layout paths under `source/` and `build/`; the eventual publisher must place the exact reviewed source, review, result and diff artifacts at those relative paths. They are not paths in the current work-directory layout."
+  },
+  "historicalNotes": [
+    "The driver-04 environment refusal was terminal and not replayed; no profile directory, registry/failure helper/esbuild import, compiler, tar or build was involved in that attempt.",
+    "The three earlier private driver P2 findings were corrected before this successful driver-05 profile run; they are not product defects."
+  ],
+  "reviewLimits": {
+    "reviewerRanNoBuildOrTests": true,
+    "reviewerQueriedNoRetiredActors": true,
+    "generatedChildrenExecuted": false,
+    "appOrGuiLaunched": false,
+    "nativeDigestAddonLoaded": false,
+    "latencyMeasured": false,
+    "fullDynamicDependencyClosureProven": false,
+    "packageOriginAuthenticated": false,
+    "fullTreeOrStageAuditPerformed": false,
+    "fullGoalComplete": false,
+    "finalStatus": "Finite static child-byte evidence is internally consistent. The larger saved-menu comparison, full fixture/native/UI/performance work and full goal remain open."
+  },
+  "threePerspectives": {
+    "code-simplification": "The result keeps each child output, build metadata and diff separate. The report summarizes the three savings without conflating the small settings-only test with full-child measurements.",
+    "security-and-hardening": "The evidence is read from bounded saved outputs with pinned hashes. Compiler closure, pinned cleanup, immutable inputs and scope limits are reported without inferring general origin authority or extension safety from static bytes.",
+    "performance-optimization": "The demonstrated gain is deterministic output size only. No runtime, host-resource or latency improvement is claimed."
+  },
+  "release": {"exclusiveFile":true,"mode":"0600","ownerReleased":true}
+}

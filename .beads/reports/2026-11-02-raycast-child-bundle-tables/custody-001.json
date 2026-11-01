@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 0,
+  "rows": [
+    {
+      "relativePath": "report.md",
+      "role": "selected-report",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-child-bundle-tables-report-02.md",
+        "bytes": 6757,
+        "sha256": "4421aa7751caf390d1669d9968b3d85f6c44ae032c189c8692039e595639f205",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758287",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6757",
+          "mtimeNs": "1793575440168290643",
+          "ctimeNs": "1793575440168290643"
+        }
+      },
+      "archived": {
+        "relativePath": "report.md",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/report.md",
+        "bytes": 6757,
+        "sha256": "4421aa7751caf390d1669d9968b3d85f6c44ae032c189c8692039e595639f205",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758637",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6757",
+          "mtimeNs": "1793575841574093577",
+          "ctimeNs": "1793575841574093577"
+        }
+      }
+    },
+    {
+      "relativePath": "drafts/report-01.md",
+      "role": "superseded-report-draft",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-child-bundle-tables-report-01.md",
+        "bytes": 6727,
+        "sha256": "ccba3b6c0f5e7c7851522feb0532d5b600b2da7189d06e3a5e414c6e2748631b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758274",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6727",
+          "mtimeNs": "1793575419386001109",
+          "ctimeNs": "1793575419386001109"
+        }
+      },
+      "archived": {
+        "relativePath": "drafts/report-01.md",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/drafts/report-01.md",
+        "bytes": 6727,
+        "sha256": "ccba3b6c0f5e7c7851522feb0532d5b600b2da7189d06e3a5e414c6e2748631b",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758638",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6727",
+          "mtimeNs": "1793575841578437869",
+          "ctimeNs": "1793575841578437869"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-command-shortcuts-before-bundle-tables-01.ts",
+      "role": "original-source-snapshot",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-shortcuts-before-bundle-tables-01.ts",
+        "bytes": 5980,
+        "sha256": "470c17404408d95bd9b881d92a1e182d4c9f14965026240a769ca66f8bcac02f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754161",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5980",
+          "mtimeNs": "1793571989249135896",
+          "ctimeNs": "1793571989249135896"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-command-shortcuts-before-bundle-tables-01.ts",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-command-shortcuts-before-bundle-tables-01.ts",
+        "bytes": 5980,
+        "sha256": "470c17404408d95bd9b881d92a1e182d4c9f14965026240a769ca66f8bcac02f",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758639",
+          "uid": "501",
+          "mode": "33152",
+          "size": "5980",
+          "mtimeNs": "1793575841582437785",
+          "ctimeNs": "1793575841582437785"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-extension-appearances-before-bundle-tables-01.ts",
+      "role": "original-source-snapshot",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-extension-appearances-before-bundle-tables-01.ts",
+        "bytes": 3909,
+        "sha256": "a3788243f5afdbadb0fc0583afbd9e529d8b0caf177d2277bf060608f09f7dc6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754162",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3909",
+          "mtimeNs": "1793571989263797005",
+          "ctimeNs": "1793571989263797005"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-extension-appearances-before-bundle-tables-01.ts",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-extension-appearances-before-bundle-tables-01.ts",
+        "bytes": 3909,
+        "sha256": "a3788243f5afdbadb0fc0583afbd9e529d8b0caf177d2277bf060608f09f7dc6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758640",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3909",
+          "mtimeNs": "1793575841586149702",
+          "ctimeNs": "1793575841586149702"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-settings-key-bundle.test.ts",
+      "role": "unchanged-regression-test",
+      "source": {
+        "path": "/Users/taowang/projects/tockteam/tests/launcher-settings-key-bundle.test.ts",
+        "bytes": 2468,
+        "sha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754163",
+          "uid": "501",
+          "mode": "33188",
+          "size": "2468",
+          "mtimeNs": "1793571989267628559",
+          "ctimeNs": "1793571989267628559"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-settings-key-bundle.test.ts",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-settings-key-bundle.test.ts",
+        "bytes": 2468,
+        "sha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758641",
+          "uid": "501",
+          "mode": "33152",
+          "size": "2468",
+          "mtimeNs": "1793575841590152660",
+          "ctimeNs": "1793575841590152660"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-command-shortcuts-after-bundle-tables-01.ts",
+      "role": "source-snapshot",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-shortcuts-after-bundle-tables-01.ts",
+        "bytes": 6060,
+        "sha256": "00f7771bf56e91b988a34ee3d282567f4f8fc031d34a33e0c3e3b43452478755",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754217",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6060",
+          "mtimeNs": "1793572093800617568",
+          "ctimeNs": "1793572093800617568"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-command-shortcuts-after-bundle-tables-01.ts",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-command-shortcuts-after-bundle-tables-01.ts",
+        "bytes": 6060,
+        "sha256": "00f7771bf56e91b988a34ee3d282567f4f8fc031d34a33e0c3e3b43452478755",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758642",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6060",
+          "mtimeNs": "1793575841594233159",
+          "ctimeNs": "1793575841594233159"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-extension-appearances-after-bundle-tables-01.ts",
+      "role": "source-snapshot",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-extension-appearances-after-bundle-tables-01.ts",
+        "bytes": 3973,
+        "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754218",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3973",
+          "mtimeNs": "1793572093805013855",
+          "ctimeNs": "1793572093805013855"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-extension-appearances-after-bundle-tables-01.ts",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-extension-appearances-after-bundle-tables-01.ts",
+        "bytes": 3973,
+        "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758643",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3973",
+          "mtimeNs": "1793575841598163742",
+          "ctimeNs": "1793575841598163742"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-command-shortcuts-after-bundle-tables-02.ts",
+      "role": "source-snapshot",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-shortcuts-after-bundle-tables-02.ts",
+        "bytes": 6054,
+        "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754279",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6054",
+          "mtimeNs": "1793572170703771671",
+          "ctimeNs": "1793572170703771671"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-command-shortcuts-after-bundle-tables-02.ts",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-command-shortcuts-after-bundle-tables-02.ts",
+        "bytes": 6054,
+        "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758644",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6054",
+          "mtimeNs": "1793575841602211200",
+          "ctimeNs": "1793575841602211200"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-extension-appearances-after-bundle-tables-02.ts",
+      "role": "source-snapshot",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-extension-appearances-after-bundle-tables-02.ts",
+        "bytes": 3973,
+        "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754280",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3973",
+          "mtimeNs": "1793572170727834505",
+          "ctimeNs": "1793572170727834505"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-extension-appearances-after-bundle-tables-02.ts",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-extension-appearances-after-bundle-tables-02.ts",
+        "bytes": 3973,
+        "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758645",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3973",
+          "mtimeNs": "1793575841606168950",
+          "ctimeNs": "1793575841606168950"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-settings-key-bundle-pre-red-01.json",
+      "role": "pre-red-record",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-key-bundle-pre-red-01.json",
+        "bytes": 3460,
+        "sha256": "9298dceab3fb1f7346e0e2b9874b4295ff3692cf122606b3e7b22f929bcb01d1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754164",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3460",
+          "mtimeNs": "1793571989271513445",
+          "ctimeNs": "1793571989271513445"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-settings-key-bundle-pre-red-01.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-settings-key-bundle-pre-red-01.json",
+        "bytes": 3460,
+        "sha256": "9298dceab3fb1f7346e0e2b9874b4295ff3692cf122606b3e7b22f929bcb01d1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758646",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3460",
+          "mtimeNs": "1793575841610145408",
+          "ctimeNs": "1793575841610145408"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-settings-key-bundle-red-01.json",
+      "role": "actual-test-record",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-key-bundle-red-01.json",
+        "bytes": 4424,
+        "sha256": "965708bad566cf5900368c7a747b4108992cb44f97ceccef3f291043f2c4323c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754192",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4424",
+          "mtimeNs": "1793572058049661294",
+          "ctimeNs": "1793572058049661294"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-settings-key-bundle-red-01.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-settings-key-bundle-red-01.json",
+        "bytes": 4424,
+        "sha256": "965708bad566cf5900368c7a747b4108992cb44f97ceccef3f291043f2c4323c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758647",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4424",
+          "mtimeNs": "1793575841614080616",
+          "ctimeNs": "1793575841614080616"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-settings-key-bundle-first-fix-failed-01.json",
+      "role": "actual-test-record",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-key-bundle-first-fix-failed-01.json",
+        "bytes": 7193,
+        "sha256": "7b754c4dec360662b1521bf9420d63c9b2076c97357ed1238529b01749df7441",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754269",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7193",
+          "mtimeNs": "1793572159073805307",
+          "ctimeNs": "1793572159073805307"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-settings-key-bundle-first-fix-failed-01.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-settings-key-bundle-first-fix-failed-01.json",
+        "bytes": 7193,
+        "sha256": "7b754c4dec360662b1521bf9420d63c9b2076c97357ed1238529b01749df7441",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758648",
+          "uid": "501",
+          "mode": "33152",
+          "size": "7193",
+          "mtimeNs": "1793575841617928907",
+          "ctimeNs": "1793575841617928907"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-settings-key-bundle-green-02.json",
+      "role": "actual-test-record",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-key-bundle-green-02.json",
+        "bytes": 6204,
+        "sha256": "46456442e11f307252c6a21dd1c0dc65efdd3abdf0dfcf0f7d48d50a0f4c6b65",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754329",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6204",
+          "mtimeNs": "1793572265036567875",
+          "ctimeNs": "1793572265036567875"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-settings-key-bundle-green-02.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-settings-key-bundle-green-02.json",
+        "bytes": 6204,
+        "sha256": "46456442e11f307252c6a21dd1c0dc65efdd3abdf0dfcf0f7d48d50a0f4c6b65",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758649",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6204",
+          "mtimeNs": "1793575841621061324",
+          "ctimeNs": "1793575841621061324"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-settings-bundle-source-quality-01.json",
+      "role": "source-quality-or-review",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-bundle-source-quality-01.json",
+        "bytes": 6772,
+        "sha256": "82ab05dfedb27a5faab7b57685099c12146ada3bbd35a21d1f0bc4c545e643fd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754375",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6772",
+          "mtimeNs": "1793572341299016504",
+          "ctimeNs": "1793572341299016504"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-settings-bundle-source-quality-01.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-settings-bundle-source-quality-01.json",
+        "bytes": 6772,
+        "sha256": "82ab05dfedb27a5faab7b57685099c12146ada3bbd35a21d1f0bc4c545e643fd",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758650",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6772",
+          "mtimeNs": "1793575841624017449",
+          "ctimeNs": "1793575841624017449"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-settings-bundle-tables-source-review-01.json",
+      "role": "source-quality-or-review",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-bundle-tables-source-review-01.json",
+        "bytes": 8990,
+        "sha256": "950d1df57a4123df85d700bb4f015318852a1e8222271a0831cc5ba1bfd8fe1c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754390",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8990",
+          "mtimeNs": "1793572407114533597",
+          "ctimeNs": "1793572407114533597"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-settings-bundle-tables-source-review-01.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-settings-bundle-tables-source-review-01.json",
+        "bytes": 8990,
+        "sha256": "950d1df57a4123df85d700bb4f015318852a1e8222271a0831cc5ba1bfd8fe1c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758651",
+          "uid": "501",
+          "mode": "33152",
+          "size": "8990",
+          "mtimeNs": "1793575841626957740",
+          "ctimeNs": "1793575841626957740"
+        }
+      }
+    },
+    {
+      "relativePath": "source/launcher-settings-bundle-source-commit-01.json",
+      "role": "source-commit-proof",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-bundle-source-commit-01.json",
+        "bytes": 3900,
+        "sha256": "a30cb2b041f54226d6caaf37886b01bfb24ae6a96dba482da19d95b72f252118",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754677",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3900",
+          "mtimeNs": "1793572543373352351",
+          "ctimeNs": "1793572543373352351"
+        }
+      },
+      "archived": {
+        "relativePath": "source/launcher-settings-bundle-source-commit-01.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/source/launcher-settings-bundle-source-commit-01.json",
+        "bytes": 3900,
+        "sha256": "a30cb2b041f54226d6caaf37886b01bfb24ae6a96dba482da19d95b72f252118",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758652",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3900",
+          "mtimeNs": "1793575841630008740",
+          "ctimeNs": "1793575841630008740"
+        }
+      }
+    }
+  ]
+}

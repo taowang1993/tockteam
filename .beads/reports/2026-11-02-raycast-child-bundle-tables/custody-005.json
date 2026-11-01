@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 64,
+  "rows": [
+    {
+      "relativePath": "inputs/source-pins-011.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-011.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-011.json",
+        "bytes": 15687,
+        "sha256": "024efab43346da24a499b01ff9e74503bb422c7107bbd3226054ed27b08eb9c1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755202",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15687",
+          "mtimeNs": "1793573382595245519",
+          "ctimeNs": "1793573382595245519"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-011.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-011.json",
+        "bytes": 15687,
+        "sha256": "024efab43346da24a499b01ff9e74503bb422c7107bbd3226054ed27b08eb9c1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758701",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15687",
+          "mtimeNs": "1793575841783970145",
+          "ctimeNs": "1793575841783970145"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-012.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-012.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-012.json",
+        "bytes": 15817,
+        "sha256": "5e8d38f871df37644fd43dcb18e3e5ffa559cd271df764d62134a95c0079cdb4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755203",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15817",
+          "mtimeNs": "1793573382598283032",
+          "ctimeNs": "1793573382598283032"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-012.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-012.json",
+        "bytes": 15817,
+        "sha256": "5e8d38f871df37644fd43dcb18e3e5ffa559cd271df764d62134a95c0079cdb4",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758702",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15817",
+          "mtimeNs": "1793575841786993853",
+          "ctimeNs": "1793575841786993853"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-013.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-013.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-013.json",
+        "bytes": 16154,
+        "sha256": "c3835732e5063d4fb8e31e66fa5fd5ab0b6a39ef980c54293166ee6e75363ef1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755204",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16154",
+          "mtimeNs": "1793573382601281713",
+          "ctimeNs": "1793573382601281713"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-013.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-013.json",
+        "bytes": 16154,
+        "sha256": "c3835732e5063d4fb8e31e66fa5fd5ab0b6a39ef980c54293166ee6e75363ef1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758703",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16154",
+          "mtimeNs": "1793575841790219436",
+          "ctimeNs": "1793575841790219436"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-014.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-014.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-014.json",
+        "bytes": 15888,
+        "sha256": "8c3eb0001de6b7a89f07dd91cc4ed92306df0c5a96e1765d9990a69f2e6194cc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755205",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15888",
+          "mtimeNs": "1793573382604306269",
+          "ctimeNs": "1793573382604306269"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-014.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-014.json",
+        "bytes": 15888,
+        "sha256": "8c3eb0001de6b7a89f07dd91cc4ed92306df0c5a96e1765d9990a69f2e6194cc",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758704",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15888",
+          "mtimeNs": "1793575841794001394",
+          "ctimeNs": "1793575841794001394"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-015.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-015.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-015.json",
+        "bytes": 16128,
+        "sha256": "43fbce25237b2e81e94c40fe6bd050c09df0c74d32ca0b0adca7bd63f11f3594",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755206",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16128",
+          "mtimeNs": "1793573382607350698",
+          "ctimeNs": "1793573382607350698"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-015.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-015.json",
+        "bytes": 16128,
+        "sha256": "43fbce25237b2e81e94c40fe6bd050c09df0c74d32ca0b0adca7bd63f11f3594",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758705",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16128",
+          "mtimeNs": "1793575841796900394",
+          "ctimeNs": "1793575841796900394"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-016.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-016.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-016.json",
+        "bytes": 15694,
+        "sha256": "2643fe3274741b6171b4dddffb3a033c376093622de5dd3f33c193b159bb5833",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755207",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15694",
+          "mtimeNs": "1793573382610249967",
+          "ctimeNs": "1793573382610249967"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-016.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-016.json",
+        "bytes": 15694,
+        "sha256": "2643fe3274741b6171b4dddffb3a033c376093622de5dd3f33c193b159bb5833",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758706",
+          "uid": "501",
+          "mode": "33152",
+          "size": "15694",
+          "mtimeNs": "1793575841799977602",
+          "ctimeNs": "1793575841799977602"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-017.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-017.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-017.json",
+        "bytes": 16330,
+        "sha256": "46f99be7b8ade5bd48998396cd2adb8d6e1ddd86418c0568fd137e7690e65038",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755208",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16330",
+          "mtimeNs": "1793573382613294605",
+          "ctimeNs": "1793573382613294605"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-017.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-017.json",
+        "bytes": 16330,
+        "sha256": "46f99be7b8ade5bd48998396cd2adb8d6e1ddd86418c0568fd137e7690e65038",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758707",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16330",
+          "mtimeNs": "1793575841802964602",
+          "ctimeNs": "1793575841802964602"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-018.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-018.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-018.json",
+        "bytes": 16090,
+        "sha256": "886f1bcebee7a1146ac6d554003fd0d82bb25e1310de462d3b40bb968718e0e5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755209",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16090",
+          "mtimeNs": "1793573382616324118",
+          "ctimeNs": "1793573382616324118"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-018.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-018.json",
+        "bytes": 16090,
+        "sha256": "886f1bcebee7a1146ac6d554003fd0d82bb25e1310de462d3b40bb968718e0e5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758708",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16090",
+          "mtimeNs": "1793575841806066602",
+          "ctimeNs": "1793575841806066602"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-019.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-019.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-019.json",
+        "bytes": 16208,
+        "sha256": "85f6a6c596ff9eee6641cfaf76fe139e84356470384bc7a909dc1cd2be868d97",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755210",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16208",
+          "mtimeNs": "1793573382619363131",
+          "ctimeNs": "1793573382619363131"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-019.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-019.json",
+        "bytes": 16208,
+        "sha256": "85f6a6c596ff9eee6641cfaf76fe139e84356470384bc7a909dc1cd2be868d97",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758709",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16208",
+          "mtimeNs": "1793575841809110268",
+          "ctimeNs": "1793575841809110268"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-020.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-020.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-020.json",
+        "bytes": 16230,
+        "sha256": "2e41dcf42217a319a4e239640bf0463ca24d988fc61ba5ad78fc5d599503acf1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755211",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16230",
+          "mtimeNs": "1793573382622324356",
+          "ctimeNs": "1793573382622324356"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-020.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-020.json",
+        "bytes": 16230,
+        "sha256": "2e41dcf42217a319a4e239640bf0463ca24d988fc61ba5ad78fc5d599503acf1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758710",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16230",
+          "mtimeNs": "1793575841812915893",
+          "ctimeNs": "1793575841812915893"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-021.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-021.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-021.json",
+        "bytes": 16072,
+        "sha256": "c7673cbbe18a591085e9e1a87a78298711ac8c2a51b7c0b183265fe06068b14d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755212",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16072",
+          "mtimeNs": "1793573382625282122",
+          "ctimeNs": "1793573382625282122"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-021.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-021.json",
+        "bytes": 16072,
+        "sha256": "c7673cbbe18a591085e9e1a87a78298711ac8c2a51b7c0b183265fe06068b14d",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758711",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16072",
+          "mtimeNs": "1793575841815887768",
+          "ctimeNs": "1793575841815887768"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-022.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-022.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-022.json",
+        "bytes": 16166,
+        "sha256": "bca836f16c70bc07af9e0be89a4f583e0c9ef0aad62a8d35d8c82bd01481dbb1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755213",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16166",
+          "mtimeNs": "1793573382628236763",
+          "ctimeNs": "1793573382628236763"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-022.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-022.json",
+        "bytes": 16166,
+        "sha256": "bca836f16c70bc07af9e0be89a4f583e0c9ef0aad62a8d35d8c82bd01481dbb1",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758712",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16166",
+          "mtimeNs": "1793575841818873267",
+          "ctimeNs": "1793575841818873267"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-023.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-023.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-023.json",
+        "bytes": 16272,
+        "sha256": "44ad970a9849b43ed87c692593f0ba62a40d1130f1d5a57b3b37b65a99c69d81",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755214",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16272",
+          "mtimeNs": "1793573382631302692",
+          "ctimeNs": "1793573382631302692"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-023.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-023.json",
+        "bytes": 16272,
+        "sha256": "44ad970a9849b43ed87c692593f0ba62a40d1130f1d5a57b3b37b65a99c69d81",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758713",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16272",
+          "mtimeNs": "1793575841822008142",
+          "ctimeNs": "1793575841822008142"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-024.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-024.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-024.json",
+        "bytes": 16034,
+        "sha256": "38d563ab4a69773788796b5d48463bffd5405a8220e87fefec70d36d3141ec44",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755215",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16034",
+          "mtimeNs": "1793573382634284041",
+          "ctimeNs": "1793573382634284041"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-024.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-024.json",
+        "bytes": 16034,
+        "sha256": "38d563ab4a69773788796b5d48463bffd5405a8220e87fefec70d36d3141ec44",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758714",
+          "uid": "501",
+          "mode": "33152",
+          "size": "16034",
+          "mtimeNs": "1793575841825148434",
+          "ctimeNs": "1793575841825148434"
+        }
+      }
+    },
+    {
+      "relativePath": "inputs/source-pins-025.json",
+      "role": "frozen-source-pin-part",
+      "source": {
+        "name": "source-pins-025.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-inputs-01.noindex/source-pins-025.json",
+        "bytes": 12324,
+        "sha256": "1d4f1d7d51e7902310cf7c91884617e3f77c7eb9e2ff667468d4abdcbebb5f16",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521755216",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12324",
+          "mtimeNs": "1793573382637299138",
+          "ctimeNs": "1793573382637299138"
+        }
+      },
+      "archived": {
+        "relativePath": "inputs/source-pins-025.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/inputs/source-pins-025.json",
+        "bytes": 12324,
+        "sha256": "1d4f1d7d51e7902310cf7c91884617e3f77c7eb9e2ff667468d4abdcbebb5f16",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758715",
+          "uid": "501",
+          "mode": "33152",
+          "size": "12324",
+          "mtimeNs": "1793575841829229517",
+          "ctimeNs": "1793575841829229517"
+        }
+      }
+    },
+    {
+      "relativePath": "build/build-google-translate.json",
+      "role": "actual-per-child-result",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/build-google-translate.json",
+        "bytes": 4001,
+        "sha256": "04ee08e003924544aad9f26848db1ff69687b231c5b5612cc0ffd07806a35ea6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521757957",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4001",
+          "mtimeNs": "1793575339041058095",
+          "ctimeNs": "1793575339041058095"
+        }
+      },
+      "archived": {
+        "relativePath": "build/build-google-translate.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/build/build-google-translate.json",
+        "bytes": 4001,
+        "sha256": "04ee08e003924544aad9f26848db1ff69687b231c5b5612cc0ffd07806a35ea6",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758716",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4001",
+          "mtimeNs": "1793575841833012600",
+          "ctimeNs": "1793575841833012600"
+        }
+      }
+    }
+  ]
+}

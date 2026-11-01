@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 80,
+  "rows": [
+    {
+      "relativePath": "build/build-kaomoji-search.json",
+      "role": "actual-per-child-result",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/build-kaomoji-search.json",
+        "bytes": 4045,
+        "sha256": "66d76605133f795d1db6ef59c9aaa22d646954602f84fd60431ef85ce3690f33",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758096",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4045",
+          "mtimeNs": "1793575339363314353",
+          "ctimeNs": "1793575339363314353"
+        }
+      },
+      "archived": {
+        "relativePath": "build/build-kaomoji-search.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/build/build-kaomoji-search.json",
+        "bytes": 4045,
+        "sha256": "66d76605133f795d1db6ef59c9aaa22d646954602f84fd60431ef85ce3690f33",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758717",
+          "uid": "501",
+          "mode": "33152",
+          "size": "4045",
+          "mtimeNs": "1793575841835981016",
+          "ctimeNs": "1793575841835981016"
+        }
+      }
+    },
+    {
+      "relativePath": "build/build-can-i-use.json",
+      "role": "actual-per-child-result",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/build-can-i-use.json",
+        "bytes": 3896,
+        "sha256": "942f3068699897f53c3c2eec4445061ec785308c80274401932a7590ba3ee2d5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758220",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3896",
+          "mtimeNs": "1793575339684214086",
+          "ctimeNs": "1793575339684214086"
+        }
+      },
+      "archived": {
+        "relativePath": "build/build-can-i-use.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/build/build-can-i-use.json",
+        "bytes": 3896,
+        "sha256": "942f3068699897f53c3c2eec4445061ec785308c80274401932a7590ba3ee2d5",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758718",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3896",
+          "mtimeNs": "1793575841839212224",
+          "ctimeNs": "1793575841839212224"
+        }
+      }
+    },
+    {
+      "relativePath": "prepare/archive-launcher-child-bundle-tables-02.mjs",
+      "role": "metadata-only-archive-program-data",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/archive-launcher-child-bundle-tables-02.mjs",
+        "bytes": 40354,
+        "sha256": "896248c626617e1161d1132a04da17a671a80ff3348dfab4adc8e8f0ba5258bb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758621",
+          "uid": "501",
+          "mode": "33152",
+          "size": "40354",
+          "mtimeNs": "1793575839329162079",
+          "ctimeNs": "1793575839329162079"
+        }
+      },
+      "archived": {
+        "relativePath": "prepare/archive-launcher-child-bundle-tables-02.mjs",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/prepare/archive-launcher-child-bundle-tables-02.mjs",
+        "bytes": 40354,
+        "sha256": "896248c626617e1161d1132a04da17a671a80ff3348dfab4adc8e8f0ba5258bb",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758719",
+          "uid": "501",
+          "mode": "33152",
+          "size": "40354",
+          "mtimeNs": "1793575841843130349",
+          "ctimeNs": "1793575841843130349"
+        }
+      }
+    },
+    {
+      "relativePath": "prepare/archive-launcher-child-bundle-tables-01.mjs",
+      "role": "failed-metadata-archive-source-data",
+      "source": {
+        "name": "archive-launcher-child-bundle-tables-01.mjs",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/archive-launcher-child-bundle-tables-01.mjs",
+        "bytes": 38897,
+        "sha256": "9db62556a30baa729d2f64d7ef373b82d2ed4b1a13bf762e0fde3490be891bd2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758574",
+          "uid": "501",
+          "mode": "33152",
+          "size": "38897",
+          "mtimeNs": "1793575782442740652",
+          "ctimeNs": "1793575782442740652"
+        }
+      },
+      "archived": {
+        "relativePath": "prepare/archive-launcher-child-bundle-tables-01.mjs",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/prepare/archive-launcher-child-bundle-tables-01.mjs",
+        "bytes": 38897,
+        "sha256": "9db62556a30baa729d2f64d7ef373b82d2ed4b1a13bf762e0fde3490be891bd2",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758720",
+          "uid": "501",
+          "mode": "33152",
+          "size": "38897",
+          "mtimeNs": "1793575841847037807",
+          "ctimeNs": "1793575841847037807"
+        }
+      }
+    },
+    {
+      "relativePath": "prepare/launcher-child-bundle-tables-archive-preflight-failure-01.json",
+      "role": "metadata-archive-preflight-refusal",
+      "source": {
+        "name": "launcher-child-bundle-tables-archive-preflight-failure-01.json",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-child-bundle-tables-archive-preflight-failure-01.json",
+        "bytes": 1984,
+        "sha256": "11bb02fbcbc9f0dcfcfd3c6fed8a190bfde6d936297540cfcb44584e7d15aa42",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758614",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1984",
+          "mtimeNs": "1793575826941449580",
+          "ctimeNs": "1793575826941449580"
+        }
+      },
+      "archived": {
+        "relativePath": "prepare/launcher-child-bundle-tables-archive-preflight-failure-01.json",
+        "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables/prepare/launcher-child-bundle-tables-archive-preflight-failure-01.json",
+        "bytes": 1984,
+        "sha256": "11bb02fbcbc9f0dcfcfd3c6fed8a190bfde6d936297540cfcb44584e7d15aa42",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521758721",
+          "uid": "501",
+          "mode": "33152",
+          "size": "1984",
+          "mtimeNs": "1793575841851172640",
+          "ctimeNs": "1793575841851172640"
+        }
+      }
+    }
+  ]
+}

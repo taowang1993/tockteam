@@ -1,0 +1,486 @@
+{
+  "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 32,
+  "rows": [
+    {
+      "relativePath": "assets/launcher/Extensions/ApplicationSearch/windows-applications-light.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/ApplicationSearch/windows-applications-light.png",
+      "bytes": 1319,
+      "sha256": "ac3070b1ded77ae1dadc4f5aed1714128fab73f9a380a92c41b40329d3b3d4d2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786274",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1319",
+        "mtimeNs": "1788626847643486859",
+        "ctimeNs": "1788626847643486859"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/ApplicationSearch/windows-generic-app-icon.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/ApplicationSearch/windows-generic-app-icon.png",
+      "bytes": 1600,
+      "sha256": "000068955c67ab474df5b258a01a60f3bba2919d3c17326cade34a358a4912cc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786275",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1600",
+        "mtimeNs": "1788626847643651735",
+        "ctimeNs": "1788626847643651735"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/Base64Conversion/base64-conversion.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/Base64Conversion/base64-conversion.png",
+      "bytes": 36549,
+      "sha256": "4ec2ab60efec30d53dd04b48038dc5bfc97eee7c9e92c3c0fb6d1d8612a769a8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786255",
+        "uid": "501",
+        "mode": "33188",
+        "size": "36549",
+        "mtimeNs": "1788626847640297336",
+        "ctimeNs": "1788626847640297336"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/BrowserBookmarks/browser-bookmarks.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/BrowserBookmarks/browser-bookmarks.png",
+      "bytes": 8245,
+      "sha256": "c2075df1fcf0e4e7e886e46ddd445e3c04b889dda20f5aca2566f7de0863a354",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786277",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8245",
+        "mtimeNs": "1788626847643848987",
+        "ctimeNs": "1788626847643848987"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/Calculator/calculator.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/Calculator/calculator.png",
+      "bytes": 20266,
+      "sha256": "e0a078797184e5ebc584d305cefd201f83e7c3ea41383fbe1cdf5de668cd9391",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786257",
+        "uid": "501",
+        "mode": "33188",
+        "size": "20266",
+        "mtimeNs": "1788626847640527255",
+        "ctimeNs": "1788626847640527255"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/ColorConverter/color-converter.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/ColorConverter/color-converter.png",
+      "bytes": 2014,
+      "sha256": "ae6d518c491a2451ff714c3d7329725db258d2d8bec861a9c0adde669e81bfd0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786259",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2014",
+        "mtimeNs": "1788626847640689797",
+        "ctimeNs": "1788626847640689797"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/CurrencyConversion/currency-conversion.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/CurrencyConversion/currency-conversion.png",
+      "bytes": 18669,
+      "sha256": "6a87b37bf251565739e90a82614cd01838a84038866834cfcc432e2d3c7a3316",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786300",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18669",
+        "mtimeNs": "1788626847647960016",
+        "ctimeNs": "1788626847647960016"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/CustomWebSearch/customwebsearch.svg",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/CustomWebSearch/customwebsearch.svg",
+      "bytes": 3429,
+      "sha256": "b7ce4cc6685aaf4f0b8e6ec3420d2f9d36a48af0acc721181010cdb0c06518e3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786302",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3429",
+        "mtimeNs": "1788626847648136559",
+        "ctimeNs": "1788626847648136559"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/DeeplTranslator/deepl-logo.svg",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/DeeplTranslator/deepl-logo.svg",
+      "bytes": 1629,
+      "sha256": "b36e136107ca67812c0dc9265afd95951bde1ef9cc4736ff980a8ac0bccf496f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786304",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1629",
+        "mtimeNs": "1788626847648314852",
+        "ctimeNs": "1788626847648314852"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/FileSearch/macos-folder-icon.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/FileSearch/macos-folder-icon.png",
+      "bytes": 699984,
+      "sha256": "61dbce43d87a5af31a9aba8e9f78079dd171103ac8e2c0110819445b0e090fe3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786293",
+        "uid": "501",
+        "mode": "33188",
+        "size": "699984",
+        "mtimeNs": "1788626847646957592",
+        "ctimeNs": "1788626847646957592"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/JetBrainsToolbox/toolbox.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/JetBrainsToolbox/toolbox.png",
+      "bytes": 16092,
+      "sha256": "4793800c7cd1b793aac93b33e6a38c1a18e0008ebeecaf04c9a8b838f632c1b5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786279",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16092",
+        "mtimeNs": "1788626847644010738",
+        "ctimeNs": "1788626847644010738"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/PasswordGenerator/password-generator.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/PasswordGenerator/password-generator.png",
+      "bytes": 629371,
+      "sha256": "8d317883865b625a35b50d1e1150afec2a2cf8392584e482aa5d09117f7aa9ca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786261",
+        "uid": "501",
+        "mode": "33188",
+        "size": "629371",
+        "mtimeNs": "1788626847641067758",
+        "ctimeNs": "1788626847641067758"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/QuickFormatter/quick-formatter.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/QuickFormatter/quick-formatter.png",
+      "bytes": 611637,
+      "sha256": "5e1e438c834c0b37afc0106a47b7315d6090f089d5c10d271315c243c2d0c186",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786263",
+        "uid": "501",
+        "mode": "33188",
+        "size": "611637",
+        "mtimeNs": "1788626847641502012",
+        "ctimeNs": "1788626847641502012"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/RowlandTextEditor/rowland-texteditor.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/RowlandTextEditor/rowland-texteditor.png",
+      "bytes": 217948,
+      "sha256": "cb6bdcd60962680bb35be8db49469162951e1e5091d013b6dc11b149bd10700f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786265",
+        "uid": "501",
+        "mode": "33188",
+        "size": "217948",
+        "mtimeNs": "1788626847641910848",
+        "ctimeNs": "1788626847641910848"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SimpleFileSearch/linux.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SimpleFileSearch/linux.png",
+      "bytes": 564,
+      "sha256": "ffd2b70c988295be38a2e507380c9c8328c9aad44870d2e12ff77b76e64200e7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786295",
+        "uid": "501",
+        "mode": "33188",
+        "size": "564",
+        "mtimeNs": "1788626847647141969",
+        "ctimeNs": "1788626847647141969"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SimpleFileSearch/macos.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SimpleFileSearch/macos.png",
+      "bytes": 698145,
+      "sha256": "59f8ff6242b8d79e6e8dba650ab1c7b0c55122472fb3e39ad4b56a21d4c0060a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786296",
+        "uid": "501",
+        "mode": "33188",
+        "size": "698145",
+        "mtimeNs": "1788626847647497471",
+        "ctimeNs": "1788626847647497471"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SimpleFileSearch/simple-file-search.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SimpleFileSearch/simple-file-search.png",
+      "bytes": 1504,
+      "sha256": "dc608686196c635d1fe0b55adb4e09f54fa5b1b238c839aa180dcb5d89c26f2f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786297",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1504",
+        "mtimeNs": "1788626847647638764",
+        "ctimeNs": "1788626847647638764"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SimpleFileSearch/windows.ico",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SimpleFileSearch/windows.ico",
+      "bytes": 16958,
+      "sha256": "d9b23fb20914aa0eb49de9df379c1628934bf0d77d274f0ba5391cfd4e596f2b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786298",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16958",
+        "mtimeNs": "1788626847647781265",
+        "ctimeNs": "1788626847647781265"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/linux.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/linux.png",
+      "bytes": 2260,
+      "sha256": "39242bd103fa6dc422affb7cb40a7f864a533f6b94ba2e8bb595f867141d2ac9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786313",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2260",
+        "mtimeNs": "1788626847649431235",
+        "ctimeNs": "1788626847649431235"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-lock-on-dark.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-lock-on-dark.png",
+      "bytes": 782,
+      "sha256": "efd9efa69b3b1f1e2ae4db45ae1586c983b4681b935b34c283fa5273a2ca4fab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786314",
+        "uid": "501",
+        "mode": "33188",
+        "size": "782",
+        "mtimeNs": "1788626847649576611",
+        "ctimeNs": "1788626847649576611"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-lock-on-light.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-lock-on-light.png",
+      "bytes": 748,
+      "sha256": "863b8ecbf73cd9714760d5ad1dd4f66e9997adb329b2c3ce8a37ae583433ef2f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786315",
+        "uid": "501",
+        "mode": "33188",
+        "size": "748",
+        "mtimeNs": "1788626847649744279",
+        "ctimeNs": "1788626847649744279"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-logout-on-dark.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-logout-on-dark.png",
+      "bytes": 802,
+      "sha256": "aa9649088899592199b11ce7af7c6b6f8cbacf9e49bd0f9a05acc8e7f66cd1d0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786316",
+        "uid": "501",
+        "mode": "33188",
+        "size": "802",
+        "mtimeNs": "1788626847649897822",
+        "ctimeNs": "1788626847649897822"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-logout-on-light.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-logout-on-light.png",
+      "bytes": 761,
+      "sha256": "7d0c0edbcfd0f0bb6c57b8975fafa9869b69a9e4e9cf049d70573729593c3413",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786317",
+        "uid": "501",
+        "mode": "33188",
+        "size": "761",
+        "mtimeNs": "1788626847650030114",
+        "ctimeNs": "1788626847650030114"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-restart-on-dark.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-restart-on-dark.png",
+      "bytes": 718,
+      "sha256": "af66662b5c3c691770e78f348071d858f0cc760e1d594ff8851f2fe950d63506",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786318",
+        "uid": "501",
+        "mode": "33188",
+        "size": "718",
+        "mtimeNs": "1788626847650161074",
+        "ctimeNs": "1788626847650161074"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-restart-on-light.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-restart-on-light.png",
+      "bytes": 697,
+      "sha256": "e316a3aa47881d8efc51f13e9fb9a1143e86ac0d9edb2cd18ef6332cdd9cd488",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786319",
+        "uid": "501",
+        "mode": "33188",
+        "size": "697",
+        "mtimeNs": "1788626847650377784",
+        "ctimeNs": "1788626847650377784"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-shutdown-on-dark.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-shutdown-on-dark.png",
+      "bytes": 730,
+      "sha256": "c035bcba9ac55fe61b7b6ec2a9f7a87b64461de596390279ad9e1180c7be07aa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786320",
+        "uid": "501",
+        "mode": "33188",
+        "size": "730",
+        "mtimeNs": "1788626847650554702",
+        "ctimeNs": "1788626847650554702"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-shutdown-on-light.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-shutdown-on-light.png",
+      "bytes": 731,
+      "sha256": "0325906ab4d6019f5cb56c8fa08cbcdef514b06c040cbf2e1ae5a11eba32ebe9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786321",
+        "uid": "501",
+        "mode": "33188",
+        "size": "731",
+        "mtimeNs": "1788626847650697869",
+        "ctimeNs": "1788626847650697869"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-sleep-on-dark.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-sleep-on-dark.png",
+      "bytes": 779,
+      "sha256": "1fd624e2ab370a896bd9bc21a777a219f1a4c92295157eee65ecf735dbf9c96b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786322",
+        "uid": "501",
+        "mode": "33188",
+        "size": "779",
+        "mtimeNs": "1788626847650908038",
+        "ctimeNs": "1788626847650908038"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-sleep-on-light.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-sleep-on-light.png",
+      "bytes": 768,
+      "sha256": "38914903ea6fd4419492c1e840b0eab4a0b4ed83be8e0d5cac2f50d034e6bac9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786323",
+        "uid": "501",
+        "mode": "33188",
+        "size": "768",
+        "mtimeNs": "1788626847651047580",
+        "ctimeNs": "1788626847651047580"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/macos-system-command.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/macos-system-command.png",
+      "bytes": 604806,
+      "sha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786324",
+        "uid": "501",
+        "mode": "33188",
+        "size": "604806",
+        "mtimeNs": "1788626847651391332",
+        "ctimeNs": "1788626847651391332"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/trash.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/trash.png",
+      "bytes": 235284,
+      "sha256": "e9970c694b14eb163c975f430899500ce863cc4d617294baf7e05ff78447df20",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786325",
+        "uid": "501",
+        "mode": "33188",
+        "size": "235284",
+        "mtimeNs": "1788626847651906628",
+        "ctimeNs": "1788626847651906628"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemCommands/windows-11-system-command.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemCommands/windows-11-system-command.png",
+      "bytes": 11279,
+      "sha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786326",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11279",
+        "mtimeNs": "1788626847652048921",
+        "ctimeNs": "1788626847652048921"
+      }
+    }
+  ]
+}

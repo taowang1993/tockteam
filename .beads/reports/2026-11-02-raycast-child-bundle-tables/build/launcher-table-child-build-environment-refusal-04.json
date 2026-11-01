@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "static-build-launch-environment-refusal",
+  "driver": {
+    "name": "launcher-table-child-build-driver-04.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-04.mjs",
+    "bytes": 32626,
+    "sha256": "99b72b05775855ac69455cd97d1b2b599484525d419eabb33f3e5ce22a5e428c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521756836",
+      "uid": "501",
+      "mode": "33152",
+      "size": "32626",
+      "mtimeNs": "1793575047090317109",
+      "ctimeNs": "1793575047090317109"
+    }
+  },
+  "config": {
+    "name": "launcher-table-child-build-config-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-config-01.json",
+    "bytes": 14117,
+    "sha256": "67ed8a0fd3e3d91e608008b3562d5e71c750c08d3b4ebdfd1465bcde53353e7b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521756429",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14117",
+      "mtimeNs": "1793574417758671938",
+      "ctimeNs": "1793574417758671938"
+    }
+  },
+  "rootGo": {
+    "name": "launcher-table-child-build-root-go-04.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-root-go-04.json",
+    "bytes": 4146,
+    "sha256": "6ebff0f1068847333fbfcf3b58355d1e6d60b452b75320a25adfbe815bee83b8",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521756950",
+      "uid": "501",
+      "mode": "33152",
+      "size": "4146",
+      "mtimeNs": "1793575193410412601",
+      "ctimeNs": "1793575193410412601"
+    }
+  },
+  "originalToolReturn": {
+    "chunk_id": "c0e15e",
+    "wall_time_seconds": 0.000006334,
+    "exit_code": 1,
+    "original_token_count": 344,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    ESBUILD_MAX_BUFFER: '65536',\n    ESBUILD_WORKER_THREADS: '0',\n    HOME: '/Users/taowang',\n    LANG: 'C',\n...\n    TMPDIR: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-01.noindex/tmp',\n+   __CF_USER_TEXT_ENCODING: '0x1F5:0x0:0x52'\n  }\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-04.mjs:80:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: {\n    HOME: '/Users/taowang',\n    PATH: '/usr/bin:/bin',\n    LANG: 'C',\n    LC_ALL: 'C',\n    NODE_DISABLE_COMPILE_CACHE: '1',\n    ESBUILD_WORKER_THREADS: '0',\n    ESBUILD_MAX_BUFFER: '65536',\n    TMPDIR: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-01.noindex/tmp',\n    __CF_USER_TEXT_ENCODING: '0x1F5:0x0:0x52'\n  },\n  expected: {\n    HOME: '/Users/taowang',\n    PATH: '/usr/bin:/bin',\n    LANG: 'C',\n    LC_ALL: 'C',\n    NODE_DISABLE_COMPILE_CACHE: '1',\n    ESBUILD_WORKER_THREADS: '0',\n    ESBUILD_MAX_BUFFER: '65536',\n    TMPDIR: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-01.noindex/tmp'\n  },\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "classification": {
+    "nativeNodeInvocationRan": true,
+    "callerStoppedAtEnvironmentGuard": true,
+    "extraObservedKey": "__CF_USER_TEXT_ENCODING",
+    "extraObservedValue": "0x1F5:0x0:0x52",
+    "profileRootCreated": false,
+    "registryIndexLoaded": false,
+    "failureHelperImported": false,
+    "compilerImportedOrSpawned": false,
+    "tarInvocations": 0,
+    "actualStaticChildBuilds": 0,
+    "generatedExtensionExecution": false,
+    "productFailure": false,
+    "tddRed": false,
+    "invocationTerminal": true,
+    "terminalInvocationMustNotBeReplayed": true,
+    "sourceHeadAndWorkingTreeUnchanged": true
+  },
+  "forwardChoice": "Prepare a new exact environment, new caller/config/root and source review before any further static compile invocation; preserve this original return."
+}

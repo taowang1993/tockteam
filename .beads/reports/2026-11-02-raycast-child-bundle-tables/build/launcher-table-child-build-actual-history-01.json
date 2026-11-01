@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "originalNativeToolReturns": {
+    "environmentRefusal04": {
+      "chunk_id": "c0e15e",
+      "wall_time_seconds": 0.000006334,
+      "exit_code": 1,
+      "original_token_count": 344,
+      "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    ESBUILD_MAX_BUFFER: '65536',\n    ESBUILD_WORKER_THREADS: '0',\n    HOME: '/Users/taowang',\n    LANG: 'C',\n...\n    TMPDIR: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-01.noindex/tmp',\n+   __CF_USER_TEXT_ENCODING: '0x1F5:0x0:0x52'\n  }\n\n    at file:///Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-04.mjs:80:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: {\n    HOME: '/Users/taowang',\n    PATH: '/usr/bin:/bin',\n    LANG: 'C',\n    LC_ALL: 'C',\n    NODE_DISABLE_COMPILE_CACHE: '1',\n    ESBUILD_WORKER_THREADS: '0',\n    ESBUILD_MAX_BUFFER: '65536',\n    TMPDIR: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-01.noindex/tmp',\n    __CF_USER_TEXT_ENCODING: '0x1F5:0x0:0x52'\n  },\n  expected: {\n    HOME: '/Users/taowang',\n    PATH: '/usr/bin:/bin',\n    LANG: 'C',\n    LC_ALL: 'C',\n    NODE_DISABLE_COMPILE_CACHE: '1',\n    ESBUILD_WORKER_THREADS: '0',\n    ESBUILD_MAX_BUFFER: '65536',\n    TMPDIR: '/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-01.noindex/tmp'\n  },\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+    },
+    "environmentProbe05": {
+      "chunk_id": "a0b0de",
+      "wall_time_seconds": 0.000006709,
+      "exit_code": 0,
+      "original_token_count": 69,
+      "output": "{\"metadataEnvironmentProbe\":true,\"exactEnvironmentMatched\":true,\"keys\":[\"ESBUILD_MAX_BUFFER\",\"ESBUILD_WORKER_THREADS\",\"HOME\",\"LANG\",\"LC_ALL\",\"NODE_DISABLE_COMPILE_CACHE\",\"PATH\",\"TMPDIR\",\"__CF_USER_TEXT_ENCODING\"],\"compilerOrBuilderImported\":false,\"profileRootCreated\":false}\n"
+    },
+    "staticBuild05": {
+      "chunk_id": "35793d",
+      "wall_time_seconds": 1.899214542,
+      "exit_code": 0,
+      "original_token_count": 309,
+      "output": "{\"phase\":\"built\",\"id\":\"google-translate\",\"beforeBytes\":425603,\"afterBytes\":423777,\"savedBytes\":1826}\n{\"phase\":\"built\",\"id\":\"kaomoji-search\",\"beforeBytes\":339801,\"afterBytes\":337975,\"savedBytes\":1826}\n{\"phase\":\"built\",\"id\":\"can-i-use\",\"beforeBytes\":267237,\"afterBytes\":265331,\"savedBytes\":1906}\n{\"complete\":true,\"result\":{\"name\":\"result.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/result.json\",\"bytes\":22207,\"sha256\":\"4060d79633eb9bd08158bec8e72d39282370b5be5616a36e7a698215dceffea6\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521758252\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"22207\",\"mtimeNs\":\"1793575340254390833\",\"ctimeNs\":\"1793575340254390833\"}},\"bundles\":[{\"id\":\"google-translate\",\"before\":425603,\"after\":423777,\"saved\":1826},{\"id\":\"kaomoji-search\",\"before\":339801,\"after\":337975,\"saved\":1826},{\"id\":\"can-i-use\",\"before\":267237,\"after\":265331,\"saved\":1906}],\"lifecycle\":{\"compilerSpawnCalls\":1,\"nativeAddonAttempts\":0,\"compilerClosed\":true,\"compilerStreamsClosed\":true,\"groupEmptyBeforeRetirement\":true,\"compilerRetired\":true,\"pendingBuildSettled\":true,\"temporaryDirectoryRemoved\":true,\"wrappersRestored\":true,\"signalListenersRemoved\":true},\"failures\":[],\"profileRootCreated\":true}\n"
+    }
+  },
+  "interpretation": {
+    "actualStaticBuilds": 3,
+    "successfulStaticProfiles": 1,
+    "earlierEnvironmentRefusalSpentNoBuild": true,
+    "oldInvocationNotReplayed": true,
+    "allActualInvocationsTerminal": true,
+    "noRetiredActorQueriesPerformedByThisVerifier": true
+  }
+}

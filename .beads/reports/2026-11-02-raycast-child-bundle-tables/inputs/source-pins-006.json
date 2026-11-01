@@ -1,0 +1,486 @@
+{
+  "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 160,
+  "rows": [
+    {
+      "relativePath": "scripts/install-tocktutor.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/install-tocktutor.mjs",
+      "bytes": 432,
+      "sha256": "c8caec3be287ad399e8901e38e6519ac3d1ca50236842964b67b1b878219cf03",
+      "identity": {
+        "dev": "16777234",
+        "ino": "37700603",
+        "uid": "501",
+        "mode": "33188",
+        "size": "432",
+        "mtimeNs": "1788492846290821776",
+        "ctimeNs": "1788492846290821776"
+      }
+    },
+    {
+      "relativePath": "scripts/install-windows.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/install-windows.d.mts",
+      "bytes": 1454,
+      "sha256": "295a0caa283599d2420e3f496b792e919016f962abee67d604a947ae7c45d017",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960509",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1454",
+        "mtimeNs": "1788196337960146944",
+        "ctimeNs": "1788196337960146944"
+      }
+    },
+    {
+      "relativePath": "scripts/install-windows.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/install-windows.mjs",
+      "bytes": 18971,
+      "sha256": "9a8cc61843196bffd11e9e98592cea800f300040288f3dd25f2b531a8fb77a45",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496040",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18971",
+        "mtimeNs": "1790604097274462201",
+        "ctimeNs": "1790604097274462201"
+      }
+    },
+    {
+      "relativePath": "scripts/launcher-electron-smoke.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-electron-smoke.mjs",
+      "bytes": 159619,
+      "sha256": "41fe3955082a50f9cd16e4bc3fd489719e178b09151056d67322070f218c66fb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235575530",
+        "uid": "501",
+        "mode": "33188",
+        "size": "159619",
+        "mtimeNs": "1790677514528300174",
+        "ctimeNs": "1790677514528300174"
+      }
+    },
+    {
+      "relativePath": "scripts/launcher-extension-settings-proof.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-extension-settings-proof.mts",
+      "bytes": 53102,
+      "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc",
+      "identity": {
+        "dev": "16777234",
+        "ino": "234882327",
+        "uid": "501",
+        "mode": "33188",
+        "size": "53102",
+        "mtimeNs": "1792279799834940352",
+        "ctimeNs": "1792279799834940352"
+      }
+    },
+    {
+      "relativePath": "scripts/launcher-guarded-smoke-entry.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-guarded-smoke-entry.mjs",
+      "bytes": 3409,
+      "sha256": "299ea6542d417622bc22a4e3f83b655b3e2325500fab3bc9c20b3f3ddcd4e53a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "261593571",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3409",
+        "mtimeNs": "1790476580204246850",
+        "ctimeNs": "1790476580204246850"
+      }
+    },
+    {
+      "relativePath": "scripts/launcher-installed-smoke.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-installed-smoke.d.mts",
+      "bytes": 1942,
+      "sha256": "a6dcfe108c6d815b2c2d1453fb15598ed7039648b1edafb02b61adff7c106ae5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960512",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1942",
+        "mtimeNs": "1789281075658355449",
+        "ctimeNs": "1789281075658355449"
+      }
+    },
+    {
+      "relativePath": "scripts/launcher-installed-smoke.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-installed-smoke.mjs",
+      "bytes": 61788,
+      "sha256": "7907e9d2ebdad4b7f6acf0482f25450f8c5fe98bcbcd0cdda00631a41849b039",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496042",
+        "uid": "501",
+        "mode": "33188",
+        "size": "61788",
+        "mtimeNs": "1789518861999128864",
+        "ctimeNs": "1789518861999128864"
+      }
+    },
+    {
+      "relativePath": "scripts/launcher-packaged-smoke.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.d.mts",
+      "bytes": 4315,
+      "sha256": "c07b3343e78e2e7dc232ca7afa63e67b256f8e71e7eb6661aaf97111e30db82d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960514",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4315",
+        "mtimeNs": "1792971142538603525",
+        "ctimeNs": "1792971142538603525"
+      }
+    },
+    {
+      "relativePath": "scripts/launcher-packaged-smoke.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+      "bytes": 69722,
+      "sha256": "8acef3d3a7886b8ecce0a9d24b31f923de64d53785dbf3548d76f8bd841fd080",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496043",
+        "uid": "501",
+        "mode": "33188",
+        "size": "69722",
+        "mtimeNs": "1792971142537653986",
+        "ctimeNs": "1792971142537653986"
+      }
+    },
+    {
+      "relativePath": "scripts/launcher-tray-smoke.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-tray-smoke.mjs",
+      "bytes": 3790,
+      "sha256": "3d6a8224c7ab853eeafaee9cf64f2c50b12fb2b6469199d2afe04364bc47d880",
+      "identity": {
+        "dev": "16777234",
+        "ino": "203169923",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3790",
+        "mtimeNs": "1789776285342993301",
+        "ctimeNs": "1789776285342993301"
+      }
+    },
+    {
+      "relativePath": "scripts/model-selection-search.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/model-selection-search.d.mts",
+      "bytes": 75,
+      "sha256": "0f78d294149f48c8738ef05cec9a8245e486074dba932d64477edfc28bed3388",
+      "identity": {
+        "dev": "16777234",
+        "ino": "263824887",
+        "uid": "501",
+        "mode": "33188",
+        "size": "75",
+        "mtimeNs": "1790490517574307540",
+        "ctimeNs": "1790490517574307540"
+      }
+    },
+    {
+      "relativePath": "scripts/model-selection-search.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/model-selection-search.mjs",
+      "bytes": 29696,
+      "sha256": "1b546159f0741db175648855496c1a75efb42551e1370d58b4261cfc2a8e708e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "263778061",
+        "uid": "501",
+        "mode": "33188",
+        "size": "29696",
+        "mtimeNs": "1790602682442431620",
+        "ctimeNs": "1790602682442431620"
+      }
+    },
+    {
+      "relativePath": "scripts/models-settings-default.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/models-settings-default.d.mts",
+      "bytes": 86,
+      "sha256": "ceb2c9562d1e9f9e56d0ec1d94622a73b9ea23162f2b4222f63584bd6dc759c5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "258877952",
+        "uid": "501",
+        "mode": "33188",
+        "size": "86",
+        "mtimeNs": "1790467686162142385",
+        "ctimeNs": "1790467686162142385"
+      }
+    },
+    {
+      "relativePath": "scripts/models-settings-default.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/models-settings-default.mjs",
+      "bytes": 18185,
+      "sha256": "b5e8f316a4764c678d1636837b75a0ef88d40357aca24e2c1d044b57a0649af5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "258877769",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18185",
+        "mtimeNs": "1792461838139950877",
+        "ctimeNs": "1792461838139950877"
+      }
+    },
+    {
+      "relativePath": "scripts/note-vault-event-forwarding.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/note-vault-event-forwarding.d.mts",
+      "bytes": 162,
+      "sha256": "9644da9131bdb8ed3c3a28df86ecbe5623bba9afcad24f8e91d6b22644bb6a57",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488517",
+        "uid": "501",
+        "mode": "33188",
+        "size": "162",
+        "mtimeNs": "1790171116627916608",
+        "ctimeNs": "1790171116627916608"
+      }
+    },
+    {
+      "relativePath": "scripts/note-vault-event-forwarding.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/note-vault-event-forwarding.mjs",
+      "bytes": 3323,
+      "sha256": "02259b7a5d49cdad475ff0df8e8b59e8626fdc407456bb6e8b23d7feafe0cda4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488518",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3323",
+        "mtimeNs": "1790171116627983859",
+        "ctimeNs": "1790171116627983859"
+      }
+    },
+    {
+      "relativePath": "scripts/owned-electron-checks.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/owned-electron-checks.mjs",
+      "bytes": 7403,
+      "sha256": "98552d9082cc750a86a3545965798536e263c202e532d077fd70209212abf058",
+      "identity": {
+        "dev": "16777234",
+        "ino": "368202659",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7403",
+        "mtimeNs": "1791514081680389978",
+        "ctimeNs": "1791514081680389978"
+      }
+    },
+    {
+      "relativePath": "scripts/owned-process-windows-native.cpp",
+      "path": "/Users/taowang/projects/tockteam/scripts/owned-process-windows-native.cpp",
+      "bytes": 5722,
+      "sha256": "3bc60cbb25515ab8b215b06e4fc2c95a4e38d999366113b6648d7a9363891ddd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "196552537",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5722",
+        "mtimeNs": "1789527949579455825",
+        "ctimeNs": "1789527949579455825"
+      }
+    },
+    {
+      "relativePath": "scripts/owned-process-windows-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/owned-process-windows-proof.mjs",
+      "bytes": 44956,
+      "sha256": "20b85cb587443f74adffbc542bc6d40fd4e17bbe63d1508f734fbbc23f890e7c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "196387874",
+        "uid": "501",
+        "mode": "33188",
+        "size": "44956",
+        "mtimeNs": "1789569751115911622",
+        "ctimeNs": "1789569751115911622"
+      }
+    },
+    {
+      "relativePath": "scripts/owned-process-windows-sdk.cpp",
+      "path": "/Users/taowang/projects/tockteam/scripts/owned-process-windows-sdk.cpp",
+      "bytes": 9193,
+      "sha256": "831c5642381bd2e6d76b74c74b8810efefbc91b9d7b1d3bb2f721c6260c8f30b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "196290938",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9193",
+        "mtimeNs": "1789535828759768101",
+        "ctimeNs": "1789535828759768101"
+      }
+    },
+    {
+      "relativePath": "scripts/owned-process-windows-workflow.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/owned-process-windows-workflow.mjs",
+      "bytes": 5816,
+      "sha256": "913e31e71b5ca6a55577ab42e9a72b1223dd1c8e20063d43e29ce0836b243021",
+      "identity": {
+        "dev": "16777234",
+        "ino": "196594802",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5816",
+        "mtimeNs": "1789534763925813618",
+        "ctimeNs": "1789534763925813618"
+      }
+    },
+    {
+      "relativePath": "scripts/pack-desktop.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/pack-desktop.mjs",
+      "bytes": 2573,
+      "sha256": "b5255e6707e8a8c445067ccc29f46c9590e5f68405cc05f050a5996eb873426a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496044",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2573",
+        "mtimeNs": "1789243414203462823",
+        "ctimeNs": "1789243414203462823"
+      }
+    },
+    {
+      "relativePath": "scripts/path-identity.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/path-identity.d.mts",
+      "bytes": 335,
+      "sha256": "1f649900b4528f983ef6c9ba864937ff3f95694cb3b9d4cdc2c592031140ecc8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960517",
+        "uid": "501",
+        "mode": "33188",
+        "size": "335",
+        "mtimeNs": "1788196337960857411",
+        "ctimeNs": "1788196337960857411"
+      }
+    },
+    {
+      "relativePath": "scripts/path-identity.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/path-identity.mjs",
+      "bytes": 2520,
+      "sha256": "23947905e6d1b4cece50b9a0bd3d7cefa2f9b85eb713862fc1a5cf60f710945e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960518",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2520",
+        "mtimeNs": "1788196337960901620",
+        "ctimeNs": "1788196337960901620"
+      }
+    },
+    {
+      "relativePath": "scripts/prepare-tocktutor-desktop-artifact.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/prepare-tocktutor-desktop-artifact.mjs",
+      "bytes": 744,
+      "sha256": "99f5e656e10e8af07285afab8f7adf8de1bee876e90fddefe9cdc6ce3f5eff4e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496045",
+        "uid": "501",
+        "mode": "33188",
+        "size": "744",
+        "mtimeNs": "1789243414203553658",
+        "ctimeNs": "1789243414203553658"
+      }
+    },
+    {
+      "relativePath": "scripts/probe-search-native-debugger.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/probe-search-native-debugger.mjs",
+      "bytes": 1192,
+      "sha256": "d37693e6d47e20a40e15103f41022f8512492f29d916435b63a9ce4940dc1699",
+      "identity": {
+        "dev": "16777234",
+        "ino": "190219024",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1192",
+        "mtimeNs": "1789425513621797345",
+        "ctimeNs": "1789425513621797345"
+      }
+    },
+    {
+      "relativePath": "scripts/probe-search-native-storage.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/probe-search-native-storage.mjs",
+      "bytes": 2731,
+      "sha256": "25dc30338b6a9114eb7394bead272d5f729d240560f1b6e03366aab3cb389a54",
+      "identity": {
+        "dev": "16777234",
+        "ino": "190233097",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2731",
+        "mtimeNs": "1789425500925029759",
+        "ctimeNs": "1789425500925029759"
+      }
+    },
+    {
+      "relativePath": "scripts/probe-search-native-threadpool.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/probe-search-native-threadpool.mjs",
+      "bytes": 1071,
+      "sha256": "f983bed7d37a58361591011e9aff7a5d4197121c96cc1730ed64edd90290367f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "190239632",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1071",
+        "mtimeNs": "1789434582976107773",
+        "ctimeNs": "1789434582976107773"
+      }
+    },
+    {
+      "relativePath": "scripts/process-cleanup.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/process-cleanup.d.mts",
+      "bytes": 583,
+      "sha256": "802b7e35b9615c5d4d285f14c8a7b4cc0dcf5a0865a7520486334d7d4f2ef20c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960520",
+        "uid": "501",
+        "mode": "33188",
+        "size": "583",
+        "mtimeNs": "1788196337960984371",
+        "ctimeNs": "1788196337960984371"
+      }
+    },
+    {
+      "relativePath": "scripts/process-cleanup.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/process-cleanup.mjs",
+      "bytes": 7090,
+      "sha256": "b3c0e97351034918a0efa502ea3e508af34f2b19f5b0254c13a3e4d4ced4edaa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496046",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7090",
+        "mtimeNs": "1789243414203637826",
+        "ctimeNs": "1789243414203637826"
+      }
+    },
+    {
+      "relativePath": "scripts/raycast-native-menu-observer.mm",
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-native-menu-observer.mm",
+      "bytes": 7725,
+      "sha256": "5a8016b947912e38565543d3714d9bc62072fff5bdfd62a5b6e80d9dcc452665",
+      "identity": {
+        "dev": "16777234",
+        "ino": "499576042",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7725",
+        "mtimeNs": "1793266627354372344",
+        "ctimeNs": "1793266627354372344"
+      }
+    }
+  ]
+}

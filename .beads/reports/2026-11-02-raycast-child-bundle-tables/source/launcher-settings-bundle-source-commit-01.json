@@ -1,0 +1,118 @@
+{
+  "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "tree": "7956fa5ac7f3cd509856359186a56b9896edbd23",
+  "parent": "33e26cc3bd76d6e3ec7813121c4c59298351d505",
+  "sourceFiles": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-command-shortcuts.ts",
+      "bytes": 6054,
+      "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519143836",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6054",
+        "mtimeNs": "1793572159106460096",
+        "ctimeNs": "1793572159106460096"
+      },
+      "snapshot": {
+        "name": "launcher-command-shortcuts-after-bundle-tables-02.ts",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-shortcuts-after-bundle-tables-02.ts",
+        "bytes": 6054,
+        "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754279",
+          "uid": "501",
+          "mode": "33152",
+          "size": "6054",
+          "mtimeNs": "1793572170703771671",
+          "ctimeNs": "1793572170703771671"
+        }
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-extension-appearances.ts",
+      "bytes": 3973,
+      "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519050908",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3973",
+        "mtimeNs": "1793572079736010823",
+        "ctimeNs": "1793572079736010823"
+      },
+      "snapshot": {
+        "name": "launcher-extension-appearances-after-bundle-tables-02.ts",
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-extension-appearances-after-bundle-tables-02.ts",
+        "bytes": 3973,
+        "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "521754280",
+          "uid": "501",
+          "mode": "33152",
+          "size": "3973",
+          "mtimeNs": "1793572170727834505",
+          "ctimeNs": "1793572170727834505"
+        }
+      }
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/launcher-settings-key-bundle.test.ts",
+      "bytes": 2468,
+      "sha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521754163",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2468",
+        "mtimeNs": "1793571989267628559",
+        "ctimeNs": "1793571989267628559"
+      }
+    }
+  ],
+  "sourceReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-settings-bundle-tables-source-review-01.json",
+    "bytes": 8990,
+    "sha256": "950d1df57a4123df85d700bb4f015318852a1e8222271a0831cc5ba1bfd8fe1c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521754390",
+      "uid": "501",
+      "mode": "33152",
+      "size": "8990",
+      "mtimeNs": "1793572407114533597",
+      "ctimeNs": "1793572407114533597"
+    }
+  },
+  "stage": {
+    "status": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  "whitespace": {
+    "status": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  "commit": {
+    "status": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "\nThis repository is configured for Git LFS but 'git-lfs' was not found on your path. If you no longer wish to use Git LFS, remove this hook by deleting the 'post-commit' file in the hooks directory (set by 'core.hookspath'; usually '.git/hooks').\n\n"
+  },
+  "focusedTests": 27,
+  "typecheckExit": 0,
+  "allCommittedBytesMatched": true,
+  "indexAndTreeClean": true,
+  "fullChildBundlesVerified": false,
+  "issueStillOpen": true,
+  "fullGoalComplete": false
+}

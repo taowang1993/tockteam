@@ -1,0 +1,486 @@
+{
+  "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 64,
+  "rows": [
+    {
+      "relativePath": "assets/launcher/Extensions/SystemSettings/macos-system-settings.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemSettings/macos-system-settings.png",
+      "bytes": 604806,
+      "sha256": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786328",
+        "uid": "501",
+        "mode": "33188",
+        "size": "604806",
+        "mtimeNs": "1788626847652394173",
+        "ctimeNs": "1788626847652394173"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/SystemSettings/windows-11-settings.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/SystemSettings/windows-11-settings.png",
+      "bytes": 11279,
+      "sha256": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786329",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11279",
+        "mtimeNs": "1788626847652541299",
+        "ctimeNs": "1788626847652541299"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/UeliCommand/app-icon-dark.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/UeliCommand/app-icon-dark.png",
+      "bytes": 419084,
+      "sha256": "3c62491065bec9cee765ebc238b6ae1546ebfd6288e0cf3ba642a4964b82979b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786331",
+        "uid": "501",
+        "mode": "33188",
+        "size": "419084",
+        "mtimeNs": "1788626847652874551",
+        "ctimeNs": "1788626847652874551"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/UeliCommand/app-icon-light.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/UeliCommand/app-icon-light.png",
+      "bytes": 398132,
+      "sha256": "35c0b53a23b9ae22aebbc011b3f1e939be37d2a02c1db404320c41d5ff320aa9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786332",
+        "uid": "501",
+        "mode": "33188",
+        "size": "398132",
+        "mtimeNs": "1788626847653150012",
+        "ctimeNs": "1788626847653150012"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/UuidGenerator/uuid-generator.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/UuidGenerator/uuid-generator.png",
+      "bytes": 18674,
+      "sha256": "2a4b0aef1d383d3927c431031290b7f6cc6c9993aa6ca600e6459b51f4e5de75",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786267",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18674",
+        "mtimeNs": "1788626847642132641",
+        "ctimeNs": "1788626847642132641"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/VSCode/default-file-icon.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/VSCode/default-file-icon.png",
+      "bytes": 1085,
+      "sha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786281",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1085",
+        "mtimeNs": "1788626847644191448",
+        "ctimeNs": "1788626847644191448"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/VSCode/vscode.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/VSCode/vscode.png",
+      "bytes": 114937,
+      "sha256": "7ac29e00cd66e549acc2ea6a99a813f92cb23a6d165293be6959845670f0c5a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786282",
+        "uid": "501",
+        "mode": "33188",
+        "size": "114937",
+        "mtimeNs": "1788626847644440574",
+        "ctimeNs": "1788626847644440574"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/WebSearch/duckduckgo.svg",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/WebSearch/duckduckgo.svg",
+      "bytes": 4468,
+      "sha256": "a552810b288ab1511f5ad547957de90d44b4245c364b60a2a90a437532e16f21",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786306",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4468",
+        "mtimeNs": "1788626847648514520",
+        "ctimeNs": "1788626847648514520"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/WebSearch/google.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/WebSearch/google.png",
+      "bytes": 16590,
+      "sha256": "e2087f585c3b213ba537a56c8bc8e6134c69d6fa1a5728d306df56d697b4e7ab",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786307",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16590",
+        "mtimeNs": "1788626847648684855",
+        "ctimeNs": "1788626847648684855"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/WebSearch/websearch.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/WebSearch/websearch.png",
+      "bytes": 1126,
+      "sha256": "37667bef690d961232b7d290de1cdac56f8f33e23d4a7a732b95de2a7de3218a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786308",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1126",
+        "mtimeNs": "1788626847648839981",
+        "ctimeNs": "1788626847648839981"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/WindowsControlPanel/control-panel-icon.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/WindowsControlPanel/control-panel-icon.png",
+      "bytes": 6555,
+      "sha256": "6581a2084b71e7b65efb9665cd70469fe1cc237dc3c41a9d1c960ee2ce14accb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786334",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6555",
+        "mtimeNs": "1788626847653303721",
+        "ctimeNs": "1788626847653303721"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/Workflow/workflow.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/Workflow/workflow.png",
+      "bytes": 6275,
+      "sha256": "baaf4c6eb4f9bdf3f921986eedd5f5186582f5788a2685e765a1321bfc6a5507",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786344",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6275",
+        "mtimeNs": "1788626847654714231",
+        "ctimeNs": "1788626847654714231"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/GNOME-LICENSE",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/GNOME-LICENSE",
+      "bytes": 178,
+      "sha256": "ed29c8f605a1a27368c832b47816405bc6bb18f1d3ec53372cc5c40e64ae680d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786346",
+        "uid": "501",
+        "mode": "33188",
+        "size": "178",
+        "mtimeNs": "1788626847654987358",
+        "ctimeNs": "1788626847654987358"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/OPENMOJI-NOTICE.md",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/OPENMOJI-NOTICE.md",
+      "bytes": 876,
+      "sha256": "377515334214846e9564c3dfb03d9a8e50f31e8d590fad20c6f09c165fa35244",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786347",
+        "uid": "501",
+        "mode": "33188",
+        "size": "876",
+        "mtimeNs": "1788626847655128818",
+        "ctimeNs": "1788626847655128818"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/UELI-LICENSE",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/UELI-LICENSE",
+      "bytes": 1075,
+      "sha256": "8da6c1a79d367a41aadf313019833f4bb3f2ff55f0da5b522fd058183d2f9106",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786345",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1075",
+        "mtimeNs": "1788626847654867274",
+        "ctimeNs": "1788626847654867274"
+      }
+    },
+    {
+      "relativePath": "assets/raycast/builtin-image-provenance.json",
+      "path": "/Users/taowang/projects/tockteam/assets/raycast/builtin-image-provenance.json",
+      "bytes": 153847,
+      "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "422169022",
+        "uid": "501",
+        "mode": "33188",
+        "size": "153847",
+        "mtimeNs": "1792336803839339001",
+        "ctimeNs": "1792336803839339001"
+      }
+    },
+    {
+      "relativePath": "assets/tockteam-logo-dark.svg",
+      "path": "/Users/taowang/projects/tockteam/assets/tockteam-logo-dark.svg",
+      "bytes": 2272,
+      "sha256": "722711f0be842725c1e3230f81b0c27cf923d6171f5aac66360cfe0967c26b91",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959498",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2272",
+        "mtimeNs": "1788196337885249764",
+        "ctimeNs": "1788196337885249764"
+      }
+    },
+    {
+      "relativePath": "assets/tockteam-logo.png",
+      "path": "/Users/taowang/projects/tockteam/assets/tockteam-logo.png",
+      "bytes": 28925,
+      "sha256": "4866da2c923c6a456ab7c6796fb47c068a5924bff6511ca370a87a301b9865fd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959499",
+        "uid": "501",
+        "mode": "33188",
+        "size": "28925",
+        "mtimeNs": "1788196337885347807",
+        "ctimeNs": "1788196337885347807"
+      }
+    },
+    {
+      "relativePath": "assets/tockteam-logo.svg",
+      "path": "/Users/taowang/projects/tockteam/assets/tockteam-logo.svg",
+      "bytes": 2580,
+      "sha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959500",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2580",
+        "mtimeNs": "1788196337885402766",
+        "ctimeNs": "1788196337885402766"
+      }
+    },
+    {
+      "relativePath": "dsh-source.json",
+      "path": "/Users/taowang/projects/tockteam/dsh-source.json",
+      "bytes": 431,
+      "sha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959506",
+        "uid": "501",
+        "mode": "33188",
+        "size": "431",
+        "mtimeNs": "1788509703451370216",
+        "ctimeNs": "1788509703451370216"
+      }
+    },
+    {
+      "relativePath": "package.json",
+      "path": "/Users/taowang/projects/tockteam/package.json",
+      "bytes": 12397,
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "identity": {
+        "dev": "16777234",
+        "ino": "443833219",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12397",
+        "mtimeNs": "1792803285091196058",
+        "ctimeNs": "1792803285091196058"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/branding.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/branding.ts",
+      "bytes": 1499,
+      "sha256": "16e9633168a063d075b2d3c2ac68d64785bdc68e6c33c5084a09dabf7075fbe3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959557",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1499",
+        "mtimeNs": "1788196337888388512",
+        "ctimeNs": "1788196337888388512"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/button-hints.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/button-hints.ts",
+      "bytes": 4403,
+      "sha256": "9590401cfe75987fd0574e9faf264e96eebf732bf8458db34a8f02a00f8216aa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "340264633",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4403",
+        "mtimeNs": "1792412741796699735",
+        "ctimeNs": "1792412741796699735"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/chrome-layer.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/chrome-layer.ts",
+      "bytes": 905,
+      "sha256": "aab20e9e480d356252b37b4a709dae09de54f2d631f8cd9bad155ccb183d9367",
+      "identity": {
+        "dev": "16777234",
+        "ino": "42725553",
+        "uid": "501",
+        "mode": "33188",
+        "size": "905",
+        "mtimeNs": "1788550357259140921",
+        "ctimeNs": "1788550357259140921"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/guarded-system.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/guarded-system.ts",
+      "bytes": 3606,
+      "sha256": "11b53c34b5db593b8497ada5978021890d3a417615f55e966fa7eb4d76c312c0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "247436589",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3606",
+        "mtimeNs": "1790402089120682929",
+        "ctimeNs": "1790402089120682929"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/i18n.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/i18n.ts",
+      "bytes": 888,
+      "sha256": "4c5a7b513dacd34d767899946407eb76d3f3cacc6fa35a57f87c30b1882fdd0a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959558",
+        "uid": "501",
+        "mode": "33188",
+        "size": "888",
+        "mtimeNs": "1788196337888449471",
+        "ctimeNs": "1788196337888449471"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/package.json",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/package.json",
+      "bytes": 249,
+      "sha256": "0075da0e3592017bf0977a7e40db66a4855a4c5d552a8f699c494012f391ac71",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959559",
+        "uid": "501",
+        "mode": "33188",
+        "size": "249",
+        "mtimeNs": "1788196337888509346",
+        "ctimeNs": "1788196337888509346"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/request-trust.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/request-trust.ts",
+      "bytes": 1861,
+      "sha256": "c6931412767c085d91a827722d0c8c141e25e51adec6b702c8361f741750b7b1",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959560",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1861",
+        "mtimeNs": "1788196337888605098",
+        "ctimeNs": "1788196337888605098"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/surface.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/surface.ts",
+      "bytes": 1856,
+      "sha256": "aecef593371b38ec24d73b30dd648498af2124a0c07635429c0881ce50fa18ea",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959561",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1856",
+        "mtimeNs": "1788196337888653515",
+        "ctimeNs": "1788196337888653515"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/tocktutor-palette.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/tocktutor-palette.ts",
+      "bytes": 545,
+      "sha256": "148c7ea7d191199fe158848b0e911013b26498a367694c1cfe1b5d635e18ac7a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "343492731",
+        "uid": "501",
+        "mode": "33188",
+        "size": "545",
+        "mtimeNs": "1791204682771364470",
+        "ctimeNs": "1791204682771364470"
+      }
+    },
+    {
+      "relativePath": "plugins/shared/use-i18n.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/shared/use-i18n.ts",
+      "bytes": 588,
+      "sha256": "53212f346548cafb8e6cf374689eb39ed91800b1b0fbb266d72f42d54284379a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959562",
+        "uid": "501",
+        "mode": "33188",
+        "size": "588",
+        "mtimeNs": "1788196337888697974",
+        "ctimeNs": "1788196337888697974"
+      }
+    },
+    {
+      "relativePath": "plugins/skins/src/client.ts",
+      "path": "/Users/taowang/projects/tockteam/plugins/skins/src/client.ts",
+      "bytes": 116,
+      "sha256": "d54e047d0193ea68214d94b9699ddd8047df8f15b16d0c21e9c1814a8b603f20",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959590",
+        "uid": "501",
+        "mode": "33188",
+        "size": "116",
+        "mtimeNs": "1788196337890265952",
+        "ctimeNs": "1788196337890265952"
+      }
+    }
+  ]
+}

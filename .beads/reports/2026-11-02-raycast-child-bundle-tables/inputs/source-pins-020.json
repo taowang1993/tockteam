@@ -1,0 +1,486 @@
+{
+  "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 608,
+  "rows": [
+    {
+      "relativePath": "src/user-raycast-clipboard-preparation.h",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-clipboard-preparation.h",
+      "bytes": 8512,
+      "sha256": "56c06adbbd04a371a9fb80e59191e22abaa59e9030be4c2eb96f0b93d49a5efe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "472234959",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8512",
+        "mtimeNs": "1792396963272303082",
+        "ctimeNs": "1792396963272303082"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-clipboard-preparer.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-clipboard-preparer.ts",
+      "bytes": 8915,
+      "sha256": "e03fdf3b2472cfeb21c7e73d44cc0f6347412eeba9040cae2f40644eb3fdca5c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "474420685",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8915",
+        "mtimeNs": "1793444240544762404",
+        "ctimeNs": "1793444240544762404"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-clipboard-write.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-clipboard-write.ts",
+      "bytes": 5593,
+      "sha256": "6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "471736221",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5593",
+        "mtimeNs": "1792391615043431172",
+        "ctimeNs": "1792391615043431172"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-clipboard.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-clipboard.ts",
+      "bytes": 6112,
+      "sha256": "2489674fa1b9d7502b082f47f9fdad49b39548750e97dd500de57c764b642a9b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379434961",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6112",
+        "mtimeNs": "1792214920031489079",
+        "ctimeNs": "1792214920031489079"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-close-receipt.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-close-receipt.ts",
+      "bytes": 2278,
+      "sha256": "414b6e9e5d18e8d1837f68e92a9927fd769fb5d5a6b681be472554d59a8544ce",
+      "identity": {
+        "dev": "16777234",
+        "ino": "454858787",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2278",
+        "mtimeNs": "1792363364889321771",
+        "ctimeNs": "1792363364889321771"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-command-alias-contract.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-alias-contract.ts",
+      "bytes": 3587,
+      "sha256": "fbc0401f816f4ad6f9de2814bb34f8a03be56b1ff2d598328d5d6a4d39bb36bf",
+      "identity": {
+        "dev": "16777234",
+        "ino": "518870932",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3587",
+        "mtimeNs": "1793350406599435681",
+        "ctimeNs": "1793350406599435681"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-command-owner.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-owner.ts",
+      "bytes": 41233,
+      "sha256": "da3303771109bcdda8d2269e0baf8a876917964f55bc93a4ac61963d5e86adcd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "380752679",
+        "uid": "501",
+        "mode": "33188",
+        "size": "41233",
+        "mtimeNs": "1793240887936515245",
+        "ctimeNs": "1793240887936515245"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-command-shortcut-contract.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-shortcut-contract.ts",
+      "bytes": 5417,
+      "sha256": "328324376efb2b8249e8bc592718eacedfd83dcb2a3c0d8c9265a4a2461085be",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519267196",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5417",
+        "mtimeNs": "1793382083250142241",
+        "ctimeNs": "1793382083250142241"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-command-shortcut-key.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-shortcut-key.ts",
+      "bytes": 2355,
+      "sha256": "92d0a12b3de4400b19ae9486872caf135b4cc60b6e6cb88714fe104b122aa728",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519357008",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2355",
+        "mtimeNs": "1793384226146663302",
+        "ctimeNs": "1793384226146663302"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-command-shortcut-recording-contract.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-shortcut-recording-contract.ts",
+      "bytes": 6909,
+      "sha256": "850355ed4a45be70db694db131ac05993dcde690cb9ccedfa44ae75b57678ea9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519358949",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6909",
+        "mtimeNs": "1793385509503209800",
+        "ctimeNs": "1793385509503209800"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-command-shortcut-state.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-shortcut-state.ts",
+      "bytes": 1296,
+      "sha256": "4db6e2427aa3168624a9c79bbfc64adc06d0df1f298f415666032320f0475b99",
+      "identity": {
+        "dev": "16777234",
+        "ino": "519269029",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1296",
+        "mtimeNs": "1793382382002352379",
+        "ctimeNs": "1793382382002352379"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-command-state.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-state.ts",
+      "bytes": 4530,
+      "sha256": "b40103597dd1e96c9554f5493c7e62b4e915917b8d9a06984c750bce6045e383",
+      "identity": {
+        "dev": "16777234",
+        "ino": "476191007",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4530",
+        "mtimeNs": "1792423591492309390",
+        "ctimeNs": "1792423591492309390"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-command-visibility-contract.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-command-visibility-contract.ts",
+      "bytes": 3623,
+      "sha256": "995f3880576972af88c34619d020b3138a9fdfc4572104db765c86926c656024",
+      "identity": {
+        "dev": "16777234",
+        "ino": "518942882",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3623",
+        "mtimeNs": "1793354766244018048",
+        "ctimeNs": "1793354766244018048"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-common-shortcuts.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-common-shortcuts.ts",
+      "bytes": 1784,
+      "sha256": "217608646b95c54c7797b276f1b42321142638befac2d4101f2e600da1739835",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379402122",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1784",
+        "mtimeNs": "1792211600854739049",
+        "ctimeNs": "1792211600854739049"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-contract.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-contract.ts",
+      "bytes": 47430,
+      "sha256": "8e2f4a81b9ff88342557d7d95c0d5f6b834c4f8f07e27ff0b17042093105cdca",
+      "identity": {
+        "dev": "16777234",
+        "ino": "281738624",
+        "uid": "501",
+        "mode": "33188",
+        "size": "47430",
+        "mtimeNs": "1793382113078452522",
+        "ctimeNs": "1793382113078452522"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-css-color.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-css-color.ts",
+      "bytes": 5997,
+      "sha256": "c7a3d9fd73cb506471849c7d0ea78d7f8b622ba84de9f574e94330dfa44fd910",
+      "identity": {
+        "dev": "16777234",
+        "ino": "426214231",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5997",
+        "mtimeNs": "1792340849998408409",
+        "ctimeNs": "1792340849998408409"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-date-expression.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-date-expression.ts",
+      "bytes": 16460,
+      "sha256": "e7d8daee54d1740525c9efee5035022c4a097eb45da6797a9c7b3bb8fc51ee2b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "475823293",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16460",
+        "mtimeNs": "1792405425427885173",
+        "ctimeNs": "1792405425427885173"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-date-renderer.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-date-renderer.ts",
+      "bytes": 15079,
+      "sha256": "0fa590b5004e9c6e4afa21bf95c99f0f33b47be827f7b9083f11fa74e9157d86",
+      "identity": {
+        "dev": "16777234",
+        "ino": "475824501",
+        "uid": "501",
+        "mode": "33188",
+        "size": "15079",
+        "mtimeNs": "1792427536715936413",
+        "ctimeNs": "1792427536715936413"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-date.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-date.ts",
+      "bytes": 1797,
+      "sha256": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae",
+      "identity": {
+        "dev": "16777234",
+        "ino": "474852831",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1797",
+        "mtimeNs": "1792403040917412651",
+        "ctimeNs": "1792403040917412651"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-deep-link-queue.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-deep-link-queue.ts",
+      "bytes": 2332,
+      "sha256": "8b3190c7dd15dc3ad9c0744ef8293e3831913dd265c0d576bdcf604de0b2e34a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "462454406",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2332",
+        "mtimeNs": "1792369976667396907",
+        "ctimeNs": "1792369976667396907"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-deep-link-target.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-deep-link-target.ts",
+      "bytes": 2803,
+      "sha256": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "462431485",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2803",
+        "mtimeNs": "1792369213637661288",
+        "ctimeNs": "1792369213637661288"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-deep-link.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-deep-link.ts",
+      "bytes": 3690,
+      "sha256": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+      "identity": {
+        "dev": "16777234",
+        "ino": "462431181",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3690",
+        "mtimeNs": "1792369645250580980",
+        "ctimeNs": "1792369645250580980"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-desktop-alert.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-alert.ts",
+      "bytes": 11092,
+      "sha256": "2d89f6374a346ca92c89ca9f59efb1008027159c96a2a50be4043d5c5e043de2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "418855131",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11092",
+        "mtimeNs": "1792336874182979531",
+        "ctimeNs": "1792336874182979531"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-desktop-hud.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-hud.ts",
+      "bytes": 7329,
+      "sha256": "972afe94a2bca71f88c77a8a04eed81d4c22d7af56976e4d47ed4ecb72994a67",
+      "identity": {
+        "dev": "16777234",
+        "ino": "416372659",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7329",
+        "mtimeNs": "1792327556893189167",
+        "ctimeNs": "1792327556893189167"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-desktop-menu.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menu.ts",
+      "bytes": 16259,
+      "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+      "identity": {
+        "dev": "16777234",
+        "ino": "388963779",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16259",
+        "mtimeNs": "1792426497970878496",
+        "ctimeNs": "1792426497970878496"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-desktop-menus.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-menus.ts",
+      "bytes": 7430,
+      "sha256": "2b639a8e1fda509a5526d4d0705d7dfe3f99d71044028db5bc87c20211ed5a69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "393511786",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7430",
+        "mtimeNs": "1793325353795358195",
+        "ctimeNs": "1793325353795358195"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-desktop-window.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-desktop-window.ts",
+      "bytes": 2448,
+      "sha256": "1cd3d922b24388b38fef6c374a0d8ee0f07d2fa756fa159a0ba601a18455de4b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "454867443",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2448",
+        "mtimeNs": "1792363545151578923",
+        "ctimeNs": "1792363545151578923"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-detail-content.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-detail-content.ts",
+      "bytes": 7504,
+      "sha256": "e6fe983284cecc8d8a0acd53ca2e8ede8b08e9a49a9e778992c190b528408ad0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "440042911",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7504",
+        "mtimeNs": "1792355022218658626",
+        "ctimeNs": "1792355022218658626"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-detail-markdown.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-detail-markdown.ts",
+      "bytes": 7782,
+      "sha256": "15a0f0a140d758fd45f2601c6a834324b6ca910d8da9cab455726d75287fedfd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "358670079",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7782",
+        "mtimeNs": "1792354907700087223",
+        "ctimeNs": "1792354907700087223"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-detail-metadata-renderer.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-detail-metadata-renderer.ts",
+      "bytes": 3229,
+      "sha256": "f521e66e0f8356fdccb6afa5af39fdef511b137045ab85441060f6b3db13a645",
+      "identity": {
+        "dev": "16777234",
+        "ino": "433359044",
+        "uid": "501",
+        "mode": "33188",
+        "size": "3229",
+        "mtimeNs": "1792347465315955419",
+        "ctimeNs": "1792347465315955419"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-detail-metadata.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-detail-metadata.ts",
+      "bytes": 4889,
+      "sha256": "334a3b30fa52859a6b556fef8d90dcf2592eb1710967c65cf6386e443e98e874",
+      "identity": {
+        "dev": "16777234",
+        "ino": "433359043",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4889",
+        "mtimeNs": "1792348069955127629",
+        "ctimeNs": "1792348069955127629"
+      }
+    },
+    {
+      "relativePath": "src/user-raycast-dropdown-icon-renderer.ts",
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-dropdown-icon-renderer.ts",
+      "bytes": 1270,
+      "sha256": "9321e9ac048c9808eb6e9031373d00ccc3273bf48abdfda4332cc801b1a1ece8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "435652498",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1270",
+        "mtimeNs": "1792348743347835146",
+        "ctimeNs": "1792348743347835146"
+      }
+    }
+  ]
+}

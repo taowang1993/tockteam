@@ -1,0 +1,90 @@
+--- Baseline/google-translate
++++ Rebuilt/google-translate
+@@ -1722,87 +1722,12 @@
+ 
+ // src/launcher-command-shortcuts.ts
+ var LAUNCHER_COMMAND_SHORTCUT_SETTING = "searchEngine.commandShortcuts";
+-var SHIFTED_KEYS = Object.freeze({
+-  "!": "1",
+-  "@": "2",
+-  "#": "3",
+-  "$": "4",
+-  "%": "5",
+-  "^": "6",
+-  "&": "7",
+-  "*": "8",
+-  "(": "9",
+-  ")": "0",
+-  "_": "-",
+-  "+": "=",
+-  "{": "[",
+-  "}": "]",
+-  "|": "\\",
+-  ":": ";",
+-  '"': "'",
+-  "<": ",",
+-  ">": ".",
+-  "?": "/",
+-  "~": "`"
+-});
+-var BASE_KEYS = new Set("-=[]\\;',./`=");
+-var SPECIAL_KEYS = new Map([
+-  ["space", "Space"],
+-  ["tab", "Tab"],
+-  ["backspace", "Backspace"],
+-  ["delete", "Delete"],
+-  ["insert", "Insert"],
+-  ["return", "Return"],
+-  ["enter", "Return"],
+-  ["up", "Up"],
+-  ["arrowup", "Up"],
+-  ["down", "Down"],
+-  ["arrowdown", "Down"],
+-  ["left", "Left"],
+-  ["arrowleft", "Left"],
+-  ["right", "Right"],
+-  ["arrowright", "Right"],
+-  ["home", "Home"],
+-  ["end", "End"],
+-  ["pageup", "PageUp"],
+-  ["pagedown", "PageDown"],
+-  ["escape", "Escape"],
+-  ["esc", "Escape"],
+-  ["numdec", "NumDec"],
+-  ["numadd", "NumAdd"],
+-  ["numsub", "NumSub"],
+-  ["nummult", "NumMult"],
+-  ["numdiv", "NumDiv"],
+-  ...Array.from({ length: 10 }, (_, index) => [`num${index}`, `Num${index}`])
+-]);
+ 
+ // src/launcher-command-fallbacks.ts
+ var LAUNCHER_COMMAND_FALLBACK_SETTING = "searchEngine.commandFallbacks";
+ 
+ // src/launcher-extension-appearances.ts
+ var LAUNCHER_EXTENSION_APPEARANCES_SETTING = "searchEngine.extensionAppearances";
+-var tintRows = [
+-  ["slate", "Slate", "#475569"],
+-  ["gray", "Gray", "#4b5563"],
+-  ["zinc", "Zinc", "#52525b"],
+-  ["brown", "Brown", "#92400e"],
+-  ["red", "Red", "#dc2626"],
+-  ["orange", "Orange", "#c2410c"],
+-  ["amber", "Amber", "#b45309"],
+-  ["yellow", "Yellow", "#a16207"],
+-  ["lime", "Lime", "#4d7c0f"],
+-  ["green", "Green", "#15803d"],
+-  ["mint", "Mint", "#047857"],
+-  ["teal", "Teal", "#0f766e"],
+-  ["cyan", "Cyan", "#0e7490"],
+-  ["blue", "Blue", "#2563eb"],
+-  ["indigo", "Indigo", "#4f46e5"],
+-  ["violet", "Violet", "#7c3aed"],
+-  ["purple", "Purple", "#9333ea"],
+-  ["pink", "Pink", "#be185d"]
+-];
+-var LAUNCHER_EXTENSION_TINTS = Object.freeze(tintRows.map(([id, label, color2]) => Object.freeze({ id, label, color: color2 })));
+-var tintIds = new Set(tintRows.map(([id]) => id));
+ 
+ // src/user-raycast-contract.ts
+ var USER_RAYCAST_PROJECTION_TEXT_BYTES = 256 * 1024;

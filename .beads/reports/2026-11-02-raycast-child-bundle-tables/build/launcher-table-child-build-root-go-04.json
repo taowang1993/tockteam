@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "root-static-child-build-go",
+  "decision": "GO_FOR_ONE_EXACT_STATIC_PROFILE_ATTEMPT",
+  "sourceHead": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "driver": {
+    "name": "launcher-table-child-build-driver-04.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-04.mjs",
+    "bytes": 32626,
+    "sha256": "99b72b05775855ac69455cd97d1b2b599484525d419eabb33f3e5ce22a5e428c",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521756836",
+      "uid": "501",
+      "mode": "33152",
+      "size": "32626",
+      "mtimeNs": "1793575047090317109",
+      "ctimeNs": "1793575047090317109"
+    }
+  },
+  "config": {
+    "name": "launcher-table-child-build-config-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-config-01.json",
+    "bytes": 14117,
+    "sha256": "67ed8a0fd3e3d91e608008b3562d5e71c750c08d3b4ebdfd1465bcde53353e7b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521756429",
+      "uid": "501",
+      "mode": "33152",
+      "size": "14117",
+      "mtimeNs": "1793574417758671938",
+      "ctimeNs": "1793574417758671938"
+    }
+  },
+  "independentReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-launch-review-04.json",
+    "bytes": 5236,
+    "sha256": "83e7634e09e42bd7e79017f90ce78b038522b0b9e2c505ea22012bac635a220f",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521756905",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5236",
+      "mtimeNs": "1793575146741198010",
+      "ctimeNs": "1793575146741198010"
+    }
+  },
+  "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-01.noindex",
+  "invocation": {
+    "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-04.mjs"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "environment": {
+      "HOME": "/Users/taowang",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "ESBUILD_WORKER_THREADS": "0",
+      "ESBUILD_MAX_BUFFER": "65536",
+      "TMPDIR": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-01.noindex/tmp"
+    }
+  },
+  "rootReadFinalSourceAndAllThreeReviews": true,
+  "currentRootFindings": 0,
+  "currentProductFindings": 0,
+  "historicalToolingFindings": 3,
+  "historicalFindingsResolvedBeforeAnyBuild": true,
+  "rootAssessment": [
+    "One private serial build of each of the three existing reviewed artifacts is necessary to verify this already-authorized source fix.",
+    "Only the unmodified static build helper is called; generated children remain data. Private package outputs are deliberately retained.",
+    "Compiler startup and stream setup are guarded before release; an unknown initial identity allows only the just-created held native child handle to be stopped.",
+    "Released-actor signals require a fresh matching identity. Success requires actual close, all stdio closes, settled work and empty compiler group before retirement.",
+    "Outer cleanup removes only the exact pinned empty temporary directory after actors settle; helper owns its fresh extraction workspace.",
+    "A synchronous I/O deadline is cooperative; final guards prevent an observed overrun from passing.",
+    "Normal retained metadata cap stays65536; larger artifacts/code are streamed by the caller, while the existing builder handles its explicitly admitted artifact payload.",
+    "This is a launch decision, not successful build, full dependency closure, binary-origin, latency or full-goal evidence."
+  ],
+  "scope": {
+    "builds": 3,
+    "attempts": 1,
+    "generatedExtensionExecution": false,
+    "rootDistOrStageWrite": false,
+    "appOrGuiLaunch": false,
+    "nativeDigestAddonLoad": false,
+    "userProfileOrAccountEffects": false,
+    "latencyBenchmark": false,
+    "fullGoalComplete": false
+  },
+  "actualProfileRootStillAbsent": true,
+  "buildsRunAtDecision": 0
+}

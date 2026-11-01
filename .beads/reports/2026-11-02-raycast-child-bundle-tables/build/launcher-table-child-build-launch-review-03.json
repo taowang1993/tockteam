@@ -1,0 +1,58 @@
+{
+  "review": "launcher-table-child-build-launch-review-03",
+  "reviewedPins": {
+    "driver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-03.mjs",
+      "bytes": 32226,
+      "sha256": "e9d955c6413c086d0ede863808cd8fbc51bc0be2c57658191b7ded377c147a0f",
+      "full7": {"dev":"16777234","ino":"521756769","uid":"501","mode":"33152","size":"32226","mtimeNs":"1793574952217785260","ctimeNs":"1793574952217785260"}
+    },
+    "config": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-config-01.json",
+      "bytes": 14117,
+      "sha256": "67ed8a0fd3e3d91e608008b3562d5e71c750c08d3b4ebdfd1465bcde53353e7b"
+    },
+    "driver01Review": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-launch-review-01.json",
+      "bytes": 7622,
+      "sha256": "748000ae76b889d4280c4e4a26bc3823e52fa54caf652bc013175cc7456c2318"
+    }
+  },
+  "referencesApplied": [
+    {"name":"code-simplification","path":"/Users/taowang/.agents/skills/review/references/code-simplification.md","sha256":"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"},
+    {"name":"security-and-hardening","path":"/Users/taowang/.agents/skills/review/references/security-and-hardening.md","sha256":"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"},
+    {"name":"performance-optimization","path":"/Users/taowang/.agents/skills/review/references/performance-optimization.md","sha256":"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"}
+  ],
+  "scope": {
+    "decision": "NO_GO_FOR_DRIVER_03",
+    "launchApproved": false,
+    "profileRootCreatedOrBuildInvoked": false,
+    "reviewWasSourceOnly": true,
+    "reviewerExecutedDriverBuildTestsOrGeneratedCode": false,
+    "limitations": ["No test, compiler, actor, profile, generated child, app, GUI, native addon, host performance measurement, complete dynamic dependency closure, package-origin authentication, or full-goal completion was established."]
+  },
+  "findings": [
+    {
+      "id": "P2-03",
+      "severity": "P2",
+      "status": "current blocker in driver-03",
+      "title": "Pre-release stream setup can throw before the held-handle cleanup catch",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-03.mjs",
+      "lines": [310, 318, 337, 355],
+      "detail": "wrappedSpawn constructs and attaches all stdin/stdout/stderr close/error observers at lines 310–318 before entering the try at line 337. If a pipe is missing or stream listener setup throws, control exits before the child-level error/exit/close handlers and before the catch that performs the pre-release held-ChildProcess SIGKILL and stream destruction. That recreates an unreleased-child cleanup hole for this pre-release setup failure path, despite the new identity-capture fallback. The issue is not that Node normally omits pipe streams; the failure is that operations capable of failing are outside the guard that guarantees the cleanup fallback.",
+      "requiredCorrection": "Install child-level error/exit/close listeners immediately after actor creation. Put stream validation, stream error/close observers, data observers, and identity capture in one pre-release try/catch. Ensure every setup failure before returning the child reaches the just-created-held-handle cleanup path and remains a failed profile.",
+      "securityAndScope": "Private driver lifecycle finding, not a product defect or observed runtime failure. Do not use saved PID/group signals when identity was never captured."
+    }
+  ],
+  "historicalFindings": [
+    {"id":"P2-01 from driver-01 review","status":"fixed in driver-03 source","summary":"Driver-01 could not retire a child after initial process identity capture failed. Driver-03 adds a held-handle SIGKILL fallback before release when identity is unavailable."},
+    {"id":"P2-02 from driver-01 review","status":"partially fixed in driver-03 source","summary":"Driver-03 observes stdio stream errors and closes once observers are attached; current P2-03 is the remaining gap before those observers are protected by the pre-release catch."}
+  ],
+  "counts": {"currentDriverFindings":1,"productFindings":0,"historicalDriverFindingsFixedOrNarrowed":2},
+  "reviewPerspectiveSummary": {
+    "simplification": "Keep the unreleased-child cleanup in one explicit guarded block so every operation that can throw before releasing the child follows the same failure path.",
+    "securityAndHardening": "The identity-free fallback is limited to the just-created held handle, and later signals remain identity-verified; observer setup must also be inside that protected boundary.",
+    "performanceOptimization": "The profile is serialized, bounded and makes no speed claim. This finding concerns failure cleanup rather than build throughput."
+  },
+  "decision": {"launchApproved":false,"reason":"Do not run driver-03 until stream observer setup is inside the pre-release cleanup guard."}
+}

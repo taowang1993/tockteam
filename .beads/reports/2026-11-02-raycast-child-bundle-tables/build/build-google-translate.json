@@ -1,0 +1,112 @@
+{
+  "id": "google-translate",
+  "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast",
+  "directory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast",
+    "dev": 16777234,
+    "ino": 521757951,
+    "uid": 501,
+    "mode": 16832
+  },
+  "files": [
+    {
+      "name": "artifact.tar",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521757955",
+        "uid": "501",
+        "mode": "33152",
+        "size": "9031680",
+        "mtimeNs": "1793575338987421982",
+        "ctimeNs": "1793575338987421982"
+      }
+    },
+    {
+      "name": "build.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast/build.json",
+      "bytes": 516,
+      "sha256": "c1bc48d6b17df63d3c50f8de1fc1f5760dd01b61390f412f93a394835eaabce7",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521757956",
+        "uid": "501",
+        "mode": "33152",
+        "size": "516",
+        "mtimeNs": "1793575338987973850",
+        "ctimeNs": "1793575338987973850"
+      }
+    },
+    {
+      "name": "child.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast/child.mjs",
+      "bytes": 423777,
+      "sha256": "75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521757952",
+        "uid": "501",
+        "mode": "33152",
+        "size": "423777",
+        "mtimeNs": "1793575338986216330",
+        "ctimeNs": "1793575338986216330"
+      }
+    },
+    {
+      "name": "google-translate.png",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast/google-translate.png",
+      "bytes": 51950,
+      "sha256": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521757954",
+        "uid": "501",
+        "mode": "33152",
+        "size": "51950",
+        "mtimeNs": "1793575338986403536",
+        "ctimeNs": "1793575338986403536"
+      }
+    },
+    {
+      "name": "resolution.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast/resolution.mjs",
+      "bytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521757953",
+        "uid": "501",
+        "mode": "33152",
+        "size": "662",
+        "mtimeNs": "1793575338985421091",
+        "ctimeNs": "1793575338985421091"
+      }
+    }
+  ],
+  "identity": {
+    "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+    "childSha256": "75cd58a6df1ccf0122f07319d8206b5e95c800597ccc6ae1901c953d3c51ce2c",
+    "command": "translate",
+    "extensionId": "google-translate",
+    "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+    "react": "19.0.0",
+    "reconciler": "0.31.0",
+    "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+    "metadataSha256": "af74edac1b77acb29eaef373fb9f25f950d674ca4b8ce65211fdf53856dac464"
+  },
+  "admissionPassed": true,
+  "beforeChildBytes": 425603,
+  "afterChildBytes": 423777,
+  "savedBytes": 1826,
+  "scan": {
+    "tables": [],
+    "settingDeclarations": [
+      "LAUNCHER_COMMAND_SHORTCUT_SETTING",
+      "LAUNCHER_EXTENSION_APPEARANCES_SETTING",
+      "LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING"
+    ],
+    "bytes": 423777
+  }
+}

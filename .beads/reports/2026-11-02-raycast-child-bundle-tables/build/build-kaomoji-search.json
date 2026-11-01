@@ -1,0 +1,112 @@
+{
+  "id": "kaomoji-search",
+  "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-kaomoji",
+  "directory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-kaomoji",
+    "dev": 16777234,
+    "ino": 521758090,
+    "uid": 501,
+    "mode": 16832
+  },
+  "files": [
+    {
+      "name": "artifact.tar",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-kaomoji/artifact.tar",
+      "bytes": 5118976,
+      "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758094",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5118976",
+        "mtimeNs": "1793575339347165932",
+        "ctimeNs": "1793575339347165932"
+      }
+    },
+    {
+      "name": "build.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-kaomoji/build.json",
+      "bytes": 510,
+      "sha256": "c8c92cf5b3c9914443819e16334b693cc1663fc6e74ef0d16b94ad8e147e5840",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758095",
+        "uid": "501",
+        "mode": "33152",
+        "size": "510",
+        "mtimeNs": "1793575339348357959",
+        "ctimeNs": "1793575339348357959"
+      }
+    },
+    {
+      "name": "child.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-kaomoji/child.mjs",
+      "bytes": 337975,
+      "sha256": "39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758091",
+        "uid": "501",
+        "mode": "33152",
+        "size": "337975",
+        "mtimeNs": "1793575339346597898",
+        "ctimeNs": "1793575339346597898"
+      }
+    },
+    {
+      "name": "kaomoji-search.png",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-kaomoji/kaomoji-search.png",
+      "bytes": 11912,
+      "sha256": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758093",
+        "uid": "501",
+        "mode": "33152",
+        "size": "11912",
+        "mtimeNs": "1793575339346749271",
+        "ctimeNs": "1793575339346749271"
+      }
+    },
+    {
+      "name": "resolution.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-kaomoji/resolution.mjs",
+      "bytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758092",
+        "uid": "501",
+        "mode": "33152",
+        "size": "662",
+        "mtimeNs": "1793575339345740408",
+        "ctimeNs": "1793575339345740408"
+      }
+    }
+  ],
+  "identity": {
+    "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+    "childSha256": "39b03d5e54c531c26ae463f9b601c539239658f303640ac40f915054d21d441f",
+    "command": "index",
+    "extensionId": "kaomoji-search",
+    "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+    "react": "19.0.0",
+    "reconciler": "0.31.0",
+    "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+    "metadataSha256": "6c0aa6e4c7959a557a64acabeeabb8165f87166ae8fcb84bede1d76888f26158"
+  },
+  "admissionPassed": true,
+  "beforeChildBytes": 339801,
+  "afterChildBytes": 337975,
+  "savedBytes": 1826,
+  "scan": {
+    "tables": [],
+    "settingDeclarations": [
+      "LAUNCHER_COMMAND_SHORTCUT_SETTING",
+      "LAUNCHER_EXTENSION_APPEARANCES_SETTING",
+      "LAUNCHER_SHOW_INSTALLED_COMMANDS_SETTING"
+    ],
+    "bytes": 337975
+  }
+}

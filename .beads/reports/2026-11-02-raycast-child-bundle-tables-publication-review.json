@@ -1,0 +1,93 @@
+{
+  "review": "launcher-child-bundle-tables-publication-review-01",
+  "referencesApplied": [
+    {"name":"code-simplification","path":"/Users/taowang/.agents/skills/review/references/code-simplification.md","bytes":4631,"sha256":"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"},
+    {"name":"security-and-hardening","path":"/Users/taowang/.agents/skills/review/references/security-and-hardening.md","bytes":7685,"sha256":"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"},
+    {"name":"performance-optimization","path":"/Users/taowang/.agents/skills/review/references/performance-optimization.md","bytes":6484,"sha256":"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"}
+  ],
+  "reviewedPublication": {
+    "archive": {
+      "path":"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables",
+      "files":93,
+      "payloadFiles":85,
+      "custodyFiles":6,
+      "manifest":"manifest.json",
+      "checksumFile":"SHA256SUMS",
+      "root":{"dev":16777234,"ino":521758630,"uid":501,"mode":16832}
+    },
+    "manifest": {"bytes":21873,"sha256":"ff383a36e7ced3558ae0febf82a09de61aed764c046254baeb4155016d56222c"},
+    "checksumFile": {"bytes":9743,"sha256":"82b85d7debe5389441b0223b4a34a97d542301707439fdfd2272be4e7294e30b","targets":92},
+    "publicationMetadata": {
+      "path":"/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-child-bundle-tables-publication.json",
+      "bytes":57028,
+      "sha256":"539a2fae2f0c7d3a1896fd6ee94edd406244d6ca7ac83b08e816030f438f4f80",
+      "full7":{"dev":"16777234","ino":"521759091","uid":"501","mode":"33152","size":"57028","mtimeNs":"1793576078312093170","ctimeNs":"1793576078312093170"}
+    },
+    "sourceHead":"3f86e399a1162ba5dc47edd4674ef63a8b1db9cb"
+  },
+  "publicationAssessment": {
+    "accepted": true,
+    "currentFindings": [],
+    "productFindings": [],
+    "archiveFileCount":93,
+    "payloadBytes":983836,
+    "custodyBytes":107772,
+    "manifestBytes":21873,
+    "checksumFileBytes":9743,
+    "totalArchiveBytes":1123224,
+    "checksumTargetBytes":1113481,
+    "externalOrSavedVerifier": {"chunkId":"3f9f13","exitCode":0,"sourceEvaluationOfArchivedPrograms":false},
+    "claimsVerifiedInSavedMetadata": {
+      "all85PayloadPinsMatched":true,
+      "all93ArchiveFilesHashedAndIdentityChecked":true,
+      "exactDirectoryEntrySetsMatched":true,
+      "onlyExpected93NewGitPaths":true,
+      "indexEmpty":true,
+      "reportLinksMatched":6,
+      "archiveWriterAndCompactReceiptStatePreserved":true
+    },
+    "linkTargets": [
+      "source/launcher-settings-bundle-source-quality-01.json",
+      "source/launcher-settings-bundle-tables-source-review-01.json",
+      "build/result.json",
+      "build/google-translate.diff",
+      "build/kaomoji-search.diff",
+      "build/can-i-use.diff"
+    ]
+  },
+  "buildEvidenceCrossCheck": {
+    "childSavingsBytes": {"googleTranslate":1826,"kaomojiSearch":1826,"canIUse":1906,"total":5558},
+    "actualBuildResultPin":"4060d79633eb9bd08158bec8e72d39282370b5be5616a36e7a698215dceffea6",
+    "reportPin":"4421aa7751caf390d1669d9968b3d85f6c44ae032c189c8692039e595639f205",
+    "allThreePriorPostReviewPinsRemainInArchive":true,
+    "fullChildOutputsRemainPrivateStaticEvidence":true
+  },
+  "historyAndScope": {
+    "firstArchiveProgramRefusedBeforeMkdirOnRelativeLocators":true,
+    "secondArchiveProgramWroteAndCheckedAll93FilesThenFailedOnlyAtOversizedOuterReceipt":true,
+    "archiveBytesWerePreservedAndNotRewritten":true,
+    "compactReceiptReferencesManifestAndCustodyParts":true,
+    "historicalPreBuildEnvironmentRefusalAndThreeResolvedLifecycleReviewsRemainDistinct":true,
+    "capturedProgramsAreArchivedAsDataNotReplayInstructions":true,
+    "normalRetainedMetadataCapBytes":65536,
+    "fullDynamicDependencyClosureProven":false,
+    "packageOriginAuthenticated":false,
+    "fullTreeOrStageAudit":false,
+    "latencyMeasured":false,
+    "fullGoalComplete":false,
+    "commitAndFreshExportStillPending":true,
+    "parentAndFullGoalRemainOpen":true
+  },
+  "threePerspectives": {
+    "code-simplification": "The 85 evidence payloads, six custody records and compact manifest/checksum files form a bounded archive layout. The compact outer receipt avoids duplicating the full file list beyond the ordinary metadata cap.",
+    "security-and-hardening": "The saved-only verifier independently checked the fixed member set, checksums, file identities, report links and expected new paths. Hashes and saved program text do not confer source-origin, current-custody or cleanup authority beyond those recorded checks.",
+    "performance-optimization": "The publication does not claim runtime speed or latency. The 5,558-byte child reduction is a deterministic output-size result, with generated bundles retained as private static evidence."
+  },
+  "limits": {
+    "NoProducerOrTestWasRunForThisReview":true,
+    "NoRetiredActorWasQueried":true,
+    "ArchiveWriterFirstExit1WasAReceiptCapFailureNotBuildFailure":true,
+    "PublicationAcceptanceIsFiniteEvidenceOnly":true
+  },
+  "release": {"exclusiveFile":true,"mode":"0600","ownerReleased":true}
+}

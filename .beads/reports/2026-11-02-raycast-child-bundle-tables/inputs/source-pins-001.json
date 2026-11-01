@@ -1,0 +1,486 @@
+{
+  "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 0,
+  "rows": [
+    {
+      "relativePath": "assets/TockTeam-Desktop.icns",
+      "path": "/Users/taowang/projects/tockteam/assets/TockTeam-Desktop.icns",
+      "bytes": 239630,
+      "sha256": "4bae70a0a002ffcd7dac0a7446304309b26c41075027fb607643467c95db19ad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959486",
+        "uid": "501",
+        "mode": "33188",
+        "size": "239630",
+        "mtimeNs": "1788196337884519047",
+        "ctimeNs": "1788196337884519047"
+      }
+    },
+    {
+      "relativePath": "assets/icon.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icon.png",
+      "bytes": 23740,
+      "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959487",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23740",
+        "mtimeNs": "1788196337884621632",
+        "ctimeNs": "1788196337884621632"
+      }
+    },
+    {
+      "relativePath": "assets/icons/1024x1024.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icons/1024x1024.png",
+      "bytes": 41885,
+      "sha256": "15fbd245f2fbdd4a721fb83a436680c22b58fa2321efd7aaebe4e52a8e18751b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959489",
+        "uid": "501",
+        "mode": "33188",
+        "size": "41885",
+        "mtimeNs": "1788196337884774758",
+        "ctimeNs": "1788196337884774758"
+      }
+    },
+    {
+      "relativePath": "assets/icons/128x128.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icons/128x128.png",
+      "bytes": 5238,
+      "sha256": "42f98a251e24e6e88722362e5d367df661a26a8f7a39ff56975fe73dcf5cf938",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959490",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5238",
+        "mtimeNs": "1788196337884833009",
+        "ctimeNs": "1788196337884833009"
+      }
+    },
+    {
+      "relativePath": "assets/icons/16x16.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icons/16x16.png",
+      "bytes": 661,
+      "sha256": "4e0222f966510f377d4f2063d824528ebd97278234e80f5fe0810724f1f47ffd",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959491",
+        "uid": "501",
+        "mode": "33188",
+        "size": "661",
+        "mtimeNs": "1788196337884870843",
+        "ctimeNs": "1788196337884870843"
+      }
+    },
+    {
+      "relativePath": "assets/icons/24x24.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icons/24x24.png",
+      "bytes": 918,
+      "sha256": "2aa315c90f24dcd4d9f47e4f402d7e392d46e4da5b4499aba0f9bad4c105030f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959492",
+        "uid": "501",
+        "mode": "33188",
+        "size": "918",
+        "mtimeNs": "1788196337884907593",
+        "ctimeNs": "1788196337884907593"
+      }
+    },
+    {
+      "relativePath": "assets/icons/256x256.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icons/256x256.png",
+      "bytes": 10867,
+      "sha256": "59002173505645f4faaea74da84d8730bf1019d8b503a1d5a5974bd3374c29a4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959493",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10867",
+        "mtimeNs": "1788196337884966677",
+        "ctimeNs": "1788196337884966677"
+      }
+    },
+    {
+      "relativePath": "assets/icons/32x32.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icons/32x32.png",
+      "bytes": 1226,
+      "sha256": "44b54a314385df32e7d054f1e029997eb6b656d082ae203bceb35eae006cd688",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959494",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1226",
+        "mtimeNs": "1788196337885011386",
+        "ctimeNs": "1788196337885011386"
+      }
+    },
+    {
+      "relativePath": "assets/icons/48x48.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icons/48x48.png",
+      "bytes": 1916,
+      "sha256": "839693134194429e6a6acc030246a19fd4d88775652409309ef138758eb6968f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959495",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1916",
+        "mtimeNs": "1788196337885065720",
+        "ctimeNs": "1788196337885065720"
+      }
+    },
+    {
+      "relativePath": "assets/icons/512x512.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icons/512x512.png",
+      "bytes": 23740,
+      "sha256": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959496",
+        "uid": "501",
+        "mode": "33188",
+        "size": "23740",
+        "mtimeNs": "1788196337885152180",
+        "ctimeNs": "1788196337885152180"
+      }
+    },
+    {
+      "relativePath": "assets/icons/64x64.png",
+      "path": "/Users/taowang/projects/tockteam/assets/icons/64x64.png",
+      "bytes": 2553,
+      "sha256": "a4f75b5f053818b04651d48568bc5602aa6e32e21a681932d17f35c5898017c5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1959497",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2553",
+        "mtimeNs": "1788196337885205389",
+        "ctimeNs": "1788196337885205389"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/Terminal/command-prompt.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/Terminal/command-prompt.png",
+      "bytes": 626,
+      "sha256": "9daa6c7d9a1237dd77c267ef9cc54b1ac0513cf5f8b3b1fbd99da402eca7c1e4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786336",
+        "uid": "501",
+        "mode": "33188",
+        "size": "626",
+        "mtimeNs": "1788626847653499473",
+        "ctimeNs": "1788626847653499473"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/Terminal/iterm.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/Terminal/iterm.png",
+      "bytes": 134888,
+      "sha256": "c7358e53c5756539d9d35379d8733f44e08ebbb598cee730083d2fb0613b0b9a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786337",
+        "uid": "501",
+        "mode": "33188",
+        "size": "134888",
+        "mtimeNs": "1788626847653685932",
+        "ctimeNs": "1788626847653685932"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/Terminal/powershell-core.svg",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/Terminal/powershell-core.svg",
+      "bytes": 5735,
+      "sha256": "5998c6d08f3076521328a39a856ca381cdc5b5935892dd62c0557fa230e28fa8",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786338",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5735",
+        "mtimeNs": "1788626847653853309",
+        "ctimeNs": "1788626847653853309"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/Terminal/powershell.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/Terminal/powershell.png",
+      "bytes": 1166,
+      "sha256": "dac022e145d0c63c53908fd4cd07a6bb1ceba3149c0a9b6aa8761928e1297fe2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786339",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1166",
+        "mtimeNs": "1788626847654002768",
+        "ctimeNs": "1788626847654002768"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/Terminal/terminal.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/Terminal/terminal.png",
+      "bytes": 72510,
+      "sha256": "95ee8153a87c68f3a4a432b94c0a24a8a77961905bd049e0b7242f83be67385e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786340",
+        "uid": "501",
+        "mode": "33188",
+        "size": "72510",
+        "mtimeNs": "1788626847654198228",
+        "ctimeNs": "1788626847654198228"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/Terminal/windows-terminal.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/Terminal/windows-terminal.png",
+      "bytes": 4842,
+      "sha256": "d55cfcdce8e000ec4e4490ef487b147d63d2c1ed8d063f8d01e7ffecaaf450ac",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786341",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4842",
+        "mtimeNs": "1788626847654379354",
+        "ctimeNs": "1788626847654379354"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/Terminal/wsl.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/Terminal/wsl.png",
+      "bytes": 20638,
+      "sha256": "8974f977ee2bb8b72917c0361a1eab77e20580e41d072efeff3f2d8a5757e0e0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786342",
+        "uid": "501",
+        "mode": "33188",
+        "size": "20638",
+        "mtimeNs": "1788626847654529480",
+        "ctimeNs": "1788626847654529480"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/WebBrowser/arc.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/WebBrowser/arc.png",
+      "bytes": 279969,
+      "sha256": "c8e0daa8bab62d9f71c00cf0637ec2ab557862bbab7c8d9859dce04bc095e755",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786285",
+        "uid": "501",
+        "mode": "33188",
+        "size": "279969",
+        "mtimeNs": "1788626847644769243",
+        "ctimeNs": "1788626847644769243"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/WebBrowser/brave-browser.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/WebBrowser/brave-browser.png",
+      "bytes": 252588,
+      "sha256": "ba9f99c1a35042f3b20e365e477d2cf5da72feed28ff3e735f54940ffd47643c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786286",
+        "uid": "501",
+        "mode": "33188",
+        "size": "252588",
+        "mtimeNs": "1788626847645018954",
+        "ctimeNs": "1788626847645018954"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/WebBrowser/firefox.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/WebBrowser/firefox.png",
+      "bytes": 453633,
+      "sha256": "28651899a25e6665e1bd65ccf7a5302417a2822dc658263c12d57c9a247d51aa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786287",
+        "uid": "501",
+        "mode": "33188",
+        "size": "453633",
+        "mtimeNs": "1788626847645404623",
+        "ctimeNs": "1788626847645404623"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/WebBrowser/google-chrome.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/WebBrowser/google-chrome.png",
+      "bytes": 595882,
+      "sha256": "68e998cddd32341a776e2fb5e0c2ad26748594cf44cd3635ccc2974f0d84ba27",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786288",
+        "uid": "501",
+        "mode": "33188",
+        "size": "595882",
+        "mtimeNs": "1788626847645844918",
+        "ctimeNs": "1788626847645844918"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/WebBrowser/microsoft-edge.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/WebBrowser/microsoft-edge.png",
+      "bytes": 438734,
+      "sha256": "a94a9d74adf95e9bdab3b19c13de497d525aa5d85743f8a98e885d3934010e94",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786289",
+        "uid": "501",
+        "mode": "33188",
+        "size": "438734",
+        "mtimeNs": "1788626847646147003",
+        "ctimeNs": "1788626847646147003"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/WebBrowser/yandex-browser.svg",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/WebBrowser/yandex-browser.svg",
+      "bytes": 598,
+      "sha256": "29afe7aba01ff139dde1c22db8dad0300a5a8b6fea1c26e90bc3b20a3ac888b4",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786290",
+        "uid": "501",
+        "mode": "33188",
+        "size": "598",
+        "mtimeNs": "1788626847646313338",
+        "ctimeNs": "1788626847646313338"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Core/WebBrowser/zen.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Core/WebBrowser/zen.png",
+      "bytes": 117385,
+      "sha256": "e6893025a3f607b3d12b0c5abf8c36b643e453731886d97d0933358fc11fd2c9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786291",
+        "uid": "501",
+        "mode": "33188",
+        "size": "117385",
+        "mtimeNs": "1788626847646531256",
+        "ctimeNs": "1788626847646531256"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/AppearanceSwitcher/switch-to-dark-mode.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/AppearanceSwitcher/switch-to-dark-mode.png",
+      "bytes": 61008,
+      "sha256": "0918bc78b8742066d8afbe522e3c47159aadcee50902ce8b39e6b76e94b9bb25",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786310",
+        "uid": "501",
+        "mode": "33188",
+        "size": "61008",
+        "mtimeNs": "1788626847649040316",
+        "ctimeNs": "1788626847649040316"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/AppearanceSwitcher/switch-to-light-mode.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/AppearanceSwitcher/switch-to-light-mode.png",
+      "bytes": 91898,
+      "sha256": "e7642a2d2364376291691734f3b12449c613134e43fbf2de50f525a015376ced",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786311",
+        "uid": "501",
+        "mode": "33188",
+        "size": "91898",
+        "mtimeNs": "1788626847649239484",
+        "ctimeNs": "1788626847649239484"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/ApplicationSearch/linux-applications.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/ApplicationSearch/linux-applications.png",
+      "bytes": 6362,
+      "sha256": "9571f48a26daa759c4243e28d1a427cfd459564d2a26e576b551d987be50d37f",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786269",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6362",
+        "mtimeNs": "1788626847642318226",
+        "ctimeNs": "1788626847642318226"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/ApplicationSearch/linux-generic-app-icon.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/ApplicationSearch/linux-generic-app-icon.png",
+      "bytes": 1085,
+      "sha256": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786270",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1085",
+        "mtimeNs": "1788626847642485644",
+        "ctimeNs": "1788626847642485644"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/ApplicationSearch/macos-applications.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/ApplicationSearch/macos-applications.png",
+      "bytes": 722220,
+      "sha256": "da0027a559a037e662b38a8ede779b6a2e31bd4ac1bce7fceca0c8ea62a512cb",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786271",
+        "uid": "501",
+        "mode": "33188",
+        "size": "722220",
+        "mtimeNs": "1788626847642900563",
+        "ctimeNs": "1788626847642900563"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/ApplicationSearch/macos-generic-app-icon.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/ApplicationSearch/macos-generic-app-icon.png",
+      "bytes": 5879,
+      "sha256": "8eaae03ecc49a1aa393cd5b256bae52a86a0a63ba16c3fa5ac32063bfd320b2b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786272",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5879",
+        "mtimeNs": "1788626847643151565",
+        "ctimeNs": "1788626847643151565"
+      }
+    },
+    {
+      "relativePath": "assets/launcher/Extensions/ApplicationSearch/windows-applications-dark.png",
+      "path": "/Users/taowang/projects/tockteam/assets/launcher/Extensions/ApplicationSearch/windows-applications-dark.png",
+      "bytes": 1141,
+      "sha256": "454a47d635d60ebbab44344ba66450cf52346e823ca76ca31bcbda0997eda5fa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "63786273",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1141",
+        "mtimeNs": "1788626847643335775",
+        "ctimeNs": "1788626847643335775"
+      }
+    }
+  ]
+}

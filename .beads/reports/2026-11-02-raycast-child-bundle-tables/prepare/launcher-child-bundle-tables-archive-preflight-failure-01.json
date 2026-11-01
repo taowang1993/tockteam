@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "metadata-archive-input-locator-refusal",
+  "originalNativeToolReturn": {
+    "chunk_id": "f1bb7a",
+    "wall_time_seconds": 0.001841083,
+    "exit_code": 1,
+    "original_token_count": 163,
+    "output": "{\"metadataArchiveFailed\":true,\"preservedAllCreatedFiles\":true,\"diagnostic\":{\"encoding\":\"base64\",\"prefixBase64\":\"RXhwZWN0ZWQgdmFsdWVzIHRvIGJlIHN0cmljdGx5IGVxdWFsOgorIGFjdHVhbCAtIGV4cGVjdGVkCgorICcvVXNlcnMvdGFvd2FuZy9wcm9qZWN0cy90b2NrdGVhbS9zY3JpcHRzL3RydXN0ZWQtcmF5Y2FzdC1jYW4taS11c2UtYWxpYXNlcy5tanMnCi0gJ3NjcmlwdHMvdHJ1c3RlZC1yYXljYXN0LWNhbi1pLXVzZS1hbGlhc2VzLm1qcycK\",\"prefixBytes\":192,\"sourceCodeUnits\":192,\"digestScope\":\"retained-prefix\",\"sha256\":\"a549d6a3fa226ec2b4cc638470e8a01f6395881f1f21354c877001db39c9eca9\",\"truncated\":false,\"messageSource\":\"own-message-data\",\"reasonKind\":\"native-error\",\"stackCaptured\":false,\"codePrefix\":\"ERR_ASSERTION\"}}\n"
+  },
+  "source": {
+    "name": "archive-launcher-child-bundle-tables-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/archive-launcher-child-bundle-tables-01.mjs",
+    "bytes": 38897,
+    "sha256": "9db62556a30baa729d2f64d7ef373b82d2ed4b1a13bf762e0fde3490be891bd2",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521758574",
+      "uid": "501",
+      "mode": "33152",
+      "size": "38897",
+      "mtimeNs": "1793575782442740652",
+      "ctimeNs": "1793575782442740652"
+    }
+  },
+  "classification": {
+    "archiveRootCreated": false,
+    "archiveFilesWritten": 0,
+    "compilerOrFixtureInvoked": false,
+    "staticBuildFailure": false,
+    "tddRed": false,
+    "metadataSourcePreflightOnly": true,
+    "invocationTerminal": true
+  },
+  "rootAssessment": "Three dependency source pins supplied relative locators; checkedFile correctly refused the noncanonical path before archive creation. A new source program will normalize only those known locators to repository absolute paths and preserve this failure."
+}

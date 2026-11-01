@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "resultPin": {
+    "name": "result.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/result.json",
+    "bytes": 22207,
+    "sha256": "4060d79633eb9bd08158bec8e72d39282370b5be5616a36e7a698215dceffea6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521758252",
+      "uid": "501",
+      "mode": "33152",
+      "size": "22207",
+      "mtimeNs": "1793575340254390833",
+      "ctimeNs": "1793575340254390833"
+    }
+  },
+  "configPin": {
+    "name": "launcher-table-child-build-config-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-config-02.json",
+    "bytes": 15233,
+    "sha256": "50550cffc6b95f594600a593cb295198685c6c5fe45f8d5721d571fc0215b910",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521756992",
+      "uid": "501",
+      "mode": "33152",
+      "size": "15233",
+      "mtimeNs": "1793575254685899835",
+      "ctimeNs": "1793575254685899835"
+    }
+  },
+  "driverPin": {
+    "name": "launcher-table-child-build-driver-05.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-driver-05.mjs",
+    "bytes": 33117,
+    "sha256": "45d760e083d601ad12da451d844b0fc19b4d3653c36831b1bb358d0de41e9103",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521757002",
+      "uid": "501",
+      "mode": "33152",
+      "size": "33117",
+      "mtimeNs": "1793575265526649148",
+      "ctimeNs": "1793575265526649148"
+    }
+  },
+  "rootGoPin": {
+    "name": "launcher-table-child-build-root-go-05.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-root-go-05.json",
+    "bytes": 5361,
+    "sha256": "abd12f6fbdf8779c17e2e30c7b6c2aff50b13d27f627a2429b152945a5de4c43",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521757090",
+      "uid": "501",
+      "mode": "33152",
+      "size": "5361",
+      "mtimeNs": "1793575335468464946",
+      "ctimeNs": "1793575335468464946"
+    }
+  },
+  "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "root": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex",
+    "dev": 16777234,
+    "ino": 521757107,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sourcePinsVerified": 793,
+  "sourceBytes": 18013760,
+  "totalInputPinsVerified": 800,
+  "baselineFilesVerified": 15,
+  "livePackageFilesVerified": 15,
+  "sourceCommitFilesByteEqualGit": true,
+  "directoryEntrySetsMatched": true,
+  "onlyExpectedRootLeavesPresent": true,
+  "metadataLeaves": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/build-google-translate.json",
+      "bytes": 4001,
+      "sha256": "04ee08e003924544aad9f26848db1ff69687b231c5b5612cc0ffd07806a35ea6",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521757957",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4001",
+        "mtimeNs": "1793575339041058095",
+        "ctimeNs": "1793575339041058095"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/build-kaomoji-search.json",
+      "bytes": 4045,
+      "sha256": "66d76605133f795d1db6ef59c9aaa22d646954602f84fd60431ef85ce3690f33",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758096",
+        "uid": "501",
+        "mode": "33152",
+        "size": "4045",
+        "mtimeNs": "1793575339363314353",
+        "ctimeNs": "1793575339363314353"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/build-can-i-use.json",
+      "bytes": 3896,
+      "sha256": "942f3068699897f53c3c2eec4445061ec785308c80274401932a7590ba3ee2d5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758220",
+        "uid": "501",
+        "mode": "33152",
+        "size": "3896",
+        "mtimeNs": "1793575339684214086",
+        "ctimeNs": "1793575339684214086"
+      }
+    }
+  ],
+  "deltaRows": [
+    {
+      "id": "google-translate",
+      "before": 425603,
+      "after": 423777,
+      "saved": 1826,
+      "diffDeletedLines": 75,
+      "diffDeletedBytes": 1826,
+      "diffAddedLines": 0
+    },
+    {
+      "id": "kaomoji-search",
+      "before": 339801,
+      "after": 337975,
+      "saved": 1826,
+      "diffDeletedLines": 75,
+      "diffDeletedBytes": 1826,
+      "diffAddedLines": 0
+    },
+    {
+      "id": "can-i-use",
+      "before": 267237,
+      "after": 265331,
+      "saved": 1906,
+      "diffDeletedLines": 79,
+      "diffDeletedBytes": 1906,
+      "diffAddedLines": 0
+    }
+  ],
+  "totalSavedBytes": 5558,
+  "actualLifecycleDataConsistent": true,
+  "originalNativeApiHistory": {
+    "name": "launcher-table-child-build-actual-history-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-actual-history-01.json",
+    "bytes": 3987,
+    "sha256": "25e4e063f491bedba41a0c8e7fff222f266741361fe14412608516c91b5a1d1b",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521758329",
+      "uid": "501",
+      "mode": "33152",
+      "size": "3987",
+      "mtimeNs": "1793575517306712920",
+      "ctimeNs": "1793575517306712920"
+    }
+  },
+  "noRetiredActorQueries": true,
+  "noCompilerOrBuilderOrExtensionImport": true,
+  "metadataOnly": true,
+  "fullGoalComplete": false
+}

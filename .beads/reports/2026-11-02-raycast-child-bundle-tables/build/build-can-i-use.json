@@ -1,0 +1,108 @@
+{
+  "id": "can-i-use",
+  "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-can-i-use",
+  "directory": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-can-i-use",
+    "dev": 16777234,
+    "ino": 521758214,
+    "uid": 501,
+    "mode": 16832
+  },
+  "files": [
+    {
+      "name": "artifact.tar",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-can-i-use/artifact.tar",
+      "bytes": 5954048,
+      "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758218",
+        "uid": "501",
+        "mode": "33152",
+        "size": "5954048",
+        "mtimeNs": "1793575339668509035",
+        "ctimeNs": "1793575339668509035"
+      }
+    },
+    {
+      "name": "build.json",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-can-i-use/build.json",
+      "bytes": 505,
+      "sha256": "4001135758d2f8ab4c8f0953deff113f5c6845829d2169f635a4eeb2fb1abaad",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758219",
+        "uid": "501",
+        "mode": "33152",
+        "size": "505",
+        "mtimeNs": "1793575339669200818",
+        "ctimeNs": "1793575339669200818"
+      }
+    },
+    {
+      "name": "can-i-use.png",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-can-i-use/can-i-use.png",
+      "bytes": 280686,
+      "sha256": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758217",
+        "uid": "501",
+        "mode": "33152",
+        "size": "280686",
+        "mtimeNs": "1793575339668015291",
+        "ctimeNs": "1793575339668015291"
+      }
+    },
+    {
+      "name": "child.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-can-i-use/child.mjs",
+      "bytes": 265331,
+      "sha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758215",
+        "uid": "501",
+        "mode": "33152",
+        "size": "265331",
+        "mtimeNs": "1793575339667749253",
+        "ctimeNs": "1793575339667749253"
+      }
+    },
+    {
+      "name": "resolution.mjs",
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-table-child-build-02.noindex/packages/trusted-raycast-can-i-use/resolution.mjs",
+      "bytes": 662,
+      "sha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521758216",
+        "uid": "501",
+        "mode": "33152",
+        "size": "662",
+        "mtimeNs": "1793575339667264842",
+        "ctimeNs": "1793575339667264842"
+      }
+    }
+  ],
+  "identity": {
+    "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+    "childSha256": "152e1305b4f760291d0386fc57ff816efaa536f6666b114f6b9eaf065a433d54",
+    "command": "index",
+    "extensionId": "can-i-use",
+    "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+    "react": "19.0.0",
+    "reconciler": "0.31.0",
+    "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+    "metadataSha256": "5fb7d1f4b55873f38396ab6289df2ff5156f8ae2caae7f6858d4b66e4cbee1b2"
+  },
+  "admissionPassed": true,
+  "beforeChildBytes": 267237,
+  "afterChildBytes": 265331,
+  "savedBytes": 1906,
+  "scan": {
+    "tables": [],
+    "settingDeclarations": [],
+    "bytes": 265331
+  }
+}

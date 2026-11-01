@@ -1,0 +1,486 @@
+{
+  "head": "3f86e399a1162ba5dc47edd4674ef63a8b1db9cb",
+  "firstIndex": 320,
+  "rows": [
+    {
+      "relativePath": "scripts/user-raycast-roster-saved-state.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      }
+    },
+    {
+      "relativePath": "scripts/user-raycast-search-dropdown-proof.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-search-dropdown-proof.mjs",
+      "bytes": 28150,
+      "sha256": "3183cfc534c41ab0851a0be430c36663c06087f0838b913bd9df2357f1b90d40",
+      "identity": {
+        "dev": "16777234",
+        "ino": "379361862",
+        "uid": "501",
+        "mode": "33188",
+        "size": "28150",
+        "mtimeNs": "1792224793512536955",
+        "ctimeNs": "1792224793512536955"
+      }
+    },
+    {
+      "relativePath": "scripts/windows-portable-archive.d.mts",
+      "path": "/Users/taowang/projects/tockteam/scripts/windows-portable-archive.d.mts",
+      "bytes": 1536,
+      "sha256": "61b39dbf6f1fcce62cde0d0e021b722d31d909e5cfce83769806eea594032688",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960548",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1536",
+        "mtimeNs": "1788196337963355025",
+        "ctimeNs": "1788196337963355025"
+      }
+    },
+    {
+      "relativePath": "scripts/windows-portable-archive.mjs",
+      "path": "/Users/taowang/projects/tockteam/scripts/windows-portable-archive.mjs",
+      "bytes": 7004,
+      "sha256": "52e306365c097342201df98282f36a2f3d7f9324e9b27ef1b8b96ed85db7e51a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960549",
+        "uid": "501",
+        "mode": "33188",
+        "size": "7004",
+        "mtimeNs": "1788196337963407859",
+        "ctimeNs": "1788196337963407859"
+      }
+    },
+    {
+      "relativePath": "src/app-update.ts",
+      "path": "/Users/taowang/projects/tockteam/src/app-update.ts",
+      "bytes": 16399,
+      "sha256": "0268316f9f8ebf3a1d55fe0b0aa22e543b9d9534100bfb6ead326326f727b31e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "177577775",
+        "uid": "501",
+        "mode": "33188",
+        "size": "16399",
+        "mtimeNs": "1789256641759512985",
+        "ctimeNs": "1789256641759512985"
+      }
+    },
+    {
+      "relativePath": "src/archive.ts",
+      "path": "/Users/taowang/projects/tockteam/src/archive.ts",
+      "bytes": 215,
+      "sha256": "f12d08495f4bdb595e8178c29f37f11cf601b1fb2dbe68a729a357b97bdc98e5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960553",
+        "uid": "501",
+        "mode": "33188",
+        "size": "215",
+        "mtimeNs": "1788196337963588986",
+        "ctimeNs": "1788196337963588986"
+      }
+    },
+    {
+      "relativePath": "src/cli.ts",
+      "path": "/Users/taowang/projects/tockteam/src/cli.ts",
+      "bytes": 5606,
+      "sha256": "5a323a1e6bb7cde32195779b415d2b6d30437248b92c324e0be56178e05fc6aa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496071",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5606",
+        "mtimeNs": "1790603675728091977",
+        "ctimeNs": "1790603675728091977"
+      }
+    },
+    {
+      "relativePath": "src/client-contract.ts",
+      "path": "/Users/taowang/projects/tockteam/src/client-contract.ts",
+      "bytes": 724,
+      "sha256": "028e2e1643b0f83ab6cf8d11c27776ff7f3831e694e621870e5f9a360fdf36c3",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960555",
+        "uid": "501",
+        "mode": "33188",
+        "size": "724",
+        "mtimeNs": "1791205847799027932",
+        "ctimeNs": "1791205847799027932"
+      }
+    },
+    {
+      "relativePath": "src/client.ts",
+      "path": "/Users/taowang/projects/tockteam/src/client.ts",
+      "bytes": 21777,
+      "sha256": "7fa93ec6a9e4b8561401842563101f62b279788b9a01dab116a6288938933c99",
+      "identity": {
+        "dev": "16777234",
+        "ino": "234882333",
+        "uid": "501",
+        "mode": "33188",
+        "size": "21777",
+        "mtimeNs": "1791438732039420466",
+        "ctimeNs": "1791438732039420466"
+      }
+    },
+    {
+      "relativePath": "src/contracts.ts",
+      "path": "/Users/taowang/projects/tockteam/src/contracts.ts",
+      "bytes": 6319,
+      "sha256": "b1039410e1d68c23e67805593df8966647470e0fffea2e428a4fd1b99f9714f5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "234882334",
+        "uid": "501",
+        "mode": "33188",
+        "size": "6319",
+        "mtimeNs": "1791204031433369036",
+        "ctimeNs": "1791204031433369036"
+      }
+    },
+    {
+      "relativePath": "src/data-root.ts",
+      "path": "/Users/taowang/projects/tockteam/src/data-root.ts",
+      "bytes": 10164,
+      "sha256": "2a6b4827bdfbffbc955e27d9ceb76b8c73f0ed40bd14c932edb79d6700220433",
+      "identity": {
+        "dev": "16777234",
+        "ino": "43481728",
+        "uid": "501",
+        "mode": "33188",
+        "size": "10164",
+        "mtimeNs": "1788561307486920192",
+        "ctimeNs": "1788561307486920192"
+      }
+    },
+    {
+      "relativePath": "src/desktop-app-update.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-app-update.ts",
+      "bytes": 5896,
+      "sha256": "c88b67709b0b2826651b54bd7738bd128b96e81a926692358aa44125e69a4a30",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960558",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5896",
+        "mtimeNs": "1788196337963939866",
+        "ctimeNs": "1788196337963939866"
+      }
+    },
+    {
+      "relativePath": "src/desktop-caller-authorization.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-caller-authorization.ts",
+      "bytes": 8855,
+      "sha256": "16d2f58fefdad37d48ead7357a36e95080cefc521f6a4bd88e42319dbcf60ef5",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488520",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8855",
+        "mtimeNs": "1790171116628448861",
+        "ctimeNs": "1790171116628448861"
+      }
+    },
+    {
+      "relativePath": "src/desktop-caller-channel.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-caller-channel.ts",
+      "bytes": 5810,
+      "sha256": "4c3a48befcbd2067a671730d1b2577726c10ea60ba11b18f8cdaa803216ec130",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960560",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5810",
+        "mtimeNs": "1788196337964097993",
+        "ctimeNs": "1788196337964097993"
+      }
+    },
+    {
+      "relativePath": "src/desktop-caller-provider.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-caller-provider.ts",
+      "bytes": 4350,
+      "sha256": "c0ebae604c862efa838f92a38ae47711cd2db44cdbec114929532a9172d39e4e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960561",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4350",
+        "mtimeNs": "1788196337964163993",
+        "ctimeNs": "1788196337964163993"
+      }
+    },
+    {
+      "relativePath": "src/desktop-copy-path-channel.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-copy-path-channel.ts",
+      "bytes": 9079,
+      "sha256": "967e1f6ea7856716ab469dc58889164499b90ba81071d0a7f287957142abd066",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488521",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9079",
+        "mtimeNs": "1792459080280674515",
+        "ctimeNs": "1792459080280674515"
+      }
+    },
+    {
+      "relativePath": "src/desktop-copy-path-native.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-copy-path-native.ts",
+      "bytes": 2813,
+      "sha256": "a092422c50573a4b84d1291f985fd5429042f9a04242a1a27b58774b59795650",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488522",
+        "uid": "501",
+        "mode": "33188",
+        "size": "2813",
+        "mtimeNs": "1790171116628570819",
+        "ctimeNs": "1790171116628570819"
+      }
+    },
+    {
+      "relativePath": "src/desktop-copy-path-provider.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-copy-path-provider.ts",
+      "bytes": 4101,
+      "sha256": "419922821bafe07101f42e22c7d4903c8cebc75be562240deed04b952b679934",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488523",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4101",
+        "mtimeNs": "1790171116628644153",
+        "ctimeNs": "1790171116628644153"
+      }
+    },
+    {
+      "relativePath": "src/desktop-copy-path.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-copy-path.ts",
+      "bytes": 4177,
+      "sha256": "4c2d9d0b6fc94fea72cd79db8b6324c2d814c77de3aba36c87ef844f09d8f0c9",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488524",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4177",
+        "mtimeNs": "1790171116628695695",
+        "ctimeNs": "1790171116628695695"
+      }
+    },
+    {
+      "relativePath": "src/desktop-dispatch-channel.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-dispatch-channel.ts",
+      "bytes": 8076,
+      "sha256": "c58f961d5a83732143c14686e6146ed3e52977a42f917feb60c5d65d2007cf64",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960562",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8076",
+        "mtimeNs": "1788196337964264870",
+        "ctimeNs": "1788196337964264870"
+      }
+    },
+    {
+      "relativePath": "src/desktop-dispatch-owner.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-dispatch-owner.ts",
+      "bytes": 11730,
+      "sha256": "abc5a33fd225e1b66b3d800cd26ba9c09d9a134c4aac2f48c46be2b1148a5e0c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960563",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11730",
+        "mtimeNs": "1789244652512040513",
+        "ctimeNs": "1789244652512040513"
+      }
+    },
+    {
+      "relativePath": "src/desktop-dispatch-provider.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-dispatch-provider.ts",
+      "bytes": 8120,
+      "sha256": "02e9f400876bd2fe9e0db284f10cd52a72a6576214b6ace2716eb7cf24fb3d4e",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496074",
+        "uid": "501",
+        "mode": "33188",
+        "size": "8120",
+        "mtimeNs": "1789243414207291310",
+        "ctimeNs": "1789243414207291310"
+      }
+    },
+    {
+      "relativePath": "src/desktop-loopback.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-loopback.ts",
+      "bytes": 852,
+      "sha256": "fd6cbfdb5f9cc995b6e188b4bb0e1204361de402f12a7666aa2420374027affe",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960565",
+        "uid": "501",
+        "mode": "33188",
+        "size": "852",
+        "mtimeNs": "1788196337964432997",
+        "ctimeNs": "1788196337964432997"
+      }
+    },
+    {
+      "relativePath": "src/desktop-microphone-channel.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-microphone-channel.ts",
+      "bytes": 5091,
+      "sha256": "e48e0f67c086148ff9684ded616b1debfd26bec26b2a2f2d453227c2d1b1c812",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960566",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5091",
+        "mtimeNs": "1788196337964524373",
+        "ctimeNs": "1788196337964524373"
+      }
+    },
+    {
+      "relativePath": "src/desktop-microphone-owner.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-microphone-owner.ts",
+      "bytes": 5158,
+      "sha256": "82f07d6909b5e0754c1154aa984d40daaea90538045b57a7133f9b6f1bb9e4fa",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960567",
+        "uid": "501",
+        "mode": "33188",
+        "size": "5158",
+        "mtimeNs": "1788196337964599374",
+        "ctimeNs": "1788196337964599374"
+      }
+    },
+    {
+      "relativePath": "src/desktop-microphone-provider.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-microphone-provider.ts",
+      "bytes": 4059,
+      "sha256": "46a51486b5785c02e786ebe4fe9587b8628362782458bbfc52112a4f377ec39a",
+      "identity": {
+        "dev": "16777234",
+        "ino": "176496075",
+        "uid": "501",
+        "mode": "33188",
+        "size": "4059",
+        "mtimeNs": "1789243414207377478",
+        "ctimeNs": "1789243414207377478"
+      }
+    },
+    {
+      "relativePath": "src/desktop-model-credentials.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-model-credentials.ts",
+      "bytes": 1202,
+      "sha256": "ab58e66b856da094581be87d611ba019e834b16ba38b5093138341321415e2ed",
+      "identity": {
+        "dev": "16777234",
+        "ino": "260697250",
+        "uid": "501",
+        "mode": "33188",
+        "size": "1202",
+        "mtimeNs": "1790470891501136500",
+        "ctimeNs": "1790470891501136500"
+      }
+    },
+    {
+      "relativePath": "src/desktop-native-policy.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-native-policy.ts",
+      "bytes": 17418,
+      "sha256": "f6c5f75fff13f576880b17860dcf06fbc934700d692ae9fe02c74f88bb98d8b2",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960569",
+        "uid": "501",
+        "mode": "33188",
+        "size": "17418",
+        "mtimeNs": "1791390739023201885",
+        "ctimeNs": "1791390739023201885"
+      }
+    },
+    {
+      "relativePath": "src/desktop-navigation.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-navigation.ts",
+      "bytes": 868,
+      "sha256": "030dc59b78ebfeb0b0f1fb12905bfe9c6fa0e7dc7a50b8fe6265e051051ee34d",
+      "identity": {
+        "dev": "16777234",
+        "ino": "1960570",
+        "uid": "501",
+        "mode": "33188",
+        "size": "868",
+        "mtimeNs": "1788196337964806210",
+        "ctimeNs": "1788196337964806210"
+      }
+    },
+    {
+      "relativePath": "src/desktop-onboarding-state.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-onboarding-state.ts",
+      "bytes": 811,
+      "sha256": "7c4962d550654c724b9b077cfbd6453f8b1ed60d349e4549ffedc6d817dde1ba",
+      "identity": {
+        "dev": "16777234",
+        "ino": "268520243",
+        "uid": "501",
+        "mode": "33188",
+        "size": "811",
+        "mtimeNs": "1790514900214780915",
+        "ctimeNs": "1790514900214780915"
+      }
+    },
+    {
+      "relativePath": "src/desktop-onboarding.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-onboarding.ts",
+      "bytes": 14729,
+      "sha256": "99b6858da4a5692fb6e69e1c153367e56fbfe4ce5c96d37d0e8f5a9179aa9218",
+      "identity": {
+        "dev": "16777234",
+        "ino": "268536623",
+        "uid": "501",
+        "mode": "33188",
+        "size": "14729",
+        "mtimeNs": "1792459744466184910",
+        "ctimeNs": "1792459744466184910"
+      }
+    },
+    {
+      "relativePath": "src/desktop-open-path-channel.ts",
+      "path": "/Users/taowang/projects/tockteam/src/desktop-open-path-channel.ts",
+      "bytes": 9085,
+      "sha256": "56aa035fb1155992da0e853576fa308121cf5c540dbd22154cfbb4af4f72bb2c",
+      "identity": {
+        "dev": "16777234",
+        "ino": "235488525",
+        "uid": "501",
+        "mode": "33188",
+        "size": "9085",
+        "mtimeNs": "1790171116628749195",
+        "ctimeNs": "1790171116628749195"
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "settings-bundle-source-quality-gate",
+  "issue": "tockteam-qwzg.10.5.12.3",
+  "sourcePins": {
+    "sources": [
+      {
+        "path": "src/launcher-command-shortcuts.ts",
+        "bytes": 6054,
+        "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+        "identity": {
+          "dev": "16777234",
+          "ino": "519143836",
+          "uid": "501",
+          "mode": "33188",
+          "size": "6054",
+          "mtimeNs": "1793572159106460096",
+          "ctimeNs": "1793572159106460096"
+        },
+        "snapshot": {
+          "name": "launcher-command-shortcuts-after-bundle-tables-02.ts",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-command-shortcuts-after-bundle-tables-02.ts",
+          "bytes": 6054,
+          "sha256": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521754279",
+            "uid": "501",
+            "mode": "33152",
+            "size": "6054",
+            "mtimeNs": "1793572170703771671",
+            "ctimeNs": "1793572170703771671"
+          }
+        }
+      },
+      {
+        "path": "src/launcher-extension-appearances.ts",
+        "bytes": 3973,
+        "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+        "identity": {
+          "dev": "16777234",
+          "ino": "519050908",
+          "uid": "501",
+          "mode": "33188",
+          "size": "3973",
+          "mtimeNs": "1793572079736010823",
+          "ctimeNs": "1793572079736010823"
+        },
+        "snapshot": {
+          "name": "launcher-extension-appearances-after-bundle-tables-02.ts",
+          "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/launcher-extension-appearances-after-bundle-tables-02.ts",
+          "bytes": 3973,
+          "sha256": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+          "identity": {
+            "dev": "16777234",
+            "ino": "521754280",
+            "uid": "501",
+            "mode": "33152",
+            "size": "3973",
+            "mtimeNs": "1793572170727834505",
+            "ctimeNs": "1793572170727834505"
+          }
+        }
+      }
+    ],
+    "testUnchanged": true,
+    "testSha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7",
+    "syntaxChecks": 2
+  },
+  "test": {
+    "path": "/Users/taowang/projects/tockteam/tests/launcher-settings-key-bundle.test.ts",
+    "bytes": 2468,
+    "sha256": "816a1daa7975358b485f5ed6af3459c176792c2e547f686ec3db6f2c65c352e7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521754163",
+      "uid": "501",
+      "mode": "33188",
+      "size": "2468",
+      "mtimeNs": "1793571989267628559",
+      "ctimeNs": "1793571989267628559"
+    }
+  },
+  "originalNativeApiReturns": {
+    "focused27": {
+      "chunk_id": "64d509",
+      "wall_time_seconds": 0.012361375,
+      "exit_code": 0,
+      "original_token_count": 690,
+      "output": "✔ normalizes aliases, modifier order, key aliases, keypad keys and shifted US punctuation (0.737042ms)\n✔ rejects ambiguous, incomplete, unsafe and unsupported accelerators (0.134292ms)\n✔ covers the finite key set and maps US shifted punctuation without a second Shift (0.726167ms)\n✔ snapshots exact canonical rows into detached frozen records (0.574208ms)\n✔ accepts the bounded 512-entry roster and rejects 513 entries (1.7235ms)\n✔ rejects duplicates, reserved root shortcut, malformed selectors and noncanonical storage spellings (0.232791ms)\n✔ rejects hostile input traps without invoking row getters (0.155625ms)\n✔ appearance catalog exposes the pinned palette and snapshots a strict inert choice (1.022334ms)\n✔ saved appearance list is detached, frozen, dense, bounded, and unique by installation (0.986042ms)\n✔ appearance snapshots reject invalid selectors, symbols, tints, descriptors, arrays and hostile traps (0.192542ms)\n✔ settings-key-only bundle retains only setting constants (11.997291ms)\nℹ bundle=1434B shortcut-module=75B appearance-module=84B\n✔ snapshots exact command shortcut edits with canonical accelerator spelling (1.139ms)\n✔ edit rejects invalid selectors and noncanonical, reserved, duplicate, or malformed accelerators (0.766166ms)\n✔ edit requires exact own enumerable data fields and does not invoke getters or proxy traps (0.110625ms)\n✔ settings snapshot accepts optional status and valid command ownership combinations (3.083083ms)\n✔ settings reject duplicate command or accelerator and invalid assignment/status combinations (0.212167ms)\n✔ settings validate dense arrays, exact rows, bounded text and hostile reflection safely (0.32475ms)\n✔ maps ordinary and shifted key events to canonical accelerators (0.720416ms)\n✔ uses physical US keys for Option-generated punctuation and dead or non-ASCII characters (0.137542ms)\n✔ maps function and numpad keys without inferring unavailable platform layout (0.149916ms)\n✔ rejects unmodified printable keys, reserved shortcuts and non-bindable events (0.11825ms)\n✔ hostile event getters fail closed (0.067875ms)\n✔ physical Space fallback supports additional modifiers while preserving the reserved shortcut (0.055666ms)\n✔ unsupported keypad positions do not silently become a different shortcut (0.042875ms)\n✔ appearance update snapshots both current and prior choices, including null (0.9435ms)\n✔ appearance request accepts future OS symbol names without consulting local availability (0.080125ms)\n✔ appearance update rejects malformed selectors, nested choices, extra fields, accessors and hostile traps (0.197625ms)\nℹ tests 27\nℹ suites 0\nℹ pass 27\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 114.518\n"
+    },
+    "typecheckInitial": {
+      "chunk_id": "8a5cb8",
+      "wall_time_seconds": 1.003339625,
+      "session_id": 96970,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "typecheckTerminal": {
+      "chunk_id": "6a1146",
+      "wall_time_seconds": 0.000009,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "selectors": [
+    "tests/launcher-settings-key-bundle.test.ts",
+    "tests/launcher-command-shortcuts.test.ts",
+    "tests/launcher-extension-appearances.test.ts",
+    "tests/user-raycast-command-shortcut-key.test.ts",
+    "tests/user-raycast-command-shortcut-contract.test.ts",
+    "tests/user-raycast-extension-appearance-contract.test.ts"
+  ],
+  "tests": 27,
+  "pass": 27,
+  "fail": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "typecheckExit": 0,
+  "extensionCodeExecuted": false,
+  "rootBuildOrStageRun": false,
+  "fullChildByteProofPending": true,
+  "fullGoalComplete": false
+}
