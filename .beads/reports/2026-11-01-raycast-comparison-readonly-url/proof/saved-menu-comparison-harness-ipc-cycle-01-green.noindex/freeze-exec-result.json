@@ -1,0 +1,7 @@
+{
+  "chunk_id": "584910",
+  "wall_time_seconds": 0.231302,
+  "exit_code": 0,
+  "original_token_count": 97,
+  "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-ipc-cycle-01-green.noindex\",\"sourceFiles\":34,\"admittedSourceFiles\":130,\"admittedPackageFiles\":46,\"admittedAliases\":14,\"externalChecksumEntries\":176,\"frozenBytes\":29787,\"frozenSha256\":\"88f239c9f811a5797c05b9cc514a2bb0b8239ac54e4660e9faa36ba95fe84bc0\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+}

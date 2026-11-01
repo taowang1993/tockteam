@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+assert.equal(process.argv.length, 1)
+assert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))
+assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
+const helperName = 'saved-menu-snapshot-custody-prepare.mjs'
+const helperPath = join(work, helperName)
+const helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'
+const folderIdentity = () => {
+  assert.equal(realpathSync(work), work)
+  const stat = lstatSync(work, { bigint: true })
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)
+  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))
+}
+const bootstrapFolder = folderIdentity()
+function bootstrapHelper() {
+  assert.deepEqual(folderIdentity(), bootstrapFolder)
+  assert.equal(realpathSync(helperPath), helperPath)
+  const before = lstatSync(helperPath, { bigint: true })
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)
+  assert.equal(before.size, 12476n)
+  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  const errors = []
+  try {
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    const buffer = Buffer.alloc(12477)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(fd, buffer, total, buffer.length - total, null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)
+    assert.deepEqual(folderIdentity(), bootstrapFolder)
+  } catch (error) { errors.push(error) }
+  try { closeSync(fd) } catch (error) { errors.push(error) }
+  if (errors.length === 1) throw errors[0]
+  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })
+  return identity
+}
+const helperIdentity = bootstrapHelper()
+const { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)
+assert.deepEqual(bootstrapHelper(), helperIdentity)
+
+
+const git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})
+assert.equal(git(['rev-parse','HEAD']).trim(),'7e2c1e3ccb6014f7ec0077a9606f316eaf97664d');assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')
+const records=[]
+for(const[start,label]of [[join(repo,'src'),'repository public TypeScript'],[work,'future emitted private TypeScript']]){
+ let directory=start,nearest=null;const absentCandidates=[]
+ while(true){
+  const path=join(directory,'package.json');let stat
+  try{stat=lstatSync(path,{bigint:true})}catch(error){if(error.code!=='ENOENT')throw error}
+  if(stat){
+   const selected=checkedFile(path,65536),value=JSON.parse(selected.content)
+   nearest={path,bytes:selected.bytes,sha256:selected.sha256,identity:selected.identity,type:value.type??null}
+   if(path===join(repo,'package.json'))assert.equal(hash(Buffer.from(git(['show','HEAD:package.json']))),selected.sha256)
+   assert.notEqual(nearest.type,'commonjs','The admitted TypeScript imports must not inherit a CommonJS package scope')
+   break
+  }
+  absentCandidates.push(path);const next=dirname(directory);if(next===directory)break;directory=next
+ }
+ records.push({label,start,nearest,absentCandidates})
+}
+assert.equal(records[0].nearest.path,join(repo,'package.json'));assert.equal(records[0].nearest.type,'module')
+console.log(JSON.stringify({records,sourceModuleExecuted:false,packageCodeEvaluated:false,fullGoalComplete:false}))

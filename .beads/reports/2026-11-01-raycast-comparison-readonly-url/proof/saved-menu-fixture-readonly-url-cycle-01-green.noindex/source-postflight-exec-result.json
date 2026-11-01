@@ -1,0 +1,7 @@
+{
+  "chunk_id": "67bf36",
+  "wall_time_seconds": 0.016374208,
+  "exit_code": 0,
+  "original_token_count": 209,
+  "output": "{\"sourceFilesRechecked\":8,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"tests\":1,\"pass\":1,\"fail\":0,\"behaviourFailures\":0,\"fixtureSetupFailures\":0,\"controlledGreen\":true,\"readonlyFileUrlAcceptedByActualOpenBody\":true,\"fakeReadCases\":5,\"fakeTrackedClosures\":5,\"missingReadonlyPreservesOriginalError\":true,\"mutatingUrlsAndFlagsReachedFakeNative\":false,\"customGetterAndProxyCallbacks\":0,\"fakeStateClearedBeforeOracle\":true,\"fakePathsAndDescriptorsAreDataOnly\":true,\"witnessModuleImported\":false,\"pureNormalizerImported\":true,\"actualApplicationFixtureCreated\":false,\"actualComparisonChildCreated\":false,\"actualPublicHarnessInvoked\":false,\"nativeFilesystemMutations\":false,\"actualIpcExercised\":false,\"actualNativeAddonLoaded\":false,\"hostResourcesRead\":false,\"benchmarkClockRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

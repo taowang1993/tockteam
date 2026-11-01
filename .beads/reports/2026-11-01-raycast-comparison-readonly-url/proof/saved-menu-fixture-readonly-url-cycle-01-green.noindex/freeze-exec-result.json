@@ -1,0 +1,7 @@
+{
+  "chunk_id": "9c96ee",
+  "wall_time_seconds": 0.143264959,
+  "exit_code": 0,
+  "original_token_count": 71,
+  "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-readonly-url-cycle-01-green.noindex\",\"sourceFiles\":8,\"frozenBytes\":9137,\"frozenSha256\":\"7d1de6299bb7a93c5cd489709f05cf8ec24f9f2e4b4de748d7a24ac95a80e5e1\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+}

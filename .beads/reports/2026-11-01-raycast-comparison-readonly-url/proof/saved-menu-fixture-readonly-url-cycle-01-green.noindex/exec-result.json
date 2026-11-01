@@ -1,0 +1,7 @@
+{
+  "chunk_id": "214880",
+  "wall_time_seconds": 0.000006125,
+  "exit_code": 0,
+  "original_token_count": 218,
+  "output": "✔ readonly file URL normalization preserves witnessed descriptor custody (4.332916ms)\nℹ Evaluates only extracted witness functions with fake native ports; paths and FD 71 are data, with no filesystem mutation or hook installation.\nℹ {\"event\":\"controlled-readonly-url-outcome\",\"helperImported\":true,\"firstReadonlyUrlStatus\":\"fulfilled\",\"firstReadonlyUrlError\":null,\"firstNativeMethods\":[\"openSync\",\"fstatSync\"],\"acceptedReadCases\":5,\"expectedReadCases\":5,\"missingSameError\":true,\"wxNativeCalls\":0,\"invalidNativeCalls\":0,\"fakeNativeCloses\":5,\"proxyTraps\":0,\"ownHrefCalls\":0,\"coercionCalls\":0,\"fakeDescriptorMapAfterClear\":0,\"fakeNativeDescriptorMapAfterClear\":0,\"fakeNodeMapAfterClear\":0,\"pathsAndDescriptorsAreDataOnly\":true,\"fullGoalComplete\":false}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 38.419292\n"
+}
