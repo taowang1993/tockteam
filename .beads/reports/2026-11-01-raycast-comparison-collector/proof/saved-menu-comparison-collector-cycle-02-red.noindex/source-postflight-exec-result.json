@@ -1,0 +1,7 @@
+{
+  "chunk_id": "d43948",
+  "wall_time_seconds": 0.023793292,
+  "exit_code": 0,
+  "original_token_count": 114,
+  "output": "{\"sourceFilesRechecked\":21,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"externalInputsChecked\":1,\"fixtureAbsences\":13,\"removedBytes\":143104,\"classification\":\"Boundary test fixture stage-filter error before SUT\",\"genuineExpandedBehaviourRed\":false,\"fixtureSetupFailedTests\":12,\"unaffectedPrimaryPassed\":1,\"collectorImplementationIncomplete\":true,\"workerIpcLaunched\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

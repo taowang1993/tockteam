@@ -1,0 +1,73 @@
+l(original.sha256,source.sha256);assert.deepEqual(original.identity,source.originalIdentity)}
+ }
+ assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-collector.mjs').sha256,definition.moduleSha)
+ assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-collector.test.mjs').sha256,'aa22604b780ff1c9dea9365ef05bb66176a9473ef4872b8236025306ee0f5ae8')
+ if(definition.boundary)assert.equal(frozen.sources.find(row=>row.name==='saved-menu-comparison-collector-boundaries.test.mjs').sha256,definition.boundary)
+ const selectors=[join(root,'saved-menu-comparison-collector.test.mjs')]
+ if(definition.boundary)selectors.push(join(root,'saved-menu-comparison-collector-boundaries.test.mjs'))
+ assert.deepEqual(frozen.invocation.args,['--test','--test-concurrency=4',...selectors]);assert.equal(frozen.invocation.cwd,repo)
+ const sums=[...frozen.sources.map(row=>({name:row.name,sha256:row.sha256})),{name:'frozen.json',sha256:frozenFile.sha256}].sort((a,b)=>a.name<b.name?-1:1)
+ assert.equal(checkedFile(join(root,'SHA256SUMS'),65536).content.toString('utf8'),sums.map(row=>row.sha256+'  '+row.name).join('\n')+'\n')
+ assert.equal(frozen.externalInputs.length,1)
+ const external=frozen.externalInputs[0],currentExternal=checkedFile(external.path,65536)
+ assert.equal(external.path,join(repo,'scripts/user-raycast-roster-saved-state.mjs'))
+ assert.equal(currentExternal.sha256,'0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0');assert.equal(currentExternal.sha256,external.sha256);assert.deepEqual(currentExternal.identity,external.identity)
+ assert.equal(checkedFile(join(root,'EXTERNAL-SHA256SUMS'),65536).content.toString('utf8'),external.sha256+'  '+external.path+'\n')
+ for(const[name,value]of definition.records){
+  assert.equal(Object.hasOwn(value,'session_id'),false);assert.ok(Number.isSafeInteger(value.exit_code))
+  const file=checkedFile(join(root,name),65536);assert.equal(Number(file.identity.mode)&0o777,0o600)
+  assert.ok(file.content.equals(Buffer.from(JSON.stringify(value,null,2)+'\n')));joins++
+ }
+ const freezeReturn=definition.records[0][1];assert.equal(freezeReturn.exit_code,0)
+ const freeze=JSON.parse(freezeReturn.output);assert.equal(freeze.root,root);assert.equal(freeze.frozenSha256,frozenFile.sha256);assert.equal(freeze.frozenBytes,frozenFile.bytes)
+ const externalReturn=definition.records[1][1];assert.equal(externalReturn.exit_code,0)
+ assert.equal(externalReturn.output,sums.map(row=>row.name+': OK').concat(external.path+': OK').join('\n')+'\n')
+ const actual=definition.records[2][1];assert.equal(actual.exit_code,definition.fail?1:0)
+ for(const[key,value]of Object.entries({tests:definition.tests,pass:definition.pass,fail:definition.fail,cancelled:0,skipped:0,todo:0}))assert.match(actual.output,new RegExp('^ℹ '+key+' '+value+'$','mu'))
+ assert.equal(/Warning:|unhandledRejection|asynchronous activity/iu.test(actual.output),false)
+ const failures=actual.output.split(/^test at /mu).slice(1);assert.equal(failures.length,definition.fail)
+ const observedFixtureErrors=definition.fixtureErrorMarker?failures.filter(section=>section.includes(definition.fixtureErrorMarker)).length:0
+ assert.equal(observedFixtureErrors,definition.fixtureErrors)
+ if(definition.key==='Cycle01Red')assert.match(actual.output,/Missing expected exception \(TypeError\)/u)
+ const events=actual.output.split('\n').filter(line=>line.startsWith('ℹ {')).map(line=>JSON.parse(line.slice(2)))
+ const labels=[...new Set(events.map(row=>row.label))];assert.equal(labels.length,definition.tests)
+ let rootRemoved=0,contracts=0
+ for(const label of labels){
+  const local=events.filter(row=>row.label===label);assert.ok(local.length===3||local.length===4)
+  assert.deepEqual(local.map(row=>row.event),local.length===4?
+    ['progress-parent-fixture-planned','progress-parent-fixture-created','progress-parent-fixture-contract','progress-parent-fixture-cleanup']:
+    ['progress-parent-fixture-planned','progress-parent-fixture-created','progress-parent-fixture-cleanup'])
+  const planned=local[0],created=local[1],cleanup=local.at(-1)
+  assert.equal(dirname(planned.root),root);assert.match(basename(planned.root),/^tockteam-user-raycast-roster-[a-f0-9-]+\.noindex$/u)
+  assert.equal(allFixtureRoots.has(planned.root),false);allFixtureRoots.add(planned.root)
+  assert.equal(created.identity.path,planned.root);assert.equal(created.identity.dev,frozen.proofRoot.dev);assert.equal(created.identity.uid,frozen.proofRoot.uid);assert.equal(created.identity.mode,0o40700)
+  assert.equal(cleanup.root,planned.root);assert.equal(cleanup.removed,true)
+  const expectedBytes=definition.defaultFixtureBytes+(definition.canonicalExtraByte&&label==='collector-noncanonical-checkpoint'?1:0)
+  assert.equal(cleanup.bytes,expectedBytes);assert.throws(()=>lstatSync(cleanup.root),{code:'ENOENT'});rootRemoved+=cleanup.bytes
+  if(local.length===4){
+   contracts++;const contract=local[2];assert.equal(contract.files,20);assert.equal(contract.bytes,expectedBytes)
+   assert.equal(contract.openDescriptors,0);assert.equal(contract.pendingOperations,0);assert.equal(contract.actualWriterExercised,true)
+   for(const key of ['actualTransportExercised','workerProcessCreated','fullGoalComplete'])assert.equal(contract[key],false)
+  }
+ }
+ assert.equal(contracts,definition.pass);assert.equal(rootRemoved,definition.removedBytes)
+ const postflight=definition.records[3][1];assert.equal(postflight.exit_code,0);const observed=JSON.parse(postflight.output)
+ assert.equal(observed.sourceFilesRechecked,definition.sources);assert.equal(observed.sourceCopyAndOriginalIdentitiesMatched,true);assert.equal(observed.fixtureAbsences,definition.tests);assert.equal(observed.removedBytes,definition.removedBytes)
+ files+=names.length;removed+=rootRemoved;tests+=definition.tests;pass+=definition.pass;fail+=definition.fail
+ fixtureErrors+=definition.fixtureErrors;behaviourErrors+=definition.fail-definition.fixtureErrors
+ if(definition.fail&&definition.fixtureErrors===0)cleanRed++
+ if(definition.fixtureErrors>0&&definition.fixtureErrors<definition.fail)mixedRed++
+ summaries.push({key:definition.key,chunkId:actual.chunk_id,tests:definition.tests,pass:definition.pass,fail:definition.fail,fixtureSetupFailures:definition.fixtureErrors,removedBytes:rootRemoved})
+}
+assert.equal(files,166);assert.equal(joins,24);assert.equal(removed,594540);assert.equal(allFixtureRoots.size,54)
+assert.equal(tests,54);assert.equal(pass,26);assert.equal(fail,28);assert.equal(fixtureErrors,13);assert.equal(behaviourErrors,15);assert.equal(cleanRed,2);assert.equal(mixedRed,1)
+const git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})
+assert.equal(git(['rev-parse','HEAD']).trim(),'38a078771a8940b945450782ab1c0a9cbf1322f2');assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')
+const currentFrozen=JSON.parse(checkedFile(join(definitions.at(-1).root,'frozen.json'),65536).content)
+const runtime=checkedFile(process.execPath,121911744,false)
+assert.equal(runtime.sha256,'9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a');assert.deepEqual(runtime.identity,currentFrozen.runtime.identity)
+const ledger=checkedFile(join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),1048576,false)
+assert.equal(ledger.sha256,'09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257');assert.deepEqual(ledger.identity,currentFrozen.ledger.identity)
+console.log(JSON.stringify({proofFilesRechecked:files,originalApiReturnsJoined:joins,fixtureAbsences:allFixtureRoots.size,removedBytes:removed,tests,pass,fail,
+ fixtureSetupFailureCount:fixtureErrors,historicalBehaviourFailureCount:behaviourErrors,genuineCleanBehaviourRedRoots:cleanRed,mixedBehaviourAndFixtureErrorRoots:mixedRed,
+ currentSourceFilesRechecked:21,currentSourceIdentitiesMatched:true,collectorIndependentReviewPending:true,workerIpcLaunched:false,hostResourcesRead:false,performanceMeasured:false,fullGoalComplete:false,summaries}))

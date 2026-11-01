@@ -1,0 +1,7 @@
+{
+  "chunk_id": "cef215",
+  "wall_time_seconds": 0.021862584,
+  "exit_code": 0,
+  "original_token_count": 80,
+  "output": "{\"sourceFilesRechecked\":20,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"externalInputsChecked\":1,\"fixtureAbsences\":1,\"removedBytes\":11008,\"expectedBehaviourFailure\":true,\"collectorImplementationIncomplete\":true,\"workerIpcLaunched\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

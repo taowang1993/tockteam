@@ -1,0 +1,7 @@
+{
+  "chunk_id": "daf80a",
+  "wall_time_seconds": 0.02066575,
+  "exit_code": 0,
+  "original_token_count": 114,
+  "output": "{\"sourceFilesRechecked\":21,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"externalInputsChecked\":1,\"fixtureAbsences\":13,\"removedBytes\":143144,\"classification\":\"Genuine expanded collector behaviour RED\",\"genuineExpandedBehaviourRed\":true,\"behaviourFailedTests\":7,\"fixtureSetupFailedTests\":0,\"passedTests\":6,\"collectorImplementationIncomplete\":true,\"workerIpcLaunched\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "de0ec4",
+  "wall_time_seconds": 0.015945958,
+  "exit_code": 0,
+  "original_token_count": 80,
+  "output": "{\"sourceFilesRechecked\":20,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"externalInputsChecked\":1,\"fixtureAbsences\":1,\"removedBytes\":11010,\"expectedBehaviourFailure\":false,\"collectorImplementationIncomplete\":true,\"workerIpcLaunched\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

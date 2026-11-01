@@ -1,0 +1,7 @@
+{
+  "chunk_id": "2af13a",
+  "wall_time_seconds": 0.02180375,
+  "exit_code": 0,
+  "original_token_count": 124,
+  "output": "{\"sourceFilesRechecked\":21,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"externalInputsChecked\":1,\"fixtureAbsences\":13,\"removedBytes\":143143,\"classification\":\"Seven intended SUT failures and one noncanonical-byte fixture assumption failure\",\"genuineExpandedBehaviourRed\":true,\"behaviourFailedTests\":7,\"fixtureSetupFailedTests\":1,\"passedTests\":5,\"collectorImplementationIncomplete\":true,\"workerIpcLaunched\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

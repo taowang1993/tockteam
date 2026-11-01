@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-collector-source-audit",
+  "actualSourceAudit": {
+    "chunk_id": "f38610",
+    "wall_time_seconds": 0.037772917,
+    "exit_code": 0,
+    "original_token_count": 302,
+    "output": "{\"proofFilesRechecked\":166,\"originalApiReturnsJoined\":24,\"fixtureAbsences\":54,\"removedBytes\":594540,\"tests\":54,\"pass\":26,\"fail\":28,\"fixtureSetupFailureCount\":13,\"historicalBehaviourFailureCount\":15,\"genuineCleanBehaviourRedRoots\":2,\"mixedBehaviourAndFixtureErrorRoots\":1,\"currentSourceFilesRechecked\":21,\"currentSourceIdentitiesMatched\":true,\"collectorIndependentReviewPending\":true,\"workerIpcLaunched\":false,\"hostResourcesRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false,\"summaries\":[{\"key\":\"Cycle01Red\",\"chunkId\":\"9dd9b7\",\"tests\":1,\"pass\":0,\"fail\":1,\"fixtureSetupFailures\":0,\"removedBytes\":11008},{\"key\":\"Cycle01Green\",\"chunkId\":\"9471d9\",\"tests\":1,\"pass\":1,\"fail\":0,\"fixtureSetupFailures\":0,\"removedBytes\":11010},{\"key\":\"Cycle02Red\",\"chunkId\":\"2ecaaa\",\"tests\":13,\"pass\":1,\"fail\":12,\"fixtureSetupFailures\":12,\"removedBytes\":143104},{\"key\":\"Cycle02Red02\",\"chunkId\":\"f07578\",\"tests\":13,\"pass\":5,\"fail\":8,\"fixtureSetupFailures\":1,\"removedBytes\":143143},{\"key\":\"Cycle02Red03\",\"chunkId\":\"71737e\",\"tests\":13,\"pass\":6,\"fail\":7,\"fixtureSetupFailures\":0,\"removedBytes\":143144},{\"key\":\"Cycle02Green\",\"chunkId\":\"b14691\",\"tests\":13,\"pass\":13,\"fail\":0,\"fixtureSetupFailures\":0,\"removedBytes\":143131}]}\n"
+  },
+  "actualStrictReviewRead": {
+    "chunk_id": "78b3e1",
+    "wall_time_seconds": 0.00000575,
+    "exit_code": 0,
+    "original_token_count": 1699,
+    "output": "# Saved-Menu Comparison Collector Strict Review\n\n## Scope And Verdict\n\nApplied all three required review references: code simplification, security and hardening, and performance optimization. Current findings: **0**. Product findings: **0**. The strict collector is suitable for the reviewed bounded, read-only transcript collection contract. Its saved GREEN is credible for this scope. This does not close `.3.7` or approve an actual IPC worker, full-size fixture, native code, resource/clock sampling, or performance run.\n\nReviewed source pins:\n\n- Collector: `work/saved-menu-comparison-collector.mjs`, SHA-256 `af945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f`.\n- Primary test: `work/saved-menu-comparison-collector.test.mjs`, SHA-256 `aa22604b780ff1c9dea9365ef05bb66176a9473ef4872b8236025306ee0f5ae8`.\n- Boundary tests: `work/saved-menu-comparison-collector-boundaries.test.mjs`, SHA-256 `545ebcb62d70acc840006b7ec85360ed04e9315c9ebbc42250d463908fc22b19`.\n- Reused read/pin/encode/assessment dependencies: `saved-menu-snapshot-custody-collect.mjs` (`cacea59a…`), `saved-menu-snapshot-custody-prepare.mjs` (`ad7f9a09…`), `saved-menu-snapshot-progress.mjs` (`8e3e4a9b…`), and `saved-menu-comparison-checkpoints.mjs` (`37265a5a…`).\n- The saved GREEN root carries the same collector and test hashes as the working copies.\n\n## Correctness And Security\n\nThe collector copies exact own-data records and rejects proxies, accessors, non-dense arrays, extra fields, invalid identities, noncanonical checkpoint paths, out-of-order/oversized receipts, and noncanonical file-identity strings before any checkpoint read (`collector.mjs:14-79`). It invokes the existing codec with an empty transcript first to reuse its pure common identity/control/directory validation. It then binds the creator-supplied private directory pin to the protocol root device/inode/UID.\n\nFor each admitted receipt, it checks the directory pin before reading and after the read. The reused `readSnapshotCheckpoint` is bounded to 512 KiB, uses no-follow/nonblocking file access, compares prechecked path and descriptor identity, verifies bytes and digest, rechecks path/descriptor identity, and preserves read/close failures. The collector compares the full seven-field identity captured before acknowledgement, receipt length and SHA-256, parses the bytes, checks envelope stage/sequence/owner, and re-encodes to require canonical bytes before handing checkpoints to the semantic codec (`collector.mjs:81-120`). If a read fails and the post-read directory guard also fails, `followedByDirectoryGuard` keeps both errors and sets the original operation error as cause. A failed input validation causes no file reads; a failed read or mismatch exits the loop without attempting later entries.\n\nThe output reuses the codec’s frozen assessment and rows and returns the collector’s copied/frozen receipt identities; it retains no read buffers (`collector.mjs:121`). The codec validates the stage and nine-case rotation transcript. Parent controls are separately supplied, and the tested nine-button run passes all controls as false, so it remains unevaluated. Nothing in this module grants write, retry, cleanup, process, PID, actor, or lifecycle authority.\n\nThe primary test captures the full file identity inside the synchronous writer, before the server returns its acknowledgement (`collector.test.mjs:20-25`; `saved-menu-worker-progress.mjs:101-109`). After all 19 send callbacks and the client drain complete, it replaces a checkpoint with a new file containing identical bytes. It advances the fixture’s cleanup receipt for this explicit test-owned mutation, proves the bytes and SHA are unchanged but the identity differs, and expects the collector to reject the pre-ack identity mismatch (`collector.test.mjs:34-61`). This is a meaningful check against same-content replacement, not merely a checksum mismatch.\n\nThe boundary tests cover frozen copied outputs and no returned buffers, all transcript prefixes, own-data/proxy/accessor validation, directory and protocol identity mismatch, bounds and sequence/path/receipt shape, forged hashes/sizes/identities, validation of the last entry before any read, first-error ordering, and noncanonical bytes with matching forged receipt/current identity (`collector-boundaries.test.mjs:98-368`). In particular, two missing checkpoint paths are parked and the test confirms the first requested `ENOENT` is retained, so the collector does not continue to the second path (`:318-334`).\n\n## Fixture Safety And Saved Results\n\nThe test fixture creates a fresh empty `0700` directory, installs the existing mutation witness, and tracks actual writer mutations. Before cleanup it requires drained clients, zero open descriptors/file handles/pending operations, restored bindings, and an unchanged complete receipt. Removal is attempted only against the exact latest receipt; if those prerequisites fail, the fixture is preserved (`saved-menu-comparison-collector-fixture.mjs:46-139`).\n\nThe first expanded run `2ecaaa` exited 1 with 12 fixture-stage-filter setup errors; its postflight explicitly classifies it as not a genuine behavior RED. The next `f07578` run exited 1 with seven intended SUT failures and one noncanonical-byte fixture-assumption failure. The corrected `71737e` run exited 1 with 13 tests, six passes, seven SUT failures, and zero fixture setup failures. The final `b14691` run exited 0 with all 13 tests passing and no skip, cancellation, or todo. Its postflight `569284` exited 0, matched 21 source files and copies, and confirmed 13 fixture absences totaling 143,131 bytes. Earlier primary RED `9dd9b7` and GREEN `9471d9` remain separate proof of the original same-byte identity regression.\n\nThese are saved receipts reviewed as data; I did not rerun tests or import modules. The frozen source state binds Node 24.20.0, source head `38a078771a8940b945450782ab1c0a9cbf1322f2`, product commit `e78fb59dd37f3c8fab007af59a57cff6dcfd633f`, and ledger SHA-256 `09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257`.\n\n## Remaining Limits\n\nThis proof is a tiny real-filesystem fixture with the real synchronous checkpoint writer and controlled in-process client/server. It does not authenticate the origin of the pre-ack identity or the externally supplied controls; later composition must bind those to the parent lifecycle and independently saved tool evidence. The specific simultaneous reader/close failure plus directory-guard failure path is verified by inspection of the error-preserving helper, not fault-injected in this collector suite. No actual IPC, child lifecycle, resource sample, benchmark clock, native addon, full-size fixture, or performance result is established. The broader `.3.7` comparison goal remains open.\n"
+  },
+  "actualStrictReviewPinCheck": {
+    "chunk_id": "59a61a",
+    "wall_time_seconds": 0.000004583,
+    "exit_code": 0,
+    "original_token_count": 57,
+    "output": "ef4e15a342a8b6806bfbf9bde1b1ba0cca70846429879aeff1e06848fd96773e  work/saved-menu-comparison-collector-strict-review.md\naf945e835bb9d6d3d287e97806a6ec16f9d6899880896940c8fe9c9b119edf6f  work/saved-menu-comparison-collector.mjs\n"
+  },
+  "strictReviewSha256": "ef4e15a342a8b6806bfbf9bde1b1ba0cca70846429879aeff1e06848fd96773e",
+  "orchestrationPreparationError": {
+    "tool": "functions.exec",
+    "verbatimDisplayedText": "Script error:\nSyntaxError: Invalid or unexpected token",
+    "classification": "JavaScript parse failure before nested tool dispatch",
+    "producerTestInvoked": false
+  },
+  "trustedOperationOriginRequired": true,
+  "producerCodeEvaluatedByAudit": false,
+  "portableCurrentCustodyEstablished": false,
+  "portableCleanupAuthorityEstablished": false,
+  "fullGoalComplete": false,
+  "sourceAuditProgram": {
+    "bytes": 152739,
+    "sha256": "75b42a79940c6a4e9253280614f403afcd99924046b77ec26850b675d685b0cb",
+    "files": [
+      {
+        "path": "audit-program-part-01.txt",
+        "bytes": 16068,
+        "sha256": "013732ade7ba4994eafb7bb7aaa1a6e0cf4a91dc3938895913ed171f2b83cd3b"
+      },
+      {
+        "path": "audit-program-part-02.txt",
+        "bytes": 16116,
+        "sha256": "2bd2bf0bc000297861ec8a61b6b7ba3622218e14d9e3ed55522de2cf1ec5300a"
+      },
+      {
+        "path": "audit-program-part-03.txt",
+        "bytes": 16018,
+        "sha256": "ac2188b6495df714c521dc4aa8b5599a800c04c75082e04cd5fac370b2a0d22e"
+      },
+      {
+        "path": "audit-program-part-04.txt",
+        "bytes": 16108,
+        "sha256": "bb5ddbb6279cd8ab03a3729dfd3ad5928a28c4bf6361935af47969e9fc019422"
+      },
+      {
+        "path": "audit-program-part-05.txt",
+        "bytes": 16038,
+        "sha256": "70aebafb22bca4c910aa5e50b2ef9a553f83baa41c006d4e271692453cd7d7e0"
+      },
+      {
+        "path": "audit-program-part-06.txt",
+        "bytes": 16068,
+        "sha256": "95cfa187a0c365dfd5a93cabc44fbd3b2e82c31b6ec586f9f4c5e33c104fd9c8"
+      },
+      {
+        "path": "audit-program-part-07.txt",
+        "bytes": 16078,
+        "sha256": "89b173e7f4572809dffcd5a855aa9ade856f9b8b81972eae0a6143875802dc21"
+      },
+      {
+        "path": "audit-program-part-08.txt",
+        "bytes": 16038,
+        "sha256": "900511cc459a604d31fc267b1021ad25fd3311c826efa91ea7b565436127a7b0"
+      },
+      {
+        "path": "audit-program-part-09.txt",
+        "bytes": 16112,
+        "sha256": "c9878d72ac87f537ecbd2d9c11518d17373c0311381f840bcab6d3d1c56a7c60"
+      },
+      {
+        "path": "audit-program-part-10.txt",
+        "bytes": 8095,
+        "sha256": "a7bd6b1a07dca84a09abf9b96f49d75d8050a22ef911cde2dc36a4c338ef762b"
+      }
+    ]
+  }
+}
