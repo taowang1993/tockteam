@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "task": "saved-menu full setup progress: idle request path",
+  "reviewKind": "frozen pure-source and result review",
+  "idlePathAccepted": true,
+  "currentFindings": [],
+  "currentProductFindings": [],
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "fullProbeOrIntegrationApproved": false,
+  "reviewedPins": {
+    "frozenRoot": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-idle-green-01.noindex",
+    "source": {
+      "path": "saved-menu-full-setup-progress.mjs",
+      "bytes": 5540,
+      "sha256": "0328ab6f5e799bcf3d58b103004c384b0be831fba0e61081fe74017407912bfd"
+    },
+    "primaryTest": {
+      "path": "saved-menu-full-setup-progress.test.mjs",
+      "bytes": 1847,
+      "sha256": "2b5177f69868174121e79bff1fb6f6d4ccdcbbaaaae347c766df812adbbcd087"
+    },
+    "frozenMetadata": {
+      "path": "frozen.json",
+      "bytes": 4120,
+      "sha256": "221feb783d936c4dbb0aaf0e9b7705c0dbe169c51276642ed62b4ee1d13caeeb"
+    },
+    "history": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-idle-history-01.json",
+      "bytes": 7010,
+      "sha256": "84009c6dd15611f20f16b63dd219c8ccdb640167c801117ea6665a0d89dcb7be"
+    },
+    "greenRun": {
+      "chunkId": "7cb99e",
+      "exitCode": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "redRun": {
+      "chunkId": "ffaea0",
+      "exitCode": 1,
+      "firstFailure": "Expected request count 1, received 0; later assertions did not run."
+    },
+    "greenFreeze": {
+      "chunkId": "e9a2c9",
+      "exitCode": 0
+    },
+    "greenExternalChecks": {
+      "chunkId": "88e1fb",
+      "exitCode": 0,
+      "rowsPassed": 7
+    },
+    "greenPostflight": {
+      "chunkId": "c73122",
+      "exitCode": 0
+    },
+    "originalApiReturns": 8,
+    "runtime": "Pinned Node 24.20.0"
+  },
+  "assessment": {
+    "scope": "Pure setup-progress idle request, Promise settlement, sticky failure/drain state and frozen snapshot only.",
+    "observations": [
+      "The request callback is captured once from one own-data property on a plain or null-prototype options object and is called with the original options receiver.",
+      "Stage and metadata are validated as bounded own data; metadata is copied into a frozen scalar-only record before the request is invoked.",
+      "One ordinary native Promise request is tracked with the captured intrinsic then method; drain is cached and stays pending until the request settles.",
+      "Synchronous request/validation failures and asynchronous request rejection enter a sticky failure state, including falsy rejection reasons.",
+      "Counts, in-flight state, drain state and failure state are exposed as a frozen snapshot."
+    ],
+    "threeReviewPerspectives": {
+      "simplification": "The idle path uses one captured request port and a small settlement state machine; it does not duplicate transport or actor-lifecycle code.",
+      "securityAndHardening": "Options and metadata reject proxies/accessors and unsupported prototypes; metadata contains only bounded scalars; Promise observation is restricted to the ordinary captured native Promise shape and avoids arbitrary thenable assimilation.",
+      "performance": "The path is bounded to 64 requests and 44 scalar metadata fields per request, with string values capped at 4096 bytes. No performance measurement was run or claimed."
+    },
+    "historicalTdd": {
+      "red": "The frozen RED failed at the first expected request-count assertion because the stub implementation made zero calls.",
+      "green": "The same primary passed after adding the idle observer and settlement/drain behavior.",
+      "classification": "A private pure behavior TDD cycle; no product defect or real transport failure."
+    },
+    "explicitBoundaries": [
+      "The source intentionally rejects a second observation while one request is in flight; it reports no queued request and coalesced count zero. Busy-observation coalescence is unimplemented work, not a defect in the reviewed idle-only claim.",
+      "Native transport callback retirement, client drain, actor shutdown and correlated IPC ACKs remain separate obligations for a future integration.",
+      "No public module, full recipe, fixture, IPC worker, native add-on, host resource sampler, fixture clock, benchmark, GUI or app was executed.",
+      "The current mutable work file was not used as review evidence; findings apply to the exact frozen green source and test pins above."
+    ],
+    "status": {
+      "setupInvoked": false,
+      "fixtureCreated": false,
+      "fullBuilderImported": false,
+      "nativeAddonLoaded": false,
+      "hostResourcesRead": false,
+      "performanceMeasured": false,
+      "fullGoalComplete": false
+    }
+  }
+}

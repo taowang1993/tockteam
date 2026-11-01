@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "task": "tockteam-qwzg.8.13.8.1.9.2.3.12",
+  "reviewKind": "Root pre-publication source and metadata review",
+  "sourceHead": "c4958b2521ba2d483bd5fd865048d6491b8c5360",
+  "productHead": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "ledgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "referencePaths": [
+    "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+    "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+    "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+  ],
+  "sourceReview": {
+    "name": "saved-menu-full-setup-progress-coalescing-source-review-02.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-coalescing-source-review-02.json",
+    "bytes": 10432,
+    "sha256": "c1f99cb4a159c307693ceefb0a97655fa016d802a01a3f44b719d396d946e369",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521631116",
+      "uid": "501",
+      "mode": "33152",
+      "size": "10432",
+      "mtimeNs": "1793562944404391563",
+      "ctimeNs": "1793562944404391563"
+    }
+  },
+  "verifier": {
+    "name": "verify-saved-menu-full-setup-progress-02.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/verify-saved-menu-full-setup-progress-02.mjs",
+    "bytes": 32527,
+    "sha256": "36970e735abf35b226a2c846f4e83a0b102f520baa95d1ac21e20116f9453940",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521631279",
+      "uid": "501",
+      "mode": "33152",
+      "size": "32527",
+      "mtimeNs": "1793563222887630623",
+      "ctimeNs": "1793563222887630623"
+    }
+  },
+  "currentSource": {
+    "name": "saved-menu-full-setup-progress.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress.mjs",
+    "bytes": 6513,
+    "sha256": "1ffb9d2a5feffdd8957cbd41a1b95239f0b41b1f3d2d73e61cd8ea5831d47ff7",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521630037",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6513",
+      "mtimeNs": "1793562788740669989",
+      "ctimeNs": "1793562788740669989"
+    }
+  },
+  "latestExecutionSource": {
+    "name": "saved-menu-full-setup-progress.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress.mjs",
+    "bytes": 6082,
+    "sha256": "5e0d7f114270520e9d83ca144bf44e0b6f6cd7d57b27efbb9a0eabd394c12ae6",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521630037",
+      "uid": "501",
+      "mode": "33152",
+      "size": "6082",
+      "mtimeNs": "1793562472469425213",
+      "ctimeNs": "1793562472469425213"
+    },
+    "previousSha256": "0328ab6f5e799bcf3d58b103004c384b0be831fba0e61081fe74017407912bfd",
+    "implementationScope": "One in-flight request and one latest queued snapshot; boundary validation is pending",
+    "setupInvoked": false,
+    "fixtureCreated": false,
+    "fullGoalComplete": false
+  },
+  "latestExecution": {
+    "chunkId": "210695",
+    "tests": 13,
+    "pass": 13,
+    "fail": 0
+  },
+  "contractClarification": {
+    "name": "saved-menu-full-setup-progress-contract-clarification-01.json",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-contract-clarification-01.json",
+    "bytes": 2184,
+    "sha256": "a3f40afd05e8755ab0d698d0e8216bff4ea4c4d785920f55ca0f9d9632e22311",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521630992",
+      "uid": "501",
+      "mode": "33152",
+      "size": "2184",
+      "mtimeNs": "1793562788769191808",
+      "ctimeNs": "1793562788769191808"
+    }
+  },
+  "executableBytesIdentical": true,
+  "currentSourceTestsRerun": false,
+  "originalProfileApiReturns": 20,
+  "expectedArtifacts": 64,
+  "expectedArchiveLeaves": 66,
+  "currentFindings": [],
+  "currentProductFindings": [],
+  "assessment": {
+    "simplification": "One pending request and one latest snapshot; no second transport or cleanup state machine is introduced. The checkpoint keeps saved proof validation separate from workload execution.",
+    "securityAndHardening": "Copy only full7/hash-pinned known owned inputs into an absent archive with private exclusive files. Recheck all custody and source inputs. The standalone verifier uses bounded no-follow file reads, bounded directory iteration, full7 rechecks, exact saved native-return/receipt joins and no original-path or actor queries. Unsupported Promise return shapes are outside the trusted port contract and may leave rejection unobserved; coalescer drain is never client or actor retirement proof.",
+    "performance": "Metadata files stay below65536B with a2MiB archive read budget and fewer than128 payload files. Requests are bounded to64 with one pending/latest slot; no workload timing or gain is claimed."
+  },
+  "historicalCorrections": {
+    "sourceDocumentationFindingResolved": true,
+    "sourceReviewAnnotationCorrections": 3,
+    "failedBoundaryFreezerBeforeMkdir": "fe9f99",
+    "unusedVerifier01NeverExecuted": true,
+    "selectedVerifier02ReviewedBeforeFirstExecution": true
+  },
+  "allowedEffects": {
+    "newArchiveOnly": true,
+    "readOnlyArchiveVerifier": true,
+    "setupInvoked": false,
+    "fixtureCreated": false,
+    "fullBuilderImported": false,
+    "hostResourcesRead": false,
+    "nativeAddonLoaded": false,
+    "performanceMeasured": false,
+    "fullProbeOrIntegrationApproved": false,
+    "fullGoalComplete": false
+  },
+  "publisher": {
+    "name": "publish-saved-menu-full-setup-progress-01.mjs",
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/publish-saved-menu-full-setup-progress-01.mjs",
+    "bytes": 46559,
+    "sha256": "d1a9cb57c62a0ad504f6e3606de4c63fdf761ce538cd066dd2cdb542ced2172e",
+    "identity": {
+      "dev": "16777234",
+      "ino": "521631340",
+      "uid": "501",
+      "mode": "33152",
+      "size": "46559",
+      "mtimeNs": "1793563294204298991",
+      "ctimeNs": "1793563294204298991"
+    }
+  }
+}

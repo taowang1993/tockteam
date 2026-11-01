@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "task": "saved-menu full setup progress coalescing",
+  "reviewKind": "Root-corrected review metadata; independent source assessment unchanged",
+  "currentFindings": [],
+  "currentProductFindings": [],
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "fullProbeOrIntegrationApproved": false,
+  "resolvedDocumentationFinding": {
+    "id": "P2-promise-shape-contract",
+    "status": "Resolved by exact source-comment clarification; no implementation change.",
+    "priorReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-coalescing-source-review-01.json",
+      "bytes": 8040,
+      "sha256": "278acf2159e4cad20d513d2dd718f650710ac95ca16a1a5e6ce60a24ed92c0e4"
+    },
+    "earlierFinding": "observeNative rejects unsupported Promise shapes before subscribing. A rejected subclass/proxy Promise or rejected Promise with a constructor accessor may therefore remain unobserved.",
+    "clarification": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-contract-clarification-01.json",
+      "bytes": 2184,
+      "sha256": "a3f40afd05e8755ab0d698d0e8216bff4ea4c4d785920f55ca0f9d9632e22311",
+      "result": "The comment now states the ordinary native Promise constructor/species precondition, warns unsupported Promise shapes may leave rejection unobserved, and says drain covers only accepted Promises, not transport callbacks or actor retirement."
+    },
+    "currentSource": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress.mjs",
+      "bytes": 6513,
+      "sha256": "1ffb9d2a5feffdd8957cbd41a1b95239f0b41b1f3d2d73e61cd8ea5831d47ff7",
+      "executableBytesSha256": "cabc363c277bb8655b535035eacffb6bebb454274470a83747905cc4f158d591",
+      "diff": "Compared with the frozen 6082-byte coalescing source, only the JSDoc contract changed; executable text is byte-identical."
+    },
+    "productFinding": false
+  },
+  "reviewedPins": {
+    "initialCoalescingGreen": {
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-coalescing-green-01.noindex",
+      "source": {
+        "bytes": 6082,
+        "sha256": "5e0d7f114270520e9d83ca144bf44e0b6f6cd7d57b27efbb9a0eabd394c12ae6"
+      },
+      "primaryTest": {
+        "bytes": 3062,
+        "sha256": "dac0e97f1dd19ff51a86b279e787ad596d4429806beddb958fa37f028fdf73d6"
+      },
+      "frozen": {
+        "bytes": 4203,
+        "sha256": "3e78e96adb4482ab7ed423cf109435c9b9db9067c1abba5740b5abb29374aad5"
+      },
+      "originals": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-coalescing-green-01-originals.json",
+        "sha256": "f21a226a100b42b0fba481332c73cbb73058f26b3ced9ee3b5c6fc965e175e26"
+      },
+      "inventory": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-coalescing-green-01-inventory.json",
+        "sha256": "688374bd62ce3c530e99a256ecd855d8daef6f21b4bace60667527d746eddf5e"
+      },
+      "primaryResult": {
+        "chunkId": "38421f",
+        "exitCode": 0,
+        "tests": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "primaryFreeze": {
+        "chunkId": "078667",
+        "exitCode": 0
+      },
+      "primaryExternalChecks": {
+        "chunkId": "5373d3",
+        "exitCode": 0,
+        "rows": 7
+      }
+    },
+    "focusedBoundaryAggregate": {
+      "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-boundaries-02.noindex",
+      "frozen": {
+        "bytes": 6441,
+        "sha256": "62aa6f145439b06f76d5ac3789110fc39dd1f805c3b7d524b4d6a075c9f985fe"
+      },
+      "freeze": {
+        "chunkId": "d69827",
+        "exitCode": 0
+      },
+      "externalChecks": {
+        "chunkId": "e04082",
+        "exitCode": 0,
+        "localRows": 7,
+        "externalRows": 3
+      },
+      "execution": {
+        "chunkId": "210695",
+        "exitCode": 0,
+        "tests": 13,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0
+      },
+      "postflight": {
+        "chunkId": "daa7db",
+        "exitCode": 0
+      },
+      "sourceUnderTest": {
+        "bytes": 6082,
+        "sha256": "5e0d7f114270520e9d83ca144bf44e0b6f6cd7d57b27efbb9a0eabd394c12ae6"
+      },
+      "testFiles": [
+        {
+          "name": "saved-menu-full-setup-progress.test.mjs",
+          "bytes": 1847,
+          "sha256": "2b5177f69868174121e79bff1fb6f6d4ccdcbbaaaae347c766df812adbbcd087",
+          "tests": 1
+        },
+        {
+          "name": "saved-menu-full-setup-progress-coalescing-02.test.mjs",
+          "bytes": 3062,
+          "sha256": "dac0e97f1dd19ff51a86b279e787ad596d4429806beddb958fa37f028fdf73d6",
+          "tests": 1
+        },
+        {
+          "name": "saved-menu-full-setup-progress-state-boundaries-01.test.mjs",
+          "bytes": 11673,
+          "sha256": "6d5fad7e8062f86f48e943487677404d3a7a6c1a19a0ab35f034aaa8cb810a34",
+          "tests": 8
+        },
+        {
+          "name": "saved-menu-full-setup-progress-input-boundaries-01.test.mjs",
+          "bytes": 8657,
+          "sha256": "9b5c237a77587f29afa7bea9f061f93553c42767de8b2671b200f6ec75abb864",
+          "tests": 3
+        }
+      ]
+    },
+    "sourceClarificationSyntax": {
+      "chunkId": "8d6e85",
+      "exitCode": 0,
+      "sourceOnlyCommentChange": true
+    },
+    "idleRequestRed": {
+      "chunkId": "ffaea0",
+      "exitCode": 1,
+      "firstFailure": "Initial implementation dispatched zero requests where one was expected."
+    },
+    "busyObservationRed": {
+      "chunkId": "2a22da",
+      "exitCode": 1,
+      "firstFailure": "Got unwanted exception: Setup progress already has a pending request; later assertions did not execute."
+    }
+  },
+  "assessment": {
+    "verifiedBehavior": [
+      "The supported path retains one active request and one latest queued snapshot; intermediate queued snapshots are replaced.",
+      "Drain seals future observations and remains pending across the active and latest queued requests.",
+      "Synchronous and asynchronous failures preserve the first reason, including falsy values, while drain waits for an already active request.",
+      "The 64-dispatch limit is enforced, and queued-send synchronous failures are caught inside the preceding Promise reaction so the internal reaction fulfills.",
+      "Request options, stages, and metadata are constrained to own-data, bounded shapes; metadata is frozen before dispatch."
+    ],
+    "threeReviewPerspectives": {
+      "simplification": "A single latest slot bounds queued state and keeps request coalescing separate from native transport and actor-lifecycle code.",
+      "securityAndHardening": "The helper rejects accessors/proxies and unsupported metadata shapes. It observes only the accepted ordinary native Promise form using captured intrinsics. Unsupported Promise shapes are fail-fast inputs, not observed settlements.",
+      "performance": "At most one request is in flight, one latest record is queued, each record is bounded to 44 scalar fields with 4096-byte strings, and no more than 64 requests are dispatched. No benchmark or measured gain is claimed."
+    },
+    "boundaries": [
+      "The 13/13 aggregate includes the primary idle test, coalescing test, eight state-boundary tests, and three input-boundary tests, all on the frozen 6082-byte executable source body.",
+      "The current 6513-byte source differs only by the JSDoc clarification; tests were not rerun after that comment-only change.",
+      "Coalescer drain covers accepted request-Promise reactions only. It does not establish native callback retirement, remote ACK validation/delivery, client drain, or actor shutdown.",
+      "No fixture, public module, full recipe, IPC child, native add-on, host resource, fixture clock, GUI, benchmark, or full-goal activity is covered."
+    ],
+    "status": {
+      "currentFindings": 0,
+      "productFindings": 0,
+      "setupInvoked": false,
+      "fixtureCreated": false,
+      "fullBuilderImported": false,
+      "fullGoalComplete": false
+    }
+  },
+  "previousReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-coalescing-source-review-01.json",
+    "bytes": 8040,
+    "sha256": "278acf2159e4cad20d513d2dd718f650710ac95ca16a1a5e6ce60a24ed92c0e4"
+  },
+  "metadataCorrectedBy": "Root",
+  "historicalDraftReview": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-full-setup-progress-coalescing-source-review-01.json",
+    "bytes": 6987,
+    "sha256": "80c3b1d4b197b19311982509229186e1cbfbd416895a494f4960bfb5017b835b",
+    "historicalVersionOnly": true,
+    "currentFileAtThatPathHasDifferentBytes": true
+  },
+  "metadataCorrections": [
+    {
+      "field": "initialCoalescingGreen.frozen.sha256",
+      "previous": "3e78e96adb4482ab7ed423cf109435c9b9db9067c1abb5740b5abb29374aad5",
+      "current": "3e78e96adb4482ab7ed423cf109435c9b9db9067c1abba5740b5abb29374aad5",
+      "basis": "Original078667 freeze receipt; missing character in review transcription"
+    },
+    {
+      "field": "focusedBoundaryAggregate.externalChecks",
+      "previous": {
+        "chunkId": "e04082",
+        "exitCode": 0,
+        "localRows": 16,
+        "externalRows": 8
+      },
+      "current": {
+        "chunkId": "e04082",
+        "exitCode": 0,
+        "localRows": 7,
+        "externalRows": 3
+      },
+      "basis": "Originale04082 has7local+3external OK lines"
+    },
+    {
+      "field": "originalBusyObservationRed",
+      "previous": {
+        "chunkId": "ffaea0",
+        "exitCode": 1,
+        "firstFailure": "Initial implementation dispatched zero requests where one was expected."
+      },
+      "current": {
+        "idleRequestRed": {
+          "chunkId": "ffaea0",
+          "exitCode": 1,
+          "firstFailure": "Initial implementation dispatched zero requests where one was expected."
+        },
+        "busyObservationRed": {
+          "chunkId": "2a22da",
+          "exitCode": 1,
+          "firstFailure": "Got unwanted exception: Setup progress already has a pending request; later assertions did not execute."
+        }
+      },
+      "basis": "Originalffaea0 is idle stub failure; original2a22da is the busy-observation RED"
+    }
+  ]
+}
