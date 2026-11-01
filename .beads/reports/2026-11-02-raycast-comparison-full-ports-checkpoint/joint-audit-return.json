@@ -1,0 +1,7 @@
+{
+  "chunk_id": "dd3eed",
+  "wall_time_seconds": 0.234620375,
+  "exit_code": 0,
+  "original_token_count": 201,
+  "output": "{\"sourceHead\":\"e4182bb502ec833aee688a29b04f96f7ce2d81c0\",\"proofRoots\":8,\"proofLeaves\":93,\"serializedOriginalApiReturns\":32,\"tests\":32,\"pass\":29,\"controlledRed\":3,\"finalTests\":18,\"finalPass\":18,\"currentOriginals\":24,\"inventory\":{\"name\":\"saved-menu-comparison-full-ports-joint-inventory-01.json\",\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-ports-joint-inventory-01.json\",\"bytes\":45708,\"sha256\":\"6fa077188a41cbb3fc5447825a6cdce4876c1e354c10aad8ef39d68d311f98e5\",\"identity\":{\"dev\":\"16777234\",\"ino\":\"521620216\",\"uid\":\"501\",\"mode\":\"33152\",\"size\":\"45708\",\"mtimeNs\":\"1793552376074342614\",\"ctimeNs\":\"1793552376074342614\"}},\"savedDataOnly\":true,\"producerRerun\":false,\"fullBuilderImported\":false,\"fixtureCreated\":false,\"setupImplemented\":false,\"fullGoalComplete\":false}\n"
+}

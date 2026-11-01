@@ -1,0 +1,193 @@
+{
+  "findings": {
+    "counts": {
+      "currentProduct": 0,
+      "currentPublication": 0,
+      "historicalFixedPrivateP2": 4,
+      "preExecutionDraftCorrections": 2
+    },
+    "currentProductFindings": [],
+    "currentPublicationFindings": [],
+    "historicalFixedPrivateP2": [
+      {
+        "classification": "Private helper finding; not a product defect.",
+        "evidence": "Controlled private TDD: 5c8329 RED, 9d432e GREEN.",
+        "number": 1,
+        "title": "Asynchronous digest callback shape was admitted."
+      },
+      {
+        "classification": "Private helper finding; not a product defect.",
+        "evidence": "Controlled private TDD: 6ad204 RED, bb158d GREEN.",
+        "number": 2,
+        "title": "A measurement accessor was not rejected at option capture."
+      },
+      {
+        "classification": "Private helper finding; not a product defect.",
+        "evidence": "Controlled private TDD: 955f35 RED, d8ca8c GREEN.",
+        "number": 3,
+        "title": "Backend calls were not refused while the owner was inactive."
+      },
+      {
+        "classification": "Private publication-tool finding; not a producer/test failure or product defect.",
+        "evidence": "Static finding in verify-saved-menu-comparison-full-ports-checkpoint-01.mjs; fixed in reviewed v2 before verifier execution or publication.",
+        "number": 4,
+        "title": "The first offline verifier draft used an unbounded recursive member walk."
+      }
+    ],
+    "preExecutionDraftCorrections": [
+      "Two unexecuted boundary-test draft mistakes were corrected before the first run: preserve the existing zero-argument currentness contract and test both new backend paths. These were test-draft corrections, not runtime failures."
+    ]
+  },
+  "kind": "saved-menu-comparison-full-ports-publication-review",
+  "partialCheckpointClaims": {
+    "currentHelper": {
+      "bytes": 3435,
+      "sha256": "6b1521b6dbb5e59bfb2d28157c667703d4c2be897f64c0132b18785259b87212"
+    },
+    "finiteTaskAcceptanceMet": false,
+    "fixtureCreated": false,
+    "fullBuilderImported": false,
+    "fullGoalComplete": false,
+    "hostResourcesRead": false,
+    "nativeAddonLoaded": false,
+    "performanceMeasured": false,
+    "reportedFinalAggregate": {
+      "cancelled": 0,
+      "chunkId": "4a0343",
+      "exitCode": 0,
+      "failed": 0,
+      "passed": 18,
+      "skipped": 0,
+      "tests": 18,
+      "todo": 0
+    },
+    "setupImplemented": false,
+    "sourcePreparationOnly": true
+  },
+  "remainingLimits": [
+    "The portable verifier checks consistency of saved archive data; it does not authenticate origin or confer cleanup authority.",
+    "The helper remains preparation-only. Full setup, recipe, fixture/witness composition, work lifecycle, and disposal are unimplemented.",
+    "No full fixture, fullbuilder import, native addon, host-resource read, actual clock/timing validation, performance benchmark, GUI, account path, or full-goal completion is covered."
+  ],
+  "reviewDate": "2026-11-02",
+  "reviewReferencesApplied": [
+    {
+      "assessment": "Publisher and portable verifier responsibilities remain separate. V2 derives the exact expected archive tree and bounds depth, filenames, entries, per-file reads, and directory handles instead of recursively walking arbitrary contents.",
+      "name": "Code Simplification Reference"
+    },
+    {
+      "assessment": "Saved publication records show pinned inputs, bounded no-follow custody-helper bootstrap, exclusive private writes, fsync/close/readback, exact manifest membership, and saved-data-only portable checks. The results establish archive consistency, not native origin, live custody, or cleanup authority.",
+      "name": "Security and Hardening Reference"
+    },
+    {
+      "assessment": "The verifier is bounded to 105 files and 116 total entries, with 65,536-byte per-file limits. No workload or performance claim is made.",
+      "name": "Performance Optimization Reference"
+    }
+  ],
+  "reviewVerdict": {
+    "ownershipReleased": true,
+    "partialPublicationAccepted": true,
+    "task310Complete": false
+  },
+  "reviewedPublication": {
+    "archiveFiles": 105,
+    "archiveRoot": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-ports-checkpoint",
+    "artifacts": 103,
+    "checksSidecar": {
+      "bytes": 110108,
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-ports-checkpoint-checks.json",
+      "readMethod": "Bounded O_NOFOLLOW descriptor read with pre/post full-identity checks; 131072-byte cap.",
+      "sha256": "6bf7e26c29f51c7121f250abb806990587a35d5499cec6cfa6b828e510c49e36"
+    },
+    "evidence": {
+      "bytes": 16778,
+      "sha256": "4e82b2deb624b57030ac7ed56497dd4f4816a7066103815c516473aa9c5f96e6"
+    },
+    "membershipReview": {
+      "artifactSetMatchesCreatedSetExcludingEvidenceAndChecksumFiles": true,
+      "checksumManifestLines": 104,
+      "evidenceArtifactRows": 103,
+      "externalChecksumResult": "All 104 entries passed.",
+      "portableExactTreeResult": true,
+      "savedPublisherManifestFiles": 105,
+      "uniquePaths": 105
+    },
+    "proofLeaves": 93,
+    "proofRoots": 8,
+    "publishedInputs": {
+      "portableVerifier": {
+        "bytes": 17904,
+        "sha256": "9a80cf29e3e535a309fe9d6d8b4e63109dac5a7f2014d4a51fead8bef5264341"
+      },
+      "prepublicationReview": {
+        "bytes": 10171,
+        "sha256": "f26f2ac3a28a204630e63759f28f479a755252c9b107c6f052baa76d1b362850"
+      },
+      "priorSourceReview": {
+        "bytes": 8763,
+        "sha256": "0005062339cd075c0174015788f155f6adceed2fbe8532c018eb1d3689cbeb1b"
+      },
+      "publisher": {
+        "bytes": 16888,
+        "sha256": "c2e756a5abe44d301a0e41fbfea62832625257cb728790722d170079fbcdec62"
+      },
+      "report": {
+        "bytes": 5145,
+        "sha256": "8c3c6f8c8fe9921e4e7e0b9bd77ecc13089d020c905ccb28e17321119ea7901a"
+      }
+    },
+    "savedTerminalReturns": [
+      {
+        "chunkId": "830adc",
+        "exitCode": 0,
+        "phase": "metadataPublisher"
+      },
+      {
+        "chunkId": "8e4470",
+        "exitCode": 0,
+        "phase": "checksumVerification",
+        "validatedEntries": 104
+      },
+      {
+        "chunkId": "29d21b",
+        "controlledRed": 3,
+        "exitCode": 0,
+        "files": 105,
+        "finalPassed": 18,
+        "finalTests": 18,
+        "originOrCleanupAuthorityEstablished": false,
+        "passed": 29,
+        "phase": "savedDataPortableVerifier",
+        "producerRerun": false,
+        "serializedOriginalApiReturns": 32,
+        "sourceModulesEvaluated": false,
+        "tests": 32
+      }
+    ],
+    "sha256Sums": {
+      "bytes": 12624,
+      "entries": 104,
+      "sha256": "b93005cf4bda4d910829d2f5896f62194078dc5c612aa3a3cede7144bd40b845"
+    },
+    "sourcePinCountNote": {
+      "additionalPinnedReferences": [
+        "saved-menu-comparison-guarded-harness.mjs",
+        "saved-menu-full-fixture-source-02.noindex/saved-menu-full-fixture.mjs",
+        "saved-menu-full-fixture-source-02.noindex/variant.json"
+      ],
+      "assessment": "The publication's 27-row source pin set is the 24-row joint-audit currentOriginals set plus three sourcePins. This is a scope distinction, not a count mismatch.",
+      "jointAuditCurrentOriginals": 24,
+      "publicationCurrentOriginalPins": 27
+    },
+    "supplements": 10
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "checkpoint": ".3.10 partial pure-port evidence publication only",
+    "compatibilityLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+    "producerOrTestRerunByReviewer": false,
+    "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+    "repositoryHead": "e4182bb502ec833aee688a29b04f96f7ce2d81c0",
+    "sourceOrRepositoryChangesByReviewer": false
+  }
+}

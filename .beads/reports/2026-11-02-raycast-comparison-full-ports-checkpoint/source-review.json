@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "kind": "saved-menu-comparison-full-pure-ports-source-review",
+  "reviewDate": "2026-11-02",
+  "scope": {
+    "checkpoint": ".3.10 partial pure full-harness constructor and work-port helper",
+    "reviewBoundary": "The helper and its bounded source-only tests; no full recipe setup or application execution.",
+    "reviewerExecutedCode": false
+  },
+  "reviewReferencesApplied": [
+    {
+      "name": "Code Simplification Reference",
+      "assessment": "The helper reuses the existing guarded control-port adapter and gives the full backend gate a small named boundary. Its option and callable-shape checks are explicit and bounded; no material simplification that preserves the contract was evident."
+    },
+    {
+      "name": "Security and Hardening Reference",
+      "assessment": "The helper treats option records and callbacks as boundary inputs: it requires exact own data fields, rejects proxies/accessors and generator callable shapes, and gates backend calls before invoking business callbacks. This is input hardening for a trusted private helper, not a sandbox or arbitrary-callback containment guarantee."
+    },
+    {
+      "name": "Performance Optimization Reference",
+      "assessment": "No performance improvement is claimed or measured. The helper performs bounded construction-time shape checks and a synchronous owner check per invocation; full-recipe workload cost and timing remain unmeasured and outside this checkpoint."
+    }
+  ],
+  "reviewedSource": {
+    "path": "work/saved-menu-comparison-full-harness.mjs",
+    "bytes": 3435,
+    "sha256": "6b1521b6dbb5e59bfb2d28157c667703d4c2be897f64c0132b18785259b87212",
+    "relevantLines": {
+      "optionCapture": "11-26",
+      "callableShape": "28-32",
+      "backendWorkPorts": "34-57",
+      "constructorOnlyBoundary": "59-67"
+    }
+  },
+  "reviewedTests": [
+    {
+      "path": "work/saved-menu-comparison-full-constructor.test.mjs",
+      "bytes": 653,
+      "sha256": "ccde1a134ec9bb8debb70fa792610f414ffb85754ec71c121def08d659835c1c"
+    },
+    {
+      "path": "work/saved-menu-comparison-full-constructor-boundaries.test.mjs",
+      "bytes": 5020,
+      "sha256": "48119ad342888bef62c15d6703ecca0e2eab61d7322f0f54934ee33782cded5f"
+    },
+    {
+      "path": "work/saved-menu-comparison-full-capture.test.mjs",
+      "bytes": 645,
+      "sha256": "182fbd29c82bdc16ce133d31ad0ccba2f87d68a6586d4d816db4fd4d085d4434"
+    },
+    {
+      "path": "work/saved-menu-comparison-full-work-ports.test.mjs",
+      "bytes": 948,
+      "sha256": "d52683aea1bcf016af51d8882ff321340a4ce9c6928e22df89d5ac6e110456b2"
+    },
+    {
+      "path": "work/saved-menu-comparison-full-work-ports-boundaries.test.mjs",
+      "bytes": 11722,
+      "sha256": "f7d5f88ddb81cade6c966aeaecefce7ae8f716c085c95742910f7f7b7f46ffa5"
+    }
+  ],
+  "aggregateProof": {
+    "root": "work/saved-menu-comparison-full-pure-ports-checkpoint-01.noindex",
+    "frozenJson": {
+      "bytes": 12665,
+      "sha256": "ce82f3670dd178b99c6f2a1414e76b0d9dbe2862ac67796054c4ebb6f7cfb1aa"
+    },
+    "localChecksumManifestSha256": "b948834f04e646a8a753c133c3420d9bf823be2d47a56541acb47a4af6b3887c",
+    "originalToolReturns": {
+      "path": "work/saved-menu-comparison-full-pure-ports-checkpoint-01-originals.json",
+      "bytes": 4828,
+      "sha256": "822e9e1fb58fa906f50edc9c3875baa90935bddcc2f509af25995fd9e821aa63"
+    },
+    "actualRun": {
+      "chunkId": "4a0343",
+      "exitCode": 0,
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "warnings": 0
+    },
+    "reviewerReranProof": false,
+    "flags": {
+      "sourcePreparationOnly": true,
+      "fixtureCreated": false,
+      "fullBuilderImported": false,
+      "nativeAddonLoaded": false,
+      "hostResourcesRead": false,
+      "performanceMeasured": false,
+      "fullGoalComplete": false
+    },
+    "runtime": "Node 24.20.0; test concurrency 4; clean environment; no preload"
+  },
+  "historicalFixedFindings": [
+    {
+      "number": 1,
+      "severity": "P2",
+      "classification": "Fixed private-helper finding; not a product defect",
+      "title": "Declared async digest callback was admitted",
+      "scenario": "The constructor accepted an async digest callback even though this port's contract requires a synchronous callable shape.",
+      "affectedPath": "work/saved-menu-comparison-full-harness.mjs:28-38",
+      "fix": "Callable validation now rejects async functions, including bound async variants, before any callback is invoked.",
+      "actualVerification": {
+        "red": {
+          "chunkId": "5c8329",
+          "exitCode": 1,
+          "tests": 1,
+          "passed": 0,
+          "failed": 1
+        },
+        "green": {
+          "chunkId": "9d432e",
+          "exitCode": 0,
+          "tests": 1,
+          "passed": 1,
+          "failed": 0
+        },
+        "redOriginals": "work/saved-menu-comparison-full-constructor-red-01-originals.json",
+        "greenOriginals": "work/saved-menu-comparison-full-constructor-green-01-originals.json"
+      }
+    },
+    {
+      "number": 2,
+      "severity": "P2",
+      "classification": "Fixed private-helper finding; not a product defect",
+      "title": "Measurement accessor was not rejected at capture",
+      "scenario": "An accessor-valued measure option could pass capture instead of being refused before callback or getter evaluation.",
+      "affectedPath": "work/saved-menu-comparison-full-harness.mjs:11-25",
+      "fix": "The helper snapshots exact own property descriptors and requires data values for each of the three accepted option names.",
+      "actualVerification": {
+        "red": {
+          "chunkId": "6ad204",
+          "exitCode": 1,
+          "tests": 1,
+          "passed": 0,
+          "failed": 1
+        },
+        "green": {
+          "chunkId": "bb158d",
+          "exitCode": 0,
+          "tests": 1,
+          "passed": 1,
+          "failed": 0
+        },
+        "redOriginals": "work/saved-menu-comparison-full-capture-red-01-originals.json",
+        "greenOriginals": "work/saved-menu-comparison-full-capture-green-01-originals.json"
+      }
+    },
+    {
+      "number": 3,
+      "severity": "P2",
+      "classification": "Fixed private-helper finding; not a product defect",
+      "title": "Backend callbacks were not refused before ownership became active",
+      "scenario": "With the owner predicate returning false, digest and measure ports could be called instead of refusing before either business callback ran.",
+      "affectedPath": "work/saved-menu-comparison-full-harness.mjs:41-54",
+      "fix": "Both backend wrappers synchronously validate the owner result and require true before incrementing their counters or invoking the captured callback.",
+      "actualVerification": {
+        "red": {
+          "chunkId": "955f35",
+          "exitCode": 1,
+          "tests": 1,
+          "passed": 0,
+          "failed": 1
+        },
+        "green": {
+          "chunkId": "d8ca8c",
+          "exitCode": 0,
+          "tests": 1,
+          "passed": 1,
+          "failed": 0
+        },
+        "redOriginals": "work/saved-menu-comparison-full-work-ports-red-01-originals.json",
+        "greenOriginals": "work/saved-menu-comparison-full-work-ports-green-01-originals.json"
+      }
+    }
+  ],
+  "findings": {
+    "currentHelperFindings": [],
+    "currentProductFindings": [],
+    "counts": {
+      "currentHelper": 0,
+      "product": 0,
+      "historicalFixedPrivateP2": 3
+    }
+  },
+  "coverageAndLimits": [
+    "The aggregate covers five exact selectors and 18 synthetic pure-helper tests, including own descriptor capture, proxy/accessor refusal, bound generator and async-generator shape refusal, receiver/argument preservation, falsey thrown-value identity, strict synchronous boolean owner admission, and ordinary native Promise rejection observation.",
+    "Digest and measure callback results, Promises, and errors are forwarded unchanged; this checkpoint does not validate arbitrary callback return semantics or prove caller-side Promise handling.",
+    "The constructor intentionally exposes only sourcePreparationOnly and a snapshot. Full setup, full-builder import, lifecycle/disposal, fixture/witness integration, and the full comparison recipe are not implemented or verified here.",
+    "No real fixture, actual application/package import, native addon, host-resource read, timing measurement, benchmark, or GUI/account path was exercised. These remain open for later separately reviewed work."
+  ],
+  "verdict": {
+    "assessment": "No current defect found in this bounded pure helper checkpoint; the pinned aggregate result is 18/18. This is not acceptance of the full harness or .3.10 integration.",
+    "releaseOwnership": true
+  }
+}
