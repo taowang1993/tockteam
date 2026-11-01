@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "task": "tockteam-qwzg.8.13.8.1.9.2.3.11",
+  "reviewKind": "bounded first-setup denial result review",
+  "deniedSetupResultAccepted": true,
+  "fullFixtureLaunchApproved": false,
+  "currentFindings": [],
+  "currentProductFindings": [],
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "reviewedPins": {
+    "repository": {
+      "path": "/Users/taowang/projects/tockteam",
+      "head": "154a16676bdca6363e1913de7ef381c7e51a37c2",
+      "workingTreeClean": true,
+      "product": "e78",
+      "compatibilityLedger": "09957"
+    },
+    "selectedTest": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-04.test.mjs",
+      "bytes": 9344,
+      "sha256": "9fa756bd61fd655dbe311801fd8e46f54af0dad29672e1d53506b4835322d158"
+    },
+    "main": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-harness.mjs",
+      "bytes": 5400,
+      "sha256": "6800104f2f8089a2627b7a6adacac7beaf34abf2ee4474a2c28ed945f6d95dad"
+    },
+    "currentOwner": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15435,
+      "sha256": "855da5c6cd3b55c37763c34df9541910aae405312c5e74fa1421e64bc5ce694e"
+    },
+    "committedPriorOwner": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-comparison-full-source/proof/composition-interface-green/saved-menu-comparison-full-fixture-owner.mjs",
+      "bytes": 15440,
+      "sha256": "80c080ed91e407914886692182e0817fff93dfcc512ac4afe347cc3fb8e5221f",
+      "gitBlob": "7450defc0efa38ed2c783fe01c41d4650a2e8993"
+    },
+    "frozenMetadata": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-03.noindex/frozen.json",
+      "bytes": 13330,
+      "sha256": "3f55134afa55c08dc28fed8f2cf3e845277de9618f5466e52f7e3a3e73c40532"
+    },
+    "inventory": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-03-inventory.json",
+      "bytes": 15879,
+      "sha256": "545abe095a2c3459e1d78403d45d333a2c0617eab14e6f5bfe780d9da1e747dc"
+    },
+    "originalNativeReturns": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-03-originals.json",
+      "bytes": 2532,
+      "sha256": "fa1bfb6054d52716c529c999f0ea0e9a79576f0331b24abecceb32c9b3dfbbfc"
+    },
+    "freezer": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/freeze-saved-menu-comparison-full-setup-admission-03.mjs",
+      "bytes": 17746,
+      "sha256": "6eb009959ddd2212c6c599c5973d81ff064a748f7228f8e9451dcf01a4fdd224"
+    },
+    "executionSpec": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-execution-spec-03.json",
+      "bytes": 20695,
+      "sha256": "4235d863245bbb7166f365f23e498434ef26ff67bed179b25593b6f12277caf4"
+    },
+    "priorReview": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-preexecution-review-01.json",
+      "bytes": 10485,
+      "sha256": "9a8c063843a56fc2d89b8056994b1e01aaf3f56d31debcec5989b427401e794d"
+    },
+    "runtime": {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    "ledger": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json",
+      "bytes": 880735,
+      "sha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257"
+    }
+  },
+  "actualOriginalReturns": {
+    "freezer": {
+      "chunkId": "b3ee33",
+      "exitCode": 0,
+      "outputSummary": "15 pinned source copies, 18 proof leaves; fixtureCreated=false; fullBuilderImported=false; testsInvoked=false."
+    },
+    "externalChecksums": {
+      "chunkId": "f8d6ca",
+      "exitCode": 0,
+      "exactChecks": 24,
+      "outputSummary": "16 local and eight external checksum entries all OK."
+    },
+    "selectedTest": {
+      "chunkId": "f60d58",
+      "exitCode": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "asyncWarnings": 0
+    }
+  },
+  "resultAssessment": {
+    "verdict": "accepted for the six denied first-setup calls only",
+    "sourceDelta": "The current owner is byte-identical to committed owner 80c except sourcePreparationOnly:true was renamed researchArtifact:true; no behavior change.",
+    "outcome": "The test invokes setup six times. Every call rejects at the first ensureCurrent port with the exact injected reason (one Error plus undefined, null, false, zero, and empty string). The inventory reports six first-currentness rejections and zero setup fixture I/O, fixture creation, full builder import, fixture clock, digest, measurement, or performance measurement.",
+    "cleanupAndRestoration": "The test confirms failed-state disposal returns the frozen no-fixture result, concurrent disposal refuses, settled repeat disposal shares Promise/result identity, and the exact intercepted Node core descriptors and named exports are restored/refreshed. No witness was installed on this path; witness restoration is not claimed.",
+    "proofInventory": "The saved inventory enumerates 18 proof leaves and 15 current source originals and records source head 154a16676bdca6363e1913de7ef381c7e51a37c2. Freeze/external/test native returns are retained together in the originals JSON and agree with the frozen counts, checksum output, and one-test TAP result.",
+    "threeReviewPerspectives": {
+      "simplification": "This is one focused test of six denial reasons using the existing control-port and lifetime abstractions; the owner source delta is a static label rename only.",
+      "securityAndHardening": "The saved result exercises the first-side-effect boundary, exact falsy rejection preservation, no-fixture cleanup, and Node-core descriptor restoration under the pinned modules. The result is bounded by the listed guarded APIs and exact Node runtime.",
+      "performance": "The six setup attempts stop at one synchronous injected denial each; no fixture or workload is created and no performance measurement is claimed."
+    },
+    "historicalPrivateFindings": [
+      "The earlier test draft could leave an operation Promise pending while finally restored core guards; the executed v04 test observes and drains ordinary native Promise reactions while guards remain installed.",
+      "An earlier observer draft read a Promise .then property directly; the executed v04 test uses descriptor checks and the captured intrinsic then instead."
+    ],
+    "boundaries": [
+      "No successful setup, physical fixture creation/removal, public TypeScript import, or full-recipe import/invocation was exercised.",
+      "No witness was created, so no witness-restored claim is made.",
+      "Native add-on, actual host-resource sampler, fixture clock, timing, GUI/app/provider, full runtime closure, and full-goal behavior remain unreviewed and unapproved."
+    ]
+  },
+  "taskStatus": {
+    "task311Complete": false,
+    "fullGoalComplete": false,
+    "nextRequired": "Owned checkpoint publication/commit/export; broader comparison task remains open."
+  }
+}

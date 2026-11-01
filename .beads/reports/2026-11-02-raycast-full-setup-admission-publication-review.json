@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "task": "tockteam-qwzg.8.13.8.1.9.2.3.11",
+  "reviewKind": "final finite publication review",
+  "admissionPublicationAccepted": true,
+  "currentFindings": [],
+  "currentProductFindings": [],
+  "referencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ],
+  "fullFixtureLaunchApproved": false,
+  "reportBlankEof": false,
+  "reviewedPins": {
+    "repository": {
+      "path": "/Users/taowang/projects/tockteam",
+      "sourceHead": "154a16676bdca6363e1913de7ef381c7e51a37c2",
+      "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+      "compatibilityLedger": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257"
+    },
+    "archive": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-admission",
+      "files": 37,
+      "artifacts": 35,
+      "proofLeaves": 18,
+      "manifestRows": 36,
+      "evidence": {
+        "bytes": 5369,
+        "sha256": "d2a2280b93d88b3086824784a653c1443ea7758dcb4694522d6579804fe4fa06"
+      },
+      "sha256Sums": {
+        "bytes": 3519,
+        "sha256": "7e33dd6d0f36f0125280bed70b1a776045a339dbee36b6bafd99cc2ce7ff4b26"
+      }
+    },
+    "publicationChecksSidecar": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-11-02-raycast-full-setup-admission-checks.json",
+      "bytes": 110689,
+      "sha256": "1df7685f6a5024c7aa350a7dd7e737554e181d9ad41f163f1cb49652c85864d1",
+      "readMethod": "Bounded O_NOFOLLOW read with full identity checks; retained helper cap not widened."
+    },
+    "originalApiReturns": {
+      "publisher": {
+        "chunkId": "37cb57",
+        "exitCode": 0
+      },
+      "archiveChecksums": {
+        "chunkId": "b8a29f",
+        "exitCode": 0,
+        "rowsOk": 36
+      },
+      "portableVerifier": {
+        "chunkId": "a85ce9",
+        "exitCode": 0,
+        "files": 37,
+        "artifacts": 35,
+        "proofLeaves": 18,
+        "profileOriginalApiReturns": 4,
+        "supportingOriginalApiReturns": 7
+      },
+      "taskProof": {
+        "freezer": {
+          "chunkId": "b3ee33",
+          "exitCode": 0
+        },
+        "proofChecksums": {
+          "chunkId": "f8d6ca",
+          "exitCode": 0,
+          "localRows": 16,
+          "externalRows": 8
+        },
+        "selectedTest": {
+          "chunkId": "f60d58",
+          "exitCode": 0,
+          "tests": 1,
+          "passed": 1
+        },
+        "sourcePostflight": {
+          "chunkId": "163a31",
+          "exitCode": 0
+        }
+      }
+    },
+    "publicationPrograms": {
+      "publisher": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/publish-saved-menu-comparison-full-setup-admission-02.mjs",
+        "bytes": 16252,
+        "sha256": "6c29f648d76f4796c7c04be3bcaf5488f355623dc07f8280ac93c769638b712a"
+      },
+      "portableVerifier": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/verify-saved-menu-comparison-full-setup-admission-02.mjs",
+        "bytes": 17889,
+        "sha256": "7d304087ac4f9f4a2ea14d3239cf261e81e50e9c4976f01433fd29ce49fcb999"
+      },
+      "supplementsRegistry": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-supplements-02.json",
+        "bytes": 7898,
+        "sha256": "38adac3c0e1a42e3535b661b5f1530473c5cd4135e560649363be3dca8b5f977"
+      }
+    },
+    "priorReviews": {
+      "prepublication": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-prepublication-review-01.json",
+        "bytes": 8029,
+        "sha256": "99a0a45d4b7fad0f7547db00ac7f0214c1685dd4f532ebbc993569c623df8f6d"
+      },
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-full-setup-admission-result-review-01.json",
+        "bytes": 7515,
+        "sha256": "6da6c3deeeecbe72690f1cb3cfd45ca0d57a4e14a770506ffafbc431f4042f3a"
+      }
+    }
+  },
+  "publicationAssessment": {
+    "verdict": "Accepted for the finite first-setup denial evidence publication only.",
+    "archiveConsistency": [
+      "Evidence declares 35 artifacts; with evidence.json and SHA256SUMS the archive has 37 files.",
+      "The 36-row archive SHA256SUMS manifest matches the count checked by the saved original checksum result.",
+      "The embedded proof manifests account for 16 local and eight external checksum rows.",
+      "The portable verifier's saved output agrees on 37 files, 35 artifacts, 18 proof leaves, four profile API returns, seven supporting returns, and one passing test."
+    ],
+    "behaviorAndClaims": [
+      "The one test invokes setup six times, with every attempt stopping at the first ensureCurrent denial and preserving the exact injected Error or falsy reason.",
+      "setupInvoked is true, while successfulSetup, fixtureCreated, and fullBuilderImported are false; this is a denial-boundary check, not successful setup or fixture cleanup evidence.",
+      "The owner change from the committed source is the recorded static-label rename from sourcePreparationOnly to researchArtifact; the saved label-diff record and result review classify it as nonbehavioral.",
+      "The archive report and evidence keep full runtime closure, source-origin authentication, cleanup authority, performance, and full-goal claims false."
+    ],
+    "historicalFixedBeforePublication": [
+      "Verifier v01 omitted exact evidence task, product source commit, and finite-admission-accepted assertions. Verifier v02 added all three before any verifier or publisher execution; v01 and its dependent metadata drafts remain inert historical data.",
+      "Earlier private test-harness drafts were refined before the single executed test to observe and drain operation Promises under guards and to inspect ordinary native Promise properties without invoking arbitrary thenable getters. They are not product findings."
+    ],
+    "boundaries": [
+      "This publication does not approve successful setup, the full recipe, physical fixture lifecycle, the native add-on, host sampler, fixture clock, benchmark, GUI/app flow, or full-goal work.",
+      "The saved-file verifier checks internal evidence consistency; copied hashes and saved tool-return objects do not establish source origin or live cleanup authority.",
+      "The owned local commit and export remain pending. Task .3.11 is not complete until those steps pass.",
+      "The parent comparison, performance 735.324 ms target, full 37-group / 131-clause goal, and broader runtime/resource/native gates remain open."
+    ]
+  }
+}
