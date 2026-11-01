@@ -1,0 +1,7 @@
+{
+  "chunk_id": "50b19c",
+  "wall_time_seconds": 0.246114541,
+  "exit_code": 0,
+  "original_token_count": 99,
+  "output": "{\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-ipc-owner-refusal-cycle-01.noindex\",\"sourceFiles\":36,\"admittedSourceFiles\":131,\"admittedPackageFiles\":46,\"admittedAliases\":14,\"externalChecksumEntries\":178,\"frozenBytes\":32945,\"frozenSha256\":\"87ee2fd5496a6eac8a14f15b195f7e13cea1dbc27ed59fbb20858243caacb9ee\",\"testsInvoked\":false,\"fullGoalComplete\":false}\n"
+}

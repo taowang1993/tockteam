@@ -1,0 +1,39 @@
+# Tiny Public Harness Owner Refusal Contract
+
+## Intended Boundary
+
+Prepare one exact run of saved-menu-comparison-harness-ipc-owner-refusal.test.mjs, SHA-256 220c7714021689c2c2cfbdc863b5695c6098db05ca7faac02041dcf49e51d380, at source head 7e2c1e3ccb6014f7ec0077a9606f316eaf97664d. Root has read the entire source and matched the released mode-0600 draft. Its syntax-only check passed. No actual refusal run has occurred.
+
+The common child is 847a9d2157e4c62d7ccd35c4a9c48fc4ea7ddc9adf1b7be9e9412581232daecc; parent helper is 3f48a13e7926896a7b70044794b677990bcb5dbd79e5ee8e5c973b3486bc2593; tiny factory is cbee6636bb9bd05d68c7c440f4c0e9acd778d2c3ca6b6ac38f6aa8c8adcc89d2. The prior adapter draft d0582182 is preserved as inert text. Its drain-status regression was fixed before execution: a repeat client-drain rejection preserves the first failure and the already selected refusal exit code 7. This characterization must not be described as a genuine RED/GREEN cycle.
+
+## Fixture and Refusal Sequence
+
+The parent creates a distinct fresh private checkpoint fixture and seeds its owner through the existing proven helper. Construct the real writer with that original owner digest. Before starting the child, write only the known owner-next.json replacement with exclusive mode 0600, rename it over the parent-owned owner.json, and capture the acknowledged complete prior receipt. This known replacement is the entire deliberate refusal trigger.
+
+Spawn one fresh staged-Node child with a new empty private TMP, captured identity-matched channel release and existing boolean/callback IPC ports. The child creates and seeds its separately owned tiny public fixture with the mutation witness and prior complete receipts, restores FS bindings before parity, and awaits real public-harness parity with explicitly simulated clock/native-hash ports. Reaching the worker's first before-case request requires parity to have fulfilled.
+
+The original parent writer must refuse that first request because its owner digest changed. Require exactly one writer call, zero checkpoint acknowledgements, no continued packet, and the original writer AssertionError retained by identity in the parent drain. The parent sends one identity-matched STOP and retires its native callback. The child observes STOP, retains its first Parent refused progress before acknowledgement error, aborts the client, awaits settled work and completes fixture disposal.
+
+## Required Cleanup Evidence
+
+Require actual child close with code 7 and signal null, no forced signal, one progress-send callback and one child control callback, parentStopObserved true, disconnectObserved false, settled child drain, zero pending control callbacks, and removal of the exact owned listeners. Parent drain is rejected with the original writer error; rejection is a settled retirement state.
+
+The child full harnessContract remains null because the nine case matrix was deliberately interrupted before its first case. Its scalar fixture snapshot must say attempted, acknowledged, ready, sealed, disposed, removed and completePriorReceipt true; workActive false; openMenus zero; removedBytes an observed positive safe integer no larger than one MiB. The witness must report restored true, failed false, and zero open descriptors, file handles and pending operations. Fixture cleanup failure reports must be empty.
+
+The first error report must use canonical base64 for at most 4096 original UTF-8 bytes, with complete observed byte length and matching SHA-256, no truncation for this known short error, and the expected refusal text. Keep this diagnostic separate from the parent writer's original error identity.
+
+The child must remove only its already-receipted root after harness/menu disposal, witness drain/restore, and exact root/parent/content checks. The parent may remove the pinned TMP only after real child close, callback/drain/listener retirement and observed emptiness. The parent's replacement fixture must remain byte-for-byte equal to its prior complete receipt until the outer proven fixture helper removes those known bytes. Preserve unexpected, changed or unquiesced contents; no failure-time inventory grants cleanup authority.
+
+## Source, Runtime, and Result Handling
+
+Use the same fixed staged Node v24.20.0/ABI137 SHA-256 9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a and env-i with HOME preserved, PATH=/usr/bin:/bin, LANG=C, LC_ALL=C, NODE_DISABLE_COMPILE_CACHE=1. No options, preloads, package installation or broad test command. Use exactly --test --test-concurrency=4 and this sole test file. Keep the child twelve-second control deadline, parent fifteen-second real-close bound and thirty-second test deadline.
+
+The new dedicated freezer must bind this test and contract, the current adapter source review, one new refusal launch review, itself and the common work dependencies. Recheck all 130 admitted source files, 46 package files, twelve package roots and fourteen alias identities/targets, with the four exact dependency JSONs preserved as data. Native external checksums cover the same 176 distinct files. Review the effective computed and literal imports before any actual execution; no general runtime closure or package-origin authentication is inferred from inventory counts.
+
+Save the original native freeze, external checksum, actual test and read-only postflight tool-return objects verbatim. Postflight must match current source/copy full identities, dependency pins, runtime/ledger/head, all actual lifecycle diagnostics, and the independently checked child/parent/TMP absences. No saved or retired actor ID may be queried. A failure is preserved and reviewed before any further attempt.
+
+## Remaining Gates
+
+Clock and native-hash observations remain simulated; there is no actual addon, host resource sampling, elapsed-time benchmark or material-gain claim. Extension command bodies remain inert. All seven assessment controls and full-goal audit flags remain false. This finite characterization does not close .3.7, the parent driver, 735.324 ms issue or the full 37-group/131-clause goal with exactly three exclusions and approved extras. Product build/package, GUI, installed app, profile, account, provider, Keychain and human gates remain open.
+
+This source contract requires a fresh all-three-perspective concrete refusal launch review before one actual run. It carries no permission to replay completed producers, touch old unreceipted fixture roots or bypass failed resource floors.

@@ -1,0 +1,27 @@
+# Saved Menu Comparison Harness IPC Owner-Refusal Result Review
+
+## Scope and Verdict
+
+This is a read-only review of the one completed owner-refusal attempt. I applied the code-simplification, security-and-hardening, and performance references. I inspected the exact frozen proof root and the four saved original tool-return objects; I did not rerun a producer, test, freezer, postflight, package, or source module, and I made no actor or OS queries.
+
+**Current confirmed findings: 0. Product findings: 0.** The passing test confirms the expected refusal and cleanup path for this pinned run. It does not make the child’s intentional failure an operational success or complete the nine-case matrix.
+
+## Frozen Inputs and Terminal Results
+
+The proof root is `work/saved-menu-comparison-harness-ipc-owner-refusal-cycle-01.noindex`. It contains 36 frozen source inputs, `frozen.json`, two checksum manifests, and four separate native return objects (43 leaves total). The frozen manifest is 32,945 bytes, SHA-256 `87ee2fd5496a6eac8a14f15b195f7e13cea1dbc27ed59fbb20858243caacb9ee`. It correctly records that execution had not started at freeze time. The local checksum manifest covers 36 sources plus `frozen.json`; the external manifest covers 178 paths, for 215 checksum entries combined.
+
+The four saved original returns all report exit code 0 and no live session: freezer `freeze-exec-result.json` (548 bytes, SHA-256 `1ce1ae285bc2304287c09191db9e6137b7529df08869c598ca35b6fdc513dc1d`), external checks `external-preflight-exec-result.json` (17,212 bytes, SHA-256 `00d04193f3306e8b002f8fd36cd1d40e15b54374ad613ccfcc714768e8ceb436`), test `exec-result.json` (4,866 bytes, SHA-256 `74a5a7093ea6a602471caeb507ab3b2c92103c0c27ee29587be6e2163b747fcd`), and postflight `source-postflight-exec-result.json` (1,202 bytes, SHA-256 `ca2147bc7a8ba722fdf62bcea2396ae9342a3174287124cd08d5675b772ccf66`). The external return reports the local and external checks passing. The actual test return is one test passed, zero failed, skipped, cancelled, or todo; the postflight return is zero and reports all 36 source originals/copies, 131 public-source files, 46 package files, 14 aliases, 12 package roots, runtime, ledger, module-format records, and clean source head matching.
+
+## Refusal and Cleanup Evidence
+
+The test passed while asserting the expected child exit code 7. It confirms one writer call, zero acknowledgements, no continued packet, the original parent-writer `AssertionError`, and strict identity between that error and the rejected parent-drain value. The child reports one progress callback, one control callback, zero pending control callbacks, settled drain, parent STOP observed, no parent disconnect, null summary, no acknowledgement records, and `harnessContract: null`. Its separate bounded failure report is canonical base64, 427 bytes, SHA-256 `df025bdab18665175df816a86f2db00af5d57212702674c2648fc6e687c85da1`, and not truncated. This report captures the child’s STOP error; the parent writer error identity is asserted separately by the primary test.
+
+The saved return reports actual child close with code 7 and no signal, no forced stop, release and STOP callbacks retired, exact owned listeners removed, and the empty private TMP removed. Child fixture state reports the prior complete receipt, readiness/seal/disposal/removal, no active work or open menus, witness restored without failure, and zero open descriptors, file handles, or pending operations. The child fixture’s known receipt covered 115,356 bytes. The parent’s deliberate owner replacement remained a known 72-byte fixture until the outer helper verified it against the captured receipt and removed it. Postflight confirms child, parent, and TMP absences. No failure-time inventory was used as cleanup authority.
+
+## Historical Classification and Limits
+
+1. **Private adapter P2 — fixed before execution.** A superseded drain catch could change a previously selected owner-refusal exit code from 7 to 9. The pinned child preserves the first failure and exit code. This was not a behavioral RED.
+2. **Earlier positive setup failure — separately classified.** The prior attempt failed when Node’s ESM loader passed a file URL to the filesystem witness. It was not a refusal behavior failure. The controlled file-URL RED/GREEN was a fake-port test, not public-harness execution.
+3. **Positive public-harness proof — separate mode.** The earlier accepted positive IPC attempt remains its own one-test result. Together, the two modes provide two passing test runs; neither should be conflated with the synthetic baseline or the earlier setup failure.
+
+For this owner-refusal mode, actual public setup and parity precede the first worker request, but the nine-case matrix is intentionally interrupted before its first case. No controller-count or full-matrix result is claimed for the negative case. Native hashing and clock observations are simulated; there was no native add-on, host-resource sampling, elapsed-time benchmark, or performance conclusion. The source/package hashes establish the reviewed bytes for this run, not package-origin authentication, a complete runtime closure, or protection against arbitrary same-UID activity. The broader comparison and full-goal flags remain false. Publication and owned commit/export are still required before closing the finite .3.7 checkpoint; the larger native, resource, performance, GUI, and full-comparison gates remain open.

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "4ffbaf",
+  "wall_time_seconds": 0.105426417,
+  "exit_code": 0,
+  "original_token_count": 251,
+  "output": "{\"sourceFilesRechecked\":36,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"admittedSourceFilesRechecked\":131,\"admittedPackageFilesRechecked\":46,\"admittedAliasesRechecked\":14,\"admittedPackageRootsRechecked\":12,\"moduleFormatScopeChecksMatched\":true,\"tests\":1,\"pass\":1,\"fail\":0,\"behaviourFailures\":0,\"fixtureSetupFailures\":0,\"actualIpcExercised\":true,\"actualPublicParityBeforeFirstRequest\":true,\"ownerRefusalCharacterized\":true,\"writerErrorIdentityCheckedByPrimaryTest\":true,\"actualNewChildClosed\":true,\"expectedChildExitCode\":7,\"forcedSignals\":0,\"acknowledgementCallbacksRetired\":0,\"stopControlCallbackRetired\":true,\"ownedListenersRemoved\":true,\"parentFixtureAbsences\":1,\"childFixtureAbsences\":1,\"temporaryAbsences\":1,\"removedParentFixtureBytes\":72,\"removedChildFixtureBytes\":115356,\"fixtureBindingsRestored\":true,\"fixturePendingOperations\":0,\"matrixCompleted\":false,\"actualNativeAddonLoaded\":false,\"hostResourcesRead\":false,\"benchmarkClockRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

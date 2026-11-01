@@ -1,0 +1,188 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+assert.equal(process.argv.length, 1)
+assert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))
+assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
+const helperName = 'saved-menu-snapshot-custody-prepare.mjs'
+const helperPath = join(work, helperName)
+const helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'
+const folderIdentity = () => {
+  assert.equal(realpathSync(work), work)
+  const stat = lstatSync(work, { bigint: true })
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)
+  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))
+}
+const bootstrapFolder = folderIdentity()
+function bootstrapHelper() {
+  assert.deepEqual(folderIdentity(), bootstrapFolder)
+  assert.equal(realpathSync(helperPath), helperPath)
+  const before = lstatSync(helperPath, { bigint: true })
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)
+  assert.equal(before.size, 12476n)
+  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  const errors = []
+  try {
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    const buffer = Buffer.alloc(12477)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(fd, buffer, total, buffer.length - total, null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)
+    assert.deepEqual(folderIdentity(), bootstrapFolder)
+  } catch (error) { errors.push(error) }
+  try { closeSync(fd) } catch (error) { errors.push(error) }
+  if (errors.length === 1) throw errors[0]
+  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })
+  return identity
+}
+const helperIdentity = bootstrapHelper()
+const { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)
+assert.deepEqual(bootstrapHelper(), helperIdentity)
+
+
+
+const inputPin={"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-composition-audit-inputs.json","bytes":61219,"sha256":"c794853aa9436f60a7cfe1b2f42f02c2ec55323d8b27fc6134617776cd1cce5e","identity":{"dev":"16777234","ino":"521604068","uid":"501","mode":"33152","size":"61219","mtimeNs":"1793539155985672142","ctimeNs":"1793539155985672142"},"originalApiReturns":8,"producerInvoked":false}
+const inputs=checkedFile(inputPin.path,65536);assert.equal(inputs.sha256,inputPin.sha256);assert.equal(inputs.bytes,inputPin.bytes);assert.deepEqual(inputs.identity,inputPin.identity)
+const config=JSON.parse(inputs.content);assert.equal(config.sourceHead,'70e4c705516661cae72565d2083461ba934a169b');assert.equal(config.cases.length,2)
+const git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})
+const guard=()=>{assert.equal(git(['rev-parse','HEAD']).trim(),config.sourceHead);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')}
+guard()
+const proofFilePins=[],proofRootPins=[],originals=new Map(),caseResults=[]
+let joined=0,sourceFilesRechecked=0,packageFilesRechecked=0
+const recordNames=['freeze-exec-result.json','external-preflight-exec-result.json','exec-result.json','source-postflight-exec-result.json']
+const runtimeBefore=checkedFile(process.execPath,121911744,false)
+assert.equal(runtimeBefore.sha256,'9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a')
+const ledgerPath=join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),ledgerBefore=checkedFile(ledgerPath,1048576,false)
+assert.equal(ledgerBefore.sha256,'09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257')
+for(const selected of config.cases){
+ assert.ok(['positive','owner-refusal'].includes(selected.kind));assert.equal(dirname(selected.root),work)
+ const rootName=basename(selected.root);assert.ok(rootName.endsWith('.noindex'))
+ const frozenFile=checkedFile(join(selected.root,'frozen.json'),65536);assert.equal(frozenFile.sha256,selected.frozenSha256)
+ const frozen=JSON.parse(frozenFile.content);assert.equal(frozen.sourceHead,config.sourceHead);assert.equal(frozen.sources.length,selected.sourceFiles)
+ assert.equal(frozen.productSourceCommit,'e78fb59dd37f3c8fab007af59a57cff6dcfd633f');assert.equal(frozen.fullGoalComplete,false)
+ assert.deepEqual(directoryPin(selected.root,true),frozen.proofRoot);proofRootPins.push({rootName,pin:frozen.proofRoot})
+ assert.equal(new Set(frozen.sources.map(row=>row.name)).size,selected.sourceFiles)
+ const copies=new Map()
+ for(const row of frozen.sources){
+  assert.equal(basename(row.name),row.name);assert.equal(row.originalPath,join(work,row.name))
+  const original=checkedFile(row.originalPath,65536),copy=checkedFile(join(selected.root,row.name),65536)
+  assert.equal(original.bytes,row.bytes);assert.equal(original.sha256,row.sha256);assert.deepEqual(original.identity,row.originalIdentity)
+  assert.equal(copy.bytes,row.bytes);assert.equal(copy.sha256,row.sha256);assert.deepEqual(copy.identity,row.copyIdentity)
+  const prior=originals.get(row.originalPath),current={path:row.originalPath,bytes:row.bytes,sha256:row.sha256,identity:row.originalIdentity}
+  if(prior)assert.deepEqual(current,prior);else originals.set(row.originalPath,current)
+  copies.set(row.name,copy)
+ }
+ assert.deepEqual(selected.records.map(row=>row[0]),recordNames)
+ for(const[name,actual]of selected.records){
+  assert.equal(actual.exit_code,0);assert.equal(Object.hasOwn(actual,'session_id'),false)
+  const saved=checkedFile(join(selected.root,name),65536)
+  assert.ok(saved.content.equals(Buffer.from(JSON.stringify(actual,null,2)+'\n')));joined++
+ }
+ const [freezeReturn,externalReturn,testReturn,postReturn]=selected.records.map(row=>row[1])
+ const freeze=JSON.parse(freezeReturn.output);assert.equal(freeze.root,selected.root);assert.equal(freeze.frozenSha256,frozenFile.sha256);assert.equal(freeze.frozenBytes,frozenFile.bytes);assert.equal(freeze.sourceFiles,selected.sourceFiles);assert.equal(freeze.externalChecksumEntries,178)
+ const publicName='saved-menu-comparison-harness-public-import-checked-v2.json',packageName='saved-menu-comparison-harness-package-import-checked.json'
+ assert.equal(frozen.dependencyAdmission.publicAuditName,publicName);assert.equal(frozen.dependencyAdmission.packageAuditName,packageName)
+ const publicAudit=JSON.parse(copies.get(publicName).content),packageAudit=JSON.parse(copies.get(packageName).content)
+ assert.equal(publicAudit.schemaVersion,2);assert.equal(publicAudit.sourceHead,'7e2c1e3ccb6014f7ec0077a9606f316eaf97664d')
+ assert.equal(publicAudit.files.length,131);assert.equal(publicAudit.runtimeReachablePaths.length,92);assert.equal(packageAudit.files.length,46)
+ assert.equal(packageAudit.sourceHead,'c7498be137acd4165ef904db46d8e3daba71e67b');assert.equal(packageAudit.aliases.length,14);assert.equal(packageAudit.packageRoots.length,12);assert.equal(packageAudit.resolutions.length,51)
+ assert.equal(packageAudit.packageOriginAuthenticationEstablished,false);assert.equal(packageAudit.packageModulesImported,false);assert.ok(packageAudit.agentReportedDeviation.includes('three nonrecursive'))
+ const dependencies=[...publicAudit.files,...packageAudit.files];assert.equal(new Set(dependencies.map(row=>row.path)).size,177)
+ for(const row of dependencies){const current=checkedFile(row.path,1048576,false);assert.equal(current.bytes,row.bytes);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity)}
+ sourceFilesRechecked=publicAudit.files.length;packageFilesRechecked=packageAudit.files.length
+ for(const row of packageAudit.aliases){assert.deepEqual(full(lstatSync(row.path,{bigint:true})),row.identity);assert.equal(realpathSync(row.path),row.canonicalRoot)}
+ for(const row of packageAudit.packageRoots)assert.deepEqual(directoryPin(row.root),row.pin)
+ const formats=frozen.dependencyAdmission.moduleFormatRecords;assert.equal(formats.length,2)
+ for(const record of formats){
+  for(const path of record.absentCandidates)assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+  if(record.nearest){const row=record.nearest,current=checkedFile(row.path,65536);assert.equal(current.bytes,row.bytes);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity);assert.equal(JSON.parse(current.content).type??null,row.type)}
+ }
+ const external=new Map(dependencies.map(row=>[row.path,row.sha256]))
+ for(const row of frozen.externalInputs){const current=checkedFile(row.path,65536);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity);external.set(row.path,row.sha256)}
+ for(const row of formats)if(row.nearest)external.set(row.nearest.path,row.nearest.sha256)
+ assert.equal(external.size,178)
+ const lexical=(a,b)=>a.name<b.name?-1:1
+ const localRows=frozen.sources.map(row=>({name:row.name,sha256:row.sha256})).concat({name:'frozen.json',sha256:frozenFile.sha256}).sort(lexical)
+ const externalRows=[...external].sort(([a],[b])=>a<b?-1:1)
+ const localText=localRows.map(row=>row.sha256+'  '+row.name).join('\n')+'\n'
+ const externalText=externalRows.map(([path,sha])=>sha+'  '+path).join('\n')+'\n'
+ assert.equal(checkedFile(join(selected.root,'SHA256SUMS'),65536).content.toString(),localText)
+ assert.equal(checkedFile(join(selected.root,'EXTERNAL-SHA256SUMS'),65536).content.toString(),externalText)
+ assert.equal(externalReturn.output,localRows.map(row=>row.name+': OK').concat(externalRows.map(([path])=>path+': OK')).join('\n')+'\n')
+ for(const[key,value]of Object.entries({tests:1,pass:1,fail:0,cancelled:0,skipped:0,todo:0}))assert.match(testReturn.output,new RegExp('^ℹ '+key+' '+value+'$','mu'))
+ assert.equal(/Warning:|unhandledRejection|asynchronous activity|IPC actor proof and cleanup failed|Parent progress cleanup failed/iu.test(testReturn.output),false)
+ const post=JSON.parse(postReturn.output)
+ for(const[key,value]of Object.entries({sourceFilesRechecked:selected.sourceFiles,sourceCopyAndOriginalIdentitiesMatched:true,admittedSourceFilesRechecked:131,admittedPackageFilesRechecked:46,admittedAliasesRechecked:14,admittedPackageRootsRechecked:12,moduleFormatScopeChecksMatched:true,tests:1,pass:1,fail:0,behaviourFailures:0,fixtureSetupFailures:0,expectedChildExitCode:selected.expectedChildExitCode,forcedSignals:0,ownedListenersRemoved:true,parentFixtureAbsences:1,childFixtureAbsences:1,temporaryAbsences:1,performanceMeasured:false,fullGoalComplete:false}))assert.equal(post[key],value,key)
+ const events=testReturn.output.split('\n').filter(line=>line.startsWith('ℹ {')).map(line=>JSON.parse(line.slice(2)))
+ assert.deepEqual(events.map(row=>row.event),['progress-ipc-fixture-planned','progress-ipc-fixture-created','progress-ipc-temporary-planned','progress-ipc-actor-cleanup','comparison-harness-ipc-child-output','progress-ipc-fixture-contract','progress-ipc-fixture-cleanup'])
+ const[planned,created,temporary,actor,output,parentContract,cleanup]=events
+ assert.equal(dirname(planned.root),selected.root);assert.match(basename(planned.root),/^tockteam-user-raycast-roster-[a-f0-9-]+\.noindex$/u)
+ assert.equal(created.identity.path,planned.root);assert.equal(created.identity.dev,frozen.proofRoot.dev);assert.equal(created.identity.uid,frozen.proofRoot.uid);assert.equal(created.identity.mode,0o40700)
+ assert.equal(dirname(temporary.path),selected.root);assert.match(basename(temporary.path),/^progress-ipc-tmp-[a-f0-9-]+\.noindex$/u)
+ for(const key of ['closed','temporaryRemoved','releaseCallbackRetired','stopCallbackRetired','listenersRemoved'])assert.equal(actor[key],true)
+ assert.equal(actor.forcedStop,false);assert.equal(actor.temporary,temporary.path);assert.deepEqual(actor.terminal,{code:selected.expectedChildExitCode,signal:null})
+ assert.equal(output.stdoutTruncated,false);assert.equal(output.stderrTruncated,false);assert.equal(output.stderr,'');assert.equal(output.stderrBytes,0)
+ assert.equal(Buffer.byteLength(output.stdout),output.stdoutBytes);assert.ok(output.stdoutBytes>0&&output.stdoutBytes<=32768)
+ const childLines=output.stdout.trim().split('\n');assert.equal(childLines.length,1);const child=JSON.parse(childLines[0])
+ assert.equal(child.pid,actor.pid);assert.equal(child.parentPid,actor.parentPid);assert.ok(Number.isSafeInteger(child.pid)&&child.pid>1&&Number.isSafeInteger(child.parentPid)&&child.parentPid>1&&child.pid!==child.parentPid)
+ for(const key of ['drainSettled','listenerCleanupComplete'])assert.equal(child[key],true)
+ assert.equal(child.controlPending,0);assert.equal(child.disconnectObserved,false);assert.equal(child.fullGoalComplete,false);assert.deepEqual(child.fixtureCleanupFailureReports,[])
+ const state=child.fixtureState
+ for(const key of ['attempted','acknowledged','ready','sealed','disposed','removed','completePriorReceipt'])assert.equal(state[key],true)
+ assert.equal(state.workActive,false);assert.equal(state.openMenus,0);assert.ok(Number.isSafeInteger(state.removedBytes)&&state.removedBytes>0&&state.removedBytes<=1048576)
+ assert.deepEqual(state.witness,{failed:false,restored:true,openDescriptors:0,openFileHandles:0,pendingOperations:0})
+ assert.equal(dirname(state.root),temporary.path);assert.match(basename(state.root),/^tockteam-user-raycast-roster-[a-f0-9-]+\.noindex$/u)
+ let parentBytes
+ if(selected.kind==='positive'){
+  assert.equal(selected.expectedChildExitCode,0);assert.equal(actor.mode,'saved');assert.equal(planned.label,'comparison-harness-ipc-saved')
+  assert.equal(child.success,true);assert.equal(child.parentStopObserved,false);assert.equal(actor.stopControlSent,false);assert.equal(actor.parentDrainStatus,'fulfilled')
+  assert.equal(actor.acknowledgementSends,19);assert.equal(actor.acknowledgementCallbacks,19);assert.equal(child.progressCallbacks,19);assert.equal(child.controlCallbacks,2)
+  assert.deepEqual(child.summary,{requestsAcknowledged:19,lastCheckpointSequence:18});assert.equal(child.failureReport,null)
+  assert.deepEqual(child.harnessContract,{parityCases:3,timedCases:9,restores:12,simulatedControllersClosed:108,sampleEvents:96,manualClockReads:48,fakeNativeCalls:8,harnessDisposed:true,fixtureRemoved:true,nativeAddonLoaded:false,actualHostClockUsed:false,actualHostResourcesRead:false,performanceMeasured:false})
+  assert.equal(child.acknowledgements.length,19);let checkpointBytes=0
+  for(let index=0;index<19;index++){const ack=child.acknowledgements[index];assert.equal(ack.checkpointSequence,index);assert.ok(Number.isSafeInteger(ack.checkpointBytes)&&ack.checkpointBytes>0&&ack.checkpointBytes<=524288);checkpointBytes+=ack.checkpointBytes}
+  parentBytes=checkpointBytes+Buffer.byteLength(JSON.stringify({schemaVersion:1,purpose:'private-parent-progress-ipc',root:planned.root,version:1})+'\n')
+  assert.equal(parentContract.files,20);assert.equal(post.actualPublicHarnessInvoked,true)
+ }else{
+  assert.equal(selected.expectedChildExitCode,7);assert.equal(actor.mode,'owner-changed');assert.equal(planned.label,'comparison-harness-owner-changed')
+  assert.equal(child.success,false);assert.equal(child.parentStopObserved,true);assert.equal(actor.stopControlSent,true);assert.equal(actor.parentDrainStatus,'rejected')
+  assert.equal(actor.acknowledgementSends,0);assert.equal(actor.acknowledgementCallbacks,0);assert.equal(child.progressCallbacks,1);assert.equal(child.controlCallbacks,1)
+  assert.equal(child.summary,null);assert.deepEqual(child.acknowledgements,[]);assert.equal(child.harnessContract,null)
+  const report=child.failureReport;assert.equal(report.encoding,'base64');assert.equal(report.truncated,false)
+  const bytes=Buffer.from(report.prefixBase64,'base64');assert.equal(bytes.toString('base64'),report.prefixBase64);assert.equal(bytes.length,report.bytes);assert.ok(report.bytes>0&&report.bytes<=4096);assert.equal(hash(bytes),report.sha256)
+  assert.ok(bytes.toString('utf8').includes('Parent refused progress before acknowledgement'))
+  parentBytes=Buffer.byteLength(JSON.stringify({schemaVersion:1,purpose:'known-ipc-owner-replacement',version:2})+'\n')
+  assert.equal(parentContract.files,1);assert.equal(post.ownerRefusalCharacterized,true);assert.equal(post.writerErrorIdentityCheckedByPrimaryTest,true);assert.equal(post.matrixCompleted,false)
+ }
+ assert.equal(parentContract.label,planned.label);assert.equal(parentContract.bytes,parentBytes);assert.equal(parentContract.openDescriptors,0);assert.equal(parentContract.pendingOperations,0)
+ for(const key of ['actualWriterExercised','actualTransportExercised','workerProcessCreated'])assert.equal(parentContract[key],true)
+ assert.equal(cleanup.root,planned.root);assert.equal(cleanup.label,planned.label);assert.equal(cleanup.removed,true);assert.equal(cleanup.bytes,parentBytes)
+ assert.equal(post.removedParentFixtureBytes,parentBytes);assert.equal(post.removedChildFixtureBytes,state.removedBytes)
+ for(const path of [planned.root,state.root,temporary.path])assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+ const names=frozen.sources.map(row=>row.name).concat('frozen.json','SHA256SUMS','EXTERNAL-SHA256SUMS',recordNames).sort()
+ assert.equal(names.length,selected.proofFiles);assert.deepEqual(readdirSync(selected.root).sort(),names)
+ for(const name of names){const file=checkedFile(join(selected.root,name),65536);assert.equal(Number(file.identity.mode)&0o777,0o600);proofFilePins.push({rootName,name,bytes:file.bytes,sha256:file.sha256,identity:file.identity})}
+ assert.deepEqual(directoryPin(selected.root,true),frozen.proofRoot)
+ assert.equal(runtimeBefore.sha256,frozen.runtime.sha256);assert.deepEqual(runtimeBefore.identity,frozen.runtime.identity);assert.equal(ledgerBefore.sha256,frozen.ledger.sha256);assert.deepEqual(ledgerBefore.identity,frozen.ledger.identity)
+ caseResults.push({kind:selected.kind,tests:1,pass:1,fail:0,expectedChildExitCode:selected.expectedChildExitCode,acknowledgementCallbacksRetired:actor.acknowledgementCallbacks,removedParentFixtureBytes:parentBytes,removedChildFixtureBytes:state.removedBytes,matrixCompleted:child.harnessContract!==null})
+}
+assert.equal(originals.size,40);assert.equal(proofFilePins.length,85);assert.equal(joined,8)
+for(const row of originals.values()){const current=checkedFile(row.path,65536);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity)}
+for(const row of proofFilePins){const path=join(work,row.rootName,row.name),current=checkedFile(path,65536);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity)}
+const runtimeAfter=checkedFile(process.execPath,121911744,false);assert.equal(runtimeAfter.sha256,runtimeBefore.sha256);assert.deepEqual(runtimeAfter.identity,runtimeBefore.identity)
+const ledgerAfter=checkedFile(ledgerPath,1048576,false);assert.equal(ledgerAfter.sha256,ledgerBefore.sha256);assert.deepEqual(ledgerAfter.identity,ledgerBefore.identity)
+const inputsAfter=checkedFile(inputPin.path,65536);assert.equal(inputsAfter.sha256,inputPin.sha256);assert.deepEqual(inputsAfter.identity,inputPin.identity);guard()
+console.log(JSON.stringify({sourceHead:config.sourceHead,proofFilesRechecked:85,originalApiReturnsJoined:8,currentSourceOriginalsRechecked:originals.size,currentSourceFilesRechecked:sourceFilesRechecked,currentPackageFilesRechecked:packageFilesRechecked,currentPackageAliasesRechecked:14,currentPackageRootsRechecked:12,moduleFormatScopesRechecked:2,tests:2,pass:2,fail:0,behaviourFailures:0,fixtureSetupFailures:0,actualNewComparisonChildrenClosed:2,forcedSignals:0,acknowledgementCallbacksRetired:19,parentFixtureAbsences:2,childFixtureAbsences:2,temporaryAbsences:2,caseResults,producerRerun:false,sourceModulesExecutedByThisAudit:false,hostResourcesRead:false,performanceMeasured:false,originAuthenticationEstablishedByPortableData:false,cleanupAuthorityEstablishedByPortableData:false,proofRootPins,proofFilePins,fullGoalComplete:false}))

@@ -1,0 +1,7 @@
+{
+  "chunk_id": "2ea724",
+  "wall_time_seconds": 0.033698333,
+  "exit_code": 0,
+  "original_token_count": 235,
+  "output": "{\"sourceFilesRechecked\":35,\"sourceCopyAndOriginalIdentitiesMatched\":true,\"admittedSourceFilesRechecked\":131,\"admittedPackageFilesRechecked\":46,\"admittedAliasesRechecked\":14,\"admittedPackageRootsRechecked\":12,\"moduleFormatScopeChecksMatched\":true,\"tests\":1,\"pass\":1,\"fail\":0,\"behaviourFailures\":0,\"fixtureSetupFailures\":0,\"actualIpcExercised\":true,\"actualPublicHarnessInvoked\":true,\"actualNewChildClosed\":true,\"expectedChildExitCode\":0,\"forcedSignals\":0,\"acknowledgementCallbacksRetired\":19,\"ownedListenersRemoved\":true,\"parentFixtureAbsences\":1,\"childFixtureAbsences\":1,\"temporaryAbsences\":1,\"removedParentFixtureBytes\":11054,\"removedChildFixtureBytes\":115356,\"parityCases\":3,\"timedCases\":9,\"restores\":12,\"simulatedControllersClosed\":108,\"sampleEvents\":96,\"manualClockReads\":48,\"fakeNativeCalls\":8,\"actualNativeAddonLoaded\":false,\"hostResourcesRead\":false,\"benchmarkClockRead\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+}

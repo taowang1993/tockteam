@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, fsyncSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const repo = '/Users/taowang/projects/tockteam', work = '/Users/taowang/Documents/Codex/2026-10-31/read/work'
+assert.equal(process.argv.length, 1)
+assert.equal(process.execPath, join(repo, '.stage/node-runtime/bin/node'))
+assert.equal(process.version, 'v24.20.0'); assert.equal(process.versions.modules, '137')
+assert.equal(process.versions.v8, '13.6.233.17-node.53'); assert.deepEqual(process.execArgv, ['--input-type=module'])
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const full = stat => Object.fromEntries(['dev', 'ino', 'uid', 'mode', 'size', 'mtimeNs', 'ctimeNs'].map(key => [key, String(stat[key])]))
+const helperName = 'saved-menu-snapshot-custody-prepare.mjs'
+const helperPath = join(work, helperName)
+const helperSha = 'ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b'
+const folderIdentity = () => {
+  assert.equal(realpathSync(work), work)
+  const stat = lstatSync(work, { bigint: true })
+  assert.ok(stat.isDirectory() && !stat.isSymbolicLink() && stat.uid === BigInt(process.getuid()) && (Number(stat.mode) & 0o022) === 0)
+  return Object.fromEntries(['dev', 'ino', 'uid', 'mode'].map(key => [key, String(stat[key])]))
+}
+const bootstrapFolder = folderIdentity()
+function bootstrapHelper() {
+  assert.deepEqual(folderIdentity(), bootstrapFolder)
+  assert.equal(realpathSync(helperPath), helperPath)
+  const before = lstatSync(helperPath, { bigint: true })
+  assert.ok(before.isFile() && !before.isSymbolicLink() && before.uid === BigInt(process.getuid()) && (Number(before.mode) & 0o022) === 0)
+  assert.equal(before.size, 12476n)
+  const identity = full(before), fd = openSync(helperPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  const errors = []
+  try {
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    const buffer = Buffer.alloc(12477)
+    let total = 0
+    while (total < buffer.length) {
+      const count = readSync(fd, buffer, total, buffer.length - total, null)
+      if (count === 0) break
+      total += count
+    }
+    assert.equal(total, 12476); assert.equal(hash(buffer.subarray(0, total)), helperSha)
+    assert.deepEqual(full(fstatSync(fd, { bigint: true })), identity)
+    assert.deepEqual(full(lstatSync(helperPath, { bigint: true })), identity)
+    assert.deepEqual(folderIdentity(), bootstrapFolder)
+  } catch (error) { errors.push(error) }
+  try { closeSync(fd) } catch (error) { errors.push(error) }
+  if (errors.length === 1) throw errors[0]
+  if (errors.length > 1) throw new AggregateError(errors, 'Helper preflight and close failed', { cause: errors[0] })
+  return identity
+}
+const helperIdentity = bootstrapHelper()
+const { checkedFile, directoryPin } = await import(pathToFileURL(helperPath).href)
+assert.deepEqual(bootstrapHelper(), helperIdentity)
+
+
+const config={"prior":{"root":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-ipc-cycle-01-green.noindex","sourceFiles":34,"admittedSourceFiles":130,"admittedPackageFiles":46,"admittedAliases":14,"externalChecksumEntries":176,"frozenBytes":29787,"frozenSha256":"88f239c9f811a5797c05b9cc514a2bb0b8239ac54e4660e9faa36ba95fe84bc0","testsInvoked":false,"fullGoalComplete":false},"controlledGreen":{"root":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-readonly-url-cycle-01-green.noindex","sourceFiles":8,"frozenBytes":9137,"frozenSha256":"7d1de6299bb7a93c5cd489709f05cf8ec24f9f2e4b4de748d7a24ac95a80e5e1","testsInvoked":false,"fullGoalComplete":false},"currentPins":[{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-ipc-green-02-contract.md","bytes":9012,"sha256":"afda18abbedc98ad0daffc9418a6c67859544764f17b19077be37143a04a2d28","identity":{"dev":"16777234","ino":"521601598","uid":"501","mode":"33152","size":"9012","mtimeNs":"1793536904287851188","ctimeNs":"1793536904287851188"}},{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-ipc-adapter-source-review-02.md","bytes":5983,"sha256":"0b02efe8dff83285f9d1fe3246dad7f147aa7ff120265ad4e24009a9ceb465b1","identity":{"dev":"16777234","ino":"521601771","uid":"501","mode":"33152","size":"5983","mtimeNs":"1793537263899865325","ctimeNs":"1793537263899865325"}},{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/freeze-saved-menu-comparison-harness-ipc-green-02-proof.mjs","bytes":17416,"sha256":"9dc86773d54b11d24956fddb1b71f23382d6a618418653f13a7e52966d754819","identity":{"dev":"16777234","ino":"521601959","uid":"501","mode":"33152","size":"17416","mtimeNs":"1793537369927546783","ctimeNs":"1793537369927546783"}},{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-public-import-checked-v2.json","bytes":50616,"sha256":"27eb4486968464b3104bda866944d66aa7dbcea7c021993ea6f67009d41a61ea","identity":{"dev":"16777234","ino":"521600068","uid":"501","mode":"33152","size":"50616","mtimeNs":"1793535783490637634","ctimeNs":"1793535783490637634"}},{"path":"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-harness-ipc-green-02-postflight-template.txt","bytes":13420,"sha256":"09f1b7e21405b8d4e9d603e69723817ac533f5d59e7d7e9df846a45f8cb99cb0","identity":{"dev":"16777234","ino":"521601746","uid":"501","mode":"33152","size":"13420","mtimeNs":"1793537214235913834","ctimeNs":"1793537214235913834"}}],"moduleFormatRecords":[{"label":"repository public TypeScript","start":"/Users/taowang/projects/tockteam/src","nearest":{"path":"/Users/taowang/projects/tockteam/package.json","bytes":12397,"sha256":"e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318","identity":{"dev":"16777234","ino":"443833219","uid":"501","mode":"33188","size":"12397","mtimeNs":"1792803285091196058","ctimeNs":"1792803285091196058"},"type":"module"},"absentCandidates":["/Users/taowang/projects/tockteam/src/package.json"]},{"label":"future emitted private TypeScript","start":"/Users/taowang/Documents/Codex/2026-10-31/read/work","nearest":null,"absentCandidates":["/Users/taowang/Documents/Codex/2026-10-31/read/work/package.json","/Users/taowang/Documents/Codex/2026-10-31/read/package.json","/Users/taowang/Documents/Codex/2026-10-31/package.json","/Users/taowang/Documents/Codex/package.json","/Users/taowang/Documents/package.json","/Users/taowang/package.json","/Users/package.json","/package.json"]}]}
+
+const git=args=>execFileSync('/usr/bin/git',args,{cwd:repo,encoding:'utf8',timeout:5000,maxBuffer:1048576,env:{HOME:process.env.HOME,PATH:'/usr/bin:/bin',LANG:'C',LC_ALL:'C'}})
+const head='70e4c705516661cae72565d2083461ba934a169b'
+assert.equal(git(['rev-parse','HEAD']).trim(),head);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')
+const oldFile=checkedFile(join(config.prior.root,'frozen.json'),65536);assert.equal(oldFile.sha256,config.prior.frozenSha256)
+const old=JSON.parse(oldFile.content),greenFile=checkedFile(join(config.controlledGreen.root,'frozen.json'),65536)
+assert.equal(greenFile.sha256,config.controlledGreen.frozenSha256);const green=JSON.parse(greenFile.content)
+assert.equal(old.sources.length,34);assert.equal(green.sources.length,8)
+const files=[]
+function check(row){
+ const current=checkedFile(row.path,1048576,false)
+ assert.equal(current.bytes,row.bytes);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity)
+ const pin={path:row.path,bytes:current.bytes,sha256:current.sha256,identity:current.identity};files.push(pin);return pin
+}
+const superseded=new Set(['saved-menu-comparison-harness-ipc-green-contract.md','saved-menu-comparison-harness-ipc-adapter-source-review.md','saved-menu-comparison-harness-ipc-launch-review-02.md','freeze-saved-menu-comparison-harness-ipc-green-proof.mjs','saved-menu-comparison-harness-public-import-inventory.json','saved-menu-comparison-harness-public-import-checked.json'])
+for(const row of old.sources){
+ if(superseded.has(row.name))continue
+ const expected=row.name==='saved-menu-fixture-mutation-witness.mjs'?green.sources.find(x=>x.name===row.name):row
+ assert.ok(expected)
+ check({path:expected.originalPath,bytes:expected.bytes,sha256:expected.sha256,identity:expected.originalIdentity})
+}
+assert.equal(files.length,28)
+const normalizer=green.sources.find(row=>row.name==='saved-menu-readonly-file-url.mjs');assert.ok(normalizer)
+check({path:normalizer.originalPath,bytes:normalizer.bytes,sha256:normalizer.sha256,identity:normalizer.originalIdentity})
+for(const row of config.currentPins)check(row)
+const publicInput=config.currentPins.find(row=>row.path.endsWith('/saved-menu-comparison-harness-public-import-checked-v2.json'))
+const publicAudit=JSON.parse(checkedFile(publicInput.path,65536).content);check(publicAudit.inventory)
+assert.equal(files.length,35);assert.equal(new Set(files.map(row=>row.path)).size,35)
+assert.equal(publicAudit.sourceHead,'7e2c1e3ccb6014f7ec0077a9606f316eaf97664d')
+assert.equal(publicAudit.schemaVersion,2);assert.equal(publicAudit.files.length,131);assert.equal(publicAudit.runtimeReachablePaths.length,92)
+const packageInput=publicAudit.installedPackageSourceAudit,packageFile=checkedFile(packageInput.path,65536)
+assert.equal(packageFile.sha256,packageInput.sha256);assert.deepEqual(packageFile.identity,packageInput.identity)
+const packageAudit=JSON.parse(packageFile.content);assert.equal(packageAudit.sourceHead,'c7498be137acd4165ef904db46d8e3daba71e67b')
+assert.equal(packageAudit.files.length,46);assert.equal(packageAudit.aliases.length,14);assert.equal(packageAudit.packageRoots.length,12)
+for(const row of [...publicAudit.files,...packageAudit.files]){
+ const current=checkedFile(row.path,1048576,false);assert.equal(current.bytes,row.bytes);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity)
+}
+for(const row of packageAudit.aliases){assert.deepEqual(full(lstatSync(row.path,{bigint:true})),row.identity);assert.equal(realpathSync(row.path),row.canonicalRoot)}
+for(const row of packageAudit.packageRoots)assert.deepEqual(directoryPin(row.root),row.pin)
+for(const record of config.moduleFormatRecords){
+ for(const path of record.absentCandidates)assert.throws(()=>lstatSync(path),{code:'ENOENT'})
+ if(record.nearest){const row=record.nearest,current=checkedFile(row.path,65536);assert.equal(current.bytes,row.bytes);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity);assert.equal(JSON.parse(current.content).type??null,row.type)}
+}
+const runtime=checkedFile(process.execPath,121911744,false);assert.equal(runtime.sha256,old.runtime.sha256);assert.deepEqual(runtime.identity,old.runtime.identity)
+const ledger=checkedFile(join(repo,'.beads/reports/2026-11-01-raycast-full-parallel-hash-attempt/compatibility-ledger.json'),1048576,false)
+assert.equal(ledger.sha256,old.ledger.sha256);assert.deepEqual(ledger.identity,old.ledger.identity)
+const root=join(work,'saved-menu-comparison-harness-ipc-cycle-02-green.noindex'),launchPath=join(work,'saved-menu-comparison-harness-ipc-launch-review-03.md')
+assert.throws(()=>lstatSync(root),{code:'ENOENT'});assert.throws(()=>lstatSync(launchPath),{code:'ENOENT'})
+for(const row of files){const current=checkedFile(row.path,1048576,false);assert.equal(current.sha256,row.sha256);assert.deepEqual(current.identity,row.identity)}
+assert.equal(git(['rev-parse','HEAD']).trim(),head);assert.equal(git(['status','--porcelain=v1','-z','--untracked-files=all']),'')
+console.log(JSON.stringify({head,root,files,filesPinnedBeforeLaunchReview:34,postflightTemplatePinned:true,sourceDependenciesRechecked:131,packageFilesRechecked:46,packageAliasesRechecked:14,packageRootsRechecked:12,runtime:{path:process.execPath,bytes:runtime.bytes,sha256:runtime.sha256,identity:runtime.identity},ledgerSha256:ledger.sha256,freshProofRootAbsent:true,launchReviewAbsent:true,sourceModulesExecuted:false,producerInvoked:false,fullGoalComplete:false}))
