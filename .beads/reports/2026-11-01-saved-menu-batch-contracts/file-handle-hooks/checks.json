@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite setup-only per-FileHandle method binding installation and restoration",
+  "sourceHead": "f486728f8bde80b7cb70c053bc7b67e0f09693e3",
+  "productSourceCommit": "e78fb59dd37f3c8fab007af59a57cff6dcfd633f",
+  "compatibilityLedgerSha256": "09957d93a0020a88510b35d7518394b6290d77fea6c99e8d938bfa92aa3e1257",
+  "inventory": {
+    "sha256": "fc18f24909b20b33d344d4a4061dbf5450552dd77bc83b1e88951e4e47388162",
+    "bytes": 32011,
+    "sourceTotals": {
+      "rootCount": 3,
+      "rootFileCount": 19,
+      "extraFileCount": 1,
+      "fileCount": 20,
+      "bytes": 101492
+    },
+    "pinsSha256": "a7b703a370ec458db6fb32d755917f88c7e1c629d63007047ec4931427788b11"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/exec-result.json",
+      "bytes": 1853,
+      "sha256": "990d771e70b7cc45c0e26fffb3a293c2d784405eb0291fc27d0fd6aeed2f4e1c",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/external-preflight-exec-result.json",
+      "bytes": 827,
+      "sha256": "e1488d0f4936fe9b3508bb35c0dac6a022ba50f6045eebff57d98758602de196",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/freeze-exec-result.json",
+      "bytes": 746,
+      "sha256": "0fc6e28bf12727b4d20766799a8f96b547fa9fb219334987a3516b880c302dea",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/frozen.json",
+      "bytes": 3171,
+      "sha256": "a4f9069dc028e88c88e14e7b394f1915373021fbb326cde25a864eaccd43de38",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 342,
+      "sha256": "aa31e3e9e03bdf6491897e0d499d8a0d6cc8a28f671565e7658bb5d517cdd51e",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.test.mjs",
+      "bytes": 11283,
+      "sha256": "a66b85ecbd41672a30be0c0ff57c08c93150eba8d6d0fe5b256db1d1faff0764",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/exec-result.json",
+      "bytes": 1112,
+      "sha256": "c6bb3d1d5d1c7aa72e44ae415ad3671ffe66be596e21f711eb9e9d439b2e62c6",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/external-preflight-exec-result.json",
+      "bytes": 833,
+      "sha256": "eaeb133f079ed3c3d425c46b5502d87d7eff009346ca0749e9df8e90311f1806",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/freeze-exec-result.json",
+      "bytes": 752,
+      "sha256": "0d77dbad5e7457472580037784a12c669a96addb1478209b5ea77da07021fe8b",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/frozen.json",
+      "bytes": 3179,
+      "sha256": "6a2d8d6eac7925a47e0a64fb5d776fedc1b078bbfedd452fd69182f7b6f0fd88",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/saved-menu-fixture-file-handle-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/saved-menu-fixture-file-handle-hooks.test.mjs",
+      "bytes": 11283,
+      "sha256": "a66b85ecbd41672a30be0c0ff57c08c93150eba8d6d0fe5b256db1d1faff0764",
+      "source": "saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/saved-menu-fixture-file-handle-hooks.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/exec-result.json",
+      "bytes": 1714,
+      "sha256": "ccb875a0b505870882d857c8220b98c69a52b2f5b20d4b99f31269b6ce667eb2",
+      "source": "saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/external-preflight-exec-result.json",
+      "bytes": 1006,
+      "sha256": "abb10250acbcfe26c57c9e84f10c218bfa59dbf17dcc384c21bd3937416d57f2",
+      "source": "saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/external-preflight-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/freeze-exec-result.json",
+      "bytes": 749,
+      "sha256": "78f2f5876104795079ea7cd7fc84a5aa6ef043a7447fa1845290dd000ad49c82",
+      "source": "saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/freeze-exec-result.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/frozen.json",
+      "bytes": 3816,
+      "sha256": "11e533ee566cfe456812683c69b4e4a36710832cde49e6d98806ec9fa93a544c",
+      "source": "saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/frozen.json"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks-boundaries.test.mjs",
+      "bytes": 18521,
+      "sha256": "1591014a730b2b7002fe1e995853fbb3953b1895f3751a127e9064c58367f127",
+      "source": "saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks-boundaries.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909",
+      "source": "saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks.test.mjs",
+      "bytes": 11283,
+      "sha256": "a66b85ecbd41672a30be0c0ff57c08c93150eba8d6d0fe5b256db1d1faff0764",
+      "source": "saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks.test.mjs"
+    },
+    {
+      "path": "artifacts/saved-menu-fixture-file-handle-hooks-boundaries-draft-01.test.mjs",
+      "bytes": 16686,
+      "sha256": "b4050c066cfd27c2286917133f2f92a367793aadf55b7723584a1aec5e7bd87b",
+      "source": "saved-menu-fixture-file-handle-hooks-boundaries-draft-01.test.mjs"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 32011,
+      "sha256": "fc18f24909b20b33d344d4a4061dbf5450552dd77bc83b1e88951e4e47388162",
+      "source": "saved-menu-fixture-file-handle-hooks-inventory-01.json"
+    },
+    {
+      "path": "report.md",
+      "bytes": 6625,
+      "sha256": "67dfa318bee59afb04ab73d18260a73b8ca46ed5f1c612a143ae9ce28b47fae9",
+      "source": "saved-menu-fixture-file-handle-hooks-report.md"
+    },
+    {
+      "path": "reviews/file-handle-hooks-review.md",
+      "bytes": 6597,
+      "sha256": "2d1fead07677103592d3c980ca97946acfbdc64a29b6f3ce37a6de1993ef407a",
+      "source": "saved-menu-fixture-file-handle-hooks-review.md"
+    },
+    {
+      "path": "reviews/fixture-write-map.md",
+      "bytes": 15693,
+      "sha256": "15b4cfa7430bb28208bcd1fe4f0d292c036de897cfa65cd7eaad4dad3dfc5b51",
+      "source": "saved-menu-comparison-fixture-writes-review.md"
+    },
+    {
+      "path": "origin-verification.json",
+      "bytes": 23986,
+      "sha256": "78d9ee2714eceb21a3adac29ad7818f36d6ebe53e265afade8365fa1f0032910",
+      "source": "saved-menu-fixture-file-handle-hooks-origin-verification.json"
+    },
+    {
+      "path": "tools/archive-file-handle-hooks.mjs",
+      "bytes": 11425,
+      "sha256": "36df3484fffecda207c556ede21722fe91d0f2b1cfa7fded69ccc42f4b93b2f5",
+      "source": "archive-saved-menu-fixture-file-handle-hooks.mjs"
+    },
+    {
+      "path": "tools/evidence-io-helper.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "source": "saved-menu-snapshot-custody-prepare.mjs"
+    }
+  ],
+  "finalFocusedRun": {
+    "chunk": "394d96",
+    "exitCode": 0,
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "perHandleCoverage": {
+    "methodNames": [
+      "writeFile",
+      "sync",
+      "close"
+    ],
+    "actualMethodCalls": 4,
+    "fixtureBytes": 38,
+    "inheritedOwnShadowsRemoved": 2,
+    "originalOwnCloseRestored": true,
+    "globalPrototypePatchedByManager": false
+  },
+  "origin": {
+    "originalApiReturnsJoined": 9,
+    "sourceFiles": 20,
+    "sourceBytes": 101492,
+    "fixtureRootsAbsent": 3,
+    "verifierChunk": "e29255"
+  },
+  "historicalFindings": {
+    "privateTestDraftConfirmed": 2,
+    "fixed": 2,
+    "current": 0,
+    "product": 0
+  },
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "completeMutationWitnessImplemented": false,
+  "fileHandleInspectedReadOnly": true,
+  "fileHandleHooksInstalled": true,
+  "fullBuilderImported": false,
+  "fullBuilderInvoked": false,
+  "actualNativeAddonLoaded": false,
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "largeLaunchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

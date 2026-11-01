@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite setup-only per-FileHandle method binding manager checkpoint; no complete filesystem mutation witness or full-goal acceptance.",
+  "sourceHead": "f486728f8bde80b7cb70c053bc7b67e0f09693e3",
+  "archive": {
+    "relative": ".beads/reports/2026-11-01-saved-menu-batch-contracts/file-handle-hooks",
+    "artifacts": 27,
+    "files": 29,
+    "artifactBytes": 210305,
+    "checksSha256": "dffeedf521f0fe6322ca1ca3bfd62516cbba17943433e028cfc62f7dd1be70b6",
+    "sumsSha256": "8ea4a222c859942b0fc682ed10d98676d55262ee261bebc0dd3f694fce6a71fc"
+  },
+  "portableVerifier": {
+    "relative": ".beads/reports/2026-11-01-saved-menu-batch-contracts/file-handle-hooks.verify.mjs",
+    "sha256": "622c8c0903af397634106addd10d792f0a3e5743a2c7de620dfa673bf40f3da6",
+    "bytes": 9635,
+    "readOnly": true,
+    "executesSavedTests": false
+  },
+  "finalGate": {
+    "chunk": "394d96",
+    "exitCode": 0,
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "review": {
+    "referencesApplied": [
+      "Code Simplification",
+      "Security and Hardening",
+      "Performance Optimization"
+    ],
+    "independentNoteSha256": "2d1fead07677103592d3c980ca97946acfbdc64a29b6f3ce37a6de1993ef407a",
+    "currentFindings": 0,
+    "productFindings": 0,
+    "historicalTestDraftFindings": 2,
+    "fixed": 2,
+    "rootArchiveAndPortableVerifierReviewed": true
+  },
+  "actualReceipts": [
+    [
+      "origin-preserved",
+      {
+        "chunk_id": "ba670d",
+        "wall_time_seconds": 0.000005292,
+        "exit_code": 0,
+        "original_token_count": 54,
+        "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks-origin-verification.json\",\"bytes\":23986,\"sha256\":\"78d9ee2714eceb21a3adac29ad7818f36d6ebe53e265afade8365fa1f0032910\"}\n"
+      }
+    ],
+    [
+      "archiver-created",
+      {
+        "chunk_id": "af2077",
+        "wall_time_seconds": 0.000006167,
+        "exit_code": 0,
+        "original_token_count": 51,
+        "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/archive-saved-menu-fixture-file-handle-hooks.mjs\",\"bytes\":11425,\"sha256\":\"36df3484fffecda207c556ede21722fe91d0f2b1cfa7fded69ccc42f4b93b2f5\"}\n"
+      }
+    ],
+    [
+      "archiver-syntax",
+      {
+        "chunk_id": "3586a3",
+        "wall_time_seconds": 0.000005583,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    ],
+    [
+      "archive-external-preflight",
+      {
+        "chunk_id": "0b25bf",
+        "wall_time_seconds": 0.100451375,
+        "exit_code": 0,
+        "original_token_count": 202,
+        "output": "/Users/taowang/Documents/Codex/2026-10-31/read/work/archive-saved-menu-fixture-file-handle-hooks.mjs: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks-inventory-01.json: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks-report.md: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks-review.md: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-fixture-file-handle-hooks-origin-verification.json: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs: OK\n/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-fixture-writes-review.md: OK\n/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node: OK\n"
+      }
+    ],
+    [
+      "archive-execution",
+      {
+        "chunk_id": "b323a0",
+        "wall_time_seconds": 0.116627583,
+        "exit_code": 0,
+        "original_token_count": 90,
+        "output": "{\"destination\":\"/Users/taowang/projects/tockteam/.beads/reports/2026-11-01-saved-menu-batch-contracts/file-handle-hooks\",\"artifacts\":27,\"files\":29,\"artifactBytes\":210305,\"checksSha256\":\"dffeedf521f0fe6322ca1ca3bfd62516cbba17943433e028cfc62f7dd1be70b6\",\"sumsSha256\":\"8ea4a222c859942b0fc682ed10d98676d55262ee261bebc0dd3f694fce6a71fc\",\"fullGoalComplete\":false}\n"
+      }
+    ],
+    [
+      "archive-checksum",
+      {
+        "chunk_id": "8c96e3",
+        "wall_time_seconds": 0.000005458,
+        "exit_code": 0,
+        "original_token_count": 584,
+        "output": "artifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks-boundaries.test.mjs: OK\nartifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks.mjs: OK\nartifacts/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks.test.mjs: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/saved-menu-fixture-file-handle-hooks.mjs: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/saved-menu-fixture-file-handle-hooks.test.mjs: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/exec-result.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/external-preflight-exec-result.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/freeze-exec-result.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/frozen.json: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.mjs: OK\nartifacts/saved-menu-comparison-file-handle-hooks-cycle-01-red.noindex/saved-menu-fixture-file-handle-hooks.test.mjs: OK\nartifacts/saved-menu-fixture-file-handle-hooks-boundaries-draft-01.test.mjs: OK\nchecks.json: OK\ninventory.json: OK\norigin-verification.json: OK\nreport.md: OK\nreviews/file-handle-hooks-review.md: OK\nreviews/fixture-write-map.md: OK\ntools/archive-file-handle-hooks.mjs: OK\ntools/evidence-io-helper.mjs: OK\n"
+      }
+    ],
+    [
+      "portable-verifier-created",
+      {
+        "chunk_id": "e50b6b",
+        "wall_time_seconds": 0.000006166,
+        "exit_code": 0,
+        "original_token_count": 50,
+        "output": "{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/verify-saved-menu-fixture-file-handle-hooks.mjs\",\"bytes\":9635,\"sha256\":\"622c8c0903af397634106addd10d792f0a3e5743a2c7de620dfa673bf40f3da6\"}\n"
+      }
+    ],
+    [
+      "portable-verifier-syntax",
+      {
+        "chunk_id": "25681f",
+        "wall_time_seconds": 0.000005791,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    ],
+    [
+      "portable-verifier-execution",
+      {
+        "chunk_id": "a2491e",
+        "wall_time_seconds": 0.0000055,
+        "exit_code": 0,
+        "original_token_count": 90,
+        "output": "{\"verifiedArtifacts\":27,\"verifiedFiles\":29,\"artifactBytes\":210305,\"sourcePins\":20,\"originalApiReturnsJoined\":9,\"finalTests\":7,\"finalPass\":7,\"requiresExternalExecutionOriginAuthentication\":true,\"requiresSeparateCustodyValidation\":true,\"fullBuilderInvoked\":false,\"completeMutationWitnessImplemented\":false,\"performanceMeasured\":false,\"fullGoalComplete\":false}\n"
+      }
+    ]
+  ],
+  "requiresExternalExecutionOriginAuthentication": true,
+  "requiresSeparateCustodyValidation": true,
+  "completeMutationWitnessImplemented": false,
+  "fileHandleHooksExercised": true,
+  "actualNativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceMeasured": false,
+  "materialGainEvaluated": false,
+  "largeLaunchApproved": false,
+  "requirementAuditComplete": false,
+  "fullGoalComplete": false
+}

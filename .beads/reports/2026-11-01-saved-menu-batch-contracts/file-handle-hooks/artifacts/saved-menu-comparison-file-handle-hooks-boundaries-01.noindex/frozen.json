@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "kind": "comparison-file-handle-method-ownership-boundaries",
+  "scope": "Actual per-FileHandle method binding/restore and ownership boundaries: small38Bworkfile plus closed read-only directoryhandles. Controlled in-process own/prototype fault injection restored; no general mutation witness/public setup/fullbuilder/addon/resources/performance.",
+  "creator": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex",
+    "dev": 16777234,
+    "ino": 521546952,
+    "uid": 501,
+    "mode": 16832
+  },
+  "sources": [
+    {
+      "name": "saved-menu-fixture-file-handle-hooks.mjs",
+      "bytes": 6168,
+      "sha256": "b41082dbea8cce1aeeabeb42272e15076e9818450c8fb4523bbf2ab877943909",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521546003",
+        "uid": "501",
+        "mode": "33152",
+        "size": "6168",
+        "mtimeNs": "1793502105102853049",
+        "ctimeNs": "1793502105102853049"
+      }
+    },
+    {
+      "name": "saved-menu-fixture-file-handle-hooks.test.mjs",
+      "bytes": 11283,
+      "sha256": "a66b85ecbd41672a30be0c0ff57c08c93150eba8d6d0fe5b256db1d1faff0764",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521546170",
+        "uid": "501",
+        "mode": "33188",
+        "size": "11283",
+        "mtimeNs": "1793502022937064008",
+        "ctimeNs": "1793502022937064008"
+      }
+    },
+    {
+      "name": "saved-menu-fixture-file-handle-hooks-boundaries.test.mjs",
+      "bytes": 18521,
+      "sha256": "1591014a730b2b7002fe1e995853fbb3953b1895f3751a127e9064c58367f127",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521546730",
+        "uid": "501",
+        "mode": "33188",
+        "size": "18521",
+        "mtimeNs": "1793502301679899937",
+        "ctimeNs": "1793502301679899937"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-roster-saved-state.mjs",
+      "bytes": 13545,
+      "sha256": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "identity": {
+        "dev": "16777234",
+        "ino": "516805479",
+        "uid": "501",
+        "mode": "33188",
+        "size": "13545",
+        "mtimeNs": "1793323895716057435",
+        "ctimeNs": "1793323895716057435"
+      }
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-snapshot-custody-prepare.mjs",
+      "bytes": 12476,
+      "sha256": "ad7f9a096e7fef4aa9c1aed86ddfbf6794ad9e846bb6c5ff86f077592d784e3b",
+      "identity": {
+        "dev": "16777234",
+        "ino": "521498467",
+        "uid": "501",
+        "mode": "33188",
+        "size": "12476",
+        "mtimeNs": "1793488642937336115",
+        "ctimeNs": "1793488642937336115"
+      }
+    }
+  ],
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "identity": {
+      "dev": "16777234",
+      "ino": "469485738",
+      "uid": "501",
+      "mode": "33261",
+      "size": "121911744",
+      "mtimeNs": "1787733929000000000",
+      "ctimeNs": "1792374337724547415"
+    }
+  },
+  "testSelectors": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks-boundaries.test.mjs",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-file-handle-hooks-boundaries-01.noindex/saved-menu-fixture-file-handle-hooks.test.mjs"
+  ],
+  "actualHostClockRead": false,
+  "actualHostResourcesRead": false,
+  "nativeAddonLoaded": false,
+  "largeFixtureCreated": false,
+  "performanceComparisonRun": false,
+  "fullGoalComplete": false
+}

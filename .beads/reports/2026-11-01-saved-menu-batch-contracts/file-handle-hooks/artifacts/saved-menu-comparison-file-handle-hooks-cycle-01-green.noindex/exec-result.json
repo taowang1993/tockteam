@@ -1,0 +1,7 @@
+{
+  "chunk_id": "c81313",
+  "wall_time_seconds": 0.000006458,
+  "exit_code": 0,
+  "original_token_count": 232,
+  "output": "✔ fixture FileHandle hooks shadow, forward, and restore one actual handle (7.934084ms)\nℹ {\"event\":\"file-handle-hooks-fixture-planned\",\"root\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/tockteam-user-raycast-roster-1888549a-407f-4ed5-ab1a-f845717e5202.noindex\"}\nℹ {\"event\":\"file-handle-hooks-fixture-created\",\"identity\":{\"path\":\"/Users/taowang/Documents/Codex/2026-10-31/read/work/saved-menu-comparison-file-handle-hooks-cycle-01-green.noindex/tockteam-user-raycast-roster-1888549a-407f-4ed5-ab1a-f845717e5202.noindex\",\"dev\":16777234,\"ino\":521546473,\"uid\":501,\"mode\":16832}}\nℹ {\"event\":\"file-handle-hooks-contract\",\"calls\":4,\"closed\":true,\"fixtureBytes\":38}\nℹ {\"event\":\"file-handle-hooks-fixture-cleanup\",\"removed\":true,\"bytes\":38}\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 43.942208\n"
+}
